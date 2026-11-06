@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import { Pressable, Switch, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
-import { AppText, SegmentedControl, fonts, mk, mockBg2, useTheme } from '@/ui';
+import { AppText, SegmentedControl, Toggle, fonts, mk, mockBg2, useTheme } from '@/ui';
 
 /** The mockup's settings row text (`.it`: 13 pt semibold) and its note (`.it small`). */
 const rowTitle = { fontFamily: fonts.fontUi[600], fontSize: mk(13), lineHeight: mk(18) };
@@ -31,7 +31,6 @@ export function SwitchRow({
   testID?: string;
   disabled?: boolean;
 }) {
-  const { theme } = useTheme();
   return (
     <View style={{ minHeight: mk(46), flexDirection: 'row', alignItems: 'center', gap: mk(8), paddingVertical: mk(6) }}>
       <View style={{ flex: 1 }}>
@@ -42,18 +41,7 @@ export function SwitchRow({
           </AppText>
         ) : null}
       </View>
-      <Switch
-        testID={testID}
-        value={value}
-        disabled={disabled}
-        onValueChange={onChange}
-        accessibilityLabel={`${title}, ${value ? 'מופעל' : 'כבוי'}`}
-        trackColor={{ true: theme.colors.success, false: theme.colors.border }}
-        thumbColor={theme.colors.surface}
-        ios_backgroundColor={theme.colors.border}
-        // The native thumb translate is not mirrored in RTL: keep the switch itself left-to-right.
-        style={{ direction: 'ltr' }}
-      />
+      <Toggle testID={testID} value={value} disabled={disabled} onValueChange={onChange} accessibilityLabel={`${title}, ${value ? 'מופעל' : 'כבוי'}`} />
     </View>
   );
 }

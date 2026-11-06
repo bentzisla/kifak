@@ -1,11 +1,10 @@
 import { bothGenders, heG } from '@app/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
 import { AppText, FocusPressable, Icon, fonts, mk, useTheme } from '@/ui';
 
-import { ArabicBlock } from '../components/ArabicBlock';
 import { rowFromRight } from '../components/layout';
 import { Prompt } from '../components/Prompt';
 import { correctHaptic, wrongHaptic } from '../haptics';
@@ -38,15 +37,6 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const later = (fn: () => void, ms: number) => timers.current.push(setTimeout(fn, ms));
-  // Every tile in both columns keeps one height so the rows line up, and it grows to the tallest tile (a long phrase
-  // that wraps to two lines of Arabic was clipped at a fixed 92). Tiles get a minHeight, not a height: Android
-  // measures text inside a fixed-height box against that height, so measuring the content of a fixed tile never grew it.
-  const [cardHeight, setCardHeight] = useState(CARD_MIN_HEIGHT);
-  const fit = (e: LayoutChangeEvent) => {
-    const tile = Math.ceil(e.nativeEvent.layout.height);
-    setCardHeight((h) => (tile > h ? tile : h));
-  };
-
   const resolve = (ai: number, hi: number) => {
     if (ai === hi) {
       correctHaptic();
@@ -118,64 +108,86 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
   return (
     <View style={styles.wrap}>
       <Prompt>{readingDrill ? '{התאם|התאימי} כל מילה לקריאה שלה' : '{התאם|התאימי} כל מילה לפירוש שלה'}</Prompt>
-      <View style={styles.cols}>
-        <View style={styles.col}>
-          {exercise.pairs.map((p, i) => (
-            <FocusPressable
-              ringRadius={16}
-              ringInset={-2}
-              key={`ar-${i}`}
-              testID={`pair-ar-${i}`}
-              accessibilityRole="button"
-              accessibilityState={{ selected: selAr === i, disabled: matched.has(i) }}
-              accessibilityLabel={`${bothGenders(p.ar).heTranslit}, ערבית${matched.has(i) ? ', הותאם' : selAr === i ? ', נבחר' : ''}`}
-              onPress={() => pickAr(i)}
-              onLayout={fit}
-              style={[styles.card, { minHeight: cardHeight }, ...style('ar', i)]}
-            >
-              <View style={styles.content}>
-                <ArabicBlock text={p.ar} gender={gender} showTranslit={showTranslit} size="S" bothForms color={textColor('ar', i)} />
-              </View>
-              {badge('ar', i)}
-            </FocusPressable>
-          ))}
-        </View>
-        <View style={styles.col}>
-          {heOrder.map((i) => (
-            <FocusPressable
-              ringRadius={16}
-              ringInset={-2}
-              key={`he-${i}`}
-              testID={`pair-he-${i}`}
-              accessibilityRole="button"
-              accessibilityState={{ selected: selHe === i, disabled: matched.has(i) }}
-              accessibilityLabel={`${heG(exercise.pairs[i]!.he, gender)}${matched.has(i) ? ', הותאם' : selHe === i ? ', נבחר' : ''}`}
-              onPress={() => pickHe(i)}
-              onLayout={fit}
-              style={[styles.card, { minHeight: cardHeight }, ...style('he', i)]}
-            >
-              <View style={styles.content}>
-                <AppText variant="heBody" style={{ textAlign: 'center', fontFamily: fonts.fontUi[700], fontSize: mk(14), lineHeight: mk(20), color: textColor('he', i) }}>{heG(exercise.pairs[i]!.he, gender)}</AppText>
-              </View>
-              {badge('he', i)}
-            </FocusPressable>
-          ))}
-        </View>
+      {/* The mockup's `.gmatch`: a grid of rows, the Arabic of pair r at the start and the r-th shuffled Hebrew at the end.
+          Each row is as tall as its taller card, so one long phrase no longer makes every tile tall (Ben, 2026-11-06). */}
+      <View style={styles.rows}>
+        {exercise.pairs.map((p, i) => {
+          const h = heOrder[i]!;
+          return (
+            <View key={`row-${i}`} style={styles.row}>
+              <FocusPressable
+                ringRadius={16}
+                ringInset={-2}
+                testID={`pair-ar-${i}`}
+                accessibilityRole="button"
+                accessibilityState={{ selected: selAr === i, disabled: matched.has(i) }}
+                accessibilityLabel={`${bothGenders(p.ar).heTranslit}, ערבית${matched.has(i) ? ', הותאם' : selAr === i ? ', נבחר' : ''}`}
+                onPress={() => pickAr(i)}
+                style={[styles.card, ...style('ar', i)]}
+              >
+                <View style={styles.content}>
+                  <PairArabic text={p.ar} showTranslit={showTranslit} color={textColor('ar', i) ?? c.text} translitColor={textColor('ar', i) ?? c.textSecondary} />
+                </View>
+                {badge('ar', i)}
+              </FocusPressable>
+              <FocusPressable
+                ringRadius={16}
+                ringInset={-2}
+                testID={`pair-he-${h}`}
+                accessibilityRole="button"
+                accessibilityState={{ selected: selHe === h, disabled: matched.has(h) }}
+                accessibilityLabel={`${heG(exercise.pairs[h]!.he, gender)}${matched.has(h) ? ', הותאם' : selHe === h ? ', נבחר' : ''}`}
+                onPress={() => pickHe(h)}
+                style={[styles.card, ...style('he', h)]}
+              >
+                <View style={styles.content}>
+                  <AppText variant="heBody" numberOfLines={3} style={{ textAlign: 'center', fontFamily: fonts.fontUi[700], fontSize: mk(14), lineHeight: mk(19), color: textColor('he', h) ?? c.text }}>{heG(exercise.pairs[h]!.he, gender)}</AppText>
+                </View>
+                {badge('he', h)}
+              </FocusPressable>
+            </View>
+          );
+        })}
       </View>
     </View>
   );
 }
 
+/**
+ * The Arabic face of a tile, at the mockup's size (`.gmatch .ar`, 20px) and with a tight line: the shared ArabicBlock pads
+ * its line for vowels in running text, which with the transliteration under it made every tile about 90 tall and five pairs
+ * did not fit without scrolling (Ben's report, 2026-11-06). Both gender forms, as before; the transliteration is one small
+ * line and the Arabic shrinks rather than wrap past two lines.
+ */
+function PairArabic({ text, showTranslit, color, translitColor }: { text: Parameters<typeof bothGenders>[0]; showTranslit: boolean; color: string; translitColor: string }) {
+  const t = bothGenders(text);
+  const ar = showTranslit && t.arVocalized ? t.arVocalized : t.ar;
+  return (
+    <View style={{ alignItems: 'center', alignSelf: 'stretch' }}>
+      <Text accessibilityLanguage="ar" numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75} style={[styles.ar, { color }]}>
+        {ar}
+      </Text>
+      {showTranslit && t.heTranslit ? (
+        <Text numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8} style={[styles.tr, { color: translitColor }]}>
+          {t.heTranslit}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
 /** The tile height when everything fits (Arabic S + transliteration on one line each). */
-// The mockup's tile is 50 tall; with a transliteration line under the Arabic it grows to fit (`fit`).
+// The mockup's tile is 50 tall; a row with a transliteration line or a long phrase grows to its taller card.
 const CARD_MIN_HEIGHT = mk(50);
 
 const styles = StyleSheet.create({
   wrap: { gap: mk(16), alignSelf: 'stretch' },
-  cols: { flexDirection: rowFromRight, gap: mk(8) },
-  col: { flex: 1, gap: mk(8) },
-  card: { alignSelf: 'stretch', borderWidth: 1.5, borderBottomWidth: 3.5, borderRadius: mk(14), paddingHorizontal: mk(8), paddingVertical: mk(4), alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  rows: { gap: mk(8) },
+  row: { flexDirection: rowFromRight, gap: mk(8), alignItems: 'stretch' },
+  card: { flex: 1, minHeight: CARD_MIN_HEIGHT, borderWidth: 1.5, borderBottomWidth: 3.5, borderRadius: mk(14), paddingHorizontal: mk(8), paddingVertical: mk(4), alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   marked: { borderWidth: 2, borderBottomWidth: 2 },
   content: { alignSelf: 'stretch', alignItems: 'center' },
   badge: { position: 'absolute', top: 4, end: 6 },
+  ar: { fontFamily: 'NotoNaskhArabic_500Medium', fontSize: mk(20), lineHeight: mk(30), textAlign: 'center', writingDirection: 'rtl' },
+  tr: { fontFamily: fonts.fontUi[500], fontSize: mk(11), lineHeight: mk(14), textAlign: 'center' },
 });

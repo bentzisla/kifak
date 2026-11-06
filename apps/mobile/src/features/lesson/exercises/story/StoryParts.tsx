@@ -180,8 +180,8 @@ export function StoryLineRow({
     >
       <StoryText text={text} phrases={phrases} showTranslit={showTranslit} size="S" align="start" activePhrase={activePhrase} onPhrase={onPhrase} />
       {mark ? (
-        <AppText variant="heSmall" style={{ color: mark === 'wrong' ? c.error : c.success, fontFamily: fonts.fontUi[600] }}>
-          {mark === 'wrong' ? '✕ זו התשובה הנכונה' : '✓ נכון!'}
+        <AppText variant="heSmall" style={{ color: mark === 'wrong' ? c.textSecondary : c.success, fontFamily: fonts.fontUi[600] }}>
+          {mark === 'wrong' ? 'כך אומרים את זה' : '✓ נכון!'}
         </AppText>
       ) : null}
       {onReplay && !current ? (

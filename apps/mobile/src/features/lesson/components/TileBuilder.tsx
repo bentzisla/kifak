@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { Animated as RNAnimated, PanResponder, Platform, StyleSheet, Text, View, type LayoutRectangle } from 'react-native';
 
 import { fonts, FocusPressable, mk, mockBg2, useReduceMotion, useTheme } from '@/ui';
@@ -22,6 +22,8 @@ interface Props {
   onChange: (placed: string[] | undefined) => void;
   /** Set after submit: tint the answer row. */
   verdict?: 'correct' | 'almost' | 'wrong';
+  /** Smaller tiles and lines, for a dialogue's turn sheet, so the sheet and its button fit on the screen (Ben's report 2026-11-06). */
+  compact?: boolean;
 }
 
 /**
@@ -31,7 +33,8 @@ interface Props {
  * readers get "move earlier" / "move later" actions). Both rows start at the RIGHT edge.
  * testIDs: bank `tile-<i>` (i = index in the displayed bank), placed `answer-tile-<n>`.
  */
-export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Props) {
+export function TileBuilder({ tiles, script, disabled, onChange, verdict, compact = false }: Props) {
+  const line = compact ? LINE_COMPACT : LINE;
   const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   const [rowH, setRowH] = useState(0);
@@ -52,6 +55,30 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
   const disabledRef = useRef(disabled);
   disabledRef.current = disabled;
   const [dragging, setDragging] = useState<number | undefined>();
+  // Where each bank tile sits (in the bank) and where the bank sits under the answer row: a placed tile flies from its
+  // bank place to the row, and a removed one flies back (the motion table's "אריח", 250 ms with a short spring).
+  const bankRects = useRef(new Map<number, LayoutRectangle>());
+  const bankY = useRef(0);
+  const back = useRef(new Map<number, RNAnimated.ValueXY>()).current;
+  const backOf = (i: number) => {
+    let v = back.get(i);
+    if (!v) back.set(i, (v = new RNAnimated.ValueXY({ x: 0, y: 0 })));
+    return v;
+  };
+  const reduceMotion = useReduceMotion();
+  const fromBank = (i: number) => {
+    const b = bankRects.current.get(i);
+    return b ? { x: b.x, y: bankY.current + b.y } : undefined;
+  };
+  /** Takes tile `i` out of the answer: it flies back from where it stood in the row to its place in the bank. */
+  const flyBack = (i: number) => {
+    const row = rects.current.get(i);
+    const b = bankRects.current.get(i);
+    if (!row || !b || reduceMotion) return;
+    const v = backOf(i);
+    v.setValue({ x: row.x - b.x, y: row.y - (bankY.current + b.y) });
+    RNAnimated.spring(v, { toValue: { x: 0, y: 0 }, useNativeDriver: true, speed: 20, bounciness: 5 }).start();
+  };
   const drag = useRef(new RNAnimated.ValueXY()).current;
 
   const drop = (idx: number, dx: number, dy: number) => {
@@ -109,22 +136,23 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
     <View
       style={[
         styles.tile,
+        compact && styles.tileCompact,
         { backgroundColor: c.bg, borderColor: lifted ? c.primary : c.border, borderBottomColor: lifted ? c.primary : c.border },
         ghost && styles.ghost,
       ]}
     >
-      <Text style={[script === 'ar' ? styles.ar : styles.he, { color: c.text }]}>{t.text}</Text>
+      <Text style={[script === 'ar' ? styles.ar : styles.he, compact && script === 'ar' && styles.arCompact, { color: c.text }]}>{t.text}</Text>
       {t.translit ? <Text style={[styles.tr, { color: c.textSecondary }]}>{t.translit}</Text> : null}
     </View>
   );
   // The answer is written on notebook lines (the mockup's `.ansline`): a rule every mk(51), at least two, more as the
   // answer wraps; after "בדיקה" the rules take the verdict's colour.
   const rule = verdict === 'correct' ? c.success : verdict === 'wrong' ? c.error : verdict === 'almost' ? c.warning : c.border;
-  const lines = Math.max(2, Math.round(rowH / LINE));
+  const lines = Math.max(2, Math.round(rowH / line));
   return (
     <View style={styles.wrap}>
       <View
-        style={[styles.answerRow, dragging !== undefined && styles.raised]}
+        style={[styles.answerRow, compact && { minHeight: line * 2, rowGap: line - mk(40) }, styles.raised]}
         onLayout={(e) => {
           rowHeight.current = e.nativeEvent.layout.height;
           setRowH(e.nativeEvent.layout.height);
@@ -133,10 +161,10 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
         testID="answer-row"
       >
         {Array.from({ length: lines }, (_, k) => (
-          <View key={`rule-${k}`} pointerEvents="none" style={[styles.rule, { top: LINE * (k + 1) - RULE, backgroundColor: rule }]} />
+          <View key={`rule-${k}`} pointerEvents="none" style={[styles.rule, { top: line * (k + 1) - RULE, backgroundColor: rule }]} />
         ))}
         {placed.map((idx, n) => (
-          <FlyIn key={idx} onLayout={(e) => rects.current.set(idx, e.nativeEvent.layout)} lifted={dragging === idx}>
+          <FlyIn key={idx} from={fromBank(idx)} onLayout={(e) => rects.current.set(idx, e.nativeEvent.layout)} lifted={dragging === idx}>
             <RNAnimated.View
               {...responderFor(idx).panHandlers}
               style={[dragging === idx && { transform: [...drag.getTranslateTransform(), { scale: 1.06 }] }, webNoSelect]}
@@ -156,7 +184,10 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
                   const to = e.nativeEvent.actionName === 'earlier' ? n - 1 : n + 1;
                   if (to >= 0 && to < placed.length) emit(moveTo(placed, n, to));
                 }}
-                onPress={() => emit(placed.filter((p) => p !== idx))}
+                onPress={() => {
+                  flyBack(idx);
+                  emit(placed.filter((p) => p !== idx));
+                }}
                 style={({ pressed }) => (pressed && !disabled ? styles.pressed : null)}
               >
                 {face(tiles[idx]!, false, dragging === idx)}
@@ -165,12 +196,15 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
           </FlyIn>
         ))}
       </View>
-      <View style={styles.bank}>
+      <View style={[styles.bank, compact && { marginTop: mk(10), gap: mk(5) }]} onLayout={(e) => (bankY.current = e.nativeEvent.layout.y)}>
         {tiles.map((t, i) => {
           const used = placedSet.has(i);
           return (
+            <View key={i} onLayout={(e) => bankRects.current.set(i, e.nativeEvent.layout)}>
+            {/* The mockup's `.ghost`: a filled grey place where the tile was, so it is clear where it goes back. */}
+            {used && <View style={[StyleSheet.absoluteFill, styles.slot, { backgroundColor: mockBg2(c, colorScheme) }]} />}
+            <RNAnimated.View style={{ transform: backOf(i).getTranslateTransform() }}>
             <FocusPressable
-              key={i}
               ringRadius={TILE_RADIUS}
               ringInset={3}
               testID={`tile-${i}`}
@@ -183,9 +217,9 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
               style={({ pressed }) => (pressed && !disabled && !used ? styles.pressed : null)}
             >
               {used ? <View style={{ opacity: 0 }}>{face(t)}</View> : face(t)}
-              {/* The mockup's `.ghost`: a filled grey place where the tile was, so it is clear where it goes back. */}
-              {used && <View style={[StyleSheet.absoluteFill, styles.slot, { backgroundColor: mockBg2(c, colorScheme) }]} />}
             </FocusPressable>
+            </RNAnimated.View>
+            </View>
           );
         })}
       </View>
@@ -194,22 +228,40 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
 }
 
 /**
- * A placed tile rises into the answer row from the bank below. React Native's own Animated with the native driver, never a
- * Reanimated `entering` animation, which on Android can leave a button drawn away from its touch target (nativeLayoutRules).
+ * A placed tile flies from its place in the bank up to its place in the answer row with a short spring (the mockup's
+ * "אריח עף לשורה בקפיץ, משאיר צל"). It is drawn only once its row position is known, so it never flashes in place first.
+ * React Native's own Animated with the native driver, never a Reanimated `entering` animation, which on Android can leave a
+ * button drawn away from its touch target (nativeLayoutRules); the motion ends at the tile's own layout position.
  */
-function FlyIn({ children, lifted, onLayout }: { children: ReactNode; lifted: boolean; onLayout: (e: { nativeEvent: { layout: LayoutRectangle } }) => void }) {
+function FlyIn({
+  children,
+  lifted,
+  from,
+  onLayout,
+}: {
+  children: ReactNode;
+  lifted: boolean;
+  from?: { x: number; y: number };
+  onLayout: (e: { nativeEvent: { layout: LayoutRectangle } }) => void;
+}) {
   const reduceMotion = useReduceMotion();
-  const t = useRef(new RNAnimated.Value(reduceMotion ? 1 : 0)).current;
-  useEffect(() => {
-    if (!reduceMotion) RNAnimated.spring(t, { toValue: 1, useNativeDriver: true, speed: 18, bounciness: 6 }).start();
-  }, [t, reduceMotion]);
+  const xy = useRef(new RNAnimated.ValueXY({ x: 0, y: 0 })).current;
+  const [shown, setShown] = useState(false);
+  const started = useRef(false);
   return (
     <RNAnimated.View
-      onLayout={onLayout}
-      style={[
-        { opacity: t, transform: [{ translateY: t.interpolate({ inputRange: [0, 1], outputRange: [36, 0] }) }] },
-        lifted ? styles.lifted : null,
-      ]}
+      onLayout={(e) => {
+        onLayout(e);
+        if (started.current) return;
+        started.current = true;
+        const l = e.nativeEvent.layout;
+        if (from && !reduceMotion) {
+          xy.setValue({ x: from.x - l.x, y: from.y - l.y });
+          RNAnimated.spring(xy, { toValue: { x: 0, y: 0 }, useNativeDriver: true, speed: 20, bounciness: 6 }).start();
+        }
+        setShown(true);
+      }}
+      style={[{ opacity: shown ? 1 : 0, transform: xy.getTranslateTransform() }, lifted ? styles.lifted : styles.flying]}
     >
       {children}
     </RNAnimated.View>
@@ -221,6 +273,7 @@ const webNoSelect = Platform.OS === 'web' ? ({ userSelect: 'none', cursor: 'grab
 
 /** One notebook line: a tile row is mk(49) tall and sits on a 2-pt rule (the mockup's 51-px repeating gradient). */
 const LINE = mk(51);
+const LINE_COMPACT = mk(42);
 const RULE = 2;
 const TILE_RADIUS = mk(14);
 
@@ -259,8 +312,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  tileCompact: { minHeight: mk(40) - 2, paddingTop: 1, paddingBottom: 0, paddingHorizontal: mk(10) },
+  arCompact: { fontSize: mk(18), lineHeight: Math.round(mk(18) * 1.35) },
   ghost: { opacity: 0.4 },
   lifted: { zIndex: 10, elevation: 6 },
+  flying: { zIndex: 2 },
   raised: { zIndex: 5 },
   slot: { borderRadius: TILE_RADIUS },
   ar: { fontFamily: fonts.fontAr[500], fontSize: mk(21), lineHeight: Math.round(mk(21) * 1.35), writingDirection: 'rtl' },

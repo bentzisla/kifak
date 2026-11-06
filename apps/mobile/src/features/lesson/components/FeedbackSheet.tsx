@@ -1,7 +1,7 @@
 import type { ArText, Exercise, Gender } from '@app/content-schema';
 import { correctRunTitle, heG, isCorrectRunMilestone, resolveGender, stripRich, type Answer, type CheckResult, type DiffSegment, type WordDiff } from '@app/core';
-import { useEffect, useMemo, useRef, type ReactNode } from 'react';
-import { AccessibilityInfo, Animated, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { AccessibilityInfo, Animated, Easing, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
 import { ReportButton } from '@/features/reports/ReportButton';
@@ -111,30 +111,68 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
     }
   }, [title]);
 
-  // The sheet rises a little and fades in with React Native's own Animated, never a Reanimated `entering` animation: on
-  // Android that can leave the sheet drawn mid-screen with its "המשך" touch target elsewhere (learner reports from a review:
-  // the sheet stuck in the middle and could not be dismissed), as it did to the explanation sheet before (f790b1f7). The
-  // motion ends at the sheet's own layout position, so a layout change while it runs (the keyboard closing) cannot strand it.
+  // The motion table's "בדיקה": the check button opens into the sheet (420 ms). A layer behind the content starts as the
+  // ink button (inset from the edges, its own height and round ends) and grows to the sheet's full width and height in the
+  // verdict's tint; the content fades up after it (the mockup's `.fb` / `.fb.open` / `.fb .in`). React Native's own
+  // Animated, never a Reanimated `entering` animation: on Android that can leave the sheet drawn mid-screen with its
+  // "המשך" touch target elsewhere (f790b1f7). The sheet itself never moves, so its buttons are where they are drawn.
   const reduceMotion = useReduceMotion();
+  const grow = useRef(new Animated.Value(0)).current;
   const enter = useRef(new Animated.Value(0)).current;
+  const [sheetH, setSheetH] = useState(0);
+  const started = useRef(false);
+  const start = (h: number) => {
+    if (started.current || h <= 0 || reduceMotion === null) return;
+    started.current = true;
+    setSheetH(h);
+    if (reduceMotion) {
+      grow.setValue(1);
+      Animated.timing(enter, { toValue: 1, duration: 200, useNativeDriver: true }).start();
+      return;
+    }
+    Animated.timing(grow, { toValue: 1, duration: 420, easing: Easing.bezier(0.2, 0.9, 0.25, 1.05), useNativeDriver: false }).start();
+    Animated.timing(enter, { toValue: 1, duration: 300, delay: 250, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+  };
+  const lastH = useRef(0);
   useEffect(() => {
-    if (reduceMotion) enter.setValue(1);
-    else Animated.timing(enter, { toValue: 1, duration: 240, useNativeDriver: true }).start();
-  }, [enter, reduceMotion]);
-  const enterStyle = { opacity: enter, transform: [{ translateY: enter.interpolate({ inputRange: [0, 1], outputRange: [24, 0] }) }] };
+    if (reduceMotion !== null) start(lastH.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduceMotion]);
+  const enterStyle = { opacity: enter, transform: [{ translateY: enter.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }] };
+  const BTN_H = mk(46);
+  const layer = sheetH > 0 && (
+    <Animated.View
+      pointerEvents="none"
+      style={{
+        position: 'absolute',
+        left: grow.interpolate({ inputRange: [0, 1], outputRange: [space.gutter, 0] }),
+        right: grow.interpolate({ inputRange: [0, 1], outputRange: [space.gutter, 0] }),
+        bottom: grow.interpolate({ inputRange: [0, 1], outputRange: [space.s5, 0] }),
+        height: grow.interpolate({ inputRange: [0, 1], outputRange: [BTN_H, sheetH] }),
+        borderTopLeftRadius: grow.interpolate({ inputRange: [0, 1], outputRange: [BTN_H / 2, mk(30)] }),
+        borderTopRightRadius: grow.interpolate({ inputRange: [0, 1], outputRange: [BTN_H / 2, mk(30)] }),
+        borderBottomLeftRadius: grow.interpolate({ inputRange: [0, 1], outputRange: [BTN_H / 2, 0] }),
+        borderBottomRightRadius: grow.interpolate({ inputRange: [0, 1], outputRange: [BTN_H / 2, 0] }),
+        backgroundColor: grow.interpolate({ inputRange: [0, 0.35, 1], outputRange: [c.text, palette.bg, palette.bg] }),
+        // The mockup's sheet is its tint alone, no shadow; in dark a hairline marks where it meets the exercise.
+        ...(colorScheme === 'dark' ? { borderTopWidth: 1, borderColor: c.border } : null),
+      }}
+    />
+  );
 
   return (
-    <Animated.View
+    <View
       testID="feedback-sheet"
       accessibilityLiveRegion="assertive"
-      style={[
-        styles.sheet,
-        { backgroundColor: palette.bg },
-        // The mockup's sheet is its tint alone, no shadow; in dark a hairline marks where it meets the exercise.
-        colorScheme === 'dark' ? { borderTopWidth: 1, borderTopColor: c.border } : null,
-        enterStyle,
-      ]}
+      onLayout={(e) => {
+        lastH.current = e.nativeEvent.layout.height;
+        if (started.current) setSheetH(e.nativeEvent.layout.height);
+        else start(e.nativeEvent.layout.height);
+      }}
+      style={styles.sheet}
     >
+      {layer}
+      <Animated.View style={[styles.sheetIn, enterStyle]}>
       <View testID={runMilestone ? `correct-run-${correctRun}` : undefined}>
         <View testID={`verdict-${v}`} style={styles.titleRow}>
           <View style={styles.verdict}>
@@ -229,7 +267,8 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
       </ScrollView>
 
       <Button title={tone === 'correct' ? 'המשך' : 'הבנתי'} variant={tone === 'correct' ? 'success' : 'ink'} fullWidth testID="continue" onPress={onContinue} />
-    </Animated.View>
+      </Animated.View>
+    </View>
   );
 }
 
@@ -523,15 +562,8 @@ function TypedAttempt({
 
 const styles = StyleSheet.create({
   // The mockup's `.sheet` / `.fb.open`: 30 pt top corners, 18 pt inset.
-  sheet: {
-    flexShrink: 1,
-    paddingHorizontal: mk(18),
-    paddingTop: mk(18),
-    paddingBottom: mk(22),
-    gap: mk(8),
-    borderTopLeftRadius: mk(30),
-    borderTopRightRadius: mk(30),
-  },
+  sheet: { flexShrink: 1 },
+  sheetIn: { flexShrink: 1, paddingHorizontal: mk(18), paddingTop: mk(18), paddingBottom: mk(22), gap: mk(8) },
   iconCircle: { width: mk(26), height: mk(26), borderRadius: mk(13), alignItems: 'center', justifyContent: 'center' },
   // Verdict (check + title) at the start edge, the report icon at the opposite corner.
   titleRow: { flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'space-between', gap: space.s3 },

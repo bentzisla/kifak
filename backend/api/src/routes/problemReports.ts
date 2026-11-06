@@ -39,7 +39,7 @@ function decodeBase64(b64: string): Uint8Array {
  * Stores the screenshot of the report this request just stored; false when it is left out. One statement, after the
  * report's own INSERT: it only finds a report row created at this request's time, so a retry of a stored report never
  * gets one added, and it counts the user's screenshots in the same statement (index ranges of
- * idx_problem_report_screenshots_user_day, at most 100 entries). A failure here keeps the report: it is answered as
+ * idx_problem_report_screenshots_user_day, at most 300 entries). A failure here keeps the report: it is answered as
  * stored without its screenshot, which the app accepts as delivered.
  */
 async function storeScreenshot(
@@ -78,7 +78,7 @@ async function storeScreenshot(
  *   scripts/reports.mjs reads D1 with the owner's login.
  * - An optional screenshot (ADR 0011 §4a; the schema checked that it is base64 of a JPEG of at most 400 KB) goes to its own
  *   table, in a second statement right after the report's, and only together with a report this request stored: never onto
- *   a stored one (a retry). It is left out, and the report still stored (`screenshotDropped`), past 10 screenshots in 24 hours or 100
+ *   a stored one (a retry). It is left out, and the report still stored (`screenshotDropped`), past 25 screenshots in 24 hours or 300
  *   stored for this user, or while the database is above MAX_DB_BYTES_FOR_SCREENSHOTS. The body limit is the one with a
  *   screenshot (about 550 KB); without one, the schema's field limits keep a report under 4 KB.
  */

@@ -225,7 +225,7 @@ items:
         ar: افتحي
         heTranslit: אִפְתַּחִי
   he:
-  - "{פתח|פתחי}"
+  - "{פְּתַח!|פִּתְחִי!}"
   pos: verb
   audio: []
   introducedIn: u14.l2
