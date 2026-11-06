@@ -6,6 +6,16 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.10.9',
+    date: '2026-11-06',
+    items: [
+      'עיצוב חדש: דף לבן ודיו, צבע לכל יחידה, וחמש לשוניות: היום, מסלול, מילים, חברים ואני',
+      'שיעור מעמיק עם סמירה: 20, 40 או 60 דקות של הסברים, ניחושים ותרגול, ופרק שעברת משלים את השיעור במסלול. בינתיים ליחידות 3 ו-29',
+      'בבניית משפט אפשר לגרור אריח למקום אחר, ותשובה שגויה מוצגת כתיקון: המילה השגויה מחוקה והנכונה לידה',
+      'צילומי מסך בדיווחים נשמרים שוב, ותשובה שהוקלדה בכתב השני לא נחשבת טעות',
+    ],
+  },
+  {
     version: '1.10.8',
     date: '2026-11-06',
     items: [

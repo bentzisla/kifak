@@ -1,6 +1,6 @@
 # Deep lesson chapters of U03 (ADR 0026). Each chapter is its lesson's own exercises, copied verbatim (no new Arabic,
 # ADR 0024), with the tutor's Hebrew beats between them; the listed exercises moved to the check.
-# Every {ar:} form is taught in U01-U03. draft: the beats wait for Ben's approval (ADR 0026 §8).
+# Every {ar:} form is taught in U01-U03. Ben approved the beats on 2026-11-06 (ADR 0026 §8).
 chapters:
 - id: u03.d1
   covers: u03.l1
@@ -190,7 +190,6 @@ chapters:
         heTranslit: שֻכְּרַן
       he: תודה
   missionHe: בפעם הבאה {שאתה מזמין|שאת מזמינה} קפה, {אמור|אמרי} בלב {ar:بدّي قهوة} לפני העברית.
-  draft: true
 - id: u03.d2
   covers: u03.l2
   titleHe: לגבר ולאישה
@@ -349,7 +348,6 @@ chapters:
       ar: بدّي مي
       heTranslit: בִּדִּי מַיּ
   missionHe: 'השבוע, בכל פעם שמישהו פונה אליך בעברית, {שים|שימי} לב: לְךָ או לָךְ? זה בדיוק ההבדל של {ar:بدّك}.'
-  draft: true
 - id: u03.d3
   covers: u03.l3
   titleHe: שלוש בבקשות
@@ -556,7 +554,6 @@ chapters:
     - شكرا
     - لأ
   missionHe: היום, כשמישהו יגיד לך תודה, {ענה|עני} בלב {ar:العفو}, וכש{תגיש|תגישי} משהו, {ar:تفضّل}.
-  draft: true
 - id: u03.d4
   covers: u03.l4
   titleHe: הוא רוצה, היא רוצה
@@ -732,7 +729,6 @@ chapters:
       ar: بدّك سكّر يا كريم؟
       heTranslit: בִּדַּכּ סֻכַּר יַא כַּרִים?
   missionHe: 'בפעם הבאה {שאתה|שאת} בבית קפה עם חבר, {תרגם|תרגמי} בראש את ההזמנה שלו: {ar:بدّو} או {ar:بدّها}?'
-  draft: true
 - id: u03.d5
   covers: u03.l5
   titleHe: השיחה כולה
@@ -1015,4 +1011,3 @@ chapters:
       ar: ما بدّي سكّر
       heTranslit: מַא בִּדִּי סֻכַּר
   missionHe: בפעם הבאה שמציעים לך שתייה, {ענה|עני} בערבית, ולו רק בלב.
-  draft: true

@@ -21,6 +21,6 @@ A path lesson is 3 to 5 minutes: a few new words, practice, done. A learner who 
 
 ## Consequences
 
-- Deep content is written per lesson. U03 has the first five chapters (drafts, §8) and U29 the next five; a unit without `deep.yaml` simply has no deep lesson, and the button is offered only when the next step has a chapter.
+- Deep content is written per lesson. U03 has the first five chapters (Ben approved them on 2026-11-06, §8) and U29 the next five; a unit without `deep.yaml` simply has no deep lesson, and the button is offered only when the next step has a chapter.
 - The UI (length chooser, beat cards, the Today card) is built on the redesigned components.
 - The Hebrew of the beats is a draft written without a reviewer, like the rest of the course's Hebrew copy.
