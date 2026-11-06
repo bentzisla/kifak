@@ -1,0 +1,112 @@
+# Reading track (ADR 0025), unit 4: ح خ (l1), ع غ (l2), ء and its seats (l3), signs and messages (l4).
+# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# only after its card, and a distractor uses only sounds taught by then. Words are course vocabulary with the lexicon's
+# heTranslit, so they reuse its clips. No shadda and no ال yet (r06). TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r04.l4
+type: real_life
+titleHe: שלטים והודעות
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: שלטים והודעות
+  bodyHe: 'שלטי רחוב, "אסור" ו"מותר", הודעה מחבר: עם האותיות של היחידה הזו כמעט כל שלט נפתח. המילים מוכרות לכם מהקורס, והן כתובות בלי ניקוד, כמו בחיים.'
+- kind: read_select
+  prompt:
+    ar: ممنوع
+    heTranslit: מַמְנוּע
+  options:
+  - מַמְנוּע
+  - מַסְמוּח
+  - מַמְנוּח
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: مسموح
+    heTranslit: מַסְמוּח
+  answers:
+  - מסמוח
+- kind: read_select
+  prompt:
+    ar: شارع
+    heTranslit: שַארִע
+  options:
+  - שַארִע
+  - סַאעַה
+  - שַארִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: حيفا
+    heTranslit: חֵיפַא
+  answers:
+  - חיפא
+- kind: read_select
+  prompt:
+    ar: مرحبا
+    heTranslit: מַרְחַבַּא
+  options:
+  - מַרְחַבַּא
+  - מַרְהַבַּא
+  - מַרְח'ַבַּא
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: أهلين
+    heTranslit: אַהְלֵין
+  answers:
+  - אהלין
+- kind: read_select
+  prompt:
+    ar: خبز
+    heTranslit: ח'ֻבְּז
+  options:
+  - ח'ֻבְּז
+  - חֻבְּז
+  - לַחְם
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: حليب
+    heTranslit: חַלִיבּ
+  answers:
+  - חליב
+- kind: read_select
+  prompt:
+    ar: ساعة
+    heTranslit: סַאעַה
+  options:
+  - סַאעַה
+  - סַאחַה
+  - שַארִע
+  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ممنوع
+      heTranslit: מַמְנוּע
+    he: מַמְנוּע
+  - ar:
+      ar: مسموح
+      heTranslit: מַסְמוּח
+    he: מַסְמוּח
+  - ar:
+      ar: مرحبا
+      heTranslit: מַרְחַבַּא
+    he: מַרְחַבַּא
+  - ar:
+      ar: أهلين
+      heTranslit: אַהְלֵין
+    he: אַהְלֵין
+- kind: type_translit
+  prompt:
+    ar: بعيد
+    heTranslit: בַּעִיד
+  answers:
+  - בעיד
+- kind: type_translit
+  prompt:
+    ar: ساعة
+    heTranslit: סַאעַה
+  answers:
+  - סאעה
