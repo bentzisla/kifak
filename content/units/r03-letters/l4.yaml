@@ -1,0 +1,113 @@
+# Reading track (ADR 0025), unit 3: س ش (l1), ف ك and و as וֹ (l2), ه ة ج (l3), reading from life (l4).
+# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# only after its card, and a distractor uses only sounds taught by then. Words are course vocabulary with the lexicon's
+# heTranslit, so they reuse its clips. No shadda and no ال yet (r06). TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r03.l4
+type: real_life
+titleHe: בשוק ובבית הקפה
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: בשוק ובבית הקפה
+  bodyHe: 'שלט של דוכן, תפריט, הודעה: עם האותיות של היחידה הזו אפשר לקרוא כבר הרבה מהשוק. כל המילים כאן מוכרות לכם מהקורס, והן כתובות בלי ניקוד, כמו בחיים.'
+- kind: read_select
+  prompt:
+    ar: فلافل
+    heTranslit: פַלַאפֶל
+  options:
+  - פַלַאפֶל
+  - פִלְפִל
+  - פְלוּס
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: فلافل
+    heTranslit: פַלַאפֶל
+  answers:
+  - פלאפל
+- kind: read_select
+  prompt:
+    ar: سمك
+    heTranslit: סַמַכּ
+  options:
+  - סַמַכּ
+  - שַמַכּ
+  - כַּמַאן
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: جبنة
+    heTranslit: ג'ִבְּנֶה
+  answers:
+  - ג'בנה
+  - גבנה
+- kind: read_select
+  prompt:
+    ar: شاي
+    heTranslit: שַאי
+  options:
+  - שַאי
+  - הַאי
+  - סַאי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: شاي
+    heTranslit: שַאי
+  answers:
+  - שאי
+- kind: read_select
+  prompt:
+    ar: لبنة
+    heTranslit: לַבַּנֶה
+  options:
+  - לַבַּנֶה
+  - לַבַּנַת
+  - לִבְּנֶה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: كاش
+    heTranslit: כַּאש
+  answers:
+  - כאש
+- kind: read_select
+  prompt:
+    ar: فلوس
+    heTranslit: פְלוּס
+  options:
+  - פְלוּס
+  - פִלְפִל
+  - כִּיס
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: فلوس
+    heTranslit: פְלוּס
+  answers:
+  - פלוס
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: سمك
+      heTranslit: סַמַכּ
+    he: סַמַכּ
+  - ar:
+      ar: شاي
+      heTranslit: שַאי
+    he: שַאי
+  - ar:
+      ar: جاج
+      heTranslit: ג'ַאג'
+    he: ג'ַאג'
+  - ar:
+      ar: كيلو
+      heTranslit: כִּילוֹ
+    he: כִּילוֹ
+- kind: type_translit
+  prompt:
+    ar: مدرسة
+    heTranslit: מַדְרַסֶה
+  answers:
+  - מדרסה
