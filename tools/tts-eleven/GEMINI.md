@@ -55,6 +55,14 @@ stress.
 - Models: `gemini-3.8-flash` and `gemini-3.7-flash` (the defaults). They agree on 95% of clips; asking both and
   keeping only what both flag halves the false alarms. Run 3.8 first and 3.7 with `--after` (Steps). A model can be busy for hours (HTTP 503 "high demand", or no
   answer): the script retries, and a rerun picks up where it stopped.
+- **Spending cap** (Ben, 2026-11-07): every request from any worktree is priced into one shared ledger,
+  `C:\dev\gemini-spend.jsonl` (next to the repo folders; `GEMINI_SPEND_LEDGER` moves it), at US$ 0.75 per million input
+  and 3.75 per million output tokens, thinking counted as output. Before each request `gemini.mjs ask` (and the Python
+  scripts in `tools/tts-triage`, through `spend.py`) adds the request's worst case (4,000 thinking tokens) to the ledger's
+  total since `GEMINI_SPEND_SINCE` (default 2026-11-06T23:35Z) and stops with exit code 3, "Gemini cap reached: $X of $3;
+  ask Ben", past `GEMINI_SPEND_CAP` (default 3). Only Ben raises the cap or moves the start. `gemini.mjs cost [dir ...]`
+  prices the per-dir `usage.jsonl` files and prints the ledger's total. Measured: thinking is most of the bill (a 2-clip
+  request: 532 input, 144 output, 1,013 thinking tokens).
 
 ## Steps
 

@@ -101,3 +101,20 @@ test('the claims page escapes the text and embeds each clip', () => {
   assert.match(html, /סיומת ספרותית/);
   assert.match(html, new RegExp(Buffer.from('mp3').toString('base64')));
 });
+
+test('the spending cap: the ledger since the start plus the worst case of the next request', async () => {
+  const { checkCap, recordSpend, spentSince, SpendCap, usdOf, worstCaseUsd } = await import('./gemini.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'gemini-cap-'));
+  const config = { ledger: join(dir, 'spend.jsonl'), since: '2026-11-06T23:35:00Z', cap: 3 };
+  assert.equal(spentSince(config), 0);
+  // Before the start: not counted.
+  writeFileSync(config.ledger, `${JSON.stringify({ at: '2026-11-06T20:00:00Z', usd: 50 })}\n`);
+  assert.equal(checkCap(20, config), 0);
+  // Close to the cap: a 20-clip request's worst case does not fit, a smaller budget is refused with the spent total.
+  recordSpend({ model: 'm', clips: 20, usage: { promptTokenCount: 2_000_000, candidatesTokenCount: 0, thoughtsTokenCount: 395_000 }, dir }, config);
+  const spent = spentSince(config);
+  assert.ok(Math.abs(spent - usdOf({ promptTokenCount: 2_000_000, thoughtsTokenCount: 395_000 })) < 1e-9);
+  assert.ok(spent + worstCaseUsd(20) > 3);
+  assert.throws(() => checkCap(20, config), (e) => e instanceof SpendCap && /Gemini cap reached: \$2\.98 of \$3; ask Ben/.test(e.message));
+  assert.doesNotThrow(() => checkCap(1, { ...config, cap: 10 }));
+});
