@@ -56,8 +56,8 @@ export const MAX_PROBLEM_REPORT_WITH_SCREENSHOT_BODY_BYTES = MAX_PROBLEM_REPORT_
  * Screenshots the Worker keeps per user: per rolling 24 hours, and stored in all. Past either, the report is still stored,
  * without its screenshot, and the answer says `screenshotDropped`.
  */
-export const PROBLEM_REPORT_SCREENSHOTS_PER_DAY = 10;
-export const PROBLEM_REPORT_SCREENSHOTS_STORED = 100;
+export const PROBLEM_REPORT_SCREENSHOTS_PER_DAY = 25;
+export const PROBLEM_REPORT_SCREENSHOTS_STORED = 300;
 
 const BASE64 = /^[A-Za-z0-9+/]*={0,2}$/;
 
