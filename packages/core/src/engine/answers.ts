@@ -1,6 +1,7 @@
 import type { ArText, Exercise, Gender, ItemId, LexiconItem } from '@app/content-schema';
 import {
   blameTypedWords,
+  dialectRulesUsed,
   matchHeTiles,
   matchTiles,
   matchTyped,
@@ -15,6 +16,7 @@ import {
   slashAlternatives,
   subjectDrop,
   type AddressNumber,
+  type DialectRule,
   type DiffSegment,
   type InputMode,
   type WordDiff,
@@ -145,6 +147,12 @@ export interface CheckResult {
   words?: WordDiff[];
   /** An "almost" typed answer that addresses the other number (`TypedResult.addressNumber`): the number the learner wrote. */
   addressNumber?: AddressNumber;
+  /**
+   * A correct typed answer (`type_ar`, `listen_type`) that is not the taught form but a spoken variant the course
+   * accepts (`dialectRulesUsed`: ـكم for ـكو, راح for رح, …): the rules it used. The feedback sheet says why it is
+   * also right. Display only, never graded.
+   */
+  dialect?: DialectRule[];
   /** dialogue: one result per user task line. story: one result per answered check, in the answer's order. */
   lines?: CheckResult[];
   /**
@@ -775,10 +783,18 @@ function checkTyping(
   if (t.kind === 'dont_know') return wrong(shown);
   const correctAnswer: ArText | string = t.mode === 'ar' ? shown : (translitCandidates[0] ?? first);
   // ENG-02: which answer it was, when several are listed (Arabic mode; a transliteration is not tied to one answer).
-  const withMatched = (r: CheckResult): CheckResult => {
+  const withMatched = (r0: CheckResult): CheckResult => {
+    const r = withDialect(r0);
     if (!translation || t.mode !== 'ar' || answers.length < 2 || r.verdict === 'wrong') return r;
     const matched = typedAlternative(t.text, answers, ctx);
     return matched === undefined ? r : { ...r, matched };
+  };
+  // A correct answer in a spoken variant of the taught form: which variant (the feedback sheet explains it).
+  const withDialect = (r: CheckResult): CheckResult => {
+    if (r.verdict !== 'correct') return r;
+    const taught = t.mode === 'ar' ? withAlternatives([...answers]) : typeof correctAnswer === 'string' ? [correctAnswer] : [];
+    const dialect = dialectRulesUsed(t.text, taught, t.mode);
+    return dialect.length > 0 ? { ...r, dialect } : r;
   };
   // A translation (not a dictation) is also right, exactly, without a redundant subject pronoun.
   if (translation) {

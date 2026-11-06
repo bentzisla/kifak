@@ -97,3 +97,17 @@ describe('an optional يوم before a weekday', () => {
     expect(checkAnswer(ex, typed('الخميس'), lctx).verdict).toBe('correct');
   });
 });
+
+describe('a spoken variant of the taught form', () => {
+  const ex: Exercise = { kind: 'type_ar', promptHe: 'איפה הבית שלכם?', answers: ['وين بيتكو؟'] };
+
+  it('is correct and says which variant it is', () => {
+    const r = checkAnswer(ex, typed('وين بيتكم'), ctx);
+    expect(r.verdict).toBe('correct');
+    expect(r.dialect).toEqual(['pluralSuffix']);
+  });
+
+  it('the taught form carries no variant', () => {
+    expect(checkAnswer(ex, typed('وين بيتكو'), ctx).dialect).toBeUndefined();
+  });
+});
