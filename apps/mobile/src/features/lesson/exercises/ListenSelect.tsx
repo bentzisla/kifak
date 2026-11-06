@@ -2,16 +2,17 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { lexicon } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { AppText, space } from '@/ui';
+import { AppText, fonts, mk, space } from '@/ui';
 
 import { GlossableHebrew, HINT_COST_HE, useGloss } from '../components/WordGloss';
 
 import { ArabicBlock } from '../components/ArabicBlock';
-import { AudioButton } from '../components/AudioButton';
 import { CantListenButton } from '../components/CantListenButton';
 import { ChoiceList } from '../components/ChoiceList';
+import { ListenControls } from '../components/ListenControls';
 import { Prompt } from '../components/Prompt';
 import type { ExerciseProps } from '../types';
+import { textAlignStart } from '../components/layout';
 
 /** listen_select (audio -> Hebrew option) and read_select (Arabic text -> Hebrew option). */
 export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, disabled, result, onCantListen, hideSlowAudio }: ExerciseProps<'listen_select'>) {
@@ -25,10 +26,12 @@ export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, d
     <View style={styles.wrap}>
       <Prompt>מה שמעת?</Prompt>
       <View style={styles.audio}>
-        <AudioButton size="xl" strong muted={!enabled} playing={playing} onPress={() => play(exercise.prompt)} testID="audio" />
-        {hideSlowAudio ? null : (
-          <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.prompt, { slow: true })} testID="audio-slow" />
-        )}
+        <ListenControls
+          muted={!enabled}
+          playing={playing}
+          onPlay={() => play(exercise.prompt)}
+          onSlow={hideSlowAudio ? undefined : () => play(exercise.prompt, { slow: true })}
+        />
         {textShown ? <ArabicBlock text={promptText!} gender={gender} showTranslit={showTranslit} size="M" glossable bothForms /> : null}
         {!textShown && promptText && gloss?.takeHint && !disabled ? (
           <Pressable
@@ -53,7 +56,7 @@ export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, d
       <ChoiceList
         items={exercise.options.map((o, i) => ({
           key: String(i),
-          node: <GlossableHebrew text={o} variant="heBody" style={{ textAlign: 'auto' }} asPhrase />,
+          node: <GlossableHebrew text={o} variant="heBody" style={OPTION_HE} asPhrase />,
         }))}
         disabled={disabled}
         correctIndex={result ? exercise.answer : undefined}
@@ -70,7 +73,7 @@ export function ReadSelect({ exercise, gender, showTranslit, onAnswerChange, dis
       <Prompt>{readingDrill ? 'איך קוראים את זה?' : 'מה זה אומר?'}</Prompt>
       <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={showTranslit} size="XL" glossable bothForms />
       <ChoiceList
-        items={exercise.options.map((o, i) => ({ key: String(i), node: <GlossableHebrew text={o} variant="heBody" style={{ textAlign: 'auto' }} asPhrase /> }))}
+        items={exercise.options.map((o, i) => ({ key: String(i), node: <GlossableHebrew text={o} variant="heBody" style={OPTION_HE} asPhrase /> }))}
         disabled={disabled}
         correctIndex={result ? exercise.answer : undefined}
         onChange={(index) => onAnswerChange({ kind: 'choice', index })}
@@ -84,3 +87,6 @@ const styles = StyleSheet.create({
   audio: { alignItems: 'center', gap: space.s3 },
   hint: { paddingVertical: space.s2, paddingHorizontal: space.s3 },
 });
+
+/** The mockup's `.gopt` text: 14 pt bold, at the start edge. */
+const OPTION_HE = { textAlign: textAlignStart, fontFamily: fonts.fontUi[700], fontSize: mk(14), lineHeight: mk(20) } as const;

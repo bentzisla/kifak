@@ -4,13 +4,13 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { lexicon, useAppStore } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { AppText, mk, space, type, useKeyboardInput, useTheme } from '@/ui';
+import { AppText, fonts, mk, mockBg2, space, type, useKeyboardInput, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
 import { CantListenButton } from '../components/CantListenButton';
+import { ListenControls } from '../components/ListenControls';
 import { Prompt, PromptWithSentence } from '../components/Prompt';
-import { alignStart } from '../components/layout';
 import { lightHaptic } from '../haptics';
 import type { ExerciseProps } from '../types';
 
@@ -30,7 +30,7 @@ interface FieldProps {
 
 /** Text field + (optional) mode toggle producing `{kind:'typed', text, mode}`. Also the typed `say` line of a dialogue (ADR 0021). */
 export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, onSubmit, initial }: FieldProps) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   // With transliteration switched on in Settings every field starts in transliteration (Ben, 2026-11-03); otherwise
   // it starts in the mode the learner last switched to.
@@ -73,11 +73,12 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
           disabled={disabled}
           accessibilityRole="button"
           accessibilityLabel={`שיטת הקלדה: ${mode === 'ar' ? 'ערבית' : 'תעתיק'}. הקשה מחליפה`}
-          style={[styles.toggle, { alignSelf: alignStart, backgroundColor: c.bg, borderColor: c.border }]}
+          // The mockup's `.gmode`: a small grey track centred over the field, the current mode a white chip.
+          style={[styles.toggle, { backgroundColor: mockBg2(c, colorScheme) }]}
         >
-          {(['ar', 'translit'] as const).map((m) => (
-            <View key={m} testID={`mode-${m}`} style={[styles.half, mode === m && { backgroundColor: c.text }]}>
-              <AppText variant="heSmall" style={{ color: mode === m ? c.bg : c.textSecondary, fontFamily: mode === m ? 'Heebo_700Bold' : undefined }}>
+          {(['translit', 'ar'] as const).map((m) => (
+            <View key={m} testID={`mode-${m}`} style={[styles.half, mode === m && [styles.halfOn, { backgroundColor: c.bg }]]}>
+              <AppText variant="heSmall" style={{ color: mode === m ? c.text : c.textSecondary, fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(17) }}>
                 {m === 'ar' ? 'ערבית' : 'תעתיק'}
               </AppText>
             </View>
@@ -144,10 +145,12 @@ export function ListenType({ exercise, gender, onAnswerChange, disabled, onSubmi
     <View style={styles.wrap}>
       <Prompt>{'מה שמעת? {כתוב|כתבי}'}</Prompt>
       <View style={styles.audio}>
-        <AudioButton size="xl" strong muted={!enabled} playing={playing} onPress={() => play(exercise.audio)} testID="audio" />
-        {hideSlowAudio ? null : (
-          <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.audio, { slow: true })} testID="audio-slow" />
-        )}
+        <ListenControls
+          muted={!enabled}
+          playing={playing}
+          onPlay={() => play(exercise.audio)}
+          onSlow={hideSlowAudio ? undefined : () => play(exercise.audio, { slow: true })}
+        />
       </View>
       <TypingField allowModes={canTranslit(exercise, gender)} disabled={disabled} onAnswerChange={onAnswerChange} onSubmit={onSubmit} initial={previousTyped} />
       <CantListenButton onPress={onCantListen} disabled={disabled} />
@@ -176,10 +179,11 @@ const styles = StyleSheet.create({
   audio: { alignItems: 'center', gap: space.s3 },
   field: { gap: space.s4, alignSelf: 'stretch' },
   // The mode switch as two short ink pills (as in Settings), and the field as the mockup's white box with a hairline.
-  toggle: { flexDirection: 'row', gap: 2, padding: 3, borderRadius: 999, borderWidth: 1 },
-  half: { minHeight: 36, minWidth: 44, paddingHorizontal: 12, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  toggle: { flexDirection: 'row', alignSelf: 'center', padding: 3, borderRadius: mk(14) },
+  half: { minHeight: 32, paddingHorizontal: mk(14), paddingVertical: mk(4), borderRadius: mk(11), alignItems: 'center', justifyContent: 'center' },
+  halfOn: { shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
   // The mockup's `.typed`: an 18-pt-round box, a 1.5 line, 64 pt tall, the Arabic at 22.
-  input: { minHeight: mk(64), borderWidth: 1.5, borderRadius: mk(18), paddingHorizontal: mk(14), paddingVertical: mk(10), writingDirection: 'rtl', textAlign: 'auto' },
+  input: { minHeight: mk(52), borderWidth: 1.5, borderRadius: mk(16), paddingHorizontal: mk(14), paddingVertical: mk(10), writingDirection: 'rtl', textAlign: 'auto' },
   inputAr: { fontFamily: type.arM.fontFamily, fontSize: mk(22) },
-  inputHe: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize },
+  inputHe: { fontFamily: fonts.fontUi[700], fontSize: mk(16) },
 });

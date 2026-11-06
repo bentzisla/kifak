@@ -1,6 +1,6 @@
 import { introExample, resolveGender, type IntroExample } from '@app/core';
 import type { ArText, Gender } from '@app/content-schema';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { getLesson, lexicon, useAppStore } from '@/data';
@@ -8,7 +8,8 @@ import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
 import { AppText, Card, Icon, fonts, mk, space, type, useReduceMotion, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
-import { alignStart, rowFromRight } from '../components/layout';
+import { alignStart, rowFromRight, startEdge } from '../components/layout';
+import { GlossOnLongPress } from '../components/WordGloss';
 import { TipBody } from '../components/TipBody';
 import { exampleRowGloss, splitExamples } from '../introExamples';
 import type { ExerciseProps } from '../types';
@@ -171,30 +172,41 @@ function Headword({ ar, glossText, gender }: { ar: string; glossText?: ArText; g
   }, [ar, grow, reduceMotion]);
   const size = Math.min(headSize(ar) * scale, 104);
   const line = Math.round(size * 1.35);
+  // The bar is drawn from the word's measured box (a chunk renders through ArabicBlock at its own size), so it sits under
+  // the lower half of the letters on every platform (learner reports 2026-11-06: it started mid-word and ran off the screen).
+  const [box, setBox] = useState<{ w: number; h: number } | undefined>();
+  const h = box?.h ?? line;
   return (
     <View style={styles.hl}>
-      <Animated.View
-        testID="intro-highlight"
-        style={[
-          styles.hlBar,
-          {
-            top: line * 0.5,
-            bottom: line * 0.08,
-            backgroundColor: c.mark,
-            width: grow.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }),
-          },
-        ]}
-      />
-      {glossText ? (
-        <ArabicBlock text={glossText} gender={gender} showTranslit={false} size="XL" glossable color="text" />
-      ) : (
-        <Text
-          accessibilityLanguage="ar"
-          style={{ fontFamily: fonts.fontAr[700], fontSize: size, lineHeight: line, color: c.text, writingDirection: 'rtl', textAlign: 'center' }}
-        >
-          {ar}
-        </Text>
-      )}
+      <View onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })} style={styles.hlWord}>
+        <Animated.View
+          testID="intro-highlight"
+          pointerEvents="none"
+          style={[
+            styles.hlBar,
+            {
+              [startEdge]: -mk(6),
+              top: h * 0.5,
+              bottom: h * 0.1,
+              backgroundColor: c.mark,
+              width: grow.interpolate({ inputRange: [0, 1], outputRange: [0, (box?.w ?? 0) + mk(12)] }),
+            },
+          ]}
+        />
+        {glossText ? (
+          // Ink like the single word, no underline: a long press still opens a word's meaning.
+          <GlossOnLongPress>
+            <ArabicBlock text={glossText} gender={gender} showTranslit={false} size="XL" glossable color={c.text} />
+          </GlossOnLongPress>
+        ) : (
+          <Text
+            accessibilityLanguage="ar"
+            style={{ fontFamily: fonts.fontAr[700], fontSize: size, lineHeight: line, color: c.text, writingDirection: 'rtl', textAlign: 'center' }}
+          >
+            {ar}
+          </Text>
+        )}
+      </View>
     </View>
   );
 }
@@ -304,8 +316,9 @@ const styles = StyleSheet.create({
   word: { alignItems: 'center', alignSelf: 'stretch', marginTop: mk(6) },
   headword: { alignSelf: 'center', paddingHorizontal: space.s2 },
   hl: { alignSelf: 'center', paddingHorizontal: mk(12), maxWidth: '100%' },
+  hlWord: { alignSelf: 'center', maxWidth: '100%' },
   // The mockup's `.hl::before`: on the lower half of the line, anchored right (it grows the way Arabic is written).
-  hlBar: { position: 'absolute', right: 0, borderTopLeftRadius: 8, borderTopRightRadius: 18, borderBottomRightRadius: 10, borderBottomLeftRadius: 16 },
+  hlBar: { position: 'absolute', borderTopLeftRadius: 8, borderTopRightRadius: 18, borderBottomRightRadius: 10, borderBottomLeftRadius: 16 },
   t1: { fontFamily: fonts.fontUi[700], fontSize: mk(20), lineHeight: mk(28), marginTop: mk(-4), textAlign: 'center', writingDirection: 'rtl' },
   t2: { fontFamily: fonts.fontUi[400], fontSize: mk(15), lineHeight: mk(21), textAlign: 'center', writingDirection: 'rtl' },
   examples: { alignSelf: 'stretch' },

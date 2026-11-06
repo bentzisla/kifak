@@ -83,7 +83,8 @@ export function BarHost({ wrap, only, extraLinks }: { wrap?: (content: ReactNode
         <View key={s.id}>{s.node}</View>
       ))}
       {showLinks ? (
-        <View style={styles.links}>
+        // Two quiet actions sit at the two ends of the line, as the mockup's `.gtwo`; one stays centred.
+        <View style={[styles.links, links.length + (extraLinks && only !== 'main' ? 1 : 0) > 1 && styles.linksSpread]}>
           {extraLinks}
           {links.map((s) => (
             <View key={s.id}>{s.node}</View>
@@ -157,6 +158,7 @@ export function BarSlotLink(props: { label: string; onPress: () => void; testID:
 
 const styles = StyleSheet.create({
   links: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: space.s6 },
+  linksSpread: { justifyContent: 'space-between' },
   link: { minHeight: 44, justifyContent: 'center', alignItems: 'center', paddingHorizontal: space.s3 },
 });
 

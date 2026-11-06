@@ -4,19 +4,15 @@ import { Pressable, TextInput, View } from 'react-native';
 
 import { heG } from '@app/core';
 import { course, getUnit, useAppStore } from '@/data';
-import { AccentProvider, AppText, ArchFrame, Card, Icon, ListRow, Screen, StatRow, accentForUnit, useTheme } from '@/ui';
+import { AccentProvider, AppText, ArchFrame, Icon, Screen, accentForUnit, useTheme } from '@/ui';
 import { endEdge } from '@/features/lesson/components/layout';
 import { unitIdOf, useContinueAction } from '@/features/learn/ContinuePath';
 
-import { AccountCard } from '@/features/account/AccountCard';
-import { LevelCard } from '@/features/learn/LevelCard';
 
-import { KnowledgeCard } from './KnowledgeCard';
-import { LearningReportCard } from './LearningReportCard';
 import { PracticeCalendar } from './PracticeCalendar';
-import { ProgressSummary } from './ProgressSummary';
+import { DisclosureRow, Divider, Group } from './parts';
 import { useProfileMeasures } from './useProfileMeasures';
-import { VoiceCard } from './VoiceCard';
+import { voiceStore } from '@/data/voice';
 
 /*
  * Profile (R6 of docs/plans/2026-10-ui-redesign.md): the learner, their language measures and their numbers. Settings,
@@ -117,6 +113,7 @@ function sinceOf(xpHistory: Readonly<Record<string, number>>): string | undefine
 /** The mockup's level line: the part of the course being learned ("A1 · השיחה הראשונה"), its share done, as a bar. */
 function LevelBar() {
   const { theme } = useTheme();
+  const router = useRouter();
   const unitId = unitIdOf(useContinueAction()) ?? 'u01';
   const done = useAppStore((s) => s.lessonProgress);
   const section = course.course.sections.find((sec) => sec.units.some((u) => u.id === unitId));
@@ -130,13 +127,19 @@ function LevelBar() {
   const name = level ? `${level} · ${section.titleHe}` : section.titleHe;
   return (
     <AccentProvider accent={accentForUnit(unitId)}>
-      <View testID="profile-level" style={{ gap: theme.space.s2 }} accessible accessibilityLabel={`${name}, ${Math.round(ratio * 100)}%`}>
+      <Pressable
+        testID="profile-level"
+        onPress={() => router.push('/level' as never)}
+        style={({ pressed }) => ({ gap: theme.space.s2, opacity: pressed ? 0.7 : 1 })}
+        accessibilityRole="button"
+        accessibilityLabel={`${name}, ${Math.round(ratio * 100)}%. מפת הרמות`}
+      >
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <AppText variant="heSmall" style={{ fontFamily: 'Heebo_800ExtraBold' }}>{name}</AppText>
           <AppText variant="heSmall" style={{ fontFamily: 'Heebo_800ExtraBold', fontVariant: ['tabular-nums'] }}>{`${Math.round(ratio * 100)}%`}</AppText>
         </View>
         <LevelTrack ratio={ratio} />
-      </View>
+      </Pressable>
     </AccentProvider>
   );
 }
@@ -193,8 +196,7 @@ function Kpis() {
 export function ProfileScreen() {
   const { theme } = useTheme();
   const router = useRouter();
-  const longest = useAppStore((s) => s.streak.longest);
-  const totalXp = useAppStore((s) => s.totalXp);
+  const voiceOn = useAppStore((s) => s.prefs.micOn) && voiceStore.available();
   const measures = useProfileMeasures();
   const continueAction = useContinueAction();
   const openSettings = () => router.push('/settings');
@@ -210,32 +212,19 @@ export function ProfileScreen() {
           <PracticeCalendar data={measures} />
         </AccentProvider>
 
-        {/* Language measures first (ADR 0016 §3): the weekly report, then what the learner knows and can do. */}
-        <LearningReportCard />
-
-        <KnowledgeCard data={measures} />
-
-        <AccountCard />
-
-        {/* Today: streak, today's XP and the goal, once (vibe-coded audit, finding 5). */}
-        <ProgressSummary />
-
-        <Card variant="outlined" style={{ gap: 0 }} testID="profile-stats">
-          <StatRow
-            stats={[
-              { value: String(totalXp), label: 'סה״כ XP', icon: 'star', color: 'xpText' },
-              { value: String(longest), label: 'שיא רצף', icon: 'trophy', color: 'streakText' },
-            ]}
-          />
-        </Card>
-
-        <VoiceCard />
-
-        <LevelCard testID="profile-level-map" />
-
-        <Card style={{ paddingHorizontal: 0, paddingVertical: 0, overflow: 'hidden' }}>
-          <ListRow testID="profile-settings-row" icon="settings" title="הגדרות" onPress={openSettings} />
-        </Card>
+        {/* The mockup's Me: the weekly report and "my voice" as rows that open their screens; the account sits at the top of
+            the settings. */}
+        <Group>
+          <DisclosureRow testID="profile-week-row" title="השבוע שלך" note="הדוח השבועי ומה {אתה יודע|את יודעת}" onPress={() => router.push('/week' as never)} />
+          {voiceOn ? (
+            <>
+              <Divider />
+              <DisclosureRow testID="profile-voice-row" title="הקול שלי" note="ההקלטות שלך לפי יחידה" onPress={() => router.push('/voice' as never)} />
+            </>
+          ) : null}
+          <Divider />
+          <DisclosureRow testID="profile-settings-row" title="הגדרות" onPress={openSettings} />
+        </Group>
       </View>
     </Screen>
   );

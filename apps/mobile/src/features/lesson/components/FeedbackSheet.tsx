@@ -332,6 +332,16 @@ function AlmostDiff({
         : fallback}
     </Text>
   );
+  // The mockup's sheet: with a word diff, "almost" is the same suggested edit as a wrong answer (learner report 2026-11-06,
+  // u29.l2: the two labelled cards did not look like the design).
+  if (words && typeof correct !== 'string') {
+    return (
+      <>
+        <TypedAttempt typed={typed} diff={diff} words={words} correct={correct} />
+        {tr ? <AppText variant="trM" color="textSecondary" style={{ textAlign: 'auto' }}>{tr}</AppText> : null}
+      </>
+    );
+  }
   return (
     <>
       <LabelCard label="מה שכתבת" tone="bad">
@@ -377,6 +387,30 @@ function WordLine({ words, side, bg, fg, accent }: { words: WordDiff[]; side: 't
     return side === 'typed' ? [{ text: w.typed, mark: 'marked' }] : [];
   });
   const arabic = shown.some((w) => isArabicAnswer(w.text));
+  if (side === 'edit') {
+    // Each word its own box in a wrapping row: a nested Text's background on Android fills the whole (tall) line box, which
+    // drew the inserted word as a big green block (learner report 2026-11-06, "the wrong page is a mess").
+    const face = arabic ? styles.arL : styles.heL;
+    return (
+      <View testID="feedback-typed" style={styles.editRow} accessibilityLabel={shown.map((w) => w.text).join(' ')}>
+        {shown.map((w, i) =>
+          w.mark === 'inserted' ? (
+            <View key={i} testID="diff-inserted" style={[styles.inserted, { backgroundColor: colorScheme === 'dark' ? 'rgba(76,200,140,0.18)' : 'rgba(19,128,79,0.18)' }]}>
+              <Text style={[face, styles.editWord, { color: c.success, fontFamily: arabic ? fonts.fontAr[700] : fonts.fontUi[700] }]}>{w.text}</Text>
+            </View>
+          ) : (
+            <Text
+              key={i}
+              testID={w.mark === 'struck' ? 'diff-struck' : undefined}
+              style={[face, styles.editWord, { color: w.mark === 'struck' ? c.error : c.text }, w.mark === 'struck' ? { textDecorationLine: 'line-through', textDecorationColor: c.error } : null]}
+            >
+              {w.text}
+            </Text>
+          ),
+        )}
+      </View>
+    );
+  }
   const markStyle = (m: NonNullable<Shown['mark']>) =>
     m === 'struck'
       ? { color: c.error, textDecorationLine: 'line-through' as const, textDecorationStyle: 'solid' as const, textDecorationColor: c.error }
@@ -514,6 +548,10 @@ const styles = StyleSheet.create({
   arL: { fontFamily: type.arM.fontFamily, fontSize: mk(24), lineHeight: mk(24 * 1.9), writingDirection: 'rtl', textAlign: 'auto' },
   heL: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize + 4, lineHeight: type.heBody.lineHeight + 6, writingDirection: 'rtl', textAlign: 'auto' },
   answerRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', gap: space.s3 },
+  // The mockup's `.diff`: words a space apart, the inserted one on a soft green chip (radius 8, 0 6 padding).
+  editRow: { flexDirection: rowFromRight, flexWrap: 'wrap', alignItems: 'center', columnGap: mk(6), rowGap: mk(4) },
+  editWord: { lineHeight: Math.round(mk(24) * 1.5) },
+  inserted: { borderRadius: 8, paddingHorizontal: mk(6) },
   answerText: { flex: 1, minWidth: 0, alignItems: alignStart },
   ar: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize, lineHeight: type.arM.lineHeight, writingDirection: 'rtl', textAlign: 'auto' },
   he: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize, lineHeight: type.heBody.lineHeight, writingDirection: 'rtl', textAlign: 'auto' },

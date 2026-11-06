@@ -143,9 +143,10 @@ async function main() {
   const toProfile = async (d) => { await closeWhatsNew(d); await d.h.click('tab-profile'); await d.h.pause(800); };
   async function toAccount(d) {
     if (await d.h.visible('account-sync')) return;
+    // The account sits at the top of the settings since the 2026-11 redesign.
     await toProfile(d);
-    await d.page.locator(sel('account-card-entry')).first().scrollIntoViewIfNeeded();
-    await d.h.click('account-card-entry');
+    await d.h.click('profile-settings'); await d.h.pause(800);
+    await d.h.click('settings-account');
     await d.page.locator(sel('account-sync')).first().waitFor({ timeout: 15000 });
   }
   const leaveAccount = async (d) => { if (await d.h.visible('account-back')) await d.h.click('account-back'); };

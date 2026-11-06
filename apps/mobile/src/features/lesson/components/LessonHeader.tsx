@@ -29,11 +29,6 @@ export function LessonHeader({
       <Pressable testID="close" accessibilityRole="button" accessibilityLabel="יציאה מהשיעור" onPress={onClose} style={styles.close}>
         <Icon name="close" size={26} color="textSecondary" />
       </Pressable>
-      {onExplanation ? (
-        <Pressable testID="last-explanation" accessibilityRole="button" accessibilityLabel="ההסבר האחרון" onPress={onExplanation} style={styles.close}>
-          <Icon name="lightbulb" size={26} color="textSecondary" />
-        </Pressable>
-      ) : null}
       <View
         style={styles.bar}
         accessibilityRole="progressbar"
@@ -41,6 +36,12 @@ export function LessonHeader({
       >
         {total >= MIN_SEGMENTS && total <= MAX_SEGMENTS ? <SegmentedProgress ratio={ratio} segments={total} /> : <ProgressBar ratio={ratio} variant="lesson" />}
       </View>
+      {/* The mockup's `.lh`: the close mark, the segments, and the lightbulb at the far end. */}
+      {onExplanation ? (
+        <Pressable testID="last-explanation" accessibilityRole="button" accessibilityLabel="ההסבר האחרון" onPress={onExplanation} style={styles.close}>
+          <Icon name="lightbulb" size={26} color="textSecondary" />
+        </Pressable>
+      ) : null}
     </View>
   );
 }

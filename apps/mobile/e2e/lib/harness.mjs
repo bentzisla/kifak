@@ -308,7 +308,7 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
     await p.getByTestId('name-input').fill(name); await click('onb-next');
     await click('gender-' + G); await click('onb-next');
     await click('reading-good'); await click('onb-next');
-    await click('goal-10'); await click('onb-next'); await click('onb-skip-reminder'); await pause(1500);
+    await click('goal-10'); await click('onb-skip-reminder'); await pause(1500);
   }
 
   /** Moves through a path lesson's end cards (LessonStories) to the last one, where "סיום" (`complete-continue`) is. */

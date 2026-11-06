@@ -67,7 +67,7 @@ await p.goto(base); await pause(2500);
 await shot('onb-1'); await p.getByTestId('name-input').fill('בן'); await click('onb-next');
 await click('gender-' + G); await shot('onb-2'); await click('onb-next');
 await click('reading-good'); await click('onb-next');
-await click('goal-10'); await shot('onb-3'); await click('onb-next'); await shot('onb-4'); await click('onb-skip-reminder'); await pause(1500);
+await click('goal-10'); await shot('onb-4'); await click('onb-skip-reminder'); await pause(1500);
 let stepNo = 0;
 async function playLesson(lesson) {
   for (const [ei, ex] of lesson.exercises.entries()) {

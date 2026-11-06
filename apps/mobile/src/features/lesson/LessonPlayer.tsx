@@ -575,6 +575,8 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish }: Props) {
           ref={scroll}
           style={styles.flex}
           contentContainerStyle={styles.body}
+          // No scroll bar beside the exercise (a learner report saw a grey bar at the screen's edge; the mockup has none).
+          showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           onContentSizeChange={onContentSizeChange}
           onScroll={onScroll}

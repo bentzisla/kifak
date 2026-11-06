@@ -202,6 +202,10 @@ console.log(`Continue -> ${url.replace(base, '/')}`);
 
 // ==== the unit-test route (smoke) ======================================================================================
 await p.goto(base + `unit-test/${nextUnit.id}`); await pause(2500);
+// The intro first (the mockup's "מבחן יחידה"), then the test.
+await p.locator(sel('unit-test-start')).first().waitFor({ timeout: 8000 })
+  .catch(async () => { await shot('unit-test-intro-missing'); fail('/unit-test did not open on its intro'); });
+await click('unit-test-start'); await pause(1500);
 await p.locator(['continue', 'option-0', 'pair-ar-0', 'self-ok', 'show-answer', 'typing-input', 'tile-0'].map(sel).join(', ')).first().waitFor({ timeout: 12000 })
   .catch(async () => { await shot('unit-test-missing'); fail(`/unit-test/${nextUnit.id} did not show a test`); });
 if (await visible('warmup-chip')) fail('the unit test opened with a warm-up');

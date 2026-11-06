@@ -1,12 +1,13 @@
 import { letterForms, letterOfCardTitle } from '@app/core';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { AppText, Card, Icon, space, useTheme } from '@/ui';
+import { AppText, space, useTheme } from '@/ui';
 
 import { CardFeedbackButtons } from '../components/CardFeedback';
 import { ExampleRows } from '../components/ExampleRows';
 import { rowFromRight } from '../components/layout';
-import { markArabic, RLM, TipBody } from '../components/TipBody';
+import { TipBody } from '../components/TipBody';
+import { TipBox } from '../components/TipBox';
 import type { ExerciseProps } from '../types';
 
 /**
@@ -18,20 +19,11 @@ export function TipCard({ exercise, gender, cardRef, readingDrill }: ExercisePro
   const letter = readingDrill ? letterOfCardTitle(exercise.titleHe) : undefined;
   return (
     <ScrollView contentContainerStyle={styles.wrap} testID="tip-card">
-      <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto' }}>
-        {letter ? 'אות חדשה' : 'רגע של הבנה · אפשר לדלג'}
-      </AppText>
       {letter ? <LetterShapes letter={letter} /> : null}
-      <Card variant="tip" style={styles.card}>
-        <View style={styles.titleRow}>
-          {letter ? null : <Icon name="lightbulb" size={26} color="primary" />}
-          <AppText variant="heH2" style={{ flex: 1, textAlign: 'auto' }}>
-            {RLM + markArabic(exercise.titleHe)}
-          </AppText>
-        </View>
-        <TipBody text={exercise.bodyHe} relaxed />
-      </Card>
-      <ExampleRows examples={(exercise.examples ?? [])} gender={gender} />
+      <TipBox tag={letter ? 'אות חדשה' : 'כדאי לדעת'} title={exercise.titleHe}>
+        <TipBody text={exercise.bodyHe} color="textSecondary" />
+        <ExampleRows examples={exercise.examples ?? []} gender={gender} />
+      </TipBox>
       {cardRef ? <CardFeedbackButtons cardRef={cardRef} /> : null}
     </ScrollView>
   );
@@ -64,8 +56,6 @@ function LetterShapes({ letter }: { letter: string }) {
 
 const styles = StyleSheet.create({
   wrap: { gap: space.s4 },
-  card: { gap: space.s4 },
-  titleRow: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3 },
   letterWrap: { alignItems: 'center', gap: space.s3 },
   bigLetter: { fontSize: 110, lineHeight: 190, textAlign: 'center' },
   forms: { flexDirection: rowFromRight, justifyContent: 'center', gap: space.s2, flexWrap: 'wrap' },

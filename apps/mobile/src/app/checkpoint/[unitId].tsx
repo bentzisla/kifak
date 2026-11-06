@@ -7,7 +7,8 @@ import { gateBeforeStep, getUnit, useAppStore, type SessionOutcome } from '@/dat
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
 import { rubricWithoutArabic } from '@/features/checkpoint/rubric';
 import { recordAndHandOff } from '@/features/lesson/result';
-import { AppText, Button, Card, Screen, useTheme } from '@/ui';
+import { SessionIntro } from '@/features/lesson/components/SessionIntro';
+import { AppText, Button, Screen, fonts, useTheme } from '@/ui';
 
 /**
  * `/checkpoint/<unitId>`: intro (prompt + rubric), then the unit's speaking challenge as a synthetic dialogue lesson.
@@ -77,38 +78,41 @@ export default function CheckpointRoute() {
   if (started) return <LessonPlayer key={lesson.id} lesson={lesson} stepIndex={stepIndex} onFinish={onFinish} />;
 
   return (
-    <Screen scroll>
-      <View style={{ gap: theme.space.s5 }}>
-        <AppText variant="heH1" testID="checkpoint-title">{`נקודת ביקורת: ${unit.titleHe}`}</AppText>
-        {testOut ? (
-          <AppText variant="heBody" color="textSecondary" testID="checkpoint-testout-note">
-            {'{אם תעבור|אם תעברי}, השיעורים שנשארו ביחידה יסומנו כהושלמו.'}
+    <SessionIntro
+      title={`נקודת ביקורת: ${unit.titleHe}`}
+      titleTestID="checkpoint-title"
+      childrenAfterStats
+      unitId={unit.id}
+      hero
+      stats={[
+        { value: String(unit.checkpoint.rubricHe.length), label: 'משפטים' },
+        { value: 'בלי', label: 'רמזים' },
+      ]}
+      startLabel="התחלה"
+      startTestID="checkpoint-start"
+      onStart={() => setStarted(true)}
+    >
+      {testOut ? (
+        <AppText variant="heBody" color="textSecondary" testID="checkpoint-testout-note">
+          {'{אם תעבור|אם תעברי}, השיעורים שנשארו ביחידה יסומנו כהושלמו.'}
+        </AppText>
+      ) : null}
+      <AppText variant="heBody" testID="checkpoint-prompt" style={{ fontFamily: fonts.fontUi[700] }}>
+        {unit.checkpoint.promptHe}
+      </AppText>
+      {/* Plain rows with hairlines: a typed "☐" looked like a box to tick (vibe-coded audit, finding 13). */}
+      <View testID="checkpoint-rubric">
+        <AppText variant="heSmall" color="textSecondary" style={{ marginBottom: theme.space.s1 }}>{'מה {תצטרך|תצטרכי} להגיד, מהזיכרון'}</AppText>
+        {unit.checkpoint.rubricHe.map((r, i) => (
+          <AppText
+            key={i}
+            variant="heBody"
+            style={{ paddingVertical: theme.space.s3, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: theme.colors.border }}
+          >
+            {rubricWithoutArabic(r)}
           </AppText>
-        ) : null}
-        <Card variant="soft" style={{ gap: theme.space.s2 }}>
-          <AppText variant="heBody" testID="checkpoint-prompt">{unit.checkpoint.promptHe}</AppText>
-        </Card>
-        {/* Plain rows with hairlines: a typed "☐" looked like a box to tick (vibe-coded audit, finding 13). */}
-        <View testID="checkpoint-rubric">
-          <AppText variant="heH3" style={{ marginBottom: theme.space.s2 }}>{'מה {תצטרך|תצטרכי} להגיד, מהזיכרון'}</AppText>
-          {unit.checkpoint.rubricHe.map((r, i) => (
-            <AppText
-              key={i}
-              variant="heBody"
-              style={{ paddingVertical: theme.space.s3, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: theme.colors.border }}
-            >
-              {rubricWithoutArabic(r)}
-            </AppText>
-          ))}
-        </View>
-        <Button testID="checkpoint-start" title="התחלה" onPress={() => setStarted(true)} fullWidth />
-        <Button
-          title="אחורה"
-          variant="secondary"
-          onPress={() => (router.canGoBack() ? router.back() : router.replace('/learn'))}
-          fullWidth
-        />
+        ))}
       </View>
-    </Screen>
+    </SessionIntro>
   );
 }

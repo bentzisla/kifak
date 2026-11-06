@@ -1,11 +1,13 @@
 import { heG } from "@app/core";
+import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Platform, ScrollView, TextInput, View } from "react-native";
+import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 
 import { appVersion, defaultPrefs, useAppStore, type UserPrefs } from "@/data";
-import { AppText, Button, Screen, useTheme } from "@/ui";
-import { CharacterArt } from "@/features/characters/CharacterArt";
+import { AppText, Button, Icon, Screen, fonts, mk, mockBg2, useTheme } from "@/ui";
+import { characterImages } from "@/features/characters/art";
+import { DisclosureRow, Divider, Group, SwitchRow } from "@/features/profile/parts";
 import { scheduleDailyReminder } from "@/features/reminder/reminder";
 import { REMINDER_TIMES, reminderPrefsAfterAsk } from "@/features/reminder/reminderLogic";
 
@@ -19,25 +21,20 @@ import { Choice } from "./Choice";
 type Reading = "none" | "some" | "good";
 const FIRST_LESSON_ID: Record<Reading, string> = { none: "r01.l1", some: "r01.l1", good: "u01.l1" };
 const READING: { id: Reading; title: string; subtitle: string }[] = [
-  { id: "none", title: "עוד לא {קורא|קוראת}", subtitle: "נתחיל מהאותיות, בערך שעתיים, בעזרת הדמיון לעברית" },
-  { id: "some", title: "{קורא|קוראת} קצת", subtitle: "נתחיל מהאותיות, ואפשר לדלג קדימה בכל שיעור" },
-  { id: "good", title: "{קורא|קוראת} טוב", subtitle: "נתחיל ישר מהמשפטים. האותיות יחכו בתרגול" },
+  { id: "none", title: "עוד לא {קורא|קוראת}", subtitle: "נתחיל מהאותיות, כ-2 שעות" },
+  { id: "some", title: "{קורא|קוראת} קצת", subtitle: "מבחן קריאה קצר יגיד מאיפה להתחיל" },
+  { id: "good", title: "{קורא|קוראת} טוב", subtitle: "ישר ליחידה 1" },
 ];
-const GOALS: { minutes: UserPrefs["dailyGoalMinutes"]; label: string }[] = [
-  { minutes: 5, label: "קליל" },
-  { minutes: 10, label: "רגיל" },
-  { minutes: 15, label: "רציני" },
-  { minutes: 20, label: "אינטנסיבי" },
-];
-const STEP_COUNT = 5;
-const TIME_NOTES: Record<string, string> = {
-  "08:00": "בוקר",
-  "13:00": "צהריים",
-  "18:00": "אחר הצהריים",
-  "20:00": "ערב",
-  "22:00": "לילה",
-};
+const GOALS: UserPrefs["dailyGoalMinutes"][] = [5, 10, 15, 20];
+/** The mockup's four steps: name, address, reading, then the daily goal with the reminder. */
+const STEP_COUNT = 4;
 
+/**
+ * Onboarding as the 2026-11 mockup draws it ("פתיחה 1–4"): segments at the top, one question per screen in heavy type,
+ * the ink button at the bottom. Samira greets the learner in a warm card; the address is chosen on two cards that show
+ * the difference ("شو بدّك؟" / "شو بدِّك؟"); the reading level under a large word; the goal as four tiles with the daily
+ * reminder in a settings box under them.
+ */
 export default function OnboardingScreen() {
   const router = useRouter();
   const { theme } = useTheme();
@@ -48,13 +45,15 @@ export default function OnboardingScreen() {
   const [gender, setGender] = useState<"m" | "f" | null>(null);
   const [reading, setReading] = useState<Reading | null>(null);
   const [goal, setGoal] = useState<UserPrefs["dailyGoalMinutes"]>(10);
+  const [remind, setRemind] = useState(true);
+  const [timesOpen, setTimesOpen] = useState(false);
   const [reminderTime, setReminderTime] = useState(defaultPrefs.reminderTime);
+  const [whichOpen, setWhichOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
   const canNext = step === 1 ? gender !== null : step === 2 ? reading !== null : true;
   const last = step === STEP_COUNT - 1;
-  // The reminder step comes after the gender step, so the learner's gender is known.
   const g = (text: string) => heG(text, gender ?? "m");
 
   const finish = async (withReminder: boolean) => {
@@ -97,203 +96,227 @@ export default function OnboardingScreen() {
     }
   };
 
-  const next = () => (last ? void finish(true) : setStep((s) => s + 1));
+  const next = () => (last ? void finish(remind) : setStep((s) => s + 1));
+  const c = theme.colors;
 
   return (
     <Screen>
+      <View style={styles.top}>
+        {step > 0 ? (
+          <Pressable testID="onb-back" accessibilityRole="button" accessibilityLabel="אחורה" hitSlop={10} onPress={() => setStep((s) => s - 1)} style={styles.back}>
+            <Icon name="back" size={22} color="textSecondary" />
+          </Pressable>
+        ) : null}
+        <StepSegments step={step} count={STEP_COUNT} />
+      </View>
       <ScrollView
         style={{ flex: 1 }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{
-          flexGrow: 1,
-          gap: theme.space.s5,
-          paddingTop: theme.space.s7,
-          paddingBottom: theme.space.s5,
-        }}
+        contentContainerStyle={{ flexGrow: 1, gap: mk(14), paddingTop: mk(12), paddingBottom: theme.space.s5 }}
       >
-        <StepDots step={step} count={STEP_COUNT} />
-
         {step === 0 && (
-          <View style={{ gap: theme.space.s4 }}>
-            {/* Samira, the guide, welcomes the learner in a stone arch (R9). */}
-            <View style={{ alignItems: "center", paddingVertical: theme.space.s2 }}>
-              <CharacterArt id="samira" width={120} initial="ס" testID="onb-arch" />
-            </View>
-            <AppText variant="heH1">יאללה, בואו נדבר ערבית</AppText>
-            <AppText color="textSecondary">
-              ערבית מדוברת, כמו שמדברים בגליל ובעיר. כמה שאלות קצרות ואנחנו כבר
-              בשיעור הראשון. בלי הרשמה.
-            </AppText>
-            <AppText variant="heBodyStrong">איך קוראים לך? (לא חובה)</AppText>
+          <View style={{ gap: mk(14) }}>
+            <SamiraCard />
+            <Text style={[styles.h, { color: c.text, textAlign: "center" }]} accessibilityRole="header">
+              {"אהלן! אני סמירה.\nאיך קוראים לך?"}
+            </Text>
             <TextInput
               testID="name-input"
               value={name}
               onChangeText={setName}
-              placeholder="השם שלך"
-              placeholderTextColor={theme.colors.textTertiary}
+              placeholder="השם שלך (לא חובה)"
+              placeholderTextColor={c.textTertiary}
               autoCorrect={false}
               maxLength={30}
               textAlign="right"
-              style={{
-                minHeight: 56,
-                borderRadius: theme.radius.lg,
-                borderWidth: 1,
-                borderColor: theme.colors.border,
-                backgroundColor: theme.colors.surface,
-                color: theme.colors.text,
-                paddingHorizontal: theme.space.s5,
-                fontFamily: "Heebo_400Regular",
-                fontSize: 17,
-                writingDirection: "rtl",
-              }}
+              style={[styles.field, { borderColor: c.border, backgroundColor: c.bg, color: c.text }]}
             />
+            <Pressable testID="onb-which" accessibilityRole="button" accessibilityState={{ expanded: whichOpen }} onPress={() => setWhichOpen((v) => !v)} hitSlop={8}>
+              <Text style={[styles.link, { color: c.primary }]}>איזו ערבית לומדים כאן?</Text>
+            </Pressable>
+            {whichOpen ? (
+              <AppText variant="heSmall" color="textSecondary" style={{ textAlign: "center" }} testID="onb-which-text">
+                ערבית מדוברת, כמו שמדברים בגליל ובעיר. כמה שאלות קצרות ואנחנו כבר בשיעור הראשון. בלי הרשמה.
+              </AppText>
+            ) : null}
           </View>
         )}
 
         {step === 1 && (
-          <View style={{ gap: theme.space.s4 }}>
-            <AppText variant="heH1">איך לפנות אליך?</AppText>
-            <AppText color="textSecondary">
-              בערבית פונים אחרת לגברים ולנשים (כמו "כיפַּכּ" לגבר ו"כיפִּכּ"
-              לאישה). נתאים לך את הדוגמאות והתשובות.
-            </AppText>
-            <Choice
-              testID="gender-m"
-              title="בלשון זכר"
-              subtitle="פונים אליי כאל גבר"
-              selected={gender === "m"}
-              onPress={() => setGender("m")}
-            />
-            <Choice
-              testID="gender-f"
-              title="בלשון נקבה"
-              subtitle="פונים אליי כאל אישה"
-              selected={gender === "f"}
-              onPress={() => setGender("f")}
-            />
+          <View style={{ gap: mk(12) }}>
+            <Text style={[styles.h, { color: c.text }]} accessibilityRole="header">
+              איך לפנות אליך?
+            </Text>
+            <Text style={[styles.sub, { color: c.textSecondary }]}>בערבית פונים אחרת לגבר ולאישה. ככה זה יישמע:</Text>
+            <View style={{ flexDirection: "row", gap: mk(8) }}>
+              <AddressCard testID="gender-m" title="אליי בזכר" ar="شو بدّك؟" tr="שוּ בִּדַּכּ?" selected={gender === "m"} onPress={() => setGender("m")} />
+              <AddressCard testID="gender-f" title="אליי בנקבה" ar="شو بدِّك؟" tr="שוּ בִּדִּכּ?" selected={gender === "f"} onPress={() => setGender("f")} />
+            </View>
           </View>
         )}
 
         {step === 2 && (
-          <View style={{ gap: theme.space.s4 }}>
-            <AppText variant="heH1">{g("כמה ערבית {אתה קורא|את קוראת}?")}</AppText>
-            <AppText color="textSecondary">
-              באותיות ערביות. בעזרת הדמיון לעברית לומדים לקרוא בערך בשעתיים. אפשר לשנות אחר כך בהגדרות.
-            </AppText>
+          <View style={{ gap: mk(12) }}>
+            <Text style={[styles.h, { color: c.text }]} accessibilityRole="header">
+              {g("מה {אתה קורא|את קוראת} כאן?")}
+            </Text>
+            <Text style={[styles.word, { color: c.text }]} accessibilityLabel="בֵּית">
+              بيت
+            </Text>
             {READING.map((o) => (
-              <Choice
-                key={o.id}
-                testID={`reading-${o.id}`}
-                title={g(o.title)}
-                subtitle={o.subtitle}
-                selected={reading === o.id}
-                onPress={() => setReading(o.id)}
-              />
+              <Choice key={o.id} testID={`reading-${o.id}`} title={g(o.title)} subtitle={o.subtitle} selected={reading === o.id} onPress={() => setReading(o.id)} />
             ))}
           </View>
         )}
 
         {step === 3 && (
-          <View style={{ gap: theme.space.s4 }}>
-            <AppText variant="heH1">כמה זמן ביום?</AppText>
-            <AppText color="textSecondary">
-              יעד קטן שמצליחים לעמוד בו עדיף על יעד גדול. אפשר לשנות אחר כך.
-            </AppText>
-            {GOALS.map((o) => (
-              <Choice
-                key={o.minutes}
-                testID={`goal-${o.minutes}`}
-                title={`${o.minutes} דקות ביום`}
-                subtitle={o.label}
-                selected={goal === o.minutes}
-                onPress={() => setGoal(o.minutes)}
-              />
-            ))}
+          <View style={{ gap: mk(12) }}>
+            <Text style={[styles.h, { color: c.text }]} accessibilityRole="header">
+              כמה זמן ביום?
+            </Text>
+            <View style={{ flexDirection: "row-reverse", gap: mk(8) }} accessibilityRole="radiogroup">
+              {GOALS.map((m) => {
+                const on = goal === m;
+                return (
+                  <Pressable
+                    key={m}
+                    testID={`goal-${m}`}
+                    accessibilityRole="radio"
+                    accessibilityLabel={`${m} דקות ביום`}
+                    accessibilityState={{ selected: on, checked: on }}
+                    {...({ "aria-checked": on } as object)}
+                    onPress={() => setGoal(m)}
+                    style={({ pressed }) => [
+                      styles.goal,
+                      on ? { backgroundColor: c.primaryFill, borderColor: c.primaryFill } : { backgroundColor: c.bg, borderColor: c.border },
+                      { transform: [{ scale: pressed ? 0.96 : 1 }] },
+                    ]}
+                  >
+                    <Text style={[styles.goalText, { color: on ? c.onPrimaryFill : c.text }]}>{m}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            <Text style={[styles.sub, { color: c.textSecondary, textAlign: "center" }]}>דקות. אפשר לשנות בכל רגע.</Text>
+            <Group>
+              <SwitchRow testID="onb-reminder" title="תזכורת יומית" value={remind} onChange={setRemind} />
+              {remind ? (
+                <>
+                  <Divider />
+                  <DisclosureRow testID="onb-reminder-time" title="שעה" value={reminderTime} open={timesOpen} onPress={() => setTimesOpen((v) => !v)}>
+                    <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: mk(6) }}>
+                      {REMINDER_TIMES.map((t) => {
+                        const on = reminderTime === t;
+                        return (
+                          <Pressable
+                            key={t}
+                            testID={`reminder-${t.replace(":", "")}`}
+                            accessibilityRole="radio"
+                            accessibilityState={{ selected: on, checked: on }}
+                            onPress={() => {
+                              setReminderTime(t);
+                              setTimesOpen(false);
+                            }}
+                            style={[styles.time, { backgroundColor: on ? c.primaryFill : c.bg }]}
+                          >
+                            <Text style={[styles.timeText, { color: on ? c.onPrimaryFill : c.text }]}>{t}</Text>
+                          </Pressable>
+                        );
+                      })}
+                    </View>
+                  </DisclosureRow>
+                </>
+              ) : null}
+            </Group>
           </View>
         )}
-
-        {step === 4 && (
-          <View style={{ gap: theme.space.s4 }}>
-            <AppText variant="heH1">רוצה שנזכיר לך לתרגל כל יום?</AppText>
-            <AppText color="textSecondary">
-              {g("{בחר|בחרי} שעה, ונשלח תזכורת קצרה פעם ביום. אפשר לשנות או לכבות בכל רגע בהגדרות.")}
-            </AppText>
-            {REMINDER_TIMES.map((t) => (
-              <Choice
-                key={t}
-                testID={`reminder-${t.replace(":", "")}`}
-                title={t}
-                subtitle={TIME_NOTES[t]}
-                selected={reminderTime === t}
-                onPress={() => setReminderTime(t)}
-              />
-            ))}
-          </View>
-        )}
-
       </ScrollView>
 
-      <View style={{ gap: theme.space.s3, paddingVertical: theme.space.s4 }}>
+      <View style={{ gap: theme.space.s2, paddingVertical: theme.space.s4 }}>
         {failed && (
           <AppText testID="onb-error" variant="heSmall" color="error" style={{ textAlign: "center" }}>
-            {'לא הצלחנו לשמור את ההגדרות. {נסה|נסי} שוב.'}
+            {"לא הצלחנו לשמור את ההגדרות. {נסה|נסי} שוב."}
           </AppText>
         )}
-        <Button
-          testID="onb-next"
-          title={last ? "יוצאים לדרך" : "המשך"}
-          onPress={next}
-          disabled={!canNext}
-          loading={busy}
-          fullWidth
-        />
+        <Button testID="onb-next" title={last ? "יאללה, מתחילים" : "המשך"} onPress={next} disabled={!canNext} loading={busy} fullWidth />
         {last && (
-          <Button
-            testID="onb-skip-reminder"
-            title="לא עכשיו"
-            variant="secondary"
-            onPress={() => void finish(false)}
-            disabled={busy}
-            fullWidth
-          />
-        )}
-        {step > 0 && (
-          <Button
-            testID="onb-back"
-            title="אחורה"
-            variant="ghost"
-            onPress={() => setStep((s) => s - 1)}
-            fullWidth
-          />
+          <Pressable testID="onb-skip-reminder" accessibilityRole="button" onPress={() => void finish(false)} disabled={busy} hitSlop={6} style={styles.skip}>
+            <Text style={[styles.skipText, { color: c.textSecondary }]}>לא עכשיו</Text>
+          </Pressable>
         )}
       </View>
     </Screen>
   );
 }
 
-/** Step dots instead of a thin bar (R8): the current step is a wide sea pill, done steps sea dots, later ones hairline dots. */
-function StepDots({ step, count }: { step: number; count: number }) {
+/** Samira, the guide, in the mockup's warm card at the top of the first step. */
+function SamiraCard() {
+  const art = characterImages("samira", "talking") ?? characterImages("samira", "idle");
+  return (
+    <View style={styles.hero} testID="onb-arch">
+      {art ? <Image source={art.full} style={{ width: "100%", height: "100%" }} contentFit="cover" contentPosition="top" transition={0} accessible={false} /> : null}
+    </View>
+  );
+}
+
+/** One of the two address cards: who it is for, and how a question sounds to them. */
+function AddressCard({ testID, title, ar, tr, selected, onPress }: { testID: string; title: string; ar: string; tr: string; selected: boolean; onPress: () => void }) {
   const { theme } = useTheme();
   const c = theme.colors;
   return (
-    <View
-      testID="onb-steps"
-      accessible
-      accessibilityLabel={`שלב ${step + 1} מתוך ${count}`}
-      style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", gap: theme.space.s2 }}
+    <Pressable
+      testID={testID}
+      onPress={onPress}
+      accessibilityRole="radio"
+      accessibilityLabel={title}
+      accessibilityState={{ selected, checked: selected }}
+      {...({ "aria-checked": selected } as object)}
+      style={({ pressed }) => [
+        styles.card,
+        selected ? { borderColor: c.primary, borderWidth: 2, backgroundColor: c.primarySoft } : { borderColor: c.border, backgroundColor: c.bg },
+        { transform: [{ scale: pressed ? 0.98 : 1 }] },
+      ]}
     >
+      <Text style={[styles.cardTitle, { color: c.text }]}>{title}</Text>
+      <Text style={[styles.cardAr, { color: c.text }]}>{ar}</Text>
+      <Text style={[styles.cardTr, { color: c.textSecondary }]}>{tr}</Text>
+    </Pressable>
+  );
+}
+
+/** The mockup's top segments: one per step, the ones reached in the unit colour. */
+function StepSegments({ step, count }: { step: number; count: number }) {
+  const { theme, colorScheme } = useTheme();
+  const c = theme.colors;
+  return (
+    <View testID="onb-steps" accessible accessibilityLabel={`שלב ${step + 1} מתוך ${count}`} style={styles.segs}>
       {Array.from({ length: count }, (_, i) => (
-        <View
-          key={i}
-          style={{
-            width: i === step ? 24 : 8,
-            height: 8,
-            borderRadius: 4,
-            backgroundColor: i <= step ? c.primary : c.border,
-          }}
-        />
+        <View key={i} style={[styles.seg, { backgroundColor: i <= step ? c.primaryFill : colorScheme === "dark" ? c.border : mockBg2(c, colorScheme) }]} />
       ))}
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  top: { flexDirection: "row-reverse", alignItems: "center", gap: mk(10), paddingTop: mk(8), minHeight: mk(28) },
+  back: { paddingVertical: 4 },
+  segs: { flex: 1, flexDirection: "row-reverse", gap: mk(3) },
+  seg: { flex: 1, height: mk(4), borderRadius: mk(2) },
+  h: { fontFamily: fonts.fontUi[900], fontSize: mk(19), lineHeight: Math.round(mk(19) * 1.3), textAlign: "auto" },
+  sub: { fontFamily: fonts.fontUi[400], fontSize: mk(12.5), lineHeight: Math.round(mk(12.5) * 1.5), textAlign: "auto" },
+  hero: { height: mk(180), borderRadius: mk(22), overflow: "hidden", backgroundColor: "#F5D9A8" },
+  field: { minHeight: mk(46), borderRadius: mk(16), borderWidth: 1.5, paddingHorizontal: mk(14), fontFamily: fonts.fontUi[700], fontSize: mk(16), writingDirection: "rtl" },
+  link: { textAlign: "center", fontFamily: fonts.fontUi[800], fontSize: mk(12.5), lineHeight: mk(18), textDecorationLine: "underline" },
+  card: { flex: 1, alignItems: "center", gap: mk(2), borderRadius: mk(18), borderWidth: 1.5, paddingVertical: mk(14), paddingHorizontal: mk(8) },
+  cardTitle: { fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(17) },
+  cardAr: { fontFamily: fonts.fontAr[500], fontSize: mk(22), lineHeight: mk(36) },
+  cardTr: { fontFamily: fonts.fontUi[400], fontSize: mk(11), lineHeight: mk(15) },
+  word: { fontFamily: fonts.fontAr[700], fontSize: mk(44), lineHeight: mk(70), textAlign: "center" },
+  goal: { flex: 1, height: mk(56), borderRadius: mk(16), borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
+  goalText: { fontFamily: fonts.fontUi[900], fontSize: mk(20), lineHeight: mk(26) },
+  time: { borderRadius: mk(12), paddingHorizontal: mk(12), paddingVertical: mk(6), minHeight: 36, justifyContent: "center" },
+  timeText: { fontFamily: fonts.fontUi[700], fontSize: mk(13), lineHeight: mk(18) },
+  skip: { alignItems: "center", justifyContent: "center", minHeight: 40 },
+  skipText: { fontFamily: fonts.fontUi[800], fontSize: mk(12.5), lineHeight: mk(18) },
+});

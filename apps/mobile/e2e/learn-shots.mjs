@@ -32,7 +32,7 @@ for (const scheme of ['light', 'dark']) {
   await click('onb-next');
   await click('gender-m'); await click('onb-next');
   await click('reading-good'); await click('onb-next');
-  await click('goal-10'); await click('onb-next'); await click('onb-skip-reminder');
+  await click('goal-10'); await click('onb-skip-reminder');
   await p.waitForTimeout(1500);
   await p.goto(base + 'learn');
   await p.waitForTimeout(2500);
