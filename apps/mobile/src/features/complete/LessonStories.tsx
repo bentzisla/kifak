@@ -3,8 +3,8 @@ import type { Gender, LexiconItem } from '@app/content-schema';
 import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
-import { useMemo, useState, type ReactNode } from 'react';
-import { Animated, Pressable, ScrollView, StyleSheet, Text, View, type LayoutRectangle } from 'react-native';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Animated, Easing, Pressable, ScrollView, StyleSheet, Text, View, type LayoutRectangle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 
@@ -16,7 +16,7 @@ import { LESSON_MINUTES } from '@/features/learn/continueHero';
 import { WeekStrip } from '@/features/learn/WeekRow';
 import { LevelUpChips, TestOutOfferCard } from '@/features/lesson/components/CompleteParts';
 import { rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
-import { fonts, mk, useTheme } from '@/ui';
+import { fonts, mk, useReduceMotion, useTheme } from '@/ui';
 
 import { AccuracySheet } from './AccuracySheet';
 import { Celebration } from './Celebration';
@@ -143,6 +143,38 @@ export function LessonStories(p: Props) {
   );
 }
 
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+
+/**
+ * The mockup's lesson-end motion ("טבעת, ספירה עולה", up to 1.2 s): one 0→1 value the ring and the count-up share, and the
+ * character's pop (450 ms). Under reduce motion everything starts at its end.
+ */
+function useEndMotion() {
+  const reduce = useReduceMotion();
+  const t = useRef(new Animated.Value(reduce ? 1 : 0)).current;
+  const pop = useRef(new Animated.Value(reduce ? 1 : 0)).current;
+  const [k, setK] = useState(reduce ? 1 : 0);
+  useEffect(() => {
+    if (reduce) {
+      t.setValue(1);
+      pop.setValue(1);
+      setK(1);
+      return;
+    }
+    const id = t.addListener(({ value }) => setK(value));
+    const a = Animated.parallel([
+      Animated.spring(pop, { toValue: 1, speed: 14, bounciness: 10, useNativeDriver: true }),
+      Animated.timing(t, { toValue: 1, duration: 1200, delay: 250, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+    ]);
+    a.start();
+    return () => {
+      a.stop();
+      t.removeListener(id);
+    };
+  }, [reduce, t, pop]);
+  return { t, pop, k };
+}
+
 /** Card 1: Samira, "עכשיו אתה יכול להגיד", the phrases, and the quiet row of the goal ring and the accuracy. */
 function CanSayCard(p: Props & { onAccuracy: () => void }) {
   const s = useStoryStyles();
@@ -155,10 +187,14 @@ function CanSayCard(p: Props & { onAccuracy: () => void }) {
   const R = mk(16);
   const circ = 2 * Math.PI * R;
   const ring = mk(40);
+  const { t, pop, k } = useEndMotion();
+  const fill = goal.reached ? 1 : Math.max(0.02, goal.fraction);
   return (
     <View>
       {art ? (
-        <Image testID="complete-character" source={art.full} contentFit="contain" contentPosition="bottom" accessible={false} style={{ height: mk(150), width: mk(170), alignSelf: 'center', marginTop: mk(6) }} />
+        <Animated.View style={{ alignSelf: 'center', marginTop: mk(6), opacity: pop, transform: [{ translateY: pop.interpolate({ inputRange: [0, 1], outputRange: [mk(18), 0] }) }, { scale: pop.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1] }) }] }}>
+          <Image testID="complete-character" source={art.full} contentFit="contain" contentPosition="bottom" accessible={false} style={{ height: mk(150), width: mk(170) }} />
+        </Animated.View>
       ) : null}
       <Text style={s.h5} accessibilityRole="header">
         {canSay.length > 0 || sayable ? (p.gender === 'f' ? 'עכשיו את יכולה להגיד' : 'עכשיו אתה יכול להגיד') : p.title}
@@ -174,7 +210,7 @@ function CanSayCard(p: Props & { onAccuracy: () => void }) {
       <View style={{ flexDirection: rowFromRight, justifyContent: 'center', alignItems: 'center', gap: mk(14), marginTop: mk(12) }}>
         <Svg width={ring} height={ring} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           <Circle cx={ring / 2} cy={ring / 2} r={R} fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth={mk(4)} />
-          <Circle
+          <AnimatedCircle
             cx={ring / 2}
             cy={ring / 2}
             r={R}
@@ -183,18 +219,18 @@ function CanSayCard(p: Props & { onAccuracy: () => void }) {
             strokeWidth={mk(4)}
             strokeLinecap="round"
             strokeDasharray={circ}
-            strokeDashoffset={circ * (1 - (goal.reached ? 1 : Math.max(0.02, goal.fraction)))}
+            strokeDashoffset={t.interpolate({ inputRange: [0, 1], outputRange: [circ, circ * (1 - fill)] })}
             transform={`rotate(-90 ${ring / 2} ${ring / 2})`}
           />
         </Svg>
         <View testID="complete-goal" style={{ alignItems: 'center' }}>
           <Text style={s.qb}>{goal.reached ? 'היעד הושג' : `עוד ${goal.left} XP ליעד`}</Text>
-          <Text style={s.q}>{`${Math.min(goal.done, goal.goal)}/${goal.goal} XP היום`}</Text>
+          <Text style={s.q}>{`${Math.round(Math.min(goal.done, goal.goal) * k)}/${goal.goal} XP היום`}</Text>
         </View>
         {/* A tap on the percentage explains it (the mockup's "למה לא 100%"). */}
         <Pressable testID="complete-accuracy-open" accessibilityRole="button" accessibilityLabel={`דיוק ${p.pct}%. הסבר`} onPress={p.onAccuracy} style={{ alignItems: 'center' }}>
           <View style={{ flexDirection: rowFromRight, alignItems: 'center', gap: mk(4), backgroundColor: 'rgba(255,255,255,0.18)', borderRadius: mk(14), paddingHorizontal: mk(10), paddingVertical: mk(3) }}>
-            <Text testID="complete-accuracy" style={[s.qb, { writingDirection: 'ltr' }]}>{`${p.pct}%`}</Text>
+            <Text testID="complete-accuracy" style={[s.qb, { writingDirection: 'ltr' }]}>{`${Math.round(p.pct * k)}%`}</Text>
             <Text style={[s.qb, { fontSize: mk(15) }]}>‹</Text>
           </View>
           <Text style={s.q}>דיוק</Text>
