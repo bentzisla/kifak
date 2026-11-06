@@ -201,6 +201,11 @@ export type SessionWrite = {
   challengeMode?: ChallengeMode;
   /** The tier of an item, for scheduling. Default: the course lexicon (`importanceOfId`). */
   importanceOf?: ImportanceOf;
+  /**
+   * Lessons only. `false`: the session grades, earns XP and counts as a play of the lesson but completes no path step:
+   * a deep-lesson chapter that was not passed (ADR 0026 §4). Default true.
+   */
+  completes?: boolean;
 };
 
 export type SessionWritten = {
@@ -256,7 +261,7 @@ export async function writeSession(r: ProgressRepo, w: SessionWrite): Promise<Se
     const completed = new Set((await r.getCompletedSteps()).keys());
     const frontier = derivePath(completed, w.steps).nextIndex;
     const index = step === undefined ? -1 : w.steps.findIndex((s) => stepIdOf(s) === stepId);
-    const completedStep = index >= 0 && index <= frontier && (checkpoint ? checkpoint.passed : true);
+    const completedStep = index >= 0 && index <= frontier && (checkpoint ? checkpoint.passed : true) && w.completes !== false;
 
     // Decided before this session's own event exists, so it can never match itself (nor a refresh anchored to the step).
     const replayOfRecentPerfect =

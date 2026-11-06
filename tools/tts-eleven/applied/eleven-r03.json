@@ -1,0 +1,146 @@
+[
+ {
+  "key": "1a841b279fab975e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ليش",
+  "sent": "ليش"
+ },
+ {
+  "key": "64b4c6f387a9c9e9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شمال",
+  "sent": "شمال"
+ },
+ {
+  "key": "d4e2080373ed1ef2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مشمش",
+  "sent": "مشمش"
+ },
+ {
+  "key": "8fe616184fd8ceea",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فلفل",
+  "sent": "فلفل"
+ },
+ {
+  "key": "bf6dd61a587586f3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فلوس",
+  "sent": "فلوس"
+ },
+ {
+  "key": "ac926f6764cc8a1d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كيف",
+  "sent": "كِيفْ"
+ },
+ {
+  "key": "79aab470ff5a8e56",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بنك",
+  "sent": "بنك"
+ },
+ {
+  "key": "ac95c56764cf5216",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كيس",
+  "sent": "كيس"
+ },
+ {
+  "key": "c50a4790897849b7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كيلو",
+  "sent": "كيلو"
+ },
+ {
+  "key": "6cd749e5a94372b7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شيكل",
+  "sent": "شيكل"
+ },
+ {
+  "key": "39899912fd92d80e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد",
+  "sent": "هاد"
+ },
+ {
+  "key": "39861412fd8fc038",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي",
+  "sent": "هاي"
+ },
+ {
+  "key": "6056fc216de10c81",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جبنة",
+  "sent": "جبنِهْ"
+ },
+ {
+  "key": "99d94e6110aad674",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "جزر",
+  "sent": "جَزَر"
+ },
+ {
+  "key": "060668ce30eacf9e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لبنة",
+  "sent": "لبنِهْ"
+ },
+ {
+  "key": "4360de6743f58fae",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مدرسة",
+  "sent": "مَدْرَسِهْ"
+ }
+]

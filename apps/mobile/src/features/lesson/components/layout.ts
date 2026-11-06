@@ -27,3 +27,19 @@ export function bottomCorner(side: 'right' | 'left'): 'borderBottomRightRadius' 
   if (Platform.OS !== 'web' && I18nManager.isRTL) return side === 'right' ? 'borderBottomStartRadius' : 'borderBottomEndRadius';
   return side === 'right' ? 'borderBottomRightRadius' : 'borderBottomLeftRadius';
 }
+
+/** The top-corner twin of `bottomCorner` (a speech bubble whose tail is at the top, beside the portrait). */
+export function topCorner(side: 'right' | 'left'): 'borderTopRightRadius' | 'borderTopLeftRadius' | 'borderTopStartRadius' | 'borderTopEndRadius' {
+  if (Platform.OS !== 'web' && I18nManager.isRTL) return side === 'right' ? 'borderTopStartRadius' : 'borderTopEndRadius';
+  return side === 'right' ? 'borderTopRightRadius' : 'borderTopLeftRadius';
+}
+
+/**
+ * The style key that places an absolutely positioned view at the END (left) edge of the Hebrew layout. The web and an LTR
+ * first launch draw `left` as written; a native RTL layout swaps it, so there the logical `end` is used (end = left).
+ */
+export const endEdge: 'left' | 'end' = Platform.OS !== 'web' && I18nManager.isRTL ? 'end' : 'left';
+/** The padding key on the END (left) side of the Hebrew layout, by the same rule as `endEdge`. */
+export const endPadding: 'paddingLeft' | 'paddingEnd' = endEdge === 'left' ? 'paddingLeft' : 'paddingEnd';
+/** The opposite of `endEdge`: the right side in Hebrew, where a row starts. */
+export const startEdge: 'right' | 'start' = endEdge === 'left' ? 'right' : 'start';

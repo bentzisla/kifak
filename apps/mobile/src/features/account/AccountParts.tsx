@@ -2,14 +2,34 @@ import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Divider } from '@/features/profile/parts';
-import { AppText, Button, Card, Icon, useTheme, type IconName } from '@/ui';
+import { AppText, Button, Card, Icon, fonts, mk, useTheme, type IconName } from '@/ui';
 
 import { AccountIcon, type AccountIconName } from './AccountIcon';
 import { copy } from './copy';
 
 /** The "back" row of the account screens: no built-in header, like WordsScreen. */
-export function BackRow({ onPress, testID }: { onPress: () => void; testID?: string }) {
+export function BackRow({ onPress, testID, title }: { onPress: () => void; testID?: string; title?: string }) {
   const { theme } = useTheme();
+  if (title) {
+    // The mockup's sub-screen header: the name centred in heavy type, the back mark at the end.
+    return (
+      <View style={{ height: mk(44), justifyContent: 'center', alignItems: 'center' }}>
+        <AppText accessibilityRole="header" style={{ fontFamily: fonts.fontUi[800], fontSize: mk(14), lineHeight: mk(20) }}>
+          {title}
+        </AppText>
+        <Pressable
+          onPress={onPress}
+          accessibilityRole="button"
+          accessibilityLabel={copy.back}
+          testID={testID}
+          hitSlop={10}
+          style={{ position: 'absolute', left: 0, top: 0, bottom: 0, justifyContent: 'center', minWidth: 44 }}
+        >
+          <Icon name="chevron" size={22} color="textSecondary" />
+        </Pressable>
+      </View>
+    );
+  }
   return (
     <Pressable
       onPress={onPress}

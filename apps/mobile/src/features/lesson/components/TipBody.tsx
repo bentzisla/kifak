@@ -57,14 +57,17 @@ export function RichLine({
   variant,
   color,
   translit,
+  style,
 }: {
   line: string;
   variant: 'heBody' | 'heSmall';
   color?: string;
   translit?: RunTranslit;
+  /** The type in place of the variant's (a heading drawn with RichLine). */
+  style?: { fontFamily: string; fontSize: number; lineHeight: number };
 }) {
   const { theme } = useTheme();
-  const ui = type[variant];
+  const ui = style ?? type[variant];
   const textColor = (color && theme.colors[color as keyof typeof theme.colors]) || theme.colors.text;
   const parts = splitRich(line);
   // Inline Arabic follows the shared rule (`ui/inlineArabic.ts`): its own size, and room for it in the line.

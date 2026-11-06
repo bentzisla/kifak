@@ -1,5 +1,7 @@
 # 03 · מערכת עיצוב — "שמש וחוט" (Shams & Khayt)
 
+> **עדכון 2026-11-05 ([תוכנית העיצוב החדש 2026-11](plans/2026-11-redesign.md), שלב 1):** "נייר ודיו": רקע לבן וטקסט כמעט שחור במקום הכורכר החם, **צבע לכל יחידה** (`accents`, `accentForUnit`, `AccentProvider`, §2.6) במקום טורקיז קבוע אחד, וגופן **Heebo** (400–900) במקום Rubik (החלטות בן מ-2026-11-05). שאר הסעיפים (רדיוס, צל, תנועה, רכיבים) בתוקף עד שהשלבים הבאים יחליפו אותם.
+
 > **עדכון 2026-10-19 (1.9.25, חבילה R1 של [תוכנית העיצוב החדש](plans/2026-10-ui-redesign.md)):** טוקני הצבע, הטיפוגרפיה, הרדיוס והצל הוחלפו לכיוון "דף שקט, חוט בהיר": משפחת גופן עברית אחת (Rubik 400/500/600/700, בלי 800), ערבית גדולה בצעד אחד, זוגות `*Fill`/`on*Fill` למילויים גדולים (בכהה: גוון עמוק עם טקסט בהיר), "חימר" לשגוי ו"ענבר" אחיד ל"כמעט", כרטיסים בלי מסגרת (צל רך בבהיר, קו שיער בכהה, אין צללים בכהה), עומק 3dp לכפתורים, פרימיטיבים חדשים (`ArchFrame`, `ListRow`, `SectionHeader`, `SegmentedControl`, `StatRow`) ובדיקת ניגודיות אוטומטית. השוואת גופן ערבי זמנית (Noto Naskh / Scheherazade New) בהגדרות, שהוסרה ב-1.9.34: Noto Naskh נשאר. המסכים עצמם מעוצבים מחדש בחבילות הבאות (R2–R11); עד אז תיאורי "בפועל" במסכים עשויים להזכיר ערכים ישנים.
 > **סטטוס (נבדק מול הקוד ב-2026-10-15):** ערכי הטוקנים ב-§2–§4 (צבע, טיפוגרפיה, ריווח, רדיוס, צל) וב-§6.2–6.4 (תנועה) תואמים את `apps/mobile/src/ui/tokens.ts`, וכפתור ה-"3D" של §5 תואם את `Button` (סטיות של רכיבים מסומנות "בפועל"); §6.5–§11 מתארים בנפרד "במימוש" ו"מפרט שלא מומש" (מסומן במפורש); §12–§13 (איור, אייקון, צילומי חנות) הם כיוון אמנותי שטרם מומש. השם **يلّا · יאללה** הוא שם עבודה (ראו [00-vision.md](00-vision.md)); ב-`app.json` שם האפליקציה כיום "ערבית מדוברת".
 > מקור הטוקנים בקוד: `apps/mobile/src/ui/tokens.ts` (קובץ אחד; הרכיבים הפרימיטיביים ב-`apps/mobile/src/ui/`: `AppText`, `ArabicText`, `ArchFrame`, `Button`, `Card`, `Icon`, `ListRow`, `ProgressBar`, `Screen`, `SectionHeader`, `SegmentedControl`, `StatRow`, `Star8`; `useTheme()` ב-`theme.tsx`, `useReduceMotion()`). אין חבילות נפרדות ל-UI או ל-speech; כל אזכור שלהן בהמשך המסמך קורא "`apps/mobile/src/ui`" (ראו [02-architecture.md §2](02-architecture.md)). מפרט שטרם מומש: צלילי ה-sfx של §8 (ו-`AudioPool`), מודול `bidi` של §9.2, Storybook. בקוד ערבית משובצת בטקסט עברי נכתבת `{ar:…}` ומוצגת ב-`AppText`, וטקסט LTR (דוא"ל, כינוי) נעטף ב-`ltr()` של `apps/mobile/src/features/account/format.ts`. שמות הטוקנים באנגלית, camelCase.
@@ -61,83 +63,84 @@
 
 | טוקן | Hex | שימוש |
 |---|---|---|
-| `bg` | `#FAF5EC` | רקע מסך (כורכר חם, לא לבן) |
-| `bgSunken` | `#F2EADC` | אזורים "שקועים": מסילת ProgressBar ו-SegmentedControl, TileBank, שדה הקלדה |
+| `bg` | `#FFFFFF` | רקע מסך: דף לבן ("נייר ודיו", מ-2026-11) |
+| `bgSunken` | `#F3F4F7` | אזורים "שקועים": מסילת ProgressBar ו-SegmentedControl, TileBank, שדה הקלדה |
 | `surface` | `#FFFFFF` | Card, Tile, Modal |
 | `surfaceRaised` | `#FFFFFF` | Sheet/גיבור (בבהיר מובחן ע"י צל; בכהה ע"י גוון) |
-| `border` | `#E8DDCA` | קווי שיער 1dp בלבד (מפרידים, `outlined`), לא מסגרת סביב כל כרטיס |
-| `outline` | `#93826D` | **קצה** רכיב אינטראקטיבי / קצה-עומק של Tile (3.42:1 על `bg`, 3.71:1 על `surface`) |
-| `text` | `#221A13` | טקסט ראשי (15.8:1) |
-| `textSecondary` | `#64554A` | תוויות, תרגום משני (6.58:1) |
-| `textTertiary` | `#7A6A5A` | תעתיק משני, placeholders (4.79:1 על `bg`; לא על `bgSunken`) |
+| `border` | `#E6E8ED` | קווי שיער 1dp בלבד (מפרידים, `outlined`), לא מסגרת סביב כל כרטיס |
+| `outline` | `#8A90A0` | **קצה** רכיב אינטראקטיבי / קצה-עומק של Tile |
+| `text` | `#12141A` | טקסט ראשי |
+| `textSecondary` | `#555B6B` | תוויות, תרגום משני |
+| `textTertiary` | `#666C7B` | תעתיק משני, placeholders |
 | `textInverse` | `#FFFFFF` | טקסט על `secondary`/`success`/`error` כשהם מילוי קטן (עיגול אייקון) |
-| `primary` | `#0D6E7A` | קישורים, טקסט ואייקון בצבע הדגש, מצב נבחר (5.48:1 על `bg`) |
-| `primaryFill` / `onPrimaryFill` | `#0D6E7A` / `#FFFFFF` | **מילוי גדול**: כפתור ראשי, כרטיס גיבור, הצומת הנוכחי (5.95:1) |
-| `primaryDepth` | `#08505A` | קצה 3D של המילוי הראשי |
-| `primarySoft` | `#DCEEEE` | רקע נבחר, תג |
-| `onPrimarySoft` | `#0A5560` | טקסט על `primarySoft` (7.06:1) |
+| `primary` | `#2B47D0` (ברירת המחדל, לזורד; כל יחידה מחליפה את כל ה-`primary*` בצבע שלה, §2.6) | קישורים, טקסט ואייקון בצבע הדגש, מצב נבחר |
+| `primaryFill` / `onPrimaryFill` | `#2B47D0` / `#FFFFFF` | **מילוי גדול**: כפתור ראשי, כרטיס גיבור, הצומת הנוכחי |
+| `primaryDepth` | `#1E3399` | קצה 3D של המילוי הראשי |
+| `primarySoft` | `#E8ECFC` | רקע נבחר, תג |
+| `onPrimarySoft` | `#1F3699` | טקסט על `primarySoft` |
 | `secondary` | `#B8460F` | גחלת: רצף והדגשה חמה בלבד (לא CTA) |
 | `secondaryDepth` | `#8A330A` | קצה 3D |
-| `success` / `successFill` / `onSuccessFill` | `#3B7525` / `#3B7525` / `#FFFFFF` | נכון, הושלם (5.59:1) |
-| `successDepth` | `#2A561A` | קצה 3D |
-| `successSoft` / `onSuccessSoft` | `#E5EFD9` / `#2C5A1B` | גיליון "נכון" (6.84:1) |
-| `error` / `errorFill` / `onErrorFill` | `#A9473F` / `#A9473F` / `#FFFFFF` | **"חימר"**: שגוי, "עוד לא" — אדום רגוע (5.74:1) |
-| `errorDepth` | `#7F332D` | קצה 3D |
-| `errorSoft` / `onErrorSoft` | `#F6E4DF` / `#7E2F29` | גיליון "שגוי" (7.34:1) |
-| `warning` / `onWarning` | `#8A5A08` / `#FFFFFF` | **"ענבר"**: "כמעט!" — אותו גוון לגיליון, לאייקון ולכפתור `amber` (5.92:1); גם צבע טקסט על `surface` |
+| `success` / `successFill` / `onSuccessFill` | `#13804F` / `#13804F` / `#FFFFFF` | נכון, הושלם |
+| `successDepth` | `#0D5E39` | קצה 3D |
+| `successSoft` / `onSuccessSoft` | `#E2F4EA` / `#0C5C38` | גיליון "נכון" |
+| `error` / `errorFill` / `onErrorFill` | `#B83B25` / `#B83B25` / `#FFFFFF` | **"חימר"**: שגוי, "עוד לא" — אדום רגוע |
+| `errorDepth` | `#86291A` | קצה 3D |
+| `errorSoft` / `onErrorSoft` | `#FBE8E3` / `#7E2A1A` | גיליון "שגוי" |
+| `warning` / `onWarning` | `#8A5A08` / `#FFFFFF` | **"ענבר"**: "כמעט!" — אותו גוון לגיליון, לאייקון ולכפתור `amber`; גם צבע טקסט על `surface` |
 | `warningDepth` | `#664206` | קצה 3D של כפתור `amber` |
-| `warningSoft` / `onWarningSoft` | `#F8ECD2` / `#6A4708` | גיליון "כמעט" (7.12:1) |
-| `xp` / `onXp` | `#E5B53E` / `#221A13` | "שמש": מילוי בלבד (טבעת יעד, פס XP; 8.99:1) |
+| `warningSoft` / `onWarningSoft` | `#FBF0D6` / `#6A4708` | גיליון "כמעט" |
+| `xp` / `onXp` | `#E5B53E` / `#12141A` | "שמש": מילוי בלבד (טבעת יעד, פס XP; 8.99:1) |
 | `xpText` | `#7A5A0E` | מספרי XP כטקסט |
-| `newWord` | `#2F52C4` | מילה חדשה בשיעור שמלמד אותה (לזורד, הכחול של אריחי העיר העתיקה; מ-1.9.41, במקום הזהב שהתבלבל עם XP ועם "כמעט"), ערבית 700; נבדק על `bg`/`surface`/`surfaceRaised`/`bgSunken` |
+| `mark` / `onMark` | `#FFE15A` / `#12141A` | מרקר צהוב מאחורי מילה שנפגשת בפעם הראשונה (שלב 3 של התוכנית החדשה) |
+| `newWord` | `#2B47D0` | מילה חדשה בשיעור שמלמד אותה (לזורד, הכחול של אריחי העיר העתיקה; מ-1.9.41, במקום הזהב שהתבלבל עם XP ועם "כמעט"), ערבית 700; נבדק על `bg`/`surface`/`surfaceRaised`/`bgSunken` |
 | `streak` | `#E26A2C` | להבה (אייקון בלבד; לבן עליו 3.3:1 — לא לטקסט) |
-| `streakText` | `#B8460F` | מספר הרצף כטקסט (4.93:1) |
-| `lapis` | `#2F52C4` | צבע דובר בסיפורים |
-| `disabledFace` | `#EDE3D2` | פני כפתור disabled |
-| `disabledText` | `#8F7F6C` | טקסט disabled (פטור מ-AA; מלווה תמיד בתווית/אייקון) |
-| `scrim` | `rgba(34,26,19,0.55)` | רקע Modal |
-| `focusRing` | `#0D6E7A` | טבעת פוקוס 3dp, offset 2dp: מסגרת הדובר הפעיל בדיאלוג, ו-`Button` בפוקוס מקלדת (web, מקלדת חומרה) |
+| `streakText` | `#B8460F` | מספר הרצף כטקסט |
+| `lapis` | `#2B47D0` | צבע דובר בסיפורים |
+| `disabledFace` | `#EEF0F3` | פני כפתור disabled |
+| `disabledText` | `#7D8392` | טקסט disabled (פטור מ-AA; מלווה תמיד בתווית/אייקון) |
+| `scrim` | `rgba(10,12,18,0.5)` | רקע Modal |
+| `focusRing` | `#2B47D0` | טבעת פוקוס 3dp, offset 2dp: מסגרת הדובר הפעיל בדיאלוג, ו-`Button` בפוקוס מקלדת (web, מקלדת חומרה) |
 
 `lapis` משמש רק צבע דובר בסיפורים (`story`); `outline` — קצה-עומק של כפתור `secondary` ושל Tile.
 
 ### 2.3 טוקנים סמנטיים — מצב כהה (`dark`)
-כהה הוא **חום-לילה חם**, לא שחור-כחול. גובה מוצג בגוון (`surface` ← `surfaceRaised`) ובקו שיער, לא בצל. **אין מילויים גדולים בצבעים הבהירים:** כפתורים, גיבור וצומת נוכחי משתמשים ב-`*Fill` העמוק עם `on*Fill` בהיר.
+כהה הוא **לילה בצבע דיו** (מ-2026-11; לפני כן חום-לילה חם). גובה מוצג בגוון (`surface` ← `surfaceRaised`) ובקו שיער, לא בצל. **אין מילויים גדולים בצבעים הבהירים:** כפתורים, גיבור וצומת נוכחי משתמשים ב-`*Fill` העמוק עם `on*Fill` בהיר.
 
 | טוקן | Hex |
 |---|---|
-| `bg` | `#15110D` |
-| `bgSunken` | `#110E0B` |
-| `surface` | `#1F1A15` |
-| `surfaceRaised` | `#29221C` |
-| `border` | `#352D25` |
-| `outline` | `#7D6F60` (3.55:1 על `surface`) |
-| `text` | `#F2E9DA` (15.6:1) |
-| `textSecondary` | `#BBAD9B` |
-| `textTertiary` | `#9D8F7E` |
-| `textInverse` | `#15110D` (טקסט על מילוי בהיר קטן: עיגול אייקון, `secondary`) |
-| `primary` | `#6EC1C8` (טקסט, אייקון, קו; 9.06:1 על `bg`) |
-| `primaryFill` / `onPrimaryFill` | `#1E6C74` / `#F2E9DA` (5.05:1) |
-| `primaryDepth` | `#124A50` |
-| `primarySoft` / `onPrimarySoft` | `#173B3E` / `#A8DDE1` |
+| `bg` | `#0D0F14` |
+| `bgSunken` | `#08090C` |
+| `surface` | `#181B22` |
+| `surfaceRaised` | `#20242C` |
+| `border` | `#2A2F39` |
+| `outline` | `#7C8394` |
+| `text` | `#F1F2F5` |
+| `textSecondary` | `#A9AFBC` |
+| `textTertiary` | `#9399A6` |
+| `textInverse` | `#0D0F14` |
+| `primary` | `#9AACFF` |
+| `primaryFill` / `onPrimaryFill` | `#3D58DA` / `#F1F2F5` |
+| `primaryDepth` | `#1F318A` |
+| `primarySoft` / `onPrimarySoft` | `#1B2347` / `#C4CFFF` |
 | `secondary` / `secondaryDepth` | `#F08A4B` / `#B05A24` |
 | `success` (טקסט) | `#93C276` |
-| `successFill` / `onSuccessFill` | `#3D6B2A` / `#F2E9DA` (5.23:1) |
-| `successDepth` | `#2A4A1D` |
-| `successSoft` / `onSuccessSoft` | `#1E2D18` / `#C3E0AE` |
+| `successFill` / `onSuccessFill` | `#17734A` / `#F1F2F5` |
+| `successDepth` | `#0F4F33` |
+| `successSoft` / `onSuccessSoft` | `#13291F` / `#9EE3BF` |
 | `error` (טקסט) | `#E79A90` |
-| `errorFill` / `onErrorFill` | `#8E3D36` / `#F2E9DA` (6.08:1) |
-| `errorDepth` | `#642A25` |
-| `errorSoft` / `onErrorSoft` | `#35201C` / `#F3C4BD` |
-| `warning` / `onWarning` | `#E7B964` / `#15110D` |
+| `errorFill` / `onErrorFill` | `#9B3524` / `#F1F2F5` |
+| `errorDepth` | `#6C2418` |
+| `errorSoft` / `onErrorSoft` | `#33191A` / `#FFC2B5` |
+| `warning` / `onWarning` | `#E7B964` / `#0D0F14` |
 | `warningDepth` | `#A8823C` |
 | `warningSoft` / `onWarningSoft` | `#33280F` / `#F0D79F` |
-| `xp` / `xpText` / `onXp` | `#E5B53E` / `#E5B53E` / `#15110D` |
-| `newWord` | `#8FA8FF` |
+| `xp` / `xpText` / `onXp` | `#E5B53E` / `#E5B53E` / `#0D0F14` |
+| `newWord` | `#9AACFF` |
 | `streak` / `streakText` | `#F08A4B` / `#F08A4B` |
-| `lapis` | `#8FA8FF` |
-| `disabledFace` / `disabledText` | `#29221C` / `#8C7D6C` |
+| `lapis` | `#9AACFF` |
+| `disabledFace` / `disabledText` | `#20242C` / `#8A90A0` |
 | `scrim` | `rgba(0,0,0,0.65)` |
-| `focusRing` | `#6EC1C8` |
+| `focusRing` | `#9AACFF` |
 
 ### 2.4 הערות ניגודיות (WCAG 2.2 AA) — מדוד, לא משוער
 **נאכף בבדיקה:** `apps/mobile/src/ui/tokens.contrast.test.ts` (Vitest, חלק מ-`pnpm test`) מחשב את כל זוגות הצבע שהאפליקציה מציירת, בבהיר ובכהה, ונכשל מתחת ל-4.5 (טקסט) או 3 (רכיבי UI: `outline`, `focusRing`, `primaryFill` על `bg`). זוג חדש שנכנס לשימוש נוסף לרשימה שם. יחסים לדוגמה (בהיר / כהה): `text`/`bg` 15.8 / 15.6; `onPrimaryFill`/`primaryFill` 5.95 / 5.05; `onErrorFill`/`errorFill` 5.74 / 6.08; `onWarning`/`warning` 5.92 / 9+; `outline`/`bg` 3.42.
@@ -160,14 +163,27 @@
 
 ---
 
+### 2.6 צבע לפי יחידה (`accents`)
+כל יחידה "לובשת" צבע אחד: הכפתור הראשי, ההתקדמות, הצומת במסלול, כרטיס "המשך" והשיעור כולו. הדף עצמו נשאר נייר ודיו, וסרגל הטאבים בדיו (הצבע שייך ליחידה, לא לאפליקציה).
+
+| שם | בהיר `primary` / `primaryFill` | כהה `primary` / `primaryFill` | מתי |
+|---|---|---|---|
+| `lapis` | `#2B47D0` | `#9AACFF` / `#3D58DA` | ברירת מחדל; u00, u04, u08 … |
+| `sea` | `#0B6A7A` | `#6FC6D2` / `#13707F` | u01, u05 … |
+| `plum` | `#8A2C5C` | `#E393BC` / `#A23A70` | u02, u06 … |
+| `olive` | `#53701F` | `#B2D27A` / `#4D6A1D` | u03, u07 … |
+| `ink` | `#1F3A5F` | `#9DB8DD` / `#3A6098` | קורס הקריאה (`r01` …, ADR 0025) |
+
+`accentForUnit(id)` מקבל מזהה יחידה או כל מזהה שיעור שנושא אותו (`u03.l2`, `checkpoint.u03`, `unittest.u03`), כך ששכנות לא חולקות צבע. `AccentProvider` מחליף רק את `primary*` ואת `focusRing` עבור מה שבתוכו: נגן השיעור (`LessonPlayer`), כרטיס "המשך" וכרטיס כל יחידה במסלול. `tokens.contrast.test.ts` בודק את כל זוגות הניגודיות לכל צבע, בבהיר ובכהה.
+
 ## 3. טיפוגרפיה
 
 ### 3.1 משפחות גופן (פסקה אחת = החלטה)
 | תפקיד | גופן | משקלים | הערה |
 |---|---|---|---|
-| **UI עברי** `fontUi` | **Rubik** (Google Fonts, OFL; חבילת `@expo-google-fonts/rubik`) | 400, 500, 600, 700 (בלי 800 מאז 1.9.25) | **משפחה עברית אחת בלבד** (החלטת בן, 2026-10-18): היררכיה מגודל ומשקל, לא מגופן תצוגה נוסף |
+| **UI עברי** `fontUi` | **Heebo** (Google Fonts, OFL; חבילת `@expo-google-fonts/heebo`, יבוא לפי משקל) | 400, 500, 600, 700, 800, 900 | **משפחה עברית אחת בלבד** (החלטת בן, 2026-10-18; Heebo במקום Rubik מ-2026-11-05): היררכיה מגודל ומשקל. `heDisplay` ו-`heH1` ב-800 |
 | **ערבית לימודית** `fontAr` | **Noto Naskh Arabic** (`@expo-google-fonts/noto-naskh-arabic`), הגופן הערבי היחיד | 500 (כל סולם `ar*`), 700 (מילה חדשה) | בן בחר בו ב-2026-10-20 אחרי השוואה עם Scheherazade New על הטלפון ("הגופן הערבי החדש עושה בעיות, עדיף את הישן"); ההשוואה הוסרה ב-1.9.34 |
-| **מספרים** | Rubik עם `fontVariant: ['tabular-nums']` | `heNumber` (600) לספרות סטטיסטיקה | מונים מוסיפים `tabular-nums` |
+| **מספרים** | Heebo עם `fontVariant: ['tabular-nums']` | `heNumber` (600) לספרות סטטיסטיקה | מונים מוסיפים `tabular-nums` |
 
 > אסור לקשיח שם גופן בקומפוננטה: הגופן מגיע דרך `type.*` ב-`tokens.ts`.
 `useAppFonts()` (`ui/fonts.ts`) טוען את הגופנים עם `expo-font` (`useFonts`; קבצי TTF מלאים של חבילות `@expo-google-fonts`, מצורפים בבינארי — לא CDN; אין תת-קבוצות). ה-splash נשאר עד שהגופנים נטענו (או נכשלו) והאפליקציה מוכנה (`app/_layout.tsx`).
@@ -175,7 +191,7 @@
 ### 3.2 סולם טיפוגרפי
 כל הערכים בdp, `lineHeight` מוחלט (הסולם ב-`tokens.ts` תואם את הטבלאות כאן). טקסט עברי וערבי מוצג עם `allowFontScaling` (ברירת המחדל של RN, בלי `maxFontSizeMultiplier`; ראו §14 סעיף 5).
 
-**עברית (UI, Rubik):**
+**עברית (UI, Heebo):**
 | טוקן | size | lineHeight | משקל | שימוש |
 |---|---|---|---|---|
 | `heDisplay` | 34 | 42 | 700 | כותרת מסך חגיגה/Onboarding |
@@ -190,7 +206,7 @@
 | `heNumber` | 32 | 38 | 600 | ספרות סטטיסטיקה (`StatRow`) |
 | `hePrompt` | 21 | 30 | 600 | ההנחיה העברית של תרגיל (בשימוש מחבילת R2) |
 
-הנחיית תרגיל ("תרגמו לערבית", "מה שמעתם?") = `hePrompt` (21/30, 600; דרך `Prompt`). אין טקסט עברי מתחת ל-12dp. הדגשה `{b:…}` ב-`AppText` = Rubik 700 (משפחה אמיתית, לא `fontWeight` סינתטי).
+הנחיית תרגיל ("תרגמו לערבית", "מה שמעתם?") = `hePrompt` (21/30, 600; דרך `Prompt`). אין טקסט עברי מתחת ל-12dp. הדגשה `{b:…}` ב-`AppText` = Heebo 700 (משפחה אמיתית, לא `fontWeight` סינתטי).
 
 **ערבית (תוכן לימודי)** — צעד אחד גדול יותר מ-1.9.24; line-height גבוה כדי להכיל ניקוד (פתחה מעל, כסרה מתחת, שדה+תנועה):
 | טוקן | size | lineHeight | יחס | שימוש |

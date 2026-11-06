@@ -263,7 +263,7 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
       catch (e) { await shot('fail'); console.log('FAIL', `${lesson.id}#${ei} ${ex.kind}`, e.message.split('\n')[0]); await die(1); }
     }
     // A warm-up answered wrong comes back at the end of the lesson.
-    for (let i = 0; i < 40 && !(await visible('complete-continue')) && !(await visible('complete-checkpoint-title')); i++) {
+    for (let i = 0; i < 40 && !(await visible('complete-continue')) && !(await visible('complete-next')) && !(await visible('complete-checkpoint-title')); i++) {
       if (await visible('warmup-chip')) await solveWarmupSlot(lesson.id); else await pause(300);
     }
     state.playedExercises.push(...lesson.exercises);
@@ -275,12 +275,18 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
    * `proceed` is false, taps "סיום".
    */
   async function readComplete(lessonId, { proceed = true } = {}) {
-    await p.locator(sel('complete-continue')).first().waitFor({ timeout: 10000 });
+    await p.locator(`${sel('complete-continue')}, ${sel('complete-next')}`).first().waitFor({ timeout: 10000 });
     await pause(1300);
-    const xp = digits(await p.getByTestId('complete-xp').innerText());
-    const strengthened = (await visible('complete-strengthened')) ? digits(await p.getByTestId('complete-strengthened').innerText()) : undefined;
-    const ups = await p.evaluate(() => [...document.querySelectorAll('[data-testid^="level-up-"]')]
-      .map((el) => el.getAttribute('data-testid')).filter((t) => t !== 'level-up-chips').map((t) => t.slice('level-up-'.length)));
+    // A path lesson ends on story cards (LessonStories): the numbers are on the second card, "סיום" on the last.
+    let xp; let strengthened; const ups = [];
+    for (let card = 0; card < 4; card++) {
+      if (await visible('complete-xp')) xp = digits(await p.getByTestId('complete-xp').innerText());
+      if (await visible('complete-strengthened')) strengthened = digits(await p.getByTestId('complete-strengthened').innerText());
+      ups.push(...await p.evaluate(() => [...document.querySelectorAll('[data-testid^="level-up-"]')]
+        .map((el) => el.getAttribute('data-testid')).filter((t) => t !== 'level-up-chips').map((t) => t.slice('level-up-'.length))));
+      if (!(await visible('complete-next'))) break;
+      await click('complete-next'); await pause(500);
+    }
     ups.forEach((s) => state.levelUps.add(`${s}@${lessonId}`));
     state.completed[lessonId] = { xp, strengthened, ups };
     await shot('complete-' + lessonId);
@@ -288,10 +294,12 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
     if (strengthened === undefined) fail(`${lessonId}: Lesson Complete has no "מילים שהתחזקו" stat`);
     if (proceed) { await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {}); }
   }
-  /** Opens a path row of the (expanded) current unit on Learn: `lesson-row-<id>`, a lesson id or `checkpoint-<unit>`. */
+  /** Opens a path row of the (expanded) current unit on the path tab: `lesson-row-<id>`, a lesson id or `checkpoint-<unit>`. */
   async function openRow(id) {
     const close = p.locator(sel('whats-new-close')).first();
     if (await close.count()) await close.click({ timeout: 2000 }).catch(() => {});
+    // The rows live on the path tab since the 2026-11 redesign (Today holds Continue and the review).
+    if (!(await visible('lesson-row-' + id)) && (await visible('tab-path'))) { await click('tab-path'); await pause(600); }
     await p.locator(sel('lesson-row-' + id)).first().click({ timeout: 8000 }); await pause(1000);
   }
 
@@ -300,8 +308,12 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
     await p.getByTestId('name-input').fill(name); await click('onb-next');
     await click('gender-' + G); await click('onb-next');
     await click('reading-good'); await click('onb-next');
-    await click('goal-10'); await click('onb-next'); await click('onb-skip-reminder'); await pause(1500);
+    await click('goal-10'); await click('onb-skip-reminder'); await pause(1500);
   }
 
-  return { problems, fail, pause, shot, sel, visible, click, rg, strip, digits, state, typeArabic, tiles, verdictOf, playExercise, playLesson, readComplete, openRow, onboard };
+  /** Moves through a path lesson's end cards (LessonStories) to the last one, where "סיום" (`complete-continue`) is. */
+  async function throughStories() {
+    for (let i = 0; i < 4 && (await visible('complete-next')); i++) { await click('complete-next'); await pause(400); }
+  }
+  return { problems, fail, pause, shot, sel, visible, click, throughStories, rg, strip, digits, state, typeArabic, tiles, verdictOf, playExercise, playLesson, readComplete, openRow, onboard };
 }

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
-import { CharactersFile, Course, CourseBundle, Lesson, LexiconFile, Unit } from "@app/content-schema";
+import { CharactersFile, Course, CourseBundle, DeepFile, Lesson, LexiconFile, Unit } from "@app/content-schema";
 
 /**
  * The `msa` forms of `content/lint/msa-blocklist.yaml` (`replacements[].msa`), for the app's `msa` mistake type
@@ -52,7 +52,9 @@ export function buildBundle(contentDir: string): CourseBundle {
     if (!existsSync(dir)) throw new Error(`course.yaml lists unit ${cu.id} with dir "${cu.dir}" but ${dir} does not exist`);
     const unit = load(join(dir, "unit.yaml"), Unit);
     const lessonsData = unit.lessons.map((l) => load(join(dir, `${l}.yaml`), Lesson));
-    units.push({ ...unit, lessonsData });
+    const deepFile = join(dir, "deep.yaml");
+    const deepChapters = existsSync(deepFile) ? load(deepFile, DeepFile).chapters : undefined;
+    units.push({ ...unit, lessonsData, ...(deepChapters ? { deepChapters } : {}) });
   }
 
   const result = CourseBundle.safeParse({ version: course.version, course, characters, lexicon, units });

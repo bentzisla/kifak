@@ -53,6 +53,11 @@ export interface SessionSummary {
    * session was created with `createSession` opts or timing (the app always passes them).
    */
   skillOutcomes?: SkillOutcome[];
+  /**
+   * The first try of every graded answer in slot order (a story: one per check), the dots of the accuracy sheet; as many
+   * as `graded` and counted the same way (`almost` is right). A hinted answer shows as `hinted`. Same presence rule.
+   */
+  firstTries?: FirstTryDot[];
   /** One entry per first-try answer that had timing (never a dialogue), kind = what the learner saw. Same presence rule. */
   latencies?: LatencySample[];
   /** Graded slots answered right on the first try whose shown kind is tile_build / type_ar / type_translit / listen_type. Same presence rule. */
@@ -71,6 +76,23 @@ export interface SessionSummary {
    * not introduce them). The app grades these with `existingOnly`, so a warm-up never creates a card.
    */
   warmupItems?: ItemId[];
+}
+
+export type FirstTryDot = 'correct' | 'almost' | 'hinted' | 'wrong';
+
+function firstTriesOf(state: SessionState): FirstTryDot[] {
+  const out: FirstTryDot[] = [];
+  for (const slot of answeredSlots(state)) {
+    const info = state.firstTryInfo[slot];
+    if (info?.checks) {
+      for (const c of info.checks) out.push(c.verdict === 'wrong' ? 'wrong' : c.verdict === 'almost' ? 'almost' : 'correct');
+      continue;
+    }
+    const v = state.firstTry[slot];
+    if (v === undefined) continue;
+    out.push(v === 'wrong' ? 'wrong' : info?.hinted ? 'hinted' : v === 'almost' ? 'almost' : 'correct');
+  }
+  return out;
 }
 
 /** Slots that have a first-try verdict (or, for a story, first-try checks), in slot order. */
@@ -214,6 +236,7 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
     ...(state.tracking
       ? {
           skillOutcomes: skillOutcomesOf(state),
+          firstTries: firstTriesOf(state),
           latencies: latenciesOf(state),
           productionFirstTryCorrect: productionFirstTryCorrect!,
           spokenAnswers: spokenAnswersOf(state),

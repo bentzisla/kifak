@@ -45,10 +45,7 @@ export function FriendsSettingsScreen() {
     return (
       <Screen scroll>
         <View style={{ gap: 16 }} testID="settings-screen">
-          <BackRow onPress={back} testID="settings-back" />
-          <AppText variant="heH1" accessibilityRole="header">
-            {copy.settings.title}
-          </AppText>
+          <BackRow onPress={back} testID="settings-back" title={copy.settings.title} />
           <SignInPrompt mode={mode === 'unavailable' ? 'unavailable' : mode === 'expired' ? 'expired' : 'signed-out'} />
         </View>
       </Screen>

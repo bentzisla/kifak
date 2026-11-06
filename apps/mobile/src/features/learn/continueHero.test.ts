@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { CHECKPOINT_MINUTES, LESSON_MINUTES, REVIEW_MINUTES, heroMinutes, heroSubtitle, heroTitle, ringState, waitingLine } from './continueHero';
+import { CHECKPOINT_MINUTES, LESSON_MINUTES, REVIEW_MINUTES, heroDetail, heroMinutes, heroSubtitle, heroTitle, ringState, waitingLine } from './continueHero';
 
 describe('heroMinutes', () => {
   it('estimates 5 for a lesson, 3 for a refresh, 8 for a checkpoint', () => {
@@ -55,5 +55,13 @@ describe('waitingLine (ADR 0016 §3)', () => {
   it('says nothing when nothing is due or the path is finished', () => {
     expect(waitingLine('lesson', 0)).toBeNull();
     expect(waitingLine('finished', 5)).toBeNull();
+  });
+});
+
+describe('heroDetail', () => {
+  it('joins the step, the unit and the minutes with dots', () => {
+    expect(heroDetail('lesson', { unitLabel: 'יחידה 3' })).toBe(`השיעור הבא · יחידה 3 · ${LESSON_MINUTES} דק׳`);
+    expect(heroDetail('refresh', { refreshCount: 12 })).toBe(`12 מילים לרענון · ${REVIEW_MINUTES} דק׳`);
+    expect(heroDetail('checkpoint', {})).toBe(`סוף היחידה · ${CHECKPOINT_MINUTES} דק׳`);
   });
 });

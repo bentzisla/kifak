@@ -3,10 +3,10 @@ import { ReactNode, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
-import { FocusPressable, Icon, radius, space, useTheme } from '@/ui';
+import { FocusPressable, Icon, mk, useTheme } from '@/ui';
 
 import { AudioButton } from './AudioButton';
-import { rowFromRight } from './layout';
+import { alignStart, rowFromRight } from './layout';
 import { GlossOnLongPress } from './WordGloss';
 
 export interface ChoiceItem {
@@ -25,13 +25,15 @@ interface Props {
   correctIndex?: number;
   /** Options already picked wrong while the question is still open (a dialogue line is answered again in place): red and locked. */
   wrongIndexes?: readonly number[];
+  /** The mockup's `.ropts`: short options side by side in one row, centred (a reading drill's three readings). */
+  grid?: boolean;
 }
 
 /**
  * Column of selectable OptionCards (radio semantics). testIDs `option-<index>`. A tap anywhere on a card selects it;
  * glossable words inside open their gloss on long-press only (GlossOnLongPress).
  */
-export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndexes }: Props) {
+export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndexes, grid = false }: Props) {
   const { theme } = useTheme();
   const c = theme.colors;
   const [selected, setSelected] = useState<number | undefined>();
@@ -42,7 +44,7 @@ export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndex
   };
 
   return (
-    <View style={styles.list} accessibilityRole="radiogroup">
+    <View style={grid ? styles.grid : styles.list} accessibilityRole="radiogroup">
       {items.map((item, i) => {
         const revealed = correctIndex !== undefined;
         const isSel = selected === i;
@@ -50,14 +52,14 @@ export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndex
         const missed = !!wrongIndexes?.includes(i);
         const isWrongPick = missed || (revealed && isSel && i !== correctIndex);
         const locked = disabled || missed;
-        const bg = isCorrect ? c.successSoft : isWrongPick ? c.errorSoft : isSel ? c.primarySoft : c.surface;
+        const bg = isCorrect ? c.successSoft : isWrongPick ? c.errorSoft : isSel ? c.primarySoft : c.bg;
         const border = isCorrect ? c.success : isWrongPick ? c.error : isSel ? c.primary : c.border;
         // State is never colour alone (docs/03 §2.5): a revealed card also carries its ✓ / ✕.
         const mark = isCorrect ? 'check' : isWrongPick ? 'close' : undefined;
         return (
-          <View key={item.key} style={styles.row}>
+          <View key={item.key} style={grid ? styles.cell : styles.row}>
             <FocusPressable
-              ringRadius={radius.md}
+              ringRadius={mk(16)}
               testID={`option-${i}`}
               accessibilityRole="radio"
               accessibilityState={{ selected: isSel, disabled: locked }}
@@ -66,19 +68,27 @@ export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndex
               onPress={() => choose(i)}
               style={({ pressed }) => [
                 styles.card,
+                grid && styles.gridCard,
+                // The mockup's `.gopt`: a 1.5 line with a 2-pt line under it; a chosen card takes a 2-pt line in the unit colour.
+                isSel || isCorrect || isWrongPick ? styles.chosen : null,
                 { backgroundColor: bg, borderColor: border, transform: [{ scale: pressed && !locked ? 0.98 : 1 }] },
               ]}
             >
-              <GlossOnLongPress onTap={locked ? undefined : () => choose(i)}>{item.node}</GlossOnLongPress>
+              <View style={styles.inner}>
+                <View style={[styles.content, grid && styles.gridContent]}>
+                  <GlossOnLongPress onTap={locked ? undefined : () => choose(i)}>{item.node}</GlossOnLongPress>
+                </View>
+                {/* The option's own audio, a quiet speaker inside the card at its end (the mockup's cards have no disc beside them). */}
+                {item.audio !== undefined && (
+                  <AudioButton size="sm" muted={!enabled} onPress={() => play(item.audio!)} testID={`option-audio-${i}`} />
+                )}
+              </View>
               {mark ? (
-                <View style={styles.mark} pointerEvents="none">
+                <View style={grid ? styles.gridMark : styles.mark} pointerEvents="none">
                   <Icon name={mark} size={18} color={isCorrect ? 'success' : 'error'} strokeWidth={3} />
                 </View>
               ) : null}
             </FocusPressable>
-            {item.audio !== undefined && (
-              <AudioButton size="md" muted={!enabled} onPress={() => play(item.audio!)} testID={`option-audio-${i}`} />
-            )}
           </View>
         );
       })}
@@ -87,19 +97,27 @@ export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndex
 }
 
 const styles = StyleSheet.create({
-  list: { gap: space.s2, alignSelf: 'stretch' },
-  row: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3 },
+  list: { gap: mk(8), alignSelf: 'stretch' },
+  row: { flexDirection: rowFromRight, alignItems: 'center' },
   card: {
     flex: 1,
     minWidth: 0,
     minHeight: 54,
-    borderWidth: 2,
-    borderRadius: radius.md,
-    paddingHorizontal: space.s8,
-    paddingVertical: space.s1,
+    borderWidth: 1.5,
+    borderBottomWidth: 3.5,
+    borderRadius: mk(16),
+    paddingHorizontal: mk(14),
+    paddingVertical: mk(10) - 1,
     justifyContent: 'center',
-    alignItems: 'center',
   },
-  // At the end (left) edge, clear of the centred text.
-  mark: { position: 'absolute', end: space.s4, top: 0, bottom: 0, justifyContent: 'center' },
+  chosen: { borderWidth: 2, borderBottomWidth: 2, paddingVertical: mk(10) },
+  inner: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(10) },
+  content: { flex: 1, minWidth: 0, alignItems: alignStart },
+  grid: { flexDirection: rowFromRight, gap: mk(8), alignSelf: 'stretch' },
+  cell: { flex: 1, minWidth: 0 },
+  gridCard: { paddingHorizontal: mk(4), minHeight: mk(48) },
+  gridContent: { alignItems: 'center' },
+  gridMark: { position: 'absolute', end: mk(6), top: mk(4) },
+  // At the end (left) edge.
+  mark: { position: 'absolute', end: mk(14), top: 0, bottom: 0, justifyContent: 'center' },
 });

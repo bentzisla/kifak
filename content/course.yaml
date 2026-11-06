@@ -36,6 +36,12 @@ sections:
   - id: r01
     titleHe: כמו עברית
     dir: r01-letters
+  - id: r02
+    titleHe: עוד אותיות וניקוד
+    dir: r02-letters
+  - id: r03
+    titleHe: השוק
+    dir: r03-letters
 - id: 1
   titleHe: השיחה הראשונה
   cefr: Pre-A1 → A1

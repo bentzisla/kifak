@@ -1,0 +1,1036 @@
+# Deep lesson chapters of U29 (ADR 0026). Each chapter is its lesson's own exercises, copied verbatim (no new Arabic,
+# ADR 0024), with the tutor's Hebrew beats between them; the listed exercises moved to the check.
+# Every {ar:} form is taught by this unit. Ben reviews the beats while he learns the unit (ADR 0026 §8).
+chapters:
+- id: u29.d1
+  covers: u29.l1
+  titleHe: לבקש עזרה
+  minutes: 10
+  steps:
+  - kind: scene
+    titleHe: ברחוב בחיפה
+    bodyHe: '{אתה הולך|את הולכת} ברחוב בחיפה ולא {מוצא|מוצאת} את התחנה. על הספסל יושבת אישה מבוגרת. כדי לבקש ממנה עזרה צריך משפט אחד, ועוד שתי מילים שעושות אותו חמים.'
+    items:
+    - c.mumkin_tsa3edni
+    - c.shu_fi
+  - kind: predict
+    promptHe: '{ar:ممكن} פירושה "אפשר". איך לדעתך מבקשים בערבית "{תוכל|תוכלי} לעזור לי?"'
+    optionsHe:
+    - '"אפשר {תעזור|תעזרי} לי?": {ar:ممكن} ואחריה הפועל'
+    - רק הפועל "לעזור", בציווי
+    - רק המילה "עזרה"
+    answer: 0
+    revealHe: כן. {ar:ممكن تساعدني؟} היא מילולית "אפשר תעזור לי?". בעברית זה נשמע משובש, אבל בערבית זו הבקשה הרגילה והמנומסת.
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.mumkin_tsa3edni
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.shu_fi
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.musaa3ade
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: מבקשים עזרה
+      bodyHe: 'לגבר אומרים {ar:ممكن تساعدني؟}, ולאישה {ar:ممكن تساعديني؟}.
+
+        פירושו "תוכל לעזור לי?", בקשה מנומסת שמתאימה לכל אחד.
+
+        הכי חם: {ar:الله يخلّيك، ممكن تساعدني؟}.
+
+        התשובה הרגילה: {ar:أكيد! شو في؟} ("בטח! מה קרה?").
+
+        אפשר לענות גם {ar:تكرم} או {ar:من عيوني}, שכבר למדנו.'
+      examples:
+      - ar: ممكن تساعدني؟
+        heTranslit: מֻמְכִּן תְסַאעִדְנִי?
+      - ar: أكيد! شو في؟
+        heTranslit: אַכִּיד! שוּ פִי?
+  - kind: insight
+    move: anchor
+    titleHe: ס-ע-ד, כמו בעברית
+    bodyHe: 'ב-{ar:مساعدة} וב-{ar:تساعدني} יש שלוש אותיות שורש: ס-ע-ד. זה השורש העברי של סעד, סיעוד ולסעוד, כמו ב"וסעדו לבכם". עזרה בערבית היא סעד.'
+    simplerHe: '{זכור|זכרי} ס-ע-ד, כמו "סעד": {ar:مساعدة} = עזרה, {ar:تساعدني} = {תעזור|תעזרי} לי.'
+    items:
+    - w.musaa3ade
+  - kind: exercise
+    exercise:
+      kind: listen_select
+      prompt:
+        ar: ممكن تساعدني؟
+        heTranslit: מֻמְכִּן תְסַאעִדְנִי?
+      options:
+      - אתה יכול לבוא?
+      - תוכל לעזור לי?
+      - אתה רוצה עזרה?
+      - אתה צריך לחכות?
+      answer: 1
+  - kind: exercise
+    exercise:
+      kind: tile_build
+      promptHe: בטח! מה קרה?
+      answer:
+        ar: أكيد! شو في؟
+        heTranslit: אַכִּיד! שוּ פִי?
+      distractors:
+      - وين
+      - ليش
+      - مين
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: f.law_samaht_mumkin_X
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.jaar
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.mista3jil
+  - kind: insight
+    move: trap
+    titleHe: לאישה משתנות שתי מילים
+    bodyHe: 'כשמבקשים מאישה, משתנות שתי מילים ולא אחת: {ar:لو سمحتِ}, עם ִי בסוף, ו-{ar:تساعديني}, עם ִי באמצע. מי ששוכח אחת מהן עדיין יובן, אבל נשמע כמו מי שפונה לגבר.'
+  - kind: exercise
+    exercise:
+      kind: what_would_you_say
+      situationHe: '{אתה הולך|את הולכת} ברחוב בחיפה ולא {מוצא|מוצאת} את התחנה. {אתה רוצה|את רוצה} לבקש עזרה מאישה מבוגרת. מה {תגיד|תגידי} לה?'
+      options:
+      - ar: لو سمحت، ممكن تساعدني؟
+        heTranslit: לַו סַמַחְתּ, מֻמְכִּן תְסַאעִדְנִי?
+      - ar: لو سمحتِ، ممكن تساعديني؟
+        heTranslit: לַו סַמַחְתִּי, מֻמְכִּן תְסַאעְדִינִי?
+      - ar: شو في؟
+        heTranslit: שוּ פִי?
+      answer: 1
+      explainHe: מדברים עם אישה, ולכן אומרים {ar:لو سمحتِ} ו-{ar:تساعديني}.
+  - kind: insight
+    move: culture
+    titleHe: '"שאלוהים ישמור אותך"'
+    bodyHe: '{ar:الله يخلّيك} היא מילולית "שאלוהים ישמור אותך". זו לא הצהרה דתית: ככה אומרים "בבקשה" כשרוצים להישמע חמים, ברחוב, במסעדה ובעבודה. מי ששומע אותה מבין שאכפת לך ממנו, לא רק מהבקשה.'
+  - kind: exercise
+    exercise:
+      kind: speak
+      target:
+        ar: أنا مستعجل! ممكن تساعدني؟ / أنا مستعجلة! ممكن تساعدني؟
+        heTranslit: אַנַא מִסְתַעְגִ'ל! מֻמְכִּן תְסַאעִדְנִי? / אַנַא מִסְתַעְגְ'לֶה! מֻמְכִּן תְסַאעִדְנִי?
+        byGender:
+          m:
+            ar: أنا مستعجل! ممكن تساعدني؟
+            heTranslit: אַנַא מִסְתַעְגִ'ל! מֻמְכִּן תְסַאעִדְנִי?
+          f:
+            ar: أنا مستعجلة! ممكن تساعدني؟
+            heTranslit: אַנַא מִסְתַעְגְ'לֶה! מֻמְכִּן תְסַאעִדְנִי?
+      promptHe: 'אמרו בקול לכרים: אני {ממהר|ממהרת}! אתה יכול לעזור לי?'
+  check:
+  - kind: match_pairs
+    pairs:
+    - ar:
+        ar: مساعدة
+        heTranslit: מֻסַאעַדֶה
+      he: עזרה
+    - ar:
+        ar: جار
+        heTranslit: ג'ַאר
+      he: שכן
+    - ar:
+        ar: مستعجل
+        heTranslit: מִסְתַעְגִ'ל
+      he: ממהר
+    - ar:
+        ar: شو في؟
+        heTranslit: שוּ פִי?
+      he: מה קרה?
+    - ar:
+        ar: لحظة
+        heTranslit: לַחְטַ'ה
+      he: רגע
+  - kind: tile_build
+    promptHe: סליחה, תוכל לחכות רגע? (מדברים עם גבר)
+    answer:
+      ar: لو سمحت، ممكن تستنّى لحظة؟
+      heTranslit: לַו סַמַחְתּ, מֻמְכִּן תִסְתַנַּא לַחְטַ'ה?
+    distractors:
+    - بكرا
+    - رحت
+    - وين
+  - kind: translate_select
+    promptHe: השכנה צריכה עזרה.
+    options:
+    - ar: الجار بدّو مساعدة.
+      heTranslit: אִלְגַ'אר בִּדּוֹ מֻסַאעַדֶה.
+    - ar: الجارة مستعجلة.
+      heTranslit: אִלְגַ'ארַה מִסְתַעְגְ'לֶה.
+    - ar: الجارة بدّها مساعدة.
+      heTranslit: אִלְגַ'ארַה בִּדְּהַא מֻסַאעַדֶה.
+    - ar: الجارة ما بدّها مساعدة.
+      heTranslit: אִלְגַ'ארַה מַא בִּדְּהַא מֻסַאעַדֶה.
+    answer: 2
+    explainHe: '{ar:بدّها} פירושו "היא רוצה" או "היא צריכה", ו-{ar:الجارة} היא השכנה.'
+  - kind: say_he_to_ar
+    promptHe: אפשר את החשבון, בבקשה? (ה"בבקשה" החם, מילולית "שאלוהים ישמור אותך"; מדברים עם גבר)
+    target:
+      ar: ممكن الحساب، الله يخلّيك؟
+      heTranslit: מֻמְכִּן אִלְחִסַאבּ, אַלְלַה יְח'ַלִּיכּ?
+  missionHe: 'בפעם הבאה {שאתה מבקש|שאת מבקשת} עזרה, {אמור|אמרי} את זה קודם בלב בערבית: לגבר {ar:ممكن تساعدني؟}, לאישה {ar:ممكن تساعديني؟}.'
+- id: u29.d2
+  covers: u29.l2
+  titleHe: זה מקולקל
+  minutes: 10
+  steps:
+  - kind: scene
+    titleHe: המזגן שותק
+    bodyHe: אמצע אוגוסט, והמזגן בדירה הפסיק לעבוד. {אתה מתקשר|את מתקשרת} לבעל הבית. צריך להגיד שיש בעיה, ומה בדיוק לא עובד.
+    items:
+    - w.mushkle
+    - f.fi_mushkle_bi_X
+  - kind: predict
+    promptHe: בעברית אומרים "המזגן לא עובד", כאילו המזגן הוא עובד. מה לדעתך אומרים בערבית?
+    optionsHe:
+    - גם בערבית המזגן "עובד"
+    - יש מילה מיוחדת למכשיר שפועל
+    - אומרים "המזגן חי"
+    answer: 0
+    revealHe: 'נכון. {ar:شغّال} באה מ-{ar:شغل}, עבודה. מכשיר שפועל הוא "עובד", ממש כמו בעברית: {ar:المكيّف مش شغّال}.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.mushkle
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: f.fi_mushkle_bi_X
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.shu_elmushkle
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: מקולקל, שבור, עובד
+      bodyHe: '{ar:عطلان} = לא עובד: מזגן, מכונית, מעלית.
+
+        {ar:خربان} = שבור או הרוס.
+
+        על טלפון או מזגן אומרים את שתיהן.
+
+        {ar:شغّال} = עובד, פועל: {ar:المكيّف مش شغّال}.
+
+        התואר מתאים לשם: {ar:التلفون عطلان}, אבל {ar:السيّارة عطلانة}.'
+      examples:
+      - ar: المكيّف مش شغّال.
+        heTranslit: אִלְמְכַיֵּף מִש שַע'ַּאל.
+      - ar: السيّارة عطلانة.
+        heTranslit: אִסַּיַּארַה עַטְלַאנֶה.
+  - kind: exercise
+    exercise:
+      kind: listen_select
+      prompt:
+        ar: في مشكلة بالتلفون.
+        heTranslit: פִי מֻשְכְּלֶה בִּתִּלִפוֹן.
+      options:
+      - יש בעיה עם הטלפון.
+      - אין בעיה עם הטלפון.
+      - הטלפון חדש.
+      - יש לי טלפון.
+      answer: 0
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.mukayyef
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.3atlaan
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.shaghghaal
+  - kind: insight
+    move: trap
+    titleHe: מקולקל או מקולקלת
+    bodyHe: 'סוף התואר משתנה לפי הדבר: {ar:التلفون عطلان}, אבל {ar:السيّارة عطلانة}. הסיומת {ar:ة} היא סימן הנקבה, כמו ה-ָה ב"גדולה". מכונית היא נקבה גם בעברית, ולכן כאן העברית עוזרת.'
+    simplerHe: דבר בנקבה, כמו {ar:سيّارة}, מקבל {ar:عطلانة}. דבר בזכר, כמו {ar:تلفون}, מקבל {ar:عطلان}.
+  - kind: exercise
+    exercise:
+      kind: tile_build
+      promptHe: יש בעיה עם המזגן
+      answer:
+        ar: في مشكلة بالمكيّف.
+        heTranslit: פִי מֻשְכְּלֶה בִּלְמְכַיֵּף.
+      distractors:
+      - مبارح
+      - مش
+      - رحت
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.kharbaan
+  - kind: insight
+    move: anchor
+    titleHe: ח-ר-ב, כמו חורבה
+    bodyHe: '{ar:خربان} באה מהשורש ח-ר-ב, אותו שורש של חורבה וחורבן בעברית. {ar:عطلان} הוא מכשיר שלא עובד, ו-{ar:خربان} הוא משהו שהתקלקל ממש, "נחרב".'
+    simplerHe: 'ח-ר-ב כמו חורבה: {ar:خربان} = שבור, הרוס.'
+    items:
+    - w.kharbaan
+  - kind: exercise
+    exercise:
+      kind: match_pairs
+      pairs:
+      - ar:
+          ar: مشكلة
+          heTranslit: מֻשְכְּלֶה
+        he: בעיה
+      - ar:
+          ar: مكيّف
+          heTranslit: מְכַיֵּף
+        he: מזגן
+      - ar:
+          ar: شغّال
+          heTranslit: שַע'ַּאל
+        he: עובד (מכשיר)
+      - ar:
+          ar: خربان
+          heTranslit: ח'ַרְבַּאן
+        he: שבור
+      - ar:
+          ar: شو المشكلة؟
+          heTranslit: שוּ אִלְמֻשְכְּלֶה?
+        he: מה הבעיה?
+  - kind: exercise
+    exercise:
+      kind: speak_respond
+      questionAudio:
+        ar: شو المشكلة؟
+        heTranslit: שוּ אִלְמֻשְכְּלֶה?
+      expected:
+      - ar: التلفون خربان.
+        heTranslit: אִתִּלִפוֹן ח'ַרְבַּאן.
+      - ar: التلفون عطلان.
+        heTranslit: אִתִּלִפוֹן עַטְלַאן.
+      - ar: في مشكلة بالتلفون.
+        heTranslit: פִי מֻשְכְּלֶה בִּתִּלִפוֹן.
+      - ar: التلفون مش شغّال.
+        heTranslit: אִתִּלִפוֹן מִש שַע'ַּאל.
+      promptHe: שואלים אותך מה הבעיה. {ענה|עני} בקול שהטלפון מקולקל.
+  - kind: exercise
+    exercise:
+      kind: listen_type
+      meaningHe: מה דעתך? אני חושבת שעדיף שהאוכל של החתונה יהיה אצלנו בבית.
+      audio:
+        ar: شو رأيك؟ بفكّر إنّو أكل العرس عنّا في البيت أحسن.
+        heTranslit: שוּ רַאְיַכּ? בְּפַכֵּר אִנּוּ אַכֶל אִלְעֻרְס עִנַּא פִי אִלְבֵּית אַחְסַן.
+        speaker: umm_samir
+      answers:
+      - شو رأيك؟ بفكّر إنّو أكل العرس عنّا في البيت أحسن.
+      answersTranslit:
+      - שוּ רַאְיַכּ? בְּפַכֵּר אִנּוּ אַכֶל אִלְעֻרְס עִנַּא פִי אִלְבֵּית אַחְסַן.
+  check:
+  - kind: fill_gap
+    sentence:
+      ar: السيّارة عطلانة من مبارح.
+      heTranslit: אִסַּיַּארַה עַטְלַאנֶה מִן מְבַּארֵח.
+    gapIndex: 1
+    options:
+    - عطلان
+    - عطلانة
+    - شغّال
+    answer: 1
+    meaningHe: המכונית מקולקלת מאתמול.
+    explainHe: '{ar:سيّارة} היא נקבה, ולכן אומרים {ar:عطلانة}.'
+  - kind: tile_build
+    promptHe: המזגן לא עובד מאתמול
+    answer:
+      ar: المكيّف مش شغّال من مبارح.
+      heTranslit: אִלְמְכַיֵּף מִש שַע'ַּאל מִן מְבַּארֵח.
+    alsoAccept:
+    - ar: من مبارح المكيّف مش شغّال.
+      heTranslit: מִן מְבַּארֵח אִלְמְכַיֵּף מִש שַע'ַּאל.
+    distractors:
+    - بكرا
+    - ما
+    - هون
+    explainHe: לפני תואר כמו {ar:شغّال} שוללים ב-{ar:مش}, לא ב-{ar:ما}.
+  - kind: say_he_to_ar
+    promptHe: מה הבעיה?
+    target:
+      ar: شو المشكلة؟
+      heTranslit: שוּ אִלְמֻשְכְּלֶה?
+  - kind: say_he_to_ar
+    promptHe: שום דבר לא הסתדר.
+    target:
+      ar: ما زبط ولا إشي.
+      heTranslit: מַא זַבַּט וַלַא אִשִי.
+  missionHe: 'השבוע, כשמכשיר בבית לא עובד, {תאר|תארי} את זה לעצמך בערבית: {ar:مش شغّال} או {ar:خربان}.'
+- id: u29.d3
+  covers: u29.l3
+  titleHe: סליחה, לא התכוונתי
+  minutes: 10
+  steps:
+  - kind: scene
+    titleHe: המוזיקה מהדירה ממול
+    bodyHe: ערב. מהדירה ממול עולה מוזיקה חזקה, {ואתה רוצה|ואת רוצה} לישון. {אתה דופק|את דופקת} בדלת, וסמירה פותחת. איך מבקשים בלי לריב? מתחילים בהתנצלות.
+    items:
+    - c.bi3tazer
+    - c.ma3lesh
+  - kind: predict
+    promptHe: בעברית "סליחה" עושה הכול. בערבית יש כמה מילים. מה לדעתך אומרים כשנתקלים במישהו ברחוב?
+    optionsHe:
+    - '{ar:بعتذر}'
+    - '{ar:معلش}'
+    - '{ar:سامحني}'
+    answer: 1
+    revealHe: '{ar:معلش} היא הסליחה הקטנה, לדברים של רגע. {ar:بعتذر} מנומסת ורשמית יותר, ו-{ar:سامحني} שמורה לפגיעה אמיתית.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.bi3tazer
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.aasef
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.ma3lesh
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: שלוש דרכים להגיד סליחה
+      bodyHe: '- {ar:بعتذر} = אני {מתנצל|מתנצלת}. מנומס וחם.
+
+        - {ar:آسف} = סליחה, אני מצטער. אישה אומרת {ar:آسفة}.
+
+        - {ar:معلش} = סליחה קטנה: כשנתקלים במישהו או מאחרים קצת.
+
+        {ar:مش قصدي} פירושו "לא התכוונתי".'
+      examples:
+      - ar: بعتذر، مش قصدي.
+        heTranslit: בַּעְתַזֵר, מִש אַצְדִי.
+      - ar: آسفة كتير!
+        heTranslit: אַסְפֶה כְּתִיר!
+  - kind: exercise
+    exercise:
+      kind: listen_select
+      prompt:
+        ar: آسفة كتير!
+        heTranslit: אַסְפֶה כְּתִיר!
+      options:
+      - אני מאוד עייפה!
+      - אני מאוד ממהרת!
+      - אני מאוד מצטערת!
+      - תודה רבה!
+      answer: 2
+  - kind: exercise
+    exercise:
+      kind: listen_type
+      audio: c.ma3lesh
+      answers:
+      - معلش
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.samehni
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.mish_qasdi
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.mumkin_twatti_elsawt
+  - kind: insight
+    move: why
+    titleHe: סולם של התנצלויות
+    bodyHe: 'אפשר לסדר את ההתנצלויות לפי גודל: {ar:معلش} על דבר קטן, {ar:آسف} או {ar:آسفة} כש{אתה מצטער|את מצטערת} באמת, {ar:بعتذر} כשרוצים להישמע מנומסים, ו-{ar:سامحني} כשפגעת במישהו.'
+  - kind: insight
+    move: anchor
+    for: challenge
+    titleHe: לו סמחת וסאמחני
+    bodyHe: '{ar:سامحني} ו-{ar:لو سمحت} באות מאותו שורש: ס-מ-ח. {ar:لو سمحت} היא מילולית "אם {תרשה|תרשי}", ו-{ar:سامحني} היא "{סלח|סלחי} לי". בשתיהן מבקשים מהשני להיות נדיב: לתת רשות, או למחול.'
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: מקבלים התנצלות
+      bodyHe: 'מישהו אומר לך {ar:بعتذر} או {ar:آسف}? אפשר לענות:
+
+        - {ar:معلش} = לא נורא
+
+        - {ar:ولا يهمّك} = אל תדאג, שכבר למדנו
+
+        הכי טבעי לחבר את שתיהן: {ar:معلش، ولا يهمّك}.
+
+        התנצלות חזקה יותר: {ar:سامحني} ("סלח לי"), לאישה {ar:سامحيني}.'
+      examples:
+      - ar: معلش، ولا يهمّك.
+        heTranslit: מַעְלֵש, וַלַא יְהִמַּכּ.
+  - kind: insight
+    move: why
+    titleHe: מאיפה באה {ar:معلش}
+    bodyHe: '{ar:معلش} היא קיצור של "אין עליו כלום": אין על זה חוב, אין מה לשלם. לכן היא עובדת לשני הכיוונים: כהתנצלות קטנה, וכתשובה "לא נורא".'
+  - kind: exercise
+    exercise:
+      kind: dialogue
+      lines:
+      - speaker: samira
+        text:
+          ar: مسا الخير! شو في؟
+          heTranslit: מַסַא אִלְח'ֵיר! שוּ פִי?
+      - speaker: user
+        text:
+          ar: مسا النور. بعتذر، بس في دوشة كتير.
+          heTranslit: מַסַא אִנּוּר. בַּעְתַזֵר, בַּס פִי דּוֹשֶה כְּתִיר.
+        userTask: speak
+        hintHe: ענו לברכת הערב, התנצלו, ואמרו לה שיש הרבה רעש
+      - speaker: samira
+        text:
+          ar: دوشة؟ من عندي؟
+          heTranslit: דּוֹשֶה? מִן עִנְדִי?
+      - speaker: user
+        text:
+          ar: بصراحة، آه. ممكن توطّي الصوت، لو سمحتِ؟
+          heTranslit: בְּצַרַאחַה, אַהּ. מֻמְכִּן תְוַטִּי אִצַּוְתּ, לַו סַמַחְתִּי?
+        userTask: tile_build
+        distractors:
+        - بكرا
+        - رحت
+        - هون
+        hintHe: אמרו בכנות שכן, ובקשו ממנה בנימוס להנמיך את הקול (מדברים עם אישה)
+      - speaker: samira
+        text:
+          ar: آسفة كتير! سامحني، مش قصدي. / آسفة كتير! سامحيني، مش قصدي.
+          heTranslit: אַסְפֶה כְּתִיר! סַאמְחְנִי, מִש אַצְדִי. / אַסְפֶה כְּתִיר! סַאמְחִינִי, מִש אַצְדִי.
+          byGender:
+            m:
+              ar: آسفة كتير! سامحني، مش قصدي.
+              heTranslit: אַסְפֶה כְּתִיר! סַאמְחְנִי, מִש אַצְדִי.
+            f:
+              ar: آسفة كتير! سامحيني، مش قصدي.
+              heTranslit: אַסְפֶה כְּתִיר! סַאמְחִינִי, מִש אַצְדִי.
+      - speaker: user
+        text:
+          ar: معلش، ولا يهمِّك.
+          heTranslit: מַעְלֵש, וַלַא יְהִמִּכּ.
+        userTask: select
+        options:
+        - ar: شو المشكلة؟
+          heTranslit: שוּ אִלְמֻשְכְּלֶה?
+        - ar: معلش، ولا يهمِّك.
+          heTranslit: מַעְלֵש, וַלַא יְהִמִּכּ.
+        - ar: مش قصدي.
+          heTranslit: מִש אַצְדִי.
+        answer: 1
+        hintHe: קבלו את ההתנצלות שלה בנימוס (מדברים עם אישה)
+      - speaker: samira
+        text:
+          ar: من عيوني، هلّق.
+          heTranslit: מִן עְיוּנִי, הַלַּא.
+      - speaker: user
+        text:
+          ar: شكرا كتير! تصبحي على خير.
+          heTranslit: שֻכְּרַן כְּתִיר! תִצְבְּחִי עַלַא ח'ֵיר.
+        userTask: say
+        hintHe: תודה רבה! לילה טוב.
+      - speaker: samira
+        text:
+          ar: وإنتَ من أهلو! / وإنتِ من أهلو!
+          heTranslit: וּאִנְתֶה מִן אַהְלוֹ! / וּאִנְתִ מִן אַהְלוֹ!
+          byGender:
+            m:
+              ar: وإنتَ من أهلو!
+              heTranslit: וּאִנְתֶה מִן אַהְלוֹ!
+            f:
+              ar: وإنتِ من أهلو!
+              heTranslit: וּאִנְתִ מִן אַהְלוֹ!
+  - kind: exercise
+    exercise:
+      kind: speak_respond
+      questionAudio:
+        ar: آسف، مش قصدي!
+        heTranslit: אַסֵף, מִש אַצְדִי!
+      expected:
+      - ar: معلش، ولا يهمّك.
+        heTranslit: מַעְלֵש, וַלַא יְהִמַּכּ.
+      - ar: ولا يهمّك.
+        heTranslit: וַלַא יְהִמַּכּ.
+      - ar: معلش.
+        heTranslit: מַעְלֵש.
+      promptHe: גבר מתנצל בפניך. {קבל|קבלי} את ההתנצלות בנימוס.
+  check:
+  - kind: what_would_you_say
+    situationHe: 'השכן נתקל בך ברחוב ואומר: "סליחה, לא התכוונתי!". {ענה|עני} לו שזה לא נורא.'
+    options:
+    - ar: مش قصدي.
+      heTranslit: מִש אַצְדִי.
+    - ar: معلش، ولا يهمّك.
+      heTranslit: מַעְלֵש, וַלַא יְהִמַּכּ.
+    - ar: ممكن تساعدني؟
+      heTranslit: מֻמְכִּן תְסַאעִדְנִי?
+    answer: 1
+    explainHe: על התנצלות עונים {ar:معلش} ("לא נורא") ו-{ar:ولا يهمّك} ("אל תדאג").
+  - kind: listen_select
+    prompt:
+      ar: في دوشة كتير. ممكن توطّي الصوت؟
+      heTranslit: פִי דּוֹשֶה כְּתִיר. מֻמְכִּן תְוַטִּי אִצַּוְתּ?
+    options:
+    - יש הרבה רעש. אפשר להנמיך את הקול?
+    - אין רעש. אפשר להגביר את הקול?
+    - יש הרבה רעש. אני לא שומע אותך.
+    - יש בעיה עם הטלפון. אפשר עזרה?
+    answer: 0
+  - kind: say_he_to_ar
+    promptHe: לא, אני לא {שומע|שומעת} אותך. יש רעש! (מדברים עם גבר)
+    target:
+      ar: لأ، ما بسمعك. في دوشة!
+      heTranslit: לַאא, מַא בִּסְמַעַכּ. פִי דּוֹשֶה!
+  - kind: say_he_to_ar
+    promptHe: סליחה, אני {מצטער|מצטערת}, לא התכוונתי
+    target:
+      ar: آسف، مش قصدي. / آسفة، مش قصدي.
+      heTranslit: אַסֵף, מִש אַצְדִי. / אַסְפֶה, מִש אַצְדִי.
+      byGender:
+        m:
+          ar: آسف، مش قصدي.
+          heTranslit: אַסֵף, מִש אַצְדִי.
+        f:
+          ar: آسفة، مش قصدي.
+          heTranslit: אַסְפֶה, מִש אַצְדִי.
+    alsoAccept:
+    - ar: بعتذر، مش قصدي.
+      heTranslit: בַּעְתַזֵר, מִש אַצְדִי.
+  missionHe: מחר, על הסליחה הקטנה הראשונה שלך, {אמור|אמרי} בלב {ar:معلش}.
+- id: u29.d4
+  covers: u29.l4
+  titleHe: להתלונן בנימוס
+  minutes: 11
+  steps:
+  - kind: scene
+    titleHe: בחדר ההמתנה
+    bodyHe: '{אתה יושב|את יושבת} במרפאה כבר שעה. חם, החלון סגור, והתור לא זז. אפשר להתפוצץ, ואפשר להתלונן כך שירצו לעזור לך.'
+    items:
+    - c.saarli_sa3a_bastanna
+    - c.mish_ma3ool
+  - kind: predict
+    promptHe: מה לדעתך הכי עובד בתלונה בערבית?
+    optionsHe:
+    - להתחיל בעובדה, ואחריה בקשה מנומסת
+    - להרים את הקול כדי שישמעו
+    - לבקש מיד את המנהל
+    answer: 0
+    revealHe: 'עובדה ואחריה בקשה: {ar:صارلي ساعة بستنّى}, ואז {ar:ممكن تساعدني، لو سمحت؟}. גם {ar:مش معقول!} מכוונת למצב, לא לאדם שמולך.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: g.mumkin_verb
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.mish_ma3ool
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.saarli_sa3a_bastanna
+  - kind: exercise
+    exercise:
+      kind: grammar_tip
+  - kind: exercise
+    exercise:
+      kind: what_would_you_say
+      situationHe: '{אתה מחכה|את מחכה} במרפאה כבר שעה. {אתה רוצה|את רוצה} להתלונן בנימוס לפקיד. מה {תגיד|תגידי} לו?'
+      options:
+      - ar: سكّر الباب.
+        heTranslit: סַכֵּר אִלְבַּאבּ.
+      - ar: معلش، ولا يهمّك.
+        heTranslit: מַעְלֵש, וַלַא יְהִמַּכּ.
+      - ar: صارلي ساعة بستنّى. ممكن تساعدني، لو سمحت؟
+        heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא. מֻמְכִּן תְסַאעִדְנִי, לַו סַמַחְתּ?
+      answer: 2
+      explainHe: קודם אומרים את העובדה, ואחר כך מבקשים בנימוס עם {ar:ممكن} ו-{ar:لو سمحت}.
+  - kind: insight
+    move: why
+    titleHe: '"נהיה לי שעה"'
+    bodyHe: מילולית {ar:صارلي ساعة بستنّى} היא "נהיה לי שעה, אני מחכה". החלק הראשון, {ar:صارلي}, הוא "נהיה לי". בעברית אומרים "כבר שעה", ובערבית הזמן "נהיה לך".
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.shob
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.daruuri
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.iza_biddak
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: מתלוננים בלי לריב
+      bodyHe: 'תלונה טובה היא עובדה, ואחריה בקשה מנומסת:
+
+        - {ar:صارلي ساعة بستنّى} = אני מחכה כבר שעה
+
+        - {ar:مش معقول!} = לא ייאמן! (על המצב, לא על האדם)
+
+        - {ar:ما بصير هيك} = זה לא בסדר ככה
+
+        ואז מבקשים: {ar:ممكن تساعدني، لو سمحت؟}'
+      examples:
+      - ar: مش معقول! صارلي ساعة بستنّى.
+        heTranslit: מִש מַעְאוּל! צַארְלִי סַאעַה בַּסְתַנַּא.
+      - ar: ما بصير هيك.
+        heTranslit: מַא בְּצִיר הֵיכּ.
+  - kind: exercise
+    exercise:
+      kind: match_pairs
+      pairs:
+      - ar:
+          ar: مش معقول!
+          heTranslit: מִש מַעְאוּל!
+        he: לא ייאמן!
+      - ar:
+          ar: شوب
+          heTranslit: שוֹבּ
+        he: חום (מזג אוויר)
+      - ar:
+          ar: ضروري
+          heTranslit: צַ'רוּרִי
+        he: דחוף
+      - ar:
+          ar: إذا بدّك
+          heTranslit: אִזַא בִּדַּכּ
+        he: אם אתה רוצה
+      - ar:
+          ar: صارلي ساعة بستنّى
+          heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא
+        he: אני מחכה כבר שעה
+  - kind: insight
+    move: trap
+    titleHe: אחרי {ar:ممكن}, בלי ב
+    bodyHe: 'אחרי {ar:ممكن} בא הפועל בלי ה-ב שבהתחלה: {ar:ممكن تحكي}, ולא {ar:بتحكي}. גם בעברית אחרי "תוכל" לא אומרים "מדבר" אלא "לדבר". ה-ב מסמנת פעולה שקורית, ובבקשה הפעולה עוד לא קרתה.'
+    simplerHe: 'אחרי {ar:ممكن} אומרים {ar:تحكي}, {ar:تسكّر}, {ar:تفتح}: בלי ב.'
+  - kind: exercise
+    exercise:
+      kind: listen_select
+      prompt:
+        ar: ممكن تفتح الشبّاك؟
+        heTranslit: מֻמְכִּן תִפְתַח אִשֻּׁבַּאכּ?
+      options:
+      - תפתח את החלון!
+      - אני יכול לפתוח את החלון.
+      - תוכל לפתוח את החלון?
+      - אפשר לסגור את החלון?
+      answer: 2
+  - kind: exercise
+    exercise:
+      kind: say_he_to_ar
+      promptHe: דבר לאט! (פנייה ישירה לגבר)
+      target:
+        ar: احكي شوي شوي.
+        heTranslit: אִחְכִּי שְוַיּ שְוַיּ.
+  - kind: insight
+    move: culture
+    titleHe: מתחילים במשהו שכולם מסכימים עליו
+    bodyHe: 'על החום מדברים הרבה, והוא פתיחה טובה לבקשה: {ar:شوب كتير هون!}, ואז {ar:ممكن تفتح الشبّاك؟}. קודם דבר שכולם מסכימים עליו, ורק אחר כך הבקשה.'
+    items:
+    - w.shob
+  - kind: exercise
+    exercise:
+      kind: speak_respond
+      questionAudio:
+        ar: شوب كتير هون!
+        heTranslit: שוֹבּ כְּתִיר הוֹן!
+      expected:
+      - ar: معك حق! ممكن تفتح الشبّاك، لو سمحت؟
+        heTranslit: מַעַכּ חַא! מֻמְכִּן תִפְתַח אִשֻּׁבַּאכּ, לַו סַמַחְתּ?
+      - ar: آه، معك حق! ممكن تفتح الشبّاك؟
+        heTranslit: אַהּ, מַעַכּ חַא! מֻמְכִּן תִפְתַח אִשֻּׁבַּאכּ?
+      - ar: معك حق. بتقدر تفتح الشبّاك، لو سمحت؟
+        heTranslit: מַעַכּ חַא. בְּתִאְדַר תִפְתַח אִשֻּׁבַּאכּ, לַו סַמַחְתּ?
+      - ar: ممكن تفتح الشبّاك، لو سمحت؟
+        heTranslit: מֻמְכִּן תִפְתַח אִשֻּׁבַּאכּ, לַו סַמַחְתּ?
+      promptHe: כרים אומר שחם מאוד בחדר. {הסכם|הסכימי} איתו, ובקשו ממנו בנימוס לפתוח את החלון.
+  check:
+  - kind: tile_build
+    promptHe: תוכלי לדבר לאט? (מדברים עם אישה)
+    answer:
+      ar: ممكن تحكي شوي شوي؟
+      heTranslit: מֻמְכִּן תִחְכִּי שְוַיּ שְוַיּ?
+    distractors:
+    - بتحكي
+    - احكي
+    explainHe: 'אחרי {ar:ممكن} בא הפועל בלי {ar:ب}: {ar:تحكي} ולא {ar:بتحكي}.'
+  - kind: fill_gap
+    sentence:
+      ar: لو سمحت، ممكن تسكّر الباب؟
+      heTranslit: לַו סַמַחְתּ, מֻמְכִּן תְסַכֵּר אִלְבַּאבּ?
+    gapIndex: 3
+    options:
+    - سكّر
+    - تسكّر
+    - تفتح
+    answer: 1
+    meaningHe: סליחה, תוכל לסגור את הדלת?
+    explainHe: '{ar:سكّر} הוא ציווי ישיר. אחרי {ar:ممكن} אומרים {ar:تسكّر}.'
+  - kind: say_he_to_ar
+    promptHe: תוכל לסגור את החלון, בבקשה? (מדברים עם גבר)
+    target:
+      ar: ممكن تسكّر الشبّاك، لو سمحت؟
+      heTranslit: מֻמְכִּן תְסַכֵּר אִשֻּׁבַּאכּ, לַו סַמַחְתּ?
+    alsoAccept:
+    - ar: لو سمحت، ممكن تسكّر الشبّاك؟
+      heTranslit: לַו סַמַחְתּ, מֻמְכִּן תְסַכֵּר אִשֻּׁבַּאכּ?
+    - ar: ممكن تسكّر الشبّاك، من فضلك؟
+      heTranslit: מֻמְכִּן תְסַכֵּר אִשֻּׁבַּאכּ, מִן פַצְ'לַכּ?
+  - kind: say_he_to_ar
+    promptHe: לא ייאמן! אני מחכה כבר שעה.
+    target:
+      ar: مش معقول! صارلي ساعة بستنّى.
+      heTranslit: מִש מַעְאוּל! צַארְלִי סַאעַה בַּסְתַנַּא.
+  missionHe: 'בפעם הבאה {שאתה מחכה|שאת מחכה} בתור, {נסח|נסחי} בלב תלונה בשני חלקים: {ar:صارلي ساعة بستنّى}, ואז {ar:ممكن تساعدني؟}.'
+- id: u29.d5
+  covers: u29.l5
+  titleHe: מתי יתקנו
+  minutes: 10
+  steps:
+  - kind: scene
+    titleHe: מחכים לטכנאי
+    bodyHe: המזגן עדיין לא עובד, ובעל הבית אמר שיבוא טכנאי. {אתה רוצה|את רוצה} לדעת מתי, וכשהוא יגיע, להסביר לו מה הבעיה.
+    items:
+    - w.fanni
+    - c.rah_yiji
+  - kind: predict
+    promptHe: איך לדעתך הופכים "הוא בא" ל"הוא יבוא"?
+    optionsHe:
+    - מוסיפים מילה קטנה לפני הפועל
+    - משנים את סוף הפועל
+    - רק מוסיפים "מחר"
+    answer: 0
+    revealHe: 'מוסיפים {ar:رح}: {ar:رح ييجي} = הוא יבוא. {ar:رح} היא סימן העתיד.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.fanni
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.rah_yiji
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: f.emta_rah_X
+  - kind: insight
+    move: story
+    titleHe: מאימתי, כמו במשנה
+    bodyHe: '{ar:إيمتى} היא "מתי", ובעברית העתיקה יש לה אחות: אֵימָתַי. המשנה נפתחת במילים "מאימתי קורין את שמע בערבית", ו"בערבית" שם פירושו "בערב".'
+    source: משנה, ברכות א, א
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: מתי זה יסודר?
+      bodyHe: 'שואלים מתי עם {ar:إيمتى رح…؟}: {ar:إيمتى رح ييجي الفنّي؟}
+
+        {ar:رح} כבר למדנו: הוא אומר שזה יקרה בעתיד.
+
+        עונים עם זמן: {ar:بكرا الصبح}, {ar:الساعة وحدة} או {ar:بعد شوي}.'
+      examples:
+      - ar: إيمتى رح ييجي الفنّي؟
+        heTranslit: אֵימְתַא רַח יִיגִ'י אִלְפַנִּי?
+      - ar: الفنّي رح ييجي بكرا الصبح.
+        heTranslit: אִלְפַנִּי רַח יִיגִ'י בֻּכְּרַא אִצֻּבְּח.
+  - kind: insight
+    move: why
+    for: challenge
+    titleHe: מאיפה {ar:رح}
+    bodyHe: '{ar:رح} התקצרה ממילה שפירושה "הולך". "הוא הולך לבוא" נהיה "הוא יבוא", בדיוק כמו going to באנגלית.'
+  - kind: exercise
+    exercise:
+      kind: listen_select
+      prompt:
+        ar: الفنّي رح ييجي بكرا الصبح.
+        heTranslit: אִלְפַנִּי רַח יִיגִ'י בֻּכְּרַא אִצֻּבְּח.
+      options:
+      - הטכנאי בא אתמול בבוקר.
+      - הטכנאי יבוא מחר בבוקר.
+      - הטכנאי לא יבוא מחר.
+      - המנהל יבוא מחר בבוקר.
+      answer: 1
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.taslee7
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: f.mumkin_tsalleh_X
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.maqtoo3
+  - kind: insight
+    move: anchor
+    titleHe: ק-ט-ע, כמו קטע
+    bodyHe: '{ar:مقطوعة} באה מהשורש ק-ט-ע, כמו "קטע" ו"קטיעה" בעברית. מים וחשמל "נחתכים": {ar:المي مقطوعة} = המים קטועים, אין מים.'
+    items:
+    - w.maqtoo3
+  - kind: exercise
+    exercise:
+      kind: what_would_you_say
+      situationHe: הטכנאי גמר לתקן את המזגן. {אתה רוצה|את רוצה} לדעת כמה זה עולה. מה {תשאל|תשאלי}?
+      options:
+      - ar: قدّيش التصليح؟
+        heTranslit: אַדֵּיש אִתַּצְלִיח?
+      - ar: إيمتى رح ييجي الفنّي؟
+        heTranslit: אֵימְתַא רַח יִיגִ'י אִלְפַנִּי?
+      - ar: شو المشكلة؟
+        heTranslit: שוּ אִלְמֻשְכְּלֶה?
+      answer: 0
+      explainHe: '{ar:قدّيش} פירושו "כמה (עולה)", ו-{ar:التصليح} הוא התיקון.'
+  - kind: exercise
+    exercise:
+      kind: dialogue
+      lines:
+      - speaker: karim
+        text:
+          ar: صباح الخير! كيفك؟ / صباح الخير! كيفكِ؟
+          heTranslit: צַבַּאח אִלְח'ֵיר! כִּיפַכּ? / צַבַּאח אִלְח'ֵיר! כִּיפִכּ?
+          byGender:
+            m:
+              ar: صباح الخير! كيفك؟
+              heTranslit: צַבַּאח אִלְח'ֵיר! כִּיפַכּ?
+            f:
+              ar: صباح الخير! كيفكِ؟
+              heTranslit: צַבַּאח אִלְח'ֵיר! כִּיפִכּ?
+      - speaker: user
+        text:
+          ar: صباح النور. شوب كتير هون! في مشكلة بالمكيّف؟
+          heTranslit: צַבַּאח אִנּוּר. שוֹבּ כְּתִיר הוֹן! פִי מֻשְכְּלֶה בִּלְמְכַיֵּף?
+        userTask: say
+        hintHe: בוקר אור. חם מאוד כאן! יש בעיה עם המזגן?
+        alsoAccept:
+        - ar: صباح النور. حرّ كتير هون! في مشكلة بالمكيّف؟
+          heTranslit: צַבַּאח אִנּוּר. חַרּ כְּתִיר הוֹן! פִי מֻשְכְּלֶה בִּלְמְכַיֵּף?
+      - speaker: karim
+        text:
+          ar: آه، المكيّف عطلان من مبارح.
+          heTranslit: אַהּ, אִלְמְכַיֵּף עַטְלַאן מִן מְבַּארֵח.
+      - speaker: user
+        text:
+          ar: مش معقول! إيمتى رح ييجي الفنّي؟
+          heTranslit: מִש מַעְאוּל! אֵימְתַא רַח יִיגִ'י אִלְפַנִּי?
+        userTask: tile_build
+        distractors:
+        - مبارح
+        - كان
+        - هون
+        hintHe: אמרו שזה לא ייאמן, ושאלו מתי הטכנאי יבוא
+      - speaker: karim
+        text:
+          ar: ما بعرف. شكلو المدير مشغول.
+          heTranslit: מַא בַּעְרֵף. שַכְּלוֹ אִלְמֻדִיר מַשְׁע'וּל.
+      - speaker: user
+        text:
+          ar: ممكن تحكي مع المدير، لو سمحت؟ ضروري!
+          heTranslit: מֻמְכִּן תִחְכִּי מַע אִלְמֻדִיר, לַו סַמַחְתּ? צַ'רוּרִי!
+        userTask: say
+        hintHe: אתה יכול לדבר עם המנהל, בבקשה? זה דחוף!
+        alsoAccept:
+        - ar: بتقدر تحكي مع المدير، لو سمحت؟ ضروري!
+          heTranslit: בְּתִאְדַר תִחְכִּי מַע אִלְמֻדִיר, לַו סַמַחְתּ? צַ'רוּרִי!
+        - ar: لو سمحت، ممكن تحكي مع المدير؟ ضروري!
+          heTranslit: לַו סַמַחְתּ, מֻמְכִּן תִחְכִּי מַע אִלְמֻדִיר? צַ'רוּרִי!
+        - ar: ممكن تحكي مع المدير، من فضلك؟ ضروري!
+          heTranslit: מֻמְכִּן תִחְכִּי מַע אִלְמֻדִיר, מִן פַצְ'לַכּ? צַ'רוּרִי!
+      - speaker: karim
+        text:
+          ar: تمام، حكيت معو. الفنّي رح ييجي الساعة وحدة.
+          heTranslit: תַמַאם, חַכֵּית מַעוֹ. אִלְפַנִּי רַח יִיגִ'י אִסַּאעַה וַחְדֶה.
+      - speaker: user
+        text:
+          ar: الحمد لله! شكرا على المساعدة.
+          heTranslit: אִלְחַמְדִלְלַה! שֻכְּרַן עַלַא אִלְמֻסַאעַדֶה.
+        userTask: select
+        options:
+        - ar: مش معقول! ما بقدر أشتغل هيك.
+          heTranslit: מִש מַעְאוּל! מַא בַּאְדַר אַשְׁתְעֵ'ל הֵיכּ.
+        - ar: الحمد لله! شكرا على المساعدة.
+          heTranslit: אִלְחַמְדִלְלַה! שֻכְּרַן עַלַא אִלְמֻסַאעַדֶה.
+        - ar: بعتذر، مش قصدي.
+          heTranslit: בַּעְתַזֵר, מִש אַצְדִי.
+        answer: 1
+        hintHe: שמחו, והודו לו על העזרה
+      - speaker: karim
+        text:
+          ar: ولا يهمّك! وإذا بدّك، افتح الشبّاك. / ولا يهمِّك! وإذا بدِّك، افتحي الشبّاك.
+          heTranslit: וַלַא יְהִמַּכּ! וּאִזַא בִּדַּכּ, אִפְתַּח אִשֻּׁבַּאכּ. / וַלַא יְהִמִּכּ! וּאִזַא בִּדִּכּ, אִפְתַּחִי אִשֻּׁבַּאכּ.
+          byGender:
+            m:
+              ar: ولا يهمّك! وإذا بدّك، افتح الشبّاك.
+              heTranslit: וַלַא יְהִמַּכּ! וּאִזַא בִּדַּכּ, אִפְתַּח אִשֻּׁבַּאכּ.
+            f:
+              ar: ولا يهمِّك! وإذا بدِّك، افتحي الشبّاك.
+              heTranslit: וַלַא יְהִמִּכּ! וּאִזַא בִּדִּכּ, אִפְתַּחִי אִשֻּׁבַּאכּ.
+      - speaker: user
+        text:
+          ar: تمام. الله يخلّيك!
+          heTranslit: תַמַאם. אַלְלַה יְח'ַלִּיכּ!
+        userTask: speak
+        hintHe: הסכימו, והודו לו בתודה החמה (מילולית "שאלוהים ישמור אותך"; מדברים עם גבר)
+  - kind: exercise
+    exercise:
+      kind: say_he_to_ar
+      promptHe: יישר כוח! (אומרים לטכנאי שגמר לעבוד)
+      target:
+        ar: يعطيك العافية!
+        heTranslit: יַעְטִיכּ אִלְעַאפְיֶה!
+  - kind: exercise
+    exercise:
+      kind: speak_respond
+      questionAudio:
+        ar: مرحبا، أنا الفنّي. شو المشكلة؟
+        heTranslit: מַרְחַבַּא, אַנַא אִלְפַנִּי. שוּ אִלְמֻשְכְּלֶה?
+      expected:
+      - ar: المكيّف مش شغّال. ممكن تصلّح المكيّف اليوم؟
+        heTranslit: אִלְמְכַיֵּף מִש שַע'ַּאל. מֻמְכִּן תְצַלֵּח אִלְמְכַיֵּף אִלְיוֹם?
+      - ar: المكيّف عطلان. ممكن اليوم، لو سمحت؟
+        heTranslit: אִלְמְכַיֵּף עַטְלַאן. מֻמְכִּן אִלְיוֹם, לַו סַמַחְתּ?
+      - ar: في مشكلة بالمكيّف.
+        heTranslit: פִי מֻשְכְּלֶה בִּלְמְכַיֵּף.
+      promptHe: הטכנאי הגיע ושואל מה הבעיה. {ספר|ספרי} לו שהמזגן לא עובד, ובקשו שיתקן היום.
+  check:
+  - kind: read_select
+    prompt:
+      ar: ممكن تصلّح المكيّف اليوم؟ ضروري!
+      heTranslit: מֻמְכִּן תְצַלֵּח אִלְמְכַיֵּף אִלְיוֹם? צַ'רוּרִי!
+    options:
+    - תוכל לסגור את המזגן? זה דחוף!
+    - תוכל לתקן את המזגן היום? זה דחוף!
+    - המזגן תוקן היום. זה לא דחוף.
+    - אתה יכול לבוא מחר? זה לא דחוף.
+    answer: 1
+  - kind: listen_type
+    meaningHe: אין מים מהבוקר.
+    audio:
+      ar: المي مقطوعة من الصبح.
+      heTranslit: אִלְמַיּ מַאְטוּעַה מִן אִצֻּבְּח.
+    answers:
+    - المي مقطوعة من الصبح
+    answersTranslit:
+    - אלמי מאטועה מן אצובח
+  - kind: say_he_to_ar
+    promptHe: מתי הטכנאי יבוא?
+    target:
+      ar: إيمتى رح ييجي الفنّي؟
+      heTranslit: אֵימְתַא רַח יִיגִ'י אִלְפַנִּי?
+  - kind: say_he_to_ar
+    promptHe: מה אני {צריך|צריכה} לעשות?
+    target:
+      ar: شو لازم أعمل؟
+      heTranslit: שוּ לַאזִם אַעְמַל?
+  missionHe: כש{אתה מחכה|את מחכה} למישהו השבוע, {שאל|שאלי} בלב {ar:إيمتى رح ييجي؟}

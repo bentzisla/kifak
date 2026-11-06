@@ -1,0 +1,148 @@
+# Reading track (ADR 0025), unit 2: ل and لا, م (l1), د ر ز (l2), the short vowel marks and sukun (l3), reading from life (l4).
+# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# only after its card, and a distractor uses only sounds taught by then. Words are course vocabulary with the lexicon's
+# heTranslit, so they reuse its clips. TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r02.l1
+type: intro
+titleHe: ל, לא ו-מ
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: '{ar:ل} היא ל'
+  bodyHe: 'קו גבוה עם קערה בתחתית. לבד ובסוף מילה יש לה קערה: {ar:ل}. בתחילת מילה ובאמצע נשאר רק הקו הגבוה, והאות הבאה מתחברת לתחתית שלו: {ar:لـ}. הצליל: ל.'
+  examples:
+  - ar: لي
+    heTranslit: לִי
+- kind: read_select
+  prompt:
+    ar: لي
+    heTranslit: לִי
+  options:
+  - לִי
+  - בִּי
+  - נִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: لي
+    heTranslit: לִי
+  answers:
+  - לי
+- kind: tip_card
+  titleHe: 'צורה מיוחדת: {ar:لا}'
+  bodyHe: 'כש-{ar:ل} באה לפני {ar:ا}, הן לא נכתבות זו אחרי זו אלא נשזרות לצורה אחת: {ar:لا}, וקוראים לַא. אחרי אות מחוברת היא נראית כך: {ar:ـلا}, כמו ב-{ar:بلا} בַּלַא (בלי). בכל פעם שרואים את הצורה הזו, זה {ar:ل} ועוד {ar:ا}.'
+  examples:
+  - ar: لا
+    heTranslit: לַא
+  - ar: بلا
+    heTranslit: בַּלַא
+- kind: read_select
+  prompt:
+    ar: لا
+    heTranslit: לַא
+  options:
+  - לַא
+  - בַּא
+  - תַא
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: بلا
+    heTranslit: בַּלַא
+  options:
+  - בַּלַא
+  - בַּא
+  - לִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: بلا
+    heTranslit: בַּלַא
+  answers:
+  - בלא
+- kind: tip_card
+  titleHe: '{ar:م} היא מ'
+  bodyHe: 'עיגול קטן. לבד ובסוף מילה יש לו זנב שיורד ישר למטה: {ar:م}. בתחילת מילה ובאמצע אין זנב, והאות הבאה יוצאת מהעיגול: {ar:مـ}. הצליל: מ.'
+  examples:
+  - ar: مين
+    heTranslit: מִין
+  - ar: ليمون
+    heTranslit: לֵימוּן
+- kind: read_select
+  prompt:
+    ar: مين
+    heTranslit: מִין
+  options:
+  - מִין
+  - בֵּין
+  - וֵין
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: مين
+    heTranslit: מִין
+  answers:
+  - מין
+- kind: read_select
+  prompt:
+    ar: ليمون
+    heTranslit: לֵימוּן
+  options:
+  - לֵימוּן
+  - יַמִין
+  - מִין
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: ليمون
+    heTranslit: לֵימוּן
+  answers:
+  - לימון
+- kind: read_select
+  prompt:
+    ar: يمين
+    heTranslit: יַמִין
+  options:
+  - יַמִין
+  - מִין
+  - לִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: يمين
+    heTranslit: יַמִין
+  answers:
+  - ימין
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: لي
+      heTranslit: לִי
+    he: לִי
+  - ar:
+      ar: لا
+      heTranslit: לַא
+    he: לַא
+  - ar:
+      ar: مين
+      heTranslit: מִין
+    he: מִין
+  - ar:
+      ar: ليمون
+      heTranslit: לֵימוּן
+    he: לֵימוּן
+- kind: translate_select
+  promptHe: בַּלַא
+  options:
+  - ar: بلا
+    heTranslit: בַּלַא
+  - ar: لا
+    heTranslit: לַא
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: نمنا
+    heTranslit: נִמְנַא
+  answers:
+  - נמנא

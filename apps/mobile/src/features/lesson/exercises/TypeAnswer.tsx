@@ -4,13 +4,13 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { lexicon, useAppStore } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { AppText, Card, space, type, useKeyboardInput, useTheme } from '@/ui';
+import { AppText, fonts, mk, mockBg2, space, type, useKeyboardInput, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
-import { GlossableHebrew } from '../components/WordGloss';
 import { AudioButton } from '../components/AudioButton';
 import { CantListenButton } from '../components/CantListenButton';
-import { Prompt } from '../components/Prompt';
+import { ListenControls } from '../components/ListenControls';
+import { Prompt, PromptWithSentence } from '../components/Prompt';
 import { lightHaptic } from '../haptics';
 import type { ExerciseProps } from '../types';
 
@@ -28,9 +28,16 @@ interface FieldProps {
   initial?: { text: string; mode: InputMode };
 }
 
+/** The script a typed answer is in: Arabic letters only, Hebrew letters only, or undecided (empty, mixed, digits). */
+export function typedScript(t: string): InputMode | undefined {
+  const ar = /[\u0600-\u06FF]/.test(t);
+  const he = /[\u05D0-\u05EA]/.test(t);
+  return ar && !he ? 'ar' : he && !ar ? 'translit' : undefined;
+}
+
 /** Text field + (optional) mode toggle producing `{kind:'typed', text, mode}`. Also the typed `say` line of a dialogue (ADR 0021). */
 export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, onSubmit, initial }: FieldProps) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   // With transliteration switched on in Settings every field starts in transliteration (Ben, 2026-11-03); otherwise
   // it starts in the mode the learner last switched to.
@@ -45,7 +52,18 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
   // The player lifts its bottom bar above the keyboard only while this field is focused (see ui/keyboardState).
   const keyboard = useKeyboardInput();
 
-  const emit = (t: string, m: InputMode) => onAnswerChange(t.trim() ? { kind: 'typed', text: t, mode: m } : undefined);
+  // An answer typed in the other script is not a wrong answer (Ben, 2026-11-06). Where the field has the switch it is checked
+  // in the script it was typed in; where only one script is checked, "בדיקה" waits and a line says what was asked.
+  const [offScript, setOffScript] = useState<InputMode | undefined>();
+  const emit = (t: string, m: InputMode) => {
+    const typed = typedScript(t);
+    const other = typed !== undefined && typed !== m ? typed : undefined;
+    setOffScript(other);
+    if (!t.trim()) onAnswerChange(undefined);
+    else if (!other) onAnswerChange({ kind: 'typed', text: t, mode: m });
+    else if (allowModes) onAnswerChange({ kind: 'typed', text: t, mode: other });
+    else onAnswerChange(undefined);
+  };
   // The draft is an answer like any other: "בדיקה" is enabled at once.
   useEffect(() => {
     if (start) emit(start.text, start.mode);
@@ -60,6 +78,7 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
     // The field re-mounts (see its key) and the old one may not report its blur.
     keyboard.onBlur();
     setText('');
+    setOffScript(undefined);
     onAnswerChange(undefined);
     lightHaptic();
   };
@@ -73,11 +92,12 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
           disabled={disabled}
           accessibilityRole="button"
           accessibilityLabel={`שיטת הקלדה: ${mode === 'ar' ? 'ערבית' : 'תעתיק'}. הקשה מחליפה`}
-          style={[styles.toggle, { backgroundColor: c.bgSunken, borderColor: c.border }]}
+          // The mockup's `.gmode`: a small grey track centred over the field, the current mode a white chip.
+          style={[styles.toggle, { backgroundColor: mockBg2(c, colorScheme) }]}
         >
-          {(['ar', 'translit'] as const).map((m) => (
-            <View key={m} testID={`mode-${m}`} style={[styles.half, mode === m && { backgroundColor: c.primary }]}>
-              <AppText variant="heBodyStrong" style={{ color: mode === m ? c.textInverse : c.textSecondary }}>
+          {(['translit', 'ar'] as const).map((m) => (
+            <View key={m} testID={`mode-${m}`} style={[styles.half, mode === m && [styles.halfOn, { backgroundColor: c.bg }]]}>
+              <AppText variant="heSmall" style={{ color: mode === m ? c.text : c.textSecondary, fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(17) }}>
                 {m === 'ar' ? 'ערבית' : 'תעתיק'}
               </AppText>
             </View>
@@ -114,9 +134,20 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
         style={[
           styles.input,
           mode === 'ar' ? styles.inputAr : styles.inputHe,
-          { backgroundColor: c.bgSunken, color: c.text, borderColor: focused ? c.primary : c.border },
+          { backgroundColor: c.bg, color: c.text, borderColor: focused ? c.textTertiary : c.border },
         ]}
       />
+      {offScript ? (
+        <AppText testID="typing-off-script" accessibilityLiveRegion="polite" variant="heSmall" style={{ textAlign: 'center', color: c.textSecondary, fontFamily: fonts.fontUi[700], fontSize: mk(12), lineHeight: mk(17) }}>
+          {allowModes
+            ? offScript === 'ar'
+              ? 'כתבת בערבית, אז נבדוק בערבית'
+              : 'כתבת בתעתיק, אז נבדוק בתעתיק'
+            : offScript === 'ar'
+              ? 'כתבת בערבית, וכאן מבקשים תעתיק בעברית'
+              : 'כתבת בעברית, וכאן מבקשים לכתוב בערבית'}
+        </AppText>
+      ) : null}
     </View>
   );
 }
@@ -130,10 +161,7 @@ function canTranslit(exercise: ExerciseProps<'type_ar' | 'listen_type'>['exercis
 export function TypeAr({ exercise, gender, onAnswerChange, disabled, onSubmit, previousTyped }: ExerciseProps<'type_ar'>) {
   return (
     <View style={styles.wrap}>
-      <Prompt>{'{כתוב|כתבי} בערבית'}</Prompt>
-      <Card variant="soft">
-        <GlossableHebrew text={exercise.promptHe} variant="heBody" style={{ textAlign: 'auto' }} />
-      </Card>
+      <PromptWithSentence instruction="{כתוב|כתבי} בערבית" sentence={exercise.promptHe} />
       <TypingField allowModes={canTranslit(exercise, gender)} disabled={disabled} onAnswerChange={onAnswerChange} onSubmit={onSubmit} initial={previousTyped} />
     </View>
   );
@@ -147,10 +175,12 @@ export function ListenType({ exercise, gender, onAnswerChange, disabled, onSubmi
     <View style={styles.wrap}>
       <Prompt>{'מה שמעת? {כתוב|כתבי}'}</Prompt>
       <View style={styles.audio}>
-        <AudioButton size="xl" strong muted={!enabled} playing={playing} onPress={() => play(exercise.audio)} testID="audio" />
-        {hideSlowAudio ? null : (
-          <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.audio, { slow: true })} testID="audio-slow" />
-        )}
+        <ListenControls
+          muted={!enabled}
+          playing={playing}
+          onPlay={() => play(exercise.audio)}
+          onSlow={hideSlowAudio ? undefined : () => play(exercise.audio, { slow: true })}
+        />
       </View>
       <TypingField allowModes={canTranslit(exercise, gender)} disabled={disabled} onAnswerChange={onAnswerChange} onSubmit={onSubmit} initial={previousTyped} />
       <CantListenButton onPress={onCantListen} disabled={disabled} />
@@ -178,9 +208,12 @@ const styles = StyleSheet.create({
   wrap: { gap: space.s5, alignSelf: 'stretch' },
   audio: { alignItems: 'center', gap: space.s3 },
   field: { gap: space.s4, alignSelf: 'stretch' },
-  toggle: { flexDirection: 'row', height: 48, borderRadius: 14, borderWidth: 2, overflow: 'hidden' },
-  half: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  input: { minHeight: 56, borderWidth: 2, borderRadius: 16, paddingHorizontal: space.s5, writingDirection: 'rtl', textAlign: 'auto' },
-  inputAr: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize },
-  inputHe: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize },
+  // The mode switch as two short ink pills (as in Settings), and the field as the mockup's white box with a hairline.
+  toggle: { flexDirection: 'row', alignSelf: 'center', padding: 3, borderRadius: mk(14) },
+  half: { minHeight: 32, paddingHorizontal: mk(14), paddingVertical: mk(4), borderRadius: mk(11), alignItems: 'center', justifyContent: 'center' },
+  halfOn: { shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
+  // The mockup's `.typed`: an 18-pt-round box, a 1.5 line, 64 pt tall, the Arabic at 22.
+  input: { minHeight: mk(52), borderWidth: 1.5, borderRadius: mk(16), paddingHorizontal: mk(14), paddingVertical: mk(10), writingDirection: 'rtl', textAlign: 'auto' },
+  inputAr: { fontFamily: type.arM.fontFamily, fontSize: mk(22) },
+  inputHe: { fontFamily: fonts.fontUi[700], fontSize: mk(16) },
 });

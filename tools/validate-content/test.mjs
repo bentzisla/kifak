@@ -870,6 +870,31 @@ check('a reading unit without newLetters is an error', hasErr(readingUnit((d) =>
 check('newLetters must be letters the track teaches', hasErr(readingUnit((d) => { d.newLetters.push('ab'); }), /not a letter the reading track teaches/));
 check('readingDrill outside Section 0 is an error', hasErr(readingUnit((d) => { d.section = 1; }), /readingDrill is only for the reading units/));
 check('newLetters without readingDrill is an error', hasErr(readingUnit((d) => { d.readingDrill = false; }), /newLetters is only for a reading unit/));
+// ADR 0026: deep.yaml chapters.
+const deepUnit = (chapterEdit) => mutated((edit, tmp) => {
+  const l1 = parse(fs.readFileSync(path.join(tmp, L1), 'utf-8'));
+  const graded = l1.exercises.filter((e) => ['listen_select', 'read_select', 'translate_select', 'tile_build'].includes(e.kind));
+  const chapter = {
+    id: 'u01.d1', covers: 'u01.l1', titleHe: 'פרק', minutes: 8,
+    steps: [
+      { kind: 'scene', bodyHe: 'סצנה' },
+      { kind: 'predict', promptHe: 'מה?', optionsHe: ['א', 'ב'], answer: 0, revealHe: 'כי' },
+      { kind: 'insight', move: 'why', titleHe: 'למה', bodyHe: 'הסבר' },
+      { kind: 'exercise', exercise: l1.exercises.find((e) => e.kind === 'intro_card') },
+    ],
+    check: graded.slice(0, 3),
+  };
+  chapterEdit?.(chapter);
+  fs.writeFileSync(path.join(tmp, 'units/u01-test/deep.yaml'), stringify({ chapters: [chapter] }));
+});
+const deepOk = deepUnit();
+check('a valid deep chapter adds no error', deepOk.code === 0, JSON.stringify(deepOk.json && deepOk.json.errors.slice(0, 3)));
+check('deep: covers must be a lesson of the unit', hasErr(deepUnit((c) => { c.covers = 'u01.l9'; }), /covers must be a lesson of this unit/));
+check('deep: every new item of the covered lesson needs its intro card', hasErr(deepUnit((c) => { c.steps.pop(); }), /No intro_card for w\.marhaba/));
+check('deep: a check needs 3 graded exercises', hasErr(deepUnit((c) => { c.check = c.check.slice(0, 2); }), /check needs at least 3/));
+check('deep: a card is no check exercise', hasErr(deepUnit((c) => { c.check.push({ kind: 'tip_card', titleHe: 'x', bodyHe: 'y' }); }), /tip_card is not a graded check exercise/));
+check('deep: an unknown insight move is an error', hasErr(deepUnit((c) => { c.steps[2].move = 'joke'; }), /move must be one of/));
+check('deep: a chapter id is <unit>.d<n>', hasErr(deepUnit((c) => { c.id = 'u01.x'; }), /Chapter id must be "u01.d<n>"/));
 // Coverage (ADR 0017 §5, ADR 0019 §1): an error, on by default; the valid fixture's l2 has one say_he_to_ar.
 const coverage = (r) => r.json.errors.filter((w) => /say_he_to_ar \(ADR 0017/.test(w.message));
 const dropSay = (d) => { d.exercises = d.exercises.filter((e) => e.kind !== 'say_he_to_ar'); };

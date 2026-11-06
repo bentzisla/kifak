@@ -1,6 +1,6 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { Icon, useTheme } from '@/ui';
+import { Icon, type, useTheme } from '@/ui';
 
 interface Props {
   onPress: () => void;
@@ -18,8 +18,8 @@ interface Props {
 const SIZES = { xl: 96, lg: 64, md: 48, sm: 40 } as const;
 
 /**
- * Round speaker / snail (slow) button: a soft sea disc with a sea icon, a deep sea fill while playing
- * (docs/plans/2026-10-ui-redesign.md §6). Hit area is at least 48dp (the `sm` visual is padded by hitSlop).
+ * Round speaker / slow button: a soft disc in the unit colour with its icon, a deep fill while playing
+ * (docs/plans/2026-10-ui-redesign.md §6). The slow one says "×0.7" instead of a snail (docs/plans/2026-11-redesign.md §1). Hit area is at least 48dp (the `sm` visual is padded by hitSlop).
  */
 export function AudioButton({ onPress, size = 'lg', slow, playing, muted, testID, label, strong }: Props) {
   const { theme } = useTheme();
@@ -44,11 +44,23 @@ export function AudioButton({ onPress, size = 'lg', slow, playing, muted, testID
         },
       ]}
     >
-      <Icon name={muted ? 'muted' : slow ? 'slow' : 'speaker'} size={Math.round(d * 0.48)} color={strong || playing ? 'onPrimaryFill' : 'primary'} />
+      {slow && !muted ? (
+        <Text
+          style={[styles.slow, { fontSize: Math.round(d * 0.3), color: strong || playing ? c.onPrimaryFill : c.primary }]}
+          // The digits stay left to right inside the Hebrew UI.
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+        >
+          {'\u00D70.7'}
+        </Text>
+      ) : (
+        <Icon name={muted ? 'muted' : 'speaker'} size={Math.round(d * 0.48)} color={strong || playing ? 'onPrimaryFill' : 'primary'} />
+      )}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   base: { alignItems: 'center', justifyContent: 'center' },
+  slow: { fontFamily: type.heDisplay.fontFamily, writingDirection: 'ltr', includeFontPadding: false },
 });
