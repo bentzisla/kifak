@@ -182,6 +182,9 @@ function loadAnswers(outDir, models, lines) {
       const f = join(outDir, m, `${l.key}.json`);
       if (existsSync(f)) byModel[m].set(l.key, JSON.parse(readFileSync(f, 'utf8')));
     }
+    // A line without every model's answer is never flagged, so say so rather than report a clean unit.
+    const missing = lines.length - byModel[m].size;
+    if (missing) console.warn(`${m}: no answer for ${missing} of ${lines.length} lines (run ask again); they cannot be flagged`);
   }
   return byModel;
 }
