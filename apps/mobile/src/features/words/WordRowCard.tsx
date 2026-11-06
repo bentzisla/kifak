@@ -1,12 +1,14 @@
 import { Pressable, Text, View } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Card, Icon, fonts, useTheme, type } from '@/ui';
+import { AppText, Card, fonts, mk, useTheme, type } from '@/ui';
 
 import type { WordRow } from './learned';
 
 type Props = {
   row: WordRow;
+  /** How well the word is held, 1 to 4 (signal bars, from its FSRS retrievability); none for a word without a card. */
+  strength?: number;
   /** Arabic on the first line (and as the only visible language in self-test mode). */
   arabicFirst: boolean;
   /** Self-test: only the first language shows until the row is tapped. */
@@ -20,7 +22,8 @@ type Props = {
 function ArabicLine({ ar, small }: { ar: string; small?: boolean }) {
   const { theme } = useTheme();
   const scale = useAppStore((s) => s.prefs.arabicScale);
-  const base = small ? type.arS : type.arM;
+  // The mockup's `.wr .ar`: 21 pt on its 284 pt screen.
+  const base = small ? { fontFamily: type.arS.fontFamily, fontSize: type.arS.fontSize, lineHeight: type.arS.lineHeight } : { fontFamily: fonts.fontAr[500], fontSize: mk(21), lineHeight: mk(30.5) };
   return (
     <Text
       style={{
@@ -38,7 +41,7 @@ function ArabicLine({ ar, small }: { ar: string; small?: boolean }) {
 }
 
 function PlayButton({ row, onPlay, enabled }: { row: WordRow; onPlay: () => void; enabled: boolean }) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   return (
     <Pressable
       onPress={(e) => {
@@ -52,15 +55,18 @@ function PlayButton({ row, onPlay, enabled }: { row: WordRow; onPlay: () => void
       testID={`word-audio-${row.id}`}
       hitSlop={4}
       style={{
-        width: 40,
-        height: 40,
-        borderRadius: 20,
+        width: mk(28),
+        height: mk(28),
+        borderRadius: mk(14),
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: enabled ? theme.colors.primarySoft : theme.colors.bgSunken,
+        // The mockup's list: a soft grey disc, no outline.
+        backgroundColor: colorScheme === 'dark' ? theme.colors.surface : theme.colors.bgSunken,
+        opacity: enabled ? 1 : 0.5,
       }}
     >
-      <Icon name="speaker" size={20} color={enabled ? 'onPrimarySoft' : 'disabledText'} />
+      {/* The mockup's `.pl::before`: a small solid triangle. */}
+      <View style={{ width: 0, height: 0, marginLeft: 1, borderTopWidth: mk(4), borderBottomWidth: mk(4), borderLeftWidth: mk(7), borderTopColor: 'transparent', borderBottomColor: 'transparent', borderLeftColor: enabled ? theme.colors.text : theme.colors.disabledText }} />
     </Pressable>
   );
 }
@@ -113,6 +119,18 @@ function PairHalf({ row, arabicFirst, onPlay, audioEnabled, selfTest, revealed, 
   );
 }
 
+/** A word's strength as four small signal bars. */
+export function StrengthBars({ n }: { n: number }) {
+  const { theme } = useTheme();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: mk(2), height: mk(10) }} accessible accessibilityLabel={`חוזק ${n} מתוך 4`}>
+      {[1, 2, 3, 4].map((i) => (
+        <View key={i} style={{ width: mk(3), height: mk(2 + i * 2), borderRadius: 1, backgroundColor: i <= n ? theme.colors.text : theme.colors.border }} />
+      ))}
+    </View>
+  );
+}
+
 /** Two items the learner keeps mixing up (ADR 0018 §3), side by side, each with its own play button. */
 export function PairRowCard({ a, b, arabicFirst, onPlay, audioEnabled, ...test }: { a: WordRow; b: WordRow; arabicFirst: boolean; onPlay: (row: WordRow) => void; audioEnabled: boolean } & SelfTest) {
   const { theme } = useTheme();
@@ -126,15 +144,10 @@ export function PairRowCard({ a, b, arabicFirst, onPlay, audioEnabled, ...test }
 }
 
 /** One learned word as a compact two-line row (first language, then the other one and the transliteration), with a play button. */
-export function WordRowCard({ row, arabicFirst, selfTest, revealed, onToggle, onPlay, audioEnabled }: Props) {
+export function WordRowCard({ row, strength, arabicFirst, selfTest, revealed, onToggle, onPlay, audioEnabled }: Props) {
   const { theme } = useTheme();
   const hebrew = (
     <AppText variant="heBodyStrong" style={{ textAlign: 'auto' }}>
-      {row.he}
-    </AppText>
-  );
-  const hebrewSmall = (
-    <AppText variant="heSmall" style={{ textAlign: 'auto', fontFamily: fonts.fontUi[600] }}>
       {row.he}
     </AppText>
   );
@@ -147,9 +160,15 @@ export function WordRowCard({ row, arabicFirst, selfTest, revealed, onToggle, on
 
   // A compact two-line row with a hairline under it (R8): the first language large, the other one and the
   // transliteration on the second line, so six or seven words fit on a screen.
-  const second = (
+  // Arabic first (the mockups' list): "transliteration · Hebrew" under it.
+  const second = arabicFirst ? (
+    <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto', fontSize: mk(12), lineHeight: mk(17) }}>
+      {row.heTranslit ? <AppText variant="trS" color="textSecondary" style={{ fontSize: mk(12), lineHeight: mk(17) }}>{`${row.heTranslit} · `}</AppText> : null}
+      {row.he}
+    </AppText>
+  ) : (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: theme.space.s3 }}>
-      {arabicFirst ? hebrewSmall : <ArabicLine ar={row.ar} small />}
+      <ArabicLine ar={row.ar} small />
       {translit}
     </View>
   );
@@ -159,8 +178,8 @@ export function WordRowCard({ row, arabicFirst, selfTest, revealed, onToggle, on
       style={{
         flexDirection: 'row',
         alignItems: 'center',
-        gap: theme.space.s3,
-        paddingVertical: theme.space.s3,
+        gap: mk(10),
+        paddingVertical: mk(6),
         borderBottomWidth: 1,
         borderBottomColor: theme.colors.border,
       }}
@@ -169,6 +188,7 @@ export function WordRowCard({ row, arabicFirst, selfTest, revealed, onToggle, on
         {arabicFirst ? arabic : hebrew}
         {shown ? <View testID={selfTest ? `word-gloss-${row.id}` : undefined}>{second}</View> : null}
       </View>
+      {strength !== undefined ? <StrengthBars n={strength} /> : null}
       <PlayButton row={row} onPlay={onPlay} enabled={audioEnabled} />
     </View>
   );

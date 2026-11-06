@@ -199,10 +199,12 @@ export function GlossableHebrew({
     );
   }
   const base = type[variant];
+  // A caller's face and size reach every word (each word is its own Text, which would otherwise take the variant's).
+  const own = StyleSheet.flatten(style) ?? {};
   const textStyle: TextStyle = {
-    fontFamily: base.fontFamily,
-    fontSize: base.fontSize,
-    lineHeight: base.lineHeight,
+    fontFamily: own.fontFamily ?? base.fontFamily,
+    fontSize: own.fontSize ?? base.fontSize,
+    lineHeight: own.lineHeight ?? base.lineHeight,
     color: theme.colors.text,
     writingDirection: 'rtl',
   };

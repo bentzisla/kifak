@@ -1,6 +1,6 @@
 import { Pressable, TextInput, View } from 'react-native';
 
-import { AppText, Icon, useTheme } from '@/ui';
+import { AppText, Icon, mk, useTheme } from '@/ui';
 
 /** "‹ אחורה" link at the top of the words screen. */
 export function BackLink({ onPress, testID = 'words-back' }: { onPress: () => void; testID?: string }) {
@@ -30,13 +30,13 @@ export function CountChip({ count }: { count: number }) {
       accessible
       accessibilityLabel={`${count} מילים`}
       style={{
-        backgroundColor: theme.colors.primarySoft,
+        backgroundColor: theme.colors.bgSunken,
         borderRadius: theme.radius.pill,
-        paddingHorizontal: theme.space.s3,
-        paddingVertical: theme.space.s1,
+        paddingHorizontal: mk(10),
+        paddingVertical: mk(3),
       }}
     >
-      <AppText variant="heCaption" color="onPrimarySoft">{`${count} מילים`}</AppText>
+      <AppText variant="heSmall" style={{ fontFamily: 'Heebo_800ExtraBold', fontSize: mk(11), lineHeight: mk(16) }}>{String(count)}</AppText>
     </View>
   );
 }
@@ -51,12 +51,11 @@ export function SearchField({ value, onChange }: { value: string; onChange: (v: 
         flexDirection: 'row',
         alignItems: 'center',
         gap: theme.space.s2,
-        minHeight: 48,
-        paddingHorizontal: theme.space.s4,
-        borderRadius: theme.radius.md,
-        borderWidth: 2,
-        borderColor: c.border,
-        backgroundColor: c.surface,
+        // The mockup's search: a grey pill with no outline.
+        minHeight: mk(38),
+        paddingHorizontal: mk(14),
+        borderRadius: mk(19),
+        backgroundColor: c.bgSunken,
       }}
     >
       <Icon name="search" size={18} color="textTertiary" />
@@ -74,7 +73,7 @@ export function SearchField({ value, onChange }: { value: string; onChange: (v: 
           flex: 1,
           paddingVertical: theme.space.s2,
           fontFamily: theme.type.heBody.fontFamily,
-          fontSize: theme.type.heBody.fontSize,
+          fontSize: mk(13),
           color: c.text,
           textAlign: 'auto',
           writingDirection: 'rtl',

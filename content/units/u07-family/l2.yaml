@@ -31,10 +31,13 @@ exercises:
   examples:
   - ar: اسمي
     heTranslit: אִסְמִי
+    meaningHe: "השם שלי"
   - ar: اسمو
     heTranslit: אִסְמוֹ
+    meaningHe: "השם שלו"
   - ar: اسمها
     heTranslit: אִסְמְהַא
+    meaningHe: "השם שלה"
 - kind: translate_select
   promptHe: מה שמה?
   options:

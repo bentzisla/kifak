@@ -3,12 +3,11 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
-import { Card, space } from '@/ui';
+import { space } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
-import { GlossableHebrew } from '../components/WordGloss';
 import { AudioButton } from '../components/AudioButton';
-import { Prompt } from '../components/Prompt';
+import { AskBubble, Prompt } from '../components/Prompt';
 import { TileBuilder, type TileSpec } from '../components/TileBuilder';
 import { seededShuffle, translitByWord, words } from '../text';
 import type { ExerciseProps } from '../types';
@@ -26,10 +25,7 @@ export function TileBuild({ exercise, gender, showTranslit, onAnswerChange, disa
 
   return (
     <View style={styles.wrap}>
-      <Prompt>{'{תרגם|תרגמי} לערבית'}</Prompt>
-      <Card variant="soft">
-        <GlossableHebrew text={exercise.promptHe} variant="heH2" style={{ textAlign: 'auto' }} />
-      </Card>
+      <AskBubble instruction="{תרגם|תרגמי} לערבית" sentence={exercise.promptHe} />
       <TileBuilder
         tiles={tiles}
         script="ar"
@@ -42,7 +38,7 @@ export function TileBuild({ exercise, gender, showTranslit, onAnswerChange, disa
 }
 
 /** tile_build_he: Arabic sentence (with audio) -> Hebrew tiles. */
-export function TileBuildHe({ exercise, gender, showTranslit, onAnswerChange, disabled, result }: ExerciseProps<'tile_build_he'>) {
+export function TileBuildHe({ exercise, gender, showTranslit, onAnswerChange, disabled, result, readingDrill }: ExerciseProps<'tile_build_he'>) {
   const { play, enabled } = useArabicAudio();
   const tiles = useMemo<TileSpec[]>(
     () => seededShuffle([...words(exercise.answerHe), ...exercise.distractorsHe], exercise.answerHe).map((text) => ({ text })),
@@ -50,9 +46,10 @@ export function TileBuildHe({ exercise, gender, showTranslit, onAnswerChange, di
   );
   return (
     <View style={styles.wrap}>
-      <Prompt>{'{תרגם|תרגמי} לעברית'}</Prompt>
+      <Prompt>{readingDrill ? '{בנה|בני} את הקריאה' : '{תרגם|תרגמי} לעברית'}</Prompt>
       <View style={styles.row}>
-        <AudioButton size="md" muted={!enabled} onPress={() => play(exercise.prompt)} testID="audio" />
+        {/* A reading drill asks how the Arabic is read: its audio would give the answer away until it is given. */}
+        {readingDrill && !result ? null : <AudioButton size="md" muted={!enabled} onPress={() => play(exercise.prompt)} testID="audio" />}
         <View style={styles.prompt}>
           <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={showTranslit} size="L" glossable />
         </View>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { dark, light } from './tokens';
+import { accentForUnit, accents, dark, light, withAccent, type AccentName } from './tokens';
 
 /*
  * WCAG 2.2 AA over the colour pairs the app draws (docs/03 §2.4, docs/plans/2026-10-ui-redesign.md §4.1): text ≥ 4.5,
@@ -68,6 +68,7 @@ const PAIRS: Array<[Key, Key, number]> = [
   ['focusRing', 'bg', UI],
   ['focusRing', 'surface', UI],
   ['primaryFill', 'bg', UI],
+  ['onMark', 'mark', TEXT],
 ];
 
 describe.each([
@@ -76,6 +77,36 @@ describe.each([
 ] as Array<[string, Colors]>)('%s colour pairs', (_name, colors) => {
   it.each(PAIRS)('%s on %s ≥ %d', (fg, bg, min) => {
     expect(contrast(colors[fg], colors[bg])).toBeGreaterThanOrEqual(min);
+  });
+});
+
+// Every unit accent must hold every pair in both schemes (a unit colour is laid over the whole screen).
+describe.each(
+  (Object.keys(accents) as AccentName[]).flatMap((a) => [
+    [`${a} light`, withAccent(light, a, 'light')],
+    [`${a} dark`, withAccent(dark, a, 'dark')],
+  ]) as Array<[string, Colors]>,
+)('accent %s', (_name, colors) => {
+  it.each(PAIRS)('%s on %s ≥ %d', (fg, bg, min) => {
+    expect(contrast(colors[fg], colors[bg])).toBeGreaterThanOrEqual(min);
+  });
+});
+
+describe('accentForUnit()', () => {
+  it('gives reading units ink and rotates the course units', () => {
+    expect(accentForUnit('r01')).toBe('ink');
+    expect(accentForUnit('u00')).toBe('lapis');
+    expect(accentForUnit('u01')).toBe('sea');
+    expect(accentForUnit('u02')).toBe('plum');
+    expect(accentForUnit('u03')).toBe('olive');
+    expect(accentForUnit('u04')).toBe('lapis');
+    expect(accentForUnit(undefined)).toBe('lapis');
+    expect(accentForUnit('weird')).toBe('lapis');
+    expect(accentForUnit('u03.l2')).toBe('olive');
+    expect(accentForUnit('checkpoint.u02')).toBe('plum');
+    expect(accentForUnit('unittest.u01')).toBe('sea');
+    expect(accentForUnit('r02.l1')).toBe('ink');
+    expect(accentForUnit('review.2026-11-05')).toBe('lapis');
   });
 });
 

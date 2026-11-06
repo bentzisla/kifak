@@ -4,10 +4,10 @@
  * when that is next touched. Theme tokens only, 48dp touch targets, logical (RTL-safe) styles.
  */
 import { useEffect, type ReactNode } from 'react';
-import { BackHandler, Modal, Platform, Pressable, ScrollView, View } from 'react-native';
+import { BackHandler, Modal, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppText, ArchFrame, Button, SheetGrabber, useTheme } from '@/ui';
+import { AppText, ArchFrame, Button, SheetGrabber, fonts, light, mk, useTheme } from '@/ui';
 
 import { AccountIcon } from '../account/AccountIcon';
 import { ToastHost } from './toast';
@@ -87,6 +87,13 @@ export function FriendsSkeleton() {
 }
 
 /** An empty or error state: a stone arch with an icon (a character's place, R9), a title, a body and up to two actions. */
+/** The mockup's three friends (מ, נ, א) in their own colours. */
+const FACES = [
+  { l: 'מ', bg: '#5E7A2E' },
+  { l: 'נ', bg: '#E06A2B' },
+  { l: 'א', bg: '#2F5BD8' },
+];
+
 export function StatePanel({
   icon = 'friends',
   title,
@@ -102,18 +109,28 @@ export function StatePanel({
 }) {
   const { theme } = useTheme();
   return (
-    <View testID={testID} style={{ alignItems: 'center', gap: theme.space.s5, paddingTop: theme.space.s5 }}>
-      {/* The stone arch where a character will greet (R9); until the art is approved, the state's icon. */}
-      <ArchFrame width={104}>
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-          <AccountIcon name={icon} size={44} color="onPrimarySoft" />
+    <View testID={testID} style={{ alignItems: 'center', gap: mk(10), paddingTop: theme.space.s6 }}>
+      {icon === 'friends' ? (
+        // The mockup's friends: three overlapping faces in a row, not an icon.
+        <View style={{ flexDirection: 'row', marginBottom: mk(8) }} accessible={false}>
+          {FACES.map((f, i) => (
+            <View key={f.l} style={{ width: mk(46), height: mk(46), borderRadius: mk(23), backgroundColor: f.bg, borderWidth: 3, borderColor: theme.colors.bg, alignItems: 'center', justifyContent: 'center', marginLeft: i === 0 ? 0 : -mk(10) }}>
+              <Text style={{ color: light.onPrimaryFill, fontFamily: fonts.fontUi[900], fontSize: mk(18), lineHeight: mk(24) }}>{f.l}</Text>
+            </View>
+          ))}
         </View>
-      </ArchFrame>
-      <AppText variant="heH2" style={{ textAlign: 'center' }} accessibilityRole="header">
+      ) : (
+        <ArchFrame width={104}>
+          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+            <AccountIcon name={icon} size={44} color="onPrimarySoft" />
+          </View>
+        </ArchFrame>
+      )}
+      <AppText variant="heH2" style={{ textAlign: 'center', fontFamily: fonts.fontUi[900], fontSize: mk(17), lineHeight: mk(23) }} accessibilityRole="header">
         {title}
       </AppText>
       {body ? (
-        <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>
+        <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center', fontSize: mk(12.5), lineHeight: Math.round(mk(12.5) * 1.5), marginBottom: mk(8) }}>
           {body}
         </AppText>
       ) : null}

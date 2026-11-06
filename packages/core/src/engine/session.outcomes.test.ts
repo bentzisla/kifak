@@ -226,6 +226,14 @@ describe('productionFirstTryCorrect', () => {
     expect(finishSession(s, lesson).productionFirstTryCorrect).toBe(3);
   });
 
+  it('lists every first try in order as the dots of the accuracy sheet, as many as graded', () => {
+    const lesson = lessonOf([typeAr('شوي'), typeAr('أنا'), select()]);
+    const s = play(lesson, [{ answer: typedAr('شوي') }, { answer: typedAr('خطأ'), retry: typedAr('أنا') }, { answer: choice(0) }], {});
+    const summary = finishSession(s, lesson);
+    expect(summary.firstTries).toEqual(['correct', 'wrong', 'correct']);
+    expect(summary.firstTries).toHaveLength(summary.graded);
+  });
+
   it('counts a transformed exercise by what the learner did', () => {
     const lesson = lessonOf([select()]);
     const levels = { recognition: 1, production: 0, listening: 0, speaking: 0 } as const;

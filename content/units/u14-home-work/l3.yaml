@@ -37,6 +37,13 @@ exercises:
   bodyHe: |-
     {ar:إلي} (שלי, או לי)
     {ar:عليّ} (עליי), כמו בעברית: {ar:الشغل عليّ} (העבודה עליי, באחריותי)
+  examples:
+  - ar: المفتاح إلي
+    heTranslit: אִלְמִפְתַאח אִלִי
+    meaningHe: "המפתח שלי"
+  - ar: الشغل عليّ.
+    heTranslit: "אִשֻּׁע'וֹל עַלַיּ."
+    meaningHe: "העבודה עליי."
 - kind: tip_card
   titleHe: "{ar:معي} היא איתי, לא יש לי"
   bodyHe: |-

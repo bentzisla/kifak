@@ -67,7 +67,7 @@ state = createSession(lesson, prefs, opts)          // packages/core/src/engine/
    start of a lesson, more under review pressure (warmupSizeFor, ADR 0019 §2), whitelisted difficulty transforms from the challenge controller, and
    per-item transliteration fading. Generated exercises are single-item reviews built from lexicon data only.)
 current(state) → the exercise to show; submit(state, answer) → new state with { verdict: correct | almost | wrong, correctAnswer, diff? }
-  - wrong → exercise re-queued at the end (Duolingo pattern); advance(state) moves on.
+  - wrong → exercise re-queued at the end (the common pattern in short-lesson apps); advance(state) moves on.
 finishSession(state, lesson) → SessionSummary { accuracy, xp, newItemsLearned, itemGrades[] (one FSRS grade per item), graded, … }
   (packages/core/src/engine/finish.ts; the app records it as a `session` event and pays XP v2 via sessionXp)
 ```

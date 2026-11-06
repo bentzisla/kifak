@@ -51,10 +51,7 @@ export function AddFriendScreen() {
     return (
       <Screen scroll>
         <View style={{ gap: 16 }} testID="add-screen">
-          <BackRow onPress={back} testID="add-back" />
-          <AppText variant="heH1" accessibilityRole="header">
-            {copy.add.title}
-          </AppText>
+          <BackRow onPress={back} testID="add-back" title={copy.add.title} />
           <SignInPrompt mode={mode === 'unavailable' ? 'unavailable' : mode === 'expired' ? 'expired' : 'signed-out'} returnTo="/friends/add" />
         </View>
       </Screen>
@@ -180,10 +177,7 @@ function AddFriend({ userId, onBack }: { userId: string; onBack: () => void }) {
     <View style={{ flex: 1 }} testID="add-screen">
       <Screen scroll scrollProps={{ keyboardShouldPersistTaps: 'handled' }}>
         <View style={{ gap: theme.space.s5 }}>
-          <BackRow onPress={onBack} testID="add-back" />
-          <AppText variant="heH1" accessibilityRole="header">
-            {copy.add.title}
-          </AppText>
+          <BackRow onPress={onBack} testID="add-back" title={copy.add.title} />
 
           {noHandle ? (
             <Card variant="soft" style={{ gap: theme.space.s3 }} testID="add-handle-card">

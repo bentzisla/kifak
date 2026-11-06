@@ -86,10 +86,10 @@ loaded). Screenshots of the live screens are the "before" boards in the mockup A
 | C2 | The content is the hero | Drops, Speak (the word/phrase fills the screen) | Arabic on the home screen (the next lesson's phrases), larger Arabic in options and tiles, intro card centred and big. | Pure learning value: more exposure to the script. |
 | C3 | Fewer boxes, more air | Things 3, Airbnb | Surfaces with a soft shadow (light) or a lighter step (dark) instead of 2 px borders; borders only on tappable unselected options; no card in card; 8-point rhythm. | Calm, readable; no learning cost. |
 | C4 | One accent, calm semantics | Linear, Calm | Sea teal is the single accent; ember only for the streak; gold only for XP/goal; wrong = "clay" (muted red) sheet with the right answer large; dark mode uses deep fills with light text instead of neon fills. | "Comfort on a mistake" (docs/03 §1); keeps colour + icon + text for every state. |
-| C5 | Characters who teach | Duolingo's shape-language illustration system, Headspace's character art | Samira asks the prompt in tile/translate exercises, cheers on Lesson Complete; cast portraits in dialogue and story; empty states get a character instead of a bare star. | ADR 0016 welcomes illustrated characters; they appear where a person would, never as a reward. |
-| C6 | Purposeful, cheap motion | Duolingo motion beats (quick payoff, consistent rhythm), Apple ring closing | Tile flies to the line (`spring.settle`), sheet springs (`spring.sheet`), goal ring closes once, progress bar eases. No loops, nothing longer than 400 ms except Lesson Complete. | Motion explains cause and effect; low-end Android safe (Reanimated, UI thread). |
+| C5 | Characters who teach | Shape-language illustration systems, Headspace's character art | Samira asks the prompt in tile/translate exercises, cheers on Lesson Complete; cast portraits in dialogue and story; empty states get a character instead of a bare star. | ADR 0016 welcomes illustrated characters; they appear where a person would, never as a reward. |
+| C6 | Purposeful, cheap motion | Game-like motion beats (quick payoff, consistent rhythm), Apple ring closing | Tile flies to the line (`spring.settle`), sheet springs (`spring.sheet`), goal ring closes once, progress bar eases. No loops, nothing longer than 400 ms except Lesson Complete. | Motion explains cause and effect; low-end Android safe (Reanimated, UI thread). |
 
-Concepts considered and **not** taken: Duolingo's node path as such (too close to Duolingo; option B uses tatreez stars
+Concepts considered and **not** taken: a node path as such (too close to other apps; option B uses tatreez stars
 on a stitched thread instead), leagues/streak-freeze visuals (ADR 0016 forbids), Calm's full-bleed photography (raster
 backgrounds are against docs/03 §1.1 and heavy), glassmorphism/blur (costly on low-end Android), a serif display face
 (Ben, 2026-10-18).
@@ -462,8 +462,6 @@ Also settled (2026-10-18): one Hebrew font family (Rubik), no serif headline fac
 
 ## 10. Sources
 
-- [Duolingo: shape language, Duolingo's art style](https://blog.duolingo.com/shape-language-duolingos-art-style/)
-- [Design Week: Duolingo owl receives makeover](https://www.designweek.co.uk/issues/2-6-january-2019/duolingo-owl-receives-makeover-as-app-becomes-more-gamified)
 - [Blake Crosley: Headspace, designing for calm](https://blakecrosley.com/guides/design/headspace)
 - [Scheherazade New (Wikipedia)](https://en.wikipedia.org/wiki/Scheherazade_New), [Fontsource: Scheherazade New](https://fontsource.org/fonts/scheherazade-new/about)
 - npm registry: `@expo-google-fonts/scheherazade-new` 0.4.3, `@expo-google-fonts/markazi-text` 0.4.1 (MIT AND OFL-1.1)

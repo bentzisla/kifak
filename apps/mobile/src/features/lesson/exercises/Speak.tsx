@@ -4,15 +4,15 @@ import { StyleSheet, View } from 'react-native';
 
 import { voiceStore } from '@/data/voice';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { AppText, Button, Card, space } from '@/ui';
+import { AppText, Button, mk, mockBg2, space, useTheme } from '@/ui';
 
 import { answerCardSize } from '../answerCardSize';
 import { ArabicBlock } from '../components/ArabicBlock';
-import { AudioButton } from '../components/AudioButton';
-import { Prompt } from '../components/Prompt';
+import { ListenControls } from '../components/ListenControls';
+import { AskBubble, Prompt } from '../components/Prompt';
 import { RecallFlow, SpeakFlow } from '../components/SpeakFlow';
 import { selfOkAnswer, sttAnswer } from '../components/speakRetry';
-import { GlossableHebrew, HINT_COST_HE, useGloss } from '../components/WordGloss';
+import { HINT_COST_HE, useGloss } from '../components/WordGloss';
 import { lexiconMeaning } from '../text';
 import type { ExerciseProps } from '../types';
 
@@ -23,15 +23,16 @@ export function Speak({ exercise, gender, showTranslit, onAnswerChange, disabled
   useAutoPlayOnce(exercise.target);
   return (
     <View style={styles.wrap}>
-      <Prompt glossable={exercise.promptHe !== undefined}>{exercise.promptHe ?? '{אמור|אמרי} בקול'}</Prompt>
-      <Card variant="raised" style={styles.card}>
+      {/* The mockup's speaking screen: the request in a speech bubble, the Arabic large and bare under it, the mic. */}
+      <AskBubble small sentence={exercise.promptHe ?? '{אמור|אמרי} בקול'} glossable={exercise.promptHe !== undefined} />
+      <View style={styles.target} testID="speak-target">
         <ArabicBlock text={exercise.target} gender={gender} showTranslit={showTranslit} size={answerCardSize(target.ar)} glossable />
         {meaning ? (
           <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }}>
             {meaning}
           </AppText>
         ) : null}
-      </Card>
+      </View>
       <SpeakFlow
         nativeAudio={exercise.target}
         expected={[target.ar]}
@@ -57,16 +58,13 @@ export function SayHeToAr({ exercise, gender, showTranslit, onAnswerChange, disa
   const expected = [target.ar, ...(exercise.alsoAccept ?? []).map((t) => resolveGender(t, gender).ar)];
   return (
     <View style={styles.wrap}>
-      <Prompt>איך אומרים בערבית?</Prompt>
-      <Card variant="soft" style={styles.promptCard} testID="say-prompt">
-        <GlossableHebrew text={exercise.promptHe} variant="heH2" style={{ textAlign: 'center' }} />
-      </Card>
+      <AskBubble instruction="איך אומרים בערבית?" sentence={exercise.promptHe} testID="say-prompt" />
       <RecallFlow
         // Drawn under what was heard, at a size that keeps a sentence to about two lines (Ben's report 2026-10-24).
         answer={
-          <Card variant="raised" style={[styles.card, styles.answerCard]} testID="say-answer">
+          <View style={[styles.card, styles.answerCard]} testID="say-answer">
             <ArabicBlock text={exercise.target} gender={gender} showTranslit={showTranslit} size={answerCardSize(target.ar)} glossable />
-          </Card>
+          </View>
         }
         nativeAudio={exercise.target}
         expected={expected}
@@ -97,21 +95,25 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
   useAutoPlayOnce(exercise.questionAudio);
   const [revealed, setRevealed] = useState(false);
   const gloss = useGloss();
+  const { theme, colorScheme } = useTheme();
   const expected = exercise.expected[0]!;
   return (
     <View style={styles.wrap}>
-      <Card variant="raised" style={styles.questionCard} testID="question-card">
-        <AppText variant="heCaption" color="textSecondary" accessibilityRole="header">
+      <View style={styles.questionCard} testID="question-card">
+        <AppText variant="heSmall" color="textSecondary" accessibilityRole="header" style={styles.label}>
           {'מה שמעת? שואלים אותך'}
         </AppText>
-        <View style={styles.question}>
-          <AudioButton size="xl" strong muted={!enabled} playing={playing} onPress={() => play(exercise.questionAudio)} testID="audio" label="השמעת השאלה" />
-          <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.questionAudio, { slow: true })} testID="audio-slow" />
-        </View>
+        <ListenControls
+          muted={!enabled}
+          playing={playing}
+          label="השמעת השאלה"
+          onPlay={() => play(exercise.questionAudio)}
+          onSlow={() => play(exercise.questionAudio, { slow: true })}
+        />
         <Prompt glossable>{exercise.promptHe}</Prompt>
-      </Card>
+      </View>
       {revealed ? (
-        <Card variant="raised" style={styles.card} testID="answer-hint">
+        <View style={[styles.card, styles.hint, { backgroundColor: mockBg2(theme.colors, colorScheme) }]} testID="answer-hint">
           <AppText variant="heSmall" color="textSecondary">
             אפשר לענות:
           </AppText>
@@ -121,7 +123,7 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
               {HINT_COST_HE}
             </AppText>
           ) : null}
-        </Card>
+        </View>
       ) : (
         !disabled && (
           <Button
@@ -156,8 +158,10 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
 const styles = StyleSheet.create({
   wrap: { gap: space.s5, alignSelf: 'stretch' },
   card: { alignItems: 'center', gap: space.s3 },
-  promptCard: { alignItems: 'center' },
+  target: { alignItems: 'center', gap: space.s1, paddingTop: space.s3 },
   answerCard: { alignSelf: 'stretch' },
   questionCard: { alignItems: 'stretch', gap: space.s4 },
-  question: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: space.s5 },
+  label: { textAlign: 'center' },
+  // The revealed answer in the mockup's quiet grey box (`.gbox`).
+  hint: { alignSelf: 'stretch', borderRadius: mk(18), padding: mk(12) },
 });

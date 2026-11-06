@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
-import { AppText, FocusPressable, Icon, space, useTheme } from '@/ui';
+import { AppText, FocusPressable, Icon, fonts, mk, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { rowFromRight } from '../components/layout';
@@ -20,7 +20,7 @@ import type { ExerciseProps } from '../types';
  * testIDs use the PAIR index for both columns: `pair-ar-<i>` and `pair-he-<i>` belong together
  * (the Hebrew column is shuffled on screen).
  */
-export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, disabled }: ExerciseProps<'match_pairs'>) {
+export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, disabled, readingDrill }: ExerciseProps<'match_pairs'>) {
   const { theme } = useTheme();
   const c = theme.colors;
   const { play } = useArabicAudio();
@@ -50,6 +50,8 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
   const resolve = (ai: number, hi: number) => {
     if (ai === hi) {
       correctHaptic();
+      // A reading drill (ADR 0025 §10) plays the word once it is matched: before, the sound would give the reading away.
+      if (readingDrill) play(exercise.pairs[ai]!.ar);
       const next = new Set(matched).add(ai);
       setMatched(next);
       setSelAr(undefined);
@@ -75,7 +77,7 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
 
   const pickAr = (i: number) => {
     if (disabled || matched.has(i) || flash) return;
-    play(exercise.pairs[i]!.ar);
+    if (!readingDrill) play(exercise.pairs[i]!.ar);
     setSelAr(i);
     if (selHe !== undefined) resolve(i, selHe);
   };
@@ -91,29 +93,31 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
     if ((side === 'ar' ? selAr : selHe) === i) return 'current';
     return 'idle';
   };
+  // The mockup's `.gmatch .m`: a matched pair fades to a small green outline (`.ok`), the chosen card takes the unit colour.
   const style = (side: 'ar' | 'he', i: number) => {
     const state = stateOf(side, i);
-    return {
-      backgroundColor: state === 'done' ? c.successSoft : state === 'bad' ? c.errorSoft : state === 'current' ? c.primarySoft : c.surface,
-      borderColor: state === 'done' ? c.success : state === 'bad' ? c.error : state === 'current' ? c.primary : c.border,
-      opacity: state === 'done' ? 0.7 : 1,
-    };
+    return [
+      state === 'idle' ? null : styles.marked,
+      {
+        backgroundColor: state === 'bad' ? c.errorSoft : state === 'current' ? c.primarySoft : c.bg,
+        borderColor: state === 'done' ? c.success : state === 'bad' ? c.error : state === 'current' ? c.primary : c.border,
+        opacity: state === 'done' ? 0.28 : 1,
+        transform: [{ scale: state === 'done' ? 0.94 : 1 }],
+      },
+    ];
   };
-  const badge = (side: 'ar' | 'he', i: number) => {
-    const state = stateOf(side, i);
-    if (state === 'idle') return null;
-    const name = state === 'done' ? 'checkCircle' : state === 'current' ? 'target' : 'close';
-    const color = state === 'done' ? 'success' : state === 'current' ? 'primary' : 'error';
-    return (
+  const textColor = (side: 'ar' | 'he', i: number) => (stateOf(side, i) === 'done' ? c.success : undefined);
+  // A wrong pair still says so by more than its colour (docs/03 §2.5).
+  const badge = (side: 'ar' | 'he', i: number) =>
+    stateOf(side, i) === 'bad' ? (
       <View style={styles.badge} pointerEvents="none">
-        <Icon name={name} size={state === 'current' ? 16 : 18} color={color} strokeWidth={2.5} />
+        <Icon name="close" size={16} color="error" strokeWidth={2.5} />
       </View>
-    );
-  };
+    ) : null;
 
   return (
     <View style={styles.wrap}>
-      <Prompt>{'{התאם|התאימי} כל מילה לפירוש שלה'}</Prompt>
+      <Prompt>{readingDrill ? '{התאם|התאימי} כל מילה לקריאה שלה' : '{התאם|התאימי} כל מילה לפירוש שלה'}</Prompt>
       <View style={styles.cols}>
         <View style={styles.col}>
           {exercise.pairs.map((p, i) => (
@@ -127,11 +131,10 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
               accessibilityLabel={`${bothGenders(p.ar).heTranslit}, ערבית${matched.has(i) ? ', הותאם' : selAr === i ? ', נבחר' : ''}`}
               onPress={() => pickAr(i)}
               onLayout={fit}
-              style={[styles.card, { minHeight: cardHeight }, style('ar', i)]}
+              style={[styles.card, { minHeight: cardHeight }, ...style('ar', i)]}
             >
-              {stateOf('ar', i) === 'current' ? <View pointerEvents="none" style={[styles.currentBar, { backgroundColor: c.primary }]} /> : null}
               <View style={styles.content}>
-                <ArabicBlock text={p.ar} gender={gender} showTranslit={showTranslit} size="S" bothForms />
+                <ArabicBlock text={p.ar} gender={gender} showTranslit={showTranslit} size="S" bothForms color={textColor('ar', i)} />
               </View>
               {badge('ar', i)}
             </FocusPressable>
@@ -149,11 +152,10 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
               accessibilityLabel={`${heG(exercise.pairs[i]!.he, gender)}${matched.has(i) ? ', הותאם' : selHe === i ? ', נבחר' : ''}`}
               onPress={() => pickHe(i)}
               onLayout={fit}
-              style={[styles.card, { minHeight: cardHeight }, style('he', i)]}
+              style={[styles.card, { minHeight: cardHeight }, ...style('he', i)]}
             >
-              {stateOf('he', i) === 'current' ? <View pointerEvents="none" style={[styles.currentBar, { backgroundColor: c.primary }]} /> : null}
               <View style={styles.content}>
-                <AppText variant="heBody" style={{ textAlign: 'center' }}>{heG(exercise.pairs[i]!.he, gender)}</AppText>
+                <AppText variant="heBody" style={{ textAlign: 'center', fontFamily: fonts.fontUi[700], fontSize: mk(14), lineHeight: mk(20), color: textColor('he', i) }}>{heG(exercise.pairs[i]!.he, gender)}</AppText>
               </View>
               {badge('he', i)}
             </FocusPressable>
@@ -165,15 +167,15 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
 }
 
 /** The tile height when everything fits (Arabic S + transliteration on one line each). */
-const CARD_MIN_HEIGHT = 92;
+// The mockup's tile is 50 tall; with a transliteration line under the Arabic it grows to fit (`fit`).
+const CARD_MIN_HEIGHT = mk(50);
 
 const styles = StyleSheet.create({
-  wrap: { gap: space.s5, alignSelf: 'stretch' },
-  cols: { flexDirection: rowFromRight, gap: space.s5 },
-  col: { flex: 1, gap: space.s3 },
-  // Same height (cardHeight) and width for every tile in both columns.
-  card: { alignSelf: 'stretch', borderWidth: 2, borderRadius: 16, paddingHorizontal: space.s3, paddingVertical: space.s2, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  wrap: { gap: mk(16), alignSelf: 'stretch' },
+  cols: { flexDirection: rowFromRight, gap: mk(8) },
+  col: { flex: 1, gap: mk(8) },
+  card: { alignSelf: 'stretch', borderWidth: 1.5, borderBottomWidth: 3.5, borderRadius: mk(14), paddingHorizontal: mk(8), paddingVertical: mk(4), alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  marked: { borderWidth: 2, borderBottomWidth: 2 },
   content: { alignSelf: 'stretch', alignItems: 'center' },
   badge: { position: 'absolute', top: 4, end: 6 },
-  currentBar: { position: 'absolute', start: 0, top: 10, bottom: 10, width: 6, borderRadius: 3 },
 });

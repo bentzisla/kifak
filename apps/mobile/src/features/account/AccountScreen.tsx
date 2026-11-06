@@ -165,8 +165,7 @@ export function AccountScreen() {
     return (
       <Screen scroll>
         <View style={{ gap: 16 }} testID="account-unavailable">
-          <BackRow onPress={leave} testID="account-back" />
-          <AppText variant="heH1">{copy.title}</AppText>
+          <BackRow onPress={leave} testID="account-back" title={copy.title} />
           <InfoCard body={copy.card.unavailableBody} />
         </View>
       </Screen>
@@ -381,10 +380,7 @@ function SignedInView({ note, onLeave }: { note: boolean; onLeave: () => void })
   return (
     <Screen scroll>
       <View style={{ gap: theme.space.s5 }} testID="account-signed-in">
-        <BackRow onPress={onLeave} testID="account-back" />
-        <AppText variant="heH1" accessibilityRole="header">
-          {copy.title}
-        </AppText>
+        <BackRow onPress={onLeave} testID="account-back" title={copy.title} />
 
         {note ? (
           <InfoCard testID="account-success" icon="checkCircle" body={g(copy.signInSuccess, gender)} />

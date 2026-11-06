@@ -1,0 +1,153 @@
+# Reading track (ADR 0025), unit 2: ل and لا, م (l1), د ر ز (l2), the short vowel marks and sukun (l3), reading from life (l4).
+# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# only after its card, and a distractor uses only sounds taught by then. Words are course vocabulary with the lexicon's
+# heTranslit, so they reuse its clips. TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r02.l2
+type: intro
+titleHe: ד, ר ו-ז
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: שלוש אותיות שלא מתחברות קדימה
+  bodyHe: 'כמו {ar:ا} ו-{ar:و}, גם שלוש האותיות של השיעור הזה מתחברות רק לאות שלפניהן, אף פעם לא לאות שאחריהן. אחריהן המילה ממשיכה בחתיכה חדשה, ולכן יש להן רק שתי צורות: לבד, ואחרי אות מחוברת.'
+- kind: tip_card
+  titleHe: '{ar:د} היא ד'
+  bodyHe: 'זווית קטנה שיושבת על השורה: {ar:د}, ואחרי אות מחוברת {ar:ـد}. היא לא יורדת מתחת לשורה ואין לה נקודה. הצליל: ד.'
+  examples:
+  - ar: ولد
+    heTranslit: וַלַד
+  - ar: بلاد
+    heTranslit: בְּלַאד
+- kind: read_select
+  prompt:
+    ar: ولد
+    heTranslit: וַלַד
+  options:
+  - וַלַד
+  - וֵין
+  - בַּלַא
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: ولد
+    heTranslit: וַלַד
+  answers:
+  - ולד
+- kind: read_select
+  prompt:
+    ar: بلاد
+    heTranslit: בְּלַאד
+  options:
+  - בְּלַאד
+  - בַּלַא
+  - וַלַד
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: بلاد
+    heTranslit: בְּלַאד
+  answers:
+  - בלאד
+- kind: tip_card
+  titleHe: '{ar:ر} היא ר'
+  bodyHe: 'קשת קטנה שיורדת מתחת לשורה, בלי נקודה: {ar:ر}, ואחרי אות מחוברת {ar:ـر}. הצליל: ר מתגלגלת, כמו ר של סבא מעיראק או ממרוקו: קצה הלשון רוטט מאחורי השיניים העליונות.'
+  examples:
+  - ar: برد
+    heTranslit: בַּרְד
+  - ar: ورا
+    heTranslit: וַרַא
+- kind: read_select
+  prompt:
+    ar: برد
+    heTranslit: בַּרְד
+  options:
+  - בַּרְד
+  - בִּנְת
+  - בַּאבּ
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: برد
+    heTranslit: בַּרְד
+  answers:
+  - ברד
+- kind: read_select
+  prompt:
+    ar: ورا
+    heTranslit: וַרַא
+  options:
+  - וַרַא
+  - וֵין
+  - לַא
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: مرتي
+    heTranslit: מַרְתִי
+  answers:
+  - מרתי
+- kind: tip_card
+  titleHe: '{ar:ز} היא ז'
+  bodyHe: 'בדיוק כמו {ar:ر}, עם נקודה אחת מעל: {ar:ز}, ואחרי אות מחוברת {ar:ـز}. הצליל: ז. הנקודה היא כל ההבדל בין ר ל-ז, אז תמיד מחפשים אותה.'
+  examples:
+  - ar: زيت
+    heTranslit: זֵית
+  - ar: زيتون
+    heTranslit: זֵיתוּן
+- kind: read_select
+  prompt:
+    ar: زيت
+    heTranslit: זֵית
+  options:
+  - זֵית
+  - בֵּית
+  - רֵית
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: زيتون
+    heTranslit: זֵיתוּן
+  answers:
+  - זיתון
+- kind: read_select
+  prompt:
+    ar: زمان
+    heTranslit: זַמַאן
+  options:
+  - זַמַאן
+  - רַמַאן
+  - מִין
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: لازم
+    heTranslit: לַאזִם
+  answers:
+  - לאזם
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: برد
+      heTranslit: בַּרְד
+    he: בַּרְד
+  - ar:
+      ar: ولد
+      heTranslit: וַלַד
+    he: וַלַד
+  - ar:
+      ar: زيت
+      heTranslit: זֵית
+    he: זֵית
+  - ar:
+      ar: زمان
+      heTranslit: זַמַאן
+    he: זַמַאן
+- kind: tile_build_he
+  prompt:
+    ar: زمان
+    heTranslit: זַמַאן
+  answerHe: זַ מַאן
+  distractorsHe:
+  - רַ
+  - לַא

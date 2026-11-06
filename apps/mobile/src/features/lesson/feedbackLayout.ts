@@ -68,7 +68,7 @@ export const WORD_CHANGE_LINES_MAX = 3;
  * (a transliteration word is `{b:…}`), for `AppText`. Empty when the answer has too many changes to list
  * (`WORD_CHANGE_LINES_MAX`): the marked words carry it alone then.
  */
-export function wordChangeLines(words: readonly WordDiff[] | undefined): string[] {
+export function wordChangeLines(words: readonly WordDiff[] | undefined, verb: 'כתבת' | 'בחרת' = 'כתבת'): string[] {
   if (!words) return [];
   const changes = words.filter((w) => w.type !== 'same');
   if (changes.length === 0 || changes.length > WORD_CHANGE_LINES_MAX) return [];
@@ -76,7 +76,7 @@ export function wordChangeLines(words: readonly WordDiff[] | undefined): string[
   const lines: string[] = [];
   for (const w of changes) {
     if (w.type === 'changed') {
-      lines.push(`כתבת ${mark(w.typed)} במקום ${mark(w.expected)}`);
+      lines.push(`${verb} ${mark(w.typed)} במקום ${mark(w.expected)}`);
       if (w.addressNumber === 'sg') lines.push(`${mark(w.typed)} פונה לאדם אחד, וכאן פונים לכמה אנשים`);
       if (w.addressNumber === 'pl') lines.push(`${mark(w.typed)} פונה לכמה אנשים, וכאן פונים לאדם אחד`);
     } else if (w.type === 'missing') lines.push(`חסרה המילה ${mark(w.expected)}`);

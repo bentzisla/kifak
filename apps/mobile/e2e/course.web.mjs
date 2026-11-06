@@ -52,6 +52,9 @@ const errs = []; p.on('pageerror', e => { if (!/AbortError: The play\(\) request
 let badVerdicts = 0;
 const pause = (ms = 350) => p.waitForTimeout(ms);
 const click = async (id) => { await p.locator(`[data-testid="${id}"]:visible`).first().click({ timeout: 8000 }); await pause(); };
+
+/** A path lesson ends on story cards (LessonStories): "הבא" until the last one, where "סיום" is. */
+const throughStories = async () => { for (let i = 0; i < 4 && (await p.locator('[data-testid="complete-next"]:visible').count()) > 0; i++) await click('complete-next'); };
 // Dialogues are paced (one line at a time): tap "הבא" until the learner's control for this line shows up.
 const awaitTask = async (line) => {
   // A `say` line (ADR 0021) offers "לא יודע/ת" before its attempt, spoken or typed.
@@ -85,7 +88,7 @@ await p.goto(base); await pause(2500);
 await p.getByTestId('name-input').fill('בן'); await click('onb-next');
 await click('gender-' + G); await click('onb-next');
 await click('reading-good'); await click('onb-next');
-await click('goal-10'); await click('onb-next'); await click('onb-skip-reminder'); await pause(1500);
+await click('goal-10'); await click('onb-skip-reminder'); await pause(1500);
 let stepNo = 0;
 let hintChecked = false;
 let itemHintChecked = false;
@@ -93,6 +96,10 @@ let itemHintChecked = false;
 async function openRow(id) {
   const close = p.locator('[data-testid="whats-new-close"]:visible').first();
   if (await close.count()) await close.click({ timeout: 2000 }).catch(() => {});
+  // The rows live on the path tab since the 2026-11 redesign.
+  if (!(await p.locator(`[data-testid="lesson-row-${id}"]:visible`).count()) && (await p.locator('[data-testid="tab-path"]:visible').count())) {
+    await p.locator('[data-testid="tab-path"]:visible').first().click(); await pause(600);
+  }
   await p.locator(`[data-testid="lesson-row-${id}"]:visible`).first().click({ timeout: 8000 }); await pause(1000);
 }
 // Audio: every speaker button on screen must be served by a bundled clip (window.__audioTrace, see useArabicAudio).
@@ -232,7 +239,7 @@ for (const unit of onlyLessons.length ? [] : pathUnits) {
     stepNo++;
     await playLesson(lesson);
     await pause(1500); await shot('complete-' + lesson.id);
-    await p.waitForTimeout(1200); await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
+    await p.waitForTimeout(1200); await throughStories(); await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
   }
   if (unit.checkpoint) {
     if (byUrl) await gotoPage(base + 'checkpoint/' + unit.id);
@@ -242,7 +249,7 @@ for (const unit of onlyLessons.length ? [] : pathUnits) {
     await playLesson(checkpointLesson(unit));
     await p.locator('[data-testid="complete-checkpoint-title"]:visible').first().waitFor({ timeout: 8000 });
     await pause(1200); await shot('checkpoint-' + unit.id);
-    await p.waitForTimeout(1200); await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
+    await p.waitForTimeout(1200); await throughStories(); await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
   }
 }
 for (const lesson of onlyLessons.length ? [] : soundUnits.flatMap((u) => u.lessonsData)) {
@@ -250,13 +257,13 @@ for (const lesson of onlyLessons.length ? [] : soundUnits.flatMap((u) => u.lesso
   stepNo++;
   await playLesson(lesson);
   await pause(1500); await shot('complete-' + lesson.id);
-  await p.waitForTimeout(1200); await click('complete-continue'); await pause(800);
+  await p.waitForTimeout(1200); await throughStories(); await click('complete-continue'); await pause(800);
 }
 await shot('learn-end');
-// END_SHOTS=1: Practice and Words after the run, with the data it learned (UI review).
+// END_SHOTS=1: Today (with the review) and Words after the run, with the data it learned (UI review).
 if (process.env.END_SHOTS) {
-  await click('tab-practice'); await pause(1000); await shot('end-practice');
-  await click('open-words'); await pause(1200); await shot('end-words');
+  await click('tab-learn'); await pause(1000); await shot('end-today');
+  await click('tab-words'); await pause(1200); await shot('end-words');
   await click('words-selftest'); await pause(600); await shot('end-words-selftest');
   await click('words-direction'); await pause(600); await shot('end-words-arabic-first');
   await click('words-view-hard'); await pause(800); await shot('end-words-hard');

@@ -1,12 +1,12 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 
 import { getUnit } from '@/data';
-import { AppText, Card, Icon, space } from '@/ui';
+import { AppText, space } from '@/ui';
 
 import { CardFeedbackButtons } from '../components/CardFeedback';
 import { ExampleRows } from '../components/ExampleRows';
-import { rowFromRight } from '../components/layout';
-import { markArabic, RLM, TipBody } from '../components/TipBody';
+import { TipBody } from '../components/TipBody';
+import { TipBox } from '../components/TipBox';
 import type { ExerciseProps } from '../types';
 
 /** grammar_tip carries no data of its own: it shows the unit's `grammarTip` (title, body, examples). */
@@ -16,16 +16,10 @@ export function GrammarTip({ gender, lessonId, cardRef }: ExerciseProps<'grammar
   if (!tip) return <AppText>אין טיפ לשיעור הזה.</AppText>;
   return (
     <ScrollView contentContainerStyle={styles.wrap}>
-      <Card variant="tip" style={styles.card}>
-        <View style={styles.titleRow}>
-          <Icon name="lightbulb" size={24} color="primary" />
-          <AppText variant="heH2" style={{ textAlign: 'auto', flexShrink: 1 }}>
-            {RLM + markArabic(tip.titleHe)}
-          </AppText>
-        </View>
-        <TipBody text={tip.bodyHe} />
-      </Card>
-      <ExampleRows examples={tip.examples} gender={gender} />
+      <TipBox title={tip.titleHe}>
+        <TipBody text={tip.bodyHe} color="textSecondary" />
+        <ExampleRows examples={tip.examples} gender={gender} />
+      </TipBox>
       {cardRef ? <CardFeedbackButtons cardRef={cardRef} /> : null}
     </ScrollView>
   );
@@ -33,6 +27,4 @@ export function GrammarTip({ gender, lessonId, cardRef }: ExerciseProps<'grammar
 
 const styles = StyleSheet.create({
   wrap: { gap: space.s4 },
-  card: { gap: space.s3 },
-  titleRow: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3 },
 });

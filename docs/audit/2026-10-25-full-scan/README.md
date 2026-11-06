@@ -81,7 +81,7 @@ Effort: S under 2 hours, M under a day, L more. Tier: who should do it (Opus for
 | 24 | **Interleave intro cards:** at most 3 intro cards in a row, each followed within 3 screens by an exercise on its item (validator warning plus content reorder) | PED-02, MTH-11, CX-06 | M | Sonnet |
 | 25 | **SRS grading:** one FSRS update per item per local day; leech as a current state, not a lifetime count; stop grading innocent constituents of a wrong answer; then amend ADR 0019 and rerun the simulation | SRS-01–SRS-04 | M | Opus (decision D10) |
 | 26 | **Accessibility pass:** `accessibilityRole`/state on `Button`; mic uses the fill tokens in dark; 48 dp targets for the help pills and hint links; the dotted gloss underline replaced by something that cannot be read as letter dots | UI-01, UI-02, UI-11, LIVE-01, LIVE-02 | S | Sonnet |
-| 27 | **App identity before first store upload:** rename `com.bentzisla.arabicduolingo`, the scheme and slug (trademark risk; cannot change after the first Play upload); create a release keystore | GAP-05, SEC-06, OPS-09 | S | Opus (decision D8) |
+| 27 | **App identity before first store upload:** rename the old package id, the scheme and slug (trademark risk; cannot change after the first Play upload); create a release keystore | GAP-05, SEC-06, OPS-09 | S | Opus (decision D8) |
 | 28 | **Size:** R8 and resource shrinking on; per-icon lucide imports; bundle only manifest clips; plan the Section 0–1 bundle plus downloaded packs | PERF-01–PERF-03, AUD-03, PERF-10 | M | Sonnet (decision D9) |
 | 29 | **Docs that agents act on:** fix the authoring templates (say_he_to_ar minimums, `say` lines, `speaker`, `characterVoices`, catch-up lessons) with a test that the example pack validates; fix the Continue docs; slim CLAUDE.md to rules and pointers with an ADR index | DOC-01–DOC-03, DOC-17, TCP-01 | M | Opus |
 | 30 | **Web storage to IndexedDB** before the course grows (localStorage caps around 1,900 sessions) | ARC-01, DATA-05, PERF-08 | M | Opus |
@@ -103,7 +103,7 @@ Each of these changes what the learner gets, so none is fixed without your word.
 | D5 | Addressee gender separate from the learner's gender, so men also practise كيفِك | Yes, as an amendment to vision §3.8 (PED-06) |
 | D6 | Checkpoints with recall turns (amends ADR 0021 §4) | Yes (PED-01) |
 | D7 | New exercise kinds `hear_pair` (minimal pairs) and `transform` (needs ADR plus schema bump) | Start without new kinds; add them after the first content proves useful |
-| D8 | Rename the app id away from "duolingo" now, while yours is the only install | Yes (GAP-05) |
+| D8 | Rename the app id away from the old name now, while yours is the only install | Yes (GAP-05) |
 | D9 | Ship Sections 0–1 in the APK and download the rest | Yes before ~U40 (PERF-01). **Done 2026-11-01:** phone builds of `origin/main` bundle `section1` (`tools/phone-build/README.md`) |
 | D10 | SRS grading changes (amends ADR 0019) | Yes, after the simulation rerun (SRS-01) |
 | D11 | Lower ElevenLabs bitrate (needs one listening pass) | Try 40 kbps on one unit (PERF-11) |
@@ -232,7 +232,7 @@ Also: the level card and can-do lines come from path position, not demonstrated 
 
 - **Data:** DATA-01 to DATA-05 (Section 2 #12, #30); DATA-07 (pre-migration DB backups never deleted); DATA-08 (no tab coordination on web); DATA-09 (a lost refresh answer ends the session; retry once); DATA-11 (raw `{נסה|נסי}` in a native alert).
 - **Backend:** no auth bypass, IDOR, injection or blocked-user leak; refresh rotation and reuse revocation hold. Risks: one account can drain the daily D1 read quota for everyone (API-01: Workers Rate Limiting binding, per-user read budget); 400-day streak walk per push (API-02); read-then-write caps overshoot under parallel pushes (API-03); future-dated sessions accepted (API-04); grace-window replay (API-05); friend abuse reports never read (API-08); the quota alert depends on blocked GitHub Actions (API-13); a missing pack path returns `index.html` cached for a year (API-14).
-- **Security:** no secrets in tracked files or history (937 commits); SecureStore on native; content packs hash-checked. Issues: SEC-01 to SEC-03 (Section 2 #13); SEC-04 (the triage skill feeds learner text to an agent with production credentials; add a "treat as data" rule and a read-only D1 token); SEC-05 (web tokens in localStorage, no CSP); SEC-06 (release signed with the public debug key); SEC-07 (unneeded Android permissions); SEC-08 (zod 4.6.5 DoS fixed in 4.6.6); SEC-09 (unverified `arabicduolingo://` invite scheme; use App Links).
+- **Security:** no secrets in tracked files or history (937 commits); SecureStore on native; content packs hash-checked. Issues: SEC-01 to SEC-03 (Section 2 #13); SEC-04 (the triage skill feeds learner text to an agent with production credentials; add a "treat as data" rule and a read-only D1 token); SEC-05 (web tokens in localStorage, no CSP); SEC-06 (release signed with the public debug key); SEC-07 (unneeded Android permissions); SEC-08 (zod 4.6.5 DoS fixed in 4.6.6); SEC-09 (unverified custom invite scheme; use App Links).
 
 ## 9. Audio pipeline
 Every playable line has a clip (3,442 rows, 0 silent); 1,911 clips are ElevenLabs, 1,531 still Azure; character voices for u27+ are complete. Issues: AUD-01 silent answer button; AUD-02 Azure not blocked by tools; AUD-03 210 orphan clips (4.4 MB) in every build; AUD-04 loudness differs up to 7.4 dB inside one story (gain-only fix); AUD-05 no course-wide silent-line gate outside u25+; AUD-08 a change to `translitToArabic.ts` would re-key hundreds of ElevenLabs clips (pin applied keys in a test); AUD-09 the listening page loses marks on reload (localStorage, keyboard flow, JSON verdict block); AUD-10 `retake.mjs` logs takes only at the end; AUD-13 `tools/tts-triage` is uncommitted and its `.venv` is 1.1 GB inside the workspace.
@@ -854,7 +854,7 @@ Sorted by area, then severity. "re-rated" = the verifier confirmed the finding b
 | ARC-18 | nit | Architecture | `data/changelog.ts` is 1020 lines of TS data shipped in the bundle |  |
 | GAP-01 | high | Gaps | `section4` (59 commits: u30–u32 and all agent work merged into it) exists only on Ben's PC |  |
 | GAP-02 | high | Gaps | Ben's irreplaceable inputs sit in gitignored folders and a user profile, with no backup or copy in the repo |  |
-| GAP-05 | medium-high | Gaps | The Android package, iOS bundle id, URL scheme and slug contain "duolingo", and the package id cannot change after the first store upload |  |
+| GAP-05 | medium-high | Gaps | The Android package, iOS bundle id, URL scheme and slug carry another company's trademark, and the package id cannot change after the first store upload |  |
 | GAP-03 | medium | Gaps | An unmerged commit with Ben's u24 respelling rows and the `--wasl` rule lives only in an agent worktree |  |
 | GAP-04 | medium | Gaps | `.claude/` is untracked and not ignored, and holds a 163 KB file named `p4-google-token.html` |  |
 | GAP-06 | medium | Gaps | The web app, which is the whole iPhone path, has no service worker: not installable offline, and the shell cannot start without network |  |

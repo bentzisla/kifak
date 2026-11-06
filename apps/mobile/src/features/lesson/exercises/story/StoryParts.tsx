@@ -2,7 +2,7 @@ import type { ArText, Character } from '@app/content-schema';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AppText, FocusPressable, Icon, elevation, fonts, radius, space, surfaceShadow, useTheme } from '@/ui';
+import { AppText, FocusPressable, Icon, elevation, fonts, mk, mockBg2, radius, space, surfaceShadow, useTheme } from '@/ui';
 
 import { alignStart, bottomCorner, rowFromRight, textAlignStart } from '../../components/layout';
 import { AudioButton } from '../../components/AudioButton';
@@ -84,11 +84,10 @@ export function StoryChatHeader({ titleHe, sceneHe, cast }: { titleHe: string; s
           </AppText>
         </View>
       </View>
-      <View style={{ alignSelf: 'center', maxWidth: '92%', backgroundColor: c.primarySoft, borderRadius: radius.md, paddingHorizontal: space.s4, paddingVertical: space.s2 }}>
-        <AppText variant="heSmall" testID="story-scene" style={{ color: c.onPrimarySoft, textAlign: 'center' }}>
-          {sceneHe}
-        </AppText>
-      </View>
+      {/* The mockup's story: the scene is a quiet grey line, not a coloured chip. */}
+      <AppText variant="heSmall" color="textSecondary" testID="story-scene" style={{ textAlign: 'center', alignSelf: 'center', maxWidth: '92%' }}>
+        {sceneHe}
+      </AppText>
     </View>
   );
 }
@@ -173,15 +172,15 @@ export function StoryLineRow({
     <View
       style={[
         styles.bubble,
-        mine
-          ? { backgroundColor: c.primaryFill }
-          : { backgroundColor: c.surface, ...(colorScheme === 'dark' ? { borderWidth: 1, borderColor: c.border } : surfaceShadow(elevation.shadowSm, colorScheme)) },
-        { [bottomCorner(mine ? 'left' : 'right')]: radius.sm / 2 },
+        // The mockup's chat (as the dialogue): the first speaker on the sunken paper, the second on a soft tint of the unit
+        // colour, both in ink, no shadow.
+        { backgroundColor: mine ? c.primarySoft : mockBg2(c, colorScheme) },
+        { [bottomCorner(mine ? 'left' : 'right')]: mk(4) },
       ]}
     >
-      <StoryText text={text} phrases={phrases} showTranslit={showTranslit} size="S" align="start" activePhrase={activePhrase} onPhrase={onPhrase} onFill={mine} />
+      <StoryText text={text} phrases={phrases} showTranslit={showTranslit} size="S" align="start" activePhrase={activePhrase} onPhrase={onPhrase} />
       {mark ? (
-        <AppText variant="heSmall" style={{ color: mine ? c.onPrimaryFill : mark === 'wrong' ? c.error : c.success, fontFamily: fonts.fontUi[600] }}>
+        <AppText variant="heSmall" style={{ color: mark === 'wrong' ? c.error : c.success, fontFamily: fonts.fontUi[600] }}>
           {mark === 'wrong' ? '✕ זו התשובה הנכונה' : '✓ נכון!'}
         </AppText>
       ) : null}
@@ -194,7 +193,7 @@ export function StoryLineRow({
           testID={`story-replay-${index}`}
           style={{ alignSelf: 'flex-start', paddingTop: space.s1 }}
         >
-          <Icon name="speaker" size={16} color={mine ? 'onPrimaryFillMuted' : 'textTertiary'} />
+          <Icon name="speaker" size={16} color="textTertiary" />
         </Pressable>
       ) : null}
     </View>
@@ -303,10 +302,10 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     minWidth: 0,
     maxWidth: '100%',
-    borderRadius: 20,
-    paddingHorizontal: space.s4,
-    paddingVertical: space.s3,
-    gap: space.s1,
+    borderRadius: mk(18),
+    paddingHorizontal: mk(12),
+    paddingVertical: mk(7),
+    gap: 2,
   },
   hidden: { borderWidth: 2, borderStyle: 'dashed', backgroundColor: 'transparent' },
   replay: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2, alignSelf: 'flex-start', minHeight: 44 },

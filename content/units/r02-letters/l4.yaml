@@ -1,0 +1,112 @@
+# Reading track (ADR 0025), unit 2: ل and لا, م (l1), د ر ز (l2), the short vowel marks and sukun (l3), reading from life (l4).
+# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# only after its card, and a distractor uses only sounds taught by then. Words are course vocabulary with the lexicon's
+# heTranslit, so they reuse its clips. TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r02.l4
+type: real_life
+titleHe: בשוק ובתפריט
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: קריאה מהחיים
+  bodyHe: 'בשוק, בתפריט ובשלטים: עכשיו אפשר לקרוא הרבה יותר. כל המילים כאן מוכרות לכם מהשיעורים, והן כתובות בלי ניקוד, כמו בחיים. כשמילה לא ברורה, התנועות הארוכות {ar:ا} {ar:و} {ar:ي} עוזרות לנחש.'
+- kind: read_select
+  prompt:
+    ar: زيتون
+    heTranslit: זֵיתוּן
+  options:
+  - זֵיתוּן
+  - זֵית
+  - לֵימוּן
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: ليمون
+    heTranslit: לֵימוּן
+  answers:
+  - לימון
+- kind: read_select
+  prompt:
+    ar: زبون
+    heTranslit: זַבּוּן
+  options:
+  - זַבּוּן
+  - זֵית
+  - זַמַאן
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: زبون
+    heTranslit: זַבּוּן
+  answers:
+  - זבון
+- kind: read_select
+  prompt:
+    ar: تمام
+    heTranslit: תַמַאם
+  options:
+  - תַמַאם
+  - זַמַאן
+  - יַמִין
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: تمام
+    heTranslit: תַמַאם
+  answers:
+  - תמאם
+- kind: read_select
+  prompt:
+    ar: ميتين
+    heTranslit: מִיתֵין
+  options:
+  - מִיתֵין
+  - מִין
+  - יַמִין
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: ميتين
+    heTranslit: מִיתֵין
+  answers:
+  - מיתין
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: زيتون
+      heTranslit: זֵיתוּן
+    he: זֵיתוּן
+  - ar:
+      ar: ليمون
+      heTranslit: לֵימוּן
+    he: לֵימוּן
+  - ar:
+      ar: تمام
+      heTranslit: תַמַאם
+    he: תַמַאם
+  - ar:
+      ar: بلاد
+      heTranslit: בְּלַאד
+    he: בְּלַאד
+- kind: type_translit
+  prompt:
+    ar: زيتون
+    heTranslit: זֵיתוּן
+  answers:
+  - זיתון
+- kind: type_translit
+  prompt:
+    ar: لازم
+    heTranslit: לַאזִם
+  answers:
+  - לאזם
+- kind: read_select
+  prompt:
+    ar: مين
+    heTranslit: מִין
+  options:
+  - מִין
+  - וֵין
+  - בֵּין
+  answer: 0

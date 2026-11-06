@@ -67,9 +67,18 @@ exercises:
     {ar:احمل} / {ar:احملي} (תסחוב / תסחבי).
   examples:
   - ar: جيب الشنطة
-    heTranslit: ג'ִיבּ אִשַּנְטַה
+    heTranslit: "ג'ִיבּ אִשַּנְטַה"
+    meaningHe: "תביא את התיק"
+  - ar: جيبي
+    heTranslit: "ג'ִיבִּי"
+    meaningHe: "תביאי"
+    speaker: f
+  - ar: احمل الكيس
+    heTranslit: אִחְמִל אִלְכִּיס
+    meaningHe: "תסחוב את השקית"
   - ar: احملي الكيس
     heTranslit: אִחְמְלִי אִלְכִּיס
+    meaningHe: "תסחבי את השקית"
 - kind: tile_build
   promptHe: "{אמור|אמרי} לכרים: תביא את התיק, בבקשה"
   answer:

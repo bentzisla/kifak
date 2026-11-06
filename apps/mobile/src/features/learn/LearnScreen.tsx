@@ -1,20 +1,28 @@
-import { doneReviewSteps, isReadingUnitId, lessonNameHe, stepIdOf, stepOpens, stepStatus, type PathStep, type StepStatus } from '@app/core';
+import { doneReviewSteps, isReadingUnitId, lessonNameHe, resolveGender, stepIdOf, stepOpens, stepStatus, type PathStep, type StepStatus } from '@app/core';
+import { Image } from 'expo-image';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { course, finishedSectionId, getLesson, getUnit, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled, wordCatchUpLessons } from '@/data';
-import { AppText, Card, Icon, ProgressBar, Screen, elevation, surfaceShadow, useTheme } from '@/ui';
+import { course, finishedSectionId, getLesson, getUnit, lexicon, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled, wordCatchUpLessons } from '@/data';
+import { AccentProvider, AppText, Card, Icon, Screen, accentForUnit, elevation, fonts, surfaceShadow, mk, useNow, useTheme } from '@/ui';
+import { endEdge, endPadding, startEdge, textAlignStart } from '@/features/lesson/components/layout';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
 import { AccountNotice } from '@/features/account/AccountNotice';
 import { SyncHint } from '@/features/account/SyncHint';
 import { NudgeCard } from '@/features/friends/NudgeCard';
+import { MoreToPractice, ReviewCard } from '@/features/practice/PracticeParts';
 import { TipBody } from '@/features/lesson/components/TipBody';
 import { UpdatePrompt } from '@/features/update/UpdatePrompt';
+import { characterImages } from '@/features/characters/art';
 import { canDoShort } from './canDo';
+import { LESSON_MINUTES } from './continueHero';
+import { useUnitHost } from './useUnitHost';
 import { CatchUpCard } from './CatchUpCard';
-import { ContinuePath, unitLabelHe, useContinueAction, useReviewFirst } from './ContinuePath';
+import { ContinuePath, unitIdOf, unitLabelHe, useContinueAction, useReviewFirst } from './ContinuePath';
+import { WeekStrip } from './WeekRow';
 import { WhatsNew } from './WhatsNew';
 
 type Item = { step: PathStep; index: number };
@@ -41,20 +49,28 @@ function SectionBanner({
   doneUnits: number;
   fraction: number;
 }) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   const total = section.units.length;
   const soon = total === 0;
+  const name = section.id === 0 ? `פתיחה · ${section.titleHe}` : section.cefr ? `${section.cefr.split('→').pop()!.trim()} · ${section.titleHe}` : section.titleHe;
+  const count = soon ? 'היחידות יתפרסמו בהמשך' : doneUnits > 0 ? `${doneUnits} מתוך ${total} יחידות` : `${total} יחידות`;
+  // The mockup's path: each part of the course is a small chip ("A1 · השיחה הראשונה"), not a heading with a progress bar.
   return (
-    <View testID={`section-header-${section.id}`} style={{ gap: theme.space.s2, paddingTop: theme.space.s3 }}>
-      {/* The CEFR level lives on Profile's level card only (vibe-coded audit, finding 10). */}
-      <AppText variant="heSmall" color="textSecondary">
-        {section.id === 0 ? 'פתיחה' : `חלק ${section.id}`}
+    <View
+      testID={`section-header-${section.id}`}
+      accessible
+      accessibilityRole="header"
+      accessibilityLabel={`${name}, ${count}, ${Math.round(fraction * 100)}%`}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3, flexWrap: 'wrap' }}
+    >
+      <View style={{ borderRadius: 999, paddingHorizontal: mk(10), paddingVertical: mk(3), backgroundColor: colorScheme === 'dark' ? theme.colors.surface : theme.colors.bgSunken }}>
+        <AppText variant="heSmall" style={{ fontFamily: 'Heebo_800ExtraBold', fontSize: mk(11), lineHeight: mk(16) }}>
+          {name}
+        </AppText>
+      </View>
+      <AppText variant="heCaption" color="textTertiary" style={{ fontSize: mk(11), lineHeight: mk(16) }}>
+        {count}
       </AppText>
-      <AppText variant="heH1" accessibilityRole="header">{section.titleHe}</AppText>
-      <AppText variant="heSmall" color="textSecondary">
-        {soon ? 'היחידות יתפרסמו בהמשך' : doneUnits > 0 ? `${doneUnits} מתוך ${total} יחידות` : `${total} יחידות`}
-      </AppText>
-      {!soon && <ProgressBar ratio={fraction} variant="thin" />}
     </View>
   );
 }
@@ -86,63 +102,29 @@ function CultureNote({ title, body, testID }: { title: string; body: string; tes
   );
 }
 
-function Node({ state }: { state: UnitState }) {
-  const { theme } = useTheme();
-  const c = theme.colors;
-  const bg = state === 'done' ? c.successFill : state === 'current' ? c.primaryFill : c.bgSunken;
-  const border = state === 'done' ? c.successFill : state === 'current' ? c.primaryFill : c.border;
-  return (
-    <View
-      style={{
-        width: 28,
-        height: 28,
-        borderRadius: 14,
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: bg,
-        borderWidth: 2,
-        borderColor: border,
-      }}
-    >
-      {state === 'done' ? (
-        <Icon name="check" size={14} color="onSuccessFill" strokeWidth={3} />
-      ) : state === 'current' ? (
-        <Icon name="play" size={12} color="onPrimaryFill" strokeWidth={3} />
-      ) : state === 'locked' ? (
-        <Icon name="lock" size={12} color="disabledText" />
-      ) : null}
-    </View>
-  );
+/** "בוקר טוב" / "צהריים טובים" / "ערב טוב" / "לילה טוב" by the hour, with the learner's name when there is one. */
+export function greetingHe(hour: number, name?: string | null): string {
+  const part = hour >= 5 && hour < 12 ? 'בוקר טוב' : hour >= 12 && hour < 17 ? 'צהריים טובים' : hour >= 17 && hour < 22 ? 'ערב טוב' : 'לילה טוב';
+  const n = name?.trim();
+  return n ? `${part}, ${n}` : part;
 }
 
-/** The top of Learn: the tab's title (as on Practice and Friends) and the streak as a small chip, the same number as Profile's "ימים ברצף". */
-function LearnHeader() {
+/** The top of Today: a greeting and the streak as a small chip, the same number as Profile's "ימים ברצף". */
+function TodayHeader() {
   const { theme } = useTheme();
   const streak = useAppStore((s) => s.displayedStreak());
+  const name = useAppStore((s) => s.prefs.name);
+  const now = useNow(60_000);
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: theme.space.s4 }}>
-      <AppText variant="heH1" accessibilityRole="header" style={{ flex: 1 }}>
-        למידה
+      <AppText variant="heH1" accessibilityRole="header" testID="today-greeting" style={{ flex: 1, fontFamily: 'Heebo_900Black', fontSize: mk(22), lineHeight: mk(30), letterSpacing: -0.4 }}>
+        {greetingHe(new Date(now).getHours(), name)}
       </AppText>
       <SyncHint />
-      <View
-        testID="learn-streak"
-        accessible
-        accessibilityLabel={`רצף: ${streak} ימים`}
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: theme.space.s2,
-          minHeight: 36,
-          paddingHorizontal: theme.space.s4,
-          borderRadius: theme.radius.pill,
-          // A label (no border): only buttons carry an outline (Ben's report 2026-10-21).
-          backgroundColor: theme.colors.bgSunken,
-        }}
-      >
-        <Icon name="flame" size={18} color="streak" />
-        <AppText variant="heBodyStrong" color="streakText" maxFontSizeMultiplier={1.4} style={{ fontVariant: ['tabular-nums'] }}>
-          {String(streak)}
+      <View testID="learn-streak" accessible accessibilityLabel={`רצף: ${streak} ימים`} style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s1, minHeight: 36 }}>
+        <Icon name="flame" size={mk(15)} color="streak" />
+        <AppText variant="heBodyStrong" color="text" maxFontSizeMultiplier={1.4} style={{ fontVariant: ['tabular-nums'], fontFamily: 'Heebo_800ExtraBold', fontSize: mk(13), lineHeight: mk(18) }}>
+          {streak === 1 ? 'יום אחד' : `${streak} ימים`}
         </AppText>
       </View>
     </View>
@@ -188,26 +170,33 @@ function StepNode({ kind, status }: { kind: 'lesson' | 'checkpoint'; status: Ste
   const { theme } = useTheme();
   const c = theme.colors;
   const done = status === 'done';
-  const current = status === 'current' || status === 'new';
+  const current = status === 'current';
   return (
     <View
       style={{
-        width: 32,
-        height: 32,
-        borderRadius: 16,
+        width: mk(30),
+        height: mk(30),
+        borderRadius: mk(15),
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: done ? c.successFill : current ? c.surface : c.bgSunken,
-        borderWidth: current ? 2 : done ? 0 : 1,
-        borderColor: current ? c.primary : c.border,
+        backgroundColor: done || current ? c.primaryFill : c.bg,
+        borderWidth: done || current ? 0 : 2,
+        borderColor: c.border,
+        // The current step wears a soft halo of the unit's colour (docs/plans/2026-11-redesign.md, screen 2).
+        ...(current ? { outlineWidth: mk(5), outlineColor: c.primarySoft, outlineStyle: 'solid' as const } : {}),
       }}
     >
-      <Icon
-        name={done ? 'check' : kind === 'checkpoint' ? 'flag' : status === 'new' ? 'sparkles' : current ? 'play' : 'lock'}
-        size={done ? 16 : 14}
-        color={done ? 'onSuccessFill' : current ? 'primary' : 'textTertiary'}
-        strokeWidth={done ? 3 : 2.25}
-      />
+      {current ? (
+        // The mockup's `.dot.cur::after`: a solid white triangle.
+        <View style={{ width: 0, height: 0, marginLeft: mk(2), borderTopWidth: mk(5), borderBottomWidth: mk(5), borderLeftWidth: mk(8), borderTopColor: 'transparent', borderBottomColor: 'transparent', borderLeftColor: c.onPrimaryFill }} />
+      ) : done || status === 'new' || kind === 'checkpoint' ? (
+        <Icon
+          name={done ? 'check' : status === 'new' ? 'sparkles' : 'flag'}
+          size={done ? mk(13) : mk(12)}
+          color={done ? 'onPrimaryFill' : 'textTertiary'}
+          strokeWidth={done ? 3 : 2.25}
+        />
+      ) : null}
     </View>
   );
 }
@@ -235,7 +224,7 @@ function PathRow({
   /** Set on the row of the first catch-up lesson (ADR 0023), the target of the "לשיעור ההשלמה" button. */
   catchUpRef?: RefObject<View | null>;
 }) {
-  const { theme } = useTheme();
+  const { colorScheme, theme } = useTheme();
   const c = theme.colors;
   const status = useAppStore((s) => stepStatus(s.path, index));
   const best = useAppStore((s) => (step.kind === 'lesson' ? s.lessonProgress[step.lessonId]?.bestAccuracy : undefined));
@@ -250,11 +239,16 @@ function PathRow({
   const lesson = isLesson ? getLesson(lessonId) : undefined;
   const title = isLesson ? lesson?.titleHe?.trim() || lessonNameHe(lessonId, lesson?.type) : 'נקודת ביקורת';
   const tappable = status !== 'locked';
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  // What the lesson teaches, in Arabic, under its name: the path reads as a phrasebook (docs/plans/2026-11-redesign.md, screen 2).
+  const arabic = status === 'locked' ? '' : (lesson?.newItems ?? [])
+    .filter((id) => !id.startsWith('g.') && lexicon[id])
+    .slice(0, 3)
+    .map((id) => resolveGender(lexicon[id]!.text, gender).ar)
+    .join(' · ');
   const stateLabel =
     status === 'done'
-      ? best !== undefined
-        ? `דיוק ${Math.round(best * 100)}%`
-        : ''
+      ? ''
       : status === 'new'
         ? 'שיעור השלמה · חדש'
         : status === 'current'
@@ -263,7 +257,7 @@ function PathRow({
             ? 'קודם חזרה קצרה'
             : 'קודם רענון סוף החלק'
           : isLesson
-            ? 'השיעור הבא'
+            ? ''
             : 'סוף היחידה'
         : '';
   const testID = `lesson-row-${isLesson ? lessonId : `checkpoint-${step.kind === 'checkpoint' ? step.unitId : ''}`}`;
@@ -279,21 +273,34 @@ function PathRow({
       accessibilityRole="button"
       accessibilityHint={tappable ? undefined : LOCKED_HINT}
       style={{
+        // The mockup's `.ls`: dot, name over its Arabic, and a trailing chip.
         flexDirection: 'row',
         alignItems: 'center',
-        gap: theme.space.s4,
-        minHeight: status === 'current' ? 64 : 52,
-        paddingHorizontal: theme.space.s3,
-        paddingVertical: status === 'current' ? theme.space.s3 : 0,
-        borderRadius: theme.radius.lg,
-        backgroundColor: status === 'current' ? c.primarySoft : 'transparent',
+        gap: mk(10),
+        paddingHorizontal: mk(4),
+        paddingVertical: mk(7),
+        borderRadius: mk(18),
+        backgroundColor: status === 'current' ? (colorScheme === 'dark' ? c.surface : c.bgSunken) : 'transparent',
       }}
     >
       <StepNode kind={isLesson ? 'lesson' : 'checkpoint'} status={status} />
       <View style={{ flex: 1 }}>
-        <AppText variant="heBodyStrong" color={status === 'locked' ? 'textSecondary' : 'text'}>{title}</AppText>
-        {stateLabel ? <AppText variant="heSmall" color="textSecondary">{stateLabel}</AppText> : null}
+        <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13.5), lineHeight: mk(19), color: status === 'locked' ? c.textTertiary : c.text, textAlign: textAlignStart, writingDirection: 'rtl' }}>{title}</Text>
+        {arabic ? (
+          <Text numberOfLines={1} accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mk(13), lineHeight: mk(22), color: c.textSecondary, writingDirection: 'rtl', textAlign: textAlignStart }}>
+            {arabic}
+          </Text>
+        ) : null}
+        {stateLabel ? <Text style={{ fontFamily: fonts.fontUi[600], fontSize: mk(11), lineHeight: mk(16), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>{stateLabel}</Text> : null}
       </View>
+      {status === 'current' && isLesson && !reviewFirst ? (
+        <View style={{ backgroundColor: c.primaryFill, borderRadius: mk(12), paddingHorizontal: mk(10), paddingVertical: mk(4) }}>
+          <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: mk(15), color: c.onPrimaryFill }}>{`${LESSON_MINUTES} דק׳`}</Text>
+        </View>
+      ) : status === 'done' && best !== undefined ? (
+        // The best accuracy, kept small at the end of a finished lesson.
+        <Text accessibilityLabel={`הושלם, דיוק ${Math.round(best * 100)}%`} style={{ fontFamily: fonts.fontUi[700], fontSize: mk(11), color: c.textTertiary }}>{`${Math.round(best * 100)}%`}</Text>
+      ) : null}
     </Pressable>
   );
 }
@@ -370,6 +377,68 @@ function SectionRefreshRow({ state, count, onOpen }: { state: 'locked' | 'curren
   );
 }
 
+/**
+ * A unit's cover on the path (docs/plans/2026-11-redesign.md, screen 2): the unit's colour with its number and name on
+ * the start side and a key word in Arabic on the other. A finished or locked unit folds to a slim band (a locked one
+ * faded); the open unit is a tall cover with its host character behind a fade of its colour, so a title never sits on
+ * the art (Ben, 2026-11-05).
+ */
+/** The mockup's `.cov small` and `.cov b`. */
+const coverText = StyleSheet.create({
+  small: { fontFamily: 'Heebo_700Bold', fontSize: mk(11), lineHeight: mk(16), opacity: 0.9, textAlign: 'auto', writingDirection: 'rtl' },
+  b: { fontFamily: 'Heebo_700Bold', fontSize: mk(13), lineHeight: mk(18), textAlign: 'auto', writingDirection: 'rtl' },
+});
+
+function UnitCover({ unitId, label, title, state, big }: { unitId: string; label: string; title: string; state: UnitState; big: boolean }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  const host = useUnitHost(big ? unitId : undefined);
+  const art = host ? characterImages(host, 'idle') : undefined;
+  const keyId = (getUnit(unitId)?.newItems ?? []).find((id) => !id.startsWith('g.') && lexicon[id]);
+  const keyWord = keyId ? resolveGender(lexicon[keyId]!.text, gender).ar : undefined;
+  const fade = state === 'locked' ? 0.55 : 1;
+  const arStyle = { fontFamily: fonts.fontAr[500], color: c.onPrimaryFill, writingDirection: 'rtl' as const };
+  if (!big) {
+    return (
+      <View
+        testID={`unit-cover-${unitId}`}
+        style={{ minHeight: mk(52), borderRadius: mk(20), backgroundColor: c.primaryFill, opacity: fade, flexDirection: 'row', alignItems: 'center', paddingHorizontal: mk(14), gap: mk(10) }}
+      >
+        <View style={{ flex: 1, paddingVertical: mk(6) }}>
+          <Text style={[coverText.small, { color: c.onPrimaryFill }]}>{label}</Text>
+          <Text style={[coverText.b, { color: c.onPrimaryFill }]} numberOfLines={2}>{title}</Text>
+        </View>
+        {keyWord ? <Text accessibilityLanguage="ar" numberOfLines={1} style={[arStyle, { fontSize: mk(22), lineHeight: mk(36), maxWidth: '45%' }]}>{keyWord}</Text> : null}
+      </View>
+    );
+  }
+  return (
+    <View testID={`unit-cover-${unitId}`} style={{ height: mk(128), borderRadius: mk(24), backgroundColor: c.primaryFill, overflow: 'hidden', opacity: fade }}>
+      {art ? (
+        <View style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          <Image source={art.full} contentFit="contain" contentPosition="bottom" style={{ position: 'absolute', bottom: mk(-30), [endEdge]: mk(-8), width: mk(130), height: mk(150) }} />
+          {/* The fade of the unit's colour between the text and the figure. */}
+          <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" preserveAspectRatio="none">
+            <Defs>
+              <LinearGradient id={`fade-${unitId}`} x1="1" y1="0" x2="0" y2="0">
+                <Stop offset="0.4" stopColor={c.primaryFill} stopOpacity={1} />
+                <Stop offset="0.66" stopColor={c.primaryFill} stopOpacity={0} />
+              </LinearGradient>
+            </Defs>
+            <Rect x="0" y="0" width="100%" height="100%" fill={`url(#fade-${unitId})`} />
+          </Svg>
+        </View>
+      ) : null}
+      <View style={{ flex: 1, justifyContent: 'flex-end', paddingVertical: mk(12), paddingHorizontal: mk(14), [endPadding]: art ? mk(96) : mk(14) }}>
+        <Text style={[coverText.small, { color: c.onPrimaryFill }]}>{label}</Text>
+        <Text style={[coverText.b, { color: c.onPrimaryFill, fontSize: mk(18), lineHeight: mk(25) }]} numberOfLines={2}>{title}</Text>
+        {keyWord ? <Text accessibilityLanguage="ar" numberOfLines={1} style={[arStyle, { fontSize: mk(34), lineHeight: mk(46), marginTop: mk(2), textAlign: textAlignStart }]}>{keyWord}</Text> : null}
+      </View>
+    </View>
+  );
+}
+
 function UnitCard({
   unitId,
   label,
@@ -400,7 +469,7 @@ function UnitCard({
   catchUp: readonly string[];
   catchUpRef: RefObject<View | null>;
 }) {
-  const { theme, colorScheme } = useTheme();
+  const { theme } = useTheme();
   const c = theme.colors;
   const unit = getUnit(unitId);
   // ADR 0019 §2: finished review steps stay on the path; the one that stands now is the current row.
@@ -440,35 +509,32 @@ function UnitCard({
       (contentStatus.state === 'missing' && contentStatus.reason !== 'unpublished' && (kept || state !== 'locked')));
 
   return (
-    <View testID={`unit-header-${unitId}`} style={{ flexDirection: 'row', gap: theme.space.s4, alignItems: 'stretch' }}>
-      {/* timeline rail: a hairline through the node of every unit */}
-      <View style={{ width: 26, alignItems: 'center' }}>
-        <View style={{ position: 'absolute', top: 0, bottom: 0, width: 2, backgroundColor: c.border }} />
-        <View style={{ marginTop: 20 }}>
-          <Node state={state} />
-        </View>
-      </View>
-
-      <View
-        style={{
-          flex: 1,
-          marginBottom: theme.space.s5,
-          borderRadius: theme.radius.lg,
-          backgroundColor: soon ? c.bgSunken : c.surface,
-          ...(soon ? {} : colorScheme === 'dark' ? { borderWidth: 1, borderColor: c.border } : surfaceShadow(elevation.shadowMd, colorScheme)),
-        }}
-      >
+    <View testID={`unit-header-${unitId}`}>
+      <View style={{ marginBottom: mk(8), borderRadius: mk(20), backgroundColor: soon ? c.bgSunken : 'transparent' }}>
         <Pressable
           disabled={soon}
           onPress={() => setOverride(!expanded)}
           accessibilityRole={soon ? undefined : 'button'}
           accessibilityState={{ expanded: soon ? undefined : expanded, disabled: soon }}
-          style={{ padding: theme.space.s5, gap: theme.space.s2 }}
+          style={{ padding: soon ? theme.space.s5 : 0, gap: theme.space.s2 }}
         >
+          {soon ? null : (
+            <UnitCover
+              unitId={unitId}
+              label={state === 'done' ? `${label} · הושלמה` : state === 'current' ? `${label} · ${doneCount} מתוך ${items.length}` : label}
+              title={title}
+              state={state}
+              big={expanded}
+            />
+          )}
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
             <View style={{ flex: 1, gap: 2 }}>
-              <AppText variant="heCaption" color="textSecondary">{label}</AppText>
-              <AppText variant="heH2" color={soon ? 'textSecondary' : 'text'}>{title}</AppText>
+              {soon ? (
+                <>
+                  <AppText variant="heCaption" color="textSecondary">{label}</AppText>
+                  <AppText variant="heH2" color="textSecondary">{title}</AppText>
+                </>
+              ) : null}
               {showDownloadBadge && contentStatus && (
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 }}>
                   {contentStatus.state === 'downloading' && (
@@ -519,20 +585,18 @@ function UnitCard({
               </View>
             ) : (
               <>
-                {/* Locked and finished units say nothing more than their name (vibe-coded audit, finding 11). */}
-                {state === 'current' && !expanded ? <AppText variant="heSmall" color="textSecondary">{`${doneCount}/${items.length}`}</AppText> : null}
-                <View style={{ transform: [{ rotate: expanded ? '180deg' : '0deg' }] }}>
-                  <Icon name="chevronDown" size={20} color="textSecondary" />
-                </View>
+                {/* The cover is the header: it says the unit's state, a tap opens or folds it. The count stays for screen readers. */}
+                <AppText variant="heCaption" style={{ position: 'absolute', opacity: 0 }} accessibilityElementsHidden importantForAccessibility="no">{`${doneCount}/${items.length}`}</AppText>
               </>
             )}
           </View>
         </Pressable>
 
         {expanded && (
-          <View style={{ paddingHorizontal: theme.space.s5, paddingBottom: theme.space.s5, gap: theme.space.s4 }}>
-            <ProgressBar ratio={items.length ? doneCount / items.length : 0} variant="thin" />
-            <View style={{ gap: theme.space.s2 }}>
+          <View style={{ paddingHorizontal: mk(2), paddingTop: mk(4), paddingBottom: theme.space.s3, gap: theme.space.s4 }}>
+            <View>
+              {/* The lessons hang on a dashed seam (the mockups' path). */}
+              <View style={{ position: 'absolute', top: mk(16), bottom: mk(16), [startEdge]: mk(2) + mk(4) + mk(15) - 1, borderStartWidth: 2, borderStyle: 'dashed', borderColor: c.border }} />
               {items.map(({ step, index }) => (
                 <View key={index} style={{ gap: theme.space.s2 }}>
                   <PathRow
@@ -588,18 +652,34 @@ function UnitCard({
   );
 }
 
-export default function LearnScreen() {
+/** Today (`/learn`, the first tab): greeting, Continue, the review card and the reading and sound lessons. */
+export default function TodayScreen() {
+  return <LearnScreen variant="today" />;
+}
+
+/** The path (`/path`): every section and unit, the floating "next lesson" buttons. */
+export function PathScreen() {
+  return <LearnScreen variant="path" />;
+}
+
+/**
+ * Today and the path share one component (docs/plans/2026-11-redesign.md §4, stage 2): both open steps through the same
+ * gates (`onContinue`, `openStep`), and each shows its part.
+ */
+function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
+  const router = useRouter();
+
   const { theme } = useTheme();
   const open = useOpenLesson();
   const openCheckpoint = useOpenCheckpoint();
-  const router = useRouter();
   const steps = useAppStore((s) => s.steps);
   const nextIndex = useAppStore((s) => s.path.nextIndex);
   const newBefore = useAppStore((s) => s.path.newBefore);
   // Behind the frontier and played: a catch-up lesson not played yet (ADR 0023) does not count as done.
   const isDone = (i: number) => i < nextIndex && !(newBefore ?? []).includes(i);
   const includeSection0 = useAppStore((s) => s.prefs.includeSection0);
-  const continueKind = useContinueAction().kind;
+  const continueNow = useContinueAction();
+  const continueKind = continueNow.kind;
   const first = useReviewFirst();
   const finishedSection = finishedSectionId(steps, nextIndex);
   const scrollRef = useRef<ScrollView>(null);
@@ -798,20 +878,35 @@ export default function LearnScreen() {
       }}
     >
       <View style={{ gap: theme.space.s5, paddingBottom: theme.space.s9 }}>
-        <LearnHeader />
-        <AccountNotice />
-        <NudgeCard onGo={onContinue} />
-        <CatchUpCard onOpen={openStep} />
-        <ContinuePath onContinue={onContinue} />
+        {variant === 'today' ? (
+          <>
+            <View style={{ gap: mk(10) }}>
+              <TodayHeader />
+              <AccentProvider accent={accentForUnit(unitIdOf(continueNow) ?? 'u01')}>
+                <WeekStrip />
+              </AccentProvider>
+            </View>
+            <AccountNotice />
+            <NudgeCard onGo={onContinue} />
+            <CatchUpCard onOpen={openStep} />
+            <ContinuePath onContinue={onContinue} />
 
-        {continueKind === 'finished' && (
-          <Card variant="soft" testID="notice-finished">
-            <AppText variant="heH3">כל הכבוד!</AppText>
-            <AppText variant="heBody">סיימת את כל השיעורים שקיימים כרגע. עוד יחידות בדרך.</AppText>
-          </Card>
+            {continueKind === 'finished' && (
+              <Card variant="soft" testID="notice-finished">
+                <AppText variant="heH3">כל הכבוד!</AppText>
+                <AppText variant="heBody">סיימת את כל השיעורים שקיימים כרגע. עוד יחידות בדרך.</AppText>
+              </Card>
+            )}
+            <ReviewCard />
+            <MoreToPractice />
+          </>
+        ) : (
+          <AppText variant="heDisplay" accessibilityRole="header" style={{ fontFamily: 'Heebo_900Black', fontSize: mk(28), lineHeight: mk(36), letterSpacing: -0.8 }}>
+            המסלול
+          </AppText>
         )}
 
-        {sections.map((section) => {
+        {variant === 'path' && sections.map((section) => {
           const states = section.units.map((u) => statusOf(u.items));
           const doneUnits = states.filter((s) => s === 'done').length;
           const fraction = section.units.length
@@ -821,29 +916,30 @@ export default function LearnScreen() {
               }, 0) / section.units.length
             : 0;
           return (
-            <View key={section.id} style={{ gap: theme.space.s5, marginTop: theme.space.s5 }}>
+            <View key={section.id} style={{ gap: theme.space.s3, marginTop: theme.space.s2 }}>
               <SectionBanner section={section} doneUnits={doneUnits} fraction={fraction} />
               <View>
                 {section.units.map((u, ui) => {
                   const unit = getUnit(u.id);
                   const doneCount = u.items.filter((i) => isDone(i.index)).length;
                   return (
-                    <UnitCard
-                      key={u.id}
-                      unitId={u.id}
-                      label={u.label}
-                      title={unit?.titleHe ?? u.titleHe}
-                      items={u.items}
-                      state={states[ui]!}
-                      doneCount={doneCount}
-                      onOpen={openStep}
-                      onOpenCheckpoint={openStepCheckpoint}
-                      onLocked={showLockedNote}
-                      anchorRef={nextRowRef}
-                      catchUp={catchUp}
-                      catchUpRef={catchUpRowRef}
-                      onReviewStep={onContinue}
-                    />
+                    <AccentProvider key={u.id} accent={accentForUnit(u.id)}>
+                      <UnitCard
+                        unitId={u.id}
+                        label={u.label}
+                        title={unit?.titleHe ?? u.titleHe}
+                        items={u.items}
+                        state={states[ui]!}
+                        doneCount={doneCount}
+                        onOpen={openStep}
+                        onOpenCheckpoint={openStepCheckpoint}
+                        onLocked={showLockedNote}
+                        anchorRef={nextRowRef}
+                        catchUp={catchUp}
+                        catchUpRef={catchUpRowRef}
+                        onReviewStep={onContinue}
+                      />
+                    </AccentProvider>
                   );
                 })}
               </View>
@@ -864,10 +960,14 @@ export default function LearnScreen() {
           );
         })}
       </View>
-      <WhatsNew />
-      <UpdatePrompt />
+      {variant === 'today' ? (
+        <>
+          <WhatsNew />
+          <UpdatePrompt />
+        </>
+      ) : null}
     </Screen>
-    {!lockedNote && (away.next || (catchUp.length > 0 && away.catchUp)) ? (
+    {variant === 'path' && !lockedNote && (away.next || (catchUp.length > 0 && away.catchUp)) ? (
       <View
         testID="jump-buttons"
         pointerEvents="box-none"
@@ -881,7 +981,7 @@ export default function LearnScreen() {
         ) : null}
       </View>
     ) : null}
-    {lockedNote ? (
+    {variant === 'path' && lockedNote ? (
       <View
         testID="locked-note"
         pointerEvents="none"

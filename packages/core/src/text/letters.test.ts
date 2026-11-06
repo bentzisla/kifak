@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error: the validator's plain .mjs port has no types.
 import * as port from '../../../../tools/validate-content/letters.mjs';
-import { READING_LETTERS, arabicLetters, lettersNotIn } from './letters';
+import { READING_LETTERS, arabicLetters, letterForms, letterOfCardTitle, lettersNotIn } from './letters';
 
 describe('arabicLetters', () => {
   it('lists distinct letters in order and ignores vowel points, shadda and sukun', () => {
@@ -48,5 +48,24 @@ describe("the validator's port (tools/validate-content/letters.mjs)", () => {
     for (const text of ['بِنْت', 'أَهْلاً وسَهْلاً', 'آسِف', 'مَسْؤول', 'شُكْراً', 'القُدْس ١٢٣', 'مُسْتَشْفى']) {
       expect(port.arabicLetters(text)).toEqual(arabicLetters(text));
     }
+  });
+});
+
+describe('letterForms', () => {
+  it('shows a joining letter alone, at the start, in the middle and at the end', () => {
+    expect(letterForms('ب').map((f) => f.text)).toEqual(['ب', 'بـ', 'ـبـ', 'ـب']);
+  });
+
+  it('shows a letter that does not join the next one in two shapes', () => {
+    expect(letterForms('ا').map((f) => f.text)).toEqual(['ا', 'ـا']);
+    expect(letterForms('و')).toHaveLength(2);
+  });
+});
+
+describe('letterOfCardTitle', () => {
+  it('reads the letter a card title opens with', () => {
+    expect(letterOfCardTitle('{ar:ب} היא בּ')).toBe('ب');
+    expect(letterOfCardTitle('{ar:باب} דלת')).toBeUndefined();
+    expect(letterOfCardTitle('מילה מחוברת')).toBeUndefined();
   });
 });

@@ -1,7 +1,7 @@
-import React, { createContext, useContext, ReactNode } from 'react';
+import React, { createContext, useContext, useMemo, ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
-import { light, dark, space, radius, elevation, type, fonts, motion, touch } from './tokens';
-import type { Theme } from './tokens';
+import { light, dark, space, radius, elevation, type, fonts, motion, touch, withAccent } from './tokens';
+import type { AccentName, Theme } from './tokens';
 
 // Re-export Theme type for convenience
 export type { Theme };
@@ -58,4 +58,21 @@ export function useTheme(): ThemeContextType {
     throw new Error('useTheme must be called within a ThemeProvider');
   }
   return context;
+}
+
+/**
+ * AccentProvider: lays a unit accent over the theme for everything inside it (Ben, 2026-11-05: one colour per unit).
+ * Wrap a screen that belongs to one unit (the lesson, its checkpoint, its unit test, its card on the path) in it, with
+ * `accentForUnit(unitId)`. Only the `primary*` tokens and the focus ring change; the rest of the page stays paper and ink.
+ */
+export function AccentProvider({ accent, children }: { accent: AccentName; children: ReactNode }) {
+  const parent = useTheme();
+  const value = useMemo(
+    () => ({
+      colorScheme: parent.colorScheme,
+      theme: { ...parent.theme, colors: withAccent(parent.colorScheme === 'dark' ? dark : light, accent, parent.colorScheme) },
+    }),
+    [parent, accent],
+  );
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

@@ -441,7 +441,8 @@
     "heTranslit": "סַאעְתֵין",
     "sources": [
       "lexicon:w.sa3teen",
-      "u11.l4#5:tip_card"
+      "u11.l4#5:tip_card",
+      "u11.l9#3:tip_card"
     ]
   },
   {
@@ -544,6 +545,9 @@
     "heTranslit": "זֵית",
     "sources": [
       "lexicon:w.zeit",
+      "r02.l2#11:tip_card",
+      "r02.l2#12:read_select",
+      "r02.l2#16:match_pairs",
       "u09.l4#5:tip_card"
     ]
   },
@@ -554,6 +558,10 @@
     "heTranslit": "תֻלְת",
     "sources": [
       "lexicon:w.tult",
+      "r02.l3#12:tip_card",
+      "r02.l3#13:read_select",
+      "r02.l3#14:type_translit",
+      "r02.l3#17:match_pairs",
       "u10.l7#9:match_pairs"
     ]
   },
@@ -774,7 +782,7 @@
     "key": "0657200cf446d896",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِبْعَتْلِي إِصُّورَه.",
-    "heTranslit": "אִבְּעַתְלִי אִצּוּרַה.",
+    "heTranslit": "אִבְּעַתְלִי אִצּוּרַה.",
     "sources": [
       "u15.l3#4:tip_card",
       "u15.l3#9:listen_type",
@@ -1179,10 +1187,6 @@
     "heTranslit": "אִבְּנִי",
     "sources": [
       "lexicon:w.ibni",
-      "r01.l3#13:type_translit",
-      "r01.l4#10:type_translit",
-      "r01.l4#11:match_pairs",
-      "r01.l4#9:read_select",
       "u07.l3#3:tip_card"
     ]
   },
@@ -1925,7 +1929,8 @@
     "heTranslit": "אִבְּעַתִילִי",
     "sources": [
       "lexicon:c.ib3atli",
-      "lexicon:f.ib3atli_X"
+      "lexicon:f.ib3atli_X",
+      "u15.l3#4:tip_card"
     ]
   },
   {
@@ -1958,10 +1963,10 @@
     "heTranslit": "תוּת",
     "sources": [
       "r01.l3#0:tip_card",
-      "r01.l3#11:match_pairs",
-      "r01.l3#15:speak",
-      "r01.l3#6:tip_card",
-      "r01.l3#7:type_translit"
+      "r01.l3#13:match_pairs",
+      "r01.l3#1:read_select",
+      "r01.l3#2:type_translit",
+      "r01.l3#3:tip_card"
     ]
   },
   {
@@ -2207,7 +2212,8 @@
     "ttsText": "إِلْمِفْتَاح إِلِي",
     "heTranslit": "אִלְמִפְתַאח אִלִי",
     "sources": [
-      "u14.l3#10:fill_gap"
+      "u14.l3#10:fill_gap",
+      "u14.l3#4:tip_card"
     ]
   },
   {
@@ -2748,13 +2754,15 @@
     "heTranslit": "בִּנְת",
     "sources": [
       "lexicon:w.bint",
-      "r01.l3#0:tip_card",
-      "r01.l3#11:match_pairs",
-      "r01.l3#14:speak",
-      "r01.l3#1:read_select",
-      "r01.l3#2:listen_select",
-      "r01.l3#3:type_translit",
-      "r01.l3#4:translate_select"
+      "r01.l3#10:type_translit",
+      "r01.l3#13:match_pairs",
+      "r01.l3#8:tip_card",
+      "r01.l3#9:read_select",
+      "r01.l4#8:read_select",
+      "r01.l4#9:type_translit",
+      "r02.l3#7:tip_card",
+      "r02.l3#8:read_select",
+      "r02.l3#9:type_translit"
     ]
   },
   {
@@ -3201,11 +3209,12 @@
     "heTranslit": "בֵּין",
     "sources": [
       "lexicon:w.bein",
-      "r01.l2#4:tip_card",
-      "r01.l2#6:type_translit",
-      "r01.l3#11:match_pairs",
-      "r01.l3#4:translate_select",
-      "r01.l4#7:type_translit"
+      "r01.l2#16:translate_select",
+      "r01.l2#6:tip_card",
+      "r01.l2#8:type_translit",
+      "r01.l3#13:match_pairs",
+      "r01.l3#6:translate_select",
+      "r01.l4#6:type_translit"
     ]
   },
   {
@@ -3236,13 +3245,14 @@
     "heTranslit": "בֵּית",
     "sources": [
       "lexicon:w.bayt",
-      "r01.l2#0:tip_card",
-      "r01.l2#15:speak",
-      "r01.l2#3:type_translit",
-      "r01.l3#11:match_pairs",
-      "r01.l3#4:translate_select",
-      "r01.l3#5:type_translit",
-      "r01.l3#6:tip_card",
+      "r01.l2#16:translate_select",
+      "r01.l2#2:tip_card",
+      "r01.l2#5:type_translit",
+      "r01.l3#0:tip_card",
+      "r01.l3#13:match_pairs",
+      "r01.l3#3:tip_card",
+      "r01.l3#6:translate_select",
+      "r01.l3#7:type_translit",
       "u00.l3#1:tip_card"
     ]
   },
@@ -3758,6 +3768,7 @@
     "heTranslit": "בִּדַּכּ אַהְוֶה?",
     "sources": [
       "deep.u03.d2#5:tip_card",
+      "u03.l1#3:tip_card",
       "u03.l2#3:tip_card"
     ]
   },
@@ -3805,7 +3816,8 @@
     "ttsText": "بِيتْنَا",
     "heTranslit": "בֵּיתְנַא",
     "sources": [
-      "lexicon:w.beitna"
+      "lexicon:w.beitna",
+      "u14.l7#1:tip_card"
     ]
   },
   {
@@ -4211,7 +4223,8 @@
     "ttsText": "نِمْنَا",
     "heTranslit": "נִמְנַא",
     "sources": [
-      "lexicon:c.nimna"
+      "lexicon:c.nimna",
+      "r02.l1#16:type_translit"
     ]
   },
   {
@@ -5420,13 +5433,12 @@
     "heTranslit": "וֵין",
     "sources": [
       "lexicon:w.ween",
-      "r01.l2#12:type_translit",
-      "r01.l2#8:tip_card",
-      "r01.l4#11:match_pairs",
-      "r01.l4#13:speak",
-      "r01.l4#1:listen_select",
-      "r01.l4#2:read_select",
-      "r01.l4#3:type_translit",
+      "r01.l2#10:tip_card",
+      "r01.l2#12:read_select",
+      "r01.l2#14:type_translit",
+      "r01.l4#10:match_pairs",
+      "r01.l4#1:read_select",
+      "r01.l4#2:type_translit",
       "u05.l1#3:tip_card",
       "u05.l1#9:match_pairs"
     ]
@@ -5571,7 +5583,15 @@
     "ttsText": "وَلَد",
     "heTranslit": "וַלַד",
     "sources": [
-      "lexicon:w.walad"
+      "lexicon:w.walad",
+      "r02.l2#16:match_pairs",
+      "r02.l2#1:tip_card",
+      "r02.l2#2:read_select",
+      "r02.l2#3:type_translit",
+      "r02.l3#17:match_pairs",
+      "r02.l3#1:tip_card",
+      "r02.l3#2:read_select",
+      "r02.l3#3:type_translit"
     ]
   },
   {
@@ -5816,9 +5836,11 @@
     "ttsText": "تَاب",
     "heTranslit": "תַאבּ",
     "sources": [
-      "r01.l1#11:match_pairs",
-      "r01.l1#12:translate_select",
-      "r01.l1#13:read_select"
+      "r01.l1#11:read_select",
+      "r01.l1#12:match_pairs",
+      "r01.l1#13:translate_select",
+      "r01.l1#16:type_translit",
+      "r01.l1#8:tip_card"
     ]
   },
   {
@@ -7126,7 +7148,8 @@
     "ttsText": "بِيتْهُن",
     "heTranslit": "בֵּיתְהֹן",
     "sources": [
-      "lexicon:w.beithon"
+      "lexicon:w.beithon",
+      "u14.l7#1:tip_card"
     ]
   },
   {
@@ -7567,11 +7590,11 @@
     "heTranslit": "בֵּיבִּי",
     "sources": [
       "lexicon:w.beebi",
-      "r01.l3#10:type_translit",
-      "r01.l3#12:tile_build_he",
-      "r01.l4#11:match_pairs",
-      "r01.l4#14:speak",
-      "r01.l4#8:type_translit"
+      "r01.l3#11:read_select",
+      "r01.l3#12:type_translit",
+      "r01.l3#14:tile_build_he",
+      "r01.l4#10:match_pairs",
+      "r01.l4#7:type_translit"
     ]
   },
   {
@@ -7610,7 +7633,11 @@
     "ttsText": "بَلَا",
     "heTranslit": "בַּלַא",
     "sources": [
-      "lexicon:w.bala"
+      "lexicon:w.bala",
+      "r02.l1#15:translate_select",
+      "r02.l1#3:tip_card",
+      "r02.l1#5:read_select",
+      "r02.l1#6:type_translit"
     ]
   },
   {
@@ -8199,6 +8226,7 @@
     "ttsText": "عِيلِتْنَا كِبِيرِه",
     "heTranslit": "עֵילִתְנַא כְּבִּירֶה",
     "sources": [
+      "u14.l7#1:tip_card",
       "u14.l7#9:fill_gap"
     ]
   },
@@ -8519,6 +8547,7 @@
     "ttsText": "إِشُّغُول عَلَيّ.",
     "heTranslit": "אִשֻּׁע'וֹל עַלַיּ.",
     "sources": [
+      "u14.l3#4:tip_card",
       "u14.l3#5:tip_card",
       "u14:grammarTip"
     ]
@@ -8832,7 +8861,8 @@
     "ttsText": "أُسْبُوعِين",
     "heTranslit": "אֻסְבּוּעֵין",
     "sources": [
-      "lexicon:w.usbu3een"
+      "lexicon:w.usbu3een",
+      "u11.l9#3:tip_card"
     ]
   },
   {
@@ -9057,7 +9087,9 @@
     "ttsText": "زَبُون",
     "heTranslit": "זַבּוּן",
     "sources": [
-      "lexicon:w.zabun"
+      "lexicon:w.zabun",
+      "r02.l4#3:read_select",
+      "r02.l4#4:type_translit"
     ]
   },
   {
@@ -10566,7 +10598,8 @@
     "ttsText": "إِشُّغُول عَلَيْه.",
     "heTranslit": "אִשֻּׁע'וֹל עַלֵיה.",
     "sources": [
-      "u14.l5#13:what_would_you_say"
+      "u14.l5#13:what_would_you_say",
+      "u14.l5#3:tip_card"
     ]
   },
   {
@@ -10853,7 +10886,11 @@
     "ttsText": "مِن",
     "heTranslit": "מִן",
     "sources": [
-      "lexicon:w.min"
+      "lexicon:w.min",
+      "r02.l3#17:match_pairs",
+      "r02.l3#4:tip_card",
+      "r02.l3#5:read_select",
+      "r02.l3#6:type_translit"
     ]
   },
   {
@@ -11381,7 +11418,8 @@
     "heTranslit": "יוֹמֵין",
     "sources": [
       "lexicon:w.yomeen",
-      "u11.l4#5:tip_card"
+      "u11.l4#5:tip_card",
+      "u11.l9#3:tip_card"
     ]
   },
   {
@@ -12812,6 +12850,7 @@
     "heTranslit": "ח'ַאלְתִי",
     "sources": [
       "lexicon:w.khalti",
+      "u07.l4#5:tip_card",
       "u07.l8#12:match_pairs"
     ]
   },
@@ -12903,10 +12942,10 @@
     "ttsText": "بِي",
     "heTranslit": "בִּי",
     "sources": [
-      "r01.l2#0:tip_card",
-      "r01.l2#13:match_pairs",
-      "r01.l2#1:read_select",
-      "r01.l2#2:type_translit"
+      "r01.l2#15:match_pairs",
+      "r01.l2#2:tip_card",
+      "r01.l2#3:read_select",
+      "r01.l2#4:type_translit"
     ]
   },
   {
@@ -13513,7 +13552,9 @@
     "ttsText": "مَرْتِي",
     "heTranslit": "מַרְתִי",
     "sources": [
-      "lexicon:w.marti"
+      "lexicon:w.marti",
+      "r02.l2#10:type_translit",
+      "u07.l4#5:tip_card"
     ]
   },
   {
@@ -14138,10 +14179,11 @@
     "ttsText": "تِين",
     "heTranslit": "תִין",
     "sources": [
-      "r01.l3#6:tip_card",
-      "r01.l3#8:read_select",
-      "r01.l3#9:type_translit",
-      "r01.l4#12:type_translit",
+      "r01.l3#3:tip_card",
+      "r01.l3#4:read_select",
+      "r01.l3#5:type_translit",
+      "r01.l3#6:translate_select",
+      "r01.l4#11:type_translit",
       "u00.l2#10:tip_card"
     ]
   },
@@ -14254,6 +14296,12 @@
     "heTranslit": "לֵימוּן",
     "sources": [
       "lexicon:w.lemoon",
+      "r02.l1#10:read_select",
+      "r02.l1#11:type_translit",
+      "r02.l1#14:match_pairs",
+      "r02.l1#7:tip_card",
+      "r02.l4#2:type_translit",
+      "r02.l4#9:match_pairs",
       "u10.l2#9:match_pairs"
     ]
   },
@@ -14635,6 +14683,9 @@
     "heTranslit": "תַמַאם",
     "sources": [
       "lexicon:c.tamam",
+      "r02.l4#5:read_select",
+      "r02.l4#6:type_translit",
+      "r02.l4#9:match_pairs",
       "u06.l5#8:speak_respond"
     ]
   },
@@ -14915,6 +14966,7 @@
     "heTranslit": "בִּדִּכּ אַהְוֶה?",
     "sources": [
       "deep.u03.d2#5:tip_card",
+      "u03.l1#3:tip_card",
       "u03.l2#3:tip_card"
     ]
   },
@@ -15376,6 +15428,7 @@
     "heTranslit": "עַמַּתִי",
     "sources": [
       "lexicon:w.3ammti",
+      "u07.l4#5:tip_card",
       "u07.l8#12:match_pairs"
     ]
   },
@@ -15614,6 +15667,18 @@
     ]
   },
   {
+    "key": "770d9c6435bb1132",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "لِي",
+    "heTranslit": "לִי",
+    "sources": [
+      "r02.l1#0:tip_card",
+      "r02.l1#14:match_pairs",
+      "r02.l1#1:read_select",
+      "r02.l1#2:type_translit"
+    ]
+  },
+  {
     "key": "77125d1a0f83b088",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَرْبِعِين",
@@ -15655,7 +15720,8 @@
     "ttsText": "بِيتْكُو",
     "heTranslit": "בֵּיתְכּוֹ",
     "sources": [
-      "lexicon:w.beitku"
+      "lexicon:w.beitku",
+      "u14.l7#1:tip_card"
     ]
   },
   {
@@ -17206,8 +17272,9 @@
     "sources": [
       "lexicon:w.ya",
       "r01.l2#0:tip_card",
-      "r01.l4#11:match_pairs",
-      "r01.l4#6:read_select"
+      "r01.l2#1:read_select",
+      "r01.l4#10:match_pairs",
+      "r01.l4#5:read_select"
     ]
   },
   {
@@ -17327,6 +17394,8 @@
     "heTranslit": "וַרַא",
     "sources": [
       "lexicon:w.wara",
+      "r02.l2#6:tip_card",
+      "r02.l2#9:read_select",
       "u13.l3#8:match_pairs"
     ]
   },
@@ -18300,6 +18369,18 @@
     ]
   },
   {
+    "key": "8c6e036442fd41b2",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "لَا",
+    "heTranslit": "לַא",
+    "sources": [
+      "r02.l1#14:match_pairs",
+      "r02.l1#15:translate_select",
+      "r02.l1#3:tip_card",
+      "r02.l1#4:read_select"
+    ]
+  },
+  {
     "key": "8c7630f602df865b",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِلْخِيَار عَشْرَه شِيكِل.",
@@ -19011,12 +19092,11 @@
     "ttsText": "تَا",
     "heTranslit": "תַא",
     "sources": [
-      "r01.l1#11:match_pairs",
+      "r01.l1#12:match_pairs",
+      "r01.l1#14:translate_select",
       "r01.l1#15:type_translit",
       "r01.l1#8:tip_card",
-      "r01.l1#9:read_select",
-      "r01.l2#10:read_select",
-      "r01.l2#14:type_translit"
+      "r01.l1#9:read_select"
     ]
   },
   {
@@ -19067,7 +19147,8 @@
     "ttsText": "إِلْمِفْتَاح إِلُو.",
     "heTranslit": "אִלְמִפְתַאח אִלֹו.",
     "sources": [
-      "u14.l5#13:what_would_you_say"
+      "u14.l5#13:what_would_you_say",
+      "u14.l5#3:tip_card"
     ]
   },
   {
@@ -19251,7 +19332,9 @@
     "ttsText": "عِنْدَك وَأْت؟",
     "heTranslit": "עִנְדַכּ וַאְת?",
     "sources": [
-      "u04.l2#15:speak_respond"
+      "u04.l2#15:speak_respond",
+      "u04.l2#3:tip_card",
+      "u04.l4#3:tip_card"
     ]
   },
   {
@@ -20760,6 +20843,7 @@
     "heTranslit": "בַּחְכִּיכִּ בַּעְדֵין.",
     "sources": [
       "lexicon:c.bahkiik_baadeen",
+      "u15.l4#4:tip_card",
       "u15:grammarTip"
     ]
   },
@@ -21190,6 +21274,7 @@
       "u15.l2#4:tile_build",
       "u15.l2#8:what_would_you_say",
       "u15.l3#15:say_he_to_ar",
+      "u15.l4#4:tip_card",
       "u15:grammarTip"
     ]
   },
@@ -21575,7 +21660,10 @@
     "ttsText": "يَمِين",
     "heTranslit": "יַמִין",
     "sources": [
-      "lexicon:w.yimeen"
+      "lexicon:w.yimeen",
+      "r02.l1#12:read_select",
+      "r02.l1#13:type_translit",
+      "r02.l3#18:type_translit"
     ]
   },
   {
@@ -21969,7 +22057,9 @@
     "heTranslit": "לַאזִם",
     "sources": [
       "lexicon:f.laazem_X",
-      "lexicon:w.laazem"
+      "lexicon:w.laazem",
+      "r02.l2#15:type_translit",
+      "r02.l4#11:type_translit"
     ]
   },
   {
@@ -22069,6 +22159,11 @@
     "heTranslit": "זֵיתוּן",
     "sources": [
       "lexicon:w.zeitun",
+      "r02.l2#11:tip_card",
+      "r02.l2#13:type_translit",
+      "r02.l4#10:type_translit",
+      "r02.l4#1:read_select",
+      "r02.l4#9:match_pairs",
       "u10.l2#9:match_pairs"
     ]
   },
@@ -22199,7 +22294,12 @@
     "ttsText": "زَمَان",
     "heTranslit": "זַמַאן",
     "sources": [
-      "lexicon:w.zamaan"
+      "lexicon:w.zamaan",
+      "r02.l2#14:read_select",
+      "r02.l2#16:match_pairs",
+      "r02.l2#17:tile_build_he",
+      "r02.l3#15:read_select",
+      "r02.l3#16:type_translit"
     ]
   },
   {
@@ -22809,10 +22909,11 @@
     "ttsText": "نِي",
     "heTranslit": "נִי",
     "sources": [
-      "r01.l2#13:match_pairs",
-      "r01.l2#4:tip_card",
-      "r01.l2#5:read_select",
-      "r01.l2#7:tile_build_he"
+      "r01.l2#15:match_pairs",
+      "r01.l2#17:type_translit",
+      "r01.l2#6:tip_card",
+      "r01.l2#7:read_select",
+      "r01.l2#9:tile_build_he"
     ]
   },
   {
@@ -23819,16 +23920,15 @@
     "heTranslit": "בַּאבּ",
     "sources": [
       "lexicon:w.bab",
-      "r01.l1#11:match_pairs",
-      "r01.l1#12:translate_select",
-      "r01.l1#14:type_translit",
-      "r01.l1#16:speak",
-      "r01.l1#2:tip_card",
-      "r01.l1#5:tip_card",
-      "r01.l1#6:listen_select",
-      "r01.l1#7:read_select",
-      "r01.l4#4:read_select",
-      "r01.l4#5:type_translit",
+      "r01.l1#12:match_pairs",
+      "r01.l1#13:translate_select",
+      "r01.l1#17:read_select",
+      "r01.l1#3:tip_card",
+      "r01.l1#6:read_select",
+      "r01.l1#7:type_translit",
+      "r01.l4#10:match_pairs",
+      "r01.l4#3:read_select",
+      "r01.l4#4:type_translit",
       "u14.l1#13:match_pairs",
       "u14.l1#14:translate_select"
     ]
@@ -24382,7 +24482,8 @@
     "ttsText": "بِدُّو",
     "heTranslit": "בִּדּוֹ",
     "sources": [
-      "lexicon:w.biddo"
+      "lexicon:w.biddo",
+      "u03.l1#3:tip_card"
     ]
   },
   {
@@ -25396,7 +25497,8 @@
     "ttsText": "بِدّهَا",
     "heTranslit": "בִּדְּהַא",
     "sources": [
-      "lexicon:w.biddha"
+      "lexicon:w.biddha",
+      "u03.l1#3:tip_card"
     ]
   },
   {
@@ -25651,7 +25753,8 @@
     "ttsText": "جِيبِي",
     "heTranslit": "ג'ִיבִּי",
     "sources": [
-      "lexicon:c.jeeb"
+      "lexicon:c.jeeb",
+      "u10.l9#8:tip_card"
     ]
   },
   {
@@ -25954,7 +26057,8 @@
     "ttsText": "إِحْمِل إِلْكِيس",
     "heTranslit": "אִחְמִל אִלְכִּיס",
     "sources": [
-      "u10.l9#10:speak"
+      "u10.l9#10:speak",
+      "u10.l9#8:tip_card"
     ]
   },
   {
@@ -26230,6 +26334,8 @@
     "heTranslit": "מִיתֵין",
     "sources": [
       "lexicon:w.mitein",
+      "r02.l4#7:read_select",
+      "r02.l4#8:type_translit",
       "u06.l6#9:match_pairs"
     ]
   },
@@ -26707,7 +26813,11 @@
     "ttsText": "بِلَاد",
     "heTranslit": "בְּלַאד",
     "sources": [
-      "lexicon:w.blaad"
+      "lexicon:w.blaad",
+      "r02.l2#1:tip_card",
+      "r02.l2#4:read_select",
+      "r02.l2#5:type_translit",
+      "r02.l4#9:match_pairs"
     ]
   },
   {
@@ -28055,7 +28165,8 @@
     "ttsText": "إِلُو",
     "heTranslit": "אִלֹו / אִלְהַא",
     "sources": [
-      "lexicon:c.ilo"
+      "lexicon:c.ilo",
+      "u14.l5#3:tip_card"
     ]
   },
   {
@@ -28294,6 +28405,12 @@
     "heTranslit": "מִין",
     "sources": [
       "lexicon:w.meen",
+      "r02.l1#14:match_pairs",
+      "r02.l1#7:tip_card",
+      "r02.l1#8:read_select",
+      "r02.l1#9:type_translit",
+      "r02.l3#4:tip_card",
+      "r02.l4#12:read_select",
       "u08.l1#12:match_pairs"
     ]
   },
@@ -29289,13 +29406,13 @@
     "heTranslit": "בַּא",
     "sources": [
       "r01.l1#10:read_select",
-      "r01.l1#11:match_pairs",
-      "r01.l1#2:tip_card",
-      "r01.l1#3:listen_select",
+      "r01.l1#12:match_pairs",
+      "r01.l1#14:translate_select",
+      "r01.l1#3:tip_card",
       "r01.l1#4:read_select",
-      "r01.l1#5:tip_card",
+      "r01.l1#5:type_translit",
       "r01.l1#8:tip_card",
-      "r01.l2#13:match_pairs"
+      "r01.l2#15:match_pairs"
     ]
   },
   {
@@ -30568,6 +30685,7 @@
     "heTranslit": "הַאי אֻח'ְתוֹ",
     "sources": [
       "u07.l4#12:listen_select",
+      "u07.l4#4:tip_card",
       "u07.l4#9:tile_build"
     ]
   },
@@ -30774,7 +30892,15 @@
     "ttsText": "بَرْد",
     "heTranslit": "בַּרְד",
     "sources": [
-      "lexicon:w.bard"
+      "lexicon:w.bard",
+      "r02.l2#16:match_pairs",
+      "r02.l2#6:tip_card",
+      "r02.l2#7:read_select",
+      "r02.l2#8:type_translit",
+      "r02.l3#10:read_select",
+      "r02.l3#11:type_translit",
+      "r02.l3#17:match_pairs",
+      "r02.l3#7:tip_card"
     ]
   },
   {
@@ -30816,10 +30942,10 @@
     "ttsText": "بُو",
     "heTranslit": "בּוּ",
     "sources": [
-      "r01.l2#11:type_translit",
-      "r01.l2#13:match_pairs",
-      "r01.l2#8:tip_card",
-      "r01.l2#9:listen_select"
+      "r01.l2#10:tip_card",
+      "r01.l2#11:read_select",
+      "r01.l2#13:type_translit",
+      "r01.l2#15:match_pairs"
     ]
   },
   {
@@ -32531,7 +32657,8 @@
     "ttsText": "عَلَيْه",
     "heTranslit": "עַלֵיה / עַלֵיהַא",
     "sources": [
-      "lexicon:c.3aleeh"
+      "lexicon:c.3aleeh",
+      "u14.l5#3:tip_card"
     ]
   },
   {
@@ -33040,6 +33167,7 @@
       "u04.l2#10:tile_build",
       "u04.l2#3:tip_card",
       "u04.l3#11:say_he_to_ar",
+      "u04.l4#3:tip_card",
       "u04:grammarTip",
       "u11.l5#13:say_he_to_ar"
     ]
@@ -33387,7 +33515,9 @@
     "ttsText": "عِنْدِك وَأْت؟",
     "heTranslit": "עִנְדִכּ וַאְת?",
     "sources": [
-      "u04.l2#15:speak_respond"
+      "u04.l2#15:speak_respond",
+      "u04.l2#3:tip_card",
+      "u04.l4#3:tip_card"
     ]
   },
   {

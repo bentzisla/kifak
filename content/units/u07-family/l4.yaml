@@ -31,11 +31,26 @@ exercises:
   examples:
   - ar: اسمو
     heTranslit: אִסְמוֹ
+    meaningHe: "השם שלו"
+  - ar: هاي أختو
+    heTranslit: "הַאי אֻח'ְתוֹ"
+    meaningHe: "זאת אחותו"
   - ar: أخوه
-    heTranslit: אַח'וּה
+    heTranslit: "אַח'וּה"
+    meaningHe: "האח שלו"
 - kind: tip_card
-  titleHe: "{ar:ة} נהיית {ar:ت} לפני {ar:ـي}, {ar:ـك}, {ar:ـو}, {ar:ـها}"
+  titleHe: "{ar:ة} נהיית {ar:ت} לפני סיומת"
   bodyHe: "מילה שנגמרת ב-{ar:ة} מקבלת ת לפני סיומת הקניין, כמו בעברית (משפחה ← משפחתי): {ar:عيلة} ← {ar:عيلتي} (המשפחה שלי), {ar:عمّة} ← {ar:عمّتي} (הדודה שלי)."
+  examples:
+  - ar: عمّتي
+    heTranslit: עַמַּתִי
+    meaningHe: "הדודה שלי (אחות של אבא)"
+  - ar: خالتي
+    heTranslit: "ח'ַאלְתִי"
+    meaningHe: "הדודה שלי (אחות של אמא)"
+  - ar: مرتي
+    heTranslit: מַרְתִי
+    meaningHe: "אשתי"
 - kind: tile_build
   promptHe: מה שם אחיך, כרים?
   answer:

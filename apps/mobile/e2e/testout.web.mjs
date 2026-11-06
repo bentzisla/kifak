@@ -126,7 +126,7 @@ outer: for (const unit of units) {
       fail(`the offer appeared after ${lesson.id}, which the authored course does not predict (runs: ${(runs ?? []).map(runLine).join(' ; ')})`);
     }
     if (isOfferLesson) break outer;
-    await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
+    await h.throughStories(); await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
     if (unit.checkpoint && lesson === unit.lessonsData[unit.lessonsData.length - 1]) {
       await openRow('checkpoint-' + unit.id);
       await p.locator(sel('checkpoint-start')).first().waitFor({ timeout: 8000 });
@@ -180,6 +180,7 @@ console.log(`test-out passed: ${passed.replace(/\n/g, ' ')}`);
 await click('complete-continue'); await pause(1200); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
 const close = p.locator(sel('whats-new-close')).first();
 if (await close.count()) await close.click({ timeout: 2000 }).catch(() => {});
+await click('tab-path'); await pause(800); // the rows are on the path tab since the 2026-11 redesign
 const header = p.locator(sel('unit-header-' + offerUnit.id)).first();
 if (!(await visible('lesson-row-' + skipped[0].id))) { await header.click({ timeout: 8000 }); await pause(600); } // a finished unit is folded
 const steps = offerUnit.lessonsData.length + (offerUnit.checkpoint ? 1 : 0);
@@ -193,6 +194,7 @@ console.log(`Learn: ${skipped[0].id} -> ${rowText.replace(/\n/g, ' | ')}`);
 await shot('learn-after');
 
 const nextUnit = course.units[course.units.indexOf(offerUnit) + 1];
+await click('tab-learn'); await pause(600); // Continue is on Today
 await click('continue-path'); await pause(1500);
 const url = p.url();
 if (!url.includes(`/lesson/${nextUnit.lessonsData[0].id}`)) fail(`Continue opened ${url}, expected the first lesson of ${nextUnit.id} (${nextUnit.lessonsData[0].id})`);
@@ -200,6 +202,10 @@ console.log(`Continue -> ${url.replace(base, '/')}`);
 
 // ==== the unit-test route (smoke) ======================================================================================
 await p.goto(base + `unit-test/${nextUnit.id}`); await pause(2500);
+// The intro first (the mockup's "מבחן יחידה"), then the test.
+await p.locator(sel('unit-test-start')).first().waitFor({ timeout: 8000 })
+  .catch(async () => { await shot('unit-test-intro-missing'); fail('/unit-test did not open on its intro'); });
+await click('unit-test-start'); await pause(1500);
 await p.locator(['continue', 'option-0', 'pair-ar-0', 'self-ok', 'show-answer', 'typing-input', 'tile-0'].map(sel).join(', ')).first().waitFor({ timeout: 12000 })
   .catch(async () => { await shot('unit-test-missing'); fail(`/unit-test/${nextUnit.id} did not show a test`); });
 if (await visible('warmup-chip')) fail('the unit test opened with a warm-up');

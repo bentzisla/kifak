@@ -59,7 +59,7 @@ import { registerLessonContext } from '@/features/reports/registry';
 import { routeTracker } from '@/features/reports/routes';
 import { openExerciseReport } from '@/features/reports/store';
 import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
-import { AppText, Button, PillButton, Screen, Tag, dismissKeyboard, space, useKeyboardHeight, useReduceMotion, useTheme } from '@/ui';
+import { AccentProvider, AppText, accentForUnit, Button, PillButton, Screen, Tag, dismissKeyboard, space, useKeyboardHeight, useReduceMotion, useTheme } from '@/ui';
 
 import { cardRefOf, explainRefOf } from './cardRef';
 import { ExerciseView } from './exercises';
@@ -97,7 +97,16 @@ interface Props {
  * Thin shell over the core engine: createSession -> current -> submit -> advance -> finishSession.
  * All grading happens in `submit`; this file only wires UI state, feedback and navigation.
  */
-export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
+/** The lesson player in its unit's colour (one accent per unit, docs/plans/2026-11-redesign.md §2). */
+export function LessonPlayer(props: Props) {
+  return (
+    <AccentProvider accent={accentForUnit(props.lesson.id)}>
+      <LessonPlayerInner {...props} />
+    </AccentProvider>
+  );
+}
+
+function LessonPlayerInner({ lesson, stepIndex, onFinish }: Props) {
   const { theme } = useTheme();
   // Keeps the bottom bar and the feedback sheet above the on-screen keyboard (typing exercises), like the report sheet:
   // iOS lets KeyboardAvoidingView pad; elsewhere the player pads by what the window did not already give back.
@@ -566,6 +575,8 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           ref={scroll}
           style={styles.flex}
           contentContainerStyle={styles.body}
+          // No scroll bar beside the exercise (a learner report saw a grey bar at the screen's edge; the mockup has none).
+          showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           onContentSizeChange={onContentSizeChange}
           onScroll={onScroll}
@@ -583,6 +594,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
               exercise={cur.exercise}
               gender={gender}
               showTranslit={aids.showTranslit}
+              readingDrill={readingDrill}
               // Challenge level 3 hides the slow-audio button until the first wrong answer (the re-queued retry shows it).
               hideSlowAudio={!!cur.ui?.hideSlowAudio && !cur.isRetry}
               previousTyped={cur.isRetry ? wrongTyped.current.get(cur.slot) : undefined}
@@ -639,7 +651,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           />
         ) : cur && !graded ? (
           <View style={styles.bar}>
-            <Button title="המשך" fullWidth testID="continue" onPress={goNext} />
+            <Button title={cur.exercise.kind === 'intro_card' ? 'הבנתי' : 'המשך'} fullWidth testID="continue" onPress={goNext} />
           </View>
         ) : cur && traits?.ownsFooter ? (
           footer ? (

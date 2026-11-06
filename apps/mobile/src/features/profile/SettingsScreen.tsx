@@ -6,12 +6,13 @@ import { heG, type ChallengeMode } from '@app/core';
 import { appVersion, changelog, contentDownloadsEnabled, useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
 import type { AudioSpeed } from '@/data/deviceState';
 import { voiceStore } from '@/data/voice';
-import { AppText, Button, Card, Icon, ListRow, Screen, useTheme } from '@/ui';
+import { AppText, Button, Icon, Screen, SegmentedControl, mk, useTheme } from '@/ui';
+
+import { AccountCard } from '@/features/account/AccountCard';
 
 import { useAccountStore } from '@/features/account';
 import { CollapseControl } from '@/features/whatsNew/CollapseControl';
 import { useSessionOpen } from '@/features/whatsNew/sessionOpen';
-import { BackLink } from '@/features/words/WordsHeader';
 
 import { scheduleDailyReminder } from '@/features/reminder/reminder';
 import { REMINDER_TIMES } from '@/features/reminder/reminderLogic';
@@ -24,10 +25,11 @@ import { openSettingsScreenReport } from '@/features/reports/store';
 import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
 
 import { EGG_HINT_COUNTS, initialTapState, nextProverbIndex, registerTap, type TapState } from './egg';
-import { Divider, SectionTitle, SegmentedRow, SwitchRow } from './parts';
+import { DisclosureRow, Divider, Group, SegmentedRow, SwitchRow } from './parts';
 import { ProverbCard } from './ProverbCard';
 import { proverbs, type Proverb } from './proverbs';
 import { ResetProgress } from './ResetProgress';
+import { SettingsPreview } from './SettingsPreview';
 
 /*
  * Settings, on their own screen behind the gear on Profile (docs/plans/2026-10-ui-redesign.md §9, decision 3). Everything
@@ -46,38 +48,33 @@ function DeleteRecordingsRow() {
   return (
     <>
       <Divider />
-      <View style={{ gap: 8, paddingVertical: 8 }}>
+      {/* The mockup's last row of "עוד": an action that cannot be undone, in red; the confirmation opens under it. */}
+      <DisclosureRow testID="settings-recordings-delete" title="מחיקת ההקלטות שלי" tone="danger" open={confirming} onPress={() => setConfirming((v) => !v)}>
         <AppText variant="heSmall" color="textSecondary">
           הקלטות מהתרגילים נשמרות רק במכשיר הזה, ולא נשלחות לשום מקום.
         </AppText>
-        {confirming ? (
-          <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
-            <Button
-              testID="settings-recordings-delete-confirm"
-              title="למחוק את כל ההקלטות"
-              size="sm"
-              variant="danger"
-              loading={busy}
-              onPress={() => {
-                setBusy(true);
-                void voiceStore
-                  .removeAll()
-                  .then(() => showToast('ההקלטות נמחקו', 'success'))
-                  .catch(() => showToast('לא הצלחנו למחוק את ההקלטות'))
-                  .finally(() => {
-                    setBusy(false);
-                    setConfirming(false);
-                  });
-              }}
-            />
-            <Button title="ביטול" size="sm" variant="ghost" disabled={busy} onPress={() => setConfirming(false)} />
-          </View>
-        ) : (
-          <View style={{ alignItems: 'flex-start' }}>
-            <Button testID="settings-recordings-delete" title="מחיקת ההקלטות שלי" size="sm" variant="secondary" onPress={() => setConfirming(true)} />
-          </View>
-        )}
-      </View>
+        <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
+          <Button
+            testID="settings-recordings-delete-confirm"
+            title="למחוק את כל ההקלטות"
+            size="sm"
+            variant="danger"
+            loading={busy}
+            onPress={() => {
+              setBusy(true);
+              void voiceStore
+                .removeAll()
+                .then(() => showToast('ההקלטות נמחקו', 'success'))
+                .catch(() => showToast('לא הצלחנו למחוק את ההקלטות'))
+                .finally(() => {
+                  setBusy(false);
+                  setConfirming(false);
+                });
+            }}
+          />
+          <Button title="ביטול" size="sm" variant="ghost" disabled={busy} onPress={() => setConfirming(false)} />
+        </View>
+      </DisclosureRow>
     </>
   );
 }
@@ -118,19 +115,17 @@ function ChangelogEntry({ version, date, items }: { version: string; date: strin
   );
 }
 
-function WhatsNewList() {
-  const [open, toggle] = useSessionOpen('whats-new-list', true);
+/** "מה חדש" as a row of the "עוד" group, the version beside it; the entries open under it. */
+function WhatsNewRow() {
+  const [open, toggle] = useSessionOpen('whats-new-list', false);
   return (
-    <View>
-      <CollapseControl title="מה חדש" open={open} onToggle={toggle} testID="whats-new-list-toggle" />
-      {open ? (
-        <Card style={{ gap: 16 }} testID="whats-new-list">
-          {changelog.map((entry) => (
-            <ChangelogEntry key={entry.version} version={entry.version} date={entry.date} items={entry.items} />
-          ))}
-        </Card>
-      ) : null}
-    </View>
+    <DisclosureRow testID="whats-new-list-toggle" title="מה חדש" value={appVersion.split('.').slice(0, 2).join('.')} open={open} onPress={toggle}>
+      <View style={{ gap: 16, paddingTop: 4 }} testID="whats-new-list">
+        {changelog.map((entry) => (
+          <ChangelogEntry key={entry.version} version={entry.version} date={entry.date} items={entry.items} />
+        ))}
+      </View>
+    </DisclosureRow>
   );
 }
 
@@ -204,82 +199,135 @@ export function SettingsScreen() {
     setFirstFind(false);
   };
   const reportsOn = useReportsAvailable();
+  // One row with choices open at a time (the mockup opens a choice under its row).
+  const [openRow, setOpenRow] = useState<'translit' | 'goal' | 'challenge' | 'time' | null>(null);
+  const toggleRow = (row: 'translit' | 'goal' | 'challenge' | 'time') => setOpenRow((cur) => (cur === row ? null : row));
   const back = () => (router.canGoBack() ? router.back() : router.replace('/profile'));
 
   return (
     <View style={{ flex: 1 }}>
       <Screen scroll>
         <View style={{ gap: theme.space.s5 }} testID="app-settings-screen">
-          <BackLink onPress={back} testID="app-settings-back" />
-          <AppText variant="heH1" accessibilityRole="header">
-            הגדרות
-          </AppText>
+          {/* The mockup's `.sethead h4`: a back chevron and the title on one line. */}
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: mk(8) }}>
+            <Pressable onPress={back} testID="app-settings-back" accessibilityRole="button" accessibilityLabel="אחורה" hitSlop={10} style={{ minWidth: 32, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
+              <View style={{ transform: [{ rotate: '-90deg' }] }}>
+                <Icon name="chevronDown" size={mk(20)} color="text" />
+              </View>
+            </Pressable>
+            <AppText variant="heDisplay" accessibilityRole="header" style={{ fontFamily: 'Heebo_900Black', fontSize: mk(24), lineHeight: mk(32), letterSpacing: -0.5 }}>
+              הגדרות
+            </AppText>
+          </View>
+          <SettingsPreview />
+          <AccountCard compact />
 
-          <SectionTitle>לימוד</SectionTitle>
-          <Card style={{ gap: 4 }}>
+          <Group title="לימוד">
             <SegmentedRow
-              title="מגדר פנייה"
+              title="פנייה אליי"
               value={prefs.addressGender}
               onChange={(v) => void updatePrefs({ addressGender: v })}
               options={[
-                { value: 'm', label: 'בלשון זכר', testID: 'settings-gender-m' },
-                { value: 'f', label: 'בלשון נקבה', testID: 'settings-gender-f' },
+                { value: 'm', label: 'זכר', testID: 'settings-gender-m' },
+                { value: 'f', label: 'נקבה', testID: 'settings-gender-f' },
               ]}
             />
             <Divider />
-            <SegmentedRow<boolean | null>
+            <DisclosureRow
+              testID="settings-translit-row"
               title="תעתיק עברי"
-              value={prefs.translit}
-              onChange={(v) => void updatePrefs({ translit: v })}
-              options={[
-                { value: true, label: 'מופעל', testID: 'settings-translit-on' },
-                { value: false, label: 'כבוי', testID: 'settings-translit-off' },
-                { value: null, label: 'לפי השלב', testID: 'settings-translit-auto' },
-              ]}
-            />
+              note="מתחת לכל משפט בערבית"
+              value={prefs.translit === true ? 'מופעל' : prefs.translit === false ? 'כבוי' : 'לפי השלב'}
+              open={openRow === 'translit'}
+              onPress={() => toggleRow('translit')}
+            >
+              <SegmentedControl<boolean | null>
+                compact
+                label="תעתיק עברי"
+                value={prefs.translit}
+                onChange={(v) => void updatePrefs({ translit: v })}
+                options={[
+                  { value: true, label: 'מופעל', testID: 'settings-translit-on' },
+                  { value: false, label: 'כבוי', testID: 'settings-translit-off' },
+                  { value: null, label: 'לפי השלב', testID: 'settings-translit-auto' },
+                ]}
+              />
+            </DisclosureRow>
             <Divider />
-            <SegmentedRow<number>
-              title="יעד יומי (דקות)"
-              value={prefs.dailyGoalMinutes}
-              onChange={(v) => void updatePrefs({ dailyGoalMinutes: v as DailyGoalMinutes })}
-              options={GOALS.map((n) => ({ value: n, label: String(n), testID: `settings-goal-${n}` }))}
-            />
-            <AppText testID="settings-goal-today" variant="heSmall" color="textSecondary">
-              {`היעד מתעדכן לפי הקצב שלך בימים האחרונים. היום: ${goalXp} XP`}
-            </AppText>
+            <DisclosureRow
+              testID="settings-goal-row"
+              title="יעד יומי"
+              value={`${prefs.dailyGoalMinutes} דקות`}
+              open={openRow === 'goal'}
+              onPress={() => toggleRow('goal')}
+            >
+              <SegmentedControl<number>
+                compact
+                label="יעד יומי (דקות)"
+                value={prefs.dailyGoalMinutes}
+                onChange={(v) => void updatePrefs({ dailyGoalMinutes: v as DailyGoalMinutes })}
+                options={GOALS.map((n) => ({ value: n, label: String(n), testID: `settings-goal-${n}` }))}
+              />
+              <AppText testID="settings-goal-today" variant="heSmall" color="textSecondary">
+                {`היעד מתעדכן לפי הקצב שלך בימים האחרונים. היום: ${goalXp} XP`}
+              </AppText>
+            </DisclosureRow>
             <Divider />
-            <SegmentedRow<ChallengeMode>
+            <DisclosureRow
+              testID="settings-challenge-row"
               title="רמת אתגר"
-              value={prefs.challenge}
-              onChange={(v) => void updatePrefs({ challenge: v })}
-              options={[
-                { value: 'adaptive', label: 'מותאמת', testID: 'settings-challenge-adaptive' },
-                { value: 'gentle', label: 'עדינה', testID: 'settings-challenge-gentle' },
-              ]}
-            />
-            <AppText testID="settings-challenge-note" variant="heSmall" color="textSecondary">
-              מותאמת מעלה את הקושי במה שקל לכם; עדינה משאירה את התרגילים כפי שנכתבו.
-            </AppText>
+              value={prefs.challenge === 'gentle' ? 'עדינה' : 'מותאמת'}
+              open={openRow === 'challenge'}
+              onPress={() => toggleRow('challenge')}
+            >
+              <SegmentedControl<ChallengeMode>
+                compact
+                label="רמת אתגר"
+                value={prefs.challenge}
+                onChange={(v) => void updatePrefs({ challenge: v })}
+                options={[
+                  { value: 'adaptive', label: 'מותאמת', testID: 'settings-challenge-adaptive' },
+                  { value: 'gentle', label: 'עדינה', testID: 'settings-challenge-gentle' },
+                ]}
+              />
+              <AppText testID="settings-challenge-note" variant="heSmall" color="textSecondary">
+                {prefs.challenge === 'gentle'
+                  ? 'עדינה: כל תרגיל מגיע כמו שנכתב, עם האריחים והאפשרויות שלו.'
+                  : 'מותאמת: במה שכבר קל לך, התרגיל נהיה קשה יותר. למשל {תקליד|תקלידי} את התשובה במקום לבחור אריחים, או {תשמע|תשמעי} ו{תכתוב|תכתבי} במקום לבחור. במה שעוד קשה, הוא נשאר כמו שנכתב.'}
+              </AppText>
+            </DisclosureRow>
             <Divider />
             <SwitchRow
               testID="settings-reading-track"
-              title="מסלול הקריאה במסך הלמידה"
+              title="יחידות קריאה במסלול"
+              note="יחידות האותיות לפני יחידה 1. כבוי, הן נשארות בתרגול."
               value={prefs.includeSection0}
               onChange={(v) => void updatePrefs({ includeSection0: v })}
             />
-            <AppText testID="settings-reading-note" variant="heSmall" color="textSecondary">
-              שיעורי האותיות לפני יחידה 1. כבוי, הם נשארים בתרגול. ההתקדמות נשמרת בשני המצבים.
-            </AppText>
-          </Card>
+          </Group>
 
-          <SectionTitle>שמע ודיבור</SectionTitle>
-          <Card style={{ gap: 4 }}>
-            <SwitchRow
-              testID="settings-audio"
-              title="שמע"
-              value={prefs.audioOn}
-              onChange={(v) => void updatePrefs({ audioOn: v })}
+          <Group title="תצוגה">
+            <SegmentedRow<ArabicScale>
+              title="גודל הערבית"
+              value={prefs.arabicScale}
+              onChange={(v) => void updatePrefs({ arabicScale: v })}
+              options={SCALES.map((n) => ({ value: n, label: SCALE_LABELS[n], testID: `settings-arsize-${n}` }))}
             />
+            <Divider />
+            <SegmentedRow<ThemePref>
+              title="מצב תצוגה"
+              value={prefs.theme}
+              onChange={(v) => void updatePrefs({ theme: v })}
+              options={[
+                { value: 'light', label: 'בהיר', testID: 'settings-theme-light' },
+                { value: 'dark', label: 'כהה', testID: 'settings-theme-dark' },
+                { value: 'system', label: 'אוטומטי', testID: 'settings-theme-system' },
+              ]}
+            />
+          </Group>
+
+          <Group title="שמע ודיבור">
+            <SwitchRow testID="settings-audio" title="שמע" value={prefs.audioOn} onChange={(v) => void updatePrefs({ audioOn: v })} />
             <Divider />
             <SegmentedRow<AudioSpeed>
               title="מהירות השמע"
@@ -291,16 +339,8 @@ export function SettingsScreen() {
                 { value: 'fast', label: 'מהיר', testID: 'settings-speed-fast' },
               ]}
             />
-            <AppText variant="heSmall" color="textSecondary">
-              "מהיר" מרגיל את האוזן לקצב של דיבור אמיתי. כפתור החילזון (השמעה איטית) עובד בכל מהירות.
-            </AppText>
             <Divider />
-            <SwitchRow
-              testID="settings-mic"
-              title="תרגילי מיקרופון"
-              value={prefs.micOn}
-              onChange={(v) => void updatePrefs({ micOn: v })}
-            />
+            <SwitchRow testID="settings-mic" title="תרגילי מיקרופון" value={prefs.micOn} onChange={(v) => void updatePrefs({ micOn: v })} />
             <Divider />
             <SwitchRow
               testID="settings-speech-check"
@@ -310,47 +350,29 @@ export function SettingsScreen() {
               onChange={(v) => void updatePrefs({ speechCheck: v })}
             />
             {prefs.speechCheck && Platform.OS !== 'web' && (
-              <AppText testID="speech-status" variant="heSmall" color={speechStatus?.ok ? 'success' : 'textSecondary'}>
+              <AppText testID="speech-status" variant="heSmall" color={speechStatus?.ok ? 'success' : 'textSecondary'} style={{ paddingBottom: 8 }}>
                 {speechStatus ? `מצב: ${speechStatus.label}` : 'בודקים את זיהוי הדיבור…'}
               </AppText>
             )}
             {prefs.speechCheck && speechStatus?.canDownload && (
-              <Button
-                title={downloadNote ?? 'הורדת ערבית לזיהוי דיבור'}
-                size="sm"
-                variant="secondary"
-                testID="speech-download"
-                disabled={!!downloadNote}
-                onPress={() =>
-                  void downloadArabicModel().then((r) =>
-                    setDownloadNote(r.startsWith('error') ? 'ההורדה לא הצליחה' : 'ההורדה התחילה. {פתח|פתחי} את האפליקציה מחדש בסיום.'),
-                  )
-                }
-              />
+              <View style={{ paddingBottom: 10 }}>
+                <Button
+                  title={downloadNote ?? 'הורדת ערבית לזיהוי דיבור'}
+                  size="sm"
+                  variant="secondary"
+                  testID="speech-download"
+                  disabled={!!downloadNote}
+                  onPress={() =>
+                    void downloadArabicModel().then((r) =>
+                      setDownloadNote(r.startsWith('error') ? 'ההורדה לא הצליחה' : 'ההורדה התחילה. {פתח|פתחי} את האפליקציה מחדש בסיום.'),
+                    )
+                  }
+                />
+              </View>
             )}
-            <DeleteRecordingsRow />
-          </Card>
+          </Group>
 
-          <SectionTitle>תצוגה ותזכורת</SectionTitle>
-          <Card style={{ gap: 4 }}>
-            <SegmentedRow<ThemePref>
-              title="מצב תצוגה"
-              value={prefs.theme}
-              onChange={(v) => void updatePrefs({ theme: v })}
-              options={[
-                { value: 'system', label: 'לפי המכשיר', testID: 'settings-theme-system' },
-                { value: 'light', label: 'בהיר', testID: 'settings-theme-light' },
-                { value: 'dark', label: 'כהה', testID: 'settings-theme-dark' },
-              ]}
-            />
-            <Divider />
-            <SegmentedRow<ArabicScale>
-              title="גודל טקסט בערבית"
-              value={prefs.arabicScale}
-              onChange={(v) => void updatePrefs({ arabicScale: v })}
-              options={SCALES.map((n) => ({ value: n, label: SCALE_LABELS[n], testID: `settings-arsize-${n}` }))}
-            />
-            <Divider />
+          <Group title="תזכורת">
             <SwitchRow
               testID="settings-reminder"
               title="תזכורת יומית"
@@ -359,52 +381,57 @@ export function SettingsScreen() {
               onChange={(v) => void toggleReminder(v)}
             />
             {prefs.reminderEnabled ? (
-              <SegmentedRow<string>
-                title="שעת התזכורת"
-                value={prefs.reminderTime}
-                onChange={(v) => void updatePrefs({ reminderTime: v })}
-                options={REMINDER_TIMES.map((t) => ({ value: t, label: t, testID: `settings-reminder-${t.replace(':', '')}` }))}
-              />
+              <>
+                <Divider />
+                <DisclosureRow testID="settings-reminder-row" title="שעה" value={prefs.reminderTime} open={openRow === 'time'} onPress={() => toggleRow('time')}>
+                  <SegmentedControl<string>
+                    compact
+                    label="שעת התזכורת"
+                    value={prefs.reminderTime}
+                    onChange={(v) => void updatePrefs({ reminderTime: v })}
+                    options={REMINDER_TIMES.map((t) => ({ value: t, label: t, testID: `settings-reminder-${t.replace(':', '')}` }))}
+                  />
+                </DisclosureRow>
+              </>
             ) : null}
-          </Card>
+          </Group>
 
-          {contentDownloadsEnabled() || reportsOn ? (
-            <Card style={{ paddingHorizontal: 0, paddingVertical: 0, overflow: 'hidden' }}>
-              {contentDownloadsEnabled() ? (
-                <ListRow icon="download" title="אחסון ואופליין" onPress={() => router.push('/settings/storage')} divider={reportsOn} />
-              ) : null}
-              {reportsOn ? (
-                <ListRow
-                  testID="settings-report-problem"
-                  icon="flag"
-                  title={reportCopy.settingsRow}
-                  subtitle={reportCopy.settingsNote}
-                  onPress={openSettingsScreenReport}
-                />
-              ) : null}
-            </Card>
-          ) : null}
+          <Group title="עוד">
+            {contentDownloadsEnabled() ? (
+              <>
+                <DisclosureRow testID="settings-storage" title="אחסון ואופליין" onPress={() => router.push('/settings/storage')} />
+                <Divider />
+              </>
+            ) : null}
+            {reportsOn ? (
+              <>
+                <DisclosureRow testID="settings-report-problem" title={reportCopy.settingsRow} note={reportCopy.settingsNote} onPress={openSettingsScreenReport} />
+                <Divider />
+              </>
+            ) : null}
+            <WhatsNewRow />
+            <DeleteRecordingsRow />
+          </Group>
 
-          <SectionTitle>אודות</SectionTitle>
-          <Card style={{ gap: 8 }}>
-            <Pressable
-              testID="version-line"
-              accessible={false}
-              onPress={onVersionTap}
-              style={Platform.OS === 'web' ? ({ cursor: 'default' } as object) : undefined}
-            >
-              <AppText variant="heBody">{`גרסה ${appVersion}`}</AppText>
-            </Pressable>
-            <AppText variant="heSmall" color="textSecondary">
+          <Group title="אודות">
+            <AppText variant="heSmall" color="textSecondary" style={{ paddingVertical: 12 }}>
               {signedIn
                 ? 'ההתקדמות נשמרת במכשיר ומגובה בחשבון שלך. לא נאספים נתוני שימוש.'
                 : 'ההתקדמות נשמרת רק במכשיר הזה. החשבון אופציונלי, ולא נאספים נתוני שימוש.'}
             </AppText>
-          </Card>
-
-          <WhatsNewList />
+          </Group>
 
           <ResetProgress />
+
+          {/* The version, small and centred at the very bottom (the mockup); 7 quick taps still open a proverb. */}
+          <Pressable
+            testID="version-line"
+            accessible={false}
+            onPress={onVersionTap}
+            style={[{ alignSelf: 'center', paddingVertical: theme.space.s2 }, Platform.OS === 'web' ? ({ cursor: 'default' } as object) : null]}
+          >
+            <AppText variant="heCaption" color="textTertiary">{`כיפכ ${appVersion}`}</AppText>
+          </Pressable>
         </View>
       </Screen>
       <ProverbCard proverb={proverb} onClose={closeProverb} />

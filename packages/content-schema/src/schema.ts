@@ -30,6 +30,13 @@ export const ArText = ArTextBase.extend({
 });
 export type ArText = z.infer<typeof ArText>;
 
+/**
+ * A tip card example: an ArText plus what it means in Hebrew, shown under it ({m|f} learner-gender markup allowed). A card
+ * that explains a form shows every form it names, each with its meaning (Ben, 2026-11-05). Older apps ignore `meaningHe`.
+ */
+export const TipExample = ArText.extend({ meaningHe: z.string().min(1).optional() });
+export type TipExample = z.infer<typeof TipExample>;
+
 export const AudioRef = z.strictObject({
   voiceId: z.string(),
   file: z.string(),
@@ -151,7 +158,7 @@ export const Exercise = z.discriminatedUnion("kind", [
   ex("intro_card", { item: ItemId }),
   ex("grammar_tip", { remedyFor: RemedyFor.optional() }),
   // Short, skippable intuition card (ADR 0004). Ungraded, like grammar_tip.
-  ex("tip_card", { titleHe: z.string(), bodyHe: z.string(), examples: z.array(ArText).optional(), remedyFor: RemedyFor.optional() }),
+  ex("tip_card", { titleHe: z.string(), bodyHe: z.string(), examples: z.array(TipExample).optional(), remedyFor: RemedyFor.optional() }),
   ex("listen_select", { prompt: ItemOrText, options: z.array(z.string()), answer: idx }),
   ex("read_select", { prompt: ArText, options: z.array(z.string()), answer: idx }),
   ex("translate_select", { promptHe: z.string(), options: z.array(ArText), answer: idx }),

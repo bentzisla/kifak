@@ -40,9 +40,11 @@ exercises:
   bodyHe: "אישה אומרת {ar:جوزي} (בעלי), וגבר אומר {ar:مرتي} (אשתי). {ar:مرتي} באה מ-{ar:مرة} (אישה): לפני הסיומת ה-{ar:ة} נשמעת {ar:ت}."
   examples:
   - ar: هاد جوزي
-    heTranslit: הַאד ג'וֹזִי
+    heTranslit: "הַאד ג'וֹזִי"
+    meaningHe: "זה בעלי"
   - ar: هاي مرتي
     heTranslit: הַאי מַרְתִי
+    meaningHe: "זאת אשתי"
 - kind: tile_build
   promptHe: זה בעלי ואלה הילדים שלי
   answer:

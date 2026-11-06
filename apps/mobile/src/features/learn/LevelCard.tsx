@@ -1,11 +1,13 @@
 import { heG, SCALE_LEVELS } from '@app/core';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
+
+import { textAlignStart } from '@/features/lesson/components/layout';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
 import { useAppStore } from '@/data';
-import { AppText, Button, Card, Icon, ProgressBar, useReduceMotion, useTheme } from '@/ui';
+import { AppText, Button, Card, Icon, ProgressBar, fonts, mk, mockBg2, useReduceMotion, useTheme } from '@/ui';
 
 import { formatMonths, formatPaceMinutes, iso, MEANING, percentHe } from './levelFormat';
 import { useLevel } from './useLevel';
@@ -15,7 +17,7 @@ import { useLevel } from './useLevel';
  * means and the five-step scale; the progress toward B2 and the time estimate appear only after the learner asks for
  * them, and the card is collapsed again on the next visit (local state).
  */
-export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
+export function LevelCard({ testID = 'level-card', ladder = false }: { testID?: string; ladder?: boolean }) {
   const { theme } = useTheme();
   const c = theme.colors;
   const reduceMotion = useReduceMotion();
@@ -36,7 +38,18 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
       : `לפי היעד היומי: בערך ${formatMonths(est.monthsToTarget)} ל-${iso('B2')}.`;
 
   return (
-    <Card variant="flat" style={{ gap: theme.space.s5 }} testID={testID}>
+    <Card variant="flat" style={[{ gap: theme.space.s5 }, ladder ? { paddingHorizontal: 0, paddingVertical: 0, backgroundColor: 'transparent' } : null]} testID={testID}>
+      {ladder ? (
+        <>
+          <LevelLadder current={est.level} within={p - Math.floor(p)} />
+          {est.openCatchUp > 0 ? (
+            <AppText variant="heSmall" color="textSecondary" testID="level-catch-up">
+              {est.openCatchUp === 1 ? 'שיעור השלמה אחד פתוח: הרמה תעלה אחריו.' : `${est.openCatchUp} שיעורי השלמה פתוחים: הרמה תעלה אחריהם.`}
+            </AppText>
+          ) : null}
+        </>
+      ) : (
+        <>
       <View style={{ gap: theme.space.s2 }}>
         <AppText variant="heCaption" color="textSecondary">
           הרמה שלך בערבית מדוברת
@@ -111,6 +124,8 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
         </View>
       </View>
 
+        </>
+      )}
       <Button
         testID="level-progress-toggle"
         title={expanded ? `הסתרת ההתקדמות ל-${iso('B2')}` : `הצגת ההתקדמות ל-${iso('B2')}`}
@@ -172,5 +187,49 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
         </Animated.View>
       ) : null}
     </Card>
+  );
+}
+
+/** Short names for the ladder, as the mockup's "הרמה שלי". */
+const LADDER_NAME: Record<string, string> = {
+  'Pre-A1': 'בתחילת הדרך',
+  A1: 'מתחיל · שיחה ראשונה',
+  A2: 'מסתדר בחיי היום-יום',
+  B1: 'מדבר על עצמך ועל העולם',
+  B2: 'שיחה חופשית',
+};
+
+/**
+ * The mockup's level map: the scale as a vertical ladder, each level a square badge with its name; the current one in the
+ * unit colour with "כאן" and how far into it the learner is.
+ */
+function LevelLadder({ current, within }: { current: string; within: number }) {
+  const { theme, colorScheme } = useTheme();
+  const c = theme.colors;
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  const at = SCALE_LEVELS.indexOf(current as (typeof SCALE_LEVELS)[number]);
+  return (
+    <View testID="level-ladder" accessible accessibilityLabel={`הרמה הנוכחית ${current}`}>
+      {SCALE_LEVELS.map((lv, i) => {
+        const on = i === at;
+        return (
+          <View key={lv} style={{ flexDirection: 'row', alignItems: 'center', gap: mk(10), paddingVertical: mk(9) }}>
+            <View style={{ width: mk(52), height: mk(52), borderRadius: mk(16), alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.primaryFill : mockBg2(c, colorScheme) }}>
+              <Text style={{ fontFamily: fonts.fontUi[900], fontSize: mk(lv.length > 2 ? 12 : 14), color: on ? c.onPrimaryFill : i < at ? c.text : c.textTertiary }}>{iso(lv)}</Text>
+            </View>
+            <View style={{ flex: 1, gap: 1 }}>
+              <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mk(12.5), lineHeight: mk(18), color: on || i < at ? c.text : c.textTertiary, textAlign: textAlignStart }}>
+                {LADDER_NAME[lv] ?? lv}
+              </Text>
+              {on ? (
+                <Text testID="level-current" style={{ fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: mk(15), color: c.primary, textAlign: textAlignStart }}>
+                  {`${heG('{אתה|את} כאן', gender)} · ${Math.round(within * 100)}%`}
+                </Text>
+              ) : null}
+            </View>
+          </View>
+        );
+      })}
+    </View>
   );
 }
