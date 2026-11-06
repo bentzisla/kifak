@@ -12,6 +12,9 @@ export type AvatarSize = keyof typeof SIZES;
 /** The mockup's `.fav`: a solid unit colour (lapis, orange, plum, olive, sea) with a white initial, by a stable hash of the user id. */
 const TONES = ['#2B47D0', '#E2672A', '#8A2C5C', '#53701F', '#0B6A7A'] as const;
 
+/** The fixed tone of a person's avatar. */
+export const avatarTone = (userId: string): string => TONES[toneIndex(userId)]!;
+
 /**
  * A round avatar: the initials on a tone fixed per user id. `showPhoto` only for a person the learner has an active
  * relationship with (themselves, or someone they follow): search results, invitations and requests stay on initials
