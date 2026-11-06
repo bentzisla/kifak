@@ -107,13 +107,14 @@ for (const unit of units) {
 
 // ---- Settings: the challenge row ----------------------------------------------------------------------------------
 await openSettings();
-// The challenge level is a row of its own; its choices open under it (the 2026-11 settings).
+// The challenge level is a row of its own that opens its own screen (the 2026-11 mockup's "רמת אתגר").
 await p.locator(sel('settings-challenge-row')).first().scrollIntoViewIfNeeded();
 await click('settings-challenge-row');
 if (!(await selected('settings-challenge-adaptive'))) fail('challenge level is not "מותאמת" by default');
 await click('settings-challenge-gentle');
 if (!(await selected('settings-challenge-gentle'))) fail('"עדינה" was not selected');
 await pause(500);
+await click('challenge-back'); await pause(800);
 await closeSettings();
 await p.reload(); await pause(2500);
 await openSettings();

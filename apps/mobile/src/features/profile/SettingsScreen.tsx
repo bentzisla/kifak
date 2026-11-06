@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, View } from 'react-native';
 
-import { heG, type ChallengeMode } from '@app/core';
+import { heG } from '@app/core';
 import { appVersion, changelog, contentDownloadsEnabled, useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
 import type { AudioSpeed } from '@/data/deviceState';
 import { voiceStore } from '@/data/voice';
@@ -200,8 +200,8 @@ export function SettingsScreen() {
   };
   const reportsOn = useReportsAvailable();
   // One row with choices open at a time (the mockup opens a choice under its row).
-  const [openRow, setOpenRow] = useState<'translit' | 'goal' | 'challenge' | 'time' | null>(null);
-  const toggleRow = (row: 'translit' | 'goal' | 'challenge' | 'time') => setOpenRow((cur) => (cur === row ? null : row));
+  const [openRow, setOpenRow] = useState<'translit' | 'goal' | 'time' | null>(null);
+  const toggleRow = (row: 'translit' | 'goal' | 'time') => setOpenRow((cur) => (cur === row ? null : row));
   const back = () => (router.canGoBack() ? router.back() : router.replace('/profile'));
 
   return (
@@ -277,25 +277,8 @@ export function SettingsScreen() {
               testID="settings-challenge-row"
               title="רמת אתגר"
               value={prefs.challenge === 'gentle' ? 'עדינה' : 'מותאמת'}
-              open={openRow === 'challenge'}
-              onPress={() => toggleRow('challenge')}
-            >
-              <SegmentedControl<ChallengeMode>
-                compact
-                label="רמת אתגר"
-                value={prefs.challenge}
-                onChange={(v) => void updatePrefs({ challenge: v })}
-                options={[
-                  { value: 'adaptive', label: 'מותאמת', testID: 'settings-challenge-adaptive' },
-                  { value: 'gentle', label: 'עדינה', testID: 'settings-challenge-gentle' },
-                ]}
-              />
-              <AppText testID="settings-challenge-note" variant="heSmall" color="textSecondary">
-                {prefs.challenge === 'gentle'
-                  ? 'עדינה: כל תרגיל מגיע כמו שנכתב, עם האריחים והאפשרויות שלו.'
-                  : 'מותאמת: במה שכבר קל לך, התרגיל נהיה קשה יותר. למשל {תקליד|תקלידי} את התשובה במקום לבחור אריחים, או {תשמע|תשמעי} ו{תכתוב|תכתבי} במקום לבחור. במה שעוד קשה, הוא נשאר כמו שנכתב.'}
-              </AppText>
-            </DisclosureRow>
+              onPress={() => router.push('/settings/challenge')}
+            />
             <Divider />
             <SwitchRow
               testID="settings-reading-track"

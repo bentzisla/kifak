@@ -89,6 +89,12 @@ export const copy = {
     unfollowConfirm: 'הפסקת מעקב', // friend.unfollow.confirm
     cancel: 'ביטול', // friend.unfollow.cancel
     statStreak: 'ימים ברצף', // friend.stats.streak
+    statLevel: 'רמה',
+    statMonth: 'ימים החודש',
+    nowIn: 'עכשיו ב',
+    unitWord: 'יחידה',
+    sendNudge: 'שליחת עידוד',
+    followingCheck: '{עוקב|עוקבת} ✓',
     statLongest: 'הרצף הארוך ביותר', // friend.stats.longest
     statStrengthened: 'מילים התחזקו השבוע', // friend.stats.strengthened
     statXp: (n: string) => `סה״כ XP: ${n}`, // friend.stats.xp
