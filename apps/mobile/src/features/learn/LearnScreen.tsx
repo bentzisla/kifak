@@ -21,6 +21,7 @@ import { canDoShort } from './canDo';
 import { LESSON_MINUTES } from './continueHero';
 import { useUnitHost } from './useUnitHost';
 import { CatchUpCard } from './CatchUpCard';
+import { DeepCard } from '@/features/deep/DeepCard';
 import { ContinuePath, unitIdOf, unitLabelHe, useContinueAction, useReviewFirst } from './ContinuePath';
 import { WeekStrip } from './WeekRow';
 import { WhatsNew } from './WhatsNew';
@@ -890,6 +891,7 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
             <NudgeCard onGo={onContinue} />
             <CatchUpCard onOpen={openStep} />
             <ContinuePath onContinue={onContinue} />
+            <DeepCard />
 
             {continueKind === 'finished' && (
               <Card variant="soft" testID="notice-finished">
