@@ -1,0 +1,154 @@
+# Reading track (ADR 0025), unit 5: ص ط (l1), ض ظ (l2), ق ث ذ written one way and said another (l3), a menu (l4).
+# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# only after its card, and a distractor uses only sounds taught by then. Words are course vocabulary with the lexicon's
+# heTranslit, so they reuse its clips. No shadda and no ال yet (r06). TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r05.l1
+type: intro
+titleHe: צ ו-ט
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: '{ar:ص} היא צ'
+  bodyHe: 'אותה צורה כמו {ar:س}, אבל בלי השיניים: לולאה סגורה וזנב. {ar:ص} לבד ובסוף, {ar:صـ} בהתחלה ובאמצע. הצליל הוא לא צ של "ציפור", אלא ס כבדה: מורידים את הלשון, מעגלים קצת את השפתיים, וה-ס נשמעת עמוקה, כמו מתוך חבית. התנועה שאחריה נשמעת קרובה יותר ל-אָ. בתעתיק כותבים צ כדי להבדיל מ-{ar:س}, שהיא ס רגילה.'
+  examples:
+  - ar: صيف
+    heTranslit: צֵיף
+  - ar: بصل
+    heTranslit: בַּצַל
+- kind: read_select
+  prompt:
+    ar: صيف
+    heTranslit: צֵיף
+  options:
+  - צֵיף
+  - סֵיף
+  - שֵיף
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: صيف
+    heTranslit: צֵיף
+  answers:
+  - ציף
+- kind: read_select
+  prompt:
+    ar: بصل
+    heTranslit: בַּצַל
+  options:
+  - בַּצַל
+  - בַּסַל
+  - בַּשַל
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: بصل
+    heTranslit: בַּצַל
+  answers:
+  - בצל
+- kind: read_select
+  prompt:
+    ar: صحن
+    heTranslit: צַחְן
+  options:
+  - צַחְן
+  - סַחְן
+  - צַח'ן
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: عصير
+    heTranslit: עַצִיר
+  answers:
+  - עציר
+- kind: type_translit
+  prompt:
+    ar: صوت
+    heTranslit: צַוְתּ
+  answers:
+  - צות
+- kind: tip_card
+  titleHe: '{ar:ط} היא ט'
+  bodyHe: 'לולאה כמו של {ar:ص}, עם מקל עומד מעליה. {ar:ط} נראית אותו דבר בכל מקום במילה, רק מתחברת מימין ומשמאל. הצליל: ת כבדה, באותה דרך של {ar:ص}: הלשון למטה והקול עמוק. בתעתיק כותבים ט, ו-{ar:ت} נשארת ת. כמו בעברית, ט ו-ת נשמעות אצל רוב הישראלים אותו דבר, ובערבית הן שונות.'
+  examples:
+  - ar: طاولة
+    heTranslit: טַאוְלֶה
+  - ar: بطن
+    heTranslit: בַּטֶן
+- kind: read_select
+  prompt:
+    ar: طاولة
+    heTranslit: טַאוְלֶה
+  options:
+  - טַאוְלֶה
+  - תַאוְלֶה
+  - זַאוְלֶה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: طاولة
+    heTranslit: טַאוְלֶה
+  answers:
+  - טאולה
+- kind: read_select
+  prompt:
+    ar: بطن
+    heTranslit: בַּטֶן
+  options:
+  - בַּטֶן
+  - בַּתֶן
+  - בַּנֶן
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: بطن
+    heTranslit: בַּטֶן
+  answers:
+  - בטן
+- kind: read_select
+  prompt:
+    ar: مطعم
+    heTranslit: מַטְעַם
+  options:
+  - מַטְעַם
+  - מַתְעַם
+  - מַטְעַן
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: سلطة
+    heTranslit: סַלַטַה
+  answers:
+  - סלטה
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: صيف
+      heTranslit: צֵיף
+    he: צֵיף
+  - ar:
+      ar: بصل
+      heTranslit: בַּצַל
+    he: בַּצַל
+  - ar:
+      ar: طاولة
+      heTranslit: טַאוְלֶה
+    he: טַאוְלֶה
+  - ar:
+      ar: بطن
+      heTranslit: בַּטֶן
+    he: בַּטֶן
+- kind: translate_select
+  promptHe: צַחְן
+  options:
+  - ar: صحن
+    heTranslit: צַחְן
+  - ar: سلطة
+    heTranslit: סַלַטַה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: فطور
+    heTranslit: פְטוּר
+  answers:
+  - פטור
