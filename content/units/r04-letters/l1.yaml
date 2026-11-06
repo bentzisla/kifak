@@ -1,0 +1,142 @@
+# Reading track (ADR 0025), unit 4: ح خ (l1), ع غ (l2), ء and its seats (l3), signs and messages (l4).
+# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# only after its card, and a distractor uses only sounds taught by then. Words are course vocabulary with the lexicon's
+# heTranslit, so they reuse its clips. No shadda and no ال yet (r06). TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r04.l1
+type: intro
+titleHe: ח ו-ח'
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: '{ar:ح} היא ח'
+  bodyHe: 'אותה צורה כמו {ar:ج}, בלי הנקודה: {ar:ح} לבד ובסוף, {ar:حـ} בהתחלה ובאמצע. הצליל: ח עמוקה ונקייה, בלי חרחור. פותחים את הגרון ונושפים חזק, כמו כשמנקים משקפיים בהבל פה. כך אומרים ח רוב דוברי הערבית והמזרחים בעברית.'
+  examples:
+  - ar: حيفا
+    heTranslit: חֵיפַא
+  - ar: لحم
+    heTranslit: לַחְם
+- kind: read_select
+  prompt:
+    ar: حيفا
+    heTranslit: חֵיפַא
+  options:
+  - חֵיפַא
+  - ג'ֵיפַא
+  - הֵיפַא
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: حيفا
+    heTranslit: חֵיפַא
+  answers:
+  - חיפא
+- kind: read_select
+  prompt:
+    ar: لحم
+    heTranslit: לַחְם
+  options:
+  - לַחְם
+  - לַהְם
+  - לַג'ְם
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: ملح
+    heTranslit: מִלְח
+  answers:
+  - מלח
+- kind: read_select
+  prompt:
+    ar: بحر
+    heTranslit: בַּחְר
+  options:
+  - בַּחְר
+  - בַּהְר
+  - בַּג'ְר
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: حليب
+    heTranslit: חַלִיבּ
+  answers:
+  - חליב
+- kind: tip_card
+  titleHe: '{ar:خ} היא ח'''
+  bodyHe: 'אותה צורה עם נקודה מעל: {ar:خ} לבד ובסוף, {ar:خـ} בהתחלה ובאמצע. הצליל: ח'' עם חרחור מאחור בפה, כמו ח או כ רפה של רוב הישראלים, למשל ב"מחר". בתעתיק כותבים ח''. הנקודה מבדילה בין ח נקייה ל-ח'' מחורחרת.'
+  examples:
+  - ar: خالي
+    heTranslit: ח'ַאלִי
+  - ar: خبز
+    heTranslit: ח'ֻבְּז
+- kind: read_select
+  prompt:
+    ar: خالي
+    heTranslit: ח'ַאלִי
+  options:
+  - ח'ַאלִי
+  - חַאלִי
+  - ג'ַאלִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: خالي
+    heTranslit: ח'ַאלִי
+  answers:
+  - ח'אלי
+- kind: read_select
+  prompt:
+    ar: خبز
+    heTranslit: ח'ֻבְּז
+  options:
+  - ח'ֻבְּז
+  - חֻבְּז
+  - כֻּבְּז
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: تاريخ
+    heTranslit: תַארִיח'
+  answers:
+  - תאריח'
+- kind: read_select
+  prompt:
+    ar: حامي
+    heTranslit: חַאמִי
+  options:
+  - חַאמִי
+  - ח'ַאמִי
+  - הַאמִי
+  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: حيفا
+      heTranslit: חֵיפַא
+    he: חֵיפַא
+  - ar:
+      ar: خالي
+      heTranslit: ח'ַאלִי
+    he: ח'ַאלִי
+  - ar:
+      ar: لحم
+      heTranslit: לַחְם
+    he: לַחְם
+  - ar:
+      ar: خبز
+      heTranslit: ח'ֻבְּז
+    he: ח'ֻבְּז
+- kind: translate_select
+  promptHe: ח'ַאלִי
+  options:
+  - ar: خالي
+    heTranslit: ח'ַאלִי
+  - ar: حامي
+    heTranslit: חַאמִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: خمسة
+    heTranslit: ח'ַמְסֶה
+  answers:
+  - ח'מסה

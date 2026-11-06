@@ -68,7 +68,7 @@ node tools/tts-eleven/gemini.mjs page tts-samples/eleven-u33/lines.json tts-samp
   stops; rerun the same command the next day (`--wait` sleeps until Google's retry time instead). `--keys k1,k2` asks
   about some lines only (for example only the ones Ben did not mark).
 - `flags` lists the lines both models flagged (problem ≥ 0.5) with at least one trusted claim, and writes
-  `flags.json`. `--all` adds flags whose only claims are of untrusted kinds; leave it off.
+  `flags.json`. A line one model has not answered yet cannot be flagged: `flags` and `page` warn how many are missing. `--all` adds flags whose only claims are of untrusted kinds; leave it off.
 - `page` is the claims page: each flagged clip with what Gemini says it heard under it, a "לאט" button, a
   "עכשיו אני שומע את זה" toggle and a summary Ben pastes back.
 

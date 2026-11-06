@@ -1,0 +1,146 @@
+[
+ {
+  "key": "c3b04798d947c545",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لحم",
+  "sent": "لحم"
+ },
+ {
+  "key": "86e4546b6c9fd0b3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ملح",
+  "sent": "ملح"
+ },
+ {
+  "key": "4e81b53655479ec1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بحر",
+  "sent": "بحر"
+ },
+ {
+  "key": "bbda9debebfa6806",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "خبز",
+  "sent": "خبز"
+ },
+ {
+  "key": "4c6087887bec5301",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "خمسة",
+  "sent": "خمسِهْ"
+ },
+ {
+  "key": "7caa2cda4ba2b8bf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "عين",
+  "sent": "عين"
+ },
+ {
+  "key": "2bc72c282881b262",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "شارع",
+  "sent": "شارع"
+ },
+ {
+  "key": "c99e38143784c28b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "عنب",
+  "sent": "عنب"
+ },
+ {
+  "key": "0f659fba745d0208",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "يعني",
+  "sent": "يعني"
+ },
+ {
+  "key": "7aa6b7fb9ebfd267",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "غدا",
+  "sent": "غَدى"
+ },
+ {
+  "key": "0856953c58040944",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "غرب",
+  "sent": "غَرْبْ"
+ },
+ {
+  "key": "6a55026707564a19",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "إيد",
+  "sent": "إِيدْ"
+ },
+ {
+  "key": "8566907a3317a474",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أكيد",
+  "sent": "أَكِيدْ"
+ },
+ {
+  "key": "1e5744220db29bb2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "إحنا",
+  "sent": "إِحْنا"
+ },
+ {
+  "key": "a07c4ebe17ea06f7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أكل",
+  "sent": "أَكِلْ"
+ },
+ {
+  "key": "26b5c6b54bccfd4e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بعيد",
+  "sent": "بعيد"
+ }
+]

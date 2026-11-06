@@ -578,10 +578,10 @@ describe('contentStatus', () => {
   it('lists every unit of the course: the bundled ones as bundled, the rest as missing', async () => {
     await store().init();
     const status = store().contentStatus;
-    expect(Object.keys(status)).toHaveLength(86); // u00, r01-r03, u01..u82
+    expect(Object.keys(status)).toHaveLength(87); // u00, r01-r04, u01..u82
     expect(status.u00).toEqual({ state: 'bundled' }); // Section 0 (צלילים), off the path
     expect(status.u01).toEqual({ state: 'bundled' });
-    expect(Object.values(status).filter((s) => s.state === 'bundled')).toHaveLength(ALL_BUNDLED.length + 4); // + u00 and r01-r03, off the default path
+    expect(Object.values(status).filter((s) => s.state === 'bundled')).toHaveLength(ALL_BUNDLED.length + 5); // + u00 and r01-r04, off the default path
   });
 
   it('reports the size of a downloaded unit, and of a newer download of a bundled one', async () => {
