@@ -27,6 +27,7 @@ Deferred (Ben, 2026-10-28, [ADR 0024](adr/0024-work-without-a-native-reviewer.md
 | A5 | New story-answer lines (1.9.44, u09–u24 `l6` `speak_respond`, played by "הצגת תשובה") have Azure clips only; u20 and u24 lines join A3, u17–u19 and u21–u23 need ElevenLabs takes. | `tools/tts-eleven/lines.mjs` for those units |
 | A4 | Section 4 (ADR 0015 §5a, ElevenLabs only): u25-u29 are released (1.9.40, 1.9.61-1.9.64); u30-u32 are written and reviewed on the `section4` branch with first takes ready (`tts-samples/section4/u30-mark.html` … `u32-mark.html`, character voices of ADR 0015 §1a); each unit ships after Ben hears it (the gate test blocks a unit with a missing or unapplied clip). | [ElevenLabs plan](plans/2026-10-elevenlabs-tts.md) §15 |
 | A6 | u04.l2 `speak_respond` question عندِك وقت؟ (a friend asks a woman learner) should be voiced by a man (`speaker: m`, ADR 0015 §1b); three rounds of male ElevenLabs takes were rejected (2026-10-24: none sounded like a question), so it keeps the female voice. | `content/units/u04-there-is/l2.yaml` TODO(audio), key `5be0d0acf50e11d2` |
+| A7 | u25 `أنا مريض. كنت في المستشفى.` (key `a6d9e8cd65888130`) says "kuntu"; both `كُنتْ فِ` takes of 2026-11-07 still did (the same spelling fixed the two other u25 lines). | Another spelling, or `eleven_v3`; [ElevenLabs plan](plans/2026-10-elevenlabs-tts.md) §16 |
 
 ## 4. Learner reports left open
 

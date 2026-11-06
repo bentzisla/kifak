@@ -410,8 +410,8 @@
  {
   "ar": "معقول",
   "heTranslit": "מַעְאוּל",
-  "send": "مَعْءول",
-  "note": "in مش معقول; --qaf (معأول) gave maʕʔūʔl (u29, 2026-10-23). مَعْأُول also accepted."
+  "send": "مَعْءُولْ",
+  "note": "in مش معقول; --qaf (معأول) gave maʕʔūʔl (u29, 2026-10-23). مَعْأُول also accepted. Still ma'awwal in u29 (Gemini flagged it, Ben heard it in 3 lines); مَعْءُولْ picked in 3 of 3, مَعْؤُول not (Ben, 2026-11-07)."
  },
  {
   "ar": "إذا",
@@ -826,5 +826,53 @@
   "heTranslit": "אִלְעַפוּ",
   "send": "العَفُوءْ",
   "note": "you are welcome; plain العفو and العَفُو, العْفُو, العَفْو, العَفُوّ, العَفُووْ were stressed on the ع; العَفُوءْ gave il-ʕa-FU in 2 of 2 lines (Ben, 2026-11-05, PR 236)"
+ },
+ {
+  "ar": "بقدر",
+  "heTranslit": "בַּאְדַר",
+  "send": "بَأْدَرْ",
+  "note": "I can; --qaf (بأدر) and plain were heard bi'ader / biadder (u23). بَأْدَرْ picked in 2 of 3 lines, ما بَءْدَر in the third; بَئْدَرْ not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+ },
+ {
+  "ar": "بتقدر",
+  "heTranslit": "בְּתִאְדַר",
+  "send": "بْتِأْدَرْ",
+  "note": "you can; بتأدر was heard bit'adder (u23). بْتِأْدَرْ picked in 2 of 2 lines (one a v4 question); بْتِءْدَر, بتِئْدَرْ and v3 not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+ },
+ {
+  "ar": "شرّفتنا",
+  "heTranslit": "שַׁרַּפְתְנַא",
+  "send": "شَرَّفْتْنا",
+  "note": "you honoured us; plain was heard sharrafatna (u26). شَرَّفْتْنا picked in 3 of 3 lines; شرّفْتْنا not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+ },
+ {
+  "ar": "الباقية",
+  "heTranslit": "אִלְבַּאאְיֶה",
+  "send": "الباءْيِهْ",
+  "note": "in حياتك الباقية; الباأيِهْ lost its ending (il-baaʔi, u27). الباءْيِهْ picked in 2 of 2 lines; إلْباأْيِهْ not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+ },
+ {
+  "ar": "بفكّر",
+  "heTranslit": "בְּפַכֵּר",
+  "send": "بْفَكِّر",
+  "note": "I think; plain was heard bifakker (u28). بْفَكِّر picked; بْفَكّر not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+ },
+ {
+  "ar": "تاكلي",
+  "heTranslit": "תַאכְלִי",
+  "send": "تاكْلِي",
+  "note": "you (f) eat, in a question; plain was heard taaklin (u25). تاكْلِي picked; تَاكْلي and v3 not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+ },
+ {
+  "ar": "عيد",
+  "heTranslit": "עִיד",
+  "send": "عيدْ",
+  "note": "feast; plain was heard ʕidu (u27, عيد الميلاد and عيد الفطر). عيدْ picked in 2 of 2 lines (with إلْفِطْرْ in one). Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+ },
+ {
+  "ar": "شوب",
+  "heTranslit": "שוֹבּ",
+  "send": "شوبْ",
+  "note": "heat; plain was heard shop with a vowel after it (u29). شوبْ picked; شُوبْ not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
  }
 ]
