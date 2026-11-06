@@ -1,5 +1,5 @@
 # Reading track (ADR 0025), unit 1: ب ا ت (l1), ي ن و (l2), words (l3), reading from life (l4).
-# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# A reading lesson drills reading only (ADR 0025 §8): no speaking, no listening-only choice, no warm-up; a letter is asked
 # only after its card, and a distractor uses only sounds taught by then. The words are reading material, not lexicon
 # items (like u00); words also in the lexicon keep its heTranslit, so they reuse its clip.
 # TODO(native): nothing here is native-reviewed (ADR 0024).
@@ -11,10 +11,23 @@ reviewItems: []
 exercises:
 - kind: tip_card
   titleHe: '{ar:ي} היא י'
-  bodyHe: 'שתי נקודות למטה. כמו בעברית, היא גם עיצור, כמו ב-{ar:يا} יַא, וגם תנועה ארוכה: ִי ב-{ar:بي} בִּי, ו-ֵי ב-{ar:بيت} בֵּית. בסוף מילה יש לה זנב שמתעקל למטה.'
+  bodyHe: 'שתי נקודות מתחת. לבד ובסוף מילה יש לה זנב שמתעקל למטה: {ar:ي}. בתחילת מילה ובאמצע אין זנב, והיא נראית כמו {ar:بـ} עם שתי נקודות מתחת: {ar:يـ}. בתחילת מילה היא עיצור, כמו י בעברית: {ar:يا} יַא.'
   examples:
   - ar: يا
     heTranslit: יַא
+- kind: read_select
+  prompt:
+    ar: يا
+    heTranslit: יַא
+  options:
+  - יַא
+  - בַּא
+  - תַא
+  answer: 0
+- kind: tip_card
+  titleHe: '{ar:ي} גם תנועה ארוכה'
+  bodyHe: 'אחרי אות, {ar:ي} היא תנועה ארוכה, כמו י בכתיב מלא. בסוף מילה, עם זנב, היא בדרך כלל ִי: {ar:بي} בִּי. באמצע מילה, בלי זנב, היא ִי או ֵי, לפי המילה: {ar:بيت} בֵּית. התעתיק תמיד כותב מה אומרים.'
+  examples:
   - ar: بي
     heTranslit: בִּי
   - ar: بيت
@@ -42,7 +55,7 @@ exercises:
   - בית
 - kind: tip_card
   titleHe: '{ar:ن} היא נ'
-  bodyHe: נקודה אחת למעלה. בתחילת מילה ובאמצע היא נראית כמו {ar:ب} ו-{ar:ت}, ורק הנקודות מבדילות ביניהן. בסוף מילה היא קערה עמוקה עם נקודה, כמו ב-{ar:بين} בֵּין.
+  bodyHe: 'נקודה אחת מעל. בתחילת מילה ובאמצע היא נראית כמו {ar:بـ} ו-{ar:تـ}, ורק הנקודות מבדילות: {ar:نـ}. לבד ובסוף מילה היא קערה עמוקה עם נקודה: {ar:ن}, כמו בסוף של {ar:بين} בֵּין. הצליל: נ.'
   examples:
   - ar: ني
     heTranslit: נִי
@@ -74,7 +87,7 @@ exercises:
   - ת
 - kind: tip_card
   titleHe: '{ar:و} היא ו, אבל לא v'
-  bodyHe: 'אף פעם לא v: היא w, כמו ב-{ar:وين} וֵין (איפה), או תנועה ארוכה וּ, כמו ב-{ar:بو} בּוּ. כמו {ar:ا}, היא לא מתחברת לאות שאחריה.'
+  bodyHe: 'לולאה קטנה עם זנב שיורד. כמו {ar:ا}, היא מתחברת רק לאות שלפניה, אז יש לה רק שתי צורות. כמו ו בעברית יש לה שני תפקידים: עיצור, ואז היא w ולא v, כמו ב-{ar:وين} וֵין (איפה); או התנועה הארוכה וּ, כמו ב-{ar:بو} בּוּ.'
   examples:
   - ar: بو
     heTranslit: בּוּ
@@ -129,12 +142,6 @@ exercises:
       ar: ني
       heTranslit: נִי
     he: נִי
-- kind: type_translit
-  prompt:
-    ar: يا
-    heTranslit: יַא
-  answers:
-  - יא
 - kind: translate_select
   promptHe: בֵּין
   options:
