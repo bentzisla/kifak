@@ -28,6 +28,8 @@ document how ElevenLabs sound problems were solved").
 | The same fault in every retake | Change the spelling: a retake of the same text in v4 sounds almost the same | More takes of the same text | u17 (README) |
 | كلّ said wrong (kill) | `كول` | `كُلّ`, `كُلْ` | u22; confirmed u33 (5249138a6acd9eca, 05b90e0d7e8fc79f), Ben 2026-11-05 |
 | A pause before السوق after على | Per line: `على السّوءْ` (02ee25fce7c2f425); the `إسُّوءْ` row stays for the word alone or at the start | `على إسُّوءْ` | u33, Ben 2026-11-05 |
+| `--qaf` puts أ before a long vowel inside a word (أاعد, واأف, بالأدس) and it comes out wrong | Per word: `وَاإِفْ` (واقف), `بِلْأُدْسْ` (بالقدس), `آعْدين` (قاعدين), `سَاكْنِينْ` (ساكنين). قاعد alone has no single spelling yet: أاعد, ءاعِد and آعِد each won in some lines | The --qaf output | u33, Ben 2026-11-06 |
+| A pause after a name before the next word (جودي … لسّا نايمة) | Vowel the whole phrase: `جُودِي لِسّا نايْمِهْ` | | u33, Ben 2026-11-06 |
 | Learned MSA tanwin (ghadan, marhaban) | Write the alif as ى: `غدى`, `مرحبى` | `مَرْحَبا` | u17, u22 |
 
 ## Open
@@ -36,3 +38,6 @@ document how ElevenLabs sound problems were solved").
 |---|---|---|---|
 | u33 `بالسوق` | With `--qaf` it goes out as `بالسوأ`, heard su'a | | `بالسّوءْ`, not heard yet |
 | u33 and later | Ben preferred the 2026-10-31 take over one made 2026-11-05 with identical settings (same text, v4, Hadi N, 64 kbps / 44.1 kHz) on 5 of 6 lines he had approved: a "new, odd sound" | | v4 drift or take-to-take variance; recheck in a few days with the same lines |
+| u33 `تعمل` / `بتعمل` | Said ta'mal in every spelling, even `تِعْمَلْ` | `بِتِعِمْلي` worked in 2 of 4 lines | Round 4: `تيعمل` |
+| u33 `دقايق`, `دوشة` (heard dushe), `تصبح` (heard tuṣbaḥ), `ناس` mid-sentence (heard naase) | Wrong vowels | `نَاسْ` worked in one line only | Per line |
+| u33 `ساكنة` | The best take still sounds saakine (the `ساكْنِهْ` row) | | Another spelling |
