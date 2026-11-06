@@ -1,0 +1,942 @@
+# Deep lesson chapters of U31 (ADR 0026). Each chapter is its lesson's own exercises, copied verbatim (no new Arabic,
+# ADR 0024), with the tutor's Hebrew beats between them; the listed exercises moved to the check.
+# Every {ar:} form is taught by this unit. Ben reviews the beats while he learns the unit (ADR 0026 §8).
+chapters:
+- id: u31.d1
+  covers: u31.l1
+  titleHe: יש לנו ישיבה
+  minutes: 10
+  steps:
+  - kind: scene
+    titleHe: יום ראשון במשרד
+    bodyHe: יום ראשון בבוקר, ישיבת צוות. חצי מהצוות מדבר ערבית, חצי עברית, וכולם מערבבים. רנא, המנהלת, פותחת את הישיבה.
+    items:
+    - w.fareeq
+    - w.mashroo3
+  - kind: predict
+    promptHe: איך לדעתך אומרים בערבית "יש לנו ישיבה"?
+    optionsHe:
+    - '"אצלנו ישיבה"'
+    - עם פועל "להחזיק"
+    - '"הישיבה שלנו"'
+    answer: 0
+    revealHe: '{ar:عنّا اجتماع}: מילולית "אצלנו ישיבה". בערבית אומרים "אצלי" במקום "יש לי": {ar:عندي}, {ar:عنّا}.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.mashroo3
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.fareeq
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.taqreer
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: '{ar:عنّا اجتماع}: יש לנו ישיבה'
+      bodyHe: 'כבר למדנו {ar:عنّا} ("אצלנו, יש לנו") ו{ar:اجتماع} ("ישיבה").
+
+        ביחד: {ar:عنّا اجتماع} = יש לנו ישיבה.
+
+        - {ar:عنّا مشروع جديد} = יש לנו פרויקט חדש
+
+        - {ar:عنّا تقرير بكرا} = יש לנו דוח מחר'
+      examples:
+      - ar: عنّا اجتماع الصبح.
+        heTranslit: עִנַּא אִגְ'תִמַאע אִצֻּבְּח.
+      - ar: عنّا مشروع جديد.
+        heTranslit: עִנַּא מַשְרוּע ג'דִיד.
+  - kind: exercise
+    exercise:
+      kind: listen_select
+      prompt: w.fareeq
+      options:
+      - צוות
+      - פרויקט
+      - דוח
+      - משרד
+      answer: 0
+  - kind: exercise
+    exercise:
+      kind: match_pairs
+      pairs:
+      - ar:
+          ar: مشروع
+          heTranslit: מַשְרוּע
+        he: פרויקט
+      - ar:
+          ar: فريق
+          heTranslit: פַרִיא
+        he: צוות
+      - ar:
+          ar: تقرير
+          heTranslit: תַאְרִיר
+        he: דוח
+      - ar:
+          ar: اجتماع
+          heTranslit: אִגְ'תִמַאע
+        he: ישיבה
+      - ar:
+          ar: مدير
+          heTranslit: מֻדִיר
+        he: מנהל
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.mawdoo3
+  - kind: insight
+    move: why
+    for: challenge
+    titleHe: נושא הוא מה שמניחים
+    bodyHe: '{ar:موضوع} מילולית "דבר שהונח", מהשורש ו-צ׳-ע, "להניח". הנושא הוא מה שמניחים על השולחן. בעברית "נושא" הוא מה שנושאים.'
+    items:
+    - w.mawdoo3
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.kullna_hon
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.yalla_nballish
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: 'ישיבה, מייל, דדליין: עברית בתוך ערבית'
+      bodyHe: 'במקום עבודה מעורב תשמעו הרבה עברית בתוך משפט ערבי.
+
+        למשל {b:עִנַּא ישיבה}, {b:אִבְּעַתְלִי מייל} או {b:פִי דדליין בֻּכְּרַא}.
+
+        זה טבעי לגמרי, וכדאי לזהות את זה.
+
+        אבל כשאתם מדברים, נסו את המילה הערבית: {ar:اجتماع}, {ar:إيميل}, {ar:تقرير}.'
+      examples:
+      - ar: عنّا اجتماع بكرا الصبح.
+        heTranslit: עִנַּא אִגְ'תִמַאע בֻּכְּרַא אִצֻּבְּח.
+  - kind: insight
+    move: culture
+    titleHe: למה להגיד {ar:اجتماع}
+    bodyHe: בעבודה {תשמע|תשמעי} "עִנַּא ישיבה" כל הזמן, וזה בסדר גמור. אבל כש{אתה אומר|את אומרת} בעצמך {ar:اجتماع}, עמיתים שומעים שטרחת ללמוד. את המילים העבריות {תבין|תביני} ממילא.
+  - kind: exercise
+    exercise:
+      kind: what_would_you_say
+      situationHe: '{אתה מנהל|את מנהלת} את הישיבה, וכל הצוות כבר בחדר. מה {תגיד|תגידי} כדי להתחיל?'
+      options:
+      - ar: كلّنا هون؟ يلّا نبلّش!
+        heTranslit: כֻּלְּנַא הוֹן? יַלַּא נְבַּלֵּש!
+      - ar: مع السلامة!
+        heTranslit: מַע אִסַּלַאמֶה!
+      - ar: شبعت، الحمد لله.
+        heTranslit: שְבִעְת, אִלְחַמְדִלְלַה.
+      - ar: نعيما!
+        heTranslit: נַעִימַן!
+      answer: 0
+      explainHe: 'כך פותחים ישיבה: {ar:كلّنا هون؟} ("כולם כאן?") ו-{ar:يلّا نبلّش} ("יאללה, נתחיל").'
+  - kind: exercise
+    exercise:
+      kind: listen_type
+      audio: w.taqreer
+      answers:
+      - تقرير
+  - kind: exercise
+    exercise:
+      kind: speak
+      target:
+        ar: كلّنا هون؟ يلّا نبلّش!
+        heTranslit: כֻּלְּנַא הוֹן? יַלַּא נְבַּלֵּש!
+      promptHe: 'אמרו בקול בפתיחת הישיבה: כולם כאן? יאללה, נתחיל!'
+  check:
+  - kind: read_select
+    prompt:
+      ar: شو الموضوع اليوم؟
+      heTranslit: שוּ אִלְמַוְצ'וּע אִלְיוֹם?
+    options:
+    - מה הנושא היום?
+    - מי כאן היום?
+    - איפה הישיבה היום?
+    - מה עשית היום?
+    answer: 0
+  - kind: translate_select
+    promptHe: יש לנו ישיבה ביום ראשון בבוקר.
+    options:
+    - ar: عنّا اجتماع يوم الأحد الصبح.
+      heTranslit: עִנַּא אִגְ'תִמַאע יוֹם אִלְאַחַד אִצֻּבְּח.
+    - ar: كان عندي اجتماع يوم الأحد.
+      heTranslit: כַּאן עִנְדִי אִגְ'תִמַאע יוֹם אִלְאַחַד.
+    - ar: ما في اجتماع يوم الأحد.
+      heTranslit: מַא פִי אִגְ'תִמַאע יוֹם אִלְאַחַד.
+    - ar: عنّا اجتماع يوم الخميس المسا.
+      heTranslit: עִנַּא אִגְ'תִמַאע יוֹם אִלְח'ַמִיס אִלְמַסַא.
+    answer: 0
+  - kind: tile_build
+    promptHe: יש לנו פרויקט חדש בצוות.
+    answer:
+      ar: عنّا مشروع جديد في الفريق.
+      heTranslit: עִנַּא מַשְרוּע ג'דִיד פִי אִלְפַרִיא.
+    distractors:
+    - مبارح
+    - ولّا
+    - شاي
+  - kind: say_he_to_ar
+    promptHe: אני רוצה ללכת הביתה אחרי הישיבה
+    target:
+      ar: بدّي أروّح بعد الاجتماع.
+      heTranslit: בִּדִּי אַרַוֵּח בַּעְד אִלְאִגְ'תִמַאע.
+  missionHe: בישיבה הבאה שלך, {אמור|אמרי} בלב {ar:كلّنا هون؟ يلّا نبلّش!} לפני שמתחילים.
+- id: u31.d2
+  covers: u31.l2
+  titleHe: הוראות בעבודה
+  minutes: 10
+  steps:
+  - kind: scene
+    titleHe: רנא מחלקת משימות
+    bodyHe: 'אחרי הישיבה רנא מחלקת משימות: מי כותב, מי מסיים, מי שולח. הוראות בעבודה קצרות, והן משתנות לפי מי שמקבל אותן.'
+    items:
+    - c.iktob
+    - c.khallis
+  - kind: predict
+    promptHe: '{ar:اكتب} פירושה "{כתוב|כתבי}". נשמע מוכר?'
+    optionsHe:
+    - כן, זה השורש כ-ת-ב, כמו בעברית
+    - זה צירוף מקרים
+    - זה בא מאנגלית
+    answer: 0
+    revealHe: 'כ-ת-ב בשתי השפות. {ar:اكتب} היא כְּתוֹב, ולאישה {ar:اكتبي}, כמו כִּתְבִי בעברית: גם הסוף לאישה הוא ִי.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.iktob
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.khallis
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: 'הוראות בעבודה: לגבר ולאישה'
+      bodyHe: 'בעבודה נותנים הרבה הוראות קצרות.
+
+        לגבר אומרים {ar:اكتب} ו{ar:خلّص}, ולאישה מוסיפים {b:-י}: {ar:اكتبي}, {ar:خلّصي}.
+
+        - {ar:اكتب التقرير} = כתוב את הדוח
+
+        - {ar:خلّصي الشغل} = סיימי את העבודה
+
+        עם {ar:لو سمحت} זה נשמע מנומס.'
+      examples:
+      - ar: اكتب التقرير، لو سمحت.
+        heTranslit: אֻכְּתֹבּ אִתַּאְרִיר, לַו סַמַחְתּ.
+      - ar: خلّصي الشغل، لو سمحتِ.
+        heTranslit: ח'ַלְּצִי אִשֻּׁע'וֹל, לַו סַמַחְתִּי.
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.khallast
+  - kind: insight
+    move: anchor
+    titleHe: חלאס
+    bodyHe: '{ar:خلّص} ו"חלאס" של העברית באות מאותו שורש: ח׳-ל-צ. {ar:خلّص} היא "{סיים|סיימי}", ו-{ar:خلّصت} היא "סיימתי". מה שנגמר, הוא חלאס.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.jahez
+  - kind: exercise
+    exercise:
+      kind: fill_gap
+      sentence:
+        ar: لسّا ما خلّصت التقرير.
+        heTranslit: לִסַּא מַא ח'ַלַּצְת אִתַּאְרִיר.
+      gapIndex: 2
+      options:
+      - أكلت
+      - خلّصت
+      - نمت
+      answer: 1
+      meaningHe: עוד לא סיימתי את הדוח.
+      explainHe: '{ar:خلّصت} פירושו "סיימתי", ועם {ar:لسّا ما} זה "עוד לא סיימתי".'
+  - kind: insight
+    move: anchor
+    titleHe: ג׳האז מוכן
+    bodyHe: '{ar:جاهز} ו"ג׳האז" של הסלנג העברי באות מאותו שורש, "להכין". ג׳האז הוא מכשיר, דבר שהוכן. {ar:جاهز} הוא מי או מה שמוכן: {ar:التقرير جاهز}.'
+    items:
+    - w.jahez
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.bisur3a
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.hadir
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.milaff
+  - kind: insight
+    move: culture
+    titleHe: '{ar:حاضر}: "נוכח"'
+    bodyHe: '{ar:حاضر} היא מילולית "נוכח", כמו בקריאת שמות. כשמבקשים ממך משהו בעבודה, {ar:حاضر} היא "בסדר, מיד". היא מנומסת יותר מ-{ar:ماشي}, ומתאימה גם כשהמנהלת מבקשת.'
+    items:
+    - c.hadir
+  - kind: exercise
+    exercise:
+      kind: listen_select
+      prompt:
+        ar: ابعتيلي الملفّ بسرعة، لو سمحتِ.
+        heTranslit: אִבְּעַתִילִי אִלְמִלַפּ בְּסֻרְעַה, לַו סַמַחְתִּי.
+      options:
+      - שלחי לי את הקובץ מהר, בבקשה.
+      - כתבי את הקובץ מהר, בבקשה.
+      - שלחי לי את הדוח מחר, בבקשה.
+      - הקובץ מוכן, תודה.
+      answer: 0
+  - kind: exercise
+    exercise:
+      kind: what_would_you_say
+      situationHe: רנא, המנהלת שלך, מבקשת {שתשלח|שתשלחי} לה את הקובץ. {אתה מסכים|את מסכימה}. מה {תענה|תעני}?
+      options:
+      - ar: حاضر، هلّق.
+        heTranslit: חַאצֵ'ר, הַלַּא.
+      - ar: لسّا ما خلّصت.
+        heTranslit: לִסַּא מַא ח'ַלַּצְת.
+      - ar: نعيما!
+        heTranslit: נַעִימַן!
+      - ar: مع السلامة!
+        heTranslit: מַע אִסַּלַאמֶה!
+      answer: 0
+      explainHe: '{ar:حاضر} היא הדרך הקצרה והמנומסת להסכים לבקשה בעבודה: "בסדר, מיד".'
+  - kind: exercise
+    exercise:
+      kind: say_he_to_ar
+      promptHe: בבוקר הייתה לי ישיבה
+      target:
+        ar: الصبح كان عندي اجتماع.
+        heTranslit: אִצֻּבְּח כַּאן עִנְדִי אִגְ'תִמַאע.
+  - kind: exercise
+    exercise:
+      kind: speak_respond
+      questionAudio:
+        ar: لو سمحت، ممكن تبعتلي الملفّ بسرعة؟ / لو سمحتِ، ممكن تبعتيلي الملفّ بسرعة؟
+        heTranslit: לַו סַמַחְתּ, מֻמְכִּן תִבְּעַתְלִי אִלְמִלַפּ בְּסֻרְעַה? / לַו סַמַחְתִּי, מֻמְכִּן תִבְּעַתִילִי אִלְמִלַפּ בְּסֻרְעַה?
+        byGender:
+          m:
+            ar: لو سمحت، ممكن تبعتلي الملفّ بسرعة؟
+            heTranslit: לַו סַמַחְתּ, מֻמְכִּן תִבְּעַתְלִי אִלְמִלַפּ בְּסֻרְעַה?
+          f:
+            ar: لو سمحتِ، ممكن تبعتيلي الملفّ بسرعة؟
+            heTranslit: לַו סַמַחְתִּי, מֻמְכִּן תִבְּעַתִילִי אִלְמִלַפּ בְּסֻרְעַה?
+      expected:
+      - ar: حاضر، هلّق.
+        heTranslit: חַאצֵ'ר, הַלַּא.
+      - ar: حاضر!
+        heTranslit: חַאצֵ'ר!
+      - ar: من عيوني!
+        heTranslit: מִן עְיוּנִי!
+      promptHe: 'מבקשים ממך לשלוח את הקובץ מהר. {הסכם|הסכימי} בקול: בסדר, עכשיו.'
+  check:
+  - kind: tile_build
+    promptHe: כן, הדוח מוכן. סיימתי אתמול.
+    answer:
+      ar: آه، التقرير جاهز. خلّصت مبارح.
+      heTranslit: אַהּ, אִתַּאְרִיר ג'ַאהֵז. ח'ַלַּצְת מְבַּארֵח.
+    distractors:
+    - بكرا
+    - قهوة
+    - ولّا
+  - kind: tile_build
+    promptHe: כתוב את הדוח מהר, בבקשה (מדברים עם כרים)
+    answer:
+      ar: اكتب التقرير بسرعة، لو سمحت.
+      heTranslit: אֻכְּתֹבּ אִתַּאְרִיר בְּסֻרְעַה, לַו סַמַחְתּ.
+    distractors:
+    - مبارح
+    - جاهز
+    - ولّا
+  - kind: type_ar
+    promptHe: סיימתי
+    answers:
+    - خلّصت
+  - kind: say_he_to_ar
+    promptHe: סיימי את הדוח, בבקשה (מדברים עם עמיתה לעבודה)
+    target:
+      ar: خلّصي التقرير، لو سمحتِ.
+      heTranslit: ח'ַלְּצִי אִתַּאְרִיר, לַו סַמַחְתִּי.
+  missionHe: מחר בעבודה, על הבקשה הראשונה {שתקבל|שתקבלי}, {ענה|עני} בלב {ar:حاضر}.
+- id: u31.d3
+  covers: u31.l3
+  titleHe: משוב ותיקונים
+  minutes: 10
+  steps:
+  - kind: scene
+    titleHe: כרים קרא את הדוח
+    bodyHe: כרים קרא את הדוח שכתבת. יש לו מחמאות, ויש לו הערות. בערבית, כמו בכל מקום, יש סדר נכון להגיד אותן.
+    items:
+    - w.mulahazat
+    - c.bidha_ta3deel
+  - kind: predict
+    promptHe: '{ar:بدّها تعديل} נאמרת על עמוד שצריך לתקן. מה לדעתך פירושה המילולי?'
+    optionsHe:
+    - '"היא רוצה תיקון"'
+    - '"היא שבורה"'
+    - '"{תתקן|תתקני} אותה"'
+    answer: 0
+    revealHe: מילולית "היא רוצה תיקון". {ar:بدّها} היא {ar:بدّ} {שאתה מכיר|שאת מכירה} מ-{ar:بدّي}, עם הסיומת "שלה". בערבית גם דבר יכול "לרצות", במובן "לדרוש", כמו "הדוח דורש תיקון".
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: 'משוב: מילים טובות'
+      bodyHe: 'על עבודה טובה אומרים מילים שכבר למדנו:
+
+        - {ar:منيح كتير} = טוב מאוד
+
+        - {ar:ممتاز} = מצוין
+
+        - {ar:برافو عليك} = כל הכבוד לך, ולאישה {ar:برافو عليكِ}
+
+        ולמי שעבד קשה: {ar:يعطيك العافية}.'
+      examples:
+      - ar: ممتاز! برافو عليك.
+        heTranslit: מֻמְתַאז! בְּרַאפוֹ עַלֵיכּ.
+  - kind: exercise
+    exercise:
+      kind: listen_select
+      prompt:
+        ar: التقرير ممتاز!
+        heTranslit: אִתַּאְרִיר מֻמְתַאז!
+      options:
+      - הדוח מצוין!
+      - הדוח לא בסדר!
+      - הדוח עוד לא מוכן!
+      - הדוח ארוך מדי!
+      answer: 0
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.mulahazat
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.bidha_ta3deel
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.safha
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: הערה בנימוס
+      bodyHe: 'קודם אומרים משהו טוב, ורק אחר כך את ההערה:
+
+        {ar:التقرير منيح كتير، بس عندي ملاحظات.}
+
+        {ar:بدّها تعديل} פירושו "צריך לתקן אותה", מילולית "היא רוצה תיקון".
+
+        {ar:أوّل صفحة بدّها تعديل} = העמוד הראשון צריך תיקון.'
+      examples:
+      - ar: التقرير منيح كتير، بس عندي ملاحظات.
+        heTranslit: אִתַּאְרִיר מְנִיח כְּתִיר, בַּס עִנְדִי מֻלַאחַטַ'את.
+  - kind: exercise
+    exercise:
+      kind: listen_select
+      prompt:
+        ar: التقرير منيح كتير، بس عندي ملاحظات.
+        heTranslit: אִתַּאְרִיר מְנִיח כְּתִיר, בַּס עִנְדִי מֻלַאחַטַ'את.
+      options:
+      - הדוח טוב מאוד, אבל יש לי הערות.
+      - הדוח לא טוב, ואין לי הערות.
+      - הדוח מוכן, ואין צורך לתקן.
+      - עוד לא כתבתי את הדוח.
+      answer: 0
+  - kind: insight
+    move: contrast
+    titleHe: מה שלא {ar:زابط}
+    bodyHe: '{ar:زبّط} ו-{ar:مش زابط} באות מאותו שורש של {ar:ما زبط ولا إشي}, "שום דבר לא הסתדר". {ar:زبّط} היא "{תסדר|תסדרי}": לגרום לדבר להסתדר. מה שלא {ar:زابط} הוא מה שעוד לא הסתדר.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.zabbit
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.mish_zaabet
+  - kind: exercise
+    exercise:
+      kind: say_he_to_ar
+      promptHe: אני כתבתי אימייל
+      target:
+        ar: أنا كتبت إيميل
+        heTranslit: אַנַא כַּתַבְּת אִימֵיל
+  - kind: exercise
+    exercise:
+      kind: dialogue
+      lines:
+      - speaker: karim
+        text:
+          ar: مرحبا! شفت التقرير؟ / مرحبا! شفتي التقرير؟
+          heTranslit: מַרְחַבַּא! שֻפְת אִתַּאְרִיר? / מַרְחַבַּא! שֻפְתִי אִתַּאְרִיר?
+          byGender:
+            m:
+              ar: مرحبا! شفت التقرير؟
+              heTranslit: מַרְחַבַּא! שֻפְת אִתַּאְרִיר?
+            f:
+              ar: مرحبا! شفتي التقرير؟
+              heTranslit: מַרְחַבַּא! שֻפְתִי אִתַּאְרִיר?
+      - speaker: user
+        text:
+          ar: آه، شفت التقرير. منيح كتير!
+          heTranslit: אַהּ, שֻפְת אִתַּאְרִיר. מְנִיח כְּתִיר!
+        userTask: speak
+        hintHe: אמרו שראיתם את הדוח, ושהוא טוב מאוד
+      - speaker: karim
+        text:
+          ar: يسلمو! بس شو رأيك بصراحة؟ في ملاحظات؟ / يسلمو! بس شو رأيكِ بصراحة؟ في ملاحظات؟
+          heTranslit: יִסְלַמוּ! בַּס שוּ רַאְיַכּ בְּצַרַאחַה? פִי מֻלַאחַטַ'את? / יִסְלַמוּ! בַּס שוּ רַאְיִכּ בְּצַרַאחַה? פִי מֻלַאחַטַ'את?
+          byGender:
+            m:
+              ar: يسلمو! بس شو رأيك بصراحة؟ في ملاحظات؟
+              heTranslit: יִסְלַמוּ! בַּס שוּ רַאְיַכּ בְּצַרַאחַה? פִי מֻלַאחַטַ'את?
+            f:
+              ar: يسلمو! بس شو رأيكِ بصراحة؟ في ملاحظات؟
+              heTranslit: יִסְלַמוּ! בַּס שוּ רַאְיִכּ בְּצַרַאחַה? פִי מֻלַאחַטַ'את?
+      - speaker: user
+        text:
+          ar: بصراحة، أوّل صفحة بدّها تعديل.
+          heTranslit: בְּצַרַאחַה, אַוַּל צַפְחַה בִּדְּהַא תַעְדִיל.
+        userTask: tile_build
+        distractors:
+        - جاهز
+        - مبارح
+        - ممتاز
+        hintHe: 'ענו לו בכנות: העמוד הראשון צריך תיקון'
+      - speaker: karim
+        text:
+          ar: ليش؟ شو مش زابط؟
+          heTranslit: לֵיש? שוּ מִש זַאבֵּט?
+      - speaker: user
+        text:
+          ar: الصفحة طويلة كتير.
+          heTranslit: אִצַּפְחַה טַוִילֶה כְּתִיר.
+        userTask: select
+        options:
+        - ar: الصفحة طويلة كتير.
+          heTranslit: אִצַּפְחַה טַוִילֶה כְּתִיר.
+        - ar: التقرير ممتاز.
+          heTranslit: אִתַּאְרִיר מֻמְתַאז.
+        - ar: ما في ملاحظات.
+          heTranslit: מַא פִי מֻלַאחַטַ'את.
+        answer: 0
+        hintHe: הסבירו לכרים שהעמוד ארוך מדי
+      - speaker: karim
+        text:
+          ar: تمام، بزبّط الصفحة هلّق.
+          heTranslit: תַמַאם, בְּזַבֵּט אִצַּפְחַה הַלַּא.
+      - speaker: user
+        text:
+          ar: يعطيك العافية يا كريم!
+          heTranslit: יַעְטִיכּ אִלְעַאפְיֶה יַא כַּרִים!
+        userTask: speak
+        hintHe: אמרו לכרים יישר כוח על העבודה
+  check:
+  - kind: tile_build
+    promptHe: העמוד הראשון צריך תיקון.
+    answer:
+      ar: أوّل صفحة بدّها تعديل.
+      heTranslit: אַוַּל צַפְחַה בִּדְּהַא תַעְדִיל.
+    distractors:
+    - جاهز
+    - مبارح
+    - ولّا
+  - kind: listen_type
+    audio: c.bidha_ta3deel
+    answers:
+    - بدّها تعديل
+  - kind: say_he_to_ar
+    promptHe: מצוין! כל הכבוד לך (מדברים עם כרים)
+    target:
+      ar: ممتاز! برافو عليك.
+      heTranslit: מֻמְתַאז! בְּרַאפוֹ עַלֵיכּ.
+  - kind: say_he_to_ar
+    promptHe: יש לי הערות על הדוח
+    target:
+      ar: عندي ملاحظات على التقرير.
+      heTranslit: עִנְדִי מֻלַאחַטַ'את עַלַא אִתַּאְרִיר.
+  missionHe: בפעם הבאה {שאתה נותן|שאת נותנת} הערה, {התחל|התחילי} בדבר טוב, כמו {ar:التقرير منيح كتير، بس عندي ملاحظات.}
+- id: u31.d4
+  covers: u31.l4
+  titleHe: מועד ההגשה
+  minutes: 11
+  steps:
+  - kind: scene
+    titleHe: הדדליין מתקרב
+    bodyHe: הדוח צריך להיות מוכן עד יום חמישי, והצוות קצת מאחר. צריך להגיד את זה לרנא, ואולי לבקש דחייה.
+    items:
+    - c.maw3ed_eltasleem
+    - w.la7add
+  - kind: predict
+    promptHe: '{ar:موعد} היא חלק מ"מועד ההגשה". איזו מילה עברית היא מזכירה?'
+    optionsHe:
+    - '"מועד"'
+    - '"מעט"'
+    - '"מוטב"'
+    answer: 0
+    revealHe: 'בדיוק: {ar:موعد} היא "מועד", מהשורש ו-ע-ד. ו-{ar:التسليم}, ההגשה, באה מהשורש ס-ל-ם, אותו שורש של {ar:سلام}.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: g.bidd_need
+  - kind: exercise
+    exercise:
+      kind: grammar_tip
+  - kind: insight
+    move: trap
+    titleHe: דבר שצריך
+    bodyHe: 'על דבר אומרים "צריך" לפי המין שלו: {ar:التقرير بدّو وقت}, אבל {ar:الصفحة بدّها تعديل}. {ar:بدّ} נשארת, ורק הסיומת משתנה: וֹ לזכר, הַא לנקבה, כמו "שלו" ו"שלה".'
+  - kind: exercise
+    exercise:
+      kind: fill_gap
+      sentence:
+        ar: التقرير بدّو وقت.
+        heTranslit: אִתַּאְרִיר בִּדּוֹ וַאְת.
+      gapIndex: 1
+      options:
+      - بدّها
+      - بدّو
+      - بدّي
+      answer: 1
+      meaningHe: הדוח צריך זמן.
+      explainHe: '{ar:تقرير} הוא זכר, ולכן אומרים {ar:بدّو}. על עמוד ({ar:صفحة}) אומרים {ar:بدّها}.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.maw3ed_eltasleem
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.la7add
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: f.laazem_nsallim_X
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: מועד ההגשה
+      bodyHe: '{ar:موعد التسليم} = מועד ההגשה. בעבודה מעורבת שומעים גם {b:דדליין}.
+
+        {ar:لحدّ} = עד: {ar:لحدّ يوم الخميس} = עד יום חמישי.
+
+        {ar:لازم نسلّم} = אנחנו צריכים להגיש.'
+      examples:
+      - ar: لازم نسلّم التقرير لحدّ يوم الخميس.
+        heTranslit: לַאזִם נְסַלֵּם אִתַּאְרִיר לַחַדּ יוֹם אִלְח'ַמִיס.
+  - kind: exercise
+    exercise:
+      kind: listen_select
+      prompt:
+        ar: موعد التسليم يوم الخميس.
+        heTranslit: מַוְעֵד אִתַּסְלִים יוֹם אִלְח'ַמִיס.
+      options:
+      - מועד ההגשה ביום חמישי.
+      - הישיבה ביום חמישי.
+      - ההגשה הייתה ביום חמישי.
+      - ביום חמישי אין עבודה.
+      answer: 0
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.mit2akhkhreen
+  - kind: insight
+    move: anchor
+    titleHe: א-ח-ר, כמו איחור
+    bodyHe: '{ar:متأخّرين} ו"איחור" באות מאותו שורש: א-ח-ר. זה גם השורש של {ar:تأخيرة} מהפתגם {ar:كل تأخيرة فيها خيرة}: כל איחור, כל עיכוב.'
+    items:
+    - c.mit2akhkhreen
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: f.mumkin_n2ajjil_X
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.3al_waat
+  - kind: exercise
+    exercise:
+      kind: match_pairs
+      pairs:
+      - ar:
+          ar: موعد التسليم
+          heTranslit: מַוְעֵד אִתַּסְלִים
+        he: מועד ההגשה
+      - ar:
+          ar: لحدّ
+          heTranslit: לַחַדּ
+        he: עד
+      - ar:
+          ar: متأخّرين
+          heTranslit: מִתְאַחְּ'רִין
+        he: מאחרים
+      - ar:
+          ar: ع الوقت
+          heTranslit: עַ לְוַאְת
+        he: בזמן
+      - ar:
+          ar: بسرعة
+          heTranslit: בְּסֻרְעַה
+        he: מהר
+  - kind: exercise
+    exercise:
+      kind: say_he_to_ar
+      promptHe: היום {אני צריך|אני צריכה} לעבוד
+      target:
+        ar: اليوم لازم أشتغل.
+        heTranslit: אִלְיוֹם לַאזִם אַשְׁתְעֵ'ל.
+  - kind: exercise
+    exercise:
+      kind: speak_respond
+      questionAudio:
+        ar: إيمتى موعد التسليم؟
+        heTranslit: אֵימְתַא מַוְעֵד אִתַּסְלִים?
+      expected:
+      - ar: لحدّ يوم الخميس.
+        heTranslit: לַחַדּ יוֹם אִלְח'ַמִיס.
+      - ar: يوم الخميس.
+        heTranslit: יוֹם אִלְח'ַמִיס.
+      - ar: موعد التسليم يوم الخميس.
+        heTranslit: מַוְעֵד אִתַּסְלִים יוֹם אִלְח'ַמִיס.
+      promptHe: 'שואלים אותך מתי מועד ההגשה. {ענה|עני} בקול: עד יום חמישי.'
+  check:
+  - kind: tile_build
+    promptHe: אנחנו קצת מאחרים. אפשר לדחות את ההגשה?
+    answer:
+      ar: إحنا متأخّرين شوي. ممكن نأجّل التسليم؟
+      heTranslit: אִחְנַא מִתְאַחְּ'רִין שְוַיּ. מֻמְכִּן נְאַגֵּ'ל אִתַּסְלִים?
+    distractors:
+    - مبارح
+    - جاهز
+    - ولّا
+  - kind: type_ar
+    promptHe: עד יום חמישי
+    answers:
+    - لحدّ يوم الخميس
+    - لحدّ الخميس
+    answersTranslit:
+    - לַחַדּ יוֹם אִלְח'ַמִיס
+    - לַחַדּ אִלְח'ַמִיס
+  - kind: say_he_to_ar
+    promptHe: אנחנו צריכים להגיש את הדוח עד יום חמישי
+    target:
+      ar: لازم نسلّم التقرير لحدّ يوم الخميس.
+      heTranslit: לַאזִם נְסַלֵּם אִתַּאְרִיר לַחַדּ יוֹם אִלְח'ַמִיס.
+  - kind: say_he_to_ar
+    promptHe: אנחנו צריכים להגיש בזמן
+    target:
+      ar: لازم نسلّم ع الوقت.
+      heTranslit: לַאזִם נְסַלֵּם עַ לְוַאְת.
+  missionHe: השבוע, כש{אתה מגיש|את מגישה} משהו, {אמור|אמרי} בלב {ar:لازم نسلّم ع الوقت}.
+- id: u31.d5
+  covers: u31.l5
+  titleHe: שלחתי, הגיע אליך
+  minutes: 9
+  steps:
+  - kind: scene
+    titleHe: המייל שלא נענה
+    bodyHe: שלחת לכרים את הדוח לפני שעה, והוא לא ענה. בעברית {היית שואל|היית שואלת} "קיבלת?". בערבית שואלים מהכיוון השני.
+    items:
+    - c.ba3attlak
+    - c.wasalak
+  - kind: predict
+    promptHe: איך לדעתך שואלים בערבית "קיבלת את המייל?"
+    optionsHe:
+    - '"הגיע אליך המייל?"'
+    - '"לקחת את המייל?"'
+    - '"ראית את המייל?"'
+    answer: 0
+    revealHe: '{ar:وصلك الإيميل؟}: "הגיע אליך המייל?". בעברית {אתה המקבל|את המקבלת}, ובערבית המייל הוא זה שמגיע. עונים {ar:آه، وصلني}: כן, הגיע אליי.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.ba3attlak
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.wasalak
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.wasalni
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: 'קיבלת? בערבית: הגיע אליך?'
+      bodyHe: 'בעברית שואלים "קיבלת את המייל?".
+
+        בערבית שואלים אם הוא הגיע אליך: {ar:وصلك الإيميل؟}, ולאישה {ar:وصلكِ الإيميل؟}
+
+        עונים {ar:آه، وصلني} = כן, קיבלתי.
+
+        מי ששלח אומר {ar:بعتّلك إيميل} = שלחתי לך מייל.'
+      examples:
+      - ar: وصلك الإيميل؟ آه، وصلني.
+        heTranslit: וִצְלַכּ אִלְאִימֵיל? אַהּ, וִצִלְנִי.
+  - kind: insight
+    move: trap
+    titleHe: קיבלתי = הגיע אליי
+    bodyHe: 'דובר עברית רוצה לענות "קיבלתי" ומחפש פועל של קבלה. בערבית ממשיכים באותה דרך של השאלה: {ar:وصلني}, "הגיע אליי". אותה מילה, רק עם "אליי" בסוף.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.bshoofo
+  - kind: insight
+    move: why
+    titleHe: '"אסתכל עליו"'
+    bodyHe: '{ar:بشوفو} היא "אסתכל עליו". הוֹ בסוף היא "אותו", אותה סיומת של "שלו" ב-{ar:بدّو}. כך מצמידים "אותו" לפועל: {ar:بشوفو هلّق}, "אסתכל עליו עכשיו".'
+    items:
+    - c.bshoofo
+  - kind: exercise
+    exercise:
+      kind: listen_select
+      prompt:
+        ar: آه، وصلني. بشوفو هلّق.
+        heTranslit: אַהּ, וִצִלְנִי. בְּשׁוּפוֹ הַלַּא.
+      options:
+      - כן, קיבלתי. אסתכל עליו עכשיו.
+      - לא, עוד לא קיבלתי.
+      - כן, שלחתי לך. תסתכל עכשיו.
+      - קיבלתי, אבל אסתכל מחר.
+      answer: 0
+  - kind: exercise
+    exercise:
+      kind: say_he_to_ar
+      promptHe: מחר אני אלך לעבודה
+      target:
+        ar: بكرا رح أروح على الشغل.
+        heTranslit: בֻּכְּרַא רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
+  - kind: exercise
+    exercise:
+      kind: dialogue
+      lines:
+      - speaker: rana
+        text:
+          ar: صباح الخير! كلّنا هون؟ يلّا نبلّش.
+          heTranslit: צַבַּאח אִלְח'ֵיר! כֻּלְּנַא הוֹן? יַלַּא נְבַּלֵּש.
+      - speaker: user
+        text:
+          ar: صباح النور! آه، يلّا.
+          heTranslit: צַבַּאח אִנּוּר! אַהּ, יַלַּא.
+        userTask: speak
+        hintHe: ענו לרנא "בוקר אור", ואמרו שאפשר להתחיל
+      - speaker: rana
+        text:
+          ar: بعتّلك إيميل مبارح. وصلك؟ / بعتّلِك إيميل مبارح. وصلكِ؟
+          heTranslit: בַּעַתְּלַכּ אִימֵיל מְבַּארֵח. וִצְלַכּ? / בַּעַתְּלִכּ אִימֵיל מְבַּארֵח. וִצְלִכּ?
+          byGender:
+            m:
+              ar: بعتّلك إيميل مبارح. وصلك؟
+              heTranslit: בַּעַתְּלַכּ אִימֵיל מְבַּארֵח. וִצְלַכּ?
+            f:
+              ar: بعتّلِك إيميل مبارح. وصلكِ؟
+              heTranslit: בַּעַתְּלִכּ אִימֵיל מְבַּארֵח. וִצְלִכּ?
+      - speaker: user
+        text:
+          ar: آه، وصلني. شكرا.
+          heTranslit: אַהּ, וִצִלְנִי. שֻכְּרַן.
+        userTask: select
+        options:
+        - ar: آه، وصلني. شكرا.
+          heTranslit: אַהּ, וִצִלְנִי. שֻכְּרַן.
+        - ar: بعتّلك إيميل.
+          heTranslit: בַּעַתְּלַכּ אִימֵיל.
+        - ar: ممتاز! برافو عليكِ.
+          heTranslit: מֻמְתַאז! בְּרַאפוֹ עַלֵיכִּ.
+        answer: 0
+        hintHe: אמרו שכן, קיבלתם את המייל, והודו לה
+      - speaker: rana
+        text:
+          ar: تمام. التقرير جاهز؟ موعد التسليم بكرا.
+          heTranslit: תַמַאם. אִתַּאְרִיר ג'ַאהֵז? מַוְעֵד אִתַּסְלִים בֻּכְּרַא.
+      - speaker: user
+        text:
+          ar: بعتذر، إحنا متأخّرين شوي. ممكن نأجّل لحدّ يوم الخميس؟
+          heTranslit: בַּעְתַזֵר, אִחְנַא מִתְאַחְּ'רִין שְוַיּ. מֻמְכִּן נְאַגֵּ'ל לַחַדּ יוֹם אִלְח'ַמִיס?
+        userTask: tile_build
+        distractors:
+        - مبارح
+        - جاهز
+        - ممتاز
+        hintHe: התנצלו, אמרו שאתם קצת מאחרים, ושאלו אם אפשר לדחות עד יום חמישי
+      - speaker: rana
+        text:
+          ar: ماشي، لحدّ يوم الخميس. بس لازم نسلّم ع الوقت!
+          heTranslit: מַאשִי, לַחַדּ יוֹם אִלְח'ַמִיס. בַּס לַאזִם נְסַלֵּם עַ לְוַאְת!
+      - speaker: user
+        text:
+          ar: أكيد! بوعدكِ.
+          heTranslit: אַכִּיד! בּוּעְדִכּ.
+        userTask: speak
+        hintHe: אמרו לה "בטח!", והבטיחו לה שתגישו בזמן (מדברים עם אישה)
+      - speaker: rana
+        text:
+          ar: يعطيك العافية! / يعطيكِ العافية!
+          heTranslit: יַעְטִיכּ אִלְעַאפְיֶה! / יַעְטִיכִּ אִלְעַאפְיֶה!
+          byGender:
+            m:
+              ar: يعطيك العافية!
+              heTranslit: יַעְטִיכּ אִלְעַאפְיֶה!
+            f:
+              ar: يعطيكِ العافية!
+              heTranslit: יַעְטִיכִּ אִלְעַאפְיֶה!
+      - speaker: user
+        text:
+          ar: الله يعافيكِ!
+          heTranslit: אַלְלַה יְעַאפִיכִּ!
+        userTask: speak
+        hintHe: ענו לה בתשובה הקבועה (מדברים עם אישה)
+  - kind: exercise
+    exercise:
+      kind: speak_respond
+      questionAudio:
+        ar: وصلك الملفّ؟ / وصلكِ الملفّ؟
+        heTranslit: וִצְלַכּ אִלְמִלַפּ? / וִצְלִכּ אִלְמִלַפּ?
+        byGender:
+          m:
+            ar: وصلك الملفّ؟
+            heTranslit: וִצְלַכּ אִלְמִלַפּ?
+          f:
+            ar: وصلكِ الملفّ؟
+            heTranslit: וִצְלִכּ אִלְמִלַפּ?
+      expected:
+      - ar: آه، وصلني. بشوفو هلّق.
+        heTranslit: אַהּ, וִצִלְנִי. בְּשׁוּפוֹ הַלַּא.
+      - ar: آه، وصلني.
+        heTranslit: אַהּ, וִצִלְנִי.
+      - ar: آه، وصلني. شكرا.
+        heTranslit: אַהּ, וִצִלְנִי. שֻכְּרַן.
+      promptHe: 'שואלים אם קיבלת את הקובץ. {ענה|עני} בקול: כן, קיבלתי, ואסתכל עליו עכשיו.'
+  check:
+  - kind: tile_build
+    promptHe: שלחתי לך את הדוח. קיבלת? (מדברים עם כרים)
+    answer:
+      ar: بعتّلك التقرير. وصلك؟
+      heTranslit: בַּעַתְּלַכּ אִתַּאְרִיר. וִצְלַכּ?
+    distractors:
+    - جاهز
+    - ولّا
+    - صفحة
+  - kind: listen_type
+    audio: c.wasalni
+    answers:
+    - وصلني
+  - kind: say_he_to_ar
+    promptHe: אפשר לדחות את הישיבה למחר?
+    target:
+      ar: ممكن نأجّل الاجتماع لبكرا؟
+      heTranslit: מֻמְכִּן נְאַגֵּ'ל אִלְאִגְ'תִמַאע לַבֻּכְּרַא?
+  - kind: say_he_to_ar
+    promptHe: כן, קיבלתי. אסתכל עליו עכשיו
+    target:
+      ar: آه، وصلني. بشوفو هلّق.
+      heTranslit: אַהּ, וִצִלְנִי. בְּשׁוּפוֹ הַלַּא.
+  missionHe: בפעם הבאה {שאתה שולח|שאת שולחת} משהו חשוב, {שאל|שאלי} בלב {ar:وصلك؟}

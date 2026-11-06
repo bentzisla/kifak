@@ -147,6 +147,19 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
   });
 
   describe('writeSession: a lesson', () => {
+    it('completes: false (a deep chapter not passed, ADR 0026 §4) grades and earns XP but completes no step', async () => {
+      const now = at(5, 8);
+      const result = summary({ newItemsLearned: ['w.a'], grades: [['w.a', 'good']], accuracy: 0.5 });
+      const { event, nextIndex } = await play(lesson('u01.l1'), result, now, repo, steps, { completes: false });
+      expect(nextIndex).toBe(0);
+      expect(event).toMatchObject({ sessionKind: 'lesson', stepId: 'lesson:u01.l1', completedStep: false, newItems: ['w.a'] });
+      expect(event.xp).toBeGreaterThan(0);
+      expect([...(await repo.getCompletedSteps())]).toEqual([]);
+      expect(Object.keys(await repo.getCards())).toEqual(['w.a']);
+      // Passing it later completes the step as usual.
+      expect((await play(lesson('u01.l1'), summary({ accuracy: 0.9 }), at(5, 9))).nextIndex).toBe(1);
+    });
+
     it('completes the next step: event, completed step, xp, streak, lesson progress, cards and the legacy path row, together', async () => {
       const now = at(5, 8);
       // `xp` is the v1 number finishSession still reports; the XP written is XP v2: 10 + 2 first-try-correct production exercises.

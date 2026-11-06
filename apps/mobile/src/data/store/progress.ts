@@ -49,6 +49,8 @@ export type RecordLessonInput = {
   stepIndex: number;
   result: SessionSummary;
   now: Date;
+  /** `false`: a deep-lesson chapter that was not passed grades and earns XP but completes no step (ADR 0026 §4). */
+  completes?: boolean;
 };
 
 /** Path, streak, XP and lesson progress: what the learner has done and the numbers derived from it. */
@@ -177,7 +179,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     }
   },
 
-  async recordLessonResult({ lessonId, result, now }) {
+  async recordLessonResult({ lessonId, result, now, completes }) {
     const r = getRepo();
     const day = today(now);
     const streak = recordActivity(get().streak, day);
@@ -192,6 +194,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       steps,
       includeSection0: get().prefs.includeSection0,
       challengeMode: get().prefs.challenge,
+      ...(completes === false ? { completes } : {}),
     });
     // Saved: from here on nothing rejects (see `afterSaved`).
     const outcome = outcomeOf(written, get());

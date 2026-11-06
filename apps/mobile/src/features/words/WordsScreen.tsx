@@ -1,20 +1,21 @@
 import { lessonOrder } from '@app/content-schema';
-import { completedPathLessonIds, hardItems } from '@app/core';
+import { PRACTICE_MAX_ITEMS, completedPathLessonIds, hardItems, retrievability } from '@app/core';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, Pressable, ScrollView, View } from 'react-native';
 
 import { course, getUnit, lexicon, useAppStore } from '@/data';
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Card, Screen, SegmentedControl, fonts, useTheme } from '@/ui';
-import { Divider, SwitchRow } from '@/features/profile/parts';
+import { AppText, Button, Card, Icon, Screen, mk, useTheme } from '@/ui';
+import { minutesFor } from '@/features/practice/PracticeParts';
 
 import { filterWords } from './filter';
 import { groupWords, unitNumber, type GroupMode } from './group';
 import { filterHardEntries, hardEntries, type HardEntry } from './hard';
 import { buildWordRows, type WordRow } from './learned';
 import { PairRowCard, WordRowCard } from './WordRowCard';
-import { BackLink, CountChip, SearchField } from './WordsHeader';
+import { ALPHABET, LettersPanel, useLettersKnown } from './LettersPanel';
+import { CountChip, SearchField, Segmented } from './WordsHeader';
 
 type ListItem = { kind: 'header'; key: string; title: string } | { kind: 'row'; key: string; row: WordRow } | { kind: 'hard'; key: string; entry: HardEntry };
 
@@ -35,7 +36,6 @@ function unitHeading(unitId: string | undefined): string {
  * (docs/screens/words.md). The top (back, title, count, search) stays put while the list scrolls.
  */
 export function WordsScreen() {
-  const router = useRouter();
   const { theme } = useTheme();
   const gender = useAppStore((s) => s.prefs.addressGender);
   const steps = useAppStore((s) => s.steps);
@@ -43,11 +43,15 @@ export function WordsScreen() {
   const lessonProgress = useAppStore((s) => s.lessonProgress);
   const cards = useAppStore((s) => s.cards);
   const confusionPairs = useAppStore((s) => s.confusionPairs);
-  const [arabicFirst, setArabicFirst] = useState(false);
+  // Arabic first by default since the 2026-11 redesign (the mockups' list); the chip turns it back.
+  const [arabicFirst, setArabicFirst] = useState(true);
   const [selfTest, setSelfTest] = useState(false);
   const [group, setGroup] = useState<GroupMode>('unit');
   const [view, setView] = useState<WordsView>('all');
   const [query, setQuery] = useState('');
+  // The mockup's "מילים | אותיות" (ADR 0025 §5: the letters panel is always there, also for one who already reads).
+  const [tab, setTab] = useState<'words' | 'letters'>('words');
+  const lettersKnown = useLettersKnown();
   const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set());
   const { play, enabled } = useArabicAudio();
 
@@ -84,6 +88,15 @@ export function WordsScreen() {
     }
     return out;
   }, [rows, query, group, arabicFirst, view, hard]);
+
+  // Signal bars per word from its card's retrievability now (the mockups' list).
+  const strengthOf = useCallback(
+    (id: string) => {
+      const card = cards[id];
+      return card ? Math.max(1, Math.min(4, Math.ceil(retrievability(card, new Date()) * 4))) : undefined;
+    },
+    [cards],
+  );
 
   const stickyIndices = useMemo(() => items.flatMap((it, i) => (it.kind === 'header' ? [i] : [])), [items]);
 
@@ -130,77 +143,54 @@ export function WordsScreen() {
 
   const empty = rows.length === 0;
 
-  // Each control says what it does (Ben's report 2026-10-21: the chip row "is not clear"): which words, their order, then
-  // the two display switches. One compact card; the order row hides under "קשות לך", which is not grouped.
-  const filterRow = (title: string, control: React.ReactNode) => (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s4, minHeight: 52 }}>
-      <AppText variant="heSmall" color="textSecondary" style={{ width: 52, fontFamily: fonts.fontUi[600] }}>
-        {title}
-      </AppText>
-      <View style={{ flex: 1 }}>{control}</View>
-    </View>
-  );
+  // One row of chips, as in the mockups' Words tab (docs/plans/2026-11-redesign.md, screens 8-9): which words, their order,
+  // and the two display toggles. Each chip says what it does (Ben's report 2026-10-21); the order chips hide under
+  // "קשות לך", which is not grouped. The toggles are switches to screen readers.
   const controls = (
-    <View style={{ paddingBottom: theme.space.s3 }}>
-      <Card variant="flat" style={{ gap: 2 }} testID="words-filters">
-        {filterRow(
-          'מילים',
-          <SegmentedControl<WordsView>
-            label="אילו מילים"
-            value={view}
-            onChange={setView}
-            options={[
-              { value: 'all', label: 'כל המילים', testID: 'words-view-all' },
-              { value: 'hard', label: 'קשות לך', testID: 'words-view-hard' },
-            ]}
-          />,
-        )}
-        {view === 'all'
-          ? filterRow(
-              'סדר',
-              <SegmentedControl<GroupMode>
-                label="סדר הרשימה"
-                value={group}
-                onChange={setGroup}
-                options={[
-                  { value: 'unit', label: 'לפי יחידה', testID: 'words-group-unit' },
-                  { value: 'abc', label: 'א-ב', testID: 'words-group-abc' },
-                ]}
-              />,
-            )
-          : null}
-        <Divider />
-        <SwitchRow
-          title="תרגול עצמי"
-          note={selfTest ? 'התרגום מוסתר. לחיצה על מילה מגלה אותו' : 'הסתרת התרגום, כדי לנסות להיזכר'}
-          value={selfTest}
-          onChange={onSelfTest}
-          testID="words-selftest"
-        />
-        <Divider />
-        <SwitchRow
-          title="ערבית למעלה"
-          note={arabicFirst ? 'הערבית בשורה הראשונה' : 'העברית בשורה הראשונה'}
-          value={arabicFirst}
-          onChange={setArabicFirst}
-          testID="words-direction"
-        />
-      </Card>
-    </View>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: theme.space.s3 }} contentContainerStyle={{ gap: theme.space.s2, paddingVertical: 2 }} testID="words-filters">
+      <Chip label="הכול" on={view === 'all'} onPress={() => setView('all')} testID="words-view-all" />
+      <Chip label="כדאי לחזק" on={view === 'hard'} onPress={() => setView('hard')} testID="words-view-hard" />
+      {view === 'all' ? (
+        <>
+          <ChipGap />
+          <Chip label="לפי יחידה" on={group === 'unit'} onPress={() => setGroup('unit')} testID="words-group-unit" />
+          <Chip label="א-ב" on={group === 'abc'} onPress={() => setGroup('abc')} testID="words-group-abc" />
+        </>
+      ) : null}
+      <ChipGap />
+      <Chip label="תרגול עצמי" toggle on={selfTest} onPress={() => onSelfTest(!selfTest)} testID="words-selftest" />
+      <Chip label="ערבית למעלה" toggle on={arabicFirst} onPress={() => setArabicFirst(!arabicFirst)} testID="words-direction" />
+    </ScrollView>
   );
+  const selfTestNote = selfTest ? (
+    <AppText variant="heSmall" color="textSecondary" style={{ marginBottom: theme.space.s2 }}>
+      התרגום מוסתר. לחיצה על מילה מגלה אותו.
+    </AppText>
+  ) : null;
 
   return (
     <Screen>
       <View style={{ gap: theme.space.s3, paddingTop: theme.space.s4, paddingBottom: theme.space.s3 }}>
-        <BackLink onPress={() => router.back()} />
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: theme.space.s3 }}>
-          <AppText variant="heH1" accessibilityRole="header">המילים שלמדת</AppText>
-          {empty ? null : <CountChip count={rows.length} />}
+        <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: theme.space.s3 }}>
+          <AppText variant="heDisplay" accessibilityRole="header" style={{ fontFamily: 'Heebo_900Black', fontSize: mk(28), lineHeight: mk(36), letterSpacing: -0.8 }}>מילים</AppText>
+          {tab === 'letters' ? <CountChip count={lettersKnown} label={`${lettersKnown} מתוך ${ALPHABET.length} אותיות`} /> : empty ? null : <CountChip count={rows.length} />}
         </View>
-        {empty ? null : <SearchField value={query} onChange={setQuery} />}
+        <Segmented
+          value={tab}
+          options={[
+            { value: 'words', label: 'מילים', testID: 'words-tab-words' },
+            { value: 'letters', label: 'אותיות', testID: 'words-tab-letters' },
+          ]}
+          onChange={setTab}
+        />
+        {empty || tab === 'letters' ? null : <SearchField value={query} onChange={setQuery} />}
       </View>
 
-      {empty ? (
+      {tab === 'letters' ? (
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: theme.space.s6 }}>
+          <LettersPanel />
+        </ScrollView>
+      ) : empty ? (
         <Card variant="soft" testID="words-empty">
           <AppText variant="heBody">עדיין אין מילים. הן יופיעו כאן אחרי השיעורים.</AppText>
         </Card>
@@ -215,7 +205,7 @@ export function WordsScreen() {
           showsVerticalScrollIndicator={false}
           initialNumToRender={20}
           windowSize={9}
-          ListHeaderComponent={controls}
+          ListHeaderComponent={<>{controls}{selfTestNote}</>}
           ListEmptyComponent={
             view === 'hard' && hard.length === 0 ? (
               <Card variant="soft" testID="words-hard-empty">
@@ -227,11 +217,11 @@ export function WordsScreen() {
               </Card>
             )
           }
-          contentContainerStyle={{ paddingBottom: theme.space.s9 }}
+          contentContainerStyle={{ paddingBottom: theme.space.s9 + 72 }}
           renderItem={({ item }) =>
             item.kind === 'header' ? (
               <View style={{ backgroundColor: theme.colors.bg, paddingTop: theme.space.s3, paddingBottom: theme.space.s2 }}>
-                <AppText variant="heCaption" color="textSecondary" accessibilityRole="header">
+                <AppText variant="heCaption" color="textTertiary" accessibilityRole="header" style={{ fontFamily: 'Heebo_800ExtraBold', fontSize: mk(11.5), lineHeight: mk(16) }}>
                   {item.title}
                 </AppText>
               </View>
@@ -243,6 +233,7 @@ export function WordsScreen() {
               <View>
                 <WordRowCard
                   row={item.row}
+                  strength={strengthOf(item.row.id)}
                   arabicFirst={arabicFirst}
                   selfTest={selfTest}
                   revealed={revealed.has(item.row.id)}
@@ -255,6 +246,78 @@ export function WordsScreen() {
           }
         />
       )}
+      {empty || tab === 'letters' ? null : <ReviewFab />}
     </Screen>
   );
+}
+
+/**
+ * The mockup's "לחזק 8 מילים · 3 דק׳": a floating ink button over the list that starts a review of the words that are
+ * starting to fade (the same review as Today's card). Hidden when nothing is due.
+ */
+function ReviewFab() {
+  const { theme } = useTheme();
+  const router = useRouter();
+  const dueCount = useAppStore((s) => s.dueCount);
+  const [busy, setBusy] = useState(false);
+  if (dueCount === 0) return null;
+  const session = Math.min(dueCount, PRACTICE_MAX_ITEMS);
+  const start = async () => {
+    setBusy(true);
+    try {
+      if (await useAppStore.getState().startReview(new Date())) router.push('/review');
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <View pointerEvents="box-none" style={{ position: 'absolute', left: theme.space.gutter, right: theme.space.gutter, bottom: theme.space.s3 }}>
+      <Button
+        testID="words-review"
+        title={`לחזק ${session === 1 ? 'מילה אחת' : `${session} מילים`} · ${minutesFor(session)} דק׳`}
+        variant="ink"
+        fullWidth
+        disabled={busy}
+        onPress={() => void start()}
+      />
+    </View>
+  );
+}
+
+/** A filter chip: ink when chosen. A `toggle` chip is a switch (on / off) to screen readers, the others pick one of a set. */
+function Chip({ label, on, onPress, testID, toggle }: { label: string; on: boolean; onPress: () => void; testID: string; toggle?: boolean }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  return (
+    <Pressable
+      testID={testID}
+      onPress={onPress}
+      accessibilityRole={toggle ? 'switch' : 'button'}
+      accessibilityState={toggle ? { checked: on } : { selected: on }}
+      style={({ pressed }) => ({
+        // The mockup's `.fchips span`.
+        paddingVertical: mk(5),
+        paddingHorizontal: mk(10),
+        borderRadius: mk(14),
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexDirection: 'row',
+        gap: 6,
+        backgroundColor: on ? c.text : c.bg,
+        borderWidth: 1,
+        borderColor: on ? c.text : c.border,
+        opacity: pressed ? 0.75 : 1,
+      })}
+    >
+      {toggle && on ? <Icon name="check" size={14} color="bg" strokeWidth={2.5} /> : null}
+      <AppText variant="heSmall" style={{ color: on ? c.bg : c.text, fontFamily: 'Heebo_800ExtraBold', fontSize: mk(12), lineHeight: mk(17) }}>
+        {label}
+      </AppText>
+    </Pressable>
+  );
+}
+
+function ChipGap() {
+  const { theme } = useTheme();
+  return <View style={{ width: 1, marginHorizontal: 2, alignSelf: 'stretch', backgroundColor: theme.colors.border }} />;
 }

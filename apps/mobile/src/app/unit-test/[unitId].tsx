@@ -1,10 +1,11 @@
-import { buildUnitTest, passesUnitTest, toLocalDay, type SessionSummary } from '@app/core';
+import { UNIT_TEST_PASS_SCORE, buildUnitTest, passesUnitTest, toLocalDay, type SessionSummary } from '@app/core';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import { course, deviceTimeZone, getUnit, useAppStore } from '@/data';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
 import { recordAndHandOff } from '@/features/lesson/result';
+import { SessionIntro } from '@/features/lesson/components/SessionIntro';
 
 /**
  * `/unit-test/<unitId>`: the unit test of the "jump ahead" offer (ADR 0008 §6): twelve authored exercises from the unit's
@@ -17,6 +18,8 @@ export default function UnitTestRoute() {
   const { unitId, t } = useLocalSearchParams<{ unitId: string; t?: string }>();
   const unit = unitId ? getUnit(String(unitId)) : undefined;
   const retry = t === undefined ? '' : String(t);
+  // The mockup's "מבחן יחידה" intro, once; a retry from Lesson Complete goes straight in.
+  const [started, setStarted] = useState(t !== undefined);
 
   const lesson = useMemo(
     () => (unit ? buildUnitTest(course, unit.id, `${toLocalDay(new Date(), deviceTimeZone())}|${unit.id}|${retry}`) : null),
@@ -51,6 +54,26 @@ export default function UnitTestRoute() {
 
   // An unknown unit, or one with too few eligible exercises for a test: nothing to play here.
   if (!unit || !lesson) return <Redirect href="/" />;
+
+  if (!started) {
+    return (
+      <SessionIntro
+        title="מבחן יחידה"
+        unitId={unit.id}
+        hero
+        testID="unit-test-intro"
+        stats={[
+          { value: String(lesson.exercises.length), label: 'שאלות' },
+          { value: `${Math.round(UNIT_TEST_PASS_SCORE * 100)}%`, label: 'כדי לעבור' },
+          { value: `~${Math.max(1, Math.round(lesson.exercises.length / 2))}`, label: 'דקות' },
+        ]}
+        note={'{עובר|עוברת}: כל שיעורי היחידה מסומנים כהושלמו. {לא עובר|לא עוברת}: לא קורה כלום, ממשיכים מאותו מקום, ורואים אילו נושאים כדאי לחזק.'}
+        startLabel="להתחיל את המבחן"
+        startTestID="unit-test-start"
+        onStart={() => setStarted(true)}
+      />
+    );
+  }
 
   return <LessonPlayer key={lesson.id} lesson={lesson} stepIndex={-1} onFinish={onFinish} />;
 }

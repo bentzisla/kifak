@@ -1,6 +1,5 @@
-import { View } from 'react-native';
-
-import { AppText, FocusPressable, useTheme } from '@/ui';
+import { textAlignStart } from '@/features/lesson/components/layout';
+import { AppText, FocusPressable, fonts, mk, useTheme } from '@/ui';
 
 type Props = {
   testID: string;
@@ -11,15 +10,15 @@ type Props = {
 };
 
 /**
- * Single-select option: a large list row with a radio at its start (docs/plans/2026-10-ui-redesign.md §6, R8). Selected =
- * soft sea face with a sea edge and a filled radio; otherwise a surface row with a hairline.
+ * Single-select option, the mockup's `.gopt`: a rounded card with a hairline and a deeper bottom edge, the title in heavy
+ * type and a quiet line under it. Selected (`.gopt.on`): a 2 pt edge in the unit colour on a soft tint of it.
  */
 export function Choice({ testID, title, subtitle, selected, onPress }: Props) {
   const { theme } = useTheme();
   const c = theme.colors;
   return (
     <FocusPressable
-      ringRadius={theme.radius.lg}
+      ringRadius={mk(16)}
       testID={testID}
       onPress={onPress}
       accessibilityRole="radio"
@@ -27,42 +26,23 @@ export function Choice({ testID, title, subtitle, selected, onPress }: Props) {
       // React Native Web drops accessibilityState; the ARIA attribute is what the web reads.
       {...({ 'aria-checked': selected } as object)}
       style={({ pressed }) => ({
-        minHeight: 64,
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: theme.space.s4,
-        borderRadius: theme.radius.lg,
-        borderWidth: selected ? 1.5 : 1,
+        minHeight: mk(52),
+        justifyContent: 'center',
+        gap: 1,
+        borderRadius: mk(16),
+        borderWidth: selected ? 2 : 1.5,
+        borderBottomWidth: selected ? 2 : 3.5,
         borderColor: selected ? c.primary : c.border,
-        backgroundColor: selected ? c.primarySoft : c.surface,
-        paddingHorizontal: theme.space.s5,
-        paddingVertical: theme.space.s4,
+        backgroundColor: selected ? c.primarySoft : c.bg,
+        paddingHorizontal: mk(14),
+        paddingVertical: mk(10),
         transform: [{ scale: pressed ? 0.99 : 1 }],
       })}
     >
-      <View
-        style={{
-          width: 22,
-          height: 22,
-          borderRadius: 11,
-          borderWidth: 2,
-          borderColor: selected ? c.primary : c.outline,
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        {selected ? <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: c.primary }} /> : null}
-      </View>
-      <View style={{ flex: 1 }}>
-        <AppText variant="heBodyStrong" color={selected ? 'onPrimarySoft' : 'text'}>
-          {title}
-        </AppText>
-        {subtitle ? (
-          <AppText variant="heSmall" color={selected ? 'onPrimarySoft' : 'textSecondary'}>
-            {subtitle}
-          </AppText>
-        ) : null}
-      </View>
+      <AppText variant="heBodyStrong" style={{ fontFamily: fonts.fontUi[800], fontSize: mk(14), lineHeight: mk(20), color: c.text, textAlign: textAlignStart }}>{title}</AppText>
+      {subtitle ? (
+        <AppText variant="heSmall" style={{ fontFamily: fonts.fontUi[600], fontSize: mk(11), lineHeight: mk(15), color: c.textSecondary, textAlign: textAlignStart }}>{subtitle}</AppText>
+      ) : null}
     </FocusPressable>
   );
 }

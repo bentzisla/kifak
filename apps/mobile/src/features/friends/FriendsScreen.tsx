@@ -1,16 +1,20 @@
 import { useFocusEffect, useRouter, type Href } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Pressable, RefreshControl, View } from 'react-native';
+import { AppState, Pressable, RefreshControl, Text, View } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
+import { AppText, Button, Card, Screen, fonts, mk, useTheme } from '@/ui';
+import { rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
+
+import { PersonAvatar } from '../account/PersonAvatar';
 
 import { pendingInviteRoute } from '../account/pendingInvite';
 import { pendingInvite } from '../account/runtime';
 import { useOnline } from '../account/useOnline';
 import { agoHe } from './ago';
 import { copy, followersLabel } from './copy';
-import { personName } from './display';
+import { personInitialSource, personName } from './display';
+import { IncomingNudge } from './IncomingNudge';
 import { announce, hapticLight } from './feedback';
 import { FollowersSheet } from './FollowersSheet';
 import { FriendListRow } from './FriendListRow';
@@ -55,6 +59,7 @@ export function FriendsScreen() {
 
 function SignedInFriends({ userId }: { userId: string }) {
   const { theme } = useTheme();
+  const c = theme.colors;
   const router = useRouter();
   const online = useOnline();
   const view = useCourseView();
@@ -73,6 +78,7 @@ function SignedInFriends({ userId }: { userId: string }) {
 
   const [pulling, setPulling] = useState(false);
   const [followersOpen, setFollowersOpen] = useState(false);
+  const [requestsOpen, setRequestsOpen] = useState(false);
   const nudgedToday = useFriendsStore((s) => s.nudgedToday);
   const [nudging, setNudging] = useState<{ id: string; name: string } | null>(null);
 
@@ -154,24 +160,21 @@ function SignedInFriends({ userId }: { userId: string }) {
         scroll
         scrollProps={{ refreshControl: <RefreshControl refreshing={pulling} onRefresh={() => void onRefresh()} />, keyboardShouldPersistTaps: 'handled' }}
       >
-        <View style={{ gap: theme.space.s4 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2 }}>
-            <AppText variant="heH1" accessibilityRole="header" style={{ flex: 1 }}>
+        <View style={{ gap: mk(8) }}>
+          {/* The mockup's `.ptitle`: the big title at the start, add-a-friend and settings as quiet icons at the end. */}
+          <View style={{ flexDirection: rowFromRight, alignItems: 'flex-end', justifyContent: 'space-between', paddingBottom: mk(2) }}>
+            <Text accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mk(28), lineHeight: mk(36), letterSpacing: -0.03 * mk(28), color: c.text }}>
               {copy.title}
-            </AppText>
-            <IconButton testID="friends-settings" label={copy.settingsA11y} onPress={() => router.push('/friends/settings')}>
-              <FriendsIcon name="settings" size={24} color="textSecondary" />
-            </IconButton>
-            <IconButton testID="friends-add" label={copy.addA11y} onPress={() => router.push('/friends/add')}>
-              <FriendsIcon name="userPlus" size={24} color="primary" />
-            </IconButton>
+            </Text>
+            <View style={{ flexDirection: rowFromRight, alignItems: 'center', gap: mk(2) }}>
+              <IconButton testID="friends-add" label={copy.addA11y} onPress={() => router.push('/friends/add')}>
+                <FriendsIcon name="userPlus" size={mk(22)} color="textSecondary" />
+              </IconButton>
+              <IconButton testID="friends-settings" label={copy.settingsA11y} onPress={() => router.push('/friends/settings')}>
+                <FriendsIcon name="settings" size={mk(22)} color="textSecondary" />
+              </IconButton>
+            </View>
           </View>
-
-          {hasData ? (
-            <AppText variant="heCaption" color="textTertiary" testID="friends-updated">
-              {copy.updated(agoHe(lastFetchedAt, now))}
-            </AppText>
-          ) : null}
 
           {hasData && offline ? (
             <Card variant="soft" accessibilityLiveRegion="polite" testID="friends-offline-banner" style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
@@ -187,25 +190,32 @@ function SignedInFriends({ userId }: { userId: string }) {
             </AppText>
           ) : null}
 
-          {hasData ? (
-            followersCount > 0 ? (
-              <Pressable
-                testID="friends-followers"
-                accessibilityRole="button"
-                accessibilityLabel={followersLabel(followersCount)}
-                onPress={() => setFollowersOpen(true)}
-                style={{ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}
-              >
-                <FriendsIcon name="friends" size={20} color="textSecondary" />
-                <AppText variant="heBodyStrong" style={{ flex: 1 }}>
-                  {followersLabel(followersCount)}
-                </AppText>
-                <Icon name="chevron" size={20} color="textTertiary" />
-              </Pressable>
-            ) : null
+          <IncomingNudge />
+
+          {requests.length > 0 ? (
+            // The mockup's `.freq`: the requesters' faces overlapping, "2 בקשות חברות", and "לראות" opens them in place.
+            <Pressable
+              testID="friends-requests-row"
+              accessibilityRole="button"
+              accessibilityState={{ expanded: requestsOpen }}
+              onPress={() => setRequestsOpen((v) => !v)}
+              style={({ pressed }) => ({ flexDirection: rowFromRight, alignItems: 'center', gap: mk(10), borderRadius: mk(18), borderWidth: 1, borderColor: c.border, paddingVertical: mk(8), paddingHorizontal: mk(12), opacity: pressed ? 0.75 : 1 })}
+            >
+              <View style={{ flexDirection: rowFromRight }}>
+                {requests.slice(0, 3).map((r, i) => (
+                  <View key={r.id} style={{ marginStart: i === 0 ? 0 : -mk(8), borderRadius: mk(16), borderWidth: 2, borderColor: c.bg }}>
+                    <PersonAvatar name={personInitialSource(r)} userId={r.id} size="xs" />
+                  </View>
+                ))}
+              </View>
+              <Text style={{ flex: 1, fontFamily: fonts.fontUi[700], fontSize: mk(13), lineHeight: mk(18), color: c.text, textAlign: textAlignStart }}>
+                {requests.length === 1 ? 'בקשת חברות אחת' : `${requests.length} בקשות חברות`}
+              </Text>
+              <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(16), color: c.textSecondary }}>{requestsOpen ? 'סגירה' : 'לראות ‹'}</Text>
+            </Pressable>
           ) : null}
 
-          {requests.length > 0 ? <RequestsCard requests={requests} disabled={actionsDisabled} onApprove={(r) => void approve(r)} onDecline={(r) => void decline(r)} /> : null}
+          {requests.length > 0 && requestsOpen ? <RequestsCard requests={requests} disabled={actionsDisabled} onApprove={(r) => void approve(r)} onDecline={(r) => void decline(r)} /> : null}
 
           {showSkeleton ? <FriendsSkeleton /> : null}
 
@@ -230,22 +240,49 @@ function SignedInFriends({ userId }: { userId: string }) {
             </StatePanel>
           ) : null}
 
+          {following.length > 0 || (hasData && followersCount > 0) ? (
+            // The mockup's `.wsec` "השבוע", the followers count at its other end.
+            <View style={{ flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'space-between', paddingTop: mk(10) }}>
+              <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(11.5), lineHeight: mk(16), color: c.textTertiary }}>השבוע</Text>
+              {hasData && followersCount > 0 ? (
+                <Pressable testID="friends-followers" accessibilityRole="button" accessibilityLabel={followersLabel(followersCount)} onPress={() => setFollowersOpen(true)} hitSlop={10}>
+                  <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(16), color: c.textSecondary }}>{`${followersLabel(followersCount)} ‹`}</Text>
+                </Pressable>
+              ) : null}
+            </View>
+          ) : null}
+
           {following.length > 0 ? (
-            // One card of rows with hairlines between them instead of a card per person (R8).
-            <Card variant="flat" style={{ paddingHorizontal: 0, paddingVertical: 0, gap: 0, overflow: 'hidden' }} testID="friends-list">
-              {following.map((row, i) => (
-                <View key={row.id}>
-                  {i > 0 ? <View style={{ height: 1, backgroundColor: theme.colors.border, marginHorizontal: theme.space.s5 }} /> : null}
-                  <FriendListRow
-                    row={row}
-                    today={today}
-                    view={view}
-                    onPress={() => { hapticLight(); router.push(`/friend/${row.id}`); }}
-                    nudge={{ state: nudgeState(row, today, nudgedToday), onPress: () => setNudging({ id: row.id, name: personName(row) }) }}
-                  />
-                </View>
+            // The mockup's rows: edge to edge, a hairline under each, no card around them.
+            <View style={{ marginHorizontal: -theme.space.gutter, marginTop: -mk(4) }} testID="friends-list">
+              {following.map((row) => (
+                <FriendListRow
+                  key={row.id}
+                  row={row}
+                  today={today}
+                  view={view}
+                  onPress={() => {
+                    hapticLight();
+                    router.push(`/friend/${row.id}`);
+                  }}
+                  nudge={{ state: nudgeState(row, today, nudgedToday), onPress: () => setNudging({ id: row.id, name: personName(row) }) }}
+                />
               ))}
-            </Card>
+            </View>
+          ) : null}
+
+          {hasData && !empty ? (
+            <Pressable
+              testID="friends-invite"
+              accessibilityRole="button"
+              onPress={() => void share()}
+              disabled={sharing}
+              hitSlop={8}
+              style={({ pressed }) => ({ flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'center', gap: mk(6), marginTop: mk(12), opacity: pressed || sharing ? 0.6 : 1 })}
+            >
+              <FriendsIcon name="link" size={mk(18)} color="textSecondary" />
+              <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13), lineHeight: mk(18), color: c.textSecondary }}>הזמנת חבר בקישור</Text>
+            </Pressable>
           ) : null}
         </View>
       </Screen>

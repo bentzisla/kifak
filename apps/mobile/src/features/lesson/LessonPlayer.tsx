@@ -38,7 +38,7 @@ import {
 } from '@app/core';
 import { router, useNavigation } from 'expo-router';
 import { usePreventRemove, type NavigationAction } from 'expo-router/react-navigation';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   BackHandler,
   KeyboardAvoidingView,
@@ -59,7 +59,7 @@ import { registerLessonContext } from '@/features/reports/registry';
 import { routeTracker } from '@/features/reports/routes';
 import { openExerciseReport } from '@/features/reports/store';
 import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
-import { AppText, Button, PillButton, Screen, Tag, dismissKeyboard, space, useKeyboardHeight, useReduceMotion, useTheme } from '@/ui';
+import { AccentProvider, AppText, accentForUnit, Button, PillButton, Screen, Tag, dismissKeyboard, space, useKeyboardHeight, useReduceMotion, useTheme } from '@/ui';
 
 import { cardRefOf, explainRefOf } from './cardRef';
 import { ExerciseView } from './exercises';
@@ -90,14 +90,37 @@ interface Props {
    * Called with the summary when the session ends (reviews). When omitted the player records the lesson result
    * on the path and opens the lesson-complete screen, as before.
    */
-  onFinish?: (summary: SessionSummary) => Promise<void> | void;
+  onFinish?: (summary: SessionSummary, state: SessionState) => Promise<void> | void;
+  /** A deep-lesson chapter (ADR 0026): its own header and teaching beats around the ordinary exercises. */
+  deep?: DeepPlayerParts;
+}
+
+/** What a deep-lesson chapter adds to the player (`app/deep.tsx`). */
+export interface DeepPlayerParts {
+  /** The path lesson the chapter covers: its unit, its introduced words and its glosses are the chapter's. */
+  contextLessonId: string;
+  /** The header (chapter name, time left, one tick per step), given the slot on screen. */
+  header: (p: { authoredIndex: number; onClose: () => void }) => ReactNode;
+  /** The beat to draw instead of the `tip_card` at this index, with its button; undefined = an ordinary exercise. */
+  beat: (authoredIndex: number) => { body: ReactNode; button: { label: string; disabled?: boolean; onPress?: () => boolean } } | undefined;
 }
 
 /**
  * Thin shell over the core engine: createSession -> current -> submit -> advance -> finishSession.
  * All grading happens in `submit`; this file only wires UI state, feedback and navigation.
  */
-export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
+/** The lesson player in its unit's colour (one accent per unit, docs/plans/2026-11-redesign.md §2). */
+export function LessonPlayer(props: Props) {
+  return (
+    <AccentProvider accent={accentForUnit(props.deep?.contextLessonId ?? props.lesson.id)}>
+      <LessonPlayerInner {...props} />
+    </AccentProvider>
+  );
+}
+
+function LessonPlayerInner({ lesson, stepIndex, onFinish, deep }: Props) {
+  // The lesson whose unit and words the screen uses: a deep chapter's covered lesson (ADR 0026), else the lesson itself.
+  const contextId = deep?.contextLessonId ?? lesson.id;
   const { theme } = useTheme();
   // Keeps the bottom bar and the feedback sheet above the on-screen keyboard (typing exercises), like the report sheet:
   // iOS lets KeyboardAvoidingView pad; elsewhere the player pads by what the window did not already give back.
@@ -114,7 +137,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   // A review has no unit of its own: use the unit of the learner's current path step.
   const pathStep = steps[Math.min(nextIndex, steps.length - 1)];
   const unitId =
-    unitIdOfLessonId(lesson.id) ??
+    unitIdOfLessonId(contextId) ??
     (isReviewLessonId(lesson.id) && pathStep
       ? pathStep.kind === 'lesson'
         ? unitIdOfLessonId(pathStep.lessonId)
@@ -133,7 +156,8 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     createSession(
       lesson,
       { skipSpeaking: !prefs.micOn, skipListening: !prefs.audioOn },
-      e2ePlain ? { authoredOrder: true } : { ...useAppStore.getState().sessionOptionsFor(lesson), seed: Date.now() },
+      // A deep chapter is played as the tutor wrote it: no warm-up, remedy or transform (ADR 0026 §7).
+      e2ePlain ? { authoredOrder: true } : deep ? { authoredOrder: true, seed: Date.now() } : { ...useAppStore.getState().sessionOptionsFor(lesson), seed: Date.now() },
     ),
   );
   const keyboardPadding =
@@ -206,10 +230,10 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       addressGender: gender,
       lexicon,
       knownWords: knownWords(),
-      introducedBefore: introducedByLesson(lexicon, lessonOrder(course), lesson.id),
+      introducedBefore: introducedByLesson(lexicon, lessonOrder(course), contextId),
       strictLetters: readingDrill,
     }),
-    [gender, lesson.id, readingDrill],
+    [gender, contextId, readingDrill],
   );
   const cur = current(session);
   const feedback = session.phase === 'feedback' ? session.lastResult : undefined;
@@ -229,11 +253,11 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       introducedIdsAt({
         lexicon,
         lessonOrder: lessonOrder(course),
-        lessonId: lesson.id,
+        lessonId: contextId,
         exercises: lesson.exercises,
         exerciseIndex,
       }),
-    [lesson, exerciseIndex],
+    [lesson, exerciseIndex, contextId],
   );
   const order = useMemo(() => lessonOrder(course), []);
   // The unit's final speak_respond keeps the learner's recording on the device (ADR 0016 §4); a review or a checkpoint has none.
@@ -381,11 +405,13 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const handleCheck = useCallback(() => doSubmit(answerRef.current), [doSubmit]);
   const handleDontKnow = useCallback(() => doSubmit({ kind: 'dont_know' }), [doSubmit]);
 
+  const deepRef = useRef(deep);
+  deepRef.current = deep;
   const goNext = useCallback(() => {
     const leaving = current(sessionRef.current);
     // The learner passed the remedy card (ADR 0018 §4): it counts as shown, and a "לא הבנתי" request it answers is done.
     if (leaving?.remedy) void useAppStore.getState().markRemedyShown(leaving.remedy.key);
-    if (leaving && explanationToRemember(leaving.exercise.kind)) {
+    if (leaving && explanationToRemember(leaving.exercise.kind) && !deepRef.current?.beat(leaving.authoredIndex)) {
       setLastExplanation({
         exercise: leaving.exercise,
         cursor: sessionRef.current.cursor,
@@ -459,7 +485,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     void (async () => {
       if (onFinish) {
         try {
-          await onFinish(summary);
+          await onFinish(summary, session);
         } catch (e) {
           console.warn('[lesson] onFinish failed', e);
         }
@@ -540,13 +566,15 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const auto = !!traits?.autoSubmit;
   pacedRef.current = !!traits?.ownsFooter;
   const requeued = !!feedback && feedback.verdict === 'wrong' && !!traits?.requeues;
+  // A deep chapter's teaching beat in place of its placeholder card (ADR 0026 §7).
+  const beat = cur && traits?.card && !cur.warmup && !cur.remedy ? deep?.beat(cur.authoredIndex) : undefined;
 
   return (
     <GlossProvider api={glossApi}>
     <BarProvider store={barStore}>
     <TopProvider store={topStore}>
     {/* A text's speaker speaks in its own voice in a characterVoices unit (ADR 0015 §1b): the unit of the exercise on screen. */}
-    <CharacterVoicesContext.Provider value={characterVoicesOf(cur?.remedy?.lessonId ?? lesson.id)}>
+    <CharacterVoicesContext.Provider value={characterVoicesOf(cur?.remedy?.lessonId ?? contextId)}>
     <TranslitSectionContext.Provider value={unitSection}>
     <Screen gutter={false}>
       <KeyboardAvoidingView
@@ -554,6 +582,9 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         onLayout={onBodyLayout}
       >
+        {deep ? (
+          deep.header({ authoredIndex: exerciseIndex, onClose: () => setExitOpen(true) })
+        ) : (
         <LessonHeader
           ratio={progress(session, session.phase === 'answering' ? intra : 0)}
           done={session.completedGraded}
@@ -561,11 +592,14 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           onClose={() => setExitOpen(true)}
           onExplanation={lastExplanation && session.phase === 'answering' ? () => setExplanationOpen(true) : undefined}
         />
+        )}
         <TopHost wrap={(content) => <View style={[styles.top, { backgroundColor: theme.colors.bg }]}>{content}</View>} />
         <ScrollView
           ref={scroll}
           style={styles.flex}
           contentContainerStyle={styles.body}
+          // No scroll bar beside the exercise (a learner report saw a grey bar at the screen's edge; the mockup has none).
+          showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           onContentSizeChange={onContentSizeChange}
           onScroll={onScroll}
@@ -577,7 +611,11 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           {lastExplanation && session.phase === 'answering' && showBackChip(session.cursor, lastExplanation.cursor) ? (
             <BackChip label={backChipLabel(lastExplanation.exercise.kind)} onPress={() => setExplanationOpen(true)} />
           ) : null}
-          {cur ? (
+          {cur && beat ? (
+            <ExerciseEnter key={showing} animate={reduceMotion !== null} reduceMotion={reduceMotion === true}>
+              {beat.body}
+            </ExerciseEnter>
+          ) : cur ? (
             <ExerciseEnter key={showing} animate={reduceMotion !== null} reduceMotion={reduceMotion === true}>
             <ExerciseView
               exercise={cur.exercise}
@@ -591,7 +629,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
               disabled={session.phase === 'feedback'}
               result={feedback}
               onSubmit={handleCheck}
-              lessonId={cur.remedy?.lessonId ?? lesson.id}
+              lessonId={cur.remedy?.lessonId ?? contextId}
               cardRef={cardRefOf(cur, lesson.id)}
               voiceUnitId={capture && !cur.warmup && cur.authoredIndex === capture.exerciseIndex ? capture.unitId : undefined}
               skipSpeaking={skipSpeaking}
@@ -638,9 +676,21 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
             explainRef={explainRefOf(cur, lesson.id)}
             hints={revealed.length > 0 ? revealed.map((r) => ({ ar: r.ar, he: r.he })) : undefined}
           />
+        ) : cur && beat ? (
+          <View style={styles.bar}>
+            <Button
+              title={beat.button.label}
+              fullWidth
+              disabled={beat.button.disabled}
+              testID="deep-continue"
+              onPress={() => {
+                if (beat.button.onPress?.() !== false) goNext();
+              }}
+            />
+          </View>
         ) : cur && !graded ? (
           <View style={styles.bar}>
-            <Button title="המשך" fullWidth testID="continue" onPress={goNext} />
+            <Button title={cur.exercise.kind === 'intro_card' ? 'הבנתי' : 'המשך'} fullWidth testID="continue" onPress={goNext} />
           </View>
         ) : cur && traits?.ownsFooter ? (
           footer ? (

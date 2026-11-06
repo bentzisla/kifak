@@ -1,7 +1,7 @@
 /** The pure parts of `PersonAvatar`. */
 
-/** Number of tones the avatar rotates through (the three soft tones of the level map). */
-export const TONE_COUNT = 3;
+/** Number of tones the avatar rotates through (the mockup's five unit colours). */
+export const TONE_COUNT = 5;
 
 /** The first letter of the first word of the name (Hebrew or Latin), upper-cased; '?' when there is none. */
 export function initialsOf(name: string): string {

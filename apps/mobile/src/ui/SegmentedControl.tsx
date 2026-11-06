@@ -4,7 +4,8 @@ import { View } from 'react-native';
 import { AppText } from './AppText';
 import { FocusPressable } from './FocusRing';
 import { useTheme } from './theme';
-import { elevation, radius, surfaceShadow } from './tokens';
+import { fonts, radius } from './tokens';
+import { mk } from './mockScale';
 
 export type SegmentOption<T> = { value: T; label: string; testID?: string };
 
@@ -14,19 +15,23 @@ interface SegmentedControlProps<T> {
   onChange: (value: T) => void;
   /** Prefix of each option's accessibility label ("מצב תצוגה: בהיר"). */
   label: string;
+  /** Short pills sized to their labels (a settings row puts them beside its title), not a full-width track. */
+  compact?: boolean;
 }
 
 /**
- * SegmentedControl: one pill track with the selected option raised on a surface (replaces rows of separate outlined
- * boxes, docs/plans/2026-10-ui-redesign.md §6 Settings). Options are radios; each keeps a 44 dp minimum height.
+ * SegmentedControl: one pill track with the selected option in ink (the 2026-11 mockups' settings; it replaced rows of
+ * separate outlined boxes, docs/plans/2026-10-ui-redesign.md §6 Settings). Options are radios with at least a 44 dp touch
+ * target (`compact` pills are 36 dp high with a 4 dp hit slop).
  */
 export function SegmentedControl<T extends string | number | boolean | null>({
   options,
   value,
   onChange,
   label,
+  compact = false,
 }: SegmentedControlProps<T>) {
-  const { theme, colorScheme } = useTheme();
+  const { theme } = useTheme();
   const c = theme.colors;
   return (
     <View
@@ -34,12 +39,14 @@ export function SegmentedControl<T extends string | number | boolean | null>({
       style={{
         flexDirection: 'row',
         flexWrap: 'wrap',
-        gap: 4,
-        padding: 4,
-        borderRadius: radius.md,
-        backgroundColor: c.bgSunken,
+        gap: compact ? 0 : 4,
+        padding: compact ? 2 : 4,
+        // compact: the mockup's `.sg` (12 pt corners, 2 pt inset on its 284 pt screen).
+        borderRadius: compact ? mk(12) : radius.md,
+        backgroundColor: c.bg,
         borderWidth: 1,
         borderColor: c.border,
+        ...(compact ? { alignSelf: 'flex-start' as const } : null),
       }}
     >
       {options.map((o) => {
@@ -47,7 +54,8 @@ export function SegmentedControl<T extends string | number | boolean | null>({
         return (
           <FocusPressable
             key={String(o.value)}
-            ringRadius={radius.sm}
+            ringRadius={compact ? mk(10) : radius.sm}
+            hitSlop={compact ? 4 : undefined}
             ringInset={-1}
             testID={o.testID}
             accessibilityRole="radio"
@@ -58,28 +66,20 @@ export function SegmentedControl<T extends string | number | boolean | null>({
             onPress={() => onChange(o.value)}
             style={[
               {
-                flexGrow: 1,
-                flexBasis: 0,
-                minWidth: 44,
-                minHeight: 44,
-                paddingHorizontal: 8,
+                ...(compact ? { minHeight: 34, paddingHorizontal: mk(9), paddingVertical: mk(4) } : { flexGrow: 1, flexBasis: 0, minHeight: 44, paddingHorizontal: 8 }),
+                minWidth: compact ? 38 : 44,
                 alignItems: 'center',
                 justifyContent: 'center',
-                borderRadius: radius.sm,
+                borderRadius: compact ? mk(10) : radius.sm,
               },
-              selected
-                ? {
-                    backgroundColor: colorScheme === 'dark' ? c.primaryFill : c.surface,
-                    ...surfaceShadow(elevation.shadowSm, colorScheme),
-                  }
-                : null,
+              selected ? { backgroundColor: c.text } : null,
             ]}
           >
             <AppText
-              variant={selected ? 'heBodyStrong' : 'heBody'}
-              color={selected ? (colorScheme === 'dark' ? 'onPrimaryFill' : 'primary') : 'textSecondary'}
+              variant={compact ? 'heSmall' : selected ? 'heBodyStrong' : 'heBody'}
+              color={selected ? 'bg' : 'textSecondary'}
               maxFontSizeMultiplier={1.4}
-              style={{ textAlign: 'center' }}
+              style={[{ textAlign: 'center' }, compact ? { fontFamily: fonts.fontUi[800], fontSize: mk(11.5), lineHeight: mk(16) } : null]}
             >
               {o.label}
             </AppText>
