@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
 
-import { Icon, ProgressBar, mk, motion, radius, space, useTheme } from '@/ui';
+import { Icon, ProgressBar, mk, radius, space, useTheme } from '@/ui';
 
 import { rowFromRight } from './layout';
 
@@ -58,7 +58,8 @@ export function SegmentedProgress({ ratio, segments }: { ratio: number; segments
   const v = useSharedValue(0);
   const clamped = Math.max(0, Math.min(1, ratio));
   useEffect(() => {
-    v.value = withTiming(clamped, { duration: motion.duration.base });
+    // The mockup's `.segs i.go`: a segment fills from the right in 450 ms (the motion table's "תשובה נכונה").
+    v.value = withTiming(clamped, { duration: 450, easing: Easing.bezier(0.2, 0.8, 0.2, 1) });
   }, [clamped, v]);
   return (
     <View style={styles.segments} testID="progress-segments">

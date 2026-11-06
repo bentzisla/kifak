@@ -1,20 +1,16 @@
 import { Image } from 'expo-image';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 
-import { AppText, useTheme, type Theme } from '@/ui';
+import { fonts, light, mk } from '@/ui';
 
 import { initialsOf, toneIndex } from './avatar';
 
-const SIZES = { sm: 40, md: 56, lg: 88, xl: 120 } as const;
+const SIZES = { xs: mk(28), sm: mk(36), md: mk(36), lg: 88, xl: 120 } as const;
 export type AvatarSize = keyof typeof SIZES;
 
-/** The three soft tones of the level map (LearnScreen `sectionTone`), picked by a stable hash of the user id. */
-const TONES = [
-  { bg: 'primarySoft', fg: 'onPrimarySoft' },
-  { bg: 'warningSoft', fg: 'onWarningSoft' },
-  { bg: 'successSoft', fg: 'onSuccessSoft' },
-] as const satisfies readonly { bg: keyof Theme['colors']; fg: keyof Theme['colors'] }[];
+/** The mockup's `.fav`: a solid unit colour (lapis, orange, plum, olive, sea) with a white initial, by a stable hash of the user id. */
+const TONES = ['#2B47D0', '#E2672A', '#8A2C5C', '#53701F', '#0B6A7A'] as const;
 
 /**
  * A round avatar: the initials on a tone fixed per user id. `showPhoto` only for a person the learner has an active
@@ -35,7 +31,6 @@ export function PersonAvatar({
   photoUrl?: string | null;
   showPhoto?: boolean;
 }) {
-  const { theme } = useTheme();
   const [failed, setFailed] = useState(false);
   const px = SIZES[size];
   const tone = TONES[toneIndex(userId)]!;
@@ -51,15 +46,15 @@ export function PersonAvatar({
         overflow: 'hidden',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: theme.colors[tone.bg],
+        backgroundColor: tone,
       }}
     >
       {photo ? (
         <Image source={{ uri: photo }} style={{ width: px, height: px }} contentFit="cover" onError={() => setFailed(true)} />
       ) : (
-        <AppText variant={px >= 88 ? 'heH2' : 'heH3'} color={tone.fg} style={{ textAlign: 'center' }}>
+        <Text style={{ textAlign: 'center', color: light.onPrimaryFill, fontFamily: fonts.fontUi[900], fontSize: Math.round(px * 0.42), lineHeight: Math.round(px * 0.6) }}>
           {initialsOf(name)}
-        </AppText>
+        </Text>
       )}
     </View>
   );

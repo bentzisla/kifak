@@ -5,6 +5,7 @@ import Copy from 'lucide-react-native/icons/copy';
 import Ellipsis from 'lucide-react-native/icons/ellipsis';
 import Search from 'lucide-react-native/icons/search';
 import Settings from 'lucide-react-native/icons/settings';
+import Link from 'lucide-react-native/icons/link';
 import Share2 from 'lucide-react-native/icons/share-2';
 import UserCheck from 'lucide-react-native/icons/user-check';
 import UserPlus from 'lucide-react-native/icons/user-plus';
@@ -27,6 +28,7 @@ const ICONS = {
   ban: Ban,
   search: Search,
   share: Share2,
+  link: Link,
   copy: Copy,
   settings: Settings,
 } satisfies Record<string, LucideIcon>;

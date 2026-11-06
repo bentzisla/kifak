@@ -48,13 +48,18 @@ export function PillTabBar({ state, descriptors, navigation, insets }: BottomTab
             style={styles.slot}
           >
             {({ pressed }) => (
-              <View style={[styles.pill, focused && { backgroundColor: c.text }, pressed && styles.pressed]}>
-                {options.tabBarIcon?.({ focused, color: tint, size: 24 })}
-                {focused ? (
-                  <Text maxFontSizeMultiplier={1.2} numberOfLines={1} style={[styles.label, { color: tint }]}>
-                    {label}
-                  </Text>
-                ) : null}
+              <View style={[styles.pill, pressed && styles.pressed]}>
+                {/* The ink pill is its own view, mounted with its corners: on Android a view whose background colour is
+                    switched on after it was drawn kept square corners (Ben's report, 2026-11-06). */}
+                {focused ? <View key={route.key} pointerEvents="none" style={[StyleSheet.absoluteFill, styles.ink, { backgroundColor: c.text }]} /> : null}
+                <View style={styles.face}>
+                  {options.tabBarIcon?.({ focused, color: tint, size: 24 })}
+                  {focused ? (
+                    <Text maxFontSizeMultiplier={1.2} numberOfLines={1} style={[styles.label, { color: tint }]}>
+                      {label}
+                    </Text>
+                  ) : null}
+                </View>
               </View>
             )}
           </Pressable>
@@ -70,6 +75,9 @@ const styles = StyleSheet.create({
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', height: 72, borderRadius: 36, paddingHorizontal: 8, borderWidth: 1 },
   slot: { alignItems: 'center', justifyContent: 'center', minHeight: 52 },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 54, minWidth: 54, paddingHorizontal: 16, borderRadius: 27, justifyContent: 'center' },
+  ink: { borderRadius: 27 },
+  // Above the ink pill (on the web a positioned sibling is painted over plain ones).
+  face: { flexDirection: 'row', alignItems: 'center', gap: 8, zIndex: 1 },
   pressed: { opacity: 0.7 },
   label: { fontFamily: 'Heebo_800ExtraBold', fontSize: 16 },
 });

@@ -1,8 +1,10 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { resolveGender } from '@app/core';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { lexicon } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { AppText, fonts, mk, space } from '@/ui';
+import { AppText, fonts, mk, mockBg2, space, useReduceMotion, useTheme } from '@/ui';
 
 import { GlossableHebrew, HINT_COST_HE, useGloss } from '../components/WordGloss';
 
@@ -67,10 +69,12 @@ export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, d
   );
 }
 
-export function ReadSelect({ exercise, gender, showTranslit, onAnswerChange, disabled, result, readingDrill }: ExerciseProps<'read_select'>) {
+export function ReadSelect(props: ExerciseProps<'read_select'>) {
+  const { exercise, gender, showTranslit, onAnswerChange, disabled, result, readingDrill } = props;
+  if (readingDrill) return <ReadingSelect {...props} />;
   return (
     <View style={styles.wrap}>
-      <Prompt>{readingDrill ? 'איך קוראים את זה?' : 'מה זה אומר?'}</Prompt>
+      <Prompt>מה זה אומר?</Prompt>
       <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={showTranslit} size="XL" glossable bothForms />
       <ChoiceList
         items={exercise.options.map((o, i) => ({ key: String(i), node: <GlossableHebrew text={o} variant="heBody" style={OPTION_HE} asPhrase /> }))}
@@ -82,11 +86,114 @@ export function ReadSelect({ exercise, gender, showTranslit, onAnswerChange, dis
   );
 }
 
+/**
+ * The mockup's reading drill (`#ph-read`): the question centred, the word very large, two grey bars that say the
+ * transliteration comes after the answer, "פרק לאותיות" that pulls the joined word apart into its letters and back, and
+ * the readings as three tiles in a row. testIDs `read-word`, `read-split`, `read-translit`.
+ */
+function ReadingSelect({ exercise, gender, onAnswerChange, disabled, result }: ExerciseProps<'read_select'>) {
+  const { theme, colorScheme } = useTheme();
+  const c = theme.colors;
+  const bg2 = mockBg2(c, colorScheme);
+  const r = resolveGender(exercise.prompt, gender);
+  const [split, setSplit] = useState(false);
+  const short = exercise.options.length <= 4 && exercise.options.every((o) => o.length <= 12);
+  return (
+    <View style={{ alignSelf: 'stretch' }}>
+      <AppText style={[styles.readQ, { color: c.text }]} accessibilityRole="header">
+        איך קוראים את זה?
+      </AppText>
+      <SplitWord word={r.ar} split={split} color={c.text} />
+      {result ? (
+        <Text testID="read-translit" style={[styles.readTr, { color: c.textSecondary }]}>
+          {r.heTranslit}
+        </Text>
+      ) : (
+        <View style={styles.hideTr}>
+          <View style={[styles.hideBar, { backgroundColor: bg2 }]} />
+          <Text style={[styles.hideTxt, { color: c.textTertiary }]}>התעתיק יופיע אחרי שתענה</Text>
+          <View style={[styles.hideBar, { backgroundColor: bg2 }]} />
+        </View>
+      )}
+      <View style={{ alignItems: 'center', marginTop: mk(10) }}>
+        <Pressable
+          testID="read-split"
+          accessibilityRole="button"
+          onPress={() => setSplit((v) => !v)}
+          hitSlop={8}
+          style={({ pressed }) => [styles.splitBtn, { backgroundColor: bg2, transform: [{ scale: pressed ? 0.96 : 1 }] }]}
+        >
+          <Text style={[styles.splitTxt, { color: c.text }]}>{split ? 'לחבר בחזרה' : 'פרק לאותיות'}</Text>
+        </Pressable>
+      </View>
+      <View style={{ marginTop: mk(16) }}>
+        <ChoiceList
+          grid={short}
+          items={exercise.options.map((o, i) => ({ key: String(i), node: <Text style={[OPTION_READ, { color: c.text }]}>{o}</Text>, a11y: o }))}
+          disabled={disabled}
+          correctIndex={result ? exercise.answer : undefined}
+          onChange={(index) => onAnswerChange({ kind: 'choice', index })}
+        />
+      </View>
+    </View>
+  );
+}
+
+/** The joined word, or its letters apart (a letter keeps its vowel marks); cross-faded in 450 ms (`.rword.split`). */
+function SplitWord({ word, split, color }: { word: string; split: boolean; color: string }) {
+  const reduceMotion = useReduceMotion();
+  const t = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    if (reduceMotion) t.setValue(split ? 1 : 0);
+    else Animated.timing(t, { toValue: split ? 1 : 0, duration: 450, easing: Easing.bezier(0.2, 0.8, 0.2, 1), useNativeDriver: true }).start();
+  }, [split, t, reduceMotion]);
+  const apart = letterClusters(word).join('\u2002');
+  return (
+    <View style={styles.rword} testID="read-word">
+      <Animated.Text
+        style={[styles.rwordAr, { color, opacity: t.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [1, 0.96] }) }] }]}
+      >
+        {word}
+      </Animated.Text>
+      <Animated.Text
+        accessibilityElementsHidden={!split}
+        importantForAccessibility={split ? 'auto' : 'no-hide-descendants'}
+        style={[styles.rwordAr, { color, opacity: t, transform: [{ scaleX: t.interpolate({ inputRange: [0, 1], outputRange: [0.8, 1] }) }] }]}
+      >
+        {apart}
+      </Animated.Text>
+    </View>
+  );
+}
+
+/** The letters of a word with their marks (harakat, shadda, sukun), tatweel dropped. */
+export function letterClusters(word: string): string[] {
+  const out: string[] = [];
+  for (const ch of word) {
+    if (ch === 'ـ' || ch === ' ') continue;
+    if (/[\u064B-\u065F\u0670]/.test(ch) && out.length) out[out.length - 1] += ch;
+    else out.push(ch);
+  }
+  return out;
+}
+
 const styles = StyleSheet.create({
   wrap: { gap: space.s6, alignSelf: 'stretch' },
   audio: { alignItems: 'center', gap: space.s3 },
   hint: { paddingVertical: space.s2, paddingHorizontal: space.s3 },
+  readQ: { fontFamily: fonts.fontUi[800], fontSize: mk(16), lineHeight: Math.round(mk(16) * 1.35), textAlign: 'center', paddingTop: mk(8) },
+  rword: { height: mk(120), marginTop: mk(16), justifyContent: 'center' },
+  rwordAr: { position: 'absolute', left: 0, right: 0, textAlign: 'center', fontFamily: fonts.fontAr[500], fontSize: mk(72), lineHeight: mk(108), writingDirection: 'rtl' },
+  hideTr: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: mk(6) },
+  hideBar: { width: mk(46), height: mk(9), borderRadius: mk(5) },
+  hideTxt: { fontFamily: fonts.fontUi[400], fontSize: mk(11.5), lineHeight: mk(16) },
+  readTr: { fontFamily: fonts.fontUi[700], fontSize: mk(15), lineHeight: mk(20), textAlign: 'center' },
+  splitBtn: { borderRadius: mk(14), paddingVertical: mk(5), paddingHorizontal: mk(12) },
+  splitTxt: { fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(16) },
 });
+
+/** A reading in a `.ropts` tile: 17 pt bold, centred. */
+const OPTION_READ = { textAlign: 'center', fontFamily: fonts.fontUi[700], fontSize: mk(17), lineHeight: mk(24) } as const;
 
 /** The mockup's `.gopt` text: 14 pt bold, at the start edge. */
 const OPTION_HE = { textAlign: textAlignStart, fontFamily: fonts.fontUi[700], fontSize: mk(14), lineHeight: mk(20) } as const;

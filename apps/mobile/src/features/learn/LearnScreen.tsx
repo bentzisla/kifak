@@ -6,8 +6,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { course, finishedSectionId, getLesson, getUnit, lexicon, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled, wordCatchUpLessons } from '@/data';
-import { AccentProvider, AppText, Card, Icon, Screen, accentForUnit, elevation, fonts, surfaceShadow, mk, useNow, useTheme } from '@/ui';
-import { endEdge, endPadding, startEdge, textAlignStart } from '@/features/lesson/components/layout';
+import { AccentProvider, AppText, Card, Icon, Screen, accentForUnit, accents, elevation, fonts, surfaceShadow, mk, useNow, useTheme } from '@/ui';
+import { endEdge, endPadding, rowFromRight, startEdge, textAlignStart } from '@/features/lesson/components/layout';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
 import { AccountNotice } from '@/features/account/AccountNotice';
@@ -40,6 +40,11 @@ function useOpenCheckpoint() {
   return (unitId: string) => router.push({ pathname: '/checkpoint/[unitId]', params: { unitId } });
 }
 
+/** A part of the course as the mockup's path names it: "חלק 0 · מסלול הקריאה", "A1 · השיחה הראשונה". */
+function sectionName(section: { id: number; titleHe: string; cefr?: string }): string {
+  return section.id === 0 ? `חלק 0 · ${section.titleHe}` : section.cefr ? `${section.cefr.split('→').pop()!.trim()} · ${section.titleHe}` : section.titleHe;
+}
+
 function SectionBanner({
   section,
   doneUnits,
@@ -52,7 +57,7 @@ function SectionBanner({
   const { theme, colorScheme } = useTheme();
   const total = section.units.length;
   const soon = total === 0;
-  const name = section.id === 0 ? `פתיחה · ${section.titleHe}` : section.cefr ? `${section.cefr.split('→').pop()!.trim()} · ${section.titleHe}` : section.titleHe;
+  const name = sectionName(section);
   const count = soon ? 'היחידות יתפרסמו בהמשך' : doneUnits > 0 ? `${doneUnits} מתוך ${total} יחידות` : `${total} יחידות`;
   // The mockup's path: each part of the course is a small chip ("A1 · השיחה הראשונה"), not a heading with a progress bar.
   return (
@@ -205,6 +210,19 @@ function StepNode({ kind, status }: { kind: 'lesson' | 'checkpoint'; status: Ste
 export const LOCKED_NOTE = '{סיים|סיימי} קודם את השיעור הנוכחי';
 const LOCKED_HINT = 'נעול עד שיסתיים השיעור הנוכחי';
 
+/** A reading lesson teaches no words: under its name go the first two whole words it reads (the mockup's "بيت · بنت"). */
+function readingWords(lesson: ReturnType<typeof getLesson>): string[] {
+  const out: string[] = [];
+  for (const e of lesson?.exercises ?? []) {
+    if (e.kind !== 'read_select' && e.kind !== 'type_translit') continue;
+    const ar = typeof e.prompt === 'string' ? undefined : 'ar' in e.prompt && typeof e.prompt.ar === 'string' ? e.prompt.ar : undefined;
+    const bare = ar?.replace(/[\u064B-\u065F\u0670\u0640]/g, '').trim();
+    if (bare && Array.from(bare).length >= 3 && !bare.includes(' ') && !out.includes(bare)) out.push(bare);
+    if (out.length === 2) break;
+  }
+  return out;
+}
+
 function PathRow({
   step,
   index,
@@ -241,11 +259,11 @@ function PathRow({
   const tappable = status !== 'locked';
   const gender = useAppStore((s) => s.prefs.addressGender);
   // What the lesson teaches, in Arabic, under its name: the path reads as a phrasebook (docs/plans/2026-11-redesign.md, screen 2).
-  const arabic = status === 'locked' ? '' : (lesson?.newItems ?? [])
+  const arabic = status === 'locked' ? '' : lesson?.newItems.length ? lesson.newItems
     .filter((id) => !id.startsWith('g.') && lexicon[id])
     .slice(0, 3)
     .map((id) => resolveGender(lexicon[id]!.text, gender).ar)
-    .join(' · ');
+    .join(' · ') : readingWords(lesson).join(' · ');
   const stateLabel =
     status === 'done'
       ? ''
@@ -396,7 +414,9 @@ function UnitCover({ unitId, label, title, state, big }: { unitId: string; label
   const host = useUnitHost(big ? unitId : undefined);
   const art = host ? characterImages(host, 'idle') : undefined;
   const keyId = (getUnit(unitId)?.newItems ?? []).find((id) => !id.startsWith('g.') && lexicon[id]);
-  const keyWord = keyId ? resolveGender(lexicon[keyId]!.text, gender).ar : undefined;
+  // A reading unit has no words of its own: its cover shows the letters it teaches, apart (the mockup's "ا ب ت").
+  const letters = getUnit(unitId)?.newLetters;
+  const keyWord = keyId ? resolveGender(lexicon[keyId]!.text, gender).ar : letters?.length ? letters.slice(0, 3).join(' ') : undefined;
   const fade = state === 'locked' ? 0.55 : 1;
   const arStyle = { fontFamily: fonts.fontAr[500], color: c.onPrimaryFill, writingDirection: 'rtl' as const };
   if (!big) {
@@ -669,7 +689,7 @@ export function PathScreen() {
 function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
   const router = useRouter();
 
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   const open = useOpenLesson();
   const openCheckpoint = useOpenCheckpoint();
   const steps = useAppStore((s) => s.steps);
@@ -846,6 +866,19 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
       }));
   }, [byUnit, includeSection0]);
 
+  // The path shows one part of the course at a time (the mockup's "A1 · השיחה הראשונה ▾"): the part of the next step, or
+  // another the learner picks.
+  const currentSectionId = useMemo(() => {
+    const hit = sections.find((sec) => sec.units.some((u) => u.items.some((i) => i.index === nextIndex)));
+    return hit?.id ?? [...sections].reverse().find((sec) => sec.units.some((u) => u.items.some((i) => isDone(i.index))))?.id ?? sections[0]?.id;
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- isDone follows nextIndex
+  }, [sections, nextIndex]);
+  const [shownId, setShownId] = useState<number | undefined>(undefined);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const shown = sections.find((sec) => sec.id === (shownId ?? currentSectionId));
+  const nextSection = shown ? sections[sections.indexOf(shown) + 1] : undefined;
+  const currentReadingUnit = shown?.id === 0 ? shown.units.find((u) => u.items.some((i) => i.index === nextIndex))?.id : undefined;
+
   const statusOf = (items: Item[]): UnitState => {
     if (!items.length) return 'soon';
     if (items.every((i) => isDone(i.index))) return 'done';
@@ -901,12 +934,63 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
             <MoreToPractice />
           </>
         ) : (
-          <AppText variant="heDisplay" accessibilityRole="header" style={{ fontFamily: 'Heebo_900Black', fontSize: mk(28), lineHeight: mk(36), letterSpacing: -0.8 }}>
-            המסלול
-          </AppText>
+          <View style={{ gap: mk(8) }}>
+            {/* The mockup's `.ptitle`: "המסלול" and, at its other end, the part of the course on show with ▾ to pick another. */}
+            <View style={{ flexDirection: rowFromRight, alignItems: 'flex-end', justifyContent: 'space-between' }}>
+              <AppText variant="heDisplay" accessibilityRole="header" style={{ fontFamily: 'Heebo_900Black', fontSize: mk(28), lineHeight: mk(36), letterSpacing: -0.8 }}>
+                המסלול
+              </AppText>
+              {shown ? (
+                <Pressable
+                  testID="path-section-picker"
+                  accessibilityRole="button"
+                  accessibilityState={{ expanded: pickerOpen }}
+                  accessibilityLabel={`${sectionName(shown)}, החלפת חלק`}
+                  onPress={() => setPickerOpen((v) => !v)}
+                  hitSlop={8}
+                  style={({ pressed }) => ({ borderRadius: 999, paddingHorizontal: mk(12), paddingVertical: mk(5), marginBottom: mk(4), backgroundColor: colorScheme === 'dark' ? theme.colors.surface : theme.colors.bgSunken, opacity: pressed ? 0.75 : 1 })}
+                >
+                  <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(17), color: theme.colors.text }}>{`${sectionName(shown)} ▾`}</Text>
+                </Pressable>
+              ) : null}
+            </View>
+            {pickerOpen ? (
+              <View testID="path-section-list" style={{ borderRadius: mk(18), borderWidth: 1, borderColor: theme.colors.border, overflow: 'hidden' }}>
+                {sections.map((sec, i) => (
+                  <Pressable
+                    key={sec.id}
+                    testID={`path-section-${sec.id}`}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: sec.id === shown?.id }}
+                    onPress={() => {
+                      setShownId(sec.id);
+                      setPickerOpen(false);
+                    }}
+                    style={({ pressed }) => ({ paddingVertical: mk(10), paddingHorizontal: mk(14), borderTopWidth: i === 0 ? 0 : 1, borderTopColor: theme.colors.border, backgroundColor: pressed ? theme.colors.bgSunken : 'transparent' })}
+                  >
+                    <Text style={{ fontFamily: fonts.fontUi[sec.id === shown?.id ? 900 : 700], fontSize: mk(13), lineHeight: mk(19), color: sec.units.length ? theme.colors.text : theme.colors.textTertiary, textAlign: textAlignStart }}>
+                      {sectionName(sec)}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
+            ) : null}
+            {shown?.id === 0 && currentReadingUnit ? (
+              // The mockup's `.rtest`: one who already reads skips ahead through the unit's test.
+              <Pressable
+                testID="path-reading-test"
+                accessibilityRole="button"
+                onPress={() => router.push({ pathname: '/unit-test/[unitId]', params: { unitId: currentReadingUnit } })}
+                style={({ pressed }) => ({ flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'space-between', borderRadius: mk(18), borderWidth: 1.5, borderColor: theme.colors.border, paddingVertical: mk(10), paddingHorizontal: mk(14), opacity: pressed ? 0.75 : 1 })}
+              >
+                <AppText style={{ fontFamily: fonts.fontUi[700], fontSize: mk(13), lineHeight: mk(18) }}>{'כבר {קורא|קוראת} ערבית?'}</AppText>
+                <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13), lineHeight: mk(18), color: accents[accentForUnit(currentReadingUnit)][colorScheme].primary }}>{'למבחן היחידה ‹'}</Text>
+              </Pressable>
+            ) : null}
+          </View>
         )}
 
-        {variant === 'path' && sections.map((section) => {
+        {variant === 'path' && sections.filter((sec) => sec.id === shown?.id).map((section) => {
           const states = section.units.map((u) => statusOf(u.items));
           const doneUnits = states.filter((s) => s === 'done').length;
           const fraction = section.units.length
@@ -916,8 +1000,10 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
               }, 0) / section.units.length
             : 0;
           return (
-            <View key={section.id} style={{ gap: theme.space.s3, marginTop: theme.space.s2 }}>
-              <SectionBanner section={section} doneUnits={doneUnits} fraction={fraction} />
+            <View key={section.id} style={{ gap: theme.space.s3 }}>
+              <View style={{ position: 'absolute', opacity: 0 }} pointerEvents="none">
+                <SectionBanner section={section} doneUnits={doneUnits} fraction={fraction} />
+              </View>
               <View>
                 {section.units.map((u, ui) => {
                   const unit = getUnit(u.id);
@@ -955,6 +1041,14 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
                   count={first?.count ?? 0}
                   onOpen={onContinue}
                 />
+              ) : null}
+              {nextSection?.units[0] ? (
+                // The mockup ends a part with the next part's first unit, faded: where the path goes on.
+                <Pressable testID="path-next-section" accessibilityRole="button" accessibilityLabel={`${sectionName(nextSection)}`} onPress={() => setShownId(nextSection.id)} style={{ opacity: 0.4 }}>
+                  <AccentProvider accent={accentForUnit(nextSection.units[0].id)}>
+                    <UnitCover unitId={nextSection.units[0].id} label={nextSection.units[0].label} title={getUnit(nextSection.units[0].id)?.titleHe ?? nextSection.units[0].titleHe} state="locked" big={false} />
+                  </AccentProvider>
+                </Pressable>
               ) : null}
             </View>
           );

@@ -5,7 +5,8 @@ import { useCallback, useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { lexicon, readingLessons, reviewStatesOf, soundLessons, useAppStore } from '@/data';
-import { AppText, Button, Card, Icon, fonts, mk, useTheme } from '@/ui';
+import { AppText, Button, Icon, fonts, mk, useTheme } from '@/ui';
+import { textAlignStart } from '@/features/lesson/components/layout';
 
 /** ~20 seconds per exercise, 1.2 exercises per item, rounded up. */
 export const minutesFor = (items: number) => Math.max(1, Math.round((Math.min(items, PRACTICE_MAX_ITEMS) * 1.2 * 20) / 60));
@@ -166,7 +167,10 @@ export function MoreToPractice() {
   );
 }
 
-/** A titled list of Section 0 lessons (reading, sounds): one row per lesson, a check once it was played. */
+/**
+ * A titled list of Section 0 lessons (reading, sounds). Folded to one quiet row ("קריאה · 3 מתוך 8 ‹"), as the mockup's
+ * Today has no long lists; a tap opens the rows (one per lesson, a check once it was played).
+ */
 function LessonListCard(props: {
   title: string;
   note: string;
@@ -177,35 +181,49 @@ function LessonListCard(props: {
   onOpen: (lessonId: string) => void;
 }) {
   const { theme } = useTheme();
+  const c = theme.colors;
+  const [open, setOpen] = useState(false);
   if (props.lessons.length === 0) return null;
+  const doneCount = props.lessons.filter((l) => props.done(l.id)).length;
   return (
-    <Card variant="flat" style={{ paddingHorizontal: 0, paddingVertical: 0, overflow: 'hidden' }}>
-      <View style={{ paddingHorizontal: theme.space.s5, paddingTop: theme.space.s4, gap: 2 }}>
-        <AppText variant="heBodyStrong">{props.title}</AppText>
-        <AppText variant="heSmall" color="textSecondary">
-          {props.note}
-        </AppText>
-      </View>
-      {props.lessons.map((l, i) => {
-        const done = props.done(l.id);
-        const title = l.titleHe ?? `שיעור ${i + 1}`;
-        return (
-          <Pressable
-            key={l.id}
-            testID={`${props.idPrefix}-${l.id}`}
-            accessibilityRole="button"
-            accessibilityLabel={`${props.title}, ${title}${done ? ', עשית' : ''}`}
-            onPress={() => props.onOpen(l.id)}
-            style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: theme.space.s4, paddingHorizontal: theme.space.s5, paddingVertical: theme.space.s3 }}
-          >
-            <Icon name={done ? 'checkCircle' : props.icon} size={22} color={done ? 'success' : 'primary'} />
-            <AppText variant="heBody" style={{ flex: 1 }}>
-              {title}
-            </AppText>
-            <Icon name="chevron" size={18} color="textTertiary" />
-          </Pressable>
-        );
-      })}
-    </Card>
+    <View style={{ borderRadius: mk(18), borderWidth: 1, borderColor: c.border, overflow: 'hidden' }}>
+      <Pressable
+        testID={`${props.idPrefix}-toggle`}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityHint={props.note}
+        onPress={() => setOpen((v) => !v)}
+        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: mk(10), paddingVertical: mk(10), paddingHorizontal: mk(14), opacity: pressed ? 0.75 : 1 })}
+      >
+        <Icon name={props.icon} size={mk(18)} color="textSecondary" />
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13.5), lineHeight: mk(19), color: c.text, textAlign: textAlignStart }}>{props.title}</Text>
+          {open ? <Text style={{ fontFamily: fonts.fontUi[400], fontSize: mk(11.5), lineHeight: mk(16), color: c.textSecondary, textAlign: textAlignStart }}>{props.note}</Text> : null}
+        </View>
+        <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(16), color: c.textSecondary }}>{open ? 'סגירה' : `${doneCount} מתוך ${props.lessons.length} ‹`}</Text>
+      </Pressable>
+      {open
+        ? props.lessons.map((l, i) => {
+            const done = props.done(l.id);
+            const title = l.titleHe ?? `שיעור ${i + 1}`;
+            return (
+              <Pressable
+                key={l.id}
+                testID={`${props.idPrefix}-${l.id}`}
+                accessibilityRole="button"
+                accessibilityLabel={`${props.title}, ${title}${done ? ', עשית' : ''}`}
+                onPress={() => props.onOpen(l.id)}
+                style={{ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: theme.space.s4, paddingHorizontal: mk(14), paddingVertical: theme.space.s2, borderTopWidth: 1, borderTopColor: c.border }}
+              >
+                <Icon name={done ? 'checkCircle' : props.icon} size={20} color={done ? 'success' : 'textTertiary'} />
+                <AppText variant="heBody" style={{ flex: 1 }}>
+                  {title}
+                </AppText>
+                <Icon name="chevron" size={18} color="textTertiary" />
+              </Pressable>
+            );
+          })
+        : null}
+    </View>
   );
 }

@@ -456,8 +456,10 @@ function Turn({
         glossable={!filled}
       />
       {verdict ? (
-        <AppText variant="heSmall" style={{ color: verdict === 'wrong' ? colors.error : colors.success, fontFamily: fonts.fontUi[600] }}>
-          {verdict === 'wrong' ? '✕ זו התשובה הנכונה' : '✓ נכון!'}
+        // A missed line shows the right line in the bubble: its note says so plainly, with no ✕ on a right answer (Ben's report,
+        // 2026-11-06: "למה יש x על התשובה הנכונה?").
+        <AppText variant="heSmall" style={{ color: verdict === 'wrong' ? colors.textSecondary : colors.success, fontFamily: fonts.fontUi[600] }}>
+          {verdict === 'wrong' ? 'כך אומרים את זה' : '✓ נכון!'}
         </AppText>
       ) : null}
       {result === 'skipped' ? (
@@ -629,7 +631,7 @@ function LineTiles({ line, gender, showTranslit, disabled, onCommit }: Omit<Task
   }, [target, gender, distractors, tilesTranslit]);
   return (
     <View style={{ gap: space.s4, alignSelf: 'stretch' }}>
-      <TileBuilder tiles={tiles} script="ar" disabled={disabled} onChange={setPlaced} />
+      <TileBuilder tiles={tiles} script="ar" disabled={disabled} onChange={setPlaced} compact />
       <Button title="בדיקה" fullWidth disabled={!placed || disabled} testID="line-check" onPress={() => placed && onCommit({ kind: 'tiles', tiles: placed })} />
     </View>
   );

@@ -14,7 +14,8 @@ import { groupWords, unitNumber, type GroupMode } from './group';
 import { filterHardEntries, hardEntries, type HardEntry } from './hard';
 import { buildWordRows, type WordRow } from './learned';
 import { PairRowCard, WordRowCard } from './WordRowCard';
-import { CountChip, SearchField } from './WordsHeader';
+import { ALPHABET, LettersPanel, useLettersKnown } from './LettersPanel';
+import { CountChip, SearchField, Segmented } from './WordsHeader';
 
 type ListItem = { kind: 'header'; key: string; title: string } | { kind: 'row'; key: string; row: WordRow } | { kind: 'hard'; key: string; entry: HardEntry };
 
@@ -48,6 +49,9 @@ export function WordsScreen() {
   const [group, setGroup] = useState<GroupMode>('unit');
   const [view, setView] = useState<WordsView>('all');
   const [query, setQuery] = useState('');
+  // The mockup's "מילים | אותיות" (ADR 0025 §5: the letters panel is always there, also for one who already reads).
+  const [tab, setTab] = useState<'words' | 'letters'>('words');
+  const lettersKnown = useLettersKnown();
   const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set());
   const { play, enabled } = useArabicAudio();
 
@@ -169,12 +173,24 @@ export function WordsScreen() {
       <View style={{ gap: theme.space.s3, paddingTop: theme.space.s4, paddingBottom: theme.space.s3 }}>
         <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: theme.space.s3 }}>
           <AppText variant="heDisplay" accessibilityRole="header" style={{ fontFamily: 'Heebo_900Black', fontSize: mk(28), lineHeight: mk(36), letterSpacing: -0.8 }}>מילים</AppText>
-          {empty ? null : <CountChip count={rows.length} />}
+          {tab === 'letters' ? <CountChip count={lettersKnown} label={`${lettersKnown} מתוך ${ALPHABET.length} אותיות`} /> : empty ? null : <CountChip count={rows.length} />}
         </View>
-        {empty ? null : <SearchField value={query} onChange={setQuery} />}
+        <Segmented
+          value={tab}
+          options={[
+            { value: 'words', label: 'מילים', testID: 'words-tab-words' },
+            { value: 'letters', label: 'אותיות', testID: 'words-tab-letters' },
+          ]}
+          onChange={setTab}
+        />
+        {empty || tab === 'letters' ? null : <SearchField value={query} onChange={setQuery} />}
       </View>
 
-      {empty ? (
+      {tab === 'letters' ? (
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: theme.space.s6 }}>
+          <LettersPanel />
+        </ScrollView>
+      ) : empty ? (
         <Card variant="soft" testID="words-empty">
           <AppText variant="heBody">עדיין אין מילים. הן יופיעו כאן אחרי השיעורים.</AppText>
         </Card>
@@ -230,7 +246,7 @@ export function WordsScreen() {
           }
         />
       )}
-      {empty ? null : <ReviewFab />}
+      {empty || tab === 'letters' ? null : <ReviewFab />}
     </Screen>
   );
 }
