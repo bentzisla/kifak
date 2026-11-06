@@ -1,10 +1,10 @@
 import { PROBLEM_REPORT_LIMITS } from '@app/sync-protocol';
 import { Image } from 'expo-image';
 import { useEffect, useRef, useState } from 'react';
-import { BackHandler, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View, type LayoutChangeEvent } from 'react-native';
+import { BackHandler, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppText, Button, PillButton, SheetGrabber, fonts, mk, space, surfaceShadow, elevation, useKeyboardHeight, useKeyboardInput, useTheme } from '@/ui';
+import { AppText, Button, PillButton, SheetGrabber, Toggle, fonts, mk, space, surfaceShadow, elevation, useKeyboardHeight, useKeyboardInput, useTheme } from '@/ui';
 
 import { reasonsOf, type ReportTarget } from './build';
 import { copy } from './copy';
@@ -230,17 +230,7 @@ export function ReportSheet({ target, shot: captured, onClose, onSend }: Props) 
                     {copy.shotNote}
                   </AppText>
                 </View>
-                <Switch
-                  testID="report-shot-attach"
-                  value={attach}
-                  onValueChange={setAttach}
-                  accessibilityLabel={`${copy.shotAttach}, ${attach ? 'מופעל' : 'כבוי'}`}
-                  trackColor={{ true: c.primary, false: c.outline }}
-                  thumbColor={c.surface}
-                  ios_backgroundColor={c.outline}
-                  // The native thumb translate is not mirrored in RTL: keep the switch itself left-to-right (as SwitchRow).
-                  style={{ direction: 'ltr' }}
-                />
+                <Toggle testID="report-shot-attach" value={attach} onValueChange={setAttach} onColor={c.primary} accessibilityLabel={`${copy.shotAttach}, ${attach ? 'מופעל' : 'כבוי'}`} />
               </View>
             ) : null}
             <AppText variant="heCaption" color="textSecondary" testID="report-sent-line">
