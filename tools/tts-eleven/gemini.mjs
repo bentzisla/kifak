@@ -1,11 +1,13 @@
 // A second ear for ElevenLabs clips: Gemini listens to each clip next to its text and heTranslit and says how likely a
-// native listener would reject it, and which word sounds wrong. It never replaces Ben's listening (ADR 0015); it runs
-// after his pass and sends back only the clips worth a second listen. Protocol, evidence and limits: GEMINI.md.
+// native listener would reject it, and which word sounds wrong. It runs before Ben's listening page and never replaces
+// it (ADR 0015): flagged lines get a retake before he hears them. Protocol, evidence and limits: GEMINI.md.
 //
-//   node tools/tts-eleven/gemini.mjs ask <lines.json> <clips dir|app> <out dir> [--model gemini-3.8-flash] [--batch 20] [--keys k1,k2] [--wait]
+//   node tools/tts-eleven/gemini.mjs ask <lines.json> <clips dir|app> <out dir> [--model gemini-3.8-flash] [--batch 20] [--keys k1,k2] [--after <model>] [--wait]
 //     Sends the clips (<clips dir>/<key>.mp3, or the app's clip with `app`) in batches and caches one answer per key in
-//     <out dir>/<model>/<key>.json, so a rerun only asks for what is missing. On the free tier's daily quota it stops
-//     (rerun tomorrow), or with --wait sleeps until Google's retry time and goes on.
+//     <out dir>/<model>/<key>.json, so a rerun only asks for what is missing. --after <model> asks only about the lines
+//     that model already flagged with a trusted claim (a flag needs every model, so the result is the same at a fraction
+//     of the cost). Each request's usageMetadata is appended to <out dir>/usage.jsonl. On a daily quota it stops (rerun
+//     later), or with --wait sleeps until Google's retry time and goes on.
 //   node tools/tts-eleven/gemini.mjs flags <lines.json> <out dir> [--models a,b] [--all]
 //     Lists the lines every model flagged with a claim of a trusted kind (see TRUSTED) and writes <out dir>/flags.json.
 //     --all also lists flags whose only claims are of the untrusted kinds.
@@ -14,7 +16,7 @@
 //     toggle and a summary to paste back.
 //
 // GEMINI_API_KEY in the environment (a Google AI Studio key; never in the app or the repo). Dependency-free.
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const DEFAULT_MODELS = ['gemini-3.8-flash', 'gemini-3.7-flash'];
@@ -123,8 +125,9 @@ export async function askBatch({ model, key, batch }, deps = {}) {
     if (res.ok) {
       const data = await res.json();
       const text = data.candidates?.[0]?.content?.parts?.at(-1)?.text;
-      const answers = JSON.parse(text);
-      return new Map(answers.map((a) => [a.clip, { problem: a.problem, issues: a.issues }]));
+      const answers = new Map(JSON.parse(text).map((a) => [a.clip, { problem: a.problem, issues: a.issues }]));
+      answers.usage = data.usageMetadata ?? null;
+      return answers;
     }
     const text = await res.text();
     if (res.status === 429) {
@@ -182,9 +185,14 @@ function loadAnswers(outDir, models, lines) {
       const f = join(outDir, m, `${l.key}.json`);
       if (existsSync(f)) byModel[m].set(l.key, JSON.parse(readFileSync(f, 'utf8')));
     }
-    // A line without every model's answer is never flagged, so say so rather than report a clean unit.
-    const missing = lines.length - byModel[m].size;
-    if (missing) console.warn(`${m}: no answer for ${missing} of ${lines.length} lines (run ask again); they cannot be flagged`);
+  }
+  // A line without every model's answer is never flagged, so say so rather than report a clean unit. A later model
+  // only needs the lines the models before it flagged (ask --after).
+  let needed = lines;
+  for (const m of models) {
+    const missing = needed.filter((l) => !byModel[m].has(l.key)).length;
+    if (missing) console.warn(`${m}: no answer for ${missing} of ${needed.length} lines it needs (run ask again); they cannot be flagged`);
+    needed = flagsFor(needed, { [m]: byModel[m] }).map((f) => ({ key: f.key, ar: f.ar }));
   }
   return byModel;
 }
@@ -240,6 +248,11 @@ async function ask(linesPath, clipsDir, outDir, opts) {
   mkdirSync(dir, { recursive: true });
   let lines = JSON.parse(readFileSync(linesPath, 'utf8'));
   if (opts.keys) lines = lines.filter((l) => opts.keys.includes(l.key));
+  if (opts.after) {
+    const flagged = new Set(flagsFor(lines, loadAnswers(outDir, [opts.after], lines)).map((f) => f.key));
+    lines = lines.filter((l) => flagged.has(l.key));
+    console.log(`--after ${opts.after}: ${lines.length} lines it flagged`);
+  }
   const todo = lines.filter((l) => existsSync(clipPath(clipsDir, l.key)) && !existsSync(join(dir, `${l.key}.json`)));
   const missingClips = lines.filter((l) => !existsSync(clipPath(clipsDir, l.key))).length;
   const batches = [];
@@ -265,13 +278,18 @@ async function ask(linesPath, clipsDir, outDir, opts) {
         await sleepMs((e.wait + 120) * 1000);
       }
     }
+    appendFileSync(
+      join(outDir, 'usage.jsonl'),
+      `${JSON.stringify({ at: new Date().toISOString(), model: opts.model, clips: batch.length, usage: answers.usage })}\n`,
+    );
     let missing = 0;
     batch.forEach((l, i) => {
       const a = answers.get(i + 1);
       if (!a) missing += 1;
       else writeFileSync(join(dir, `${l.key}.json`), JSON.stringify(a));
     });
-    console.log(`request ${n + 1}/${batches.length}: ${batch.length - missing} answers${missing ? `, ${missing} missing (asked again on the next run)` : ''}`);
+    const tokens = answers.usage ? `, ${answers.usage.promptTokenCount ?? '?'} in / ${answers.usage.candidatesTokenCount ?? '?'} out tokens` : '';
+    console.log(`request ${n + 1}/${batches.length}: ${batch.length - missing} answers${missing ? `, ${missing} missing (asked again on the next run)` : ''}${tokens}`);
   }
   console.log('done');
 }
@@ -302,6 +320,7 @@ async function main() {
       model: opt('model', DEFAULT_MODELS[0]),
       batch: Number(opt('batch', 20)),
       keys: opt('keys')?.split(','),
+      after: opt('after'),
       wait: flag('wait'),
     });
   } else if (cmd === 'flags' && pos.length === 3) {

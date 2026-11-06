@@ -50,7 +50,8 @@ const response = (status, body) => ({
   json: async () => body,
   text: async () => (typeof body === 'string' ? body : JSON.stringify(body)),
 });
-const ok = (answers) => response(200, { candidates: [{ content: { parts: [{ text: JSON.stringify(answers) }] } }] });
+const ok = (answers, usageMetadata) =>
+  response(200, { candidates: [{ content: { parts: [{ text: JSON.stringify(answers) }] } }], usageMetadata });
 
 test('askBatch numbers the clips, retries a 5xx and a per-minute 429, and stops on the daily quota', async () => {
   const batch = [
@@ -61,7 +62,7 @@ test('askBatch numbers the clips, retries a 5xx and a per-minute 429, and stops 
   const replies = [
     response(503, 'busy'),
     response(429, quota('GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 10)),
-    ok([{ clip: 1, problem: 0.9, issues: [] }, { clip: 2, problem: 0, issues: [] }]),
+    ok([{ clip: 1, problem: 0.9, issues: [] }, { clip: 2, problem: 0, issues: [] }], { promptTokenCount: 900, candidatesTokenCount: 40 }),
   ];
   const fetch = async (url, init) => {
     sent.push(JSON.parse(init.body));
@@ -74,6 +75,7 @@ test('askBatch numbers the clips, retries a 5xx and a per-minute 429, and stops 
   assert.match(parts[3].text, /^Clip 2\. Arabic: كان/);
   assert.equal(parts[4].inline_data.data, Buffer.from('b').toString('base64'));
   assert.equal(answers.get(1).problem, 0.9);
+  assert.deepEqual(answers.usage, { promptTokenCount: 900, candidatesTokenCount: 40 });
 
   const daily = async () => response(429, quota('GenerateRequestsPerDayPerProjectPerModel-FreeTier', 7200));
   await assert.rejects(askBatch({ model: 'm', key: 'k', batch }, { fetch: daily, sleep: async () => {} }), (e) => e.wait === 7200);

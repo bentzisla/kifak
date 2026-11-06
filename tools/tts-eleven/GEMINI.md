@@ -49,12 +49,11 @@ stress.
 
 - `GEMINI_API_KEY`: a Google AI Studio key (aistudio.google.com/apikey) in the user environment on Ben's PC. Never in
   the app or the repo.
-- **Free tier** (Ben chose it, 2026-10-24): about 9 requests a day per model in October 2026, so the script sends 20
-  clips per request (one answer per clip; checked against single-clip requests, the answers matched). That is about
-  180 clips a day per model. Each model has its own quota, so run both models side by side. On the free tier Google may
-  use what is sent to improve its models; the clips are course audio, nothing personal.
+- **Paid, Tier 1** (since 2026-11-06; the free tier of 2026-10-24 allowed about 9 requests a day per model). The
+  script still sends 20 clips per request (one answer per clip; checked against single-clip requests, the answers
+  matched). 96 clips took about 10 minutes per model, with no quota stop.
 - Models: `gemini-3.8-flash` and `gemini-3.7-flash` (the defaults). They agree on 95% of clips; asking both and
-  keeping only what both flag halves the false alarms. A model can be busy for hours (HTTP 503 "high demand", or no
+  keeping only what both flag halves the false alarms. Run 3.8 first and 3.7 with `--after` (Steps). A model can be busy for hours (HTTP 503 "high demand", or no
   answer): the script retries, and a rerun picks up where it stopped.
 
 ## Steps
@@ -64,11 +63,15 @@ From the repo root, for a unit whose first takes are in `tts-samples/eleven-u33/
 
 ```powershell
 node tools/tts-eleven/gemini.mjs ask tts-samples/eleven-u33/lines.json tts-samples/eleven-u33/v4 tts-samples/eleven-u33/gemini --model gemini-3.8-flash
-node tools/tts-eleven/gemini.mjs ask tts-samples/eleven-u33/lines.json tts-samples/eleven-u33/v4 tts-samples/eleven-u33/gemini --model gemini-3.7-flash
+node tools/tts-eleven/gemini.mjs ask tts-samples/eleven-u33/lines.json tts-samples/eleven-u33/v4 tts-samples/eleven-u33/gemini --model gemini-3.7-flash --after gemini-3.8-flash
 node tools/tts-eleven/gemini.mjs flags tts-samples/eleven-u33/lines.json tts-samples/eleven-u33/gemini
 node tools/tts-eleven/gemini.mjs page tts-samples/eleven-u33/lines.json tts-samples/eleven-u33/v4 tts-samples/eleven-u33/gemini tts-samples/eleven-u33/gemini.html
 ```
 
+- **The second model hears only what the first flagged** (`--after gemini-3.8-flash`): a flag needs both models, so
+  asking 3.7 about the lines 3.8 passed cannot change the result, and it costs about a tenth of a second full run.
+- Every request's `usageMetadata` (tokens in and out) goes to `<out dir>/usage.jsonl`, one JSON line per request, and
+  `ask` prints the tokens of each request; that is the record of what a run cost.
 - `ask` caches one answer per clip in `<out dir>/<model>/<key>.json`; when the daily quota runs out it says so and
   stops; rerun the same command the next day (`--wait` sleeps until Google's retry time instead). `--keys k1,k2` asks
   about some lines only (for example only the ones Ben did not mark).
