@@ -169,8 +169,14 @@ Write-Host "version $version, versionCode $versionCode"
 Step 'gradle' {
   # The JS bundle task only watches apps/mobile, not generated/content (content edits, the -Bundle scope): without this,
   # Gradle calls it UP-TO-DATE and packages the previous build's JS and mp3s (2026-11-04: a section1 build kept the full
-  # course's 3498 clips). Deleting its outputs makes it run on every build.
-  foreach ($d in @('generated\assets\createBundleReleaseJsAndAssets', 'generated\res\createBundleReleaseJsAndAssets')) {
+  # course's 3498 clips). Deleting its outputs makes it run on every build. Metro writes the clips to
+  # generated\res\react\release and adds files there without removing old ones, and the merged resources keep them too:
+  # with only the task's own folders deleted, 1.10.2 to 1.10.11 still shipped ~3500 clips (2026-11-06). All of them go.
+  foreach ($d in @(
+      'generated\assets\createBundleReleaseJsAndAssets', 'generated\res\createBundleReleaseJsAndAssets',
+      'generated\assets\react', 'generated\res\react',
+      'intermediates\merged-not-compiled-resources\release', 'intermediates\packaged_res\release',
+      'intermediates\merged_res\release')) {
     Remove-Item -Recurse -Force (Join-Path $android "app\build\$d") -ErrorAction SilentlyContinue
   }
   Push-Location $android
@@ -188,6 +194,17 @@ $apk = Join-Path $android 'app\build\outputs\apk\release\app-release.apk'
 # this is the one place that notices R8 removed one, before the APK reaches the phone or the update channel.
 Step 'r8-check' {
   Run node @((Join-Path $Worktree 'tools\phone-build\r8-check.mjs'), (Join-Path $android 'app\build\outputs\mapping\release\mapping.txt'))
+}
+
+# The APK must hold the clips the content step bundled, not stale ones from an earlier build (2026-11-06).
+Step 'clip-check' {
+  $assets = Join-Path $Worktree 'generated\content\app-tts-assets.ts'
+  $bundled = @(Select-String -Path $assets -Pattern 'require\(' -AllMatches).Count
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  $zip = [IO.Compression.ZipFile]::OpenRead($apk)
+  try { $inApk = @($zip.Entries | Where-Object { $_.FullName -like '*.mp3' }).Count } finally { $zip.Dispose() }
+  Write-Host "clips: $bundled bundled (APP_BUNDLE=$Bundle), $inApk mp3 in the APK, APK $([math]::Round((Get-Item $apk).Length / 1MB, 1)) MB"
+  if ($inApk -gt $bundled + 50) { throw "The APK has $inApk mp3 files but the content bundles ${bundled}: stale clips from an earlier build. APK: $apk" }
 }
 
 if (-not $NoInstall) {
