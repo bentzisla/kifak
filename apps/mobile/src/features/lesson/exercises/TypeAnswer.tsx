@@ -28,6 +28,13 @@ interface FieldProps {
   initial?: { text: string; mode: InputMode };
 }
 
+/** The script a typed answer is in: Arabic letters only, Hebrew letters only, or undecided (empty, mixed, digits). */
+export function typedScript(t: string): InputMode | undefined {
+  const ar = /[\u0600-\u06FF]/.test(t);
+  const he = /[\u05D0-\u05EA]/.test(t);
+  return ar && !he ? 'ar' : he && !ar ? 'translit' : undefined;
+}
+
 /** Text field + (optional) mode toggle producing `{kind:'typed', text, mode}`. Also the typed `say` line of a dialogue (ADR 0021). */
 export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, onSubmit, initial }: FieldProps) {
   const { theme, colorScheme } = useTheme();
@@ -45,7 +52,18 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
   // The player lifts its bottom bar above the keyboard only while this field is focused (see ui/keyboardState).
   const keyboard = useKeyboardInput();
 
-  const emit = (t: string, m: InputMode) => onAnswerChange(t.trim() ? { kind: 'typed', text: t, mode: m } : undefined);
+  // An answer typed in the other script is not a wrong answer (Ben, 2026-11-06). Where the field has the switch it is checked
+  // in the script it was typed in; where only one script is checked, "בדיקה" waits and a line says what was asked.
+  const [offScript, setOffScript] = useState<InputMode | undefined>();
+  const emit = (t: string, m: InputMode) => {
+    const typed = typedScript(t);
+    const other = typed !== undefined && typed !== m ? typed : undefined;
+    setOffScript(other);
+    if (!t.trim()) onAnswerChange(undefined);
+    else if (!other) onAnswerChange({ kind: 'typed', text: t, mode: m });
+    else if (allowModes) onAnswerChange({ kind: 'typed', text: t, mode: other });
+    else onAnswerChange(undefined);
+  };
   // The draft is an answer like any other: "בדיקה" is enabled at once.
   useEffect(() => {
     if (start) emit(start.text, start.mode);
@@ -60,6 +78,7 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
     // The field re-mounts (see its key) and the old one may not report its blur.
     keyboard.onBlur();
     setText('');
+    setOffScript(undefined);
     onAnswerChange(undefined);
     lightHaptic();
   };
@@ -118,6 +137,17 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
           { backgroundColor: c.bg, color: c.text, borderColor: focused ? c.textTertiary : c.border },
         ]}
       />
+      {offScript ? (
+        <AppText testID="typing-off-script" accessibilityLiveRegion="polite" variant="heSmall" style={{ textAlign: 'center', color: c.textSecondary, fontFamily: fonts.fontUi[700], fontSize: mk(12), lineHeight: mk(17) }}>
+          {allowModes
+            ? offScript === 'ar'
+              ? 'כתבת בערבית, אז נבדוק בערבית'
+              : 'כתבת בתעתיק, אז נבדוק בתעתיק'
+            : offScript === 'ar'
+              ? 'כתבת בערבית, וכאן מבקשים תעתיק בעברית'
+              : 'כתבת בעברית, וכאן מבקשים לכתוב בערבית'}
+        </AppText>
+      ) : null}
     </View>
   );
 }

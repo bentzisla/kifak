@@ -19,7 +19,7 @@ import { UpdatePrompt } from '@/features/update/UpdatePrompt';
 import { characterImages } from '@/features/characters/art';
 import { canDoShort } from './canDo';
 import { LESSON_MINUTES } from './continueHero';
-import { useUnitHost } from './useUnitHost';
+import { unitPose, useUnitHost } from './useUnitHost';
 import { CatchUpCard } from './CatchUpCard';
 import { ContinuePath, unitIdOf, unitLabelHe, useContinueAction, useReviewFirst } from './ContinuePath';
 import { WeekStrip } from './WeekRow';
@@ -412,7 +412,7 @@ function UnitCover({ unitId, label, title, state, big }: { unitId: string; label
   const c = theme.colors;
   const gender = useAppStore((s) => s.prefs.addressGender);
   const host = useUnitHost(big ? unitId : undefined);
-  const art = host ? characterImages(host, 'idle') : undefined;
+  const art = host ? characterImages(host, unitPose(unitId)) : undefined;
   const keyId = (getUnit(unitId)?.newItems ?? []).find((id) => !id.startsWith('g.') && lexicon[id]);
   // A reading unit has no words of its own: its cover shows the letters it teaches, apart (the mockup's "ا ب ت").
   const letters = getUnit(unitId)?.newLetters;
@@ -437,7 +437,7 @@ function UnitCover({ unitId, label, title, state, big }: { unitId: string; label
     <View testID={`unit-cover-${unitId}`} style={{ height: mk(128), borderRadius: mk(24), backgroundColor: c.primaryFill, overflow: 'hidden', opacity: fade }}>
       {art ? (
         <View style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <Image source={art.full} contentFit="contain" contentPosition="bottom" style={{ position: 'absolute', bottom: mk(-30), [endEdge]: mk(-8), width: mk(130), height: mk(150) }} />
+          <Image source={art.full} contentFit="contain" contentPosition="bottom" style={{ position: 'absolute', bottom: mk(-26), [endEdge]: mk(-10), width: mk(112), height: mk(132) }} />
           {/* The fade of the unit's colour between the text and the figure. */}
           <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" preserveAspectRatio="none">
             <Defs>
@@ -450,7 +450,7 @@ function UnitCover({ unitId, label, title, state, big }: { unitId: string; label
           </Svg>
         </View>
       ) : null}
-      <View style={{ flex: 1, justifyContent: 'flex-end', paddingVertical: mk(12), paddingHorizontal: mk(14), [endPadding]: art ? mk(96) : mk(14) }}>
+      <View style={{ flex: 1, justifyContent: 'flex-end', paddingVertical: mk(12), paddingHorizontal: mk(14), [endPadding]: art ? mk(108) : mk(14) }}>
         <Text style={[coverText.small, { color: c.onPrimaryFill }]}>{label}</Text>
         <Text style={[coverText.b, { color: c.onPrimaryFill, fontSize: mk(18), lineHeight: mk(25) }]} numberOfLines={2}>{title}</Text>
         {keyWord ? <Text accessibilityLanguage="ar" numberOfLines={1} style={[arStyle, { fontSize: mk(34), lineHeight: mk(46), marginTop: mk(2), textAlign: textAlignStart }]}>{keyWord}</Text> : null}
