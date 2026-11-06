@@ -1,11 +1,10 @@
 import { bothGenders, heG } from '@app/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
+import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
 import { AppText, FocusPressable, Icon, fonts, mk, useTheme } from '@/ui';
 
-import { ArabicBlock } from '../components/ArabicBlock';
 import { rowFromRight } from '../components/layout';
 import { Prompt } from '../components/Prompt';
 import { correctHaptic, wrongHaptic } from '../haptics';
@@ -134,7 +133,7 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
               style={[styles.card, { minHeight: cardHeight }, ...style('ar', i)]}
             >
               <View style={styles.content}>
-                <ArabicBlock text={p.ar} gender={gender} showTranslit={showTranslit} size="S" bothForms color={textColor('ar', i)} />
+                <PairArabic text={p.ar} showTranslit={showTranslit} color={textColor('ar', i) ?? c.text} translitColor={textColor('ar', i) ?? c.textSecondary} />
               </View>
               {badge('ar', i)}
             </FocusPressable>
@@ -166,6 +165,29 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
   );
 }
 
+/**
+ * The Arabic face of a tile, at the mockup's size (`.gmatch .ar`, 20px) and with a tight line: the shared ArabicBlock pads
+ * its line for vowels in running text, which with the transliteration under it made every tile about 90 tall and five pairs
+ * did not fit without scrolling (Ben's report, 2026-11-06). Both gender forms, as before; the transliteration is one small
+ * line and the Arabic shrinks rather than wrap past two lines.
+ */
+function PairArabic({ text, showTranslit, color, translitColor }: { text: Parameters<typeof bothGenders>[0]; showTranslit: boolean; color: string; translitColor: string }) {
+  const t = bothGenders(text);
+  const ar = showTranslit && t.arVocalized ? t.arVocalized : t.ar;
+  return (
+    <View style={{ alignItems: 'center', alignSelf: 'stretch' }}>
+      <Text accessibilityLanguage="ar" numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75} style={[styles.ar, { color }]}>
+        {ar}
+      </Text>
+      {showTranslit && t.heTranslit ? (
+        <Text numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8} style={[styles.tr, { color: translitColor }]}>
+          {t.heTranslit}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
 /** The tile height when everything fits (Arabic S + transliteration on one line each). */
 // The mockup's tile is 50 tall; with a transliteration line under the Arabic it grows to fit (`fit`).
 const CARD_MIN_HEIGHT = mk(50);
@@ -178,4 +200,6 @@ const styles = StyleSheet.create({
   marked: { borderWidth: 2, borderBottomWidth: 2 },
   content: { alignSelf: 'stretch', alignItems: 'center' },
   badge: { position: 'absolute', top: 4, end: 6 },
+  ar: { fontFamily: 'NotoNaskhArabic_500Medium', fontSize: mk(20), lineHeight: mk(30), textAlign: 'center', writingDirection: 'rtl' },
+  tr: { fontFamily: fonts.fontUi[500], fontSize: mk(11), lineHeight: mk(14), textAlign: 'center' },
 });
