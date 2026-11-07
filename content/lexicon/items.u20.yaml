@@ -735,3 +735,63 @@ items:
   tags:
   - u20
   reviewStatus: draft
+# ADR 0023 catch-up (u20.l11): الشهر الجاي, السنة الجاية, برّا البلاد, رح أتخرّج.
+- id: c.ishahr_eljay
+  kind: chunk
+  importance: 2
+  text:
+    ar: الشهر الجاي
+    heTranslit: אִשַּהְר אִלְגַ'אי
+  he:
+  - בחודש הבא
+  pos: phrase
+  audio: []
+  introducedIn: u20.l11
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.issane_eljaye
+  kind: chunk
+  importance: 2
+  text:
+    ar: السنة الجاية
+    heTranslit: אִסַּנֶה אִלְגַ'איֶה
+  he:
+  - בשנה הבאה
+  pos: phrase
+  audio: []
+  introducedIn: u20.l11
+  tags:
+  - u20
+  reviewStatus: draft
+# TODO(native): برّا البلاد "abroad": the everyday phrase (رح أروح برّا البلاد)?
+- id: c.barra_lblaad
+  kind: chunk
+  importance: 3
+  text:
+    ar: برّا البلاد
+    heTranslit: בַּרַּא אִלְבְּלַאד
+  he:
+  - חוץ לארץ
+  - בחוץ לארץ
+  pos: phrase
+  audio: []
+  introducedIn: u20.l11
+  tags:
+  - u20
+  reviewStatus: draft
+# TODO(native): رح أتخرّج (raḥ atxarraž) "I will graduate": אַתְח'ַרַּג' as written?
+- id: c.rah_atkharraj
+  kind: chunk
+  importance: 3
+  text:
+    ar: رح أتخرّج
+    heTranslit: רַח אַתְח'ַרַּג'
+  he:
+  - אני אסיים את הלימודים
+  pos: verb
+  audio: []
+  introducedIn: u20.l11
+  tags:
+  - u20
+  reviewStatus: draft
