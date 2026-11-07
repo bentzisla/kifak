@@ -104,7 +104,11 @@ function keysNeededBy(unitIds: Set<string>): Set<string> {
   const walk = (node: unknown): void => {
     if (Array.isArray(node)) return node.forEach(walk);
     if (!node || typeof node !== "object") return;
-    if (isArText(node)) return add(node);
+    // An ArText may carry its own speaker (speak_respond's questionAudio), whose voice is in the key.
+    if (isArText(node)) {
+      const speaker = (node as { speaker?: unknown }).speaker;
+      return add(node, typeof speaker === "string" ? genderOf.get(speaker) : undefined);
+    }
     const o = node as Record<string, unknown>;
     if (typeof o.speaker === "string" && isArText(o.text)) {
       add(o.text, genderOf.get(o.speaker));
