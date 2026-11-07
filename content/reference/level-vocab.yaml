@@ -164,7 +164,7 @@ words:
   - { level: A2, ar: مية, he: מאה, items: [w.miyye] }
   - { level: A2, ar: ألف, he: אלף, items: [w.alf] }
   - { level: A2, ar: أوّل, he: ראשון, items: [c.awwal_yom, c.awwal_shi] }
-  - { level: A2, ar: تاني, he: שני (במספור), catchUp: u24 }   # w.tani teaches "other" (CX-04)
+  - { level: A2, ar: تاني, he: שני (במספור), items: [w.taani] }   # w.tani teaches "other" (CX-04)
   - { level: A2, ar: تالت, he: שלישי, items: [w.taalet] }
   # Time
   - { level: A1, ar: ساعة, he: שעה, items: [w.sa3a] }
@@ -498,7 +498,7 @@ words:
   - { level: A1, ar: حبيبي, he: "חביבי, יקירי (פנייה)", items: [c.habibi] }
   - { level: A2, ar: جوّا, he: בפנים, items: [w.juwwa] }
   - { level: A2, ar: خلّيني, he: תן לי (ל...), items: [c.khalleeni] }
-  - { level: A2, ar: بلد, he: "עיר, כפר (המקום שלי)", catchUp: u24 }
+  - { level: A2, ar: بلد, he: "עיר, כפר (המקום שלי)", items: [w.balad] }
   # Found 2026-10-24 by an independent blind list (689 words written without seeing this list), missing from both
   - { level: A2, ar: بالنصّ, he: באמצע, items: [c.bin_nuss] }
   - { level: A2, ar: مشان, he: בשביל, items: [w.mishaan] }
@@ -639,7 +639,7 @@ words:
   - { level: A2, ar: متقاعد, he: גמלאי, items: [w.mit2aa3ed] }
   - { level: A2, ar: لغة الأم, he: שפת אם, items: [c.lughti_il2umm], lemma: true }
   - { level: A2, ar: مسلسل, he: סדרה (בטלוויזיה), items: [w.musalsal] }
-  - { level: A2, ar: إحكيلي عن حالك, he: ספר לי על עצמך, catchUp: u24 }
+  - { level: A2, ar: إحكيلي عن حالك, he: ספר לי על עצמך, items: [c.ihkeeli_3an_haalak] }
   - { level: A2, ar: فاهم, he: מבין (עכשיו), items: [w.faahem] }
   - { level: A2, ar: مفهوم, he: מובן, items: [c.mafhoom] }
   - { level: A2, ar: واضح, he: ברור, items: [w.waadeh] }
@@ -686,4 +686,4 @@ words:
   - { level: B1, ar: خلفية, he: רקע, catchUp: u28 }
   - { level: B1, ar: جودة, he: איכות, catchUp: u28 }
   - { level: B1, ar: مدّة, he: משך זמן, catchUp: u22 }
-  - { level: A2, ar: حاول, he: ניסה, catchUp: u24 }
+  - { level: A2, ar: حاول, he: ניסה, items: [c.haawalt], lemma: true }

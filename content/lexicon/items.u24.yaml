@@ -741,3 +741,72 @@ items:
   tags:
   - u24
   reviewStatus: draft
+# ADR 0023 catch-up (u24.l10): إحكيلي عن حالك, بلد, ثاني (ordinal), حاولت.
+# TODO(native): إحكيلي عن حالك / إحكيلي عن حالِك "tell me about yourself": natural?
+- id: c.ihkeeli_3an_haalak
+  kind: chunk
+  importance: 2
+  text:
+    ar: إحكيلي عن حالك / إحكيلي عن حالِك
+    heTranslit: אִחְכִּילִי עַן חַאלַכּ / אִחְכִּילִי עַן חַאלִכּ
+    byGender:
+      m:
+        ar: إحكيلي عن حالك
+        heTranslit: אִחְכִּילִי עַן חַאלַכּ
+      f:
+        ar: إحكيلي عن حالِك
+        heTranslit: אִחְכִּילִי עַן חַאלִכּ
+  he:
+  - "{ספר|ספרי} לי על עצמך"
+  pos: phrase
+  audio: []
+  introducedIn: u24.l10
+  tags:
+  - u24
+  reviewStatus: draft
+# TODO(native): بلد "my town or village" (بلدي, وين بلدك؟), feminine in speech?
+- id: w.balad
+  kind: word
+  importance: 2
+  text:
+    ar: بلد
+    heTranslit: בַּלַד
+  he:
+  - עיר, כפר (המקום שלי)
+  pos: noun
+  audio: []
+  introducedIn: u24.l10
+  tags:
+  - u24
+  reviewStatus: draft
+# The ordinal "second" (u24.l7 taught ثالث and on). Same word as w.tani "other" (u10.l4).
+- id: w.taani
+  kind: word
+  importance: 3
+  text:
+    ar: ثاني
+    heTranslit: תַאנִי
+  he:
+  - שני (במספור)
+  pos: adj
+  acceptedVariants:
+  - تاني
+  audio: []
+  introducedIn: u24.l10
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.haawalt
+  kind: chunk
+  importance: 3
+  text:
+    ar: حاولت
+    heTranslit: חַאוַלְת
+  he:
+  - ניסיתי
+  pos: verb
+  audio: []
+  introducedIn: u24.l10
+  tags:
+  - u24
+  reviewStatus: draft
