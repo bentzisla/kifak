@@ -494,7 +494,7 @@ words:
   - { level: A2, ar: اتّصلت, he: התקשרתי, catchUp: u17 }
   - { level: A2, ar: الشهر الجاي, he: בחודש הבא, catchUp: u20 }
   - { level: A2, ar: السنة الجاية, he: בשנה הבאה, catchUp: u20 }
-  - { level: A1, ar: باي, he: ביי, catchUp: u01 }
+  - { level: A1, ar: باي, he: ביי, items: [c.bye] }
   - { level: A1, ar: حبيبي, he: "חביבי, יקירי (פנייה)", items: [c.habibi] }
   - { level: A2, ar: جوّا, he: בפנים, catchUp: u14 }
   - { level: A2, ar: خلّيني, he: תן לי (ל...), catchUp: u23 }
@@ -628,10 +628,10 @@ words:
   - { level: A2, ar: بتعمل معروف, he: תעשה טובה (בבקשה), catchUp: u25 }
   - { level: B1, ar: أغلبك, he: להטריח (בבקשה), catchUp: u25 }
   - { level: A2, ar: نشكر الله, he: תודה לאל, catchUp: u25 }
-  - { level: A2, ar: شو الوضع, he: מה המצב, catchUp: u01 }
-  - { level: A2, ar: كيف أمورك, he: מה העניינים, catchUp: u01 }
-  - { level: A1, ar: هيك هيك, he: ככה ככה, catchUp: u01 }
-  - { level: A1, ar: ممتاز, he: מצוין, catchUp: u01 }
+  - { level: A2, ar: شو الوضع, he: מה המצב, items: [c.shu_elwad3] }
+  - { level: A2, ar: كيف أمورك, he: מה העניינים, items: [c.keef_umoorak] }
+  - { level: A1, ar: هيك هيك, he: ככה ככה, items: [c.heek_heek] }
+  - { level: A1, ar: ممتاز, he: מצוין, items: [w.mumtaaz] }
   - { level: A2, ar: حاسس, he: מרגיש, catchUp: u16 }
   - { level: A2, ar: أصل, he: מקור (מאיפה במקור), catchUp: u02 }
   - { level: A2, ar: جنوب, he: דרום, catchUp: u05 }

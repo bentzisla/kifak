@@ -773,3 +773,69 @@ items:
   tags:
   - u01
   reviewStatus: draft
+# TODO(native): ADR 0023 catch-up (u01.l7). باي for "bye" among friends: natural everywhere, or young/urban only?
+- id: c.bye
+  kind: chunk
+  importance: 2
+  text:
+    ar: باي
+    heTranslit: בַּאי
+  he:
+  - ביי
+  pos: phrase
+  audio: []
+  introducedIn: u01.l7
+  tags:
+  - u01
+  reviewStatus: draft
+# TODO(native): ADR 0023 catch-up (u01.l7). شو الوضع؟ between friends; is it as common as كيفك؟
+- id: c.shu_elwad3
+  kind: chunk
+  importance: 2
+  text:
+    ar: شو الوضع؟
+    heTranslit: שוּ אִלְוַצְ'ע?
+  he:
+  - מה המצב?
+  pos: phrase
+  audio: []
+  introducedIn: u01.l7
+  tags:
+  - u01
+  reviewStatus: draft
+# TODO(native): ADR 0023 catch-up (u01.l7). كيف أمورك؟ (umurak / umurik): the everyday form?
+- id: c.keef_umoorak
+  kind: chunk
+  importance: 2
+  text:
+    ar: كيف أمورك؟
+    heTranslit: כִּיף אֻמוּרַכּ / כִּיף אֻמוּרִכּ
+    byGender:
+      m:
+        ar: كيف أمورَك؟
+        heTranslit: כִּיף אֻמוּרַכּ
+      f:
+        ar: كيف أمورِك؟
+        heTranslit: כִּיף אֻמוּרִכּ
+  he:
+  - מה העניינים?
+  pos: phrase
+  audio: []
+  introducedIn: u01.l7
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.heek_heek
+  kind: chunk
+  importance: 2
+  text:
+    ar: هيك هيك
+    heTranslit: הֵיכּ הֵיכּ
+  he:
+  - ככה ככה
+  pos: phrase
+  audio: []
+  introducedIn: u01.l7
+  tags:
+  - u01
+  reviewStatus: draft

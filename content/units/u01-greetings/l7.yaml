@@ -1,0 +1,158 @@
+# ADR 0023 catch-up lesson: باي, شو الوضع؟, كيف أمورك؟ and هيك هيك, using only u01 items.
+# TODO(native): between friends, is شو الوضع؟ answered naturally with هيك هيك، والله, and كيف أمورك؟ with كلّه تمام؟
+id: u01.l7
+type: intro
+titleHe: "מה המצב?"
+newItems:
+- c.shu_elwad3
+- c.keef_umoorak
+- c.heek_heek
+- c.bye
+reviewItems:
+- c.keefak
+- w.mneeh
+- c.alhamdulillah
+- c.kullo_tamam
+- c.maa_issalame
+- c.ahlan_wa_sahlan
+- c.ahlan_feek
+- c.w_inta
+- w.ya
+exercises:
+- kind: intro_card
+  item: c.shu_elwad3
+- kind: intro_card
+  item: c.keef_umoorak
+- kind: tip_card
+  titleHe: "בין חברים"
+  bodyHe: "{ar:شو الوضع؟} (מה המצב?) ו{ar:كيف أمورك؟} (מה העניינים?) הן כמו {ar:كيفك؟}, אבל חבריות יותר. עונים אותו דבר: {ar:منيح} או {ar:كلّه تمام}."
+  examples:
+  - ar: شو الوضع؟
+    heTranslit: שוּ אִלְוַצְ'ע?
+  - ar: كلّه تمام
+    heTranslit: כֻּלּוֹ תַמַאם
+- kind: listen_select
+  prompt: c.shu_elwad3
+  options:
+  - מה המצב?
+  - להתראות
+  - ככה ככה
+  - ברוך הבא
+  answer: 0
+- kind: intro_card
+  item: c.heek_heek
+- kind: intro_card
+  item: c.bye
+- kind: tip_card
+  titleHe: "ככה ככה, וביי"
+  bodyHe: "{ar:هيك هيك} = ככה ככה, לא טוב ולא רע. {ar:باي} = ביי, בין חברים; לאדם מבוגר אומרים {ar:مع السلامة}."
+  examples:
+  - ar: هيك هيك
+    heTranslit: הֵיכּ הֵיכּ
+  - ar: باي
+    heTranslit: בַּאי
+- kind: what_would_you_say
+  explainHe: "{ar:هيك هيك} = ככה ככה. {ar:كلّه تمام} = הכל בסדר."
+  situationHe: "חבר שואל {ar:شو الوضع؟} והיום שלך לא משהו. מה {תענה|תעני}?"
+  options:
+  - ar: هيك هيك
+    heTranslit: הֵיכּ הֵיכּ
+  - ar: أهلا وسهلا
+    heTranslit: אַהְלַן וּסַהְלַן
+  - ar: باي
+    heTranslit: בַּאי
+  - ar: كلّه تمام
+    heTranslit: כֻּלּוֹ תַמַאם
+  answer: 0
+- kind: tile_build
+  promptHe: מה המצב? הכל בסדר?
+  answer:
+    ar: شو الوضع؟ كلّه تمام؟
+    heTranslit: שוּ אִלְוַצְ'ע? כֻּלּוֹ תַמַאם?
+  distractors:
+  - مع
+  - هيك
+  - أهلا
+- kind: say_he_to_ar
+  promptHe: ככה ככה
+  target:
+    ar: هيك هيك
+    heTranslit: הֵיכּ הֵיכּ
+- kind: type_ar
+  promptHe: "{כתוב|כתבי}: ביי"
+  answers:
+  - باي
+  answersTranslit:
+  - בַּאי
+  - באי
+  - ביי
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: شو الوضع؟
+      heTranslit: שוּ אִלְוַצְ'ע?
+    he: מה המצב?
+  - ar:
+      ar: هيك هيك
+      heTranslit: הֵיכּ הֵיכּ
+    he: ככה ככה
+  - ar:
+      ar: باي
+      heTranslit: בַּאי
+    he: ביי
+  - ar:
+      ar: كلّه تمام
+      heTranslit: כֻּלּוֹ תַמַאם
+    he: הכל בסדר
+- kind: speak_respond
+  explainHe: "על {ar:شو الوضع؟} עונים כמו על {ar:كيفك؟}: {ar:منيح} או {ar:كلّه تمام}."
+  questionAudio:
+    ar: شو الوضع؟
+    heTranslit: שוּ אִלְוַצְ'ע?
+    speaker: samira
+  expected:
+  - ar: كلّه تمام
+    heTranslit: כֻּלּוֹ תַמַאם
+  - ar: منيح، الحمد لله
+    heTranslit: מְנִיח, אִלְחַמְדִלְלַה
+  - ar: هيك هيك
+    heTranslit: הֵיכּ הֵיכּ
+  promptHe: סמירה שואלת מה המצב. {ענה|עני} לה.
+- kind: say_he_to_ar
+  promptHe: "{שאל|שאלי} את אבו סמיר: מה העניינים?"
+  target:
+    ar: كيف أمورَك يا أبو سمير؟
+    heTranslit: כִּיף אֻמוּרַכּ יַא אַבּוּ סַמִיר?
+  alsoAccept:
+  - ar: كيف أمورَك؟
+    heTranslit: כִּיף אֻמוּרַכּ?
+- kind: speak
+  target:
+    ar: شو الوضع؟
+    heTranslit: שוּ אִלְוַצְ'ע?
+  promptHe: "{אמור|אמרי} בקול: מה המצב?"
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: أهلا! شو الوضع؟
+      heTranslit: אַהְלַן! שוּ אִלְוַצְ'ע?
+  - speaker: user
+    text:
+      ar: هيك هيك. وإنتِ؟ كيف أمورِك؟
+      heTranslit: הֵיכּ הֵיכּ. וּאִנְתִ? כִּיף אֻמוּרִכּ?
+    userTask: say
+    hintHe: 'ככה ככה. ואת? מה העניינים?'
+    alsoAccept:
+    - ar: هيك هيك. كيف أمورِك؟
+      heTranslit: הֵיכּ הֵיכּ. כִּיף אֻמוּרִכּ?
+  - speaker: samira
+    text:
+      ar: كلّه تمام، الحمد لله.
+      heTranslit: כֻּלּוֹ תַמַאם, אִלְחַמְדִלְלַה.
+  - speaker: user
+    text:
+      ar: منيح. باي!
+      heTranslit: מְנִיח. בַּאי!
+    userTask: speak
+    hintHe: '{אמור|אמרי} יופי, ו{היפרד|היפרדי}: ביי'
