@@ -1,21 +1,92 @@
 // A second ear for ElevenLabs clips: Gemini listens to each clip next to its text and heTranslit and says how likely a
-// native listener would reject it, and which word sounds wrong. It never replaces Ben's listening (ADR 0015); it runs
-// after his pass and sends back only the clips worth a second listen. Protocol, evidence and limits: GEMINI.md.
+// native listener would reject it, and which word sounds wrong. It runs before Ben's listening page and never replaces
+// it (ADR 0015): flagged lines get a retake before he hears them. Protocol, evidence and limits: GEMINI.md.
 //
-//   node tools/tts-eleven/gemini.mjs ask <lines.json> <clips dir|app> <out dir> [--model gemini-3.8-flash] [--batch 20] [--keys k1,k2] [--wait]
+//   node tools/tts-eleven/gemini.mjs ask <lines.json> <clips dir|app> <out dir> [--model gemini-3.8-flash] [--batch 20] [--keys k1,k2] [--after <model>] [--wait]
 //     Sends the clips (<clips dir>/<key>.mp3, or the app's clip with `app`) in batches and caches one answer per key in
-//     <out dir>/<model>/<key>.json, so a rerun only asks for what is missing. On the free tier's daily quota it stops
-//     (rerun tomorrow), or with --wait sleeps until Google's retry time and goes on.
+//     <out dir>/<model>/<key>.json, so a rerun only asks for what is missing. --after <model> asks only about the lines
+//     that model already flagged with a trusted claim (a flag needs every model, so the result is the same at a fraction
+//     of the cost). Each request's usageMetadata is appended to <out dir>/usage.jsonl. On a daily quota it stops (rerun
+//     later), or with --wait sleeps until Google's retry time and goes on.
 //   node tools/tts-eleven/gemini.mjs flags <lines.json> <out dir> [--models a,b] [--all]
 //     Lists the lines every model flagged with a claim of a trusted kind (see TRUSTED) and writes <out dir>/flags.json.
 //     --all also lists flags whose only claims are of the untrusted kinds.
 //   node tools/tts-eleven/gemini.mjs page <lines.json> <clips dir|app> <out dir> <out.html> [--models a,b] [--all] [--title ...] [--lead ...]
 //     A listening page of those lines with Gemini's claim under each clip, a "לאט" button, a "עכשיו אני שומע את זה"
 //     toggle and a summary to paste back.
+//   node tools/tts-eleven/gemini.mjs cost [dir ...]
+//     The cost of the usage.jsonl files under the given dirs per model, and the shared ledger's total since the cap's start.
+//
+// Spending cap: every request is priced into one ledger shared by all worktrees (GEMINI_SPEND_LEDGER, default
+// C:\dev\gemini-spend.jsonl, next to the repo folders). Before each request `ask` sums the ledger since
+// GEMINI_SPEND_SINCE and stops with exit code 3 when that plus the request's worst case would pass GEMINI_SPEND_CAP
+// (US$ 3 by default): Ben approves more.
 //
 // GEMINI_API_KEY in the environment (a Google AI Studio key; never in the app or the repo). Dependency-free.
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// The spending cap (Ben, 2026-11-07): every Gemini request on this PC, from any worktree or script, is priced into one
+// shared ledger; past the cap nothing is sent until Ben approves more (raise GEMINI_SPEND_CAP or move GEMINI_SPEND_SINCE).
+const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
+/** US$ per million tokens (paid tier 1, 2026-11-07); thinking tokens are billed as output. */
+export const PRICE = { input: 0.75, output: 3.75 };
+export const spendConfig = (env = process.env) => ({
+  ledger: env.GEMINI_SPEND_LEDGER ?? resolve(repoRoot, '..', 'gemini-spend.jsonl'),
+  since: env.GEMINI_SPEND_SINCE ?? '2026-11-06T23:35:00Z',
+  cap: Number(env.GEMINI_SPEND_CAP ?? 3),
+});
+/** The price of one request from its usageMetadata. */
+export const usdOf = (u = {}) =>
+  ((u.promptTokenCount ?? 0) * PRICE.input + ((u.candidatesTokenCount ?? 0) + (u.thoughtsTokenCount ?? 0)) * PRICE.output) / 1e6;
+/** The most a request of n clips can cost: measured ~500 + 100 prompt tokens per clip, 60 answer tokens per clip, and 4,000 thinking tokens. */
+export const worstCaseUsd = (clips) => usdOf({ promptTokenCount: 500 + 100 * clips, candidatesTokenCount: 60 * clips, thoughtsTokenCount: 4000 });
+
+/** US$ in the ledger at or after `since`. */
+export function spentSince({ ledger, since }) {
+  if (!existsSync(ledger)) return 0;
+  let usd = 0;
+  for (const line of readFileSync(ledger, 'utf8').split('\n')) {
+    if (!line.trim()) continue;
+    const r = JSON.parse(line);
+    if (r.at >= since) usd += r.usd ?? 0;
+  }
+  return usd;
+}
+
+export class SpendCap extends Error {
+  constructor(spent, cap) {
+    super(`Gemini cap reached: $${spent.toFixed(2)} of $${cap}; ask Ben`);
+    this.spent = spent;
+  }
+}
+
+/** Throws SpendCap when the next request (worst case) would take the ledger past the cap. */
+export function checkCap(clips, config = spendConfig()) {
+  const spent = spentSince(config);
+  if (spent + worstCaseUsd(clips) > config.cap) throw new SpendCap(spent, config.cap);
+  return spent;
+}
+
+/** Appends one priced request to the shared ledger. */
+export function recordSpend({ model, clips, usage, dir }, config = spendConfig()) {
+  const u = usage ?? {};
+  appendFileSync(
+    config.ledger,
+    `${JSON.stringify({
+      at: new Date().toISOString(),
+      model,
+      clips,
+      prompt: u.promptTokenCount ?? null,
+      output: u.candidatesTokenCount ?? null,
+      thoughts: u.thoughtsTokenCount ?? 0,
+      usd: usdOf(u),
+      dir: resolve(dir),
+      worktree: repoRoot,
+    })}\n`,
+  );
+}
 
 export const DEFAULT_MODELS = ['gemini-3.8-flash', 'gemini-3.7-flash'];
 /** Claim kinds Ben confirmed blind (2026-11-06: vowels 15 of 18, MSA endings 8 of 12, final ة 2 of 3). */
@@ -123,8 +194,9 @@ export async function askBatch({ model, key, batch }, deps = {}) {
     if (res.ok) {
       const data = await res.json();
       const text = data.candidates?.[0]?.content?.parts?.at(-1)?.text;
-      const answers = JSON.parse(text);
-      return new Map(answers.map((a) => [a.clip, { problem: a.problem, issues: a.issues }]));
+      const answers = new Map(JSON.parse(text).map((a) => [a.clip, { problem: a.problem, issues: a.issues }]));
+      answers.usage = data.usageMetadata ?? null;
+      return answers;
     }
     const text = await res.text();
     if (res.status === 429) {
@@ -182,9 +254,14 @@ function loadAnswers(outDir, models, lines) {
       const f = join(outDir, m, `${l.key}.json`);
       if (existsSync(f)) byModel[m].set(l.key, JSON.parse(readFileSync(f, 'utf8')));
     }
-    // A line without every model's answer is never flagged, so say so rather than report a clean unit.
-    const missing = lines.length - byModel[m].size;
-    if (missing) console.warn(`${m}: no answer for ${missing} of ${lines.length} lines (run ask again); they cannot be flagged`);
+  }
+  // A line without every model's answer is never flagged, so say so rather than report a clean unit. A later model
+  // only needs the lines the models before it flagged (ask --after).
+  let needed = lines;
+  for (const m of models) {
+    const missing = needed.filter((l) => !byModel[m].has(l.key)).length;
+    if (missing) console.warn(`${m}: no answer for ${missing} of ${needed.length} lines it needs (run ask again); they cannot be flagged`);
+    needed = flagsFor(needed, { [m]: byModel[m] }).map((f) => ({ key: f.key, ar: f.ar }));
   }
   return byModel;
 }
@@ -240,6 +317,11 @@ async function ask(linesPath, clipsDir, outDir, opts) {
   mkdirSync(dir, { recursive: true });
   let lines = JSON.parse(readFileSync(linesPath, 'utf8'));
   if (opts.keys) lines = lines.filter((l) => opts.keys.includes(l.key));
+  if (opts.after) {
+    const flagged = new Set(flagsFor(lines, loadAnswers(outDir, [opts.after], lines)).map((f) => f.key));
+    lines = lines.filter((l) => flagged.has(l.key));
+    console.log(`--after ${opts.after}: ${lines.length} lines it flagged`);
+  }
   const todo = lines.filter((l) => existsSync(clipPath(clipsDir, l.key)) && !existsSync(join(dir, `${l.key}.json`)));
   const missingClips = lines.filter((l) => !existsSync(clipPath(clipsDir, l.key))).length;
   const batches = [];
@@ -249,6 +331,7 @@ async function ask(linesPath, clipsDir, outDir, opts) {
     let answers;
     for (;;) {
       try {
+        checkCap(batch.length);
         answers = await askBatch({
           model: opts.model,
           key,
@@ -265,13 +348,19 @@ async function ask(linesPath, clipsDir, outDir, opts) {
         await sleepMs((e.wait + 120) * 1000);
       }
     }
+    appendFileSync(
+      join(outDir, 'usage.jsonl'),
+      `${JSON.stringify({ at: new Date().toISOString(), model: opts.model, clips: batch.length, usage: answers.usage })}\n`,
+    );
+    recordSpend({ model: opts.model, clips: batch.length, usage: answers.usage, dir: outDir });
     let missing = 0;
     batch.forEach((l, i) => {
       const a = answers.get(i + 1);
       if (!a) missing += 1;
       else writeFileSync(join(dir, `${l.key}.json`), JSON.stringify(a));
     });
-    console.log(`request ${n + 1}/${batches.length}: ${batch.length - missing} answers${missing ? `, ${missing} missing (asked again on the next run)` : ''}`);
+    const tokens = answers.usage ? `, ${answers.usage.promptTokenCount ?? '?'} in / ${answers.usage.candidatesTokenCount ?? '?'} out tokens` : '';
+    console.log(`request ${n + 1}/${batches.length}: ${batch.length - missing} answers${missing ? `, ${missing} missing (asked again on the next run)` : ''}${tokens}`);
   }
   console.log('done');
 }
@@ -302,8 +391,32 @@ async function main() {
       model: opt('model', DEFAULT_MODELS[0]),
       batch: Number(opt('batch', 20)),
       keys: opt('keys')?.split(','),
+      after: opt('after'),
       wait: flag('wait'),
     });
+  } else if (cmd === 'cost') {
+    // Per-dir usage.jsonl under the given dirs (by model), then the shared ledger since the cap's start.
+    const by = {};
+    const walk = (d) => {
+      for (const e of readdirSync(d, { withFileTypes: true })) {
+        if (e.isDirectory()) walk(join(d, e.name));
+        else if (e.name === 'usage.jsonl') {
+          for (const line of readFileSync(join(d, e.name), 'utf8').split('\n')) {
+            if (!line.trim()) continue;
+            const r = JSON.parse(line);
+            const m = (by[r.model] ??= { requests: 0, clips: 0, usd: 0 });
+            m.requests += 1;
+            m.clips += r.clips;
+            // Rows from before usage was logged whole carry prompt / output / thoughts instead.
+            m.usd += usdOf(r.usage ?? { promptTokenCount: r.prompt, candidatesTokenCount: r.output, thoughtsTokenCount: r.thoughts });
+          }
+        }
+      }
+    };
+    for (const d of pos.slice(1)) walk(d);
+    for (const [m, c] of Object.entries(by)) console.log(`${m}: ${c.requests} requests, ${c.clips} clips, $${c.usd.toFixed(3)}`);
+    const config = spendConfig();
+    console.log(`ledger ${config.ledger}: $${spentSince(config).toFixed(3)} of $${config.cap} since ${config.since} (all worktrees)`);
   } else if (cmd === 'flags' && pos.length === 3) {
     const lines = JSON.parse(readFileSync(pos[1], 'utf8'));
     const flags = flagsFor(lines, loadAnswers(pos[2], models, lines), { all: flag('all') });
@@ -325,13 +438,13 @@ async function main() {
     );
     console.log(`${flags.length} lines -> ${pos[4]}`);
   } else {
-    throw new Error('usage: gemini.mjs ask <lines.json> <clips dir|app> <out dir> | flags <lines.json> <out dir> | page <lines.json> <clips dir|app> <out dir> <out.html>');
+    throw new Error('usage: gemini.mjs ask <lines.json> <clips dir|app> <out dir> | flags <lines.json> <out dir> | page <lines.json> <clips dir|app> <out dir> <out.html> | cost [dir ...]');
   }
 }
 
 if (process.argv[1]?.replace(/\\/g, '/').endsWith('tts-eleven/gemini.mjs')) {
   main().catch((e) => {
     console.error(e.message);
-    process.exit(1);
+    process.exit(e instanceof SpendCap ? 3 : 1);
   });
 }

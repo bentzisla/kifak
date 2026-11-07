@@ -142,6 +142,16 @@ exercises:
         f:
           ar: تفضّلي، صحّتين!
           heTranslit: תְפַצַּ'לִי, צַחְתֵין!
+  - speaker: user
+    userTask: speak
+    hintHe: '{שאל|שאלי} את אבו סמיר מי זה'
+    text:
+      ar: مين هاد يا أبو سمير؟
+      heTranslit: מִין הַאד יַא אַבּוּ סַמִיר?
+  - speaker: abu_samir
+    text:
+      ar: هاد ابن خالي، وهداك ابن عمّي.
+      heTranslit: הַאד אִבְּן ח'ַאלִי, וּהַדַאכּ אִבְּן עַמִּי.
 - kind: say_he_to_ar
   promptHe: האוכל מצא חן בעיניי מאוד
   target:
