@@ -663,3 +663,46 @@ items:
   tags:
   - u02
   reviewStatus: draft
+# TODO(native): ADR 0023 catch-up (u02.l7). أصلي من ___ / من وين أصلك؟ for "originally from": natural and common?
+- id: w.asl
+  kind: word
+  importance: 3
+  text:
+    ar: أصل
+    heTranslit: אַצְל
+  he:
+  - מקור
+  pos: noun
+  audio: []
+  introducedIn: u02.l7
+  tags:
+  - u02
+  reviewStatus: draft
+- id: f.asli_min_X
+  kind: frame
+  importance: 2
+  text:
+    ar: أصلي من ___
+    heTranslit: אַצְלִי מִן ___
+  he:
+  - במקור אני מ___
+  pos: phrase
+  audio: []
+  introducedIn: u02.l7
+  tags:
+  - u02
+  reviewStatus: draft
+- id: c.min_ween_aslak
+  kind: chunk
+  importance: 3
+  text:
+    ar: من وين أصلَك؟
+    heTranslit: מִן וֵין אַצְלַכּ?
+  he:
+  - מאיפה אתה במקור?
+  pos: phrase
+  audio: []
+  introducedIn: u02.l7
+  tags:
+  - u02
+  reviewStatus: draft

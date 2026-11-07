@@ -633,7 +633,7 @@ words:
   - { level: A1, ar: هيك هيك, he: ככה ככה, items: [c.heek_heek] }
   - { level: A1, ar: ممتاز, he: מצוין, items: [w.mumtaaz] }
   - { level: A2, ar: حاسس, he: מרגיש, catchUp: u16 }
-  - { level: A2, ar: أصل, he: מקור (מאיפה במקור), catchUp: u02 }
+  - { level: A2, ar: أصل, he: מקור (מאיפה במקור), items: [w.asl, f.asli_min_X, c.min_ween_aslak] }
   - { level: A2, ar: جنوب, he: דרום, catchUp: u05 }
   - { level: A2, ar: مركز, he: מרכז, catchUp: u05 }
   - { level: A2, ar: متقاعد, he: גמלאי, catchUp: u12 }

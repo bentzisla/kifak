@@ -15,6 +15,9 @@ frames:
 - f.ana_ismi_X
 - f.ana_min_X
 newItems:
+- w.asl
+- f.asli_min_X
+- c.min_ween_aslak
 - w.ismi
 - c.shu_ismak
 - w.min
@@ -60,6 +63,7 @@ lessons:
 - l4
 - l5
 - l6
+- l7
 checkpoint:
   promptHe: '{אתה יושב|את יושבת} בבית הקפה של אבו סמיר. אדם זר (סמירה) שואל איך קוראים לך ומאיפה {אתה|את}. {ענה|עני}, {שאל|שאלי} אותה בחזרה, ו{הגב|הגיבי} ל"תשרפנא".'
   turns:
