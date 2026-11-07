@@ -137,15 +137,18 @@ function TodayHeader() {
   );
 }
 
-/** A floating button that scrolls to a row out of view, its arrow pointing to where the row is (Ben, 2026-10-24). */
-function JumpPill({ label, direction, onPress, testID }: { label: string; direction: 'up' | 'down'; onPress: () => void; testID: string }) {
+/**
+ * A floating button that scrolls to a row out of view, its arrow pointing to where the row is (Ben, 2026-10-24). With no
+ * direction it leads back from another part of the course, and shows a target instead of an arrow (Ben, 2026-11-07).
+ */
+function JumpPill({ label, direction, onPress, testID }: { label: string; direction?: 'up' | 'down'; onPress: () => void; testID: string }) {
   const { theme, colorScheme } = useTheme();
   return (
     <Pressable
       testID={testID}
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${label}, ${direction === 'up' ? 'למעלה' : 'למטה'}`}
+      accessibilityLabel={direction ? `${label}, ${direction === 'up' ? 'למעלה' : 'למטה'}` : label}
       style={({ pressed }) => ({
         flexDirection: 'row',
         alignItems: 'center',
@@ -158,9 +161,13 @@ function JumpPill({ label, direction, onPress, testID }: { label: string; direct
         ...surfaceShadow(elevation.shadowMd, colorScheme),
       })}
     >
-      <View style={{ transform: [{ rotate: direction === 'up' ? '180deg' : '0deg' }] }}>
-        <Icon name="chevronDown" size={18} color="onPrimaryFill" />
-      </View>
+      {direction ? (
+        <View style={{ transform: [{ rotate: direction === 'up' ? '180deg' : '0deg' }] }}>
+          <Icon name="chevronDown" size={18} color="onPrimaryFill" />
+        </View>
+      ) : (
+        <Icon name="target" size={18} color="onPrimaryFill" />
+      )}
       <AppText variant="heBodyStrong" color="onPrimaryFill" maxFontSizeMultiplier={1.4}>
         {label}
       </AppText>
@@ -878,6 +885,26 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const shown = sections.find((sec) => sec.id === (shownId ?? currentSectionId));
   const nextSection = shown ? sections[sections.indexOf(shown) + 1] : undefined;
+  // Looking at another part of the course than the learner's own: a button leads back to their place (Ben, 2026-11-07).
+  const elsewhere = shown !== undefined && shown.id !== currentSectionId;
+  const returning = useRef(false);
+  const backToMyPlace = useCallback(() => {
+    returning.current = true;
+    setPickerOpen(false);
+    setShownId(undefined);
+  }, []);
+  useEffect(() => {
+    // Once the learner's part is on screen again, its next row is mounted: scroll to it.
+    if (!returning.current || elsewhere) return;
+    returning.current = false;
+    const t = setTimeout(() => jumpTo(nextRowRef, true), 50);
+    return () => clearTimeout(t);
+  }, [elsewhere, jumpTo]);
+  // Another part shows other rows: say again which targets are out of view.
+  useEffect(() => {
+    const t = setTimeout(measureAway, 300);
+    return () => clearTimeout(t);
+  }, [measureAway, shown?.id]);
   const currentReadingUnit = shown?.id === 0 ? shown.units.find((u) => u.items.some((i) => i.index === nextIndex))?.id : undefined;
 
   const statusOf = (items: Item[]): UnitState => {
@@ -1063,13 +1090,16 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
         </>
       ) : null}
     </Screen>
-    {variant === 'path' && !lockedNote && (away.next || (catchUp.length > 0 && away.catchUp)) ? (
+    {variant === 'path' && !lockedNote && (elsewhere || away.next || (catchUp.length > 0 && away.catchUp)) ? (
       <View
         testID="jump-buttons"
         pointerEvents="box-none"
         style={{ position: 'absolute', start: theme.space.gutter, end: theme.space.gutter, bottom: theme.space.s5, flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: theme.space.s2 }}
       >
-        {away.next ? (
+        {elsewhere ? (
+          <JumpPill testID="jump-my-place" label="חזרה למקום שלי" onPress={backToMyPlace} />
+        ) : null}
+        {!elsewhere && away.next ? (
           <JumpPill testID="jump-next" label="לשיעור הבא" direction={away.next} onPress={() => jumpTo(nextRowRef, true)} />
         ) : null}
         {catchUp.length > 0 && away.catchUp ? (
