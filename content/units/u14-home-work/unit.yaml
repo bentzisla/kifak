@@ -42,6 +42,10 @@ frames:
 - f.biddi_arawweh_X
 - f.endi_ijtimaa3_X
 newItems:
+- w.juwwa
+- c.rattib
+- w.furshaaye
+- w.shareek
 - w.jahez
 - c.khallast
 - w.matbakh
@@ -148,3 +152,4 @@ lessons:
 - l9
 - l10
 - l11
+- l12

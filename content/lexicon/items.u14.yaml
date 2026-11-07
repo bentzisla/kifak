@@ -1055,3 +1055,71 @@ items:
   tags:
   - u14
   reviewStatus: draft
+# ADR 0023 catch-up (u14.l12): جوّا, رتّب, فرشاية, شريك.
+- id: w.juwwa
+  kind: word
+  importance: 2
+  text:
+    ar: جوّا
+    heTranslit: ג'וַּא
+  he:
+  - בפנים
+  - בתוך
+  pos: adv
+  audio: []
+  introducedIn: u14.l12
+  tags:
+  - u14
+  reviewStatus: draft
+# TODO(native): رتّب / رتّبي "tidy up!": רַתֵּבּ / רַתְּבִּי as written?
+- id: c.rattib
+  kind: chunk
+  importance: 3
+  text:
+    ar: رتّب / رتّبي
+    heTranslit: רַתֵּבּ / רַתְּבִּי
+    byGender:
+      m:
+        ar: رتّب
+        heTranslit: רַתֵּבּ
+      f:
+        ar: رتّبي
+        heTranslit: רַתְּבִּי
+  he:
+  - "{סדר|סדרי}!"
+  pos: verb
+  audio: []
+  introducedIn: u14.l12
+  tags:
+  - u14
+  reviewStatus: draft
+# TODO(native): فرشاية (furšāye) "a brush": the everyday word? فرشاية سنان for a toothbrush?
+- id: w.furshaaye
+  kind: word
+  importance: 3
+  text:
+    ar: فرشاية
+    heTranslit: פֻרְשַאיֶה
+  he:
+  - מברשת
+  pos: noun
+  audio: []
+  introducedIn: u14.l12
+  tags:
+  - u14
+  reviewStatus: draft
+# TODO(native): شريك "a (business) partner" and شريكي بالشغل: natural?
+- id: w.shareek
+  kind: word
+  importance: 3
+  text:
+    ar: شريك
+    heTranslit: שְרִיכּ
+  he:
+  - שותף
+  pos: noun
+  audio: []
+  introducedIn: u14.l12
+  tags:
+  - u14
+  reviewStatus: draft

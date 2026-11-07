@@ -496,7 +496,7 @@ words:
   - { level: A2, ar: السنة الجاية, he: בשנה הבאה, catchUp: u20 }
   - { level: A1, ar: باي, he: ביי, items: [c.bye] }
   - { level: A1, ar: حبيبي, he: "חביבי, יקירי (פנייה)", items: [c.habibi] }
-  - { level: A2, ar: جوّا, he: בפנים, catchUp: u14 }
+  - { level: A2, ar: جوّا, he: בפנים, items: [w.juwwa] }
   - { level: A2, ar: خلّيني, he: תן לי (ל...), catchUp: u23 }
   - { level: A2, ar: بلد, he: "עיר, כפר (המקום שלי)", catchUp: u24 }
   # Found 2026-10-24 by an independent blind list (689 words written without seeing this list), missing from both
@@ -669,9 +669,9 @@ words:
   - { level: A2, ar: مشوار, he: "טיול קצר, סיבוב", items: [w.mishwaar] }
   - { level: A2, ar: برّا البلاد, he: חוץ לארץ, catchUp: u20 }
   - { level: A2, ar: تخرّج, he: סיים לימודים, catchUp: u20 }
-  - { level: A2, ar: فرشاية, he: מברשת, catchUp: u14 }
-  - { level: A2, ar: رتّب, he: סידר, catchUp: u14 }
-  - { level: A2, ar: شريك, he: שותף, catchUp: u14 }
+  - { level: A2, ar: فرشاية, he: מברשת, items: [w.furshaaye] }
+  - { level: A2, ar: رتّب, he: סידר, items: [c.rattib], lemma: true }
+  - { level: A2, ar: شريك, he: שותף, items: [w.shareek] }
   - { level: A2, ar: صاحبة, he: "חברה (ידידה)", items: [w.sahbti], lemma: true }   # صديقة is the written form (msaContrast); زوج is the written form of جوز, listed at A1
   - { level: A2, ar: دراسة, he: לימודים, items: [w.diraase] }
   - { level: A2, ar: ضغط, he: "עומס, לחץ", items: [w.daghet] }
