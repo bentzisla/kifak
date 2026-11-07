@@ -1,0 +1,160 @@
+id: u33.l1
+type: intro
+titleHe: מה עושים עכשיו?
+newItems:
+- g.3am_vs_b
+- c.shu_3am_bta3mal
+- c.bahadder
+- f.batfarraj_3ala_X
+- w.musalsal
+reviewItems:
+- c.am
+- c.bashrab
+- w.ahwe
+- c.kull_yom
+- w.hallaq
+- c.shu_rah_ta3mal
+- w.mashghool
+- w.asha
+exercises:
+- kind: intro_card
+  item: g.3am_vs_b
+- kind: tip_card
+  titleHe: בדרך כלל, או ממש עכשיו?
+  bodyHe: |-
+    בעברית "אני שותה קפה" יכול להיות כל יום, ויכול להיות עכשיו.
+    בערבית מבדילים:
+    - {ar:بشرب قهوة} = אני שותה קפה (בדרך כלל)
+    - {ar:عم بشرب قهوة} = אני שותה קפה (ממש עכשיו)
+    את {ar:عم} כבר פגשנו. מעכשיו נשתמש בו כל הזמן.
+  examples:
+  - ar: بشرب قهوة كلّ يوم.
+    heTranslit: בַּשְרַבּ אַהְוֶה כֻּלּ יוֹם.
+    meaningHe: אני שותה קפה כל יום.
+  - ar: هلّق عم بشرب قهوة.
+    heTranslit: הַלַּא עַם בַּשְרַבּ אַהְוֶה.
+    meaningHe: עכשיו אני שותה קפה.
+- kind: listen_select
+  prompt:
+    ar: هلّق عم بشرب قهوة.
+    heTranslit: הַלַּא עַם בַּשְרַבּ אַהְוֶה.
+  options:
+  - אני שותה קפה כל יום.
+  - עכשיו אני שותה קפה.
+  - אני רוצה קפה עכשיו.
+  - אני לא שותה קפה.
+  answer: 1
+  explainHe: "{ar:عم} לפני הפועל אומר שזה קורה ממש עכשיו."
+- kind: intro_card
+  item: c.shu_3am_bta3mal
+- kind: intro_card
+  item: c.bahadder
+- kind: what_would_you_say
+  situationHe: כרים מתקשר ושואל {ar:شو عم بتعمل؟}. {אתה|את} באמצע הכנת ארוחת הערב. מה {תענה|תעני}?
+  options:
+  - ar: عم بحضّر العشا.
+    heTranslit: עַם בְּחַצֵּ'ר אִלְעַשַא.
+  - ar: رح أروح على السوق.
+    heTranslit: רַח אַרוּח עַלַא אִסּוּא.
+  - ar: بشرب قهوة كلّ يوم.
+    heTranslit: בַּשְרַבּ אַהְוֶה כֻּלּ יוֹם.
+  answer: 0
+  explainHe: "הוא שואל מה קורה עכשיו, ולכן עונים עם {ar:عم}: {ar:عم بحضّر}."
+- kind: tile_build
+  promptHe: אני {מכין|מכינה} ארוחת ערב עכשיו
+  answer:
+    ar: هلّق عم بحضّر العشا.
+    heTranslit: הַלַּא עַם בְּחַצֵּ'ר אִלְעַשַא.
+  alsoAccept:
+  - ar: عم بحضّر العشا هلّق.
+    heTranslit: עַם בְּחַצֵּ'ר אִלְעַשַא הַלַּא.
+  distractors:
+  - مبارح
+  - بكرا
+  - رحت
+- kind: intro_card
+  item: f.batfarraj_3ala_X
+- kind: intro_card
+  item: w.musalsal
+- kind: listen_select
+  prompt:
+    ar: عم بتفرّج على مسلسل.
+    heTranslit: עַם בַּתְפַרַּג' עַלַא מֻסַלְסַל.
+  options:
+  - אני מכין ארוחת ערב.
+  - אני רואה סרט כל יום.
+  - אני צופה בסדרה עכשיו.
+  - אני מדבר בטלפון.
+  answer: 2
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مسلسل
+      heTranslit: מֻסַלְסַל
+    he: סדרה
+  - ar:
+      ar: بحضّر
+      heTranslit: בְּחַצֵּ'ר
+    he: אני מכין
+  - ar:
+      ar: بتفرّج
+      heTranslit: בַּתְפַרַּג'
+    he: אני צופה
+  - ar:
+      ar: مشغول
+      heTranslit: מַשְׁע'וּל
+    he: עסוק
+  - ar:
+      ar: هلّق
+      heTranslit: הַלַּא
+    he: עכשיו
+- kind: translate_select
+  promptHe: "{מה אתה עושה עכשיו?|מה את עושה עכשיו?}"
+  options:
+  - ar: شو رح تعمل بكرا؟ / شو رح تعملي بكرا؟
+    heTranslit: שוּ רַח תִעְמַל בֻּכְּרַא? / שוּ רַח תִעְמְלִי בֻּכְּרַא?
+    byGender:
+      m:
+        ar: شو رح تعمل بكرا؟
+        heTranslit: שוּ רַח תִעְמַל בֻּכְּרַא?
+      f:
+        ar: شو رح تعملي بكرا؟
+        heTranslit: שוּ רַח תִעְמְלִי בֻּכְּרַא?
+  - ar: شو عم بتعمل هلّق؟ / شو عم بتعملي هلّق؟
+    heTranslit: שוּ עַם בְּתִעְמַל הַלַּא? / שוּ עַם בְּתִעְמְלִי הַלַּא?
+    byGender:
+      m:
+        ar: شو عم بتعمل هلّق؟
+        heTranslit: שוּ עַם בְּתִעְמַל הַלַּא?
+      f:
+        ar: شو عم بتعملي هلّق؟
+        heTranslit: שוּ עַם בְּתִעְמְלִי הַלַּא?
+  - ar: شو بتشتغل؟ / شو بتشتغلي؟
+    heTranslit: שוּ בְּתִשְתְע'ֵל? / שוּ בְּתִשְתְע'ִלִי?
+    byGender:
+      m:
+        ar: شو بتشتغل؟
+        heTranslit: שוּ בְּתִשְתְע'ֵל?
+      f:
+        ar: شو بتشتغلي؟
+        heTranslit: שוּ בְּתִשְתְע'ִלִי?
+  answer: 1
+- kind: listen_type
+  audio:
+    ar: عم بشرب قهوة.
+    heTranslit: עַם בַּשְרַבּ אַהְוֶה.
+  answers:
+  - عم بشرب قهوة.
+  meaningHe: אני שותה קפה (עכשיו).
+- kind: speak
+  target:
+    ar: أنا مشغول شوي، عم بتفرّج على مسلسل. / أنا مشغولة شوي، عم بتفرّج على مسلسل.
+    heTranslit: אַנַא מַשְׁע'וּל שְוַיּ, עַם בַּתְפַרַּג' עַלַא מֻסַלְסַל. / אַנַא מַשְׁע'וּלֶה שְוַיּ, עַם בַּתְפַרַּג' עַלַא מֻסַלְסַל.
+    byGender:
+      m:
+        ar: أنا مشغول شوي، عم بتفرّج على مسلسل.
+        heTranslit: אַנַא מַשְׁע'וּל שְוַיּ, עַם בַּתְפַרַּג' עַלַא מֻסַלְסַל.
+      f:
+        ar: أنا مشغولة شوي، عم بتفرّج على مسلسل.
+        heTranslit: אַנַא מַשְׁע'וּלֶה שְוַיּ, עַם בַּתְפַרַּג' עַלַא מֻסַלְסַל.
+  promptHe: "אמרו בקול: אני קצת {עסוק|עסוקה}, אני צופה בסדרה"
