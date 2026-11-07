@@ -6,6 +6,14 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.10.14',
+    date: '2026-11-07',
+    items: [
+      'קריאה 5 במסלול הקריאה: האותיות הכבדות {ar:ص} {ar:ط} {ar:ض} {ar:ظ} מול {ar:س} {ar:ت} {ar:د}, ו-{ar:ق} {ar:ث} {ar:ذ} שנכתבות בדרך אחת ונאמרות בדרך אחרת, עם שיעור של תפריט בבית קפה',
+      '17 מילים קיבלו הקלטה חדשה, בקול של שאר מסלול הקריאה',
+    ],
+  },
+  {
     version: '1.10.13',
     date: '2026-11-07',
     items: [
