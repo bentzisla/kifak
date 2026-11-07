@@ -38,6 +38,9 @@ frames:
 - f.ana_X_mbareh
 - f.eljum3a_illi_fatat_X
 newItems:
+- c.wsilt
+- c.a3adt
+- c.ittasalt
 - c.shu_3milt_mbareh
 - c.3milt
 - c.akalt
@@ -104,3 +107,4 @@ lessons:
 
 - l6
 - l7
+- l8

@@ -488,10 +488,10 @@ words:
   - { level: A1, ar: بنام, he: אני ישן, items: [c.banaam] }
   - { level: A1, ar: باجي, he: אני בא, items: [c.baaji] }
   - { level: A1, ar: بيروح, he: הוא הולך, items: [c.byrooh] }
-  - { level: A2, ar: وصلت, he: הגעתי, catchUp: u17 }
+  - { level: A2, ar: وصلت, he: הגעתי, items: [c.wsilt] }
   - { level: A2, ar: خلصت, he: סיימתי, items: [c.khallast] }
-  - { level: A2, ar: قعدت, he: ישבתי, catchUp: u17 }
-  - { level: A2, ar: اتّصلت, he: התקשרתי, catchUp: u17 }
+  - { level: A2, ar: قعدت, he: ישבתי, items: [c.a3adt] }
+  - { level: A2, ar: اتّصلت, he: התקשרתי, items: [c.ittasalt] }
   - { level: A2, ar: الشهر الجاي, he: בחודש הבא, catchUp: u20 }
   - { level: A2, ar: السنة الجاية, he: בשנה הבאה, catchUp: u20 }
   - { level: A1, ar: باي, he: ביי, items: [c.bye] }
