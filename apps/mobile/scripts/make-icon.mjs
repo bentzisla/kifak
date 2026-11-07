@@ -1,5 +1,8 @@
-// The app icon, Android adaptive layers, splash mark and favicon (docs/03 §13, UI redesign R11): a sea gradient, a cream
-// 8-point tatreez star (two rounded squares) with a running-stitch line, an ember speech bubble in the middle.
+// The app icon, Android adaptive layers, splash marks, favicon and web icons (docs/03 §13): "the first word".
+// كيفك؟ (how are you?, the app's name and the first thing a learner says) as the app shows a new word: Arabic in ink,
+// the yellow highlighter (`mark`) behind it, its Hebrew transliteration כִּיפַכּ under it, on white paper.
+// Ben's pick on 2026-11-07, for the 2026-11 redesign ("paper and ink").
+// The letter outlines come from scripts/icon-glyphs.json, so no font is needed to build.
 // Usage (from apps/mobile): node scripts/make-icon.mjs [outDir]   (default: assets/images). Needs `sharp` (installed with Expo).
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -10,79 +13,109 @@ const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.resolve(process.argv[2] ?? path.join(appDir, 'assets/images'));
 const require = createRequire(path.join(appDir, 'package.json'));
 const sharp = require('sharp');
+const glyphs = JSON.parse(fs.readFileSync(path.join(appDir, 'scripts/icon-glyphs.json'), 'utf8'));
 fs.mkdirSync(out, { recursive: true });
 
-const SEA_TOP = '#0B7A8A';
-const SEA_BOTTOM = '#075866';
-const CREAM = '#FFF9F0';
-const EMBER = '#E8590C';
-
-/** The star (two rounded squares, one turned 45°) centred at (c, c) with half-diagonal r. */
-function star(c, r, fill, extra = '') {
-  const side = r * Math.SQRT2; // a square whose half-diagonal is r
-  const rx = side * 0.1;
-  const sq = (rot) =>
-    `<rect x="${c - side / 2}" y="${c - side / 2}" width="${side}" height="${side}" rx="${rx}" fill="${fill}" ${extra} transform="rotate(${rot} ${c} ${c})"/>`;
-  return sq(0) + sq(45);
-}
-
-/** Stitched inner outline: the star outline at a smaller radius, dashed like running stitch. */
-function stitches(c, r, color, width) {
-  const side = r * Math.SQRT2;
-  const pts = [];
-  // Outline of the union of the two squares: 16 points (8 tips, 8 inner corners).
-  const tip = r;
-  const inner = (side / 2) / Math.cos(Math.PI / 8); // where the two squares' edges cross
-  for (let i = 0; i < 16; i++) {
-    const a = (Math.PI / 8) * i - Math.PI / 2;
-    const rad = i % 2 === 0 ? tip : inner;
-    pts.push(`${(c + rad * Math.cos(a)).toFixed(1)},${(c + rad * Math.sin(a)).toFixed(1)}`);
-  }
-  return `<polygon points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="${width}" stroke-dasharray="${width * 1.8} ${width * 1.4}" stroke-linejoin="round" stroke-linecap="round"/>`;
-}
-
-/** Speech bubble centred at (c, c), with its tail at the bottom start (right, Hebrew/Arabic reading side). */
-function bubble(c, w, color, dot) {
-  const h = w * 0.74;
-  const x = c - w / 2;
-  const y = c - h / 2 - w * 0.04;
-  const tail = `M ${c + w * 0.18} ${y + h - 2} L ${c + w * 0.36} ${y + h + w * 0.2} L ${c - w * 0.02} ${y + h - 2} Z`;
-  const dr = w * 0.07;
-  const dots = [-1, 0, 1].map((k) => `<circle cx="${c + k * w * 0.22}" cy="${y + h / 2}" r="${dr}" fill="${dot}"/>`).join('');
-  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h * 0.42}" fill="${color}"/><path d="${tail}" fill="${color}"/>${dots}`;
-}
+// The light tokens (src/ui/tokens.ts): paper, ink, textSecondary, mark.
+const LIGHT = { word: '#12141A', wordOnMark: '#12141A', translit: '#555B6B', mark: '#FFE15A' };
+// The dark tokens, for the splash on app.json's dark background #0D0F14: text, onMark, textSecondary, mark.
+const DARK = { word: '#F1F2F5', wordOnMark: '#0D0F14', translit: '#A9AFBC', mark: '#C9A92A' };
+const PAPER = '#FFFFFF';
 
 const S = 1024;
 const C = S / 2;
-const grad = `<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SEA_TOP}"/><stop offset="1" stop-color="${SEA_BOTTOM}"/></linearGradient></defs>`;
-const mark = (scale) =>
-  star(C, 345 * scale, CREAM) + stitches(C, 274 * scale, SEA_TOP, 9 * scale) + bubble(C, 262 * scale, EMBER, CREAM);
+
+/** A glyph run from icon-glyphs.json, `w` wide and centred at (cx, cy). */
+function run({ d, box: [x0, y0, x1, y1] }, cx, cy, w, fill) {
+  const s = w / (x1 - x0);
+  return `<path d="${d}" fill="${fill}" transform="translate(${cx - ((x0 + x1) / 2) * s} ${cy - ((y0 + y1) / 2) * s}) scale(${s})"/>`;
+}
+
+/** The highlighter stroke: a band with soft, uneven ends, tilted a little. */
+function highlighter(x, y, w, h, fill = '#000') {
+  return `<path d="M ${x + 18} ${y + 10} Q ${x + w / 2} ${y - 6} ${x + w - 6} ${y + 4} L ${x + w + 8} ${y + h - 8} Q ${x + w / 2} ${y + h + 8} ${x - 6} ${y + h - 2} Z" fill="${fill}" transform="rotate(-3 ${x + w / 2} ${y + h / 2})"/>`;
+}
+
+/**
+ * The mark on a 1024 canvas. Where the word crosses the highlighter it takes `wordOnMark` (the same as `word` in light,
+ * the dark ink on the dark-mode highlighter). `mono` draws the word and transliteration alone in one colour.
+ */
+function mark(colors, { scale = 1, mono, id = 'm', band: withBand = true } = {}) {
+  const word = (fill) => run(glyphs.word, C, 420, 700, fill);
+  const band = highlighter(155, 282, 730, 300);
+  const body = mono || !withBand
+    ? word(mono ?? colors.word) + run(glyphs.translit, C, 730, 330, mono ?? colors.translit)
+    : band.replace('fill="#000"', `fill="${colors.mark}"`) +
+      word(colors.word) +
+      `<defs><clipPath id="${id}">${band}</clipPath></defs><g clip-path="url(#${id})">${word(colors.wordOnMark)}</g>` +
+      run(glyphs.translit, C, 730, 330, colors.translit);
+  // The drawing spans y ~300..790; shift it so its middle sits on the canvas centre.
+  return `<g transform="translate(${C} ${C}) scale(${scale}) translate(${-C} ${-C - 33})">${body}</g>`;
+}
+
+/** The pieces of the mark on the 1024 canvas, for the in-app launch animation (src/features/boot/launchMark.ts). */
+function launchMarkModule() {
+  const t = ({ box: [x0, y0, x1, y1] }, cx, cy, w) => {
+    const s = w / (x1 - x0);
+    return `translate(${(cx - ((x0 + x1) / 2) * s).toFixed(2)} ${(cy - ((y0 + y1) / 2) * s - 33).toFixed(2)}) scale(${s.toFixed(5)})`;
+  };
+  const band = /d="([^"]+)"/.exec(highlighter(155, 282, 730, 300))[1];
+  const data = {
+    word: { d: glyphs.word.d, transform: t(glyphs.word, C, 420, 700) },
+    translit: { d: glyphs.translit.d, transform: t(glyphs.translit, C, 730, 330) },
+    band: { d: band, transform: `translate(0 -33) rotate(-3 ${155 + 365} ${282 + 150})` },
+    // The highlighter's right end, as a fraction of the canvas: it is drawn from here leftwards (RTL).
+    bandOriginX: (155 + 730 + 8) / S,
+  };
+  return `// Generated by scripts/make-icon.mjs: do not edit. The launch mark (the app icon's كيفك؟ with its highlighter and
+// transliteration) on a 1024 canvas, drawn by LaunchSplash over the native splash, which shows the same mark without
+// the highlighter.
+export const launchMark = ${JSON.stringify(data, null, 2)} as const;
+`;
+}
+
+const square = (fill) => `<rect width="${S}" height="${S}" fill="${fill}"/>`;
+const svg = (body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}">${body}</svg>`;
 
 const svgs = {
-  // Full icon (iOS, web, store): gradient square, mark inside the 72% circle.
-  'icon.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}">${grad}<rect width="${S}" height="${S}" fill="url(#sea)"/>${mark(1)}</svg>`,
-  // Android adaptive: foreground mark on transparent within the 66% safe zone; background the gradient; monochrome the star.
-  'android-icon-foreground.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}">${mark(0.8)}</svg>`,
-  'android-icon-background.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}">${grad}<rect width="${S}" height="${S}" fill="url(#sea)"/></svg>`,
-  'android-icon-monochrome.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}">${star(C, 345 * 0.8, '#000000')}</svg>`,
-  // Splash: the mark on transparent (the splash background is the sea colour).
-  'splash-icon.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}">${mark(1)}</svg>`,
+  // Full icon (iOS, web, store): the first word on white paper.
+  'icon.svg': svg(square(PAPER) + mark(LIGHT)),
+  // Android adaptive: the mark on transparent inside the 66% safe circle; background white; monochrome the letters.
+  'android-icon-foreground.svg': svg(mark(LIGHT, { scale: 0.74 })),
+  'android-icon-background.svg': svg(square(PAPER)),
+  'android-icon-monochrome.svg': svg(mark(LIGHT, { scale: 0.74, mono: '#000000' })),
+  // Splash marks on transparent, without the highlighter: the app draws it in as it opens (features/boot/LaunchSplash.tsx).
+  'splash-icon.svg': svg(mark(LIGHT, { band: false })),
+  'splash-icon-dark.svg': svg(mark(DARK, { band: false })),
 };
 
-for (const [name, svg] of Object.entries(svgs)) {
-  if (process.argv[2]) fs.writeFileSync(path.join(out, name), svg);
-  await sharp(Buffer.from(svg)).png().toFile(path.join(out, name.replace('.svg', '.png')));
+for (const [name, body] of Object.entries(svgs)) {
+  if (process.argv[2]) fs.writeFileSync(path.join(out, name), body);
+  await sharp(Buffer.from(body)).png().toFile(path.join(out, name.replace('.svg', '.png')));
 }
+if (!process.argv[2]) fs.writeFileSync(path.join(appDir, 'src/features/boot/launchMark.ts'), launchMarkModule());
 // Favicon 48px from the full icon.
 await sharp(Buffer.from(svgs['icon.svg'])).resize(48, 48).png().toFile(path.join(out, 'favicon.png'));
-// A preview sheet: the icon at three sizes plus a rounded-mask look.
-const preview = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420"><rect width="1200" height="420" fill="#FAF5EC"/>
-<image href="data:image/svg+xml;base64,${Buffer.from(svgs['icon.svg']).toString('base64')}" x="40" y="40" width="340" height="340" clip-path="inset(0 round 76px)"/>
-<clipPath id="r"><circle cx="620" cy="210" r="170"/></clipPath>
-<g clip-path="url(#r)"><image href="data:image/svg+xml;base64,${Buffer.from(svgs['android-icon-background.svg']).toString('base64')}" x="450" y="40" width="340" height="340"/><image href="data:image/svg+xml;base64,${Buffer.from(svgs['android-icon-foreground.svg']).toString('base64')}" x="450" y="40" width="340" height="340"/></g>
-<rect x="850" y="40" width="310" height="340" rx="24" fill="${SEA_TOP}"/><image href="data:image/svg+xml;base64,${Buffer.from(svgs['splash-icon.svg']).toString('base64')}" x="935" y="140" width="140" height="140"/>
-<image href="data:image/svg+xml;base64,${Buffer.from(svgs['icon.svg']).toString('base64')}" x="700" y="330" width="64" height="64"/>
-<image href="data:image/svg+xml;base64,${Buffer.from(svgs['icon.svg']).toString('base64')}" x="780" y="350" width="40" height="40"/>
+// The web app's icons (public/manifest.webmanifest, the apple-touch-icon), written beside the default output only.
+if (!process.argv[2]) {
+  const web = path.join(appDir, 'public/icons');
+  fs.mkdirSync(web, { recursive: true });
+  const full = Buffer.from(svgs['icon.svg']);
+  await sharp(full).resize(192, 192).png().toFile(path.join(web, 'icon-192.png'));
+  await sharp(full).resize(512, 512).png().toFile(path.join(web, 'icon-512.png'));
+  await sharp(full).resize(180, 180).png().toFile(path.join(web, 'apple-touch-icon.png'));
+  // Maskable: the mark inside the safe circle.
+  await sharp(Buffer.from(svg(square(PAPER) + mark(LIGHT, { scale: 0.74 })))).resize(512, 512).png().toFile(path.join(web, 'icon-maskable-512.png'));
+}
+// A preview sheet (only with an outDir): the icon, the Android circle, the light and dark splash, two small sizes.
+const img = (name, x, y, w) => `<image href="data:image/svg+xml;base64,${Buffer.from(svgs[name]).toString('base64')}" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
+const preview = `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="420" viewBox="0 0 1400 420"><rect width="1400" height="420" fill="#E6E8ED"/>
+<clipPath id="sq"><rect x="40" y="40" width="340" height="340" rx="76"/></clipPath><g clip-path="url(#sq)">${img('icon.svg', 40, 40, 340)}</g>
+<clipPath id="r"><circle cx="590" cy="210" r="170"/></clipPath><g clip-path="url(#r)">${img('android-icon-background.svg', 420, 40, 340)}${img('android-icon-foreground.svg', 420, 40, 340)}</g>
+<rect x="800" y="40" width="190" height="340" rx="24" fill="${PAPER}"/>${img('splash-icon.svg', 835, 150, 120)}
+<rect x="1010" y="40" width="190" height="340" rx="24" fill="#0D0F14"/>${img('splash-icon-dark.svg', 1045, 150, 120)}
+<clipPath id="s1"><rect x="1240" y="60" width="64" height="64" rx="14"/></clipPath><g clip-path="url(#s1)">${img('icon.svg', 1240, 60, 64)}</g>
+<clipPath id="s2"><rect x="1240" y="150" width="40" height="40" rx="9"/></clipPath><g clip-path="url(#s2)">${img('icon.svg', 1240, 150, 40)}</g>
 </svg>`;
 if (process.argv[2]) await sharp(Buffer.from(preview)).png().toFile(path.join(out, 'preview.png'));
 console.log('icons in', out);
