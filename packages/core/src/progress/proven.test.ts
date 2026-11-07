@@ -1,0 +1,98 @@
+import { describe, expect, it } from 'vitest';
+import { newCard, review, type CardJson } from '../srs/fsrs';
+import type { SessionEvent, SyncEvent } from '../sync/types';
+import { PROVEN_LEVEL_SHARE, levelWordsRows, provenItems, provenLevel, type LevelVocab } from './proven';
+
+const t0 = new Date('2026-11-01T10:00:00Z');
+const day = (n: number) => new Date(t0.getTime() + n * 86_400_000);
+
+function session(over: Partial<SessionEvent> & { reviews: SessionEvent['reviews'] }): SessionEvent {
+  return { id: 'e', type: 'session', createdAt: t0.toISOString(), sessionKind: 'lesson', completedStep: true, localDay: '2026-11-01', xp: 10, accuracy: 1, ...over };
+}
+const r = (itemId: string, grade: 'again' | 'hard' | 'good' | 'easy') => ({ itemId, grade, at: t0.toISOString() });
+/** A card reviewed `good` today: fresh, retrievability 1. */
+const fresh = (): CardJson => review(newCard(t0), 'good', t0);
+
+describe('provenItems (ADR 0027 §2)', () => {
+  it('counts a good or easy grade outside the session that introduced the item', () => {
+    const events: SyncEvent[] = [
+      session({ newItems: ['w.a', 'w.b'], reviews: [r('w.a', 'good'), r('w.b', 'good')] }), // the intro lesson proves nothing
+      session({ sessionKind: 'review', reviews: [r('w.a', 'good'), r('w.c', 'easy'), r('w.d', 'hard'), r('w.e', 'again')] }),
+    ];
+    const cards = Object.fromEntries(['w.a', 'w.b', 'w.c', 'w.d', 'w.e'].map((id) => [id, fresh()]));
+    expect([...provenItems(events, cards, t0)].sort()).toEqual(['w.a', 'w.c']);
+  });
+
+  it('a hard grade (hint, retry, lenient pass) never proves', () => {
+    const events = [session({ reviews: [r('w.a', 'hard')] })];
+    expect(provenItems(events, { 'w.a': fresh() }, t0).size).toBe(0);
+  });
+
+  it('a unit test counts like any session', () => {
+    const events = [session({ sessionKind: 'unittest', completedStep: false, reviews: [r('w.a', 'good')] })];
+    expect(provenItems(events, { 'w.a': fresh() }, t0).has('w.a')).toBe(true);
+  });
+
+  it('drops an item whose card is fading or gone', () => {
+    const events = [session({ reviews: [r('w.a', 'good'), r('w.b', 'good')] })];
+    const fading = fresh(); // stability of a day or two: after 60 days its retrievability is far below 0.8
+    expect([...provenItems(events, { 'w.a': fading }, day(60))]).toEqual([]);
+    expect([...provenItems(events, { 'w.a': fresh() }, t0)]).toEqual(['w.a']); // w.b has no card
+  });
+
+  it('a baseline card in the review state counts as graded', () => {
+    const reviewed = fresh();
+    const learning = newCard(t0);
+    const events: SyncEvent[] = [
+      { id: 'b', type: 'baseline', createdAt: t0.toISOString(), cards: { 'w.a': reviewed, 'w.b': learning }, completedSteps: [], xpByDay: {} },
+    ];
+    expect(reviewed.state).toBe(2);
+    expect([...provenItems(events, { 'w.a': reviewed, 'w.b': learning }, t0)]).toEqual(['w.a']);
+  });
+});
+
+describe('provenLevel', () => {
+  const words = (level: string, taught: number, untaught = 0) => [
+    ...Array.from({ length: taught }, (_, i) => ({ level, items: [`${level}.${i}`] })),
+    ...Array.from({ length: untaught }, () => ({ level, items: [] })),
+  ];
+  const vocab: LevelVocab = { verifiable: ['A1', 'A2'], words: [...words('A1', 18, 2), ...words('A2', 10, 10), ...words('B1', 5)] };
+  const proving = (level: string, n: number) => Array.from({ length: n }, (_, i) => `${level}.${i}`);
+
+  it('is Pre-A1 with nothing proven, and moves with the share toward A1', () => {
+    expect(provenLevel(vocab, new Set()).position).toBe(0);
+    const half = provenLevel(vocab, new Set(proving('A1', 9))); // 9 of 20 = 45% = half of the 90% needed
+    expect(half.position).toBeCloseTo(0.5);
+    expect(half.level).toBe('Pre-A1');
+  });
+
+  it('proves a level at 90% of its words, then moves on to the next one', () => {
+    expect(PROVEN_LEVEL_SHARE).toBe(0.9);
+    const a1 = provenLevel(vocab, new Set(proving('A1', 18)));
+    expect(a1.position).toBe(1);
+    expect(a1.level).toBe('A1');
+    const more = provenLevel(vocab, new Set([...proving('A1', 18), ...proving('A2', 9)]));
+    expect(more.position).toBeCloseTo(1.5);
+  });
+
+  it('untaught words count against their level, so a course gap is never proven', () => {
+    // A2 has 10 untaught words of 20: even every taught word proven is 50%.
+    const all = provenLevel(vocab, new Set([...proving('A1', 18), ...proving('A2', 10)]));
+    expect(all.position).toBeCloseTo(1 + 0.5 / 0.9);
+    expect(all.level).toBe('A1');
+  });
+
+  it('stops at the first level whose list is not verifiable', () => {
+    const full: LevelVocab = { verifiable: ['A1'], words: [...words('A1', 10), ...words('A2', 10)] };
+    expect(provenLevel(full, new Set([...proving('A1', 10), ...proving('A2', 10)])).position).toBe(1);
+  });
+
+  it('reports the words, the untaught ones and the proven ones per level', () => {
+    const rows = levelWordsRows(vocab, new Set(proving('A1', 3)));
+    expect(rows.slice(0, 3)).toEqual([
+      { level: 'A1', words: 20, untaught: 2, proven: 3, verifiable: true },
+      { level: 'A2', words: 20, untaught: 10, proven: 0, verifiable: true },
+      { level: 'B1', words: 5, untaught: 0, proven: 0, verifiable: false },
+    ]);
+  });
+});

@@ -6,6 +6,16 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.10.20',
+    date: '2026-11-07',
+    items: [
+      'מפת הרמות מראה שני דברים: עד איזו רמה למדת, ובאיזו רמה כבר יש לך שליטה לפי המילים שענית עליהן נכון בלי רמז',
+      'הרמות מסודרות לפי CEFR: A1 בסוף יחידה 16 ו-A2 בסוף יחידה 24. לכן אצל חלק מהלומדים הרמה שמוצגת ירדה, כי קודם היא הקדימה את החומר',
+      'נגיעה ברמה במפה מראה מה אפשר לעשות בה בערבית מדוברת, ומה זה אומר בישראל',
+      'הקורס מלמד עד B2. החלקים שאחריו במסלול נקראים עכשיו העמקה, ולא C1 ו-C2',
+    ],
+  },
+  {
     version: '1.10.19',
     date: '2026-11-07',
     items: [

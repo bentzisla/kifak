@@ -5,7 +5,7 @@ import { SubScreen } from '@/features/profile/SubScreen';
 export default function LevelRoute() {
   return (
     <SubScreen title="הרמה שלי" testID="level-screen">
-      <LevelCard testID="profile-level-map" ladder />
+      <LevelCard testID="profile-level-map" />
     </SubScreen>
   );
 }

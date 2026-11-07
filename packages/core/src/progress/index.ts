@@ -6,6 +6,7 @@ export * from './catchUp';
 export * from './sectionRefresh';
 export * from './reviewStep';
 export * from './level';
+export * from './proven';
 export * from './keep';
 export * from './testout';
 export * from './report';

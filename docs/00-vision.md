@@ -66,7 +66,7 @@
 | [04-curriculum.md](04-curriculum.md) | תכנית לימודים, כללי ניב ותעתיק | ארכיטקט |
 | [05-content-schema.md](05-content-schema.md) | סכמת תוכן ופייפליין | ארכיטקט |
 | [06-roadmap.md](06-roadmap.md) | שלבים: מה כבר נשלח ומה מתוכנן (MVP, השקה בחנויות) | ארכיטקט |
-| [07-syllabus.md](07-syllabus.md) | תכנית מלאה מ-Pre-A1 עד C2 ([ADR 0006](adr/0006-full-syllabus-to-c2.md)) | ארכיטקט |
+| [07-syllabus.md](07-syllabus.md) | תכנית מלאה מ-Pre-A1 עד B2 ועוד העמקה ([ADR 0027](adr/0027-cefr-levels-two-markers.md) §6, [ADR 0006](adr/0006-full-syllabus-to-c2.md)) | ארכיטקט |
 | [adr/](adr/) | החלטות היקף; גוברות על כל טקסט ישן יותר | Ben + ארכיטקט |
 | [screens/](screens/) | מפרט מסך-מסך | Sonnet |
 | [plans/](plans/) | תוכניות עבודה וביקורות (למשל [2026-10-audit.md](plans/2026-10-audit.md), [2026-10-next-level.md](plans/2026-10-next-level.md)) | ארכיטקט |

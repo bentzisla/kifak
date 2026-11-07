@@ -37,3 +37,16 @@ describe('iso', () => {
     expect(iso('B2')).toBe('⁦B2⁩');
   });
 });
+
+describe('what each level means (ADR 0027 §3)', () => {
+  it('has the CEFR can-do lines and the Israel paragraph for every level on the scale', async () => {
+    const { SCALE_LEVELS } = await import('@app/core');
+    const { CAN_DO, IN_ISRAEL } = await import('./levelFormat');
+    for (const lv of SCALE_LEVELS) {
+      expect(CAN_DO[lv]?.listening, lv).toBeTruthy();
+      expect(CAN_DO[lv]?.interaction, lv).toBeTruthy();
+      expect(CAN_DO[lv]?.production, lv).toBeTruthy();
+      expect(IN_ISRAEL[lv], lv).toBeTruthy();
+    }
+  });
+});
