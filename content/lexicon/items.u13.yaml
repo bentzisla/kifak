@@ -776,3 +776,34 @@ items:
   tags:
   - u13
   reviewStatus: draft
+# ADR 0023 catch-up (u13.l9): بيروح, مشوار.
+- id: c.byrooh
+  kind: chunk
+  importance: 2
+  text:
+    ar: بيروح
+    heTranslit: בִּירוּח
+  he:
+  - הוא הולך
+  pos: verb
+  audio: []
+  introducedIn: u13.l9
+  tags:
+  - u13
+  reviewStatus: draft
+# TODO(native): مشوار "an errand, a short trip": عندي مشوار natural for "I have somewhere to be"?
+- id: w.mishwaar
+  kind: word
+  importance: 2
+  text:
+    ar: مشوار
+    heTranslit: מִשְוַאר
+  he:
+  - סידור
+  - סיבוב, נסיעה קצרה
+  pos: noun
+  audio: []
+  introducedIn: u13.l9
+  tags:
+  - u13
+  reviewStatus: draft

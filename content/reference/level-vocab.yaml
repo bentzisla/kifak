@@ -487,7 +487,7 @@ words:
   - { level: A1, ar: بشرب, he: אני שותה, items: [c.bashrab] }
   - { level: A1, ar: بنام, he: אני ישן, items: [c.banaam] }
   - { level: A1, ar: باجي, he: אני בא, items: [c.baaji] }
-  - { level: A1, ar: بيروح, he: הוא הולך, catchUp: u13 }
+  - { level: A1, ar: بيروح, he: הוא הולך, items: [c.byrooh] }
   - { level: A2, ar: وصلت, he: הגעתי, catchUp: u17 }
   - { level: A2, ar: خلصت, he: סיימתי, items: [c.khallast] }
   - { level: A2, ar: قعدت, he: ישבתי, catchUp: u17 }
@@ -666,7 +666,7 @@ words:
   - { level: A2, ar: وجبة, he: "ארוחה, מנה", items: [w.wajbe] }
   - { level: A2, ar: أكلة, he: מאכל, items: [w.akle] }
   - { level: B1, ar: جزيرة, he: אי, catchUp: u13 }
-  - { level: A2, ar: مشوار, he: "טיול קצר, סיבוב", catchUp: u13 }
+  - { level: A2, ar: مشوار, he: "טיול קצר, סיבוב", items: [w.mishwaar] }
   - { level: A2, ar: برّا البلاد, he: חוץ לארץ, catchUp: u20 }
   - { level: A2, ar: تخرّج, he: סיים לימודים, catchUp: u20 }
   - { level: A2, ar: فرشاية, he: מברשת, catchUp: u14 }

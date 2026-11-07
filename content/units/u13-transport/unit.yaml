@@ -41,6 +41,8 @@ frames:
 - f.raayeh_3ala_X
 - f.jaay_min_X
 newItems:
+- c.byrooh
+- w.mishwaar
 - w.bisur3a
 - w.la7add
 - w.baas
@@ -123,3 +125,4 @@ lessons:
 - l6
 - l7
 - l8
+- l9
