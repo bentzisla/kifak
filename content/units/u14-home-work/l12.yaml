@@ -1,4 +1,4 @@
-# Catch-up lesson (ADR 0023): جوّا beside برّا, رتّب, فرشاية, شريك. Uses only u01-u14.
+# Catch-up lesson (ADR 0023): جوّا beside برّا, رتّب, فرشاية, شريك, and خلّص (moved here from u31.l2). Uses only u01-u14.
 # TODO(native): الفرشاية جوّا الخزانة, أنا جوّا بالمطبخ, رتّب المطبخ: natural?
 id: u14.l12
 type: intro
@@ -8,6 +8,7 @@ newItems:
 - c.rattib
 - w.furshaaye
 - w.shareek
+- c.khallis
 reviewItems:
 - w.barra
 - w.taht
@@ -54,6 +55,8 @@ exercises:
   - الباب
 - kind: intro_card
   item: w.shareek
+- kind: intro_card
+  item: c.khallis
 - kind: listen_select
   prompt: w.shareek
   options:
@@ -113,6 +116,14 @@ exercises:
       ar: جنب
       heTranslit: גַ'נְבּ
     he: ליד
+- kind: listen_select
+  prompt: c.khallis
+  options:
+  - "{סיים|סיימי}"
+  - "{סדר|סדרי}"
+  - "{פתח|פתחי}"
+  - "{סגור|סגרי}"
+  answer: 0
 - kind: say_he_to_ar
   promptHe: זה השותף שלי בעבודה.
   target:

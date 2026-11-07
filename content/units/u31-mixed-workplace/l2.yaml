@@ -3,10 +3,10 @@ type: frame
 titleHe: "הוראות בעבודה"
 newItems:
 - c.iktob
-- c.khallis
 - c.hadir
 - w.milaff
 reviewItems:
+- c.khallis
 - w.jahez
 - c.khallast
 - w.bisur3a
@@ -27,8 +27,6 @@ reviewItems:
 exercises:
 - kind: intro_card
   item: c.iktob
-- kind: intro_card
-  item: c.khallis
 - kind: tip_card
   titleHe: "הוראות בעבודה: לגבר ולאישה"
   bodyHe: |-
