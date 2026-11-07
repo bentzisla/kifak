@@ -4,6 +4,7 @@ import {
   deriveIntroduced, deriveMistakes,
   explainCardAt,
   explainCardKey,
+  provenItems,
   remedyCardKey,
   type ConfusionPair,
   type MistakeRecord,
@@ -49,6 +50,11 @@ export type SignalsSlice = {
    * re-introduced them, not of lessons a test-out skipped. A card outside it is reviewed only after its intro card.
    */
   introduced: ReadonlySet<string>;
+  /**
+   * Items the learner has proven (ADR 0027 §2, `provenItems`): graded good or easy after the lesson that introduced them,
+   * with no hint and no lenient pass, and not fading now. The level map's proven marker counts the level words among them.
+   */
+  proven: ReadonlySet<string>;
   /** When remedy cards opened a lesson. */
   remedyShown: RemedyShow[];
   /** "לא הבנתי" presses whose card has not been shown again yet, oldest first. */
@@ -102,14 +108,19 @@ export const parseCardFeedback = (raw: string | null): CardFeedback[] =>
   parseList(raw, (v) => (str(v.key) && str(v.at) && (v.kind === 'helped' || v.kind === 'unclear') ? { key: v.key, kind: v.kind, at: v.at } : undefined));
 
 /** The derived signals (one read of the session events). */
-export async function loadDerivedSignals(r: ProgressRepo, now: Date): Promise<Pick<SignalsSlice, 'mistakes' | 'confusionPairs' | 'introduced'>> {
-  const events = await r.listEvents({ types: ['session', 'baseline'] });
+export async function loadDerivedSignals(r: ProgressRepo, now: Date): Promise<Pick<SignalsSlice, 'mistakes' | 'confusionPairs' | 'introduced' | 'proven'>> {
+  const [events, cards] = await Promise.all([r.listEvents({ types: ['session', 'baseline'] }), r.getCards()]);
   const sessions = events.filter((e) => e.type === 'session');
-  return { mistakes: deriveMistakes(sessions), confusionPairs: deriveConfusionPairs(sessions, now), introduced: deriveIntroduced(events) };
+  return {
+    mistakes: deriveMistakes(sessions),
+    confusionPairs: deriveConfusionPairs(sessions, now),
+    introduced: deriveIntroduced(events),
+    proven: provenItems(events, cards, now),
+  };
 }
 
 /** Everything the slice holds, read from the active store. */
-export async function loadSignals(r: ProgressRepo, now: Date): Promise<Pick<SignalsSlice, 'mistakes' | 'confusionPairs' | 'introduced' | 'remedyShown' | 'remedyRequests' | 'cardFeedback'>> {
+export async function loadSignals(r: ProgressRepo, now: Date): Promise<Pick<SignalsSlice, 'mistakes' | 'confusionPairs' | 'introduced' | 'proven' | 'remedyShown' | 'remedyRequests' | 'cardFeedback'>> {
   const [derived, shown, requests, feedback] = await Promise.all([
     loadDerivedSignals(r, now),
     r.getKv(REMEDY_SHOWN_KEY),
@@ -123,6 +134,7 @@ export const createSignalsSlice: StateCreator<AppState, [], [], SignalsSlice> = 
   mistakes: [],
   confusionPairs: [],
   introduced: new Set<string>(),
+  proven: new Set<string>(),
   remedyShown: [],
   remedyRequests: [],
   cardFeedback: [],

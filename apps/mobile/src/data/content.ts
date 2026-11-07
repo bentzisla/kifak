@@ -16,6 +16,12 @@ const bundled = courseJson as unknown as CourseBundle;
 /** The `msa` forms of the MSA blocklist (`pnpm build-content`), for the `msa` mistake type (ADR 0018 §2). */
 export const msaForms: readonly string[] = msaFormsJson as string[];
 
+/**
+ * The level word list (ADR 0027 §2) of the bundled course: what the proven level counts. Packs do not carry it, so it
+ * is the list of the app's own build. Empty when the build had none.
+ */
+export const levelVocab: NonNullable<CourseBundle['levelVocab']> = bundled.levelVocab ?? { verifiable: [], words: [] };
+
 /** Ids of the units the bundled course contains. */
 export const bundledUnitIds: readonly string[] = bundled.units.map((u) => u.id);
 

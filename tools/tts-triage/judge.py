@@ -17,6 +17,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from spend import check_cap, record
+
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 PROMPT = """You are a native speaker of Palestinian Arabic checking a text-to-speech clip for a course that teaches spoken Palestinian/Israeli Levantine Arabic (urban, Jerusalem/Galilee style).
@@ -112,7 +114,9 @@ def main():
 
     def one(row):
         try:
+            check_cap(1)
             result = ask(args.model, key, row)
+            record(args.model, 1, result["usage"], out)
         except Exception as e:  # keep going; a missing answer is retried on the next run
             print(f"{row['unit']}-{row['key']}: {e}", flush=True)
             return

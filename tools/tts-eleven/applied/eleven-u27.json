@@ -1131,5 +1131,64 @@
   "take": "t0",
   "ar": "وإنتو بخير!",
   "sent": "وإنتو بخير!"
+ },
+ {
+  "key": "0a0f41f7bd9dc84a",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أهلين! أخوي اتجوّز الجمعة اللي فاتت.",
+  "sent": "أهلين! أخوي اتجوّز الجمعة اللي فاتت."
+ },
+ {
+  "key": "c405b6d8845223e7",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الله يبارك فيك! عقبال عندك!",
+  "sent": "الله يبارِك فيك! عُءْبال عِنْدَكْ!"
+ },
+ {
+  "key": "beefed2e758c3c9c",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الله يبارك فيكِ! عقبال عندِك!",
+  "sent": "الله يبارِك فيكِ! عُءْبال عندِكْ!"
+ },
+ {
+  "key": "690183d97307c776",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كان حلو كتير. كان في ناس كتير وموسيقى وحفلة كبيرة.",
+  "sent": "كانْ حلو كتير. كانْ في نَاسْ كتير ومُوسِيأا وحفلِهْ كبيرِهْ."
+ },
+ {
+  "key": "d667efbc4b0fca30",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "يسلمو! ما في داعي!",
+  "sent": "يسلمو! ما في داعي!"
+ },
+ {
+  "key": "9a9b13903144a177",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ولو يا شير! مبروك!",
+  "sent": "ولو يا شير! مبروك!"
  }
 ]

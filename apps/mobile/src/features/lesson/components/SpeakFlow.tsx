@@ -3,7 +3,7 @@ import { heG, normalizeArabic } from '@app/core';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Animated, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { afterListening, useArabicAudio, useMicPermission, useMicRecording } from '@/features/audio';
+import { afterListening, micUsable, useArabicAudio, useMicPermission, useMicRecording } from '@/features/audio';
 import { useAppStore } from '@/data';
 import { getSpeechStatus, recordAttempt, useSpeechCheck, type SpeechCheck } from '@/features/speech';
 import { AppText, Button, Icon, fonts, mk, space, useReduceMotion, useTheme } from '@/ui';
@@ -44,8 +44,9 @@ interface Props {
  * any error or timeout falls back silently, for that exercise, to the record & compare flow below.
  * Record & compare (ADR 0003 fallback flow, docs/screens/lesson-player.md §3 G):
  *  1. play the native speaker, 2. record with expo-audio, 3. play the recording back, 4. "אמרתי נכון" / "לנסות שוב".
- * When the microphone is denied or unavailable (web, no device, prefs.micOn off) only the self-check buttons
- * are shown, so the exercise is never blocked. The recording is temporary and never sent anywhere; only with
+ * When the microphone is denied or unavailable (no device, prefs.micOn off) only the self-check buttons are shown, so the
+ * exercise is never blocked. On web the mic shows whenever the browser can record and its tap asks for permission
+ * (features/audio/webMic); a site with the microphone blocked says how to allow it above the self-check. The recording is temporary and never sent anywhere; only with
  * `onKeepRecording` (the unit's final `speak_respond`) is a copy kept, on the device.
  */
 export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, rivals, onCantSpeak, hideNative, onKeepRecording }: Props) {
@@ -94,7 +95,7 @@ export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, ri
         <AppText variant="heSmall" color="textSecondary">
           בודקים מיקרופון…
         </AppText>
-      ) : perm === 'granted' ? (
+      ) : micUsable(perm) ? (
         <>
           <SpeechOffLine speech={speech} fellBack={fellBack} onRetry={() => retryStt(speech, setFellBack)} />
           <Recorder disabled={disabled} onSelfOk={selfOk} onKeep={onKeepRecording} />
@@ -104,13 +105,36 @@ export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, ri
           בודקים מיקרופון…
         </AppText>
       ) : (
-        <SelfCheckButtons disabled={disabled} onSelfOk={selfOk} onRetry={undefined} />
+        <>
+          {perm === 'blocked' && <MicBlockedLine />}
+          <SelfCheckButtons disabled={disabled} onSelfOk={selfOk} onRetry={undefined} />
+        </>
       )}
 
       {onCantSpeak && !disabled && (
         <BarSlotLink label={heG('לא {יכול|יכולה} לדבר עכשיו', gender)} testID="cant-speak" onPress={onCantSpeak} />
       )}
     </View>
+  );
+}
+
+/** The line under the record & compare mic. */
+function recorderHint(rec: { phase: string; failed: boolean; asking: boolean }): string {
+  if (rec.phase === 'recording') return LISTENING_HINT;
+  // Web: the browser's microphone prompt, opened by the tap (features/audio/webMic).
+  if (rec.asking) return '{אשר|אשרי} את המיקרופון בחלון של הדפדפן';
+  return rec.failed ? 'ההקלטה לא הצליחה. {נסה|נסי} שוב.' : IDLE_HINT;
+}
+
+/**
+ * Web: the site may not use the microphone (the learner or the browser blocked it). Says how to allow it; the exercise goes
+ * on with the self-check below. Allowing it in the site settings brings the mic back at once (features/audio/webMic).
+ */
+function MicBlockedLine() {
+  return (
+    <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }} testID="mic-blocked">
+      {'המיקרופון חסום באתר הזה. כדי לדבר, {פתח|פתחי} את הגדרות האתר (הסמל שליד הכתובת) {ואפשר|ואפשרי} מיקרופון.'}
+    </AppText>
   );
 }
 
@@ -457,7 +481,7 @@ function Recorder({ disabled, onSelfOk, onKeep }: { disabled: boolean; onSelfOk:
         <>
           <MicButton recorder level={rec.level} phase={recording ? 'listening' : 'idle'} disabled={disabled} onPress={() => void (recording ? rec.stop() : rec.start())} />
           <AppText variant="heSmall" color="textSecondary">
-            {recording ? LISTENING_HINT : rec.failed ? 'ההקלטה לא הצליחה. {נסה|נסי} שוב.' : IDLE_HINT}
+            {recorderHint(rec)}
           </AppText>
         </>
       )}
@@ -598,7 +622,7 @@ export function RecallFlow({ nativeAudio, expected, rivals, disabled, revealed, 
         <AppText variant="heSmall" color="textSecondary">
           בודקים מיקרופון…
         </AppText>
-      ) : perm === 'granted' ? (
+      ) : micUsable(perm) ? (
         <>
           {!revealed && <SpeechOffLine speech={speech} fellBack={fellBack} onRetry={() => retryStt(speech, setFellBack)} />}
           <RecallRecorder disabled={disabled} revealed={revealed} onReveal={onReveal} onSelf={onSelf} />
@@ -607,6 +631,7 @@ export function RecallFlow({ nativeAudio, expected, rivals, disabled, revealed, 
         <View style={styles.wrap} testID="recall-no-mic">
           {!revealed ? (
             <>
+              {perm === 'blocked' && <MicBlockedLine />}
               <AppText variant="heBody" style={{ textAlign: 'center' }}>
                 {'{אמור|אמרי} בקול, ואז {הצג|הציגי} את התשובה'}
               </AppText>
@@ -806,7 +831,7 @@ function RecallRecorder({ disabled, revealed, onReveal, onSelf }: { disabled: bo
         <>
           <MicButton recorder level={rec.level} phase={recording ? 'listening' : 'idle'} disabled={disabled} onPress={() => void (recording ? rec.stop() : rec.start())} />
           <AppText variant="heSmall" color="textSecondary">
-            {recording ? LISTENING_HINT : rec.failed ? 'ההקלטה לא הצליחה. {נסה|נסי} שוב.' : IDLE_HINT}
+            {recorderHint(rec)}
           </AppText>
         </>
       )}

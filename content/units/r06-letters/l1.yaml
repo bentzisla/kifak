@@ -1,0 +1,146 @@
+# Reading track (ADR 0025), unit 6: ال with sun and moon letters (l1), shadda and ى (l2), tanwin and digits (l3),
+# messages without vowel points (l4). A reading lesson drills reading only (ADR 0025 §10): nothing is asked before its card.
+# Words are course vocabulary with the lexicon's heTranslit, so they reuse its clips; a tanwin spelling and a digit take
+# the heTranslit of the lexicon's word (same clip). TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r06.l1
+type: intro
+titleHe: ה הידיעה
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: '{ar:ال} היא ה הידיעה'
+  bodyHe: 'כמו ה הידיעה בעברית, {ar:ال} נכתבת בתחילת המילה ומחוברת אליה: {ar:يوم} יום, {ar:اليوم} היום. בכתב זו {ar:ا} ו-{ar:ل}, ובמדוברת אומרים אִל: {ar:اليوم} היא אִלְיוֹם, {ar:الخميس} היא אִלְח''ַמִיס. ה-{ar:ا} שבהתחלה לא נשמעת אחרי מילה שנגמרת בתנועה.'
+  examples:
+  - ar: اليوم
+    heTranslit: אִלְיוֹם
+  - ar: الخميس
+    heTranslit: אִלְח'ַמִיס
+- kind: read_select
+  prompt:
+    ar: اليوم
+    heTranslit: אִלְיוֹם
+  options:
+  - אִלְיוֹם
+  - יוֹם
+  - אִלְיוֹמַא
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: اليوم
+    heTranslit: אִלְיוֹם
+  answers:
+  - אליום
+- kind: read_select
+  prompt:
+    ar: الخميس
+    heTranslit: אִלְח'ַמִיס
+  options:
+  - אִלְח'ַמִיס
+  - אִלְח'ַמִיס
+  - ח'ַמִיס
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: الجمعة
+    heTranslit: אִלְג'ֻמְעַה
+  answers:
+  - אלג'מעה
+- kind: read_select
+  prompt:
+    ar: العصر
+    heTranslit: אִלְעַצְר
+  options:
+  - אִלְעַצְר
+  - אִלְעַצְר
+  - אִלְעַסְר
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: القدس
+    heTranslit: אִלְאֻדְס
+  answers:
+  - אלאדס
+- kind: tip_card
+  titleHe: אותיות שמש
+  bodyHe: 'לפני חצי מהאותיות ה-{ar:ل} של {ar:ال} נבלעת, והאות שאחריה נשמעת כפולה. בדיוק כמו בעברית: לא אומרים "הַ-שמש" אלא הַשֶּׁמֶשׁ, עם דגש. {ar:السبت} נכתבת אִלְ-סַבְּת ונאמרת אִסַּבְּת, {ar:الناصرة} נאמרת אִנַּאצְרַה. אלה אותיות השמש: {ar:ت} {ar:ث} {ar:د} {ar:ذ} {ar:ر} {ar:ز} {ar:س} {ar:ش} {ar:ص} {ar:ض} {ar:ط} {ar:ظ} {ar:ل} {ar:ن}, כולן נאמרות בקדמת הפה. שאר האותיות הן אותיות ירח, ולפניהן אומרים אִל. ה-{ar:ل} כתובה תמיד, גם כשלא שומעים אותה.'
+  examples:
+  - ar: السبت
+    heTranslit: אִסַּבְּת
+  - ar: الناصرة
+    heTranslit: אִנַּאצְרַה
+- kind: read_select
+  prompt:
+    ar: السبت
+    heTranslit: אִסַּבְּת
+  options:
+  - אִסַּבְּת
+  - אִסַּבְּת
+  - אִלְסַבְּת
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: السبت
+    heTranslit: אִסַּבְּת
+  answers:
+  - אסבת
+- kind: read_select
+  prompt:
+    ar: الناصرة
+    heTranslit: אִנַּאצְרַה
+  options:
+  - אִנַּאצְרַה
+  - אִנַּאצְרַה
+  - אִלְנַאצְרַה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: الناصرة
+    heTranslit: אִנַּאצְרַה
+  answers:
+  - אנאצרה
+- kind: read_select
+  prompt:
+    ar: الصبح
+    heTranslit: אִצֻּבְּח
+  options:
+  - אִצֻּבְּח
+  - אִצֻּבְּח
+  - אִלְצֻבְּח
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: الثلاثا
+    heTranslit: אִתַּלַאתַא
+  answers:
+  - אתלאתא
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: اليوم
+      heTranslit: אִלְיוֹם
+    he: אִלְיוֹם
+  - ar:
+      ar: السبت
+      heTranslit: אִסַּבְּת
+    he: אִסַּבְּת
+  - ar:
+      ar: الخميس
+      heTranslit: אִלְח'ַמִיס
+    he: אִלְח'ַמִיס
+  - ar:
+      ar: الصبح
+      heTranslit: אִצֻּבְּח
+    he: אִצֻּבְּח
+- kind: type_translit
+  prompt:
+    ar: صباح الخير
+    heTranslit: צַבַּאח אִלְח'ֵיר
+  answers:
+  - צבאח אלח'יר
+- kind: type_translit
+  prompt:
+    ar: مع السلامة
+    heTranslit: מַע אִסַּלַאמֶה
+  answers:
+  - מע אסלאמה
