@@ -672,8 +672,7 @@ words:
   - { level: A2, ar: فرشاية, he: מברשת, catchUp: u14 }
   - { level: A2, ar: رتّب, he: סידר, catchUp: u14 }
   - { level: A2, ar: شريك, he: שותף, catchUp: u14 }
-  - { level: A2, ar: صديقة, he: "ידידה, חברה", catchUp: u07 }
-  - { level: A2, ar: زوج, he: בעל, catchUp: u07 }
+  - { level: A2, ar: صاحبة, he: "חברה (ידידה)", items: [w.sahbti], lemma: true }   # صديقة is the written form (msaContrast); زوج is the written form of جوز, listed at A1
   - { level: A2, ar: دراسة, he: לימודים, catchUp: u12 }
   - { level: A2, ar: ضغط, he: "עומס, לחץ", catchUp: u12 }
   - { level: A2, ar: بيانو, he: פסנתר, catchUp: u12 }

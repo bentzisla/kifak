@@ -14,6 +14,7 @@ frames:
   - c.endak_wlad
   - f.shu_ism_X
 newItems:
+  - w.sahbti
   - w.hada
   - w.hay
   - f.hada_X
@@ -88,6 +89,7 @@ lessons:
   - l6
   - l7
   - l8
+  - l9
 checkpoint:
   promptHe: "אבו סמיר מראה לך תמונה של המשפחה שלו. {הגב|הגיבי} בנימוס, {שאל|שאלי} איך קוראים לבת שלו, ו{ספר|ספרי} על המשפחה שלך: אם יש לך ילדים, ומי האחים שלך."
   turns:
