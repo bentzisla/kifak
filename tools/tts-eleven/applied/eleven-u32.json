@@ -1210,5 +1210,287 @@
   "take": "t0",
   "ar": "وإنتِ بخير! يعطيكِ العافية يا دكتورة.",
   "sent": "وإنتِ بخير! يعطيكِ العافيِهْ يا دكتورة."
+ },
+ {
+  "key": "90040e03e8d1979c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وين بوجعك؟",
+  "sent": "وين بُوجَعَكْ؟"
+ },
+ {
+  "key": "6b0f793835d622d3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راسي بوجعني من يومين.",
+  "sent": "راسي بُوجَعْني مِن يومين."
+ },
+ {
+  "key": "6bb9aa11cbcb2628",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راسي بوجعني.",
+  "sent": "راسي بوجَعْنِي."
+ },
+ {
+  "key": "37e2a8edfee27961",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ضهري بوجعني.",
+  "sent": "ضهري بُوجَعْني."
+ },
+ {
+  "key": "a00584026d815ebd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نفس",
+  "sent": "نَفَسْ"
+ },
+ {
+  "key": "b08789ae4d6c4a0d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خود نفس.",
+  "sent": "خود نَفَسْ."
+ },
+ {
+  "key": "d41fe941c75c2340",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا وسهلا! تفضّل اقعد. وين بوجعك؟",
+  "sent": "أهلا وسهلا! تفضّل اُؤْعُد. وين بُوجَعَكْ؟"
+ },
+ {
+  "key": "db0d570fcedde1de",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا وسهلا! تفضّلي اقعدي. وين بوجعِك؟",
+  "sent": "أهلا وسهلا! تفضّلي اُؤْعُدي. وين بُوجَعِكْ؟"
+ },
+ {
+  "key": "617e3894b1bafd90",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بطني بوجعني، وعندي حرارة.",
+  "sent": "بطني بُوجَعْني، وعندي حرارة."
+ },
+ {
+  "key": "70a4286d7e79565c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الضغط منيح، بس لازم تعمل تحاليل.",
+  "sent": "الضغط منيح، بس لازم تِعْمَل تحاليل."
+ },
+ {
+  "key": "12f52174d91d7f00",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وصفة",
+  "sent": "وَصْفِهْ"
+ },
+ {
+  "key": "04f4c260e9b36ff8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حساسية",
+  "sent": "حَسّاسِيِّهْ"
+ },
+ {
+  "key": "81f8c87aaee25add",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، عندي حساسية.",
+  "sent": "آه، عندي حَسّاسِيِّهْ."
+ },
+ {
+  "key": "c3bbe81eb00a17f4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خود الدوا مرّتين باليوم، بعد الأكل.",
+  "sent": "خود الدوا مَرّْتين باليوم، بَعْدْ الأكل."
+ },
+ {
+  "key": "e09fe4f3a294fe5f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اشرب مي كتير، وارتاح.",
+  "sent": "اشرب مَيْ كتير، وإرْتاح."
+ },
+ {
+  "key": "7befb3b89943bd11",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ارتاحي، واشربي مي كتير.",
+  "sent": "ارْتَاحِي، واشربي مَيْ كتير."
+ },
+ {
+  "key": "fd86e25e12dacd3d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "لازم إبرة؟",
+  "sent": "لازم إبْرِة؟"
+ },
+ {
+  "key": "bfea49f23f0fc112",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! أنا الممرّضة. معكِ الوصفة؟",
+  "sent": "أهلين! أنا الممرّضة. معِك الوصفِهْ؟"
+ },
+ {
+  "key": "2be815498eac1f9c",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد أنتيبيوتيك. خود حبّة مرّتين باليوم، بعد الأكل.",
+  "sent": "هاد أنتيبيوتيك. خود حبِّهْ مَرّتِين باليوم، بَعْدْ الأكل."
+ },
+ {
+  "key": "7620359e9faa3783",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد أنتيبيوتيك. خدي حبّة مرّتين باليوم، بعد الأكل.",
+  "sent": "هاد أنتيبيوتيك. خُدي حبِّة مَرّتِين باليوم، بَعْدْ الأكل."
+ },
+ {
+  "key": "ec4e0d65c648e047",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، في. خود الشراب قبل النوم.",
+  "sent": "آه، في. خود الشراب أَبْل النوم."
+ },
+ {
+  "key": "7acaec27e3b65080",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، في. خدي الشراب قبل النوم.",
+  "sent": "آه، في. خُدِي الشراب أَبْل النوم."
+ },
+ {
+  "key": "48e8f8cd8efb7434",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم أروح على الشغل؟",
+  "sent": "لازم أروح على الشغل؟؟"
+ },
+ {
+  "key": "934c123a4bbf57d5",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما في داعي. بس اشرب مي كتير، وارتاح.",
+  "sent": "لأ، ما في داعي. بس اشرب مَيّْ كتير، وارتاح."
+ },
+ {
+  "key": "204a0284b19503cb",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما في داعي. بس اشربي مي كتير، وارتاحي.",
+  "sent": "لأ، ما في داعي. بس اشربي مَيّْ كتير، وإرْتاحي."
+ },
+ {
+  "key": "4c1213bf2789f634",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العفو! سلامتك.",
+  "sent": "العَفُوءْ! سلامْتَكْ."
+ },
+ {
+  "key": "8868f01282b42aae",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العفو! سلامتكِ.",
+  "sent": "العَفُوءْ! سَلامِتِكْ."
+ },
+ {
+  "key": "8789fbe9a82e1b42",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قالت لازم أرتاح، وأشرب مي كتير.",
+  "sent": "آلَت لازم أرتاح، وَأَشْرَبْ مَيّْ كتير."
+ },
+ {
+  "key": "f07fb5637feadd9f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم أرتاح، وأشرب مي كتير.",
+  "sent": "لازم أرتاح، وَأَشْرَبْ مَيّْ كتير."
+ },
+ {
+  "key": "5ecaaa248032af3c",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا وسهلا! بعتذر، في ناس كتير اليوم.",
+  "sent": "أهلا وسهلا! بَعْتَزِر، في ناس كْتِيرْ اليوم."
  }
 ]
