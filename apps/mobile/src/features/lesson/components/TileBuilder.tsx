@@ -4,6 +4,7 @@ import { Animated as RNAnimated, PanResponder, Platform, StyleSheet, Text, View,
 import { fonts, FocusPressable, mk, mockBg2, useReduceMotion, useTheme } from '@/ui';
 
 import { rowFromRight } from './layout';
+import { useShake } from './useShake';
 import { dropTarget, moveTo } from './tileOrder';
 
 export interface TileSpec {
@@ -149,10 +150,12 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict, compac
   // answer wraps; after "בדיקה" the rules take the verdict's colour.
   const rule = verdict === 'correct' ? c.success : verdict === 'wrong' ? c.error : verdict === 'almost' ? c.warning : c.border;
   const lines = Math.max(2, Math.round(rowH / line));
+  // A wrong answer shakes the lines (the mockup's `.ansline.shake`).
+  const shakeX = useShake(verdict === 'wrong');
   return (
     <View style={styles.wrap}>
-      <View
-        style={[styles.answerRow, compact && { minHeight: line * 2, rowGap: line - mk(40) }, styles.raised]}
+      <RNAnimated.View
+        style={[styles.answerRow, compact && { minHeight: line * 2, rowGap: line - mk(40) }, styles.raised, { transform: [{ translateX: shakeX }] }]}
         onLayout={(e) => {
           rowHeight.current = e.nativeEvent.layout.height;
           setRowH(e.nativeEvent.layout.height);
@@ -195,7 +198,7 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict, compac
             </RNAnimated.View>
           </FlyIn>
         ))}
-      </View>
+      </RNAnimated.View>
       <View style={[styles.bank, compact && { marginTop: mk(10), gap: mk(5) }]} onLayout={(e) => (bankY.current = e.nativeEvent.layout.y)}>
         {tiles.map((t, i) => {
           const used = placedSet.has(i);

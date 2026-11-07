@@ -24,6 +24,7 @@ export { FocusPressable, FocusRing, useFocusRing } from './FocusRing';
 export { Screen } from './Screen';
 export { Tag } from './Tag';
 export { SheetGrabber } from './SheetGrabber';
+export { SheetRise } from './SheetRise';
 export { Star8 } from './Star8';
 export { Icon } from './Icon';
 export { useReduceMotion } from './useReduceMotion';

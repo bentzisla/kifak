@@ -277,6 +277,23 @@ function Pill({ label, a11y, testID, muted, onPress, ltr }: { label: string; a11
 }
 
 /** "במשפט": a sentence of this lesson that uses the word, the word marked, with its transliteration and meaning. */
+/** How many words of a line are lit: 0 at first, then one more every 520 ms from 1.15 s (all at once when motion is reduced). */
+export function useKaraoke(total: number, key: string, startMs = 1150, stepMs = 520): number {
+  const reduceMotion = useReduceMotion();
+  const [lit, setLit] = useState(reduceMotion ? total : 0);
+  useEffect(() => {
+    if (reduceMotion) {
+      setLit(total);
+      return;
+    }
+    setLit(0);
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    for (let i = 1; i <= total; i++) timers.push(setTimeout(() => setLit(i), startMs + (i - 1) * stepMs));
+    return () => timers.forEach(clearTimeout);
+  }, [total, key, startMs, stepMs, reduceMotion]);
+  return lit;
+}
+
 function InSentence({ example, gender, showTranslit }: { example: IntroExample; gender: Gender; showTranslit: boolean }) {
   const { theme, colorScheme } = useTheme();
   const c = theme.colors;
@@ -288,18 +305,32 @@ function InSentence({ example, gender, showTranslit }: { example: IntroExample; 
   const line = Math.round(size * 1.6);
   const arStyle = { fontFamily: fonts.fontAr[500], fontSize: size, lineHeight: line, color: c.text, writingDirection: 'rtl' as const };
   const parts = [ar.slice(0, from).trim(), ar.slice(from, to), ar.slice(to).trim()];
+  // The mockup's karaoke (`.kar w`): the sentence starts in faint ink and lights up word by word, right to left, after
+  // the highlighter under the new word has been drawn.
+  const words = parts.map((p) => (p ? p.split(/\s+/) : []));
+  const total = words[0]!.length + words[1]!.length + words[2]!.length;
+  const lit = useKaraoke(total, ar);
+  let n = 0;
+  const word = (w: string, key: string) => {
+    const on = n++ < lit;
+    return (
+      <Text key={key} style={[arStyle, { color: on ? c.text : c.textTertiary }]}>
+        {w}
+      </Text>
+    );
+  };
   return (
     <View testID="intro-sentence" style={[styles.ex, { backgroundColor: colorScheme === 'dark' ? c.surface : c.bgSunken }]}>
       <AppText variant="heCaption" color="textTertiary" style={styles.exLabel}>
         במשפט
       </AppText>
       <View style={{ flexDirection: rowFromRight, flexWrap: 'wrap', alignItems: 'center', columnGap: size * 0.28, alignSelf: alignStart }}>
-        {parts[0] ? <Text style={arStyle}>{parts[0]}</Text> : null}
-        <View>
+        {words[0]!.map((w, i) => word(w, `a${i}`))}
+        <View style={{ flexDirection: rowFromRight, columnGap: size * 0.28 }}>
           <View style={{ position: 'absolute', left: -2, right: -2, top: line * 0.55, bottom: line * 0.1, backgroundColor: c.mark, borderRadius: 4 }} />
-          <Text style={arStyle}>{parts[1]}</Text>
+          {words[1]!.map((w, i) => word(w, `b${i}`))}
         </View>
-        {parts[2] ? <Text style={arStyle}>{parts[2]}</Text> : null}
+        {words[2]!.map((w, i) => word(w, `c${i}`))}
       </View>
       <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto', fontSize: mk(11.5), lineHeight: mk(17) }}>
         {[showTranslit ? resolved.heTranslit : undefined, example.he].filter(Boolean).join(' · ')}

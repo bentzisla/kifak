@@ -7,6 +7,7 @@ import Svg, { Circle, Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 
 import { lexicon } from '@/data';
 import { characterImages } from '@/features/characters/art';
+import { Breathe } from '@/features/characters/Breathe';
 import { ExampleRows } from '@/features/lesson/components/ExampleRows';
 import { rowFromRight } from '@/features/lesson/components/layout';
 import { RLM, RichLine, markArabic } from '@/features/lesson/components/TipBody';
@@ -160,7 +161,11 @@ function Stage({ characterId, lines, gender }: { characterId: string; lines: Tip
         <Rect x="0" y="0" width="10" height="10" fill="url(#deepStage)" />
       </Svg>
       <View style={styles.shelf} />
-      {full ? <Image source={full} style={styles.actor} contentFit="contain" accessibilityIgnoresInvertColors /> : null}
+      {full ? (
+        <Breathe style={styles.actor}>
+          <Image source={full} style={{ width: '100%', height: '100%' }} contentFit="contain" accessibilityIgnoresInvertColors />
+        </Breathe>
+      ) : null}
       <View style={styles.counter} />
       <View style={styles.lineup}>
         {lines.slice(0, 3).map((l, i) => {

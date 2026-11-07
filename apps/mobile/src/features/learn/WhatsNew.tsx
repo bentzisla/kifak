@@ -4,7 +4,7 @@ import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { appVersion, changelog, useAppStore } from '@/data';
-import { AppText, Button, SheetGrabber, fonts, mk, useTheme } from '@/ui';
+import { AppText, Button, SheetGrabber, SheetRise, fonts, mk, useTheme } from '@/ui';
 import { textAlignStart } from '@/features/lesson/components/layout';
 
 /**
@@ -42,7 +42,7 @@ export function WhatsNew() {
       {/* The mockup's "מה חדש": a sheet from the bottom over Today, with a highlighter tag for the version. */}
       <View style={{ flex: 1, backgroundColor: c.scrim, justifyContent: 'flex-end' }}>
         <Pressable accessibilityElementsHidden importantForAccessibility="no" style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0 }} onPress={close} />
-        <View
+        <SheetRise
           testID="whats-new"
           accessibilityViewIsModal
           style={{ backgroundColor: c.surfaceRaised, borderTopLeftRadius: mk(30), borderTopRightRadius: mk(30), paddingHorizontal: mk(16), paddingTop: mk(12), paddingBottom: mk(16) + insets.bottom, gap: mk(8), maxHeight: '85%', width: '100%', maxWidth: 560, alignSelf: 'center' }}
@@ -71,7 +71,7 @@ export function WhatsNew() {
           <View style={{ marginTop: mk(4) }}>
             <Button testID="whats-new-close" title="יופי" onPress={close} fullWidth />
           </View>
-        </View>
+        </SheetRise>
       </View>
     </Modal>
   );

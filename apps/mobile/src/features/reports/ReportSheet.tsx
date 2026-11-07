@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { BackHandler, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppText, Button, PillButton, SheetGrabber, Toggle, fonts, mk, space, surfaceShadow, elevation, useKeyboardHeight, useKeyboardInput, useTheme } from '@/ui';
+import { AppText, Button, PillButton, SheetGrabber, SheetRise, Toggle, fonts, mk, space, surfaceShadow, elevation, useKeyboardHeight, useKeyboardInput, useTheme } from '@/ui';
 
 import { reasonsOf, type ReportTarget } from './build';
 import { copy } from './copy';
@@ -101,7 +101,7 @@ export function ReportSheet({ target, shot: captured, onClose, onSend }: Props) 
     >
       <View style={[styles.scrim, { backgroundColor: c.scrim }]} onLayout={onLayout}>
         <Pressable style={StyleSheet.absoluteFill} accessibilityLabel={copy.close} onPress={onClose} />
-        <View
+        <SheetRise
           testID="report-sheet"
           accessibilityViewIsModal
           style={[
@@ -245,7 +245,7 @@ export function ReportSheet({ target, shot: captured, onClose, onSend }: Props) 
             onPress={() => reason !== null && onSend(reason, note, sending && shot ? shot.base64 : null)}
           />
           <Button title={copy.cancel} variant="ghost" fullWidth testID="report-cancel" onPress={onClose} />
-        </View>
+        </SheetRise>
         {preview && shot && shotUri ? (
           <View
             testID="report-shot-preview"
