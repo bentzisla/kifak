@@ -1,0 +1,1337 @@
+[
+ {
+  "key": "5249138a6acd9eca",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشرب قهوة كلّ يوم · هلّق عم بشرب قهوة",
+  "sent": "بَشْرَب أَهْوِهْ كول يوم · هلّأ عم بَشْرَب أَهْوِهْ"
+ },
+ {
+  "key": "819089bd949d104d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو عم بتعمل؟",
+  "sent": "شو عم بتيعمل؟"
+ },
+ {
+  "key": "720797e1400732dc",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو عم بتعملي؟",
+  "sent": "شو عم بِتِعِمْلي؟"
+ },
+ {
+  "key": "a18b5b5dcc559e2a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بحضّر",
+  "sent": "بحضّر"
+ },
+ {
+  "key": "38ff74673e461c57",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتفرّج على",
+  "sent": "بتفرّج على"
+ },
+ {
+  "key": "53f6ffe672d818d4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مسلسل",
+  "sent": "مسلسل"
+ },
+ {
+  "key": "05b90e0d7e8fc79f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشرب قهوة كلّ يوم.",
+  "sent": "بَشْرَب أَهْوِهْ كول يوم."
+ },
+ {
+  "key": "cc698381f44d51c8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هلّق عم بشرب قهوة.",
+  "sent": "هلّأ عم بَشْرَب أَهْوِهْ."
+ },
+ {
+  "key": "f845bcf005a4a37a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عم بحضّر العشا.",
+  "sent": "عم بحضّر العشا."
+ },
+ {
+  "key": "02ee25fce7c2f425",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح أروح على السوق.",
+  "sent": "رح أروح على السّوءْ."
+ },
+ {
+  "key": "80aa66c37f00f05e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هلّق عم بحضّر العشا.",
+  "sent": "هلّأ عم بحضّر العشا."
+ },
+ {
+  "key": "69124e729ac65896",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عم بتفرّج على مسلسل.",
+  "sent": "عم بتفرّج على مسلسل."
+ },
+ {
+  "key": "eddc870a75391840",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتفرّج",
+  "sent": "بتفرّج"
+ },
+ {
+  "key": "9bcfb7d684d3d6e1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مشغول",
+  "sent": "مشغول"
+ },
+ {
+  "key": "7fcb36c0617b7387",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هلّق",
+  "sent": "هلّأ"
+ },
+ {
+  "key": "65a54fd3473cf621",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو رح تعمل بكرا؟",
+  "sent": "شو رح تيعمل بكرا؟"
+ },
+ {
+  "key": "02c1a6985ddfa212",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو رح تعملي بكرا؟",
+  "sent": "شو رح تِعِمْلي بكرا؟"
+ },
+ {
+  "key": "bb6371796461a003",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو عم بتعمل هلّق؟",
+  "sent": "شو عم بْتِعْمَل هلّأ؟"
+ },
+ {
+  "key": "3c8523f043f1ee84",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو عم بتعملي هلّق؟",
+  "sent": "شو عم بتيعملي هلّأ؟"
+ },
+ {
+  "key": "67d130980f4f9891",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو بتشتغل؟",
+  "sent": "شو بتشتغل؟"
+ },
+ {
+  "key": "a95861252776f8e4",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو بتشتغلي؟",
+  "sent": "شو بتشتغلي؟"
+ },
+ {
+  "key": "70de8303aaa6074c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عم بشرب قهوة.",
+  "sent": "عم بَشْرَب أَهْوِهْ."
+ },
+ {
+  "key": "275cfd8ba778badf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مشغول شوي، عم بتفرّج على مسلسل.",
+  "sent": "أنا مشغول شوي، عم بتفرّج على مسلسل."
+ },
+ {
+  "key": "d2703ca049fef615",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مشغولة شوي، عم بتفرّج على مسلسل.",
+  "sent": "أنا مشغولِهْ شوي، عم بتفرّج على مسلسل."
+ },
+ {
+  "key": "5cef852f442697e5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قاعد",
+  "sent": "قاعد"
+ },
+ {
+  "key": "7b9398df2db8932a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "واقف",
+  "sent": "وَاإِفْ"
+ },
+ {
+  "key": "58e583f6d0af19dc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نايم",
+  "sent": "نايم"
+ },
+ {
+  "key": "1e79b2f19a202f3d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صاحي",
+  "sent": "صاحي"
+ },
+ {
+  "key": "96145f931544ded5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا نايم",
+  "sent": "لسّا نايم"
+ },
+ {
+  "key": "296d865259547cbd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا قاعد بالبيت.",
+  "sent": "أنا ءاعِد بالبيت."
+ },
+ {
+  "key": "dc950ffb12275c8f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة قاعدة بالمطبخ.",
+  "sent": "سميرة اعدِه بالمطبخ."
+ },
+ {
+  "key": "322804a1c88082b2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم واقف قدّام الباب.",
+  "sent": "كريم وَاإِفْ أُدّام الباب."
+ },
+ {
+  "key": "df9d510587c8df70",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي لسّا نايمة.",
+  "sent": "جُودِي لِسّا نايْمِهْ."
+ },
+ {
+  "key": "098d3d6e1d8f08f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبوي صاحي من الساعة خمسة.",
+  "sent": "أبوي صاحي من الساعة خمسِهْ."
+ },
+ {
+  "key": "48daeb2f1a7d2911",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا قاعدة بالبيت.",
+  "sent": "أنا أاعْدِهْ بالبيت."
+ },
+ {
+  "key": "6dae4d9ea815355f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إمّي لسّا نايمة، بس أنا صاحي.",
+  "sent": "إمّي لسّا نايمِهْ، بس أنا صاحي."
+ },
+ {
+  "key": "a9b1a6aad754b4c3",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إمّي لسّا نايمة، بس أنا صاحية.",
+  "sent": "إمّي لسّا نايمِهْ، بس أنا صاحيِهْ."
+ },
+ {
+  "key": "d394a4fc4bde0989",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين إنتَ هلّق؟",
+  "sent": "وين إنْتِهْ هلّأ؟"
+ },
+ {
+  "key": "b9e0673f3f2f8f31",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين إنتِ هلّق؟",
+  "sent": "وين إنتِ هلّأ؟"
+ },
+ {
+  "key": "369344ad5ce487cd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا بالبيت.",
+  "sent": "أنا بالبيت."
+ },
+ {
+  "key": "22684f65f40ecc42",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فاهم",
+  "sent": "فاهم"
+ },
+ {
+  "key": "0ae63c7c5b15e9f4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عارف",
+  "sent": "عارف"
+ },
+ {
+  "key": "a53b5c80cd4c4864",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فاهم عليّ؟",
+  "sent": "فاهم عليّ؟"
+ },
+ {
+  "key": "f1117a674040f653",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شايف",
+  "sent": "شايف"
+ },
+ {
+  "key": "7395e04bf14c77de",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سامع",
+  "sent": "سامع"
+ },
+ {
+  "key": "5cddd40ca143ffa2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مستنّي",
+  "sent": "مستنّي"
+ },
+ {
+  "key": "b09a7eb645c23e9c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، فاهم.",
+  "sent": "آه، فاهم."
+ },
+ {
+  "key": "da0ba83e37713e8a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش عارفة.",
+  "sent": "مش عارفِهْ."
+ },
+ {
+  "key": "59532d9a22a91aad",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة شايفة كريم بالشارع، بس مش سامعة.",
+  "sent": "سميرة شايفِهْ كريم بالشارع، بس مش سامعة."
+ },
+ {
+  "key": "00316a0b345f68c3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم مستنّي عند الباب.",
+  "sent": "كريم مستنّي عند الباب."
+ },
+ {
+  "key": "4dfe0bcc513fad36",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معلش، مش فاهم. احكي شوي شوي.",
+  "sent": "معلش، مش فاهم. احكي شوي شوي."
+ },
+ {
+  "key": "74830fe34d4981bc",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معلش، مش فاهمة. احكي شوي شوي.",
+  "sent": "معلش، مش فاهمِهْ. احكي شوي شوي."
+ },
+ {
+  "key": "4e1fc63ef0ca635a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما فهمت، كمان مرّة لو سمحت.",
+  "sent": "ما فهمت، كمان مرّة لو سمحت."
+ },
+ {
+  "key": "eae7a72cdb201163",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "البنك قريب، دغري.",
+  "sent": "اِلْبَنْك أَرِيب، دغري."
+ },
+ {
+  "key": "37b1c40093b950bd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش عارف، آسف.",
+  "sent": "مش عارف، آسف."
+ },
+ {
+  "key": "5446d08399dc1a94",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش عارفة، آسفة.",
+  "sent": "مش عارفِهْ، أَسْفِهْ."
+ },
+ {
+  "key": "0e6de79d8f9a17b6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معلش، مش قصدي.",
+  "sent": "معلش، مش أَصْدِي."
+ },
+ {
+  "key": "a9174a7c18064626",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش سامع، في دوشة.",
+  "sent": "مش سامع، في دوشِهْ."
+ },
+ {
+  "key": "092f61a47d2653dc",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فاهم عليّ؟",
+  "sent": "فاهم عليّ؟"
+ },
+ {
+  "key": "b5136c54a568bf99",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فاهمة عليّ؟",
+  "sent": "فاهمِهْ عليّ؟"
+ },
+ {
+  "key": "37b8b1c160567570",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، فاهمة.",
+  "sent": "آه، فاهمِهْ."
+ },
+ {
+  "key": "c899d5f4b9c46e60",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قاعد · قاعدة · قاعدين · ساكن · ساكنة · ساكنين",
+  "sent": "ءاعِد، ءاعْدِه، ءاعْدين، ساكن، ساكْنِهْ، سَاكْنِينْ"
+ },
+ {
+  "key": "136725f512279e49",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طالع",
+  "sent": "طالع"
+ },
+ {
+  "key": "80b6c5d33ee3a7c6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راجع",
+  "sent": "راجع"
+ },
+ {
+  "key": "1d6e62bc90c622c1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مسافر",
+  "sent": "مسافر"
+ },
+ {
+  "key": "b704854a1994c2be",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هنّي قاعدين بالصالون.",
+  "sent": "هُنِّي ءاعْدين بالصالون."
+ },
+ {
+  "key": "f5a605d86a34f6df",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة وجودي ساكنين بحيفا.",
+  "sent": "سميرة وجودي سَاكْنِينْ بحيفا."
+ },
+ {
+  "key": "10cd4971fa31cf1a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا طالع هلّق.",
+  "sent": "أنا طالع هلّأ."
+ },
+ {
+  "key": "b8bd8860014a8ed4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا راجعة المسا.",
+  "sent": "أنا راجعة المَسَاءْ."
+ },
+ {
+  "key": "1f4ca3e0c0bb6663",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبوي مسافر بكرا.",
+  "sent": "أبوي مسافر بكرا."
+ },
+ {
+  "key": "03c76a2c21196fe5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا طالع هلّق، وراجع المسا.",
+  "sent": "أنا طالع هلّأ، وراجع المَسَاءْ."
+ },
+ {
+  "key": "a638f7f6adccbafe",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا طالعة هلّق، وراجعة المسا.",
+  "sent": "أنا طالعة هلّأ، وراجعة المَسَاءْ."
+ },
+ {
+  "key": "d2b9d86dec149a1e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبوي راجع بكرا من القدس.",
+  "sent": "أبوي راجع بكرا من الأُدْس."
+ },
+ {
+  "key": "bbf9e9873457fcce",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبوي مسافر بكرا على القدس.",
+  "sent": "أبوي مسافر بكرا على الأُدْس."
+ },
+ {
+  "key": "7ca1c1688c030487",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبوي ساكن بالقدس.",
+  "sent": "أبوي ساكن بِلْأُدْسْ."
+ },
+ {
+  "key": "58961d6c289710c5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبوي كان بالقدس مبارح.",
+  "sent": "أبوي كانْ بِلْأُدْسْ مبارح."
+ },
+ {
+  "key": "3a639eceebcc92a2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هنّي قاعدين بالبيت.",
+  "sent": "هُنِّي آعْدين بالبيت."
+ },
+ {
+  "key": "b96e2f6a655d71f5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ساكن بحيفا.",
+  "sent": "أنا ساكن بحيفا."
+ },
+ {
+  "key": "4239c6e496e2cca5",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ساكنة بحيفا.",
+  "sent": "أنا ساكْنِهْ بحيفا."
+ },
+ {
+  "key": "6fc4c8fec4f46666",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قاعدين",
+  "sent": "آعْدين"
+ },
+ {
+  "key": "c282c0ef027f8a93",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ساكنة",
+  "sent": "سَاكْنِهْ"
+ },
+ {
+  "key": "1e80e55f59d04f4e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مسافر بكرا.",
+  "sent": "أنا مسافر بكرا."
+ },
+ {
+  "key": "f589eec887b17867",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين رايح؟",
+  "sent": "وين رايح؟"
+ },
+ {
+  "key": "db26d85a838da566",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين رايحة؟",
+  "sent": "وين رايحة؟"
+ },
+ {
+  "key": "4b5bf2f5e32de8e6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا راجع على البيت.",
+  "sent": "أنا راجع على البيت."
+ },
+ {
+  "key": "12f9899045170e44",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا راجعة على البيت.",
+  "sent": "أنا راجعة على البيت."
+ },
+ {
+  "key": "d8c8ed040986183b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راجع على البيت.",
+  "sent": "راجع على البيت."
+ },
+ {
+  "key": "abd369778f204a1b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راجعة على البيت.",
+  "sent": "راجعة على البيت."
+ },
+ {
+  "key": "0379c1140ae60e9c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو عم بصير؟",
+  "sent": "شو عم بصير؟"
+ },
+ {
+  "key": "fb2add104f5882bc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا جاي، بعد خمس دقايق بوصل.",
+  "sent": "أنا جاي، بَعْدْ خمس دأايأ بوصل."
+ },
+ {
+  "key": "cef027b9df286ef6",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ألو؟ وين إنتَ؟",
+  "sent": "ألو؟ وين إنْتِهْ؟"
+ },
+ {
+  "key": "95e1d84b9f38c256",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ألو؟ وين إنتِ؟",
+  "sent": "ألو؟ وين إنتِ؟"
+ },
+ {
+  "key": "933d210a9fb5461f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا بالباص، جاي.",
+  "sent": "أنا بالباص، جاي."
+ },
+ {
+  "key": "44becdaab53e4141",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا بالباص، جايّة.",
+  "sent": "أنا بالباص، جايِّهْ."
+ },
+ {
+  "key": "9f2f9b0f6a1dac5d",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا قاعد عند أبو سمير ومستنّي. شو عم بصير؟",
+  "sent": "أنا أاعد عند أبو سمير ومستنّي. شو عم بصير؟"
+ },
+ {
+  "key": "3ca823641881e225",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في دوشة كتير بالباص، وما بسمعك منيح.",
+  "sent": "في دوشِهْ كتير بالباص، وما بسمعك منيح."
+ },
+ {
+  "key": "c76a6237e313a69a",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لحظة. هلّق سامع؟",
+  "sent": "لحظة. هلّأ سامع؟"
+ },
+ {
+  "key": "05b7b304bd40f9eb",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لحظة. هلّق سامعة؟",
+  "sent": "لحظة. هلّأ سامعة؟"
+ },
+ {
+  "key": "1bcb343a9529337f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، هلّق سامع منيح.",
+  "sent": "آه، هلّأ سامع منيح."
+ },
+ {
+  "key": "bb697b4dd8f6d27f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، هلّق سامعة منيح.",
+  "sent": "آه، هلّأ سامعة منيح."
+ },
+ {
+  "key": "1d15d4a1741e4917",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، أنا نايم.",
+  "sent": "لأ، أنا نايم."
+ },
+ {
+  "key": "3c6633df19706c75",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، أنا نايمة.",
+  "sent": "لأ، أنا نايمِهْ."
+ },
+ {
+  "key": "1452e2947000eabc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، أنا مسافر.",
+  "sent": "آه، أنا مسافر."
+ },
+ {
+  "key": "ac289460688dfc28",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، أنا مسافرة.",
+  "sent": "آه، أنا مسافرة."
+ },
+ {
+  "key": "d3fe1145e50658e6",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منيح. إيمتى جاي؟",
+  "sent": "منيح. إيمتى جاي؟"
+ },
+ {
+  "key": "e15fb5eb8b1f9f59",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منيح. إيمتى جايّة؟",
+  "sent": "منيح. إيمتى جايِّهْ؟"
+ },
+ {
+  "key": "045d5dd15595d69c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعد خمس دقايق، إن شاء الله.",
+  "sent": "بَعْدْ خمس دقايق، إن شاء الله."
+ },
+ {
+  "key": "0642ffe0564a286d",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، أنا مستنّي. مع السلامة!",
+  "sent": "تمام، أنا مستنّي. مع السلامِهْ!"
+ },
+ {
+  "key": "c39d1c697bae7762",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا متأخّر شوي.",
+  "sent": "أنا مِتْأَخَّر شوي."
+ },
+ {
+  "key": "994a9689a18a56f6",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا متأخّرة شوي.",
+  "sent": "أنا متأخّرة شوي."
+ },
+ {
+  "key": "68135b8b39ce2c7d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، فاهم عليّ.",
+  "sent": "آه، فاهم عليّ."
+ },
+ {
+  "key": "59c5b1df2a4cf81a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا نايم. تصبح على خير.",
+  "sent": "أنا نايم. تيصْبَحْ على خير."
+ },
+ {
+  "key": "5890e49ff382a072",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش هلّق، عندي اجتماع. بحكيك بعدين.",
+  "sent": "مش هلّأ، عندي اجتماع. بحكيك بعدين."
+ },
+ {
+  "key": "e0d3febc98333386",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم لسّا مستنّي عند أبو سمير.",
+  "sent": "كريم لسّا مستنّي عند أبو سمير."
+ },
+ {
+  "key": "33110fc60b264dee",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو عم بتعمل هلّق؟",
+  "sent": "شو عم بْتِعْمَل هلّأ؟"
+ },
+ {
+  "key": "33d00ef2dbef1696",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو عم بتعملي هلّق؟",
+  "sent": "شو عم بِتِعِمْلي هلّأ؟"
+ },
+ {
+  "key": "f499fb8e0af065a4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا بالبيت، عم بتفرّج على مسلسل.",
+  "sent": "أنا بالبيت، عم بتفرّج على مسلسل."
+ },
+ {
+  "key": "a168ab4ab75ac6d2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا بالشغل، عم بشتغل.",
+  "sent": "أنا بالشغل، عم بَشْتْغِل."
+ },
+ {
+  "key": "2257c012f1867d26",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ولا إشي، قاعد.",
+  "sent": "ولا إشي، آعِد."
+ },
+ {
+  "key": "59b4c9df61c8e038",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ولا إشي، قاعدة.",
+  "sent": "ولا إشي، آعْدِه."
+ },
+ {
+  "key": "7ecb41da93b70e2e",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الساعة وحدة الظهر، وسوق عكّا فيه ناس كتير.",
+  "sent": "الساعة وحدِهْ الظهر، وْسوءْ عكّا فيهْ نَاسْ كتير."
+ },
+ {
+  "key": "a4ea0808fad3486b",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ألو سميرة؟ وين إنتِ؟ أنا قاعد عند أبو سمير، ومستنّي.",
+  "sent": "ألو سميرة؟ وين إنتِ؟ أنا أاعد عند أبو سمير، ومستنّي."
+ },
+ {
+  "key": "e0f285939d49d12f",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا بالسوق، عم بدوّر على سمك للغدا.",
+  "sent": "أنا بالسّوءْ، عم بدوّر على سمك للغدا."
+ },
+ {
+  "key": "1dfa2f0671afadd0",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو عم بصير بالسوق؟",
+  "sent": "شو عم بصير بالسّوءْ؟"
+ },
+ {
+  "key": "1221da6939cd4d0e",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو عم بتعملي بالبيت؟",
+  "sent": "شو عم بِتِعِمْلي بالبيت؟"
+ },
+ {
+  "key": "f6ad8a600582386c",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إنتِ لسّا نايمة؟",
+  "sent": "إنتِ لسّا نايمِهْ؟"
+ },
+ {
+  "key": "90dede3e54a24b82",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في ناس كتير. البيّاع واقف قدّام الدكّان، ومشغول بالتلفون.",
+  "sent": "في نَاسْ كْتير. البيّاع وَاإِفْ أُدّام الدكّان، ومشغول بالتلفون."
+ },
+ {
+  "key": "02a4181c8e68fc9f",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شايفة، بس غالي كتير! وأنا لسّا مستنّية البيّاع.",
+  "sent": "شايفِهْ، بس غالي كتير! وأنا لسّا مستنّيِهْ البيّاع."
+ },
+ {
+  "key": "406b50b2a34a7d93",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "سميرة، أنا جوعان! إنتِ جايّة ولّا لأ؟",
+  "sent": "سميرة، أنا جوعان! إنتِ جايِّهْ ولّا لأ؟"
+ },
+ {
+  "key": "ecefe1294275ed23",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جايّة! خلص، أنا راجعة هلّق بلا سمك.",
+  "sent": "جايِّهْ! خلص، أنا راجعة هلّأ بلا سمك."
+ },
+ {
+  "key": "036df328db76f8c7",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعد خمس دقايق، سميرة قاعدة مع كريم عند أبو سمير.",
+  "sent": "بَعْدْ خمس دْأايِءْ، سميرة أاعْدِهْ مع كريم عند أبو سمير."
+ },
+ {
+  "key": "832873f871d32768",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شوفي! أبو سمير عنده سمك اليوم.",
+  "sent": "شوفي! أبو سمير عنده سمك اليوم."
+ },
+ {
+  "key": "820f6c80e48d1ed8",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش معقول! صارلي ساعة بدوّر على سمك!",
+  "sent": "مش مَعْءول! صارلي ساعة بدوّر على سمك!"
+ },
+ {
+  "key": "9e810bdb9d917527",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة أكلت سمك بالسوق.",
+  "sent": "سميرة أكلت سمك بالسّوءْ."
+ },
+ {
+  "key": "0dbc1c415ea3a985",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة رجعت بلا سمك، وعند أبو سمير في سمك.",
+  "sent": "سميرة رجعت بلا سمك، وعند أبو سمير في سمك."
+ },
+ {
+  "key": "2061e4e50a4bbecd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم راح على السوق.",
+  "sent": "كريم راح على السّوءْ."
+ },
+ {
+  "key": "9354c8704d31a291",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "البيّاع إجا عند أبو سمير.",
+  "sent": "البيّاع إجا عند أبو سمير."
+ },
+ {
+  "key": "935970e762ccab85",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو صار مع سميرة بالسوق؟",
+  "sent": "شو صار مع سميرة بالسّوءْ؟"
+ },
+ {
+  "key": "c5badef7a350d176",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السمك كان غالي، والبيّاع كان مشغول.",
+  "sent": "السمك كانْ غالي، والبيّاع كانْ مشغول."
+ },
+ {
+  "key": "804824daf82b7df1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة رجعت بلا سمك.",
+  "sent": "سميرة رجعت بلا سمك."
+ },
+ {
+  "key": "ce02735d7fc231d4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما كان في سمك رخيص.",
+  "sent": "ما كانْ في سمك رخيص."
+ },
+ {
+  "key": "901461f3162ae714",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم قاعد بالبيت.",
+  "sent": "كريم أاعد بالبيت."
+ },
+ {
+  "key": "a1d844dff4337691",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة قاعدة بالبيت.",
+  "sent": "سميرة اعدِه بالبيت."
+ },
+ {
+  "key": "7c83d4835b325eaa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "بعد خمس دقايق",
+  "sent": "بَعْدْ خَمْسْ دْأايِءْ."
+ },
+ {
+  "key": "291b942d52df0a9a",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "وإنتِ شايفة سمك منيح؟",
+  "sent": "وإنتي شَايْفِة سمك منيح؟"
+ }
+]

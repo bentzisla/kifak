@@ -1,0 +1,464 @@
+items:
+- id: w.mashroo3
+  kind: word
+  text:
+    ar: مشروع
+    heTranslit: מַשְרוּע
+  he:
+  - פרויקט
+  - מיזם
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u31.l1
+  tags:
+  - u31
+  reviewStatus: draft
+- id: w.fareeq
+  kind: word
+  text:
+    ar: فريق
+    heTranslit: פַרִיא
+  he:
+  - צוות
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u31.l1
+  tags:
+  - u31
+  reviewStatus: draft
+- id: w.taqreer
+  kind: word
+  text:
+    ar: تقرير
+    heTranslit: תַאְרִיר
+  he:
+  - דוח
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u31.l1
+  tags:
+  - u31
+  reviewStatus: draft
+- id: w.mawdoo3
+  kind: word
+  text:
+    ar: موضوع
+    heTranslit: מַוְצ'וּע
+  he:
+  - נושא
+  - עניין
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u31.l1
+  tags:
+  - u31
+  reviewStatus: draft
+- id: c.kullna_hon
+  kind: chunk
+  text:
+    ar: كلّنا هون
+    heTranslit: כֻּלְּנַא הוֹן
+  he:
+  - כולנו כאן
+  - כולם כאן
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u31.l1
+  tags:
+  - u31
+  reviewStatus: draft
+- id: c.yalla_nballish
+  kind: chunk
+  text:
+    ar: يلّا نبلّش
+    heTranslit: יַלַּא נְבַּלֵּש
+  he:
+  - יאללה, נתחיל
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u31.l1
+  tags:
+  - u31
+  reviewStatus: draft
+- id: c.iktob
+  kind: chunk
+  text:
+    ar: اكتب / اكتبي
+    heTranslit: אֻכְּתֹבּ / אֻכְּתְבִּי
+    translitOverride: true
+    byGender:
+      m:
+        ar: اكتب
+        heTranslit: אֻכְּתֹבּ
+      f:
+        ar: اكتبي
+        heTranslit: אֻכְּתְבִּי
+  he:
+  - "{כתוב|כתבי}"
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u31.l2
+  tags:
+  - u31
+  reviewStatus: draft
+- id: c.khallis
+  kind: chunk
+  text:
+    ar: خلّص / خلّصي
+    heTranslit: ח'ַלֵּץ / ח'ַלְּצִי
+    byGender:
+      m:
+        ar: خلّص
+        heTranslit: ח'ַלֵּץ
+      f:
+        ar: خلّصي
+        heTranslit: ח'ַלְּצִי
+  he:
+  - "{סיים|סיימי}"
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u31.l2
+  tags:
+  - u31
+  reviewStatus: draft
+- id: c.khallast
+  kind: chunk
+  text:
+    ar: خلّصت
+    heTranslit: ח'ַלַּצְת
+  he:
+  - סיימתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u31.l2
+  tags:
+  - u31
+  reviewStatus: draft
+- id: w.jahez
+  kind: word
+  text:
+    ar: جاهز / جاهزة
+    heTranslit: ג'ַאהֵז / ג'ַאהְזֶה
+    byGender:
+      m:
+        ar: جاهز
+        heTranslit: ג'ַאהֵז
+      f:
+        ar: جاهزة
+        heTranslit: ג'ַאהְזֶה
+  he:
+  - מוכן / מוכנה
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u31.l2
+  tags:
+  - u31
+  reviewStatus: draft
+- id: w.bisur3a
+  kind: word
+  text:
+    ar: بسرعة
+    heTranslit: בְּסֻרְעַה
+  he:
+  - מהר
+  - בזריזות
+  importance: 2
+  pos: adv
+  audio: []
+  introducedIn: u31.l2
+  tags:
+  - u31
+  reviewStatus: draft
+- id: c.hadir
+  kind: chunk
+  text:
+    ar: حاضر
+    heTranslit: חַאצֵ'ר
+  he:
+  - בסדר, מיד (כשמבקשים ממך משהו)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u31.l2
+  tags:
+  - u31
+  reviewStatus: draft
+- id: w.milaff
+  kind: word
+  text:
+    ar: ملفّ
+    heTranslit: מִלַפּ
+  he:
+  - קובץ
+  - תיק (מסמכים)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u31.l2
+  tags:
+  - u31
+  reviewStatus: draft
+- id: w.mulahazat
+  kind: word
+  text:
+    ar: ملاحظات
+    heTranslit: מֻלַאחַטַ'את
+  he:
+  - הערות
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u31.l3
+  tags:
+  - u31
+  reviewStatus: draft
+- id: c.bidha_ta3deel
+  kind: chunk
+  text:
+    ar: بدّها تعديل
+    heTranslit: בִּדְּהַא תַעְדִיל
+  he:
+  - צריך לתקן אותה (מילולית "היא רוצה תיקון")
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u31.l3
+  tags:
+  - u31
+  reviewStatus: draft
+- id: w.safha
+  kind: word
+  text:
+    ar: صفحة
+    heTranslit: צַפְחַה
+  he:
+  - עמוד
+  - דף
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u31.l3
+  tags:
+  - u31
+  reviewStatus: draft
+- id: c.zabbit
+  kind: chunk
+  text:
+    ar: زبّط / زبّطي
+    heTranslit: זַבֵּט / זַבְּטִי
+    byGender:
+      m:
+        ar: زبّط
+        heTranslit: זַבֵּט
+      f:
+        ar: زبّطي
+        heTranslit: זַבְּטִי
+  he:
+  - "{תסדר|תסדרי}"
+  - "{תתקן|תתקני}"
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u31.l3
+  tags:
+  - u31
+  reviewStatus: draft
+- id: c.mish_zaabet
+  kind: chunk
+  text:
+    ar: مش زابط
+    heTranslit: מִש זַאבֵּט
+  he:
+  - לא בסדר
+  - לא עובד כמו שצריך
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u31.l3
+  tags:
+  - u31
+  reviewStatus: draft
+- id: g.bidd_need
+  kind: grammar
+  text:
+    ar: التقرير بدّو وقت · الصفحة بدّها تعديل · المشروع بدّو شغل
+    heTranslit: אִתַּאְרִיר בִּדּוֹ וַאְת · אִצַּפְחַה בִּדְּהַא תַעְדִיל · אִלְמַשְרוּע בִּדּוֹ שֻׁע'וֹל
+  he:
+  - צריך (כשמדברים על דבר)
+  importance: 3
+  heExamples:
+  - הדוח צריך זמן
+  - העמוד צריך תיקון
+  - הפרויקט דורש עבודה
+  audio: []
+  introducedIn: u31.l4
+  tags:
+  - u31
+  reviewStatus: draft
+- id: c.maw3ed_eltasleem
+  kind: chunk
+  text:
+    ar: موعد التسليم
+    heTranslit: מַוְעֵד אִתַּסְלִים
+  he:
+  - מועד ההגשה
+  - דדליין
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u31.l4
+  tags:
+  - u31
+  reviewStatus: draft
+- id: w.la7add
+  kind: word
+  text:
+    ar: لحدّ
+    heTranslit: לַחַדּ
+  he:
+  - עד (זמן)
+  importance: 2
+  pos: prep
+  audio: []
+  introducedIn: u31.l4
+  tags:
+  - u31
+  reviewStatus: draft
+- id: f.laazem_nsallim_X
+  kind: frame
+  text:
+    ar: لازم نسلّم ___
+    heTranslit: לַאזִם נְסַלֵּם ___
+  he:
+  - אנחנו צריכים להגיש ___
+  importance: 3
+  audio: []
+  introducedIn: u31.l4
+  tags:
+  - u31
+  reviewStatus: draft
+- id: c.mit2akhkhreen
+  kind: chunk
+  text:
+    ar: متأخّرين
+    heTranslit: מִתְאַחְּ'רִין
+  he:
+  - מאחרים (אנחנו, הם)
+  - בפיגור
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u31.l4
+  tags:
+  - u31
+  reviewStatus: draft
+- id: f.mumkin_n2ajjil_X
+  kind: frame
+  text:
+    ar: ممكن نأجّل ___؟
+    heTranslit: מֻמְכִּן נְאַגֵּ'ל ___?
+  he:
+  - אפשר לדחות ___?
+  importance: 3
+  audio: []
+  introducedIn: u31.l4
+  tags:
+  - u31
+  reviewStatus: draft
+- id: c.3al_waat
+  kind: chunk
+  text:
+    ar: ع الوقت
+    heTranslit: עַ לְוַאְת
+    translitOverride: true
+  he:
+  - בזמן
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u31.l4
+  tags:
+  - u31
+  reviewStatus: draft
+- id: c.ba3attlak
+  kind: chunk
+  text:
+    ar: بعتّلك / بعتّلِك
+    heTranslit: בַּעַתְּלַכּ / בַּעַתְּלִכּ
+    translitOverride: true
+    byGender:
+      m:
+        ar: بعتّلك
+        heTranslit: בַּעַתְּלַכּ
+      f:
+        ar: بعتّلِك
+        heTranslit: בַּעַתְּלִכּ
+  he:
+  - שלחתי לך
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u31.l5
+  tags:
+  - u31
+  reviewStatus: draft
+- id: c.wasalak
+  kind: chunk
+  text:
+    ar: وصلك؟ / وصلكِ؟
+    heTranslit: וִצְלַכּ? / וִצְלִכּ?
+    byGender:
+      m:
+        ar: وصلك؟
+        heTranslit: וִצְלַכּ?
+      f:
+        ar: وصلكِ؟
+        heTranslit: וִצְלִכּ?
+  he:
+  - קיבלת? (מילולית "הגיע אליך?")
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u31.l5
+  tags:
+  - u31
+  reviewStatus: draft
+- id: c.wasalni
+  kind: chunk
+  text:
+    ar: وصلني
+    heTranslit: וִצִלְנִי
+  he:
+  - קיבלתי (מילולית "הגיע אליי")
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u31.l5
+  tags:
+  - u31
+  reviewStatus: draft
+- id: c.bshoofo
+  kind: chunk
+  text:
+    ar: بشوفو
+    heTranslit: בְּשׁוּפוֹ
+  he:
+  - אני אסתכל עליו
+  - אבדוק את זה
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u31.l5
+  tags:
+  - u31
+  reviewStatus: draft

@@ -1,0 +1,1250 @@
+[
+ {
+  "key": "ac1eba8934df7277",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "والله",
+  "sent": "والله"
+ },
+ {
+  "key": "3d8a90af106e5daf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ماشي",
+  "sent": "ماشي"
+ },
+ {
+  "key": "b3da4ecd718a9f45",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حبيبي",
+  "sent": "حبيبي"
+ },
+ {
+  "key": "887a768d2b550785",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حبيبتي",
+  "sent": "حَبيبْتِي"
+ },
+ {
+  "key": "03cac964c77ba97c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "والله؟ عن جدّ؟",
+  "sent": "والله؟ عن جدّ؟"
+ },
+ {
+  "key": "5fd892da5af1d262",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "والله ما بعرف.",
+  "sent": "والله ما بعرف."
+ },
+ {
+  "key": "7c85b24333e8301b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طيّب، يلّا نروح.",
+  "sent": "طيّب، يلّا نروح."
+ },
+ {
+  "key": "5d03eece73c08763",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ماشي، بكرا.",
+  "sent": "ماشي، بكرا."
+ },
+ {
+  "key": "81c9b51ceb240188",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عن جدّ",
+  "sent": "عن جدّ"
+ },
+ {
+  "key": "a6848bd8e7952f28",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا",
+  "sent": "يلّا"
+ },
+ {
+  "key": "ed33d5102a280ec1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خلص",
+  "sent": "خلص"
+ },
+ {
+  "key": "c9b61a840e130a21",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ماشي، رح أجي!",
+  "sent": "ماشي، رح أَجِي!"
+ },
+ {
+  "key": "e0064d5c6b5b7e68",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عن جدّ؟ ما بعرف.",
+  "sent": "عن جدّ؟ ما بعرف."
+ },
+ {
+  "key": "9e0c98dd2fbf813b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، مش رح أجي.",
+  "sent": "لأ، مش رح أَجِي."
+ },
+ {
+  "key": "c549c505fd4efb9f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا زلمة، يلّا نروح!",
+  "sent": "يا زَلَمِهْ، يلّا نروح!"
+ },
+ {
+  "key": "5fd895da5af1d77b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "والله ما بعرف!",
+  "sent": "والله ما بعرف!"
+ },
+ {
+  "key": "539f00f953ab1b41",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عن جدّ؟ ما بقدر.",
+  "sent": "عن جدّ؟ ما بأدر."
+ },
+ {
+  "key": "538305d7c3a45b68",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طيّب حبيبي، يلّا نروح!",
+  "sent": "طيّب حبيبي، يلّا نروح!"
+ },
+ {
+  "key": "9b531dbb68908bc3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سلام",
+  "sent": "يا سلام"
+ },
+ {
+  "key": "152dcb592218c25c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بجنّن",
+  "sent": "بجنّن"
+ },
+ {
+  "key": "8defb463a1e98ecc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممتاز",
+  "sent": "ممتاز"
+ },
+ {
+  "key": "32598747251e8fd1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برافو عليك",
+  "sent": "برافو عليك"
+ },
+ {
+  "key": "ebad229583dd3f2b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برافو عليكِ",
+  "sent": "برافو عليكِ"
+ },
+ {
+  "key": "71912f1b29093eaf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا ريت",
+  "sent": "يا ريت"
+ },
+ {
+  "key": "80af86641e1865ea",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا ريت! بس ما بقدر اليوم.",
+  "sent": "يا ريت! بس ما بأدر اليوم."
+ },
+ {
+  "key": "84c96a39c3f4e5f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برافو عليكِ يا جودي! حلو كتير.",
+  "sent": "برافو عليكِ يا جودي! حلو كتير."
+ },
+ {
+  "key": "b09e7af394f69937",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برافو عليك يا جودي! حلو كتير.",
+  "sent": "برافو عليك يا جودي! حلو كتير."
+ },
+ {
+  "key": "e8f52302973cf5e1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بعرف يا جودي.",
+  "sent": "ما بعرف يا جودي."
+ },
+ {
+  "key": "e72b8034e7f3a21c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح نروح على البحر بكرا. بدّك تيجي؟",
+  "sent": "رح نروح على البحر بكرا. بِدَّك تيجي؟"
+ },
+ {
+  "key": "28c9f57da32b4e75",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح نروح على البحر بكرا. بدِّك تيجي؟",
+  "sent": "رح نروح على البحر بكرا. بِدِّك تيجي؟"
+ },
+ {
+  "key": "00952992a438801c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا ريت! فكرة حلوة.",
+  "sent": "يا ريت! فكرة حلوِهْ."
+ },
+ {
+  "key": "02f19926bab54b4a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا ريت!",
+  "sent": "يا ريت!"
+ },
+ {
+  "key": "5d8def50e808b34e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ماشي، فكرة حلوة!",
+  "sent": "ماشي، فكرة حلوِهْ!"
+ },
+ {
+  "key": "17be483d37bdd92c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا ريت! الله يخلّيك.",
+  "sent": "يا ريت! الله يخلّيك."
+ },
+ {
+  "key": "ad6bfb408f4e870a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش مشكلة",
+  "sent": "مش مشكلِهْ"
+ },
+ {
+  "key": "754de34d7400687b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عادي",
+  "sent": "عادي"
+ },
+ {
+  "key": "e95d7c76fd5da707",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بسيطة",
+  "sent": "بسيطة"
+ },
+ {
+  "key": "65120a385554edd3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا حرام",
+  "sent": "يا حرام"
+ },
+ {
+  "key": "c2cafa5d583c37ad",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مسكين",
+  "sent": "مسكين"
+ },
+ {
+  "key": "fab5f17cfd042c30",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو بدّنا نعمل؟",
+  "sent": "شو بدّنا نعمل؟"
+ },
+ {
+  "key": "1b88dc0897c332c4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هيك الدنيا",
+  "sent": "هيك الدنيا"
+ },
+ {
+  "key": "c6b6290f674d9c56",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش مشكلة، بسيطة.",
+  "sent": "مش مشكلِهْ، بسيطة."
+ },
+ {
+  "key": "da79a6487863dbe6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا حرام! شو صار؟",
+  "sent": "يا حرام! شو صار؟"
+ },
+ {
+  "key": "fce485294bebeb5b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برافو عليكِ!",
+  "sent": "برافو عليكِ!"
+ },
+ {
+  "key": "4816a9e22b22fb76",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين. والله اليوم ما زبط ولا إشي.",
+  "sent": "أهلين. والله اليوم ما زبط ولا إشي."
+ },
+ {
+  "key": "7f31e883d79505e5",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الباص ما إجا، وصرت متأخّر على الشغل.",
+  "sent": "الباص ما إجا، وصرت مِتْأَخَّر على الشغل."
+ },
+ {
+  "key": "5a5018da8d19f620",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بس المدير زعلان كتير.",
+  "sent": "بس المدير زعلان كتير."
+ },
+ {
+  "key": "646762db7446e12f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عادي. شو بدّنا نعمل؟ هيك الدنيا.",
+  "sent": "عادي. شو بدّنا نعمل؟ هيك الدنيا."
+ },
+ {
+  "key": "1eab7e3ff760efcd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سلام! هيك الدنيا.",
+  "sent": "يا سلام! هيك الدنيا."
+ },
+ {
+  "key": "79511fb4daa4bd3b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برافو عليك! المدير زعلان.",
+  "sent": "برافو عليك! المدير زعلان."
+ },
+ {
+  "key": "d5cbf9fdf139e0bd",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يعني، إن شاء الله بكرا أحسن.",
+  "sent": "يعني، إن شاء الله بكرا أحسن."
+ },
+ {
+  "key": "495946f2b9c8292e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكيد! يلّا، بحكيك بعدين.",
+  "sent": "أكيد! يلّا، بحكيك بعدين."
+ },
+ {
+  "key": "4f5623881ab220c7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا حرام، مرّة ثانية!",
+  "sent": "يا حرام، مرّة تانيِهْ!"
+ },
+ {
+  "key": "476b93881b5b6037",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سلام، مرّة ثانية!",
+  "sent": "يا سلام، مرّة تانيِهْ!"
+ },
+ {
+  "key": "2cc0719121a5a8cc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فضيحة",
+  "sent": "فضيحة"
+ },
+ {
+  "key": "69100f431abee085",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على كيفك",
+  "sent": "على كيفك"
+ },
+ {
+  "key": "58f14138028aa87c",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على كيفِك",
+  "sent": "على كيفِك"
+ },
+ {
+  "key": "b88b3fd14e336d0e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مجنون",
+  "sent": "مجنون"
+ },
+ {
+  "key": "27df2cf28fe27afd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا باي",
+  "sent": "يلّا باي"
+ },
+ {
+  "key": "3d9c8ec3b4f333a9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في إشي",
+  "sent": "ما في إشي"
+ },
+ {
+  "key": "e9cc1be338d29089",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد صاحبي.",
+  "sent": "هاد صاحبي."
+ },
+ {
+  "key": "452a9a067257c291",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على كيفك.",
+  "sent": "على كيفك."
+ },
+ {
+  "key": "a2b43c2a7dd6c3d4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا باي!",
+  "sent": "يلّا باي!"
+ },
+ {
+  "key": "5d35d461bf6cb055",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خلص، بكرا.",
+  "sent": "خلص، بكرا."
+ },
+ {
+  "key": "18f029f76d7a1398",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في إشي، عادي!",
+  "sent": "ما في إشي، عادي!"
+ },
+ {
+  "key": "7ec76772ad9db106",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سلام!",
+  "sent": "يا سلام!"
+ },
+ {
+  "key": "b0a9e69c2c7e0ab7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فضيحة!",
+  "sent": "فضيحة!"
+ },
+ {
+  "key": "edfe5c942050db44",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على كيفِك، مش مشكلة.",
+  "sent": "على كيفِك، مش مشكلِهْ."
+ },
+ {
+  "key": "9510e4805fb790b6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صاحبي مجنون! راح على البحر بالليل.",
+  "sent": "صاحبي مجنون! راح على البحر بالليل."
+ },
+ {
+  "key": "d388ad979eac78aa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رحت على البحر عشان أسبح.",
+  "sent": "رُحْت على البحر عشان أسبح."
+ },
+ {
+  "key": "d1a2e40b4a609537",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا، بدّي أروّح. باي!",
+  "sent": "يلّا، بدّي أروّح. باي!"
+ },
+ {
+  "key": "28d54dcb113e2e6c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ماشي، يلّا باي!",
+  "sent": "ماشي، يلّا باي!"
+ },
+ {
+  "key": "28ceaad4ff24bb5c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إن شاء الله خير",
+  "sent": "إن شاء الله خير"
+ },
+ {
+  "key": "b1827105cb26f9ee",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يعينك",
+  "sent": "الله يعينك"
+ },
+ {
+  "key": "e044bdeb5ce951bf",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يعينِك",
+  "sent": "الله يعينِك"
+ },
+ {
+  "key": "365f3e95310f5f29",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله كريم",
+  "sent": "الله كريم"
+ },
+ {
+  "key": "dd4cf0ec42868470",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله معك",
+  "sent": "الله معك"
+ },
+ {
+  "key": "09a4c37f38b313a9",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله معكِ",
+  "sent": "الله معِك"
+ },
+ {
+  "key": "7bc924f178eabeca",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اللي فات مات",
+  "sent": "اللي فات مات"
+ },
+ {
+  "key": "a2baa21e01fc4f40",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زهقت! كل يوم بدرس.",
+  "sent": "زْهِءْت! كول يوم بدرس."
+ },
+ {
+  "key": "2d8ee26382efc817",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا حرام! الله يعينك.",
+  "sent": "يا حرام! الله يعينك."
+ },
+ {
+  "key": "7934ce494aeed9ea",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زهقت! كل يوم بشتغل.",
+  "sent": "زْهِءْت! كول يوم بشتغل."
+ },
+ {
+  "key": "725513366ab18130",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش مشكلة، اللي فات مات!",
+  "sent": "مش مشكلِهْ، اللي فات مات!"
+ },
+ {
+  "key": "e38af8164ccbbcfb",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ألو! بدّي أحكي معك إشي.",
+  "sent": "ألو! بدّي أحكي معك إشي."
+ },
+ {
+  "key": "9f6842f6bb2e98f5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إن شاء الله خير؟ شو صار؟",
+  "sent": "إن شاء الله خير؟ شو صار؟"
+ },
+ {
+  "key": "c0a6908ef43af4b8",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في إشي، بسيطة. بس زهقت! كل يوم بدرس.",
+  "sent": "ما في إشي، بسيطة. بس زْهِءْت! كول يوم بدرس."
+ },
+ {
+  "key": "af1246e9355b47c9",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ومبارح كان بدّي أروح على البحر، بس ما زبط.",
+  "sent": "ومبارح كانْ بدّي أروح على البحر، بس ما زبط."
+ },
+ {
+  "key": "6bd665a56b67dc2c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فضيحة! ما بدّي أروح.",
+  "sent": "فضيحة! ما بدّي أروح."
+ },
+ {
+  "key": "8b1986e0006b0c75",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سلام! ما زبط.",
+  "sent": "يا سلام! ما زبط."
+ },
+ {
+  "key": "54686dd9557acedf",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سلام! فكرة ممتازة. إيمتى؟",
+  "sent": "يا سلام! فكرة ممتازِهْ. إيمتى؟"
+ },
+ {
+  "key": "28b8938656888b18",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ماشي! يلّا باي.",
+  "sent": "ماشي! يلّا باي."
+ },
+ {
+  "key": "7a6da4c110387c8e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا، الله معك!",
+  "sent": "يلّا، الله معك!"
+ },
+ {
+  "key": "2e3c262cf67cefb0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الباص ما إجا؟ ما في إشي، كل تأخيرة فيها خيرة!",
+  "sent": "الباص ما إجا؟ ما في إشي، كول تأخيرة فيها خيرة!"
+ },
+ {
+  "key": "c2a7fa72ee4d3f23",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برأيي، هاي فكرة ممتازة!",
+  "sent": "برأيي، هاي فكرة ممتازِهْ!"
+ },
+ {
+  "key": "6d452bbd87ef372c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم ما زبط ولا إشي! زهقت.",
+  "sent": "اليوم ما زبط ولا إشي! زهأت."
+ },
+ {
+  "key": "7c777ea0efa0b48a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش مشكلة، الله كريم.",
+  "sent": "مش مشكلِهْ، الله كريم."
+ },
+ {
+  "key": "4188b15076e26951",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اللي فات مات!",
+  "sent": "اللي فات مات!"
+ },
+ {
+  "key": "8f3992133275db89",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بسيطة! بكرا أحسن، إن شاء الله.",
+  "sent": "بسيطة! بكرا أحسن، إن شاء الله."
+ },
+ {
+  "key": "196d85ff0d6e452b",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مجد وسميرة على الواتساب.",
+  "sent": "مجد وسميرة على الواتساب."
+ },
+ {
+  "key": "857cc2965a805340",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة! يوم السبت رح نروح على البحر. بدِّك تيجي؟",
+  "sent": "سميرة! يوم السبت رح نروح على البحر. بِدِّك تيجي؟"
+ },
+ {
+  "key": "b2f586354b453306",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا ريت! بس لازم أشتغل يوم السبت.",
+  "sent": "يا ريت! بس لازم أشتغل يوم السبت."
+ },
+ {
+  "key": "3d46a8d462a75d45",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا حرام! طيّب، وبعد الشغل؟",
+  "sent": "يا حرام! طيّب، وبعد الشغل؟"
+ },
+ {
+  "key": "535cf86e579cb978",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعد الشغل بقدر أجي. الساعة خمسة، ماشي؟",
+  "sent": "بَعْدْ الشغل بأدر أَجِي. الساعة خمسِهْ، ماشي؟"
+ },
+ {
+  "key": "394d1cd289172426",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ماشي! فكرة حلوة.",
+  "sent": "ماشي! فكرة حلوِهْ."
+ },
+ {
+  "key": "ab907f7386811668",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا حرام!",
+  "sent": "يا حرام!"
+ },
+ {
+  "key": "dfa0bd0236d51272",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يوم السبت، الساعة خمسة. سميرة لسّا ما إجت.",
+  "sent": "يوم السبت، الساعة خمسِهْ. سميرة لسّا ما إجت."
+ },
+ {
+  "key": "034b266fcaca91c0",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين إنتِ يا سميرة؟",
+  "sent": "وين إنتِ يا سميرة؟"
+ },
+ {
+  "key": "e11ba49de295bc91",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعتذر، الباص ما إجا! صرت متأخّرة.",
+  "sent": "بَعْتَزِر، الباص ما إجا! صرت متأخّرة."
+ },
+ {
+  "key": "cfa3f0da662a2f6b",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش مشكلة، عادي. كل تأخيرة فيها خيرة!",
+  "sent": "مش مشكلِهْ، عادي. كول تأخيرة فيها خيرة!"
+ },
+ {
+  "key": "683e91f0743cae12",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بالآخر سميرة إجت على البحر.",
+  "sent": "بالآخر سميرة إجت على البحر."
+ },
+ {
+  "key": "e950db42f08f5b5f",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سلام! البحر بجنّن!",
+  "sent": "يا سلام! البحر بجنّن!"
+ },
+ {
+  "key": "5cc0f40288734bf2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأنّو الباص ما إجا.",
+  "sent": "لأنّو الباص ما إجا."
+ },
+ {
+  "key": "3f15c3395f7e65a5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأنّو نامت كتير.",
+  "sent": "لأنّو نامت كتير."
+ },
+ {
+  "key": "a22b38f2442d18de",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأنّو كانت مريضة.",
+  "sent": "لأنّو كانت مريضة."
+ },
+ {
+  "key": "414feedf3f08adb5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأنّو ما بدّها تيجي.",
+  "sent": "لأنّو ما بِدّها تيجي."
+ },
+ {
+  "key": "3e5dd6180b03526c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو صار مع سميرة يوم السبت؟",
+  "sent": "شو صار مع سميرة يوم السبت؟"
+ },
+ {
+  "key": "a51e2ec73c85e7ec",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الباص ما إجا، بس بالآخر راحت على البحر.",
+  "sent": "الباص ما إجا، بس بالآخر راحت على البحر."
+ },
+ {
+  "key": "c88302db02e93636",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة كانت متأخّرة.",
+  "sent": "سميرة كانت متأخّرة."
+ },
+ {
+  "key": "c0d14afa539bb18c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راحت على البحر مع مجد.",
+  "sent": "راحت على البحر مع مجد."
+ },
+ {
+  "key": "12954fb8ff505236",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا حرام!",
+  "sent": "يا حرام!"
+ },
+ {
+  "key": "10e27df798b9a6b8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا زلمة",
+  "sent": "يا زَلَمِه"
+ },
+ {
+  "key": "14341c26379cdc64",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سلام! الأكل بجنّن!",
+  "sent": "يا سلامْ! إلْأَكِلْ بِجَنِّنْ!"
+ },
+ {
+  "key": "11b94d3a41d830c3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "القهوة بتجنّن!",
+  "sent": "الأهوِهْ بِتْجَنِّنْ!"
+ },
+ {
+  "key": "11493b3279037ce2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سلام! البحر بجنّن!",
+  "sent": "يا سلامْ! إلْبَحْرْ بِجَنِّنْ!"
+ },
+ {
+  "key": "dbb5cc52dcf8fd3f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا حرام! سلامتكِ.",
+  "sent": "يا حرام! سَلَامِتِك."
+ },
+ {
+  "key": "e18bc3c3cf18c8ef",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سلام! سلامتكِ.",
+  "sent": "يا سلام! سَلامِتِكْ."
+ },
+ {
+  "key": "0f077a24914ab855",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة صاحبتي.",
+  "sent": "سميرة صاحْبْتي."
+ },
+ {
+  "key": "1fca68f494e37707",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زهقت",
+  "sent": "زْهِءْت"
+ },
+ {
+  "key": "cd8b0ad98e773dc7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كل تأخيرة فيها خيرة",
+  "sent": "كول تَأْخِيرَة فِيها خَيْرَة"
+ },
+ {
+  "key": "ba8158ad149e32eb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كل تأخيرة فيها خيرة.",
+  "sent": "كول تَأْخِيرَة فِيها خَيْرَة."
+ },
+ {
+  "key": "89eff14542c6c5a5",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ألو! بدّي أحكي معكِ إشي.",
+  "sent": "ألو! بِدّي أَحْكي مَعِكْ إشي."
+ },
+ {
+  "key": "0f7ca401c225f1fb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "مش مشكلة، اللي فات مات! يلّا نروح بكرا؟",
+  "sent": "مش مشكلِهْ، اللي فات مات! يلّا نْروح بُكرا؟"
+ },
+ {
+  "key": "27957582c173c2b7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الساعة عشرة الصبح، ماشي؟",
+  "sent": "الساعة عشرة الصبح، ماشي؟؟"
+ },
+ {
+  "key": "f93a3cfe387463a2",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو بدّنا نعمل؟",
+  "sent": "شو بِدّْنا نَعْمَلْ؟"
+ },
+ {
+  "key": "b4b96a974ea61264",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "كريم مسكين، الباص ما إجا.",
+  "sent": "كريم مسكين، الباص ما إجا."
+ },
+ {
+  "key": "eb35448f3d7dec1e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "والله لازم تيجي!",
+  "sent": "والله! لازم تيجي!"
+ }
+]
