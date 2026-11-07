@@ -22,7 +22,7 @@ import type { TtsManifestRow } from "./packs";
 const bundle = buildBundle(resolve(__dirname, "../../../content"));
 const realRows = JSON.parse(readFileSync(resolve(__dirname, "../../tts-azure/manifest.json"), "utf8")) as TtsManifestRow[];
 
-const SECTION1_UNITS = ["u00", "r01", "r02", "r03", "u01", "u02", "u03", "u04", "u05", "u06", "u07", "u08"];
+const SECTION1_UNITS = ["u00", "r01", "r02", "r03", "r04", "u01", "u02", "u03", "u04", "u05", "u06", "u07", "u08"];
 const unitIdsOf = (b: CourseBundle) => b.units.map((u) => u.id);
 
 describe("parseBundleScope", () => {

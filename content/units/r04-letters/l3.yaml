@@ -1,0 +1,138 @@
+# Reading track (ADR 0025), unit 4: ح خ (l1), ع غ (l2), ء and its seats (l3), signs and messages (l4).
+# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# only after its card, and a distractor uses only sounds taught by then. Words are course vocabulary with the lexicon's
+# heTranslit, so they reuse its clips. No shadda and no ال yet (r06). TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r04.l3
+type: frame
+titleHe: העצירה
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: '{ar:ء} היא עצירה'
+  bodyHe: 'סימן קטן, כמו ראש של {ar:ع}. הצליל: עצירה קצרה בגרון, כמו בין שתי ה-א של "אָאָ" כשמזהירים ילד, או כמו א בתחילת מילה כשאומרים אותה בהדגשה. בעברית לא כותבים את זה, בערבית כן. לרוב היא לא עומדת לבד אלא יושבת על אות אחרת, וזה בכרטיס הבא.'
+- kind: tip_card
+  titleHe: איפה {ar:ء} יושבת
+  bodyHe: 'על {ar:ا}: מעל, {ar:أ}, היא אַ או אֻ, ומתחת, {ar:إ}, היא אִ. על {ar:و}: {ar:ؤ}. ועל {ar:ي} בלי הנקודות: {ar:ئ}. האות שמתחת שקטה, ורק העצירה נשמעת. ו-{ar:آ} היא {ar:ا} עם גל מעל: אַא ארוכה עם עצירה בהתחלה.'
+  examples:
+  - ar: أنا
+    heTranslit: אַנַא
+  - ar: إيد
+    heTranslit: אִיד
+  - ar: سؤال
+    heTranslit: סֻאַאל
+- kind: read_select
+  prompt:
+    ar: أنا
+    heTranslit: אַנַא
+  options:
+  - אַנַא
+  - עַנַא
+  - הַנַא
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: أنا
+    heTranslit: אַנַא
+  answers:
+  - אנא
+- kind: read_select
+  prompt:
+    ar: إيد
+    heTranslit: אִיד
+  options:
+  - אִיד
+  - עִיד
+  - הִיד
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: إيد
+    heTranslit: אִיד
+  answers:
+  - איד
+- kind: read_select
+  prompt:
+    ar: أكيد
+    heTranslit: אַכִּיד
+  options:
+  - אַכִּיד
+  - עַכִּיד
+  - אִכִּיד
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: أكيد
+    heTranslit: אַכִּיד
+  answers:
+  - אכיד
+- kind: read_select
+  prompt:
+    ar: ألف
+    heTranslit: אַלְף
+  options:
+  - אַלְף
+  - עַלְף
+  - אַלְב
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: ألف
+    heTranslit: אַלְף
+  answers:
+  - אלף
+- kind: read_select
+  prompt:
+    ar: سؤال
+    heTranslit: סֻאַאל
+  options:
+  - סֻאַאל
+  - סֻעַאל
+  - סַאל
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: سؤال
+    heTranslit: סֻאַאל
+  answers:
+  - סואאל
+  - סאאל
+- kind: read_select
+  prompt:
+    ar: آه
+    heTranslit: אַהּ
+  options:
+  - אַהּ
+  - עַהּ
+  - אַח
+  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: أنا
+      heTranslit: אַנַא
+    he: אַנַא
+  - ar:
+      ar: إيد
+      heTranslit: אִיד
+    he: אִיד
+  - ar:
+      ar: عيد
+      heTranslit: עִיד
+    he: עִיד
+  - ar:
+      ar: عين
+      heTranslit: עֵין
+    he: עֵין
+- kind: type_translit
+  prompt:
+    ar: إحنا
+    heTranslit: אִחְנַא
+  answers:
+  - אחנא
+- kind: type_translit
+  prompt:
+    ar: أكل
+    heTranslit: אַכֶל
+  answers:
+  - אכל

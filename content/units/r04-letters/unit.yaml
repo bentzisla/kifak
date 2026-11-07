@@ -1,0 +1,23 @@
+# Reading track (ADR 0025), unit 4: ح خ ع غ, ء and its seats. TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r04
+section: 0
+titleHe: צלילים מהגרון
+goalHe: 'לקרוא שלטים והודעות: {ar:ممنوع}, {ar:شارع}, {ar:مرحبا}.'
+canDoHe:
+- להבדיל בכתב בין {ar:ح} ל-{ar:خ} ובין {ar:ع} ל-{ar:غ}
+- לקרוא {ar:ء} על כל אחד מהכיסאות שלה
+- לקרוא שלטים והודעות קצרות
+frames: []
+newItems: []
+readingDrill: true
+newLetters:
+- ح
+- خ
+- ع
+- غ
+- ء
+lessons:
+- l1
+- l2
+- l3
+- l4

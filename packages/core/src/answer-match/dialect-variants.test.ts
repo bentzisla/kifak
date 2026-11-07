@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dialectVariants } from './dialect-variants';
+import { dialectRulesUsed, dialectVariants } from './dialect-variants';
 import { matchTyped, scoreSpeech } from './match';
 
 const ok = (typed: string, answer: string, mode: 'ar' | 'translit' = 'ar') =>
@@ -59,5 +59,26 @@ describe('dialectVariants', () => {
 
   it('accepts the variants in speech', () => {
     expect(scoreSpeech('راح اروح بكرا', ['رح أروح بكرا']).verdict).toBe('correct');
+  });
+});
+
+describe('dialectRulesUsed', () => {
+  it('names the rule a variant answer used', () => {
+    expect(dialectRulesUsed('وين بيتكم؟', ['وين بيتكو؟'], 'ar')).toEqual(['pluralSuffix']);
+    expect(dialectRulesUsed('هاي إلكو', ['هاي إلكم'], 'ar')).toEqual(['pluralSuffix']);
+    expect(dialectRulesUsed('راح أروح بكرا', ['رح أروح بكرا'], 'ar')).toEqual(['future']);
+    expect(dialectRulesUsed('بحكيش عربي', ['ما بحكي عربي'], 'ar')).toEqual(['negation']);
+    expect(dialectRulesUsed('كيف حالك', ['كيفك'], 'ar')).toEqual(['keefHaal']);
+    expect(dialectRulesUsed('ראח אררוח', ['רח אררוח'], 'translit')).toEqual(['future']);
+  });
+
+  it('names every rule a combined variant used', () => {
+    expect(dialectRulesUsed('راح ازور بيتكم', ['رح ازور بيتكو'], 'ar')).toEqual(['future', 'pluralSuffix']);
+  });
+
+  it('names none for the taught form, another authored answer, or an answer no rule makes', () => {
+    expect(dialectRulesUsed('وين بيتكو', ['وين بيتكو؟'], 'ar')).toEqual([]);
+    expect(dialectRulesUsed('وين بيتكم', ['وين بيتكو؟', 'وين بيتكم؟'], 'ar')).toEqual([]);
+    expect(dialectRulesUsed('وين داركو', ['وين بيتكو؟'], 'ar')).toEqual([]);
   });
 });
