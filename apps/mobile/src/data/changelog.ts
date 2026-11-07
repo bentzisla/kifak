@@ -6,9 +6,17 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
-    version: '1.10.15',
+    version: '1.10.16',
     date: '2026-11-07',
     items: ['סמליל חדש ומסך פתיחה חדש: {ar:كيفك؟} עם הטוש הצהוב ועם התעתיק מתחתיה, כמו כל מילה חדשה בשיעור'],
+  },
+  {
+    version: '1.10.15',
+    date: '2026-11-07',
+    items: [
+      'יחידה 30, ביטויים וסלנג נפוץ: {ar:يا زلمة}, {ar:والله}, {ar:زهقت} ועוד ביטויים של כל יום',
+      'יחידה 31, מקום עבודה מעורב: לבקש, להציע עזרה ולדבר עם עמיתים לעבודה',
+    ],
   },
   {
     version: '1.10.14',

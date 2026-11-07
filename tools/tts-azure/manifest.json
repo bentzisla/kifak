@@ -67,6 +67,15 @@
     ]
   },
   {
+    "key": "00952992a438801c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا رِيت! فِكْرَه حِلْوِه.",
+    "heTranslit": "יַא רֵית! פִכְּרַה חִלְוֶה.",
+    "sources": [
+      "u30.l2#15:speak_respond"
+    ]
+  },
+  {
     "key": "00970729102bbbda",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "كِيلُو بَطَاطَا",
@@ -272,6 +281,15 @@
     ]
   },
   {
+    "key": "0291b8aa82cf3278",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مُمْكِن نِأَجِّل إِلْإِجْتِمَاع لَبُكْرَا؟",
+    "heTranslit": "מֻמְכִּן נְאַגֵּ'ל אִלְאִגְ'תִמַאע לַבֻּכְּרַא?",
+    "sources": [
+      "u31.l5#8:say_he_to_ar"
+    ]
+  },
+  {
     "key": "02a2cf30c109dddf",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "عِنْدِي مَوْعِد يُوم إِلْخَمِيس إِلْعَصْر",
@@ -326,6 +344,15 @@
     ]
   },
   {
+    "key": "02f19926bab54b4a",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا رِيت!",
+    "heTranslit": "יַא רֵית!",
+    "sources": [
+      "u30.l2#15:speak_respond"
+    ]
+  },
+  {
     "key": "02fdb170f18aad54",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بِيأْدَر",
@@ -363,12 +390,42 @@
     ]
   },
   {
+    "key": "0319555d99728996",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عِنَّا إِجْتِمَاع بُكْرَا إِصُّبْح.",
+    "heTranslit": "עִנַּא אִגְ'תִמַאע בֻּכְּרַא אִצֻּבְּח.",
+    "sources": [
+      "u31.l1#9:tip_card"
+    ]
+  },
+  {
     "key": "03376e092f8351f1",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "بَعْد إِلْمَدْرَسِه! وَانَا بِرُوح عَلَا إِشُّغُول.",
     "heTranslit": "בַּעְד אִלְמַדְרַסֶה! וַאנַא בְּרוּח עַלַא אִשֻּׁע'וֹל.",
     "sources": [
       "u16.l6#0:story"
+    ]
+  },
+  {
+    "key": "034b266fcaca91c0",
+    "voice": "char:majd",
+    "ttsText": "وِين إِنْتِ يَا سَمِيرَه؟",
+    "heTranslit": "וֵין אִנְתִ יַא סַמִירַה?",
+    "speaker": "majd",
+    "gender": "m",
+    "sources": [
+      "u30.l6#0:story"
+    ]
+  },
+  {
+    "key": "03502e0886af1b60",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "حَاضِر، هَلَّا.",
+    "heTranslit": "חַאצֵ'ר, הַלַּא.",
+    "sources": [
+      "u31.l2#10:what_would_you_say",
+      "u31.l2#16:speak_respond"
     ]
   },
   {
@@ -423,6 +480,18 @@
     "heTranslit": "תַמַאם. אִרִּסַאלֶה אִלִי. מַע אִסַּלַאמֶה!",
     "sources": [
       "u14.l5#8:dialogue"
+    ]
+  },
+  {
+    "key": "03cac964c77ba97c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "وَلَّه؟ عَن جَد؟",
+    "heTranslit": "וַלְלַה? עַן גַ'ד?",
+    "sources": [
+      "u30.l1#15:speak",
+      "u30.l1#1:tip_card",
+      "u30.l1#2:listen_select",
+      "u30.l3#16:say_he_to_ar"
     ]
   },
   {
@@ -601,6 +670,25 @@
     "heTranslit": "בַּאְדַר ___ / בְּתִאְדַר ___?",
     "sources": [
       "lexicon:f.baqdar_X"
+    ]
+  },
+  {
+    "key": "04f0dfffc2bf95b5",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بِسُرْعَه",
+    "heTranslit": "בְּסֻרְעַה",
+    "sources": [
+      "lexicon:w.bisur3a",
+      "u31.l4#11:match_pairs"
+    ]
+  },
+  {
+    "key": "051be51f2bb42eda",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عِنَّا إِجْتِمَاع إِصُّبْح.",
+    "heTranslit": "עִנַּא אִגְ'תִמַאע אִצֻּבְּח.",
+    "sources": [
+      "u31.l1#3:tip_card"
     ]
   },
   {
@@ -919,6 +1007,15 @@
     "sources": [
       "lexicon:w.muhaami",
       "u12.l8#8:match_pairs"
+    ]
+  },
+  {
+    "key": "0753bc3e57f3a23f",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أُكْتُب إِتَّأْرِير، لَوْ سَمَحْت.",
+    "heTranslit": "אֻכְּתֹבּ אִתַּאְרִיר, לַו סַמַחְתּ.",
+    "sources": [
+      "u31.l2#2:tip_card"
     ]
   },
   {
@@ -1297,6 +1394,15 @@
     ]
   },
   {
+    "key": "09a4c37f38b313a9",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "أَلَّه مَعِك",
+    "heTranslit": "אַלְלַה מַעִכּ",
+    "sources": [
+      "lexicon:c.allah_ma3ak"
+    ]
+  },
+  {
     "key": "09bbb503c4888955",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "مِين إِجَا مَعِك؟",
@@ -1378,6 +1484,17 @@
     "heTranslit": "צַחְתֵין!",
     "sources": [
       "u25.l6#0:story"
+    ]
+  },
+  {
+    "key": "0a34f04e4de49151",
+    "voice": "char:narrator",
+    "ttsText": "يُوم إِلْأَحَد إِصُّبْح. كَرِيم عِنْدُو إِجْتِمَاع مَع رَنَا، إِلْمُدِيرَه.",
+    "heTranslit": "יוֹם אִלְאַחַד אִצֻּבְּח. כַּרִים עִנְדוֹ אִגְ'תִמַאע מַע רַנַא, אִלְמֻדִירַה.",
+    "speaker": "narrator",
+    "gender": "f",
+    "sources": [
+      "u31.l6#0:story"
     ]
   },
   {
@@ -2034,6 +2151,15 @@
     ]
   },
   {
+    "key": "0f077a24914ab855",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "سَمِيرَه صَاحْبِتِي.",
+    "heTranslit": "סַמִירַה צַאחְבְּתִי.",
+    "sources": [
+      "u30.l4#12:fill_gap"
+    ]
+  },
+  {
     "key": "0f10c5bea9b1a6d6",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "لَاأ، شُكْرَن. بَس إِسَّبْت. يِسْلَمُو!",
@@ -2105,6 +2231,15 @@
     ]
   },
   {
+    "key": "0f66b7c434966100",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بِصَرَاحَه، أَوَّل صَفْحَه بِدّهَا تَعْدِيل.",
+    "heTranslit": "בְּצַרַאחַה, אַוַּל צַפְחַה בִּדְּהַא תַעְדִיל.",
+    "sources": [
+      "u31.l3#14:dialogue"
+    ]
+  },
+  {
     "key": "0f70c8cb65f85a19",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بِكَبِي هِيك.",
@@ -2123,12 +2258,32 @@
     ]
   },
   {
+    "key": "0f7ca401c225f1fb",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مِش مُشْكِلِه، إِلِّي فَات مَات! يَلَّا نِرُوح بُكْرَا؟",
+    "heTranslit": "מִש מֻשְכְּלֶה, אִלִּי פַאת מַאת! יַלַּא נְרוּח בֻּכְּרַא?",
+    "sources": [
+      "u30.l5#10:dialogue"
+    ]
+  },
+  {
     "key": "0f8a946a6bcbd0b3",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "وَإِنْتِ بِخِير!",
     "heTranslit": "וּאִנְתִ בִּח'ֵיר!",
     "sources": [
       "u27.l6#2:speak_respond"
+    ]
+  },
+  {
+    "key": "0f93f4437ce103c4",
+    "voice": "char:karim",
+    "ttsText": "أَه، وِصِلْنِي. بَس إِتَّأْرِير لِسَّا مِش جَاهِز.",
+    "heTranslit": "אַהּ, וִצִלְנִי. בַּס אִתַּאְרִיר לִסַּא מִש ג'ַאהֵז.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u31.l6#0:story"
     ]
   },
   {
@@ -2299,6 +2454,15 @@
     ]
   },
   {
+    "key": "10e27df798b9a6b8",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا زَلَمِه",
+    "heTranslit": "יַא זַלַמֶה",
+    "sources": [
+      "lexicon:c.ya_zalame"
+    ]
+  },
+  {
     "key": "10e6e1e3d4456a96",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مِش بَطَّال، إِلْحَمْدِلَّه",
@@ -2356,6 +2520,16 @@
     ]
   },
   {
+    "key": "11493b3279037ce2",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا سَلَام! إِلْبَحْر بِجَنِّن!",
+    "heTranslit": "יַא סַלַאם! אִלְבַּחְר בִּגַ'נִּן!",
+    "sources": [
+      "u30.l2#10:tile_build",
+      "u30.l4#16:say_he_to_ar"
+    ]
+  },
+  {
     "key": "1151ddf9f5c1718a",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَهْلِين! شُو بِدِّك؟",
@@ -2404,6 +2578,16 @@
     ]
   },
   {
+    "key": "11b94d3a41d830c3",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِلْأَهْوِه بِتْجَنِّن!",
+    "heTranslit": "אִלְאַהְוֶה בִּתְגַ'נִּן!",
+    "sources": [
+      "u30.l2#11:fill_gap",
+      "u30.l2#3:tip_card"
+    ]
+  },
+  {
     "key": "11b9ddec95f66ea2",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَبْيَض",
@@ -2419,6 +2603,28 @@
     "heTranslit": "בַּעְד אֻסְבּוּע",
     "sources": [
       "u11.l8#5:translate_select"
+    ]
+  },
+  {
+    "key": "11dfe9a263641f66",
+    "voice": "char:karim",
+    "ttsText": "مُمْتَاز! بِرَافُو عَلِيكِ.",
+    "heTranslit": "מֻמְתַאז! בְּרַאפוֹ עַלֵיכִּ.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u31.l6#0:story"
+    ]
+  },
+  {
+    "key": "11e7d47d1c1f623b",
+    "voice": "char:karim",
+    "ttsText": "أَوَّل صَفْحَه بِدّهَا تَعْدِيل، وِأَنَا لِسَّا مَا خَلَّصْت.",
+    "heTranslit": "אַוַּל צַפְחַה בִּדְּהַא תַעְדִיל, וְאַנַא לִסַּא מַא ח'ַלַּצְת.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u31.l6#0:story"
     ]
   },
   {
@@ -2530,6 +2736,25 @@
     ]
   },
   {
+    "key": "12954fb8ff505236",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا حَرَام!",
+    "heTranslit": "יַא חַרַאם!",
+    "sources": [
+      "u30:grammarTip"
+    ]
+  },
+  {
+    "key": "12bbc55e95bf16d8",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَه، وِصِلْنِي. شُكْرَن.",
+    "heTranslit": "אַהּ, וִצִלְנִי. שֻכְּרַן.",
+    "sources": [
+      "u31.l5#11:dialogue",
+      "u31.l5#12:speak_respond"
+    ]
+  },
+  {
     "key": "12c75de64c662378",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مَا كُنْت بَعْرِف",
@@ -2573,6 +2798,15 @@
     "heTranslit": "מַרְתֵין בִּלְאֻסְבּוּע",
     "sources": [
       "u11.l7#4:tip_card"
+    ]
+  },
+  {
+    "key": "131412a5739fe40b",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "حَاضِر!",
+    "heTranslit": "חַאצֵ'ר!",
+    "sources": [
+      "u31.l2#16:speak_respond"
     ]
   },
   {
@@ -2713,6 +2947,16 @@
     ]
   },
   {
+    "key": "14341c26379cdc64",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا سَلَام! إِلْأَكِل بِجَنِّن!",
+    "heTranslit": "יַא סַלַאם! אִלְאַכֶל בִּגַ'נִּן!",
+    "sources": [
+      "u30.l2#3:tip_card",
+      "u30.l2#4:listen_select"
+    ]
+  },
+  {
     "key": "143538c815af079c",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "وَعَلِيكُم إِسَّلَام، كِيفَك يَا أَبُو سَمِير؟",
@@ -2850,12 +3094,32 @@
     ]
   },
   {
+    "key": "152dcb592218c25c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بِجَنِّن",
+    "heTranslit": "בִּגַ'נִּן / בִּתְגַ'נִּן",
+    "sources": [
+      "lexicon:c.bijannin"
+    ]
+  },
+  {
     "key": "155df3f3327c54ff",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَهْلِين! مِنَوَّر بِأَهْلُو.",
     "heTranslit": "אַהְלֵין! מְנַוַּר בְּאַהְלוֹ.",
     "sources": [
       "u26.l2#17:speak_respond"
+    ]
+  },
+  {
+    "key": "156aa03774bdc71b",
+    "voice": "char:narrator",
+    "ttsText": "يُوم إِلْخَمِيس، كَرِيم خَلَّص إِتَّأْرِير.",
+    "heTranslit": "יוֹם אִלְח'ַמִיס, כַּרִים ח'ַלַּץ אִתַּאְרִיר.",
+    "speaker": "narrator",
+    "gender": "f",
+    "sources": [
+      "u31.l6#0:story"
     ]
   },
   {
@@ -3116,6 +3380,15 @@
     ]
   },
   {
+    "key": "17be483d37bdd92c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا رِيت! أَلَّه يِخَلِّيك.",
+    "heTranslit": "יַא רֵית! אַלְלַה יְח'ַלִּיכּ.",
+    "sources": [
+      "u30.l2#15:speak_respond"
+    ]
+  },
+  {
     "key": "17d531c0cfebb8e4",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بِصَرَاحَه، أَه. مُمْكِن تِوَطِّي إِصَّوْت، لَوْ سَمَحْتِي؟",
@@ -3348,6 +3621,15 @@
     ]
   },
   {
+    "key": "18f029f76d7a1398",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَا فِي إِشِي، عَادِي!",
+    "heTranslit": "מַא פִי אִשִי, עַאדִי!",
+    "sources": [
+      "u30.l4#10:what_would_you_say"
+    ]
+  },
+  {
     "key": "18f3713b81f432e8",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "حِلُو! أَنَا بُكْرَا رَح أَرُوح عِنْد إِدُّكْتُور، وَبَعْدِين عَلَا إِشُّغُول.",
@@ -3400,6 +3682,17 @@
     "heTranslit": "מַא פִי כֻּרְסִי",
     "sources": [
       "u04.l3#8:translate_select"
+    ]
+  },
+  {
+    "key": "196d85ff0d6e452b",
+    "voice": "char:narrator",
+    "ttsText": "مَجْد وِسَمِيرَه عَلَا إِلْوَاتْسَاب.",
+    "heTranslit": "מַגְ'ד וְסַמִירַה עַלַא אִלְוַאתְסַאפּ.",
+    "speaker": "narrator",
+    "gender": "f",
+    "sources": [
+      "u30.l6#0:story"
     ]
   },
   {
@@ -3497,6 +3790,17 @@
     ]
   },
   {
+    "key": "1a07587de8555781",
+    "voice": "char:rana",
+    "ttsText": "يَعْطِيك إِلْعَافْيِه!",
+    "heTranslit": "יַעְטִיכּ אִלְעַאפְיֶה!",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u31.l5#11:dialogue"
+    ]
+  },
+  {
     "key": "1a07c155d7918471",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "هَاد أَخُوهَا",
@@ -3564,6 +3868,15 @@
     ]
   },
   {
+    "key": "1a63ce3b9d4938c1",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كَرِيم خَلَّص إِتَّأْرِير يُوم إِلْأَحَد، وَبِدُّو تَعْدِيل.",
+    "heTranslit": "כַּרִים ח'ַלַּץ אִתַּאְרִיר יוֹם אִלְאַחַד, וּבִּדּוֹ תַעְדִיל.",
+    "sources": [
+      "u31.l6#1:translate_select"
+    ]
+  },
+  {
     "key": "1a70b31e37741b20",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "رُحْت عِنْد إِدُّكْتُور لَأَنُّو عِنْدِي سُخُونِه.",
@@ -3607,6 +3920,15 @@
       "u05.l3#15:speak_respond",
       "u05.l5#14:speak_respond",
       "u05.l5#5:tile_build"
+    ]
+  },
+  {
+    "key": "1abc7d7451838935",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَه، شُفْت إِتَّأْرِير. مِنِيح كِتِير!",
+    "heTranslit": "אַהּ, שֻפְת אִתַּאְרִיר. מְנִיח כְּתִיר!",
+    "sources": [
+      "u31.l3#14:dialogue"
     ]
   },
   {
@@ -3706,6 +4028,16 @@
     ]
   },
   {
+    "key": "1b88dc0897c332c4",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "هِيك إِدِّنْيَا",
+    "heTranslit": "הֵיכּ אִדִּנְיַא",
+    "sources": [
+      "lexicon:c.hek_iddinye",
+      "u30.l3#11:match_pairs"
+    ]
+  },
+  {
     "key": "1b93181d15b14b0f",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بِدِّي أَهْوِه وَشِوَيّ سُكَر",
@@ -3752,6 +4084,24 @@
     "heTranslit": "בַּעְד מַא אִשְׁתַעַ'לְת רְגִ'עְת עַלַא אִלְבֵּית.",
     "sources": [
       "u24.l5#5:tile_build"
+    ]
+  },
+  {
+    "key": "1bc7df0d0c601829",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِتَّأْرِير مُمْتَاز.",
+    "heTranslit": "אִתַּאְרִיר מֻמְתַאז.",
+    "sources": [
+      "u31.l3#14:dialogue"
+    ]
+  },
+  {
+    "key": "1bc7e80d0c602774",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِتَّأْرِير مُمْتَاز!",
+    "heTranslit": "אִתַּאְרִיר מֻמְתַאז!",
+    "sources": [
+      "u31.l3#1:listen_select"
     ]
   },
   {
@@ -4264,6 +4614,15 @@
     ]
   },
   {
+    "key": "1eab7e3ff760efcd",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا سَلَام! هِيك إِدِّنْيَا.",
+    "heTranslit": "יַא סַלַאם! הֵיכּ אִדִּנְיַא.",
+    "sources": [
+      "u30.l3#12:dialogue"
+    ]
+  },
+  {
     "key": "1eae357deae0b9d0",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "فِي إِلْمَطْبَخ؟ أَنَا بَعْمَل أَهْوِه.",
@@ -4409,6 +4768,15 @@
     ]
   },
   {
+    "key": "1fca68f494e37707",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "زِهِأْت",
+    "heTranslit": "זְהִאְת",
+    "sources": [
+      "lexicon:c.zhiqt"
+    ]
+  },
+  {
     "key": "1fcf13b8706dff09",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "عُمْرِي عِشْرِين",
@@ -4435,6 +4803,17 @@
     "sources": [
       "u11.l2#14:tile_build",
       "u11.l2#5:tip_card"
+    ]
+  },
+  {
+    "key": "1ff35ecd4ca34e9b",
+    "voice": "char:rana",
+    "ttsText": "تَمَام. إِتَّأْرِير جَاهِز؟ مَوْعِد إِتَّسْلِيم بُكْرَا.",
+    "heTranslit": "תַמַאם. אִתַּאְרִיר ג'ַאהֵז? מַוְעֵד אִתַּסְלִים בֻּכְּרַא.",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u31.l5#11:dialogue"
     ]
   },
   {
@@ -4568,6 +4947,15 @@
     ]
   },
   {
+    "key": "20a6e36b3333b538",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مِلَب",
+    "heTranslit": "מִלַפּ",
+    "sources": [
+      "lexicon:w.milaff"
+    ]
+  },
+  {
     "key": "20cd960e2963797a",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بَدْرُس",
@@ -4674,6 +5062,17 @@
     "heTranslit": "בַּכִּיר",
     "sources": [
       "lexicon:w.bakeer"
+    ]
+  },
+  {
+    "key": "21945928e6e5d513",
+    "voice": "char:karim",
+    "ttsText": "تِصْبِحِي عَلَا خِير!",
+    "heTranslit": "תִצְבְּחִי עַלַא ח'ֵיר!",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u31.l6#0:story"
     ]
   },
   {
@@ -4832,6 +5231,15 @@
       "r05.l1#3:read_select",
       "r05.l1#4:type_translit",
       "r05.l2#13:match_pairs"
+    ]
+  },
+  {
+    "key": "22daba9a3d7c469e",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "جَاهْزِه",
+    "heTranslit": "ג'ַאהְזֶה",
+    "sources": [
+      "lexicon:w.jahez"
     ]
   },
   {
@@ -5241,6 +5649,15 @@
     ]
   },
   {
+    "key": "262266a80efaabb3",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "خَلّصِي",
+    "heTranslit": "ח'ַלְּצִי",
+    "sources": [
+      "lexicon:c.khallis"
+    ]
+  },
+  {
     "key": "262c166e5018cea7",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "لَمَّا جِيت عَلَا إِلْبِيت، نِمْت.",
@@ -5319,6 +5736,15 @@
     "sources": [
       "deep.u29.d3#check2:say_he_to_ar",
       "u29.l3#13:say_he_to_ar"
+    ]
+  },
+  {
+    "key": "269105f6cc5f0c73",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أُكْتُب إِتَّأْرِير بِسُرْعَه، لَوْ سَمَحْت.",
+    "heTranslit": "אֻכְּתֹבּ אִתַּאְרִיר בְּסֻרְעַה, לַו סַמַחְתּ.",
+    "sources": [
+      "u31.l2#12:tile_build"
     ]
   },
   {
@@ -5457,6 +5883,15 @@
     ]
   },
   {
+    "key": "27957582c173c2b7",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِسَّاعَه عَشْرَه إِصُّبْح، مَاشِي؟",
+    "heTranslit": "אִסַּאעַה עַשְׁרַה אִצֻּבְּח, מַאשִי?",
+    "sources": [
+      "u30.l5#10:dialogue"
+    ]
+  },
+  {
     "key": "2799bab874c0b02d",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "وَلَا يِهِمِّك، مَرَّه تَانْيِه.",
@@ -5491,6 +5926,15 @@
       "r01.l4#2:type_translit",
       "u05.l1#3:tip_card",
       "u05.l1#9:match_pairs"
+    ]
+  },
+  {
+    "key": "27df2cf28fe27afd",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَلَّا بَاي",
+    "heTranslit": "יַלַּא בַּאי",
+    "sources": [
+      "lexicon:c.yalla_bay"
     ]
   },
   {
@@ -5605,6 +6049,17 @@
     ]
   },
   {
+    "key": "28b8938656888b18",
+    "voice": "char:majd",
+    "ttsText": "مَاشِي! يَلَّا بَاي.",
+    "heTranslit": "מַאשִי! יַלַּא בַּאי.",
+    "speaker": "majd",
+    "gender": "m",
+    "sources": [
+      "u30.l5#10:dialogue"
+    ]
+  },
+  {
     "key": "28ba1cc8ea191846",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مَع إِسَّلَامِه!",
@@ -5615,7 +6070,9 @@
       "u21.l5#12:dialogue",
       "u25.l1#5:what_would_you_say",
       "u26.l1#12:what_would_you_say",
-      "u26.l2#10:what_would_you_say"
+      "u26.l2#10:what_would_you_say",
+      "u31.l1#10:what_would_you_say",
+      "u31.l2#10:what_would_you_say"
     ]
   },
   {
@@ -5642,6 +6099,33 @@
       "r02.l3#1:tip_card",
       "r02.l3#2:read_select",
       "r02.l3#3:type_translit"
+    ]
+  },
+  {
+    "key": "28c9f57da32b4e75",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "رَح نِرُوح عَلَا إِلْبَحْر بُكْرَا. بِدِّك تِيجِي؟",
+    "heTranslit": "רַח נְרוּח עַלַא אִלְבַּחְר בֻּכְּרַא. בִּדִּכּ תִּיגִ'י?",
+    "sources": [
+      "u30.l2#15:speak_respond"
+    ]
+  },
+  {
+    "key": "28ceaad4ff24bb5c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِنْشَالَّه خِير",
+    "heTranslit": "אִנְשַאלְלַה ח'ֵיר",
+    "sources": [
+      "lexicon:c.inshallah_kheer"
+    ]
+  },
+  {
+    "key": "28d54dcb113e2e6c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَاشِي، يَلَّا بَاي!",
+    "heTranslit": "מַאשִי, יַלַּא בַּאי!",
+    "sources": [
+      "u30.l4#17:speak_respond"
     ]
   },
   {
@@ -6001,6 +6485,15 @@
     ]
   },
   {
+    "key": "2c3976cd3299b852",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بِشُوفُو",
+    "heTranslit": "בְּשׁוּפוֹ",
+    "sources": [
+      "lexicon:c.bshoofo"
+    ]
+  },
+  {
     "key": "2c3df9d16ac64caa",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بَيَّاع",
@@ -6101,6 +6594,15 @@
     ]
   },
   {
+    "key": "2cc0719121a5a8cc",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "فَضِيحَه",
+    "heTranslit": "פַצִ'יחַה",
+    "sources": [
+      "lexicon:w.fadeeha"
+    ]
+  },
+  {
     "key": "2cc66767e8b1c151",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "حُمُّص",
@@ -6177,6 +6679,17 @@
     ]
   },
   {
+    "key": "2d8ee26382efc817",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا حَرَام! أَلَّه يِعِينَك.",
+    "heTranslit": "יַא חַרַאם! אַלְלַה יְעִינַכּ.",
+    "sources": [
+      "u30.l5#10:dialogue",
+      "u30.l5#15:speak_respond",
+      "u30.l5#3:tip_card"
+    ]
+  },
+  {
     "key": "2d9869ef535b9f70",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَنَا لِسَّا مَا أَكَلْت.",
@@ -6184,7 +6697,8 @@
     "sources": [
       "u19.l4#14:tile_build",
       "u19.l5#10:say_he_to_ar",
-      "u27.l2#15:say_he_to_ar"
+      "u27.l2#15:say_he_to_ar",
+      "u30.l1#14:say_he_to_ar"
     ]
   },
   {
@@ -6275,6 +6789,15 @@
     ]
   },
   {
+    "key": "2e363fb2d876d56e",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مُمْتَاز! بِرَافُو عَلِيكِ.",
+    "heTranslit": "מֻמְתַאז! בְּרַאפוֹ עַלֵיכִּ.",
+    "sources": [
+      "u31.l5#11:dialogue"
+    ]
+  },
+  {
     "key": "2e3a3bc287c8f2fb",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِمِّي مِوَظَّفِه فِي إِلْبَنْك",
@@ -6285,12 +6808,30 @@
     ]
   },
   {
+    "key": "2e3c262cf67cefb0",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِلْبَاس مَا إِجَا؟ مَا فِي إِشِي، كُلّ تَأْخِيرَه فِيهَا خِيرَه!",
+    "heTranslit": "אִלְבַּאס מַא אִגַ'א? מַא פִי אִשִי, כֻּלּ תַאְח'ִירַה פִיהַא ח'ֵירַה!",
+    "sources": [
+      "u30.l5#11:read_select"
+    ]
+  },
+  {
     "key": "2e4a22804116bd49",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَهْوِه، أَلَّه يِخَلِّيكِ.",
     "heTranslit": "אַהְוֶה, אַלְלַה יְח'ַלִּיכִּ.",
     "sources": [
       "u26.l3#13:dialogue"
+    ]
+  },
+  {
+    "key": "2e750172c0388b69",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِتَّأْرِير بِدُّو وَأْت، إِصَّفْحَه بِدّهَا تَعْدِيل، إِلْمَشْرُوع بِدُّو شُغُول",
+    "heTranslit": "אִתַּאְרִיר בִּדּוֹ וַאְת · אִצַּפְחַה בִּדְּהַא תַעְדִיל · אִלְמַשְרוּע בִּדּוֹ שֻׁע'וֹל",
+    "sources": [
+      "lexicon:g.bidd_need"
     ]
   },
   {
@@ -6426,6 +6967,16 @@
     ]
   },
   {
+    "key": "2f5685e76e956f58",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "فَرِيأ",
+    "heTranslit": "פַרִיא",
+    "sources": [
+      "lexicon:w.fareeq",
+      "u31.l1#5:match_pairs"
+    ]
+  },
+  {
     "key": "2f56ea6606483a44",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "مُمْكِن تِسَاعْدِينِي؟",
@@ -6510,6 +7061,16 @@
     ]
   },
   {
+    "key": "2feab66c84179b09",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مُمْتَاز! بِرَافُو عَلِيك.",
+    "heTranslit": "מֻמְתַאז! בְּרַאפוֹ עַלֵיכּ.",
+    "sources": [
+      "u31.l3#0:tip_card",
+      "u31.l3#11:say_he_to_ar"
+    ]
+  },
+  {
     "key": "2ffe734e3ec4db0b",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "عَلَا أَلْبِك! زَاكِي كِتِير. يِسْلَمُو إِيدِين إِمِّك!",
@@ -6535,6 +7096,15 @@
     "heTranslit": "אִבְּן עַמִּי",
     "sources": [
       "lexicon:c.ibn_3ammi"
+    ]
+  },
+  {
+    "key": "302b14e190d85f84",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مُلَاحَظَات",
+    "heTranslit": "מֻלַאחַטַ'את",
+    "sources": [
+      "lexicon:w.mulahazat"
     ]
   },
   {
@@ -6855,6 +7425,16 @@
     ]
   },
   {
+    "key": "32598747251e8fd1",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بِرَافُو عَلِيك",
+    "heTranslit": "בְּרַאפוֹ עַלֵיכּ",
+    "sources": [
+      "lexicon:c.brafo_3aleek",
+      "u30.l2#8:match_pairs"
+    ]
+  },
+  {
     "key": "3267b1d11c3ac288",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "أَه، هَلَّا مِنِيح. بَس مَا بَفْهَم، إِحْكِي شِوَيّ شِوَيّ.",
@@ -6990,6 +7570,15 @@
     "heTranslit": "אַהְלַן פִיכּ. מְנִיח, אִלְחַמְדִלְלַה. וּאִנְתֶה?",
     "sources": [
       "u01.l5#16:dialogue"
+    ]
+  },
+  {
+    "key": "338379adcdb1dd09",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كَان عِنْدِي إِجْتِمَاع يُوم إِلْأَحَد.",
+    "heTranslit": "כַּאן עִנְדִי אִגְ'תִמַאע יוֹם אִלְאַחַד.",
+    "sources": [
+      "u31.l1#12:translate_select"
     ]
   },
   {
@@ -7137,6 +7726,15 @@
     "heTranslit": "עִנְדִכּ וְלַאד?",
     "sources": [
       "u07.l3#15:speak_respond"
+    ]
+  },
+  {
+    "key": "3477ef65fb23eae7",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "خَلّصِي إِشُّغُول، لَوْ سَمَحْتِي.",
+    "heTranslit": "ח'ַלְּצִי אִשֻּׁע'וֹל, לַו סַמַחְתִּי.",
+    "sources": [
+      "u31.l2#2:tip_card"
     ]
   },
   {
@@ -7406,6 +8004,15 @@
     ]
   },
   {
+    "key": "365f3e95310f5f29",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَلَّه كَرِيم",
+    "heTranslit": "אַלְלַה כַּרִים",
+    "sources": [
+      "lexicon:c.allah_kareem"
+    ]
+  },
+  {
     "key": "366b7207515bfee0",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَزْغَر",
@@ -7424,12 +8031,31 @@
     ]
   },
   {
+    "key": "36948dded9825f57",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مِتْأَخّرِين",
+    "heTranslit": "מִתְאַחְּ'רִין",
+    "sources": [
+      "lexicon:c.mit2akhkhreen",
+      "u31.l4#11:match_pairs"
+    ]
+  },
+  {
     "key": "36a44e874369c31f",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "كَان عِنْدِي شُغُول كِتِير مِبَارِح.",
     "heTranslit": "כַּאן עִנְדִי שֻׁע'וֹל כְּתִיר מְבַּארֵח.",
     "sources": [
       "u22.l2#9:what_would_you_say"
+    ]
+  },
+  {
+    "key": "36af34338c854eb9",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "لَوْ سَمَحْت، مُمْكِن تِبْعَتْلِي إِلْمِلَب بِسُرْعَه؟",
+    "heTranslit": "לַו סַמַחְתּ, מֻמְכִּן תִבְּעַתְלִי אִלְמִלַפּ בְּסֻרְעַה?",
+    "sources": [
+      "u31.l2#16:speak_respond"
     ]
   },
   {
@@ -7531,6 +8157,15 @@
     "heTranslit": "בִּדִּי אַאכוֹל לַחְם",
     "sources": [
       "u09.l3#3:tip_card"
+    ]
+  },
+  {
+    "key": "375549ba5bfab69b",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مُمْكِن نِأَجِّل؟",
+    "heTranslit": "מֻמְכִּן נְאַגֵּ'ל ___?",
+    "sources": [
+      "lexicon:f.mumkin_n2ajjil_X"
     ]
   },
   {
@@ -7855,6 +8490,17 @@
     ]
   },
   {
+    "key": "394d1cd289172426",
+    "voice": "char:majd",
+    "ttsText": "مَاشِي! فِكْرَه حِلْوِه.",
+    "heTranslit": "מַאשִי! פִכְּרַה חִלְוֶה.",
+    "speaker": "majd",
+    "gender": "m",
+    "sources": [
+      "u30.l6#0:story"
+    ]
+  },
+  {
     "key": "394f01f6089c48fb",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "خَالِي",
@@ -7981,6 +8627,17 @@
     "heTranslit": "סַמִירַה שַאטְרֶה.",
     "sources": [
       "u21.l2#13:tile_build"
+    ]
+  },
+  {
+    "key": "3a54c92a59677396",
+    "voice": "char:rana",
+    "ttsText": "شُفْت إِتَّأْرِير. مُمْتَاز! بِرَافُو عَلِيك يَا كَرِيم.",
+    "heTranslit": "שֻפְת אִתַּאְרִיר. מֻמְתַאז! בְּרַאפוֹ עַלֵיכּ יַא כַּרִים.",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u31.l6#0:story"
     ]
   },
   {
@@ -8217,6 +8874,16 @@
     ]
   },
   {
+    "key": "3c152c2c4af433bb",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِتَّأْرِير مِنِيح كِتِير، بَس عِنْدِي مُلَاحَظَات.",
+    "heTranslit": "אִתַּאְרִיר מְנִיח כְּתִיר, בַּס עִנְדִי מֻלַאחַטַ'את.",
+    "sources": [
+      "u31.l3#5:tip_card",
+      "u31.l3#6:listen_select"
+    ]
+  },
+  {
     "key": "3c2ca43e6267fd5c",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِلْبِيت بِيتَك",
@@ -8359,6 +9026,17 @@
     ]
   },
   {
+    "key": "3d46a8d462a75d45",
+    "voice": "char:majd",
+    "ttsText": "يَا حَرَام! طَيِّب، وَبَعْد إِشُّغُول؟",
+    "heTranslit": "יַא חַרַאם! טַיֵּבּ, וּבַּעְד אִשֻּׁע'וֹל?",
+    "speaker": "majd",
+    "gender": "m",
+    "sources": [
+      "u30.l6#0:story"
+    ]
+  },
+  {
     "key": "3d58143408a86321",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَلَّه يِخَلِّيك، إِنْشَالَّه.",
@@ -8366,6 +9044,25 @@
     "sources": [
       "u26.l1#12:what_would_you_say",
       "u26.l1#3:tip_card"
+    ]
+  },
+  {
+    "key": "3d8a90af106e5daf",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَاشِي",
+    "heTranslit": "מַאשִי",
+    "sources": [
+      "lexicon:w.maashi",
+      "u30.l1#6:match_pairs"
+    ]
+  },
+  {
+    "key": "3d9c8ec3b4f333a9",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَا فِي إِشِي",
+    "heTranslit": "מַא פִי אִשִי",
+    "sources": [
+      "lexicon:c.ma_fi_ishi"
     ]
   },
   {
@@ -8495,6 +9192,15 @@
     ]
   },
   {
+    "key": "3e5dd6180b03526c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "شُو صَار مَع سَمِيرَه يُوم إِسَّبْت؟",
+    "heTranslit": "שוּ צַאר מַע סַמִירַה יוֹם אִסַּבְּת?",
+    "sources": [
+      "u30.l6#2:speak_respond"
+    ]
+  },
+  {
     "key": "3e66c71526d44134",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "عِنْدَك وِلَاد؟",
@@ -8529,7 +9235,8 @@
     "ttsText": "بِدِّي أَرَوِّح بَعْد إِلْإِجْتِمَاع.",
     "heTranslit": "בִּדִּי אַרַוֵּח בַּעְד אִלְאִגְ'תִמַאע.",
     "sources": [
-      "u14.l5#8:dialogue"
+      "u14.l5#8:dialogue",
+      "u31.l1#15:say_he_to_ar"
     ]
   },
   {
@@ -8542,6 +9249,15 @@
     ]
   },
   {
+    "key": "3ed8da68003ef851",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "لَوْ سَمَحْتِي، مُمْكِن تِبْعَتِيلِي إِلْمِلَب بِسُرْعَه؟",
+    "heTranslit": "לַו סַמַחְתִּי, מֻמְכִּן תִבְּעַתִילִי אִלְמִלַפּ בְּסֻרְעַה?",
+    "sources": [
+      "u31.l2#16:speak_respond"
+    ]
+  },
+  {
     "key": "3ef0529cc5de644d",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "كَان عِنْدِي إِجْتِمَاع إِصُّبْح.",
@@ -8550,6 +9266,15 @@
       "u22.l2#14:speak",
       "u22.l2#3:tip_card",
       "u22.l2#4:tile_build"
+    ]
+  },
+  {
+    "key": "3f15c3395f7e65a5",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "لَأَنُّو نَامَت كِتِير.",
+    "heTranslit": "לַאַנּוּ נַאמַת כְּתִיר.",
+    "sources": [
+      "u30.l6#1:translate_select"
     ]
   },
   {
@@ -8761,12 +9486,39 @@
     ]
   },
   {
+    "key": "414feedf3f08adb5",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "لَأَنُّو مَا بِدّهَا تِيجِي.",
+    "heTranslit": "לַאַנּוּ מַא בִּדְּהַא תִּיגִ'י.",
+    "sources": [
+      "u30.l6#1:translate_select"
+    ]
+  },
+  {
+    "key": "416b20e048bd931b",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "صَبَاح إِنُّور! أَه، يَلَّا.",
+    "heTranslit": "צַבַּאח אִנּוּר! אַהּ, יַלַּא.",
+    "sources": [
+      "u31.l5#11:dialogue"
+    ]
+  },
+  {
     "key": "4171121bc67a2e6e",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بُكْرَا رَح أَرُوح عَلَا إِلْعَزَا.",
     "heTranslit": "בֻּכְּרַא רַח אַרוּח עַלַא אִלְעַזַא.",
     "sources": [
       "u27.l5#12:say_he_to_ar"
+    ]
+  },
+  {
+    "key": "4188b15076e26951",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِلِّي فَات مَات!",
+    "heTranslit": "אִלִּי פַאת מַאת!",
+    "sources": [
+      "u30.l5#15:speak_respond"
     ]
   },
   {
@@ -9126,6 +9878,15 @@
     ]
   },
   {
+    "key": "444a887235f52e79",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "لَازِم نِسَلِّم",
+    "heTranslit": "לַאזִם נְסַלֵּם ___",
+    "sources": [
+      "lexicon:f.laazem_nsallim_X"
+    ]
+  },
+  {
     "key": "447380af8e744846",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "يَلَّا، بَشُوفَك بُكْرَا!",
@@ -9190,6 +9951,15 @@
     "heTranslit": "לַאא, מַא בַּחִבּ אִלַּחְם. בִּדִּי סַלַטַה וּחֻמֻּצ, בַּלַא בַּצַל.",
     "sources": [
       "u09.l6#0:story"
+    ]
+  },
+  {
+    "key": "452a9a067257c291",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عَلَا كِيفَك.",
+    "heTranslit": "עַלַא כֵּיפַכּ.",
+    "sources": [
+      "u30.l4#4:tip_card"
     ]
   },
   {
@@ -9268,6 +10038,15 @@
     "heTranslit": "עִנְדִי הַדִיֶּה לַאַח'וּי.",
     "sources": [
       "u27.l1#12:translate_select"
+    ]
+  },
+  {
+    "key": "46005340311cad3a",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "خَلّصِي إِتَّأْرِير، لَوْ سَمَحْتِي.",
+    "heTranslit": "ח'ַלְּצִי אִתַּאְרִיר, לַו סַמַחְתִּי.",
+    "sources": [
+      "u31.l2#14:say_he_to_ar"
     ]
   },
   {
@@ -9462,6 +10241,24 @@
     ]
   },
   {
+    "key": "476b93881b5b6037",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا سَلَام، مَرَّه تَانْيِه!",
+    "heTranslit": "יַא סַלַאם, מַרַּה תַאנְיֶה!",
+    "sources": [
+      "u30.l3#13:translate_select"
+    ]
+  },
+  {
+    "key": "47750ba4811a6149",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عِنَّا إِجْتِمَاع يُوم إِلْأَحَد إِصُّبْح.",
+    "heTranslit": "עִנַּא אִגְ'תִמַאע יוֹם אִלְאַחַד אִצֻּבְּח.",
+    "sources": [
+      "u31.l1#12:translate_select"
+    ]
+  },
+  {
     "key": "477e6c43965ad1e0",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "هَاي إِمِّي",
@@ -9587,6 +10384,17 @@
       "lexicon:c.rah_ashrab",
       "u20.l1#10:match_pairs",
       "u20.l1#14:translate_select"
+    ]
+  },
+  {
+    "key": "4816a9e22b22fb76",
+    "voice": "char:karim",
+    "ttsText": "أَهْلِين. وَلَّه إِلْيُوم مَا زَبَط وَلَا إِشِي.",
+    "heTranslit": "אַהְלֵין. וַלְלַה אִלְיוֹם מַא זַבַּט וַלַא אִשִי.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u30.l3#12:dialogue"
     ]
   },
   {
@@ -9722,6 +10530,15 @@
     "heTranslit": "מִש מֻמְכִּן אִלְאַחַד",
     "sources": [
       "u23.l3#4:tip_card"
+    ]
+  },
+  {
+    "key": "495946f2b9c8292e",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَكِيد! يَلَّا، بَحْكِيك بَعْدِين.",
+    "heTranslit": "אַכִּיד! יַלַּא, בַּחְכִּיכּ בַּעְדֵין.",
+    "sources": [
+      "u30.l3#12:dialogue"
     ]
   },
   {
@@ -10296,6 +11113,15 @@
     ]
   },
   {
+    "key": "4e37c2a0c1703c39",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عِنْدِي مُلَاحَظَات عَلَا إِتَّأْرِير.",
+    "heTranslit": "עִנְדִי מֻלַאחַטַ'את עַלַא אִתַּאְרִיר.",
+    "sources": [
+      "u31.l3#12:say_he_to_ar"
+    ]
+  },
+  {
     "key": "4e735df706e5f023",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "رُدّ عَلَا إِتِّلِفُون.",
@@ -10454,6 +11280,15 @@
       "deep.u03.d5#9:tile_build",
       "u03.l5#8:tile_build",
       "u06.l5#13:say_he_to_ar"
+    ]
+  },
+  {
+    "key": "4f5623881ab220c7",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا حَرَام، مَرَّه تَانْيِه!",
+    "heTranslit": "יַא חַרַאם, מַרַּה תַאנְיֶה!",
+    "sources": [
+      "u30.l3#13:translate_select"
     ]
   },
   {
@@ -10893,6 +11728,17 @@
     ]
   },
   {
+    "key": "535cf86e579cb978",
+    "voice": "char:samira",
+    "ttsText": "بَعْد إِشُّغُول بَأْدَر أَجِي. إِسَّاعَه خَمْسِه، مَاشِي؟",
+    "heTranslit": "בַּעְד אִשֻּׁע'וֹל בַּאְדַר אַגִ'י. אִסַּאעַה ח'ַמְסֶה, מַאשִי?",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u30.l6#0:story"
+    ]
+  },
+  {
     "key": "5360b44cf6e99d43",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "صَارْلِي سَاعَه بَسْتَنَّا. مُمْكِن تِسَاعِدْنِي، لَوْ سَمَحْت؟",
@@ -10909,6 +11755,15 @@
     "heTranslit": "וְלַאד שַאטְרִין.",
     "sources": [
       "u21:grammarTip"
+    ]
+  },
+  {
+    "key": "538305d7c3a45b68",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "طَيِّب حَبِيبِي، يَلَّا نِرُوح!",
+    "heTranslit": "טַיֵּבּ חַבִּיבִּי, יַלַּא נְרוּח!",
+    "sources": [
+      "u30.l1#13:tile_build"
     ]
   },
   {
@@ -10938,6 +11793,15 @@
       "u12.l1#13:translate_select",
       "u12.l1#3:tip_card",
       "u12:grammarTip"
+    ]
+  },
+  {
+    "key": "539f00f953ab1b41",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عَن جَد؟ مَا بَأْدَر.",
+    "heTranslit": "עַן גַ'ד? מַא בַּאְדַר.",
+    "sources": [
+      "u30.l1#12:translate_select"
     ]
   },
   {
@@ -11058,6 +11922,17 @@
       "deep.u29.d2#16:listen_type",
       "u28.l6#0:story",
       "u29.l2#16:listen_type"
+    ]
+  },
+  {
+    "key": "54686dd9557acedf",
+    "voice": "char:majd",
+    "ttsText": "يَا سَلَام! فِكْرَه مُمْتَازِه. إِيمْتَا؟",
+    "heTranslit": "יַא סַלַאם! פִכְּרַה מֻמְתַאזֶה. אֵימְתַא?",
+    "speaker": "majd",
+    "gender": "m",
+    "sources": [
+      "u30.l5#10:dialogue"
     ]
   },
   {
@@ -11454,6 +12329,15 @@
     ]
   },
   {
+    "key": "57a11bf54cb373de",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مِش زَابِط",
+    "heTranslit": "מִש זַאבֵּט",
+    "sources": [
+      "lexicon:c.mish_zaabet"
+    ]
+  },
+  {
     "key": "57b37f3eef3e2ab2",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بِدِّي مَيّ، لَوْ سَمَحْت",
@@ -11633,6 +12517,15 @@
     ]
   },
   {
+    "key": "58f14138028aa87c",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "عَلَا كِيفِك",
+    "heTranslit": "עַלַא כֵּיפִכּ",
+    "sources": [
+      "lexicon:c.3ala_keefak"
+    ]
+  },
+  {
     "key": "591b487175fe0767",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مَا بَأْدَر أَجِي إِلْيُوم.",
@@ -11799,6 +12692,17 @@
     ]
   },
   {
+    "key": "5a5018da8d19f620",
+    "voice": "char:karim",
+    "ttsText": "بَس إِلْمُدِير زَعْلَان كِتِير.",
+    "heTranslit": "בַּס אִלְמֻדִיר זַעְלַאן כְּתִיר.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u30.l3#12:dialogue"
+    ]
+  },
+  {
     "key": "5a511331fb68146e",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "لَاأ، أَنَا مِن عَكَا.",
@@ -11880,6 +12784,15 @@
     "sources": [
       "u09.l6#1:translate_select",
       "u17.l6#1:translate_select"
+    ]
+  },
+  {
+    "key": "5b128aef07079d6a",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَا فِي مُلَاحَظَات.",
+    "heTranslit": "מַא פִי מֻלַאחַטַ'את.",
+    "sources": [
+      "u31.l3#14:dialogue"
     ]
   },
   {
@@ -12148,6 +13061,24 @@
     ]
   },
   {
+    "key": "5cc0f40288734bf2",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "لَأَنُّو إِلْبَاس مَا إِجَا.",
+    "heTranslit": "לַאַנּוּ אִלְבַּאס מַא אִגַ'א.",
+    "sources": [
+      "u30.l6#1:translate_select"
+    ]
+  },
+  {
+    "key": "5cc5cc8855ea88fd",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِصُّبْح كَان عِنْدِي إِجْتِمَاع.",
+    "heTranslit": "אִצֻּבְּח כַּאן עִנְדִי אִגְ'תִמַאע.",
+    "sources": [
+      "u31.l2#15:say_he_to_ar"
+    ]
+  },
+  {
     "key": "5cd58b47557cb2e8",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "مِش تَعْبَانِه",
@@ -12175,12 +13106,30 @@
     ]
   },
   {
+    "key": "5d03eece73c08763",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَاشِي، بُكْرَا.",
+    "heTranslit": "מַאשִי, בֻּכְּרַא.",
+    "sources": [
+      "u30.l1#5:tip_card"
+    ]
+  },
+  {
     "key": "5d0b288cd0a53354",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "مَبْسُوطَه",
     "heTranslit": "מַבְּסוּטַה",
     "sources": [
       "lexicon:w.mabsoot"
+    ]
+  },
+  {
+    "key": "5d10cfe6861bcef3",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "وِصْلَك إِلْإِيمِيل؟ أَه، وِصِلْنِي.",
+    "heTranslit": "וִצְלַכּ אִלְאִימֵיל? אַהּ, וִצִלְנִי.",
+    "sources": [
+      "u31.l5#3:tip_card"
     ]
   },
   {
@@ -12199,6 +13148,15 @@
     "heTranslit": "מַמְנוּע תְּדַח'ֵּן",
     "sources": [
       "lexicon:c.mamnoo3_tdakhkhin"
+    ]
+  },
+  {
+    "key": "5d35d461bf6cb055",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "خَلَص، بُكْرَا.",
+    "heTranslit": "חַ'לַצ, בֻּכְּרַא.",
+    "sources": [
+      "u30.l4#9:tip_card"
     ]
   },
   {
@@ -12228,6 +13186,17 @@
     "sources": [
       "deep.u03.d5#14:speak_respond",
       "u03.l5#14:speak_respond"
+    ]
+  },
+  {
+    "key": "5d54b7facdb8154b",
+    "voice": "char:rana",
+    "ttsText": "بَعَتّلِك إِيمِيل مِبَارِح. وِصْلِك؟",
+    "heTranslit": "בַּעַתְּלִכּ אִימֵיל מְבַּארֵח. וִצְלִכּ?",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u31.l5#11:dialogue"
     ]
   },
   {
@@ -12264,6 +13233,15 @@
     "heTranslit": "אִלְמַוְעֵד יוֹם אִסַּבְּת אִסַּאעַה עַשְׁרַה וּנֻצּ.",
     "sources": [
       "u11.l6#2:speak_respond"
+    ]
+  },
+  {
+    "key": "5d8def50e808b34e",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَاشِي، فِكْرَه حِلْوِه!",
+    "heTranslit": "מַאשִי, פִכְּרַה חִלְוֶה!",
+    "sources": [
+      "u30.l2#15:speak_respond"
     ]
   },
   {
@@ -12489,6 +13467,37 @@
     "heTranslit": "ג'ַמַל",
     "sources": [
       "u00.l3#4:listen_select"
+    ]
+  },
+  {
+    "key": "5fd832067829dc8d",
+    "voice": "char:rana",
+    "ttsText": "مَاشِي، لَحَدّ يُوم إِلْخَمِيس. بَس لَازِم نِسَلِّم عَ لِوَأْت!",
+    "heTranslit": "מַאשִי, לַחַדּ יוֹם אִלְח'ַמִיס. בַּס לַאזִם נְסַלֵּם עַ לְוַאְת!",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u31.l5#11:dialogue"
+    ]
+  },
+  {
+    "key": "5fd892da5af1d262",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "وَلَّه مَا بَعْرِف.",
+    "heTranslit": "וַלְלַה מַא בַּעְרֵף.",
+    "sources": [
+      "u30.l1#10:tile_build",
+      "u30.l1#1:tip_card",
+      "u30.l2#14:say_he_to_ar"
+    ]
+  },
+  {
+    "key": "5fd895da5af1d77b",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "وَلَّه مَا بَعْرِف!",
+    "heTranslit": "וַלְלַה מַא בַּעְרֵף!",
+    "sources": [
+      "u30.l1#12:translate_select"
     ]
   },
   {
@@ -12765,7 +13774,8 @@
     "ttsText": "أَلَّه يِعَافِيكِ!",
     "heTranslit": "אַלְלַה יְעַאפִיכִּ!",
     "sources": [
-      "u25.l6#2:speak_respond"
+      "u25.l6#2:speak_respond",
+      "u31.l5#11:dialogue"
     ]
   },
   {
@@ -12805,6 +13815,15 @@
     "heTranslit": "אַכִּיד! וְהִיֶּה אַחְלַא מִן אִשַּׁאַּה כַּמַאן!",
     "sources": [
       "u21.l6#0:story"
+    ]
+  },
+  {
+    "key": "626d72960354e48a",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَكِيد! بُوعْدِك.",
+    "heTranslit": "אַכִּיד! בּוּעְדִכּ.",
+    "sources": [
+      "u31.l5#11:dialogue"
     ]
   },
   {
@@ -13029,12 +14048,24 @@
     ]
   },
   {
+    "key": "64469456fcaed3ad",
+    "voice": "char:rana",
+    "ttsText": "لِيش؟ شُو صَار؟",
+    "heTranslit": "לֵיש? שוּ צַאר?",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u31.l6#0:story"
+    ]
+  },
+  {
     "key": "645948d02563c636",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "وَلَا يِهِمَّك، مَرَّه تَانْيِه!",
     "heTranslit": "וַלַא יְהִמַּכּ, מַרַּה תַאנְיֶה!",
     "sources": [
-      "u26.l4#16:speak"
+      "u26.l4#16:speak",
+      "u30.l3#13:translate_select"
     ]
   },
   {
@@ -13044,6 +14075,16 @@
     "heTranslit": "וַלַא יְהִמַּכּ, מַרַּה תַאנְיֶה.",
     "sources": [
       "u28.l3#11:dialogue"
+    ]
+  },
+  {
+    "key": "646762db7446e12f",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عَادِي. شُو بِدّنَا نَعْمَل؟ هِيك إِدِّنْيَا.",
+    "heTranslit": "עַאדִי. שוּ בִּדְּנַא נַעְמַל? הֵיכּ אִדִּנְיַא.",
+    "sources": [
+      "u30.l3#12:dialogue",
+      "u30.l5#14:say_he_to_ar"
     ]
   },
   {
@@ -13153,6 +14194,16 @@
     "heTranslit": "תַמַאם! פִנְג'ַאן אַהְוֶה עַ רִּיחַה.",
     "sources": [
       "u26.l3#13:dialogue"
+    ]
+  },
+  {
+    "key": "65120a385554edd3",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا حَرَام",
+    "heTranslit": "יַא חַרַאם",
+    "sources": [
+      "lexicon:c.ya_haram",
+      "u30.l3#11:match_pairs"
     ]
   },
   {
@@ -13406,6 +14457,15 @@
     ]
   },
   {
+    "key": "67225bfbf5987fe4",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "شُو صَار مَع إِتَّأْرِير؟",
+    "heTranslit": "שוּ צַאר מַע אִתַּאְרִיר?",
+    "sources": [
+      "u31.l6#2:speak_respond"
+    ]
+  },
+  {
     "key": "6724ed07dc59ea71",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "عِيد سَعِيد",
@@ -13649,6 +14709,17 @@
     ]
   },
   {
+    "key": "683e91f0743cae12",
+    "voice": "char:narrator",
+    "ttsText": "بِلْأَاخِر سَمِيرَه إِجَت عَلَا إِلْبَحْر.",
+    "heTranslit": "בִּלְאַאח'ִר סַמִירַה אִגַ'ת עַלַא אִלְבַּחְר.",
+    "speaker": "narrator",
+    "gender": "f",
+    "sources": [
+      "u30.l6#0:story"
+    ]
+  },
+  {
     "key": "683ff32bb6110827",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَب",
@@ -13795,6 +14866,15 @@
     ]
   },
   {
+    "key": "69100f431abee085",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عَلَا كِيفَك",
+    "heTranslit": "עַלַא כֵּיפַכּ",
+    "sources": [
+      "lexicon:c.3ala_keefak"
+    ]
+  },
+  {
     "key": "6914dafe14267bb2",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَه، عِنْدِي وَلَد وَبِنْت",
@@ -13896,6 +14976,15 @@
     "heTranslit": "תְמַנְטַעְש",
     "sources": [
       "lexicon:w.tmanta3sh"
+    ]
+  },
+  {
+    "key": "69a147912050f091",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "خَلِّص",
+    "heTranslit": "ח'ַלֵּץ",
+    "sources": [
+      "lexicon:c.khallis"
     ]
   },
   {
@@ -14221,6 +15310,15 @@
     ]
   },
   {
+    "key": "6bd665a56b67dc2c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "فَضِيحَه! مَا بِدِّي أَرُوح.",
+    "heTranslit": "פַצִ'יחַה! מַא בִּדִּי אַרוּח.",
+    "sources": [
+      "u30.l5#10:dialogue"
+    ]
+  },
+  {
     "key": "6be7d2d2d76fedb4",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَصِّيت شَعْرِي. نَعِيمَن!",
@@ -14296,6 +15394,15 @@
     ]
   },
   {
+    "key": "6c48b2c31dacae8b",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كَرِيم مَا خَلَّص إِتَّأْرِير، وِرَنَا زَعْلَانِه.",
+    "heTranslit": "כַּרִים מַא ח'ַלַּץ אִתַּאְרִיר, וְרַנַא זַעְלַאנֶה.",
+    "sources": [
+      "u31.l6#1:translate_select"
+    ]
+  },
+  {
     "key": "6c4d8c6285c1f1fe",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مَا فِهِمْتّ.",
@@ -14323,6 +15430,17 @@
     "sources": [
       "lexicon:c.biddi_adfa3",
       "u10.l8#6:match_pairs"
+    ]
+  },
+  {
+    "key": "6c7a5dcfb2ab23b5",
+    "voice": "char:rana",
+    "ttsText": "صَبَاح إِلْخِير! كُلّنَا هُون؟ يَلَّا نِبَلِّش.",
+    "heTranslit": "צַבַּאח אִלְח'ֵיר! כֻּלְּנַא הוֹן? יַלַּא נְבַּלֵּש.",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u31.l5#11:dialogue"
     ]
   },
   {
@@ -14475,6 +15593,15 @@
     "heTranslit": "בַּעְד יוֹמֵין",
     "sources": [
       "u11.l8#5:translate_select"
+    ]
+  },
+  {
+    "key": "6d452bbd87ef372c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِلْيُوم مَا زَبَط وَلَا إِشِي! زِهِأْت.",
+    "heTranslit": "אִלְיוֹם מַא זַבַּט וַלַא אִשִי! זְהִאְת.",
+    "sources": [
+      "u30.l5#15:speak_respond"
     ]
   },
   {
@@ -14660,6 +15787,15 @@
     ]
   },
   {
+    "key": "6e8341b1c0007e48",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "صَفْحَه",
+    "heTranslit": "צַפְחַה",
+    "sources": [
+      "lexicon:w.safha"
+    ]
+  },
+  {
     "key": "6e87e1c6b15f936f",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "صَيْدَلِيِّه",
@@ -14821,6 +15957,15 @@
     "heTranslit": "אִלְג'ֻמְעַה",
     "sources": [
       "lexicon:w.eljum3a"
+    ]
+  },
+  {
+    "key": "708132efae0a26c7",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَا فِي إِجْتِمَاع يُوم إِلْأَحَد.",
+    "heTranslit": "מַא פִי אִגְ'תִמַאע יוֹם אִלְאַחַד.",
+    "sources": [
+      "u31.l1#12:translate_select"
     ]
   },
   {
@@ -15025,6 +16170,16 @@
     ]
   },
   {
+    "key": "71912f1b29093eaf",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا رِيت",
+    "heTranslit": "יַא רֵית",
+    "sources": [
+      "lexicon:c.ya_reet",
+      "u30.l2#8:match_pairs"
+    ]
+  },
+  {
     "key": "71c0f2115e0a10fb",
     "voice": "ar-LB-RamiNeural",
     "ttsText": "مَاشَالَّه! أَدِّيش عُمْرِك؟",
@@ -15070,6 +16225,15 @@
       "u07.l1#14:match_pairs",
       "u07.l1#3:tip_card",
       "u07.l1#8:listen_select"
+    ]
+  },
+  {
+    "key": "725513366ab18130",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مِش مُشْكِلِه، إِلِّي فَات مَات!",
+    "heTranslit": "מִש מֻשְכְּלֶה, אִלִּי פַאת מַאת!",
+    "sources": [
+      "u30.l5#9:tip_card"
     ]
   },
   {
@@ -15383,6 +16547,15 @@
     ]
   },
   {
+    "key": "74038ffd4c36a1d4",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِحْنَا مِتْأَخّرِين شِوَيّ. مُمْكِن نِأَجِّل إِتَّسْلِيم؟",
+    "heTranslit": "אִחְנַא מִתְאַחְּ'רִין שְוַיּ. מֻמְכִּן נְאַגֵּ'ל אִתַּסְלִים?",
+    "sources": [
+      "u31.l4#12:tile_build"
+    ]
+  },
+  {
     "key": "7417794cd0e513a5",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "أَنَا مَبْسُوطَه.",
@@ -15462,6 +16635,15 @@
     ]
   },
   {
+    "key": "748e90c975b8d257",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "لِسَّا مَا خَلَّصْت.",
+    "heTranslit": "לִסַּא מַא ח'ַלַּצְת.",
+    "sources": [
+      "u31.l2#10:what_would_you_say"
+    ]
+  },
+  {
     "key": "74d13628095c4a60",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "تَمَام، بَس شِوَيّ.",
@@ -15486,6 +16668,15 @@
     "heTranslit": "רִנִּי עַלַיּ",
     "sources": [
       "lexicon:c.rinn_3alayy"
+    ]
+  },
+  {
+    "key": "754de34d7400687b",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عَادِي",
+    "heTranslit": "עַאדִי",
+    "sources": [
+      "lexicon:w.3aadi"
     ]
   },
   {
@@ -15525,6 +16716,15 @@
       "u04.l4#14:say_he_to_ar",
       "u04.l5#7:what_would_you_say",
       "u05.l3#13:say_he_to_ar"
+    ]
+  },
+  {
+    "key": "758f6a44513c290c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بِدّهَا تَعْدِيل",
+    "heTranslit": "בִּדְּהַא תַעְדִיל",
+    "sources": [
+      "lexicon:c.bidha_ta3deel"
     ]
   },
   {
@@ -16148,6 +17348,24 @@
     ]
   },
   {
+    "key": "7934ce494aeed9ea",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "زِهِأْت! كُلّ يُوم بَشْتِغِل.",
+    "heTranslit": "זְהִאְת! כֻּלּ יוֹם בַּשְׁתְעֵ'ל.",
+    "sources": [
+      "u30.l5#4:listen_select"
+    ]
+  },
+  {
+    "key": "79511fb4daa4bd3b",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بِرَافُو عَلِيك! إِلْمُدِير زَعْلَان.",
+    "heTranslit": "בְּרַאפוֹ עַלֵיכּ! אִלְמֻדִיר זַעְלַאן.",
+    "sources": [
+      "u30.l3#12:dialogue"
+    ]
+  },
+  {
     "key": "7954619033399103",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "تِفَضَّل! إِلْمَحَطَّه مِش بَعِيد.",
@@ -16370,6 +17588,15 @@
     ]
   },
   {
+    "key": "7a6da4c110387c8e",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَلَّا، أَلَّه مَعَك!",
+    "heTranslit": "יַלַּא, אַלְלַה מַעַכּ!",
+    "sources": [
+      "u30.l5#10:dialogue"
+    ]
+  },
+  {
     "key": "7a818ba72fc86562",
     "voice": "char:abu_samir",
     "ttsText": "وَلَا يِهِمَّك يَا كَرِيم! صَحْتِين، وَبِتَّوْفِيأ!",
@@ -16476,6 +17703,16 @@
     ]
   },
   {
+    "key": "7b2f1b6d60177400",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "لَحَدّ",
+    "heTranslit": "לַחַדּ",
+    "sources": [
+      "lexicon:w.la7add",
+      "u31.l4#11:match_pairs"
+    ]
+  },
+  {
     "key": "7b73133d864bbb87",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "دُكْتُور",
@@ -16540,6 +17777,15 @@
     ]
   },
   {
+    "key": "7bc924f178eabeca",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِلِّي فَات مَات",
+    "heTranslit": "אִלִּי פַאת מַאת",
+    "sources": [
+      "lexicon:c.illi_faat_maat"
+    ]
+  },
+  {
     "key": "7c0bfe373df31a79",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَه، بَاجِي إِسَّاعَه تِسْعَه.",
@@ -16595,6 +17841,15 @@
     ]
   },
   {
+    "key": "7c777ea0efa0b48a",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مِش مُشْكِلِه، أَلَّه كَرِيم.",
+    "heTranslit": "מִש מֻשְכְּלֶה, אַלְלַה כַּרִים.",
+    "sources": [
+      "u30.l5#15:speak_respond"
+    ]
+  },
+  {
     "key": "7c77a710d56dcd4a",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "مَا بَأْدَر أَجِي إِلْيُوم، أَنَا مَشْغُولِه.",
@@ -16611,6 +17866,15 @@
     "heTranslit": "זַרְאַא.",
     "sources": [
       "u21.l3#12:speak_respond"
+    ]
+  },
+  {
+    "key": "7c85b24333e8301b",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "طَيِّب، يَلَّا نِرُوح.",
+    "heTranslit": "טַיֵּבּ, יַלַּא נְרוּח.",
+    "sources": [
+      "u30.l1#5:tip_card"
     ]
   },
   {
@@ -16674,6 +17938,24 @@
     "heTranslit": "תַעַאלִי הוֹן",
     "sources": [
       "u10.l4#4:tip_card"
+    ]
+  },
+  {
+    "key": "7cf60c186625b4a8",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عِنَّا مَشْرُوع جدِيد فِي إِلْفَرِيأ.",
+    "heTranslit": "עִנַּא מַשְרוּע ג'דִיד פִי אִלְפַרִיא.",
+    "sources": [
+      "u31.l1#13:tile_build"
+    ]
+  },
+  {
+    "key": "7d19a06e27f48a65",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "وِصْلِك؟",
+    "heTranslit": "וִצְלִכּ?",
+    "sources": [
+      "lexicon:c.wasalak"
     ]
   },
   {
@@ -16836,12 +18118,33 @@
     ]
   },
   {
+    "key": "7ec76772ad9db106",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا سَلَام!",
+    "heTranslit": "יַא סַלַאם!",
+    "sources": [
+      "u30.l4#10:what_would_you_say",
+      "u30:grammarTip"
+    ]
+  },
+  {
     "key": "7edb4adc02cfb206",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِفْتَحِي إِشُّبَاك.",
     "heTranslit": "אִפְתַּחִי אִשֻּׁבַּאכּ.",
     "sources": [
       "u14.l2#13:tile_build"
+    ]
+  },
+  {
+    "key": "7edbd2a87f71e3a8",
+    "voice": "char:rana",
+    "ttsText": "يَعْطِيكِ إِلْعَافْيِه!",
+    "heTranslit": "יַעְטִיכִּ אִלְעַאפְיֶה!",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u31.l5#11:dialogue"
     ]
   },
   {
@@ -16879,6 +18182,17 @@
       "u03.l2#15:say_he_to_ar",
       "u03.l5#10:speak_respond",
       "u16.l2#16:say_he_to_ar"
+    ]
+  },
+  {
+    "key": "7f31e883d79505e5",
+    "voice": "char:karim",
+    "ttsText": "إِلْبَاس مَا إِجَا، وِصِرْت مِتْأَخَّر عَلَا إِشُّغُول.",
+    "heTranslit": "אִלְבַּאס מַא אִגַ'א, וְצִרְת מִתְאַחַּ'ר עַלַא אִשֻּׁע'וֹל.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u30.l3#12:dialogue"
     ]
   },
   {
@@ -16997,6 +18311,15 @@
     ]
   },
   {
+    "key": "7fc41b558ff3b0a9",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "زَبْطِي",
+    "heTranslit": "זַבְּטִי",
+    "sources": [
+      "lexicon:c.zabbit"
+    ]
+  },
+  {
     "key": "7fcb36c0617b7387",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "هَلَّا",
@@ -17069,6 +18392,17 @@
     "sources": [
       "u19.l5#4:tip_card",
       "u19.l5#8:what_would_you_say"
+    ]
+  },
+  {
+    "key": "80af86641e1865ea",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا رِيت! بَس مَا بَأْدَر إِلْيُوم.",
+    "heTranslit": "יַא רֵית! בַּס מַא בַּאְדַר אִלְיוֹם.",
+    "sources": [
+      "u30.l2#12:tile_build",
+      "u30.l2#7:tip_card",
+      "u30.l3#17:say_he_to_ar"
     ]
   },
   {
@@ -17178,6 +18512,15 @@
     "heTranslit": "ג'וּדִי וְסַמִירַה פִי אִלְבֵּית. ג'וּדִי תַּעְבַּאנֶה.",
     "sources": [
       "u24.l6#0:story"
+    ]
+  },
+  {
+    "key": "81c9b51ceb240188",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عَن جَد",
+    "heTranslit": "עַן גַ'ד",
+    "sources": [
+      "u30.l1#6:match_pairs"
     ]
   },
   {
@@ -17406,7 +18749,8 @@
       "deep.u29.d4#11:tip_card",
       "deep.u29.d4#check3:say_he_to_ar",
       "u29.l4#15:say_he_to_ar",
-      "u29.l4#8:tip_card"
+      "u29.l4#8:tip_card",
+      "u30.l3#15:say_he_to_ar"
     ]
   },
   {
@@ -17480,6 +18824,15 @@
     ]
   },
   {
+    "key": "846cb8eb1d46c437",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِصَّفْحَه بِدّهَا تَعْدِيل.",
+    "heTranslit": "אִצַּפְחַה בִּדְּהַא תַעְדִיל.",
+    "sources": [
+      "u31:grammarTip"
+    ]
+  },
+  {
     "key": "846d13b6959e0d52",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "كَتْبَت",
@@ -17522,6 +18875,15 @@
     "heTranslit": "אַנַא מִן ___",
     "sources": [
       "lexicon:f.ana_min_X"
+    ]
+  },
+  {
+    "key": "84c96a39c3f4e5f2",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بِرَافُو عَلِيكِ يَا جُودِي! حِلُو كِتِير.",
+    "heTranslit": "בְּרַאפוֹ עַלֵיכִּ יַא ג'וּדִי! חִלוּ כְּתִיר.",
+    "sources": [
+      "u30.l2#9:what_would_you_say"
     ]
   },
   {
@@ -17630,6 +18992,17 @@
     "heTranslit": "שוּ רַאְיִכּ?",
     "sources": [
       "lexicon:c.shu_ra2yak"
+    ]
+  },
+  {
+    "key": "857cc2965a805340",
+    "voice": "char:majd",
+    "ttsText": "سَمِيرَه! يُوم إِسَّبْت رَح نِرُوح عَلَا إِلْبَحْر. بِدِّك تِيجِي؟",
+    "heTranslit": "סַמִירַה! יוֹם אִסַּבְּת רַח נְרוּח עַלַא אִלְבַּחְר. בִּדִּכּ תִּיגִ'י?",
+    "speaker": "majd",
+    "gender": "m",
+    "sources": [
+      "u30.l6#0:story"
     ]
   },
   {
@@ -17996,6 +19369,15 @@
     ]
   },
   {
+    "key": "887a768d2b550785",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "حَبِيبْتِي",
+    "heTranslit": "חַבִּיבְּתִי",
+    "sources": [
+      "lexicon:c.habibi"
+    ]
+  },
+  {
     "key": "888bc3c17980075c",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بِيتِي بِنُّصّ",
@@ -18070,6 +19452,16 @@
     "heTranslit": "אִלְפִלְפִל זַאכִּי. אַעְטִינִי פִלְפִל.",
     "sources": [
       "u10.l4#13:tile_build"
+    ]
+  },
+  {
+    "key": "890458595d27e7d8",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تَأْرِير",
+    "heTranslit": "תַאְרִיר",
+    "sources": [
+      "lexicon:w.taqreer",
+      "u31.l1#5:match_pairs"
     ]
   },
   {
@@ -18158,6 +19550,17 @@
     "heTranslit": "אִפְתַּח",
     "sources": [
       "lexicon:c.iftah"
+    ]
+  },
+  {
+    "key": "89eff14542c6c5a5",
+    "voice": "char:majd",
+    "ttsText": "أَلُو! بِدِّي أَحْكِي مَعِك إِشِي.",
+    "heTranslit": "אַלוֹ! בִּדִּי אַחְכִּי מַעִכּ אִשִי.",
+    "speaker": "majd",
+    "gender": "m",
+    "sources": [
+      "u30.l5#10:dialogue"
     ]
   },
   {
@@ -18337,6 +19740,15 @@
     ]
   },
   {
+    "key": "8b1986e0006b0c75",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا سَلَام! مَا زَبَط.",
+    "heTranslit": "יַא סַלַאם! מַא זַבַּט.",
+    "sources": [
+      "u30.l5#10:dialogue"
+    ]
+  },
+  {
     "key": "8b214869bb55770a",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مِن عِيُونِي",
@@ -18432,6 +19844,15 @@
     "sources": [
       "lexicon:f.3ashaan_X",
       "lexicon:w.3ashaan"
+    ]
+  },
+  {
+    "key": "8b9c8c6c4e8d3b20",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "جَاهِز",
+    "heTranslit": "ג'ַאהֵז",
+    "sources": [
+      "lexicon:w.jahez"
     ]
   },
   {
@@ -18650,7 +20071,9 @@
     "ttsText": "طَيِّب",
     "heTranslit": "טַיֵּבּ / טַיְּבֶּה",
     "sources": [
-      "lexicon:w.tayyeb"
+      "lexicon:w.tayyeb",
+      "lexicon:w.tayyeb_ok",
+      "u30.l1#6:match_pairs"
     ]
   },
   {
@@ -18797,6 +20220,15 @@
     ]
   },
   {
+    "key": "8d8ccbfaad5749b9",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِصَّفْحَه طَوِيلِه كِتِير.",
+    "heTranslit": "אִצַּפְחַה טַוִילֶה כְּתִיר.",
+    "sources": [
+      "u31.l3#14:dialogue"
+    ]
+  },
+  {
     "key": "8d9272ca1d90a783",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "شُو يَعْنِي هَاي إِلْكِلْمِه؟",
@@ -18860,6 +20292,16 @@
       "u12.l1#13:translate_select",
       "u12.l1#3:tip_card",
       "u12:grammarTip"
+    ]
+  },
+  {
+    "key": "8defb463a1e98ecc",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مُمْتَاز",
+    "heTranslit": "מֻמְתַאז / מֻמְתַאזֶה",
+    "sources": [
+      "lexicon:w.mumtaaz",
+      "u30.l2#8:match_pairs"
     ]
   },
   {
@@ -19013,6 +20455,15 @@
     ]
   },
   {
+    "key": "8f3992133275db89",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بَسِيطَه! بُكْرَا أَحْسَن، إِنْشَالَّه.",
+    "heTranslit": "בַּסִיטַה! בֻּכְּרַא אַחְסַן, אִנְשַאלְלַה.",
+    "sources": [
+      "u30.l5#15:speak_respond"
+    ]
+  },
+  {
     "key": "8f438d92072e0ee5",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "لَاأ، أَحْيَانَن بَس. مَا بَحِب إِصُّبْح!",
@@ -19068,6 +20519,17 @@
     "heTranslit": "אִלְחַמְדִלְלַה. תֻמַּכּ מְנִיח.",
     "sources": [
       "u16.l5#6:dialogue"
+    ]
+  },
+  {
+    "key": "8f9c0380f06f882d",
+    "voice": "char:karim",
+    "ttsText": "يِسْلَمُو! بَس شُو رَأْيِك بِصَرَاحَه؟ فِي مُلَاحَظَات؟",
+    "heTranslit": "יִסְלַמוּ! בַּס שוּ רַאְיִכּ בְּצַרַאחַה? פִי מֻלַאחַטַ'את?",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u31.l3#14:dialogue"
     ]
   },
   {
@@ -19292,6 +20754,15 @@
     ]
   },
   {
+    "key": "914cc9cacab809c1",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أُكْتُب",
+    "heTranslit": "אֻכְּתֹבּ",
+    "sources": [
+      "lexicon:c.iktob"
+    ]
+  },
+  {
     "key": "914e2c51109268ce",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بَعْد بُكْرَا إِصُّبْح رَح أَرَوِّح.",
@@ -19464,6 +20935,15 @@
     "gender": "m",
     "sources": [
       "u29.l6#0:story"
+    ]
+  },
+  {
+    "key": "92d29211f24e24e6",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "وِصْلَك؟",
+    "heTranslit": "וִצְלַכּ?",
+    "sources": [
+      "lexicon:c.wasalak"
     ]
   },
   {
@@ -19820,6 +21300,15 @@
     "heTranslit": "צַחְתֵין! הַאד אַכֶל אִמִּי, לִסַּא חַאמִי.",
     "sources": [
       "u25.l6#0:story"
+    ]
+  },
+  {
+    "key": "9510e4805fb790b6",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "صَاحْبِي مَجْنُون! رَاح عَلَا إِلْبَحْر بِلِّيل.",
+    "heTranslit": "צַאחְבִּי מַגְ'נוּן! רַאח עַלַא אִלְבַּחְר בִּלֵּיל.",
+    "sources": [
+      "u30.l4#13:tile_build_he"
     ]
   },
   {
@@ -20271,7 +21760,8 @@
     "heTranslit": "אִלְבַּחְר אַחְלַא מִן אִשֻּׁע'וֹל.",
     "sources": [
       "u21.l4#16:tile_build",
-      "u21.l5#10:listen_select"
+      "u21.l5#10:listen_select",
+      "u30.l2#13:say_he_to_ar"
     ]
   },
   {
@@ -20360,6 +21850,17 @@
     ]
   },
   {
+    "key": "997b760fb424660e",
+    "voice": "char:rana",
+    "ttsText": "مِش مُشْكِلِه. بَس لَازِم نِسَلِّم عَ لِوَأْت.",
+    "heTranslit": "מִש מֻשְכְּלֶה. בַּס לַאזִם נְסַלֵּם עַ לְוַאְת.",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u31.l6#0:story"
+    ]
+  },
+  {
     "key": "9986fad7fe3478e0",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "شُو بِتِشْرَب؟",
@@ -20375,6 +21876,15 @@
     "heTranslit": "וֵין סַאכְּנֶה יַא סַמִירַה?",
     "sources": [
       "u02.l6#10:say_he_to_ar"
+    ]
+  },
+  {
+    "key": "99929a10451ef868",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "حَاضِر",
+    "heTranslit": "חַאצֵ'ר",
+    "sources": [
+      "lexicon:c.hadir"
     ]
   },
   {
@@ -20671,6 +22181,16 @@
     "sources": [
       "u06.l5#9:speak_respond",
       "u06:checkpoint"
+    ]
+  },
+  {
+    "key": "9b531dbb68908bc3",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا سَلَام",
+    "heTranslit": "יַא סַלַאם",
+    "sources": [
+      "lexicon:c.ya_salaam",
+      "u30.l2#8:match_pairs"
     ]
   },
   {
@@ -20977,6 +22497,17 @@
     ]
   },
   {
+    "key": "9d62380892024f8b",
+    "voice": "char:karim",
+    "ttsText": "يِسْلَمُو! بَس شُو رَأْيَك بِصَرَاحَه؟ فِي مُلَاحَظَات؟",
+    "heTranslit": "יִסְלַמוּ! בַּס שוּ רַאְיַכּ בְּצַרַאחַה? פִי מֻלַאחַטַ'את?",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u31.l3#14:dialogue"
+    ]
+  },
+  {
     "key": "9d64cc86dbadf5dd",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِسْمُو سَامِر",
@@ -21079,6 +22610,24 @@
       "lexicon:c.bahkiik_baadeen",
       "u15.l4#4:tip_card",
       "u15:grammarTip"
+    ]
+  },
+  {
+    "key": "9e0c98dd2fbf813b",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "لَاأ، مِش رَح أَجِي.",
+    "heTranslit": "לַאא, מִש רַח אַגִ'י.",
+    "sources": [
+      "u30.l1#9:what_would_you_say"
+    ]
+  },
+  {
+    "key": "9e1468afd6f6484b",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "وِصْلِك إِلْمِلَب وَلَّا لَاأ؟",
+    "heTranslit": "וִצְלִכּ אִלְמִלַפּ וַלַּא לַאא?",
+    "sources": [
+      "u31.l5#12:speak_respond"
     ]
   },
   {
@@ -21260,6 +22809,15 @@
     ]
   },
   {
+    "key": "9f6842f6bb2e98f5",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِنْشَالَّه خِير؟ شُو صَار؟",
+    "heTranslit": "אִנְשַאלְלַה ח'ֵיר? שוּ צַאר?",
+    "sources": [
+      "u30.l5#10:dialogue"
+    ]
+  },
+  {
     "key": "9f7b0e0ab5b5f43f",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بَحْضَر إِلْكُورَه مَع أَبُوي",
@@ -21284,7 +22842,8 @@
     "heTranslit": "פִכְּרַה",
     "sources": [
       "lexicon:w.fikra",
-      "u28.l1#9:match_pairs"
+      "u28.l1#9:match_pairs",
+      "u30.l2#8:match_pairs"
     ]
   },
   {
@@ -21533,6 +23092,15 @@
     ]
   },
   {
+    "key": "a194523af3299fce",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "وِصْلَك إِلْمِلَب وَلَّا لَاأ؟",
+    "heTranslit": "וִצְלַכּ אִלְמִלַפּ וַלַּא לַאא?",
+    "sources": [
+      "u31.l5#12:speak_respond"
+    ]
+  },
+  {
     "key": "a1a7ab6d8acf061b",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بُوعْدَك رَح أَجِي.",
@@ -21596,6 +23164,15 @@
     "heTranslit": "עִנְדִי אִגְ'תִמַאע כַּמַאן, בַּעְד אִלְע'ַדַא.",
     "sources": [
       "u14.l5#8:dialogue"
+    ]
+  },
+  {
+    "key": "a22b38f2442d18de",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "لَأَنُّو كَانَت مَرِيضَه.",
+    "heTranslit": "לַאַנּוּ כַּאנַת מַרִיצַ'ה.",
+    "sources": [
+      "u30.l6#1:translate_select"
     ]
   },
   {
@@ -21676,12 +23253,31 @@
     ]
   },
   {
+    "key": "a2b43c2a7dd6c3d4",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَلَّا بَاي!",
+    "heTranslit": "יַלַּא בַּאי!",
+    "sources": [
+      "u30.l4#17:speak_respond",
+      "u30.l4#9:tip_card"
+    ]
+  },
+  {
     "key": "a2b99e41e6a703e7",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "رُحْت لَأَنُّو عِنْدِي سُخُونِه.",
     "heTranslit": "רֻחְת לַאַנּוּ עִנְדִי סֻח'וּנֶה.",
     "sources": [
       "u24.l2#16:speak_respond"
+    ]
+  },
+  {
+    "key": "a2baa21e01fc4f40",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "زِهِأْت! كُلّ يُوم بَدْرُس.",
+    "heTranslit": "זְהִאְת! כֻּלּ יוֹם בַּדְרֻס.",
+    "sources": [
+      "u30.l5#3:tip_card"
     ]
   },
   {
@@ -21930,6 +23526,15 @@
     ]
   },
   {
+    "key": "a48b681e6c74277e",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بَعَتّلَك إِيمِيل.",
+    "heTranslit": "בַּעַתְּלַכּ אִימֵיל.",
+    "sources": [
+      "u31.l5#11:dialogue"
+    ]
+  },
+  {
     "key": "a4d6d8cd1e1181d8",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "وَرُبْع",
@@ -21964,6 +23569,15 @@
     "heTranslit": "אַוַּל שִי רֻחְת עַלַא אִלְבַּחְר, וּבַּעְדֵין אַכַלְת בַּטִּיח'.",
     "sources": [
       "u24.l6#1:translate_select"
+    ]
+  },
+  {
+    "key": "a51e2ec73c85e7ec",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِلْبَاس مَا إِجَا، بَس بِلْأَاخِر رَاحَت عَلَا إِلْبَحْر.",
+    "heTranslit": "אִלְבַּאס מַא אִגַ'א, בַּס בִּלְאַאח'ִר רַאחַת עַלַא אִלְבַּחְר.",
+    "sources": [
+      "u30.l6#2:speak_respond"
     ]
   },
   {
@@ -22023,6 +23637,15 @@
     "heTranslit": "כְּבִּיר ← אַכְבַּר · זְע'ִיר ← אַזְע'ַר · טַוִיל ← אַטְוַל · חִלוּ ← אַחְלַא · מְנִיח ← אַחְסַן · אַכְבַּר מִן ___",
     "sources": [
       "lexicon:g.afal"
+    ]
+  },
+  {
+    "key": "a5bb09c67ad17cf0",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "وِصِلْنِي",
+    "heTranslit": "וִצִלְנִי",
+    "sources": [
+      "lexicon:c.wasalni"
     ]
   },
   {
@@ -22100,7 +23723,8 @@
     "sources": [
       "lexicon:c.yalla",
       "u10.l3#9:match_pairs",
-      "u10.l5#9:match_pairs"
+      "u10.l5#9:match_pairs",
+      "u30.l1#6:match_pairs"
     ]
   },
   {
@@ -22279,6 +23903,15 @@
     ]
   },
   {
+    "key": "a7e62ae94af5c977",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "لَازِم نِسَلِّم عَ لِوَأْت.",
+    "heTranslit": "לַאזִם נְסַלֵּם עַ לְוַאְת.",
+    "sources": [
+      "u31.l4#15:say_he_to_ar"
+    ]
+  },
+  {
     "key": "a7f695097fcaf959",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "دِغْرِي",
@@ -22375,6 +24008,15 @@
     ]
   },
   {
+    "key": "a879229a65cae436",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَعْطِيك إِلْعَافْيِه يَا كَرِيم!",
+    "heTranslit": "יַעְטִיכּ אִלְעַאפְיֶה יַא כַּרִים!",
+    "sources": [
+      "u31.l3#14:dialogue"
+    ]
+  },
+  {
     "key": "a88af8895f1b9b68",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِبْعَتِيلِي إِلْعُنْوَان عَلَا إِلْوَاتْسَاب.",
@@ -22414,6 +24056,15 @@
     "heTranslit": "ג'וּדִי רַאחַת עַלַא אִלְבַּחְר, וּבַּעְדֵין צַארַת תַּעְבַּאנֶה.",
     "sources": [
       "u24.l6#2:speak_respond"
+    ]
+  },
+  {
+    "key": "a8be83ddd85c866b",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بَعْتَزِر، إِحْنَا مِتْأَخّرِين شِوَيّ. مُمْكِن نِأَجِّل لَحَدّ يُوم إِلْخَمِيس؟",
+    "heTranslit": "בַּעְתַזֵר, אִחְנַא מִתְאַחְּ'רִין שְוַיּ. מֻמְכִּן נְאַגֵּ'ל לַחַדּ יוֹם אִלְח'ַמִיס?",
+    "sources": [
+      "u31.l5#11:dialogue"
     ]
   },
   {
@@ -22487,6 +24138,15 @@
     "heTranslit": "כַּאן עִנְדַכּ וַאְת מְבַּארֵח?",
     "sources": [
       "u22.l2#15:speak_respond"
+    ]
+  },
+  {
+    "key": "a93b5693a3ae8282",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "لِسَّا مَا خَلَّصْت إِتَّأْرِير.",
+    "heTranslit": "לִסַּא מַא ח'ַלַּצְת אִתַּאְרִיר.",
+    "sources": [
+      "u31.l2#5:fill_gap"
     ]
   },
   {
@@ -22839,6 +24499,17 @@
     ]
   },
   {
+    "key": "ab907f7386811668",
+    "voice": "char:majd",
+    "ttsText": "يَا حَرَام!",
+    "heTranslit": "יַא חַרַאם!",
+    "speaker": "majd",
+    "gender": "m",
+    "sources": [
+      "u30.l6#0:story"
+    ]
+  },
+  {
     "key": "ab9b8b4fabc53340",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "يَلَّا، بِدّنَا نِرُوح.",
@@ -22922,6 +24593,15 @@
     "heTranslit": "יִסְלַמוּ אִידֵיכִּ!",
     "sources": [
       "u25.l2#5:what_would_you_say"
+    ]
+  },
+  {
+    "key": "ac1eba8934df7277",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "وَلَّه",
+    "heTranslit": "וַלְלַה",
+    "sources": [
+      "lexicon:w.wallah"
     ]
   },
   {
@@ -23082,6 +24762,25 @@
       "u03.l4#4:fill_gap",
       "u03.l4#9:tile_build",
       "u12.l4#15:say_he_to_ar"
+    ]
+  },
+  {
+    "key": "ad6bfb408f4e870a",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مِش مُشْكِلِه",
+    "heTranslit": "מִש מֻשְכְּלֶה",
+    "sources": [
+      "lexicon:c.mish_mushkile",
+      "u30.l3#11:match_pairs"
+    ]
+  },
+  {
+    "key": "ad7d14e2d88586f3",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يُوم إِلْخَمِيس.",
+    "heTranslit": "יוֹם אִלְח'ַמִיס.",
+    "sources": [
+      "u31.l4#17:speak_respond"
     ]
   },
   {
@@ -23352,6 +25051,17 @@
     ]
   },
   {
+    "key": "af1246e9355b47c9",
+    "voice": "char:majd",
+    "ttsText": "وَمِبَارِح كَان بِدِّي أَرُوح عَلَا إِلْبَحْر، بَس مَا زَبَط.",
+    "heTranslit": "וּמְבַּארֵח כַּאן בִּדִּי אַרוּח עַלַא אִלְבַּחְר, בַּס מַא זַבַּט.",
+    "speaker": "majd",
+    "gender": "m",
+    "sources": [
+      "u30.l5#10:dialogue"
+    ]
+  },
+  {
     "key": "af1e3c46a66a6648",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "لِسَّا",
@@ -23574,6 +25284,15 @@
     ]
   },
   {
+    "key": "b09e7af394f69937",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بِرَافُو عَلِيك يَا جُودِي! حِلُو كِتِير.",
+    "heTranslit": "בְּרַאפוֹ עַלֵיכּ יַא ג'וּדִי! חִלוּ כְּתִיר.",
+    "sources": [
+      "u30.l2#9:what_would_you_say"
+    ]
+  },
+  {
     "key": "b0a022c1619bd721",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَصِير",
@@ -23581,6 +25300,15 @@
     "sources": [
       "lexicon:w.qaseer",
       "u21.l1#9:match_pairs"
+    ]
+  },
+  {
+    "key": "b0a9e69c2c7e0ab7",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "فَضِيحَه!",
+    "heTranslit": "פַצִ'יחַה!",
+    "sources": [
+      "u30.l4#10:what_would_you_say"
     ]
   },
   {
@@ -23667,6 +25395,15 @@
     "sources": [
       "u11.l3#3:tip_card",
       "u11.l3#9:speak"
+    ]
+  },
+  {
+    "key": "b1827105cb26f9ee",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَلَّه يِعِينَك",
+    "heTranslit": "אַלְלַה יְעִינַכּ",
+    "sources": [
+      "lexicon:c.allah_y3eenak"
     ]
   },
   {
@@ -23804,6 +25541,17 @@
     "heTranslit": "זַמַאן כַּאן פִי נַאס כְּתִיר הוֹן.",
     "sources": [
       "u22.l4#12:tile_build"
+    ]
+  },
+  {
+    "key": "b2f586354b453306",
+    "voice": "char:samira",
+    "ttsText": "يَا رِيت! بَس لَازِم أَشْتِغِل يُوم إِسَّبْت.",
+    "heTranslit": "יַא רֵית! בַּס לַאזִם אַשְׁתְעֵ'ל יוֹם אִסַּבְּת.",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u30.l6#0:story"
     ]
   },
   {
@@ -23945,6 +25693,15 @@
     "sources": [
       "lexicon:w.inglizi",
       "u12.l2#13:match_pairs"
+    ]
+  },
+  {
+    "key": "b3da4ecd718a9f45",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "حَبِيبِي",
+    "heTranslit": "חַבִּיבִּי",
+    "sources": [
+      "lexicon:c.habibi"
     ]
   },
   {
@@ -24121,6 +25878,15 @@
     ]
   },
   {
+    "key": "b4b96a974ea61264",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كَرِيم مِسْكِين، إِلْبَاس مَا إِجَا.",
+    "heTranslit": "כַּרִים מִסְכִּין, אִלְבַּאס מַא אִגַ'א.",
+    "sources": [
+      "u30.l3#7:tip_card"
+    ]
+  },
+  {
     "key": "b4dc8286fdbd4d0b",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بَعْد سَاعَه، كَرِيم بِدُّو يِرُوح، عَشَّان عِنْدُو شُغُول.",
@@ -24274,6 +26040,15 @@
     "heTranslit": "שוּ רַח תִעְמַל סַמִירַה בֻּכְּרַא?",
     "sources": [
       "u20.l6#2:speak_respond"
+    ]
+  },
+  {
+    "key": "b564b813e8030962",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِيمْتَا مَوْعِد إِتَّسْلِيم؟",
+    "heTranslit": "אֵימְתַא מַוְעֵד אִתַּסְלִים?",
+    "sources": [
+      "u31.l4#17:speak_respond"
     ]
   },
   {
@@ -24450,6 +26225,15 @@
     "heTranslit": "לַאא, מִש הֵיכּ",
     "sources": [
       "lexicon:c.la_mish_hek"
+    ]
+  },
+  {
+    "key": "b6d3697e39390ee2",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كَرِيم خَلَّص إِتَّأْرِير يُوم إِلْخَمِيس، وِإِتَّأْرِير مُمْتَاز.",
+    "heTranslit": "כַּרִים ח'ַלַּץ אִתַּאְרִיר יוֹם אִלְח'ַמִיס, וְאִתַּאְרִיר מֻמְתַאז.",
+    "sources": [
+      "u31.l6#1:translate_select"
     ]
   },
   {
@@ -24649,6 +26433,15 @@
     ]
   },
   {
+    "key": "b88b3fd14e336d0e",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَجْنُون",
+    "heTranslit": "מַגְ'נוּן / מַגְ'נוּנֶה",
+    "sources": [
+      "lexicon:w.majnoon"
+    ]
+  },
+  {
     "key": "b89228c0751b237c",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِنْتِه",
@@ -24692,6 +26485,17 @@
     "heTranslit": "כִּילוֹ בַּנְדוֹרַה וּחַבֵּה חִ'יַאר",
     "sources": [
       "u10.l6#1:translate_select"
+    ]
+  },
+  {
+    "key": "b8d2070b391d5054",
+    "voice": "char:karim",
+    "ttsText": "مَرْحَبَا! شُفْت إِتَّأْرِير؟",
+    "heTranslit": "מַרְחַבַּא! שֻפְת אִתַּאְרִיר?",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u31.l3#14:dialogue"
     ]
   },
   {
@@ -24870,6 +26674,15 @@
     "heTranslit": "אִלְמִפְתַאח פִי אִלְחַ'זַאנֶה.",
     "sources": [
       "u14.l2#9:tile_build"
+    ]
+  },
+  {
+    "key": "ba8158ad149e32eb",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كُلّ تَأْخِيرَه فِيهَا خِيرَه.",
+    "heTranslit": "כֻּלּ תַאְח'ִירַה פִיהַא ח'ֵירַה.",
+    "sources": [
+      "u30.l5#9:tip_card"
     ]
   },
   {
@@ -25347,6 +27160,15 @@
     ]
   },
   {
+    "key": "bd7888ac90fc3650",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بَعَتّلَك",
+    "heTranslit": "בַּעַתְּלַכּ",
+    "sources": [
+      "lexicon:c.ba3attlak"
+    ]
+  },
+  {
     "key": "bdaaacda14f8a6c3",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "لُونُو",
@@ -25639,6 +27461,15 @@
     ]
   },
   {
+    "key": "bf0536a952397e11",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مِن عِيُونِي!",
+    "heTranslit": "מִן עְיוּנִי!",
+    "sources": [
+      "u31.l2#16:speak_respond"
+    ]
+  },
+  {
     "key": "bf27309a9f0fd8cd",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "تَعَال هُون يَا كَرِيم.",
@@ -25686,7 +27517,9 @@
     "sources": [
       "u25.l4#17:speak_respond",
       "u27.l2#12:what_would_you_say",
-      "u27.l4#4:what_would_you_say"
+      "u27.l4#4:what_would_you_say",
+      "u31.l1#10:what_would_you_say",
+      "u31.l2#10:what_would_you_say"
     ]
   },
   {
@@ -25831,6 +27664,27 @@
     ]
   },
   {
+    "key": "c0a6908ef43af4b8",
+    "voice": "char:majd",
+    "ttsText": "مَا فِي إِشِي، بَسِيطَه. بَس زِهِأْت! كُلّ يُوم بَدْرُس.",
+    "heTranslit": "מַא פִי אִשִי, בַּסִיטַה. בַּס זְהִאְת! כֻּלּ יוֹם בַּדְרֻס.",
+    "speaker": "majd",
+    "gender": "m",
+    "sources": [
+      "u30.l5#10:dialogue"
+    ]
+  },
+  {
+    "key": "c0be8b376664f909",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كُلّنَا هُون؟ يَلَّا نِبَلِّش!",
+    "heTranslit": "כֻּלְּנַא הוֹן? יַלַּא נְבַּלֵּש!",
+    "sources": [
+      "u31.l1#10:what_would_you_say",
+      "u31.l1#16:speak"
+    ]
+  },
+  {
     "key": "c0c5610cea15ed26",
     "voice": "char:karim",
     "ttsText": "تِصْبَح عَلَا خِير.",
@@ -25848,6 +27702,15 @@
     "heTranslit": "אִשֻּׁע'וֹל עַלַיּ",
     "sources": [
       "u14.l3#12:fill_gap"
+    ]
+  },
+  {
+    "key": "c0d14afa539bb18c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "رَاحَت عَلَا إِلْبَحْر مَع مَجْد.",
+    "heTranslit": "רַאחַת עַלַא אִלְבַּחְר מַע מַגְ'ד.",
+    "sources": [
+      "u30.l6#2:speak_respond"
     ]
   },
   {
@@ -25982,6 +27845,17 @@
     ]
   },
   {
+    "key": "c238007e27910928",
+    "voice": "char:karim",
+    "ttsText": "مُمْكِن نِأَجِّل إِتَّسْلِيم لَحَدّ يُوم إِلْخَمِيس؟",
+    "heTranslit": "מֻמְכִּן נְאַגֵּ'ל אִתַּסְלִים לַחַדּ יוֹם אִלְח'ַמִיס?",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u31.l6#0:story"
+    ]
+  },
+  {
     "key": "c248eae8a2d3eaff",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "تَمَام، إِلْحَمْدِلَّه",
@@ -26091,13 +27965,33 @@
     ]
   },
   {
+    "key": "c2a7fa72ee4d3f23",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بِرَأْيِي، هَاي فِكْرَه مُمْتَازِه!",
+    "heTranslit": "בְּרַאְיִי, הַאי פִכְּרַה מֻמְתַאזֶה!",
+    "sources": [
+      "u30.l5#12:say_he_to_ar"
+    ]
+  },
+  {
     "key": "c2b71ed473c718b4",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بُكْرَا رَح أَرُوح عَلَا إِشُّغُول.",
     "heTranslit": "בֻּכְּרַא רַח אַרוּח עַלַא אִשֻּׁע'וֹל.",
     "sources": [
       "u20.l6#0:story",
-      "u25.l1#10:translate_select"
+      "u25.l1#10:translate_select",
+      "u31.l5#9:say_he_to_ar"
+    ]
+  },
+  {
+    "key": "c2cafa5d583c37ad",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مِسْكِين",
+    "heTranslit": "מִסְכִּין / מִסְכִּינֶה",
+    "sources": [
+      "lexicon:w.miskeen",
+      "u30.l3#11:match_pairs"
     ]
   },
   {
@@ -26253,6 +28147,15 @@
     ]
   },
   {
+    "key": "c39e1ace6fc6b6e7",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِبْعَتِيلِي إِلْمِلَب بِسُرْعَه، لَوْ سَمَحْتِي.",
+    "heTranslit": "אִבְּעַתִילִי אִלְמִלַפּ בְּסֻרְעַה, לַו סַמַחְתִּי.",
+    "sources": [
+      "u31.l2#9:listen_select"
+    ]
+  },
+  {
     "key": "c3abcafd4003c18d",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بِدِّي شَاحِن، لَوْ سَمَحْت",
@@ -26307,6 +28210,7 @@
     "ttsText": "صَاحْبِي",
     "heTranslit": "צַאחְבִּי",
     "sources": [
+      "lexicon:w.saahbi",
       "lexicon:w.sahbi"
     ]
   },
@@ -26478,12 +28382,39 @@
     ]
   },
   {
+    "key": "c543d22558ff4fc4",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "شُو إِلْمَوْضُوع إِلْيُوم؟",
+    "heTranslit": "שוּ אִלְמַוְצ'וּע אִלְיוֹם?",
+    "sources": [
+      "u31.l1#11:read_select"
+    ]
+  },
+  {
+    "key": "c549c505fd4efb9f",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا زَلَمِه، يَلَّا نِرُوح!",
+    "heTranslit": "יַא זַלַמֶה, יַלַּא נְרוּח!",
+    "sources": [
+      "u30.l1#11:read_select"
+    ]
+  },
+  {
     "key": "c5526f075fc5d806",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "يَا سَمِيرَه، إِشْرَحِيلِي هَاي إِلْكِلْمِه",
     "heTranslit": "יַא סַמִירַה, אִשְרַחִילִי הַאי אִלְכִּלְמֶה",
     "sources": [
       "u08.l6#9:tile_build"
+    ]
+  },
+  {
+    "key": "c57563f7193b7ba7",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "بَعَتّلِك",
+    "heTranslit": "בַּעַתְּלִכּ",
+    "sources": [
+      "lexicon:c.ba3attlak"
     ]
   },
   {
@@ -26612,7 +28543,8 @@
     "ttsText": "إِجْتِمَاع",
     "heTranslit": "אִגְ'תִמַאע",
     "sources": [
-      "lexicon:w.ijtimaa3"
+      "lexicon:w.ijtimaa3",
+      "u31.l1#5:match_pairs"
     ]
   },
   {
@@ -26640,6 +28572,26 @@
       "r02.l4#7:read_select",
       "r02.l4#8:type_translit",
       "u06.l6#9:match_pairs"
+    ]
+  },
+  {
+    "key": "c6a1b14b25af2c21",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عِنَّا إِجْتِمَاع يُوم إِلْخَمِيس إِلْمَسَا.",
+    "heTranslit": "עִנַּא אִגְ'תִמַאע יוֹם אִלְח'ַמִיס אִלְמַסַא.",
+    "sources": [
+      "u31.l1#12:translate_select"
+    ]
+  },
+  {
+    "key": "c6b6290f674d9c56",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مِش مُشْكِلِه، بَسِيطَه.",
+    "heTranslit": "מִש מֻשְכְּלֶה, בַּסִיטַה.",
+    "sources": [
+      "u30.l3#12:dialogue",
+      "u30.l3#3:tip_card",
+      "u30.l4#15:say_he_to_ar"
     ]
   },
   {
@@ -26772,6 +28724,16 @@
     ]
   },
   {
+    "key": "c8125dba48eb6b8d",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَوْعِد إِتَّسْلِيم",
+    "heTranslit": "מַוְעֵד אִתַּסְלִים",
+    "sources": [
+      "lexicon:c.maw3ed_eltasleem",
+      "u31.l4#11:match_pairs"
+    ]
+  },
+  {
     "key": "c81736a709772ec7",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بَصْحَا",
@@ -26818,6 +28780,15 @@
     "heTranslit": "אַלְלַה יִשְׁפִיכּ",
     "sources": [
       "lexicon:c.allah_yishfeek"
+    ]
+  },
+  {
+    "key": "c88302db02e93636",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "سَمِيرَه كَانَت مِتْأَخَّرَه.",
+    "heTranslit": "סַמִירַה כַּאנַת מִתְאַחַּ'רַה.",
+    "sources": [
+      "u30.l6#2:speak_respond"
     ]
   },
   {
@@ -26983,6 +28954,15 @@
     ]
   },
   {
+    "key": "c9b61a840e130a21",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَاشِي، رَح أَجِي!",
+    "heTranslit": "מַאשִי, רַח אַגִ'י!",
+    "sources": [
+      "u30.l1#9:what_would_you_say"
+    ]
+  },
+  {
     "key": "c9c210930d22b387",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مِين مَعِي؟",
@@ -27002,6 +28982,16 @@
     "heTranslit": "בְּפַכֵּר אִנּוּ מְנִיח.",
     "sources": [
       "u28:grammarTip"
+    ]
+  },
+  {
+    "key": "c9d4b3c08eb9aa72",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَشْرُوع",
+    "heTranslit": "מַשְרוּע",
+    "sources": [
+      "lexicon:w.mashroo3",
+      "u31.l1#5:match_pairs"
     ]
   },
   {
@@ -27159,6 +29149,17 @@
     ]
   },
   {
+    "key": "cbbc5a7c31c4597c",
+    "voice": "char:karim",
+    "ttsText": "لِيش؟ شُو مِش زَابِط؟",
+    "heTranslit": "לֵיש? שוּ מִש זַאבֵּט?",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u31.l3#14:dialogue"
+    ]
+  },
+  {
     "key": "cbd188cc8468632d",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أُدْخُل",
@@ -27307,6 +29308,15 @@
     ]
   },
   {
+    "key": "ccde1dbb163ac454",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كَرِيم خَلَّص إِتَّأْرِير يُوم إِلْخَمِيس.",
+    "heTranslit": "כַּרִים ח'ַלַּץ אִתַּאְרִיר יוֹם אִלְח'ַמִיס.",
+    "sources": [
+      "u31.l6#2:speak_respond"
+    ]
+  },
+  {
     "key": "ccf8ed05b1a00693",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "فَتَحْت",
@@ -27386,6 +29396,15 @@
       "u14.l1#13:match_pairs",
       "u14.l1#4:tip_card",
       "u25.l1#9:match_pairs"
+    ]
+  },
+  {
+    "key": "cd8b0ad98e773dc7",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كُلّ تَأْخِيرَه فِيهَا خِيرَه",
+    "heTranslit": "כֻּלּ תַאְח'ִירַה פִיהַא ח'ֵירַה",
+    "sources": [
+      "lexicon:c.kull_ta2kheera"
     ]
   },
   {
@@ -27573,6 +29592,15 @@
     ]
   },
   {
+    "key": "ce4cd8e7600d64c6",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "خَلَّصْت",
+    "heTranslit": "ח'ַלַּצְת",
+    "sources": [
+      "lexicon:c.khallast"
+    ]
+  },
+  {
     "key": "ce575c2da3022b00",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مَا بِصِير! وَلَّه لَازِم تِشْرِبِي أَهْوِه.",
@@ -27709,6 +29737,17 @@
     "heTranslit": "חִלְוֶה! הִיֶּה אַחְלַא מִן בֵּיתִי.",
     "sources": [
       "u21.l5#12:dialogue"
+    ]
+  },
+  {
+    "key": "cfa3f0da662a2f6b",
+    "voice": "char:majd",
+    "ttsText": "مِش مُشْكِلِه، عَادِي. كُلّ تَأْخِيرَه فِيهَا خِيرَه!",
+    "heTranslit": "מִש מֻשְכְּלֶה, עַאדִי. כֻּלּ תַאְח'ִירַה פִיהַא ח'ֵירַה!",
+    "speaker": "majd",
+    "gender": "m",
+    "sources": [
+      "u30.l6#0:story"
     ]
   },
   {
@@ -27867,6 +29906,15 @@
     ]
   },
   {
+    "key": "d0a2ac4edb602304",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بَعَتّلَك إِتَّأْرِير. وِصْلَك؟",
+    "heTranslit": "בַּעַתְּלַכּ אִתַּאְרִיר. וִצְלַכּ?",
+    "sources": [
+      "u31.l5#6:tile_build"
+    ]
+  },
+  {
     "key": "d0a2dfbd35dc7c9e",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "كَرِيم مَا رَاح عَلَا إِشُّغُول.",
@@ -27991,6 +30039,15 @@
       "deep.u29.d4#12:match_pairs",
       "lexicon:c.iza_biddak",
       "u29.l4#9:match_pairs"
+    ]
+  },
+  {
+    "key": "d1a2e40b4a609537",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَلَّا، بِدِّي أَرَوِّح. بَاي!",
+    "heTranslit": "יַלַּא, בִּדִּי אַרַוֵּח. בַּאי!",
+    "sources": [
+      "u30.l4#17:speak_respond"
     ]
   },
   {
@@ -28230,7 +30287,8 @@
     "heTranslit": "רֻחְת עַלַא אִלְבַּחְר עַשַּׁאן אַסְבַּח.",
     "sources": [
       "u24.l2#4:tile_build",
-      "u24.l4#14:say_he_to_ar"
+      "u24.l4#14:say_he_to_ar",
+      "u30.l4#14:say_he_to_ar"
     ]
   },
   {
@@ -28321,6 +30379,15 @@
     "heTranslit": "אִצֻּבְּח פִי דֻּכַּאן אַבּוּ סַמִיר. כַּרִים אִשְׁתַעַ'ל בִּלֵּיל, וְהֻוֶּה תַּעְבַּאן.",
     "sources": [
       "u19.l6#0:story"
+    ]
+  },
+  {
+    "key": "d4d8cd1ebd2502f7",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِلْيُوم لَازِم أَشْتِغِل.",
+    "heTranslit": "אִלְיוֹם לַאזִם אַשְׁתְעֵ'ל.",
+    "sources": [
+      "u31.l4#16:say_he_to_ar"
     ]
   },
   {
@@ -28440,6 +30507,17 @@
     "heTranslit": "תְפַצַּ'ל. אִסְתַנַּא — פִי לַבַּנֶה כַּמַאן. בִּדַּכּ?",
     "sources": [
       "u10.l5#5:dialogue"
+    ]
+  },
+  {
+    "key": "d5cbf9fdf139e0bd",
+    "voice": "char:karim",
+    "ttsText": "يَعْنِي، إِنْشَالَّه بُكْرَا أَحْسَن.",
+    "heTranslit": "יַעְנִי, אִנְשַאלְלַה בֻּכְּרַא אַחְסַן.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u30.l3#12:dialogue"
     ]
   },
   {
@@ -28566,6 +30644,16 @@
     ]
   },
   {
+    "key": "d63b5a5a35c84177",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِتَّأْرِير بِدُّو وَأْت.",
+    "heTranslit": "אִתַּאְרִיר בִּדּוֹ וַאְת.",
+    "sources": [
+      "u31.l4#2:fill_gap",
+      "u31:grammarTip"
+    ]
+  },
+  {
     "key": "d63b5cbf5a7a04a4",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مَسَا إِلْخِير! فِي طَاوْلِه، لَوْ سَمَحْت؟",
@@ -28612,6 +30700,17 @@
     ]
   },
   {
+    "key": "d69bab6d0f6d35af",
+    "voice": "char:karim",
+    "ttsText": "تَمَام، بِزَبِط إِصَّفْحَه هَلَّا.",
+    "heTranslit": "תַמַאם, בְּזַבֵּט אִצַּפְחַה הַלַּא.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u31.l3#14:dialogue"
+    ]
+  },
+  {
     "key": "d6aa43eb0995a290",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "غُرْفِه",
@@ -28620,6 +30719,15 @@
       "lexicon:w.ghurfe",
       "u14.l1#13:match_pairs",
       "u14.l1#14:translate_select"
+    ]
+  },
+  {
+    "key": "d6b2f6afdef54d06",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَه، إِتَّأْرِير جَاهِز. خَلَّصْت مِبَارِح.",
+    "heTranslit": "אַהּ, אִתַּאְרִיר ג'ַאהֵז. ח'ַלַּצְת מְבַּארֵח.",
+    "sources": [
+      "u31.l2#11:tile_build"
     ]
   },
   {
@@ -28829,6 +30937,15 @@
     ]
   },
   {
+    "key": "d7fe325813023314",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَوَّل صَفْحَه كَانَت بِدّهَا تَعْدِيل، وَبِلْأَاخِر إِتَّأْرِير صَار مُمْتَاز.",
+    "heTranslit": "אַוַּל צַפְחַה כַּאנַת בִּדְּהַא תַעְדִיל, וּבִּלְאַאח'ִר אִתַּאְרִיר צַאר מֻמְתַאז.",
+    "sources": [
+      "u31.l6#2:speak_respond"
+    ]
+  },
+  {
     "key": "d801a47edf06bc22",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "شَاحِن",
@@ -28960,6 +31077,16 @@
     ]
   },
   {
+    "key": "d8cf066667752431",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عَ لِوَأْت",
+    "heTranslit": "עַ לְוַאְת",
+    "sources": [
+      "lexicon:c.3al_waat",
+      "u31.l4#11:match_pairs"
+    ]
+  },
+  {
     "key": "d8d830659e333a6f",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِجَا مِن",
@@ -29070,6 +31197,15 @@
     ]
   },
   {
+    "key": "d96a6381f55a564f",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كُلّنَا هُون",
+    "heTranslit": "כֻּלְּנַא הוֹן",
+    "sources": [
+      "lexicon:c.kullna_hon"
+    ]
+  },
+  {
     "key": "d96b08ae12097178",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مِش رَح أَرُوح",
@@ -29152,6 +31288,15 @@
     "heTranslit": "מַעִכּ",
     "sources": [
       "lexicon:c.ma3ak"
+    ]
+  },
+  {
+    "key": "d9d9e3f62880122f",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "رَنَا كَتْبَت إِتَّأْرِير، وِكَرِيم رَاح عَلَا إِلْبِيت.",
+    "heTranslit": "רַנַא כַּתְבַּת אִתַּאְרִיר, וְכַּרִים רַאח עַלַא אִלְבֵּית.",
+    "sources": [
+      "u31.l6#1:translate_select"
     ]
   },
   {
@@ -29240,6 +31385,25 @@
     "heTranslit": "תַמַאם. וּאַנַא בַּעְרֵף עִבְּרַאנִי. מְנִשְתְע'ֵל סַוַא?",
     "sources": [
       "u12.l5#5:dialogue"
+    ]
+  },
+  {
+    "key": "da79a6487863dbe6",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا حَرَام! شُو صَار؟",
+    "heTranslit": "יַא חַרַאם! שוּ צַאר?",
+    "sources": [
+      "u30.l3#12:dialogue",
+      "u30.l3#7:tip_card"
+    ]
+  },
+  {
+    "key": "daa21229961d36d2",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَه، وِصِلْنِي.",
+    "heTranslit": "אַהּ, וִצִלְנִי.",
+    "sources": [
+      "u31.l5#12:speak_respond"
     ]
   },
   {
@@ -29375,6 +31539,15 @@
     "heTranslit": "מַא כַּאן עִנְדִי שֻׁע'וֹל פִי עַכַּא.",
     "sources": [
       "u22.l2#9:what_would_you_say"
+    ]
+  },
+  {
+    "key": "dbb5cc52dcf8fd3f",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا حَرَام! سَلَامِتِك.",
+    "heTranslit": "יַא חַרַאם! סַלַאמִתִכּ.",
+    "sources": [
+      "u30.l3#8:what_would_you_say"
     ]
   },
   {
@@ -29598,6 +31771,15 @@
     ]
   },
   {
+    "key": "dd4cf0ec42868470",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَلَّه مَعَك",
+    "heTranslit": "אַלְלַה מַעַכּ",
+    "sources": [
+      "lexicon:c.allah_ma3ak"
+    ]
+  },
+  {
     "key": "dd86d35d63ced9bb",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بِدِّي أَجِي",
@@ -29672,6 +31854,17 @@
     "sources": [
       "u18.l2#13:fill_gap",
       "u18.l2#5:tile_build"
+    ]
+  },
+  {
+    "key": "ddf2114a19f99591",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَه، وِصِلْنِي. بِشُوفُو هَلَّا.",
+    "heTranslit": "אַהּ, וִצִלְנִי. בְּשׁוּפוֹ הַלַּא.",
+    "sources": [
+      "u31.l5#10:say_he_to_ar",
+      "u31.l5#12:speak_respond",
+      "u31.l5#5:listen_select"
     ]
   },
   {
@@ -29788,6 +31981,15 @@
     "heTranslit": "מְנִיח, אִלְחַמְדִלְלַה. וּאִנְתִ יַא ג'וּדִי?",
     "sources": [
       "u08.l5#8:tile_build"
+    ]
+  },
+  {
+    "key": "deaf191aab8825fa",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "لَحَدّ يُوم إِلْخَمِيس.",
+    "heTranslit": "לַחַדּ יוֹם אִלְח'ַמִיס.",
+    "sources": [
+      "u31.l4#17:speak_respond"
     ]
   },
   {
@@ -29910,6 +32112,26 @@
     ]
   },
   {
+    "key": "df95905c23ec0583",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "أُكْتِبِي",
+    "heTranslit": "אֻכְּתְבִּי",
+    "sources": [
+      "lexicon:c.iktob"
+    ]
+  },
+  {
+    "key": "dfa0bd0236d51272",
+    "voice": "char:narrator",
+    "ttsText": "يُوم إِسَّبْت، إِسَّاعَه خَمْسِه. سَمِيرَه لِسَّا مَا إِجَت.",
+    "heTranslit": "יוֹם אִסַּבְּת, אִסַּאעַה ח'ַמְסֶה. סַמִירַה לִסַּא מַא אִגַ'ת.",
+    "speaker": "narrator",
+    "gender": "f",
+    "sources": [
+      "u30.l6#0:story"
+    ]
+  },
+  {
     "key": "dfa68bdf69d20129",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِحْكِي شِوَيّ شِوَيّ",
@@ -30015,6 +32237,15 @@
     ]
   },
   {
+    "key": "e0064d5c6b5b7e68",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عَن جَد؟ مَا بَعْرِف.",
+    "heTranslit": "עַן גַ'ד? מַא בַּעְרֵף.",
+    "sources": [
+      "u30.l1#9:what_would_you_say"
+    ]
+  },
+  {
     "key": "e00b1333286c9f0b",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَنَا أَكَلْت",
@@ -30041,6 +32272,15 @@
     "heTranslit": "בַּרְנַאמַג'",
     "sources": [
       "lexicon:w.barnamaj"
+    ]
+  },
+  {
+    "key": "e044bdeb5ce951bf",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "أَلَّه يِعِينِك",
+    "heTranslit": "אַלְלַה יְעִינִכּ",
+    "sources": [
+      "lexicon:c.allah_y3eenak"
     ]
   },
   {
@@ -30080,6 +32320,15 @@
     ]
   },
   {
+    "key": "e0e734902470a667",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَلَّا نِبَلِّش",
+    "heTranslit": "יַלַּא נְבַּלֵּש",
+    "sources": [
+      "lexicon:c.yalla_nballish"
+    ]
+  },
+  {
     "key": "e0f809e28b3c8efd",
     "voice": "ar-LB-RamiNeural",
     "ttsText": "فِي إِسْتِرَاحَه إِسَّاعَه خَمْسِه. بِتْرُوحِي بَعْد إِلْإِسْتِرَاحَه؟",
@@ -30113,6 +32362,17 @@
     "heTranslit": "הַדִיכּ עַמַּתִי, וּהַדוֹל וְלַאדְהַא.",
     "sources": [
       "u07.l8#14:dialogue"
+    ]
+  },
+  {
+    "key": "e11ba49de295bc91",
+    "voice": "char:samira",
+    "ttsText": "بَعْتَزِر، إِلْبَاس مَا إِجَا! صِرْت مِتْأَخَّرَه.",
+    "heTranslit": "בַּעְתַזֵר, אִלְבַּאס מַא אִגַ'א! צִרְת מִתְאַחַּ'רַה.",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u30.l6#0:story"
     ]
   },
   {
@@ -30170,6 +32430,15 @@
     "sources": [
       "lexicon:w.elyom",
       "u11.l2#10:match_pairs"
+    ]
+  },
+  {
+    "key": "e18bc3c3cf18c8ef",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يَا سَلَام! سَلَامِتِك.",
+    "heTranslit": "יַא סַלַאם! סַלַאמִתִכּ.",
+    "sources": [
+      "u30.l3#8:what_would_you_say"
     ]
   },
   {
@@ -30299,6 +32568,15 @@
     "heTranslit": "אִנְתִ בְּתִכְּתְבִּי",
     "sources": [
       "u12.l4#13:fill_gap"
+    ]
+  },
+  {
+    "key": "e284b0802e676476",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَوَّل صَفْحَه بِدّهَا تَعْدِيل.",
+    "heTranslit": "אַוַּל צַפְחַה בִּדְּהַא תַעְדִיל.",
+    "sources": [
+      "u31.l3#9:tile_build"
     ]
   },
   {
@@ -30473,6 +32751,17 @@
     ]
   },
   {
+    "key": "e38af8164ccbbcfb",
+    "voice": "char:majd",
+    "ttsText": "أَلُو! بِدِّي أَحْكِي مَعَك إِشِي.",
+    "heTranslit": "אַלוֹ! בִּדִּי אַחְכִּי מַעַכּ אִשִי.",
+    "speaker": "majd",
+    "gender": "m",
+    "sources": [
+      "u30.l5#10:dialogue"
+    ]
+  },
+  {
     "key": "e3c94e3da0806016",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "تِعَرَّفْت عَلَا",
@@ -30615,6 +32904,15 @@
     "heTranslit": "בִּלְעַבּ כּוֹרַה יוֹם אִסַּבְּת",
     "sources": [
       "u12.l10#5:tile_build"
+    ]
+  },
+  {
+    "key": "e51f2ef8bcb3178d",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِتَّسْلِيم صَار يُوم إِلْخَمِيس، وِإِتَّأْرِير مُمْتَاز.",
+    "heTranslit": "אִתַּסְלִים צַאר יוֹם אִלְח'ַמִיס, וְאִתַּאְרִיר מֻמְתַאז.",
+    "sources": [
+      "u31.l6#2:speak_respond"
     ]
   },
   {
@@ -30851,6 +33149,17 @@
     ]
   },
   {
+    "key": "e686b598c0b62893",
+    "voice": "char:karim",
+    "ttsText": "صَبَاح إِنُّور! أَه، يَلَّا.",
+    "heTranslit": "צַבַּאח אִנּוּר! אַהּ, יַלַּא.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u31.l6#0:story"
+    ]
+  },
+  {
     "key": "e69147ff7c87a5a1",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَرْض",
@@ -30951,7 +33260,8 @@
     "ttsText": "فِكْرَه حِلْوِه!",
     "heTranslit": "פִכְּרַה חִלְוֶה!",
     "sources": [
-      "u28.l5#15:speak_respond"
+      "u28.l5#15:speak_respond",
+      "u30.l2#7:tip_card"
     ]
   },
   {
@@ -30979,6 +33289,15 @@
     "heTranslit": "עַג'ַבִּכּ אִלְאַכֶל?",
     "sources": [
       "u09.l8#14:speak_respond"
+    ]
+  },
+  {
+    "key": "e72b8034e7f3a21c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "رَح نِرُوح عَلَا إِلْبَحْر بُكْرَا. بِدَّك تِيجِي؟",
+    "heTranslit": "רַח נְרוּח עַלַא אִלְבַּחְר בֻּכְּרַא. בִּדַּכּ תִּיגִ'י?",
+    "sources": [
+      "u30.l2#15:speak_respond"
     ]
   },
   {
@@ -31197,6 +33516,15 @@
     ]
   },
   {
+    "key": "e8f52302973cf5e1",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَا بَعْرِف يَا جُودِي.",
+    "heTranslit": "מַא בַּעְרֵף יַא ג'וּדִי.",
+    "sources": [
+      "u30.l2#9:what_would_you_say"
+    ]
+  },
+  {
     "key": "e907a7b5ebf2add7",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مُمْكِن تِسَكِر إِشُّبَاك، لَوْ سَمَحْت؟",
@@ -31213,6 +33541,26 @@
     "heTranslit": "אַהְלֵין! תְפַצַּ'ל. הַאד אִלְמֶנְיוּ.",
     "sources": [
       "u09.l5#9:dialogue"
+    ]
+  },
+  {
+    "key": "e950db42f08f5b5f",
+    "voice": "char:samira",
+    "ttsText": "يَا سَلَام! إِلْبَحْر بِجَنِّن!",
+    "heTranslit": "יַא סַלַאם! אִלְבַּחְר בִּגַ'נִּן!",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u30.l6#0:story"
+    ]
+  },
+  {
+    "key": "e95d7c76fd5da707",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بَسِيطَه",
+    "heTranslit": "בַּסִיטַה",
+    "sources": [
+      "lexicon:c.baseeta"
     ]
   },
   {
@@ -31254,6 +33602,16 @@
     ]
   },
   {
+    "key": "e9cc1be338d29089",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "هَاد صَاحْبِي.",
+    "heTranslit": "הַאד צַאחְבִּי.",
+    "sources": [
+      "u30.l4#4:tip_card",
+      "u30.l4#5:listen_select"
+    ]
+  },
+  {
     "key": "e9e97d6276696813",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَنَا كَتَبْت إِيمِيل",
@@ -31262,7 +33620,8 @@
       "u17.l2#15:speak",
       "u17.l2#3:tip_card",
       "u17.l2#6:tile_build",
-      "u17:grammarTip"
+      "u17:grammarTip",
+      "u31.l3#13:say_he_to_ar"
     ]
   },
   {
@@ -31466,6 +33825,15 @@
     ]
   },
   {
+    "key": "eb35448f3d7dec1e",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "وَلَّه لَازِم تِيجِي!",
+    "heTranslit": "וַלְלַה לַאזִם תִּיגִ'י!",
+    "sources": [
+      "u30.l1#12:translate_select"
+    ]
+  },
+  {
     "key": "eb4284bb2833dd9c",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "جُودِي صَارَت مَبْسُوطَه.",
@@ -31540,6 +33908,15 @@
     ]
   },
   {
+    "key": "ebad229583dd3f2b",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "بِرَافُو عَلِيكِ",
+    "heTranslit": "בְּרַאפוֹ עַלֵיכִּ",
+    "sources": [
+      "lexicon:c.brafo_3aleek"
+    ]
+  },
+  {
     "key": "ebae4778ef319073",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "كَرِيم مَا بِيشْتِغِل إِلْيُوم",
@@ -31555,7 +33932,8 @@
     "heTranslit": "שְבִּעְת, אִלְחַמְדִלְלַה.",
     "sources": [
       "u26.l4#15:say_he_to_ar",
-      "u26.l4#17:speak_respond"
+      "u26.l4#17:speak_respond",
+      "u31.l1#10:what_would_you_say"
     ]
   },
   {
@@ -31751,7 +34129,8 @@
     "heTranslit": "חַ'לַצ",
     "sources": [
       "lexicon:w.khalas",
-      "u10.l5#9:match_pairs"
+      "u10.l5#9:match_pairs",
+      "u30.l1#6:match_pairs"
     ]
   },
   {
@@ -31837,6 +34216,16 @@
     "heTranslit": "יַלַּא! מַע אִסַּלַאמֶה!",
     "sources": [
       "u11.l8#12:dialogue"
+    ]
+  },
+  {
+    "key": "edfe5c942050db44",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عَلَا كِيفِك، مِش مُشْكِلِه.",
+    "heTranslit": "עַלַא כֵּיפִכּ, מִש מֻשְכְּלֶה.",
+    "sources": [
+      "u30.l4#11:tile_build",
+      "u30.l5#13:say_he_to_ar"
     ]
   },
   {
@@ -32216,6 +34605,17 @@
     ]
   },
   {
+    "key": "f09939d755d5cb42",
+    "voice": "char:rana",
+    "ttsText": "صَبَاح إِلْخِير يَا كَرِيم! كُلّنَا هُون؟ يَلَّا نِبَلِّش.",
+    "heTranslit": "צַבַּאח אִלְח'ֵיר יַא כַּרִים! כֻּלְּנַא הוֹן? יַלַּא נְבַּלֵּש.",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u31.l6#0:story"
+    ]
+  },
+  {
     "key": "f09986f6c03c789d",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "تِشَرَّفْنَا يَا سَمِيرَه!",
@@ -32400,6 +34800,15 @@
     "sources": [
       "lexicon:w.nuss",
       "u06.l3#3:tip_card"
+    ]
+  },
+  {
+    "key": "f1acc46713016d54",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "زَبِط",
+    "heTranslit": "זַבֵּט",
+    "sources": [
+      "lexicon:c.zabbit"
     ]
   },
   {
@@ -32624,6 +35033,15 @@
     ]
   },
   {
+    "key": "f3881a2d638d997a",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَوْضُوع",
+    "heTranslit": "מַוְצ'וּע",
+    "sources": [
+      "lexicon:w.mawdoo3"
+    ]
+  },
+  {
     "key": "f389eb9721e21280",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "هُنِّي شَافُو إِسُّوأ",
@@ -32801,7 +35219,8 @@
     "heTranslit": "מֻדִיר / מֻדִירַה",
     "sources": [
       "lexicon:w.mudeer",
-      "u25.l1#9:match_pairs"
+      "u25.l1#9:match_pairs",
+      "u31.l1#5:match_pairs"
     ]
   },
   {
@@ -33206,6 +35625,15 @@
     ]
   },
   {
+    "key": "f87ed1c252175327",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عِنَّا مَشْرُوع جدِيد.",
+    "heTranslit": "עִנַּא מַשְרוּע ג'דִיד.",
+    "sources": [
+      "u31.l1#3:tip_card"
+    ]
+  },
+  {
     "key": "f88c1691a67804b3",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَنَا مِنِيح",
@@ -33356,6 +35784,17 @@
     ]
   },
   {
+    "key": "f93a3cfe387463a2",
+    "voice": "char:majd",
+    "ttsText": "شُو بِدّنَا نَعْمَل؟",
+    "heTranslit": "שוּ בִּדְּנַא נַעְמַל?",
+    "speaker": "majd",
+    "gender": "m",
+    "sources": [
+      "u30.l6#0:story"
+    ]
+  },
+  {
     "key": "f9751a576b1f7466",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "فِنْجَان أَهْوِه حِلْوِه.",
@@ -33473,6 +35912,17 @@
     ]
   },
   {
+    "key": "fa801b3cd696ba20",
+    "voice": "char:rana",
+    "ttsText": "وِصْلَك إِلْإِيمِيل؟ مَوْعِد إِتَّسْلِيم بُكْرَا.",
+    "heTranslit": "וִצְלַכּ אִלְאִימֵיל? מַוְעֵד אִתַּסְלִים בֻּכְּרַא.",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u31.l6#0:story"
+    ]
+  },
+  {
     "key": "fa90d86f6599476d",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "لَاأ، شُكْرَن",
@@ -33488,6 +35938,16 @@
       "u03:checkpoint",
       "u07.l3#11:what_would_you_say",
       "u08.l2#13:say_he_to_ar"
+    ]
+  },
+  {
+    "key": "fab5f17cfd042c30",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "شُو بِدّنَا نَعْمَل؟",
+    "heTranslit": "שוּ בִּדְּנַא נַעְמַל?",
+    "sources": [
+      "lexicon:c.shu_biddna_na3mal",
+      "u30.l3#11:match_pairs"
     ]
   },
   {
@@ -33846,6 +36306,17 @@
     ]
   },
   {
+    "key": "fc9c2f916cc211ce",
+    "voice": "char:karim",
+    "ttsText": "مَرْحَبَا! شُفْتِي إِتَّأْرِير؟",
+    "heTranslit": "מַרְחַבַּא! שֻפְתִי אִתַּאְרִיר?",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u31.l3#14:dialogue"
+    ]
+  },
+  {
     "key": "fca7102cab3ce40b",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "شُو لُونْهَا؟",
@@ -33881,6 +36352,26 @@
       "u04.l2#15:speak_respond",
       "u04.l2#3:tip_card",
       "u04.l4#3:tip_card"
+    ]
+  },
+  {
+    "key": "fce485294bebeb5b",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بِرَافُو عَلِيكِ!",
+    "heTranslit": "בְּרַאפוֹ עַלֵיכִּ!",
+    "sources": [
+      "u30.l3#8:what_would_you_say"
+    ]
+  },
+  {
+    "key": "fce5762f31dcb069",
+    "voice": "char:rana",
+    "ttsText": "تَمَام، لَحَدّ يُوم إِلْخَمِيس. بِتَّوْفِيأ!",
+    "heTranslit": "תַמַאם, לַחַדּ יוֹם אִלְח'ַמִיס. בִּתַּוְפִיא!",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u31.l6#0:story"
     ]
   },
   {
@@ -34011,6 +36502,16 @@
     "sources": [
       "deep.u29.d1#15:speak",
       "u29.l1#13:speak"
+    ]
+  },
+  {
+    "key": "fe0cbc651535200f",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "لَازِم نِسَلِّم إِتَّأْرِير لَحَدّ يُوم إِلْخَمِيس.",
+    "heTranslit": "לַאזִם נְסַלֵּם אִתַּאְרִיר לַחַדּ יוֹם אִלְח'ַמִיס.",
+    "sources": [
+      "u31.l4#14:say_he_to_ar",
+      "u31.l4#6:tip_card"
     ]
   },
   {
@@ -34158,6 +36659,16 @@
     ]
   },
   {
+    "key": "ffb6d79b9775afb9",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَوْعِد إِتَّسْلِيم يُوم إِلْخَمِيس.",
+    "heTranslit": "מַוְעֵד אִתַּסְלִים יוֹם אִלְח'ַמִיס.",
+    "sources": [
+      "u31.l4#17:speak_respond",
+      "u31.l4#7:listen_select"
+    ]
+  },
+  {
     "key": "ffbcdde6e881b549",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "زَمِيل",
@@ -34165,6 +36676,17 @@
     "sources": [
       "lexicon:w.zameel",
       "u25.l1#9:match_pairs"
+    ]
+  },
+  {
+    "key": "ffc5c2c44b5dcbdb",
+    "voice": "char:rana",
+    "ttsText": "بَعَتّلَك إِيمِيل مِبَارِح. وِصْلَك؟",
+    "heTranslit": "בַּעַתְּלַכּ אִימֵיל מְבַּארֵח. וִצְלַכּ?",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u31.l5#11:dialogue"
     ]
   },
   {

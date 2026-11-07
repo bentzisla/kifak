@@ -162,8 +162,10 @@ sections:
     dir: u29-requests-complaints
   - id: u30
     titleHe: ביטויים וסלנג נפוץ
+    dir: u30-expressions-slang
   - id: u31
     titleHe: מקום עבודה מעורב
+    dir: u31-mixed-workplace
   - id: u32
     titleHe: בתי חולים ומרפאות
 - id: 5

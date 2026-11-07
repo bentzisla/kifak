@@ -1,878 +1,1143 @@
 [
- {
-  "ar": "كتبت",
-  "heTranslit": "כַּתְבַת",
-  "send": "كَتْبَت",
-  "note": "she wrote. Plain spelling is read as katabt or katabat. Worked in 2 of 3 lines (eleven_v4, u17, 2026-10-14); in سميرة كتبت رسالة no spelling worked, so that line kept Azure."
- },
- {
-  "ar": "هم",
-  "heTranslit": "הֻמֶּה",
-  "send": "هُمِّهْ",
-  "note": "they. Plain spelling is read as hum; هُمّه gave hammo, هُمّي humi. هُمِّه worked alone; in هم كتبوا nothing worked, so that line kept Azure. In u18 هُمِّه gave humu; هُمِّهْ (sukun on the final ه) worked."
- },
- {
-  "ar": "عمل",
-  "heTranslit": "עִמִל",
-  "send": "عِمِل",
-  "note": "he did; plain spelling read as amel (eleven_v4, u17.l4)"
- },
- {
-  "ar": "طبخ",
-  "heTranslit": "טַבַּח'",
-  "send": "طَبَخْ",
-  "note": "he cooked; plain spelling read as tabkh or tabkhu (u17.l4-l6)"
- },
- {
-  "ar": "عملت",
-  "heTranslit": "עְמִלְת",
-  "send": "عْمِلْت",
-  "note": "you (m) did, in a female voice; read as imilti (u17.l5)"
- },
- {
-  "ar": "غدا",
-  "heTranslit": "ע'ַדַא",
-  "send": "غدى",
-  "note": "lunch; read with MSA tanwin, ghadan (u17.l5)"
- },
- {
-  "ar": "شربت",
-  "heTranslit": "שְׁרִבְּת",
-  "send": "شْرِبْت",
-  "note": "I drank; read as MSA sharibtu (u17.l5)"
- },
- {
-  "ar": "قهوة",
-  "heTranslit": "אַהְוֶה",
-  "send": "أَهْوِهْ",
-  "note": "coffee; read with q as in MSA (u17.l5) In u19 أهوة was read uhwa; أَهْوِه worked (twice). u26 (2026-10-23): أَهْوِه gave ahwe-hu in sentences; أَهْوِهْ (sukun) accepted."
- },
- {
-  "ar": "بدّك",
-  "heTranslit": "בִּדַּכּ",
-  "send": "بِدَّك",
-  "note": "you want; read as baddek (u17.l6) In u23 بِدَّك was read biddek; trying بِدَّكْ. بِدَّكْ also gave biddek (u23); back to بِدَّك, which worked once."
- },
- {
-  "ar": "عربيّ",
-  "heTranslit": "עַרַבִּי",
-  "send": "عَرَبي",
-  "note": "Arabic (language); stress fell on the ع (u18)"
- },
- {
-  "ar": "قلتي",
-  "heTranslit": "אֻלְתִי",
-  "send": "أُلْتي",
-  "note": "you (f) said; read as ilti (u18)"
- },
- {
-  "ar": "قلت",
-  "heTranslit": "אֻלְת",
-  "send": "أُلْت",
-  "note": "I said; read with a g, gult (u18). In Salma's أنا قلت: إنتَ نمت! (u18.l6, 2026-10-23) أُلْت was heard alt; اُلْت was picked."
- },
- {
-  "ar": "قال",
-  "heTranslit": "אָאל",
-  "send": "آل",
-  "note": "he said; read with q (u18). أال was not chosen."
- },
- {
-  "ar": "رحت",
-  "heTranslit": "רֻחְת",
-  "send": "رُحْت",
-  "note": "I went; read as rahat or rehet (u19)"
- },
- {
-  "ar": "هو",
-  "heTranslit": "הֻוֶּה",
-  "send": "هُوِّهْ",
-  "note": "he; read as huwwa (u21). هُوِّه alone and هُوِّهْ in a sentence both worked."
- },
- {
-  "ar": "هي",
-  "heTranslit": "הִיֶּה",
-  "send": "هِيِّهْ",
-  "note": "she; by analogy with هو and هم, not yet heard (u21) Heard in u23: pronunciation right, but a long pause after it."
- },
- {
-  "ar": "جديدة",
-  "heTranslit": "ג'דִידֶה",
-  "send": "جْدِيدِهْ",
-  "note": "new (f); read as gadide (u21); not yet heard جْدِيدِهْ worked in a u21 sentence."
- },
- {
-  "ar": "شاطرة",
-  "heTranslit": "שַאטְרֶה",
-  "send": "شاطْرِهْ",
-  "note": "clever (f); شاطرِه, شاطري, شاطرِة all failed (u21); not yet heard شاطْرِهْ (sukun on ه) worked in u21 sentences."
- },
- {
-  "ar": "ولد",
-  "heTranslit": "וָלַד",
-  "send": "وَلَد",
-  "note": "boy; read as wilid (u21) وَلَد worked (u21)."
- },
- {
-  "ar": "كان",
-  "heTranslit": "כַּאן",
-  "send": "كانْ",
-  "note": "was; read as kana (u22) Worked in 3 lines; كان بيشتغل kept kana in every spelling."
- },
- {
-  "ar": "كنت",
-  "heTranslit": "כֻּנְת",
-  "send": "كُنتْ",
-  "note": "I was; a vowel was added on the t (u22) كُنْت still gave kuntu; كُنتْ (sukun on t) worked (u22)."
- },
- {
-  "ar": "كل",
-  "heTranslit": "כֻּלּ",
-  "send": "كول",
-  "note": "every; read as kill (u22) كُلّ and كُلْ mostly still kill; كول worked in 2 of 3 lines (u22)."
- },
- {
-  "ar": "بروح",
-  "heTranslit": "בְּרוּח",
-  "send": "بْروح",
-  "note": "I go (habitual); read as baruh (u22)"
- },
- {
-  "ar": "كيف",
-  "heTranslit": "כִּיף",
-  "send": "كِيفْ",
-  "note": "how; read as kifa (u22)"
- },
- {
-  "ar": "القدس",
-  "heTranslit": "אִלְאֻדְס",
-  "send": "الأُدْس",
-  "note": "Jerusalem; with --qaf read as il-ads (u22)"
- },
- {
-  "ar": "متأخّر",
-  "heTranslit": "מִתְאַחַּ'ר",
-  "send": "مِتْأَخَّر",
-  "note": "late; read as mit'akher (u22)"
- },
- {
-  "ar": "وقت",
-  "heTranslit": "וַאְת",
-  "send": "وَءْت",
-  "note": "time; with --qaf (وأت) read like English what (u22) وَأْت still sounded like what; وَءْت worked (u22)."
- },
- {
-  "ar": "قرية",
-  "heTranslit": "אַרְיֶה",
-  "send": "أَرْيِهْ",
-  "note": "village; with --imala (أريِهْ) read as arih. أَرْيِهْ worked in a sentence, أَرْيِة alone (u22)."
- },
- {
-  "ar": "أم",
-  "heTranslit": "אֻמּ",
-  "send": "أُمْ",
-  "note": "mother of (in أم سمير); plain gave am/amm/imm, أُمّ gave \"ummu\" in 6 of 8 lines (u23). أُمْ right in both lines Ben heard (u23 leftovers, 2026-10-20)."
- },
- {
-  "ar": "سخونة",
-  "heTranslit": "סֻח'וּנֶה",
-  "send": "سُخونِهْ",
-  "note": "fever; read as skhune (u23)"
- },
- {
-  "ar": "تعمل",
-  "heTranslit": "תִעְמַל",
-  "send": "تِعْمَل",
-  "note": "she / you do; read as ta'mal (u23)"
- },
- {
-  "ar": "قبل",
-  "heTranslit": "אַבְּל",
-  "send": "أَبْل",
-  "note": "before; with --qaf (أبل) read like English apple (u23)"
- },
- {
-  "ar": "توقّف",
-  "heTranslit": "תְוַאְאֵף",
-  "send": "تْوَأَّف",
-  "note": "to stop (a car); read as tuawwaf (u23)"
- },
- {
-  "ar": "مرحبا",
-  "heTranslit": "מַרְחַבַּא",
-  "send": "مرحبى",
-  "note": "hello; read with MSA tanwin, marhaban. مَرْحَبا did not help (u22, Karim's lines, 2026-10-17)."
- },
- {
-  "ar": "بدّكِ",
-  "heTranslit": "בִּדִּכּ",
-  "send": "بِدِّك",
-  "note": "you (f) want, as authored with a final kasra; read as biddaki (u21, 2026-10-17)."
- },
- {
-  "ar": "بدِّك",
-  "heTranslit": "בִּדִּכּ",
-  "send": "بِدِّك",
-  "note": "bidd-ik (f addressee); plain gave \"badek\" (u23.l5, 2026-10-20). بِدِّك accepted; بِدِّكِ gave \"bidiki\"."
- },
- {
-  "ar": "قلبك",
-  "heTranslit": "אַלְבַּכּ",
-  "send": "أَلْبَك",
-  "note": "your (m) heart, in على قلبك; plain gave albek (u25, 2026-10-20). ألبَك also accepted."
- },
- {
-  "ar": "قلبكِ",
-  "heTranslit": "אַלְבִּכּ",
-  "send": "ألبِك",
-  "note": "your (f) heart, authored with a final kasra; read albaki / albiki (u25, 2026-10-20). أَلْبِك also accepted."
- },
- {
-  "ar": "تكرم",
-  "heTranslit": "תִכְרַם",
-  "send": "تِكْرَم",
-  "note": "with pleasure (m); plain gave takram (u25, 2026-10-20)."
- },
- {
-  "ar": "بالتوفيق",
-  "heTranslit": "בִּתַּוְפִיא",
-  "send": "بالتَّوفيءْ",
-  "note": "good luck; with --qaf (بالتوفيأ) an -a was added at the end (u25, 2026-10-20)."
- },
- {
-  "ar": "رجع",
-  "heTranslit": "רִגִ'ע",
-  "send": "رِجِع",
-  "note": "he came back; plain gave rija (u25, 2026-10-20)."
- },
- {
-  "ar": "قصّيت",
-  "heTranslit": "אַצֵּית",
-  "send": "أصّيتْ",
-  "note": "I cut (hair); with --qaf an -u was added, aṣṣētu (u25, 2026-10-20). أَصّيتْ also fine."
- },
- {
-  "ar": "صحّتك",
-  "heTranslit": "צַחְתַכּ",
-  "send": "صَحْتَك",
-  "note": "your (m) health; plain gave ṣaḥatak (u25, 2026-10-20)."
- },
- {
-  "ar": "سلطة",
-  "heTranslit": "סַלַטַת",
-  "send": "سَلَطِةْ",
-  "note": "salad, construct (salad of Umm Samir); plain gave salṭat (u25, 2026-10-20)."
- },
- {
-  "ar": "إيدكِ",
-  "heTranslit": "אִידִכּ",
-  "send": "إيدِيك",
-  "note": "your (f) hand, in تسلم إيدكِ; plain and إيدِك gave idek or idaki (u25, 2026-10-20)."
- },
- {
-  "ar": "صحّتكِ",
-  "heTranslit": "צַחְתִכּ",
-  "send": "صَحْتِكْ",
-  "note": "your (f) health; plain and صَحْتِك gave the m form ṣaḥtak (u25, 2026-10-20)."
- },
- {
-  "ar": "سنة",
-  "heTranslit": "סִנֶה",
-  "send": "سِنِهْ",
-  "note": "year, sine (teacher 2026-10-23). Plain سنة with --imala went out as سنِهْ; سِنِهْ heard and accepted by Ben (u22, 2026-10-23)."
- },
- {
-  "ar": "هنّي",
-  "heTranslit": "הֻנִּי",
-  "send": "هُنِّي",
-  "note": "they, hunni (teacher 2026-10-23). Plain هنّي is read as hini; هُنِّي accepted in 3 lines, هُنّي alone (u17, u18, 2026-10-23). In هنّي شافوا السوق and هو كبير، وهنّي كبار no take worked yet."
- },
- {
-  "ar": "دوشة",
-  "heTranslit": "דּוֹשֶה",
-  "send": "دوشِة",
-  "note": "noise, dōshe. Plain دوشِهْ (--imala) is read as dusha; دوْشِهْ accepted, دَوْشِهْ and دوشِه not chosen (u15.l5, 2026-10-23). u29 (2026-10-23): دوْشِهْ marked bad; دوشِة accepted."
- },
- {
-  "ar": "عنّا",
-  "heTranslit": "עִנַּא",
-  "send": "عِنّا",
-  "note": "at our place; plain gave ʕanna (u26, 2026-10-23)."
- },
- {
-  "ar": "اقعد",
-  "heTranslit": "אֻאְעֹד",
-  "send": "اُؤْعُد",
-  "note": "sit (m); --qaf made the unreadable اأعد (u26, 2026-10-23). أُءْعُد also accepted."
- },
- {
-  "ar": "اقعدي",
-  "heTranslit": "אֻאְעֹדִי",
-  "send": "اُؤْعُدي",
-  "note": "sit (f); --qaf made اأعدي (u26, 2026-10-23)."
- },
- {
-  "ar": "تعذّب",
-  "heTranslit": "תְעַדִּבּ",
-  "send": "تعدّب",
-  "note": "in بلاش تعذّب حالك; ذ was said z, the course says d, so send د (u26, 2026-10-23)."
- },
- {
-  "ar": "تعذّبي",
-  "heTranslit": "תְעַדְּבִי",
-  "send": "تعدّبي",
-  "note": "f form; ذ was said th (u26, 2026-10-23)."
- },
- {
-  "ar": "يهمّك",
-  "heTranslit": "יְהִמַּכּ",
-  "send": "يْهِمَّك",
-  "note": "in ولا يهمّك; plain gave yhummak (u26, 2026-10-23)."
- },
- {
-  "ar": "الطاولة",
-  "heTranslit": "אִטַּאוְלֶה",
-  "send": "الطّاوْلِه",
-  "note": "the table; with --imala (الطاولِهْ) it was marked bad (u26, 2026-10-23)."
- },
- {
-  "ar": "كيفكِ",
-  "heTranslit": "כִּיפִכּ",
-  "send": "كيفِك",
-  "note": "how are you (f), authored with a final kasra; read kifaki (u26, 2026-10-23)."
- },
- {
-  "ar": "إنتَ",
-  "heTranslit": "אִנְתֶה",
-  "send": "إنْتِهْ",
-  "note": "you (m), said inte (Ben 2026-10-23). Plain إنتَ is read inta, إنتِ inti; the final ِهْ is the -e of the imala rule. Ben accepted it in 27 of 28 u01-u25 lines; in Salma's من وين إنتَ؟ it was heard as inti and إنتِه (no sukun) was picked."
- },
- {
-  "ar": "عقبال",
-  "heTranslit": "עֻאְבַּאל",
-  "send": "عُءْبال",
-  "note": "may it be your turn; --qaf (عأبال) was read wrongly in every line (u27, 2026-10-23)."
- },
- {
-  "ar": "الأضحى",
-  "heTranslit": "אִלְאַצְ'חַא",
-  "send": "إلْأَضْحى",
-  "note": "in عيد الأضحى; plain gave ul-adha (u27, 2026-10-23)."
- },
- {
-  "ar": "أجي",
-  "heTranslit": "אַגִ'י",
-  "send": "أَجِي",
-  "note": "I come (subjunctive); plain marked bad (u27, 2026-10-23)."
- },
- {
-  "ar": "يهمِّك",
-  "heTranslit": "יְהִמִּכּ",
-  "send": "يْهِمِّك",
-  "note": "in ولا يهمِّك (f); plain marked bad (u28, 2026-10-23)."
- },
- {
-  "ar": "مقتنع",
-  "heTranslit": "מִאְתִנֵע",
-  "send": "مِءْتِنِع",
-  "note": "convinced (m); --qaf made مأتنع (u28, 2026-10-23)."
- },
- {
-  "ar": "مقتنعة",
-  "heTranslit": "מִאְתִנְעַה",
-  "send": "مِءْتِنْعَة",
-  "note": "convinced (f); --qaf made مأتنعة (u28, 2026-10-23)."
- },
- {
-  "ar": "اتّفقنا",
-  "heTranslit": "אִתַּפַאְנַא",
-  "send": "إتَّفَءْنا",
-  "note": "we agreed; --qaf made اتّفأنا (u28, 2026-10-23)."
- },
- {
-  "ar": "بعتذر",
-  "heTranslit": "בַּעְתַזֵר",
-  "send": "بَعْتَزِر",
-  "note": "I apologise; ذ was said th, the course says z (u29, 2026-10-23)."
- },
- {
-  "ar": "قصدي",
-  "heTranslit": "אַצְדִי",
-  "send": "أَصْدِي",
-  "note": "in مش قصدي; --qaf (أصدي) marked bad (u29, 2026-10-23)."
- },
- {
-  "ar": "آسفة",
-  "heTranslit": "אַסְפֶה",
-  "send": "أَسْفِهْ",
-  "note": "sorry (f); --imala (آسفِهْ) gave aasife (u29, 2026-10-23)."
- },
- {
-  "ar": "معقول",
-  "heTranslit": "מַעְאוּל",
-  "send": "مَعْءُولْ",
-  "note": "in مش معقول; --qaf (معأول) gave maʕʔūʔl (u29, 2026-10-23). مَعْأُول also accepted. Still ma'awwal in u29 (Gemini flagged it, Ben heard it in 3 lines); مَعْءُولْ picked in 3 of 3, مَعْؤُول not (Ben, 2026-11-07)."
- },
- {
-  "ar": "إذا",
-  "heTranslit": "אִזַא",
-  "send": "إِزا",
-  "note": "if; ذ was said th, the course says z (u29, 2026-10-23)."
- },
- {
-  "ar": "صحّتين",
-  "heTranslit": "צַחְתֵין",
-  "send": "صَحْتين",
-  "note": "bon appetit; plain gave ṣaḥatēn (u29, 2026-10-23)."
- },
- {
-  "ar": "ساكنة",
-  "heTranslit": "סַאכְּנֶה",
-  "send": "ساكْنِهْ",
-  "note": "living (f); ساكنِهْ gave saakine (u02 catch-up, Ben 2026-10-24); Ben approved the retake (2026-10-24)."
- },
- {
-  "ar": "تعرّفت",
-  "heTranslit": "תְעַרַּפְת",
-  "send": "تْعَرَّفْتْ",
-  "note": "I met / got to know; Ben marked both u02 catch-up lines (2026-10-24), cause not named: full vowels; Ben approved the retake (2026-10-24)."
- },
- {
-  "ar": "فوق",
-  "heTranslit": "פוֹא",
-  "send": "فوءْ",
-  "note": "above; --qaf gave فوأ, read fuʔa (u05 catch-up, Ben 2026-10-24). Right mid-sentence (Ben approved); sentence-final it failed, so u05.l6 avoids it."
- },
- {
-  "ar": "بوسطة",
-  "heTranslit": "בּוֹסְטַה",
-  "send": "بوسْطَة",
-  "note": "post office; Ben marked the plain take (u05 catch-up, 2026-10-24), cause not named.",
-  "heard": false
- },
- {
-  "ar": "ثلثمية",
-  "heTranslit": "תֻלְתְמִיֶּה",
-  "send": "تُلْتْميِّهْ",
-  "note": "hundreds; ث said th and مِيِّهْ (kasra on م) gave -mih: ت, and the ميِّهْ of the approved u27 هديِّهْ (u06 catch-up, Ben 2026-10-24).",
-  "heard": false
- },
- {
-  "ar": "خمسمية",
-  "heTranslit": "ח'ַמְסְמִיֶּה",
-  "send": "خَمِسْميِّهْ",
-  "note": "hundreds; ث said th and مِيِّهْ (kasra on م) gave -mih: ت, and the ميِّهْ of the approved u27 هديِّهْ (u06 catch-up, Ben 2026-10-24).",
-  "heard": false
- },
- {
-  "ar": "ستّمية",
-  "heTranslit": "סִתְּמִיֶּה",
-  "send": "سِتّْميِّهْ",
-  "note": "hundreds; ث said th and مِيِّهْ (kasra on م) gave -mih: ت, and the ميِّهْ of the approved u27 هديِّهْ (u06 catch-up, Ben 2026-10-24).",
-  "heard": false
- },
- {
-  "ar": "سبعمية",
-  "heTranslit": "סַבַעְמִיֶּה",
-  "send": "سَبَعْمِيِّهْ",
-  "note": "hundreds; ميِهْ (no shadda) gave -mih, the course says -miyye (u06 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "ثمنمية",
-  "heTranslit": "תְמַנְמִיֶּה",
-  "send": "تْمَنْميِّهْ",
-  "note": "hundreds; ث said th and مِيِّهْ (kasra on م) gave -mih: ت, and the ميِّهْ of the approved u27 هديِّهْ (u06 catch-up, Ben 2026-10-24).",
-  "heard": false
- },
- {
-  "ar": "تسعمية",
-  "heTranslit": "תִסְעַמִיֶּה",
-  "send": "تِسَعْمِيِّهْ",
-  "note": "hundreds; ميِهْ (no shadda) gave -mih, the course says -miyye (u06 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "زلمة",
-  "heTranslit": "זַלַמֶה",
-  "send": "زَلَمِهْ",
-  "note": "man; زلمِهْ lost the middle vowel (u07 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "عمّتي",
-  "heTranslit": "עַמַּתִי",
-  "send": "عَمّْتي",
-  "note": "my aunt; Ben 2026-10-24: the retake (ʕammati) is right, so the transliteration became עַמַּתִי."
- },
- {
-  "ar": "كلمة",
-  "heTranslit": "כִּלְמֶה",
-  "send": "كِلْمِهْ",
-  "note": "word; كلمِهْ was misread (u08 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "جملة",
-  "heTranslit": "ג'ֻמְלֶה",
-  "send": "جُمْلِهْ",
-  "note": "sentence; misread, and a line with ___ got no imala (u08 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "أسألِك",
-  "heTranslit": "אַסְאַלִכּ",
-  "send": "أَسْأَلِك",
-  "note": "(that) I ask you (f); misread (u08 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "حامي",
-  "heTranslit": "חַאמִי",
-  "send": "حامِي",
-  "note": "hot; plain was heard as حاني (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "صحن",
-  "heTranslit": "צַחְן",
-  "send": "صَحْن",
-  "note": "plate; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "عجبني",
-  "heTranslit": "עַג'ַבְּנִי",
-  "send": "عَجَبْني",
-  "note": "I liked it; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "عجبك",
-  "heTranslit": "עַג'ַבַּכּ",
-  "send": "عَجَبَك",
-  "note": "you (m) liked it; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "عجبِك",
-  "heTranslit": "עַג'ַבִּכּ",
-  "send": "عَجَبِك",
-  "note": "you (f) liked it; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "كبّاية",
-  "heTranslit": "כֻּבַּאיֶה",
-  "send": "كُبّايِهْ",
-  "note": "glass; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "شوكة",
-  "heTranslit": "שוֹכֶּה",
-  "send": "شوكِهْ",
-  "note": "fork; شُوكِهْ (damma) said shuke; plain شوكِهْ is right (u09 catch-up, Ben 2026-10-24)."
- },
- {
-  "ar": "سكّينة",
-  "heTranslit": "סִכִּינֶה",
-  "send": "سِكّينِهْ",
-  "note": "knife; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "تلت",
-  "heTranslit": "תֻלְת",
-  "send": "تُلْت",
-  "note": "a third; heard talt (u10 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "السوق",
-  "heTranslit": "אִסּוּא",
-  "send": "السّوءْ",
-  "note": "the market; --qaf gave السوأ, read is-suʔa (u10 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "أشتري",
-  "heTranslit": "אַשְתְרִי",
-  "send": "أَشْتْري",
-  "note": "(that) I buy; misread (u10 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "ببلاش",
-  "heTranslit": "בִּבַּלַאש",
-  "send": "بِبَلاشْ",
-  "note": "for free; misread (u10 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "زغير",
-  "heTranslit": "זְע'ִיר",
-  "send": "زْغيرْ",
-  "note": "small (m); heard zghira before كتير (u07 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "تقريبا",
-  "heTranslit": "תַאְרִיבַּן",
-  "send": "تَأْريبَنْ",
-  "note": "about; the final n was not heard (u11 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "بعد",
-  "heTranslit": "בַּעְד",
-  "send": "بَعْدْ",
-  "note": "after; heard baʕda (u11 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "شهر",
-  "heTranslit": "שַהְר",
-  "send": "شَهْرْ",
-  "note": "month; Ben noted it (u11 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "ثلاثة",
-  "heTranslit": "תַלַאתֶה",
-  "send": "تَلاتِهْ",
-  "note": "three; with --tha alone it was said tlaate (u11 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "لعبة",
-  "heTranslit": "לִעְבֶּה",
-  "send": "لِعْبِهْ",
-  "note": "game; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "بركض",
-  "heTranslit": "בַּרְכֻּצ'",
-  "send": "بَرْكُض",
-  "note": "I run; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "بربح",
-  "heTranslit": "בַּרְבַּח",
-  "send": "بَرْبَح",
-  "note": "I win; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "بخسر",
-  "heTranslit": "בַּח'ְסַר",
-  "send": "بَخْسَر",
-  "note": "I lose; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "أحيانا",
-  "heTranslit": "אַחְיַאנַן",
-  "send": "أَحْيانَنْ",
-  "note": "sometimes; final n not heard; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "طالبة",
-  "heTranslit": "טַאלִבֶה",
-  "send": "طالِبِهْ",
-  "note": "student (f); Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
-  "heard": false
- },
- {
-  "ar": "شركة",
-  "heTranslit": "שִׁרְכֶּה",
-  "send": "شِرْكِهْ",
-  "note": "company; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "تلميذة",
-  "heTranslit": "תִלְמִיזֶה",
-  "send": "تِلْميزِهْ",
-  "note": "pupil (f); Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "مبرمج",
-  "heTranslit": "מְבַרְמֶג'",
-  "send": "مْبَرْمِج",
-  "note": "programmer; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "كلّ",
-  "heTranslit": "כֻּלּ",
-  "send": "كُلّ",
-  "note": "every; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake. In u12.l11 كُلّ يوم was heard kulla yōm; كول worked (Ben 2026-10-28)."
- },
- {
-  "ar": "موسيقى",
-  "heTranslit": "מוּסִיאַא",
-  "send": "مُوسِيأا",
-  "note": "music; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "بغنّي",
-  "heTranslit": "בַּע'ַנִּי",
-  "send": "بَغَنّي",
-  "note": "I sing; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
- },
- {
-  "ar": "بصحى",
-  "heTranslit": "בַּצְחַא",
-  "send": "بَصْحَى",
-  "note": "I wake up; بَصْحا before ال gave baṣḥāt; بَصْحَى approved (u12 catch-up, Ben 2026-10-24)."
- },
- {
-  "ar": "وظيفة",
-  "heTranslit": "וַטִ'יפֶה",
-  "send": "وَضيفِهْ",
-  "note": "job / homework; ظ was said z; ض gives the ט' sound Ben approved (u12 catch-up, Ben 2026-10-24)."
- },
- {
-  "ar": "موظّفة",
-  "heTranslit": "מְוַטַּ'פֶה",
-  "send": "مْوَضّْفِهْ",
-  "note": "employee (f); ظ said z, ض approved (u12 catch-up, Ben 2026-10-24)."
- },
- {
-  "ar": "كورة",
-  "heTranslit": "כּוֹרַה",
-  "send": "كَوْرَة",
-  "note": "football; plain said kura; كَوْرَة approved inside a sentence (alone: plain كوره was right) (u12 catch-up, Ben 2026-10-24)."
- },
- {
-  "ar": "بشتغل",
-  "heTranslit": "בַּשְתְע'ֵל",
-  "send": "بَشْتْغِل",
-  "note": "I work; marked in u12 catch-up, بَشْتْغِل approved (Ben 2026-10-24)."
- },
- {
-  "ar": "بشرب",
-  "heTranslit": "בַּשְרַבּ",
-  "send": "بَشْرَب",
-  "note": "I drink; plain heard bišrab (u12.l11, Ben 2026-10-28). Ben approved the retake."
- },
- {
-  "ar": "بنام",
-  "heTranslit": "בַּנַאם",
-  "send": "بَنام",
-  "note": "I sleep; plain heard binām (u12.l11, Ben 2026-10-28). Ben approved the retake."
- },
- {
-  "ar": "سكّر",
-  "heTranslit": "סֻכַּר",
-  "send": "سُكَّر",
-  "note": "sugar; u03 2026-10-31: v4 read sakker. Ben approved the retake."
- },
- {
-  "ar": "بدّها",
-  "heTranslit": "בִּדְּהַא",
-  "send": "بِدّها",
-  "note": "she wants; u03 2026-10-31: read badha. Ben picked this spelling over بِدّْها."
- },
- {
-  "ar": "مي",
-  "heTranslit": "מַיּ",
-  "send": "مَيّ",
-  "note": "water; marked (u03, Ben 2026-10-31). Ben approved the retake."
- },
- {
-  "ar": "رز",
-  "heTranslit": "רֻזּ",
-  "send": "رُزّ",
-  "note": "rice; marked (u00, Ben 2026-10-31). Ben approved the retake."
- },
- {
-  "ar": "طالبة",
-  "heTranslit": "טַאלִבֶּה",
-  "send": "طالِبِهْ",
-  "note": "student (f); marked (u02, Ben 2026-10-31). Ben approved the retake."
- },
- {
-  "ar": "مهندسة",
-  "heTranslit": "מְהַנְדְסֶה",
-  "send": "مْهَنْدْسِهْ",
-  "note": "engineer (f); plain مهندسِهْ wrong, the word is mhandse (u02, Ben 2026-10-31). Ben approved the retake."
- },
- {
-  "ar": "ممرّض",
-  "heTranslit": "מְמַרֵּצ'",
-  "send": "مِمَرِّض",
-  "note": "nurse (m); a pause before the word, in وأنا كمان ممرّض (u02, Ben 2026-11-01). Ben approved the retake."
- },
- {
-  "ar": "فكّة",
-  "heTranslit": "פַכֶּה",
-  "send": "فَكِّه",
-  "note": "change (coins); فكِّهْ gave a pause before the word (u04, Ben 2026-11-01). Ben approved the retake."
- },
- {
-  "ar": "عندَك",
-  "heTranslit": "עִנְדַכּ",
-  "send": "عِنْدَكْ",
-  "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
- },
- {
-  "ar": "عندك",
-  "heTranslit": "עִנְדַכּ",
-  "send": "عِنْدَكْ",
-  "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
- },
- {
-  "ar": "عندِك",
-  "heTranslit": "עִנְדִכּ",
-  "send": "عندِكْ",
-  "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
- },
- {
-  "ar": "عندك",
-  "heTranslit": "עִנְדִכּ",
-  "send": "عندِكْ",
-  "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
- },
- {
-  "ar": "مسا",
-  "heTranslit": "מַסַא",
-  "send": "مَسَاءْ",
-  "note": "evening; plain مسا and the vowelled مَسَا, مْسَا, مَسَاا were stressed MA-sa; مَسَاءْ gave ma-SĀ in 2 of 2 lines (Ben, 2026-11-04, PR 236)"
- },
- {
-  "ar": "المسا",
-  "heTranslit": "אִלְמַסַא",
-  "send": "المَسَاءْ",
-  "note": "the evening; same as مسا: evening; plain مسا and the vowelled مَسَا, مْسَا, مَسَاا were stressed MA-sa; مَسَاءْ gave ma-SĀ in 2 of 2 lines (Ben, 2026-11-04, PR 236)"
- },
- {
-  "ar": "العفو",
-  "heTranslit": "אִלְעַפוּ",
-  "send": "العَفُوءْ",
-  "note": "you are welcome; plain العفو and العَفُو, العْفُو, العَفْو, العَفُوّ, العَفُووْ were stressed on the ع; العَفُوءْ gave il-ʕa-FU in 2 of 2 lines (Ben, 2026-11-05, PR 236)"
- },
- {
-  "ar": "بقدر",
-  "heTranslit": "בַּאְדַר",
-  "send": "بَأْدَرْ",
-  "note": "I can; --qaf (بأدر) and plain were heard bi'ader / biadder (u23). بَأْدَرْ picked in 2 of 3 lines, ما بَءْدَر in the third; بَئْدَرْ not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
- },
- {
-  "ar": "بتقدر",
-  "heTranslit": "בְּתִאְדַר",
-  "send": "بْتِأْدَرْ",
-  "note": "you can; بتأدر was heard bit'adder (u23). بْتِأْدَرْ picked in 2 of 2 lines (one a v4 question); بْتِءْدَر, بتِئْدَرْ and v3 not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
- },
- {
-  "ar": "شرّفتنا",
-  "heTranslit": "שַׁרַּפְתְנַא",
-  "send": "شَرَّفْتْنا",
-  "note": "you honoured us; plain was heard sharrafatna (u26). شَرَّفْتْنا picked in 3 of 3 lines; شرّفْتْنا not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
- },
- {
-  "ar": "الباقية",
-  "heTranslit": "אִלְבַּאאְיֶה",
-  "send": "الباءْيِهْ",
-  "note": "in حياتك الباقية; الباأيِهْ lost its ending (il-baaʔi, u27). الباءْيِهْ picked in 2 of 2 lines; إلْباأْيِهْ not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
- },
- {
-  "ar": "بفكّر",
-  "heTranslit": "בְּפַכֵּר",
-  "send": "بْفَكِّر",
-  "note": "I think; plain was heard bifakker (u28). بْفَكِّر picked; بْفَكّر not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
- },
- {
-  "ar": "تاكلي",
-  "heTranslit": "תַאכְלִי",
-  "send": "تاكْلِي",
-  "note": "you (f) eat, in a question; plain was heard taaklin (u25). تاكْلِي picked; تَاكْلي and v3 not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
- },
- {
-  "ar": "عيد",
-  "heTranslit": "עִיד",
-  "send": "عيدْ",
-  "note": "feast; plain was heard ʕidu (u27, عيد الميلاد and عيد الفطر). عيدْ picked in 2 of 2 lines (with إلْفِطْرْ in one). Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
- },
- {
-  "ar": "شوب",
-  "heTranslit": "שוֹבּ",
-  "send": "شوبْ",
-  "note": "heat; plain was heard shop with a vowel after it (u29). شوبْ picked; شُوبْ not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
- }
+  {
+    "ar": "كتبت",
+    "heTranslit": "כַּתְבַת",
+    "send": "كَتْبَت",
+    "note": "she wrote. Plain spelling is read as katabt or katabat. Worked in 2 of 3 lines (eleven_v4, u17, 2026-10-14); in سميرة كتبت رسالة no spelling worked, so that line kept Azure."
+  },
+  {
+    "ar": "هم",
+    "heTranslit": "הֻמֶּה",
+    "send": "هُمِّهْ",
+    "note": "they. Plain spelling is read as hum; هُمّه gave hammo, هُمّي humi. هُمِّه worked alone; in هم كتبوا nothing worked, so that line kept Azure. In u18 هُمِّه gave humu; هُمِّهْ (sukun on the final ه) worked."
+  },
+  {
+    "ar": "عمل",
+    "heTranslit": "עִמִל",
+    "send": "عِمِل",
+    "note": "he did; plain spelling read as amel (eleven_v4, u17.l4)"
+  },
+  {
+    "ar": "طبخ",
+    "heTranslit": "טַבַּח'",
+    "send": "طَبَخْ",
+    "note": "he cooked; plain spelling read as tabkh or tabkhu (u17.l4-l6)"
+  },
+  {
+    "ar": "عملت",
+    "heTranslit": "עְמִלְת",
+    "send": "عْمِلْت",
+    "note": "you (m) did, in a female voice; read as imilti (u17.l5)"
+  },
+  {
+    "ar": "غدا",
+    "heTranslit": "ע'ַדַא",
+    "send": "غدى",
+    "note": "lunch; read with MSA tanwin, ghadan (u17.l5)"
+  },
+  {
+    "ar": "شربت",
+    "heTranslit": "שְׁרִבְּת",
+    "send": "شْرِبْت",
+    "note": "I drank; read as MSA sharibtu (u17.l5)"
+  },
+  {
+    "ar": "قهوة",
+    "heTranslit": "אַהְוֶה",
+    "send": "أَهْوِهْ",
+    "note": "coffee; read with q as in MSA (u17.l5) In u19 أهوة was read uhwa; أَهْوِه worked (twice). u26 (2026-10-23): أَهْوِه gave ahwe-hu in sentences; أَهْوِهْ (sukun) accepted."
+  },
+  {
+    "ar": "بدّك",
+    "heTranslit": "בִּדַּכּ",
+    "send": "بِدَّك",
+    "note": "you want; read as baddek (u17.l6) In u23 بِدَّك was read biddek; trying بِدَّكْ. بِدَّكْ also gave biddek (u23); back to بِدَّك, which worked once."
+  },
+  {
+    "ar": "عربيّ",
+    "heTranslit": "עַרַבִּי",
+    "send": "عَرَبي",
+    "note": "Arabic (language); stress fell on the ع (u18)"
+  },
+  {
+    "ar": "قلتي",
+    "heTranslit": "אֻלְתִי",
+    "send": "أُلْتي",
+    "note": "you (f) said; read as ilti (u18)"
+  },
+  {
+    "ar": "قلت",
+    "heTranslit": "אֻלְת",
+    "send": "أُلْت",
+    "note": "I said; read with a g, gult (u18). In Salma's أنا قلت: إنتَ نمت! (u18.l6, 2026-10-23) أُلْت was heard alt; اُلْت was picked."
+  },
+  {
+    "ar": "قال",
+    "heTranslit": "אָאל",
+    "send": "آل",
+    "note": "he said; read with q (u18). أال was not chosen."
+  },
+  {
+    "ar": "رحت",
+    "heTranslit": "רֻחְת",
+    "send": "رُحْت",
+    "note": "I went; read as rahat or rehet (u19)"
+  },
+  {
+    "ar": "هو",
+    "heTranslit": "הֻוֶּה",
+    "send": "هُوِّهْ",
+    "note": "he; read as huwwa (u21). هُوِّه alone and هُوِّهْ in a sentence both worked."
+  },
+  {
+    "ar": "هي",
+    "heTranslit": "הִיֶּה",
+    "send": "هِيِّهْ",
+    "note": "she; by analogy with هو and هم, not yet heard (u21) Heard in u23: pronunciation right, but a long pause after it."
+  },
+  {
+    "ar": "جديدة",
+    "heTranslit": "ג'דִידֶה",
+    "send": "جْدِيدِهْ",
+    "note": "new (f); read as gadide (u21); not yet heard جْدِيدِهْ worked in a u21 sentence."
+  },
+  {
+    "ar": "شاطرة",
+    "heTranslit": "שַאטְרֶה",
+    "send": "شاطْرِهْ",
+    "note": "clever (f); شاطرِه, شاطري, شاطرِة all failed (u21); not yet heard شاطْرِهْ (sukun on ه) worked in u21 sentences."
+  },
+  {
+    "ar": "ولد",
+    "heTranslit": "וָלַד",
+    "send": "وَلَد",
+    "note": "boy; read as wilid (u21) وَلَد worked (u21)."
+  },
+  {
+    "ar": "كان",
+    "heTranslit": "כַּאן",
+    "send": "كانْ",
+    "note": "was; read as kana (u22) Worked in 3 lines; كان بيشتغل kept kana in every spelling."
+  },
+  {
+    "ar": "كنت",
+    "heTranslit": "כֻּנְת",
+    "send": "كُنتْ",
+    "note": "I was; a vowel was added on the t (u22) كُنْت still gave kuntu; كُنتْ (sukun on t) worked (u22)."
+  },
+  {
+    "ar": "كل",
+    "heTranslit": "כֻּלּ",
+    "send": "كول",
+    "note": "every; read as kill (u22) كُلّ and كُلْ mostly still kill; كول worked in 2 of 3 lines (u22)."
+  },
+  {
+    "ar": "بروح",
+    "heTranslit": "בְּרוּח",
+    "send": "بْروح",
+    "note": "I go (habitual); read as baruh (u22)"
+  },
+  {
+    "ar": "كيف",
+    "heTranslit": "כִּיף",
+    "send": "كِيفْ",
+    "note": "how; read as kifa (u22)"
+  },
+  {
+    "ar": "القدس",
+    "heTranslit": "אִלְאֻדְס",
+    "send": "الأُدْس",
+    "note": "Jerusalem; with --qaf read as il-ads (u22)"
+  },
+  {
+    "ar": "متأخّر",
+    "heTranslit": "מִתְאַחַּ'ר",
+    "send": "مِتْأَخَّر",
+    "note": "late; read as mit'akher (u22)"
+  },
+  {
+    "ar": "وقت",
+    "heTranslit": "וַאְת",
+    "send": "وَءْت",
+    "note": "time; with --qaf (وأت) read like English what (u22) وَأْت still sounded like what; وَءْت worked (u22)."
+  },
+  {
+    "ar": "قرية",
+    "heTranslit": "אַרְיֶה",
+    "send": "أَرْيِهْ",
+    "note": "village; with --imala (أريِهْ) read as arih. أَرْيِهْ worked in a sentence, أَرْيِة alone (u22)."
+  },
+  {
+    "ar": "أم",
+    "heTranslit": "אֻמּ",
+    "send": "أُمْ",
+    "note": "mother of (in أم سمير); plain gave am/amm/imm, أُمّ gave \"ummu\" in 6 of 8 lines (u23). أُمْ right in both lines Ben heard (u23 leftovers, 2026-10-20)."
+  },
+  {
+    "ar": "سخونة",
+    "heTranslit": "סֻח'וּנֶה",
+    "send": "سُخونِهْ",
+    "note": "fever; read as skhune (u23)"
+  },
+  {
+    "ar": "تعمل",
+    "heTranslit": "תִעְמַל",
+    "send": "تيعمل",
+    "note": "she / you do; read as ta'mal (u23) u33 2026-11-06: every vowelled spelling (تِعْمَل, تِعْمَلْ) was still heard ta3mal; the long-i spelling تيعمل was picked (Ben).",
+    "heard": true
+  },
+  {
+    "ar": "قبل",
+    "heTranslit": "אַבְּל",
+    "send": "أَبْل",
+    "note": "before; with --qaf (أبل) read like English apple (u23)"
+  },
+  {
+    "ar": "توقّف",
+    "heTranslit": "תְוַאְאֵף",
+    "send": "تْوَأَّف",
+    "note": "to stop (a car); read as tuawwaf (u23)"
+  },
+  {
+    "ar": "مرحبا",
+    "heTranslit": "מַרְחַבַּא",
+    "send": "مرحبى",
+    "note": "hello; read with MSA tanwin, marhaban. مَرْحَبا did not help (u22, Karim's lines, 2026-10-17)."
+  },
+  {
+    "ar": "بدّكِ",
+    "heTranslit": "בִּדִּכּ",
+    "send": "بِدِّك",
+    "note": "you (f) want, as authored with a final kasra; read as biddaki (u21, 2026-10-17)."
+  },
+  {
+    "ar": "بدِّك",
+    "heTranslit": "בִּדִּכּ",
+    "send": "بِدِّك",
+    "note": "bidd-ik (f addressee); plain gave \"badek\" (u23.l5, 2026-10-20). بِدِّك accepted; بِدِّكِ gave \"bidiki\"."
+  },
+  {
+    "ar": "قلبك",
+    "heTranslit": "אַלְבַּכּ",
+    "send": "أَلْبَك",
+    "note": "your (m) heart, in على قلبك; plain gave albek (u25, 2026-10-20). ألبَك also accepted."
+  },
+  {
+    "ar": "قلبكِ",
+    "heTranslit": "אַלְבִּכּ",
+    "send": "ألبِك",
+    "note": "your (f) heart, authored with a final kasra; read albaki / albiki (u25, 2026-10-20). أَلْبِك also accepted."
+  },
+  {
+    "ar": "تكرم",
+    "heTranslit": "תִכְרַם",
+    "send": "تِكْرَم",
+    "note": "with pleasure (m); plain gave takram (u25, 2026-10-20)."
+  },
+  {
+    "ar": "بالتوفيق",
+    "heTranslit": "בִּתַּוְפִיא",
+    "send": "بالتَّوفيءْ",
+    "note": "good luck; with --qaf (بالتوفيأ) an -a was added at the end (u25, 2026-10-20)."
+  },
+  {
+    "ar": "رجع",
+    "heTranslit": "רִגִ'ע",
+    "send": "رِجِع",
+    "note": "he came back; plain gave rija (u25, 2026-10-20)."
+  },
+  {
+    "ar": "قصّيت",
+    "heTranslit": "אַצֵּית",
+    "send": "أصّيتْ",
+    "note": "I cut (hair); with --qaf an -u was added, aṣṣētu (u25, 2026-10-20). أَصّيتْ also fine."
+  },
+  {
+    "ar": "صحّتك",
+    "heTranslit": "צַחְתַכּ",
+    "send": "صَحْتَك",
+    "note": "your (m) health; plain gave ṣaḥatak (u25, 2026-10-20)."
+  },
+  {
+    "ar": "سلطة",
+    "heTranslit": "סַלַטַת",
+    "send": "سَلَطِةْ",
+    "note": "salad, construct (salad of Umm Samir); plain gave salṭat (u25, 2026-10-20)."
+  },
+  {
+    "ar": "إيدكِ",
+    "heTranslit": "אִידִכּ",
+    "send": "إيدِيك",
+    "note": "your (f) hand, in تسلم إيدكِ; plain and إيدِك gave idek or idaki (u25, 2026-10-20)."
+  },
+  {
+    "ar": "صحّتكِ",
+    "heTranslit": "צַחְתִכּ",
+    "send": "صَحْتِكْ",
+    "note": "your (f) health; plain and صَحْتِك gave the m form ṣaḥtak (u25, 2026-10-20)."
+  },
+  {
+    "ar": "سنة",
+    "heTranslit": "סִנֶה",
+    "send": "سِنِهْ",
+    "note": "year, sine (teacher 2026-10-23). Plain سنة with --imala went out as سنِهْ; سِنِهْ heard and accepted by Ben (u22, 2026-10-23)."
+  },
+  {
+    "ar": "هنّي",
+    "heTranslit": "הֻנִּי",
+    "send": "هُنِّي",
+    "note": "they, hunni (teacher 2026-10-23). Plain هنّي is read as hini; هُنِّي accepted in 3 lines, هُنّي alone (u17, u18, 2026-10-23). In هنّي شافوا السوق and هو كبير، وهنّي كبار no take worked yet."
+  },
+  {
+    "ar": "دوشة",
+    "heTranslit": "דּוֹשֶה",
+    "send": "دوشِهْ",
+    "note": "noise, dōshe. Plain دوشِهْ (--imala) is read as dusha; دوْشِهْ accepted, دَوْشِهْ and دوشِه not chosen (u15.l5, 2026-10-23). u29 (2026-10-23): دوْشِهْ marked bad; دوشِة accepted. u33 2026-11-06: دوشِة heard dushe; Ben picked دوشِهْ in 2 of 3 lines.",
+    "heard": true
+  },
+  {
+    "ar": "عنّا",
+    "heTranslit": "עִנַּא",
+    "send": "عِنّا",
+    "note": "at our place; plain gave ʕanna (u26, 2026-10-23)."
+  },
+  {
+    "ar": "اقعد",
+    "heTranslit": "אֻאְעֹד",
+    "send": "اُؤْعُد",
+    "note": "sit (m); --qaf made the unreadable اأعد (u26, 2026-10-23). أُءْعُد also accepted."
+  },
+  {
+    "ar": "اقعدي",
+    "heTranslit": "אֻאְעֹדִי",
+    "send": "اُؤْعُدي",
+    "note": "sit (f); --qaf made اأعدي (u26, 2026-10-23)."
+  },
+  {
+    "ar": "تعذّب",
+    "heTranslit": "תְעַדִּבּ",
+    "send": "تعدّب",
+    "note": "in بلاش تعذّب حالك; ذ was said z, the course says d, so send د (u26, 2026-10-23)."
+  },
+  {
+    "ar": "تعذّبي",
+    "heTranslit": "תְעַדְּבִי",
+    "send": "تعدّبي",
+    "note": "f form; ذ was said th (u26, 2026-10-23)."
+  },
+  {
+    "ar": "يهمّك",
+    "heTranslit": "יְהִמַּכּ",
+    "send": "يْهِمَّك",
+    "note": "in ولا يهمّك; plain gave yhummak (u26, 2026-10-23)."
+  },
+  {
+    "ar": "الطاولة",
+    "heTranslit": "אִטַּאוְלֶה",
+    "send": "الطّاوْلِه",
+    "note": "the table; with --imala (الطاولِهْ) it was marked bad (u26, 2026-10-23)."
+  },
+  {
+    "ar": "كيفكِ",
+    "heTranslit": "כִּיפִכּ",
+    "send": "كيفِك",
+    "note": "how are you (f), authored with a final kasra; read kifaki (u26, 2026-10-23)."
+  },
+  {
+    "ar": "إنتَ",
+    "heTranslit": "אִנְתֶה",
+    "send": "إنْتِهْ",
+    "note": "you (m), said inte (Ben 2026-10-23). Plain إنتَ is read inta, إنتِ inti; the final ِهْ is the -e of the imala rule. Ben accepted it in 27 of 28 u01-u25 lines; in Salma's من وين إنتَ؟ it was heard as inti and إنتِه (no sukun) was picked."
+  },
+  {
+    "ar": "عقبال",
+    "heTranslit": "עֻאְבַּאל",
+    "send": "عُءْبال",
+    "note": "may it be your turn; --qaf (عأبال) was read wrongly in every line (u27, 2026-10-23)."
+  },
+  {
+    "ar": "الأضحى",
+    "heTranslit": "אִלְאַצְ'חַא",
+    "send": "إلْأَضْحى",
+    "note": "in عيد الأضحى; plain gave ul-adha (u27, 2026-10-23)."
+  },
+  {
+    "ar": "أجي",
+    "heTranslit": "אַגִ'י",
+    "send": "أَجِي",
+    "note": "I come (subjunctive); plain marked bad (u27, 2026-10-23)."
+  },
+  {
+    "ar": "يهمِّك",
+    "heTranslit": "יְהִמִּכּ",
+    "send": "يْهِمِّك",
+    "note": "in ولا يهمِّك (f); plain marked bad (u28, 2026-10-23)."
+  },
+  {
+    "ar": "مقتنع",
+    "heTranslit": "מִאְתִנֵע",
+    "send": "مِءْتِنِع",
+    "note": "convinced (m); --qaf made مأتنع (u28, 2026-10-23)."
+  },
+  {
+    "ar": "مقتنعة",
+    "heTranslit": "מִאְתִנְעַה",
+    "send": "مِءْتِنْعَة",
+    "note": "convinced (f); --qaf made مأتنعة (u28, 2026-10-23)."
+  },
+  {
+    "ar": "اتّفقنا",
+    "heTranslit": "אִתַּפַאְנַא",
+    "send": "إتَّفَءْنا",
+    "note": "we agreed; --qaf made اتّفأنا (u28, 2026-10-23)."
+  },
+  {
+    "ar": "بعتذر",
+    "heTranslit": "בַּעְתַזֵר",
+    "send": "بَعْتَزِر",
+    "note": "I apologise; ذ was said th, the course says z (u29, 2026-10-23)."
+  },
+  {
+    "ar": "قصدي",
+    "heTranslit": "אַצְדִי",
+    "send": "أَصْدِي",
+    "note": "in مش قصدي; --qaf (أصدي) marked bad (u29, 2026-10-23)."
+  },
+  {
+    "ar": "آسفة",
+    "heTranslit": "אַסְפֶה",
+    "send": "أَسْفِهْ",
+    "note": "sorry (f); --imala (آسفِهْ) gave aasife (u29, 2026-10-23)."
+  },
+  {
+    "ar": "معقول",
+    "heTranslit": "מַעְאוּל",
+    "send": "مَعْءُولْ",
+    "note": "in مش معقول; --qaf (معأول) gave maʕʔūʔl (u29, 2026-10-23). مَعْأُول also accepted. Still ma'awwal in u29 (Gemini flagged it, Ben heard it in 3 lines); مَعْءُولْ picked in 3 of 3, مَعْؤُول not (Ben, 2026-11-07)."
+  },
+  {
+    "ar": "إذا",
+    "heTranslit": "אִזַא",
+    "send": "إِزا",
+    "note": "if; ذ was said th, the course says z (u29, 2026-10-23)."
+  },
+  {
+    "ar": "صحّتين",
+    "heTranslit": "צַחְתֵין",
+    "send": "صَحْتين",
+    "note": "bon appetit; plain gave ṣaḥatēn (u29, 2026-10-23)."
+  },
+  {
+    "ar": "ساكنة",
+    "heTranslit": "סַאכְּנֶה",
+    "send": "ساكْنِهْ",
+    "note": "living (f); ساكنِهْ gave saakine (u02 catch-up, Ben 2026-10-24); Ben approved the retake (2026-10-24)."
+  },
+  {
+    "ar": "تعرّفت",
+    "heTranslit": "תְעַרַּפְת",
+    "send": "تْعَرَّفْتْ",
+    "note": "I met / got to know; Ben marked both u02 catch-up lines (2026-10-24), cause not named: full vowels; Ben approved the retake (2026-10-24)."
+  },
+  {
+    "ar": "فوق",
+    "heTranslit": "פוֹא",
+    "send": "فوءْ",
+    "note": "above; --qaf gave فوأ, read fuʔa (u05 catch-up, Ben 2026-10-24). Right mid-sentence (Ben approved); sentence-final it failed, so u05.l6 avoids it."
+  },
+  {
+    "ar": "بوسطة",
+    "heTranslit": "בּוֹסְטַה",
+    "send": "بوسْطَة",
+    "note": "post office; Ben marked the plain take (u05 catch-up, 2026-10-24), cause not named.",
+    "heard": false
+  },
+  {
+    "ar": "ثلثمية",
+    "heTranslit": "תֻלְתְמִיֶּה",
+    "send": "تُلْتْميِّهْ",
+    "note": "hundreds; ث said th and مِيِّهْ (kasra on م) gave -mih: ت, and the ميِّهْ of the approved u27 هديِّهْ (u06 catch-up, Ben 2026-10-24).",
+    "heard": false
+  },
+  {
+    "ar": "خمسمية",
+    "heTranslit": "ח'ַמְסְמִיֶּה",
+    "send": "خَمِسْميِّهْ",
+    "note": "hundreds; ث said th and مِيِّهْ (kasra on م) gave -mih: ت, and the ميِّهْ of the approved u27 هديِّهْ (u06 catch-up, Ben 2026-10-24).",
+    "heard": false
+  },
+  {
+    "ar": "ستّمية",
+    "heTranslit": "סִתְּמִיֶּה",
+    "send": "سِتّْميِّهْ",
+    "note": "hundreds; ث said th and مِيِّهْ (kasra on م) gave -mih: ت, and the ميِّهْ of the approved u27 هديِّهْ (u06 catch-up, Ben 2026-10-24).",
+    "heard": false
+  },
+  {
+    "ar": "سبعمية",
+    "heTranslit": "סַבַעְמִיֶּה",
+    "send": "سَبَعْمِيِّهْ",
+    "note": "hundreds; ميِهْ (no shadda) gave -mih, the course says -miyye (u06 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "ثمنمية",
+    "heTranslit": "תְמַנְמִיֶּה",
+    "send": "تْمَنْميِّهْ",
+    "note": "hundreds; ث said th and مِيِّهْ (kasra on م) gave -mih: ت, and the ميِّهْ of the approved u27 هديِّهْ (u06 catch-up, Ben 2026-10-24).",
+    "heard": false
+  },
+  {
+    "ar": "تسعمية",
+    "heTranslit": "תִסְעַמִיֶּה",
+    "send": "تِسَعْمِيِّهْ",
+    "note": "hundreds; ميِهْ (no shadda) gave -mih, the course says -miyye (u06 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "زلمة",
+    "heTranslit": "זַלַמֶה",
+    "send": "زَلَمِهْ",
+    "note": "man; زلمِهْ lost the middle vowel (u07 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "عمّتي",
+    "heTranslit": "עַמַּתִי",
+    "send": "عَمّْتي",
+    "note": "my aunt; Ben 2026-10-24: the retake (ʕammati) is right, so the transliteration became עַמַּתִי."
+  },
+  {
+    "ar": "كلمة",
+    "heTranslit": "כִּלְמֶה",
+    "send": "كِلْمِهْ",
+    "note": "word; كلمِهْ was misread (u08 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "جملة",
+    "heTranslit": "ג'ֻמְלֶה",
+    "send": "جُمْلِهْ",
+    "note": "sentence; misread, and a line with ___ got no imala (u08 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "أسألِك",
+    "heTranslit": "אַסְאַלִכּ",
+    "send": "أَسْأَلِك",
+    "note": "(that) I ask you (f); misread (u08 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "حامي",
+    "heTranslit": "חַאמִי",
+    "send": "حامِي",
+    "note": "hot; plain was heard as حاني (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "صحن",
+    "heTranslit": "צַחְן",
+    "send": "صَحْن",
+    "note": "plate; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "عجبني",
+    "heTranslit": "עַג'ַבְּנִי",
+    "send": "عَجَبْني",
+    "note": "I liked it; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "عجبك",
+    "heTranslit": "עַג'ַבַּכּ",
+    "send": "عَجَبَك",
+    "note": "you (m) liked it; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "عجبِك",
+    "heTranslit": "עַג'ַבִּכּ",
+    "send": "عَجَبِك",
+    "note": "you (f) liked it; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "كبّاية",
+    "heTranslit": "כֻּבַּאיֶה",
+    "send": "كُبّايِهْ",
+    "note": "glass; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "شوكة",
+    "heTranslit": "שוֹכֶּה",
+    "send": "شوكِهْ",
+    "note": "fork; شُوكِهْ (damma) said shuke; plain شوكِهْ is right (u09 catch-up, Ben 2026-10-24)."
+  },
+  {
+    "ar": "سكّينة",
+    "heTranslit": "סִכִּינֶה",
+    "send": "سِكّينِهْ",
+    "note": "knife; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "تلت",
+    "heTranslit": "תֻלְת",
+    "send": "تُلْت",
+    "note": "a third; heard talt (u10 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "السوق",
+    "heTranslit": "אִסּוּא",
+    "send": "إسُّوءْ",
+    "note": "the market; --qaf gave السوأ, read is-suʔa (u10 catch-up, Ben 2026-10-24). Ben approved the retake. u05 2026-11-05: Ben picked إسُّوءْ over السّوءْ. u33 2026-11-05: after على, إسُّوءْ left a pause before the word; Ben picked على السّوءْ (per-line text, the row stays)."
+  },
+  {
+    "ar": "أشتري",
+    "heTranslit": "אַשְתְרִי",
+    "send": "أَشْتْري",
+    "note": "(that) I buy; misread (u10 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "ببلاش",
+    "heTranslit": "בִּבַּלַאש",
+    "send": "بِبَلاشْ",
+    "note": "for free; misread (u10 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "زغير",
+    "heTranslit": "זְע'ִיר",
+    "send": "زْغيرْ",
+    "note": "small (m); heard zghira before كتير (u07 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "تقريبا",
+    "heTranslit": "תַאְרִיבַּן",
+    "send": "تَأْريبَنْ",
+    "note": "about; the final n was not heard (u11 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "بعد",
+    "heTranslit": "בַּעְד",
+    "send": "بَعْدْ",
+    "note": "after; heard baʕda (u11 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "شهر",
+    "heTranslit": "שַהְר",
+    "send": "شَهْرْ",
+    "note": "month; Ben noted it (u11 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "ثلاثة",
+    "heTranslit": "תַלַאתֶה",
+    "send": "تَلاتِهْ",
+    "note": "three; with --tha alone it was said tlaate (u11 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "لعبة",
+    "heTranslit": "לִעְבֶּה",
+    "send": "لِعْبِهْ",
+    "note": "game; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "بركض",
+    "heTranslit": "בַּרְכֻּצ'",
+    "send": "بَرْكُض",
+    "note": "I run; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "بربح",
+    "heTranslit": "בַּרְבַּח",
+    "send": "بَرْبَح",
+    "note": "I win; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "بخسر",
+    "heTranslit": "בַּח'ְסַר",
+    "send": "بَخْسَر",
+    "note": "I lose; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "أحيانا",
+    "heTranslit": "אַחְיַאנַן",
+    "send": "أَحْيانَنْ",
+    "note": "sometimes; final n not heard; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "طالبة",
+    "heTranslit": "טַאלִבֶה",
+    "send": "طالِبِهْ",
+    "note": "student (f); Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
+    "heard": false
+  },
+  {
+    "ar": "شركة",
+    "heTranslit": "שִׁרְכֶּה",
+    "send": "شِرْكِهْ",
+    "note": "company; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "تلميذة",
+    "heTranslit": "תִלְמִיזֶה",
+    "send": "تِلْميزِهْ",
+    "note": "pupil (f); Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "مبرمج",
+    "heTranslit": "מְבַרְמֶג'",
+    "send": "مْبَرْمِج",
+    "note": "programmer; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "كلّ",
+    "heTranslit": "כֻּלּ",
+    "send": "كول",
+    "note": "every; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake. In u12.l11 كُلّ يوم was heard kulla yōm; كول worked (Ben 2026-10-28). u33 2026-11-05: كُلّ was heard wrong again in v4; Ben picked كول in both كلّ يوم lines.",
+    "heard": true
+  },
+  {
+    "ar": "موسيقى",
+    "heTranslit": "מוּסִיאַא",
+    "send": "مُوسِيأا",
+    "note": "music; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "بغنّي",
+    "heTranslit": "בַּע'ַנִּי",
+    "send": "بَغَنّي",
+    "note": "I sing; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+  },
+  {
+    "ar": "بصحى",
+    "heTranslit": "בַּצְחַא",
+    "send": "بَصْحَى",
+    "note": "I wake up; بَصْحا before ال gave baṣḥāt; بَصْحَى approved (u12 catch-up, Ben 2026-10-24)."
+  },
+  {
+    "ar": "وظيفة",
+    "heTranslit": "וַטִ'יפֶה",
+    "send": "وَضيفِهْ",
+    "note": "job / homework; ظ was said z; ض gives the ט' sound Ben approved (u12 catch-up, Ben 2026-10-24)."
+  },
+  {
+    "ar": "موظّفة",
+    "heTranslit": "מְוַטַּ'פֶה",
+    "send": "مْوَضّْفِهْ",
+    "note": "employee (f); ظ said z, ض approved (u12 catch-up, Ben 2026-10-24)."
+  },
+  {
+    "ar": "كورة",
+    "heTranslit": "כּוֹרַה",
+    "send": "كَوْرَة",
+    "note": "football; plain said kura; كَوْرَة approved inside a sentence (alone: plain كوره was right) (u12 catch-up, Ben 2026-10-24)."
+  },
+  {
+    "ar": "بشتغل",
+    "heTranslit": "בַּשְתְע'ֵל",
+    "send": "بَشْتْغِل",
+    "note": "I work; marked in u12 catch-up, بَشْتْغِل approved (Ben 2026-10-24)."
+  },
+  {
+    "ar": "بشرب",
+    "heTranslit": "בַּשְרַבּ",
+    "send": "بَشْرَب",
+    "note": "I drink; plain heard bišrab (u12.l11, Ben 2026-10-28). Ben approved the retake."
+  },
+  {
+    "ar": "بنام",
+    "heTranslit": "בַּנַאם",
+    "send": "بَنام",
+    "note": "I sleep; plain heard binām (u12.l11, Ben 2026-10-28). Ben approved the retake."
+  },
+  {
+    "ar": "سكّر",
+    "heTranslit": "סֻכַּר",
+    "send": "سُكَّر",
+    "note": "sugar; u03 2026-10-31: v4 read sakker. Ben approved the retake."
+  },
+  {
+    "ar": "بدّها",
+    "heTranslit": "בִּדְּהַא",
+    "send": "بِدّها",
+    "note": "she wants; u03 2026-10-31: read badha. Ben picked this spelling over بِدّْها."
+  },
+  {
+    "ar": "مي",
+    "heTranslit": "מַיּ",
+    "send": "مَيّ",
+    "note": "water; marked (u03, Ben 2026-10-31). Ben approved the retake."
+  },
+  {
+    "ar": "رز",
+    "heTranslit": "רֻזּ",
+    "send": "رُزّ",
+    "note": "rice; marked (u00, Ben 2026-10-31). Ben approved the retake."
+  },
+  {
+    "ar": "طالبة",
+    "heTranslit": "טַאלִבֶּה",
+    "send": "طالِبِهْ",
+    "note": "student (f); marked (u02, Ben 2026-10-31). Ben approved the retake."
+  },
+  {
+    "ar": "مهندسة",
+    "heTranslit": "מְהַנְדְסֶה",
+    "send": "مْهَنْدْسِهْ",
+    "note": "engineer (f); plain مهندسِهْ wrong, the word is mhandse (u02, Ben 2026-10-31). Ben approved the retake."
+  },
+  {
+    "ar": "ممرّض",
+    "heTranslit": "מְמַרֵּצ'",
+    "send": "مِمَرِّض",
+    "note": "nurse (m); a pause before the word, in وأنا كمان ممرّض (u02, Ben 2026-11-01). Ben approved the retake."
+  },
+  {
+    "ar": "فكّة",
+    "heTranslit": "פַכֶּה",
+    "send": "فَكِّه",
+    "note": "change (coins); فكِّهْ gave a pause before the word (u04, Ben 2026-11-01). Ben approved the retake."
+  },
+  {
+    "ar": "عندَك",
+    "heTranslit": "עִנְדַכּ",
+    "send": "عِنْدَكْ",
+    "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
+  },
+  {
+    "ar": "عندك",
+    "heTranslit": "עִנְדַכּ",
+    "send": "عِنْدَكْ",
+    "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
+  },
+  {
+    "ar": "عندِك",
+    "heTranslit": "עִנְדִכּ",
+    "send": "عندِكْ",
+    "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
+  },
+  {
+    "ar": "عندك",
+    "heTranslit": "עִנְדִכּ",
+    "send": "عندِكْ",
+    "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
+  },
+  {
+    "ar": "مسا",
+    "heTranslit": "מַסַא",
+    "send": "مَسَاءْ",
+    "note": "evening; plain مسا and the vowelled مَسَا, مْسَا, مَسَاا were stressed MA-sa; مَسَاءْ gave ma-SĀ in 2 of 2 lines (Ben, 2026-11-04, PR 236)"
+  },
+  {
+    "ar": "المسا",
+    "heTranslit": "אִלְמַסַא",
+    "send": "المَسَاءْ",
+    "note": "the evening; same as مسا: evening; plain مسا and the vowelled مَسَا, مْسَا, مَسَاا were stressed MA-sa; مَسَاءْ gave ma-SĀ in 2 of 2 lines (Ben, 2026-11-04, PR 236)"
+  },
+  {
+    "ar": "العفو",
+    "heTranslit": "אִלְעַפוּ",
+    "send": "العَفُوءْ",
+    "note": "you are welcome; plain العفو and العَفُو, العْفُو, العَفْو, العَفُوّ, العَفُووْ were stressed on the ع; العَفُوءْ gave il-ʕa-FU in 2 of 2 lines (Ben, 2026-11-05, PR 236)"
+  },
+  {
+    "ar": "بقدر",
+    "heTranslit": "בַּאְדַר",
+    "send": "بَأْدَرْ",
+    "note": "I can; --qaf (بأدر) and plain were heard bi'ader / biadder (u23). بَأْدَرْ picked in 2 of 3 lines, ما بَءْدَر in the third; بَئْدَرْ not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+  },
+  {
+    "ar": "بتقدر",
+    "heTranslit": "בְּתִאְדַר",
+    "send": "بْتِأْدَرْ",
+    "note": "you can; بتأدر was heard bit'adder (u23). بْتِأْدَرْ picked in 2 of 2 lines (one a v4 question); بْتِءْدَر, بتِئْدَرْ and v3 not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+  },
+  {
+    "ar": "شرّفتنا",
+    "heTranslit": "שַׁרַּפְתְנַא",
+    "send": "شَرَّفْتْنا",
+    "note": "you honoured us; plain was heard sharrafatna (u26). شَرَّفْتْنا picked in 3 of 3 lines; شرّفْتْنا not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+  },
+  {
+    "ar": "الباقية",
+    "heTranslit": "אִלְבַּאאְיֶה",
+    "send": "الباءْيِهْ",
+    "note": "in حياتك الباقية; الباأيِهْ lost its ending (il-baaʔi, u27). الباءْيِهْ picked in 2 of 2 lines; إلْباأْيِهْ not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+  },
+  {
+    "ar": "بفكّر",
+    "heTranslit": "בְּפַכֵּר",
+    "send": "بْفَكِّر",
+    "note": "I think; plain was heard bifakker (u28). بْفَكِّر picked; بْفَكّر not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+  },
+  {
+    "ar": "تاكلي",
+    "heTranslit": "תַאכְלִי",
+    "send": "تاكْلِي",
+    "note": "you (f) eat, in a question; plain was heard taaklin (u25). تاكْلِي picked; تَاكْلي and v3 not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+  },
+  {
+    "ar": "عيد",
+    "heTranslit": "עִיד",
+    "send": "عيدْ",
+    "note": "feast; plain was heard ʕidu (u27, عيد الميلاد and عيد الفطر). عيدْ picked in 2 of 2 lines (with إلْفِطْرْ in one). Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+  },
+  {
+    "ar": "شوب",
+    "heTranslit": "שוֹבּ",
+    "send": "شوبْ",
+    "note": "heat; plain was heard shop with a vowel after it (u29). شوبْ picked; شُوبْ not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+  },
+  {
+    "ar": "قريب",
+    "heTranslit": "אַרִיבּ",
+    "send": "أَرِيب",
+    "note": "near; marked (u05, Ben 2026-11-05). Ben approved the retake."
+  },
+  {
+    "ar": "هناك",
+    "heTranslit": "הֻנַאכּ",
+    "send": "هُناك",
+    "note": "there; marked (u05, Ben 2026-11-05). Ben approved the retake."
+  },
+  {
+    "ar": "البنك",
+    "heTranslit": "אִלְבַּנְכּ",
+    "send": "اِلْبَنْك",
+    "note": "the bank; marked (u05, Ben 2026-11-05). Ben approved the retake."
+  },
+  {
+    "ar": "قدّيش",
+    "heTranslit": "אַדֵּיש",
+    "send": "أَدِّيش",
+    "note": "how much; marked (u06, Ben 2026-11-05). Ben approved the v3 retake."
+  },
+  {
+    "ar": "بالسوق",
+    "heTranslit": "בִּסּוּא",
+    "send": "بالسّوءْ",
+    "heard": false,
+    "note": "at the market; --qaf gives بالسوأ, and أ before a final long vowel is read -ʔa (FIXES.md). Guess from على السّوءْ (u33 2026-11-05)."
+  },
+  {
+    "ar": "واقف",
+    "heTranslit": "וַאאֵף",
+    "send": "وَاإِفْ",
+    "heard": true,
+    "note": "standing; --qaf gave واأف, marked (u33, Ben 2026-11-06); Ben picked وَاإِفْ over واءِف and واأِف."
+  },
+  {
+    "ar": "بالقدس",
+    "heTranslit": "בִּלְאֻדְס",
+    "send": "بِلْأُدْسْ",
+    "heard": true,
+    "note": "in Jerusalem; --qaf gave بالأدس, marked (u33, Ben 2026-11-06); Ben picked بِلْأُدْسْ in 2 of 2 lines over بِالْأُدْس and بِلْ إُدْس."
+  },
+  {
+    "ar": "ساكنين",
+    "heTranslit": "סַאכְּנִין",
+    "send": "سَاكْنِينْ",
+    "heard": true,
+    "note": "living (pl.); Ben picked سَاكْنِينْ in 2 of 2 lines (u33, 2026-11-06)."
+  },
+  {
+    "ar": "قاعدين",
+    "heTranslit": "אַאעְדִין",
+    "send": "آعْدين",
+    "heard": true,
+    "note": "sitting (pl.); --qaf gave أاعدين, marked (u33). Ben picked آعْدين in 2 lines and ءاعْدين in 1 (2026-11-06)."
+  },
+  {
+    "ar": "بتعمل",
+    "heTranslit": "בְּתִעְמַל",
+    "send": "بْتِعْمَل",
+    "heard": true,
+    "note": "you do (m.); heard bta3mal in every u33 round-3 spelling; Ben picked بْتِعْمَل (sukun on ب) in 2 lines and بتيعمل in 1 (2026-11-06)."
+  },
+  {
+    "ar": "تعملي",
+    "heTranslit": "תִעְמְלִי",
+    "send": "تِعِمْلي",
+    "heard": true,
+    "note": "you do (f.); heard ta3mli; Ben picked تِعِمْلي (u33, 2026-11-06)."
+  },
+  {
+    "ar": "بتعملي",
+    "heTranslit": "בְּתִעְמְלִי",
+    "send": "بِتِعِمْلي",
+    "heard": true,
+    "note": "you do (f.); heard bta3mli; Ben picked بِتِعِمْلي in 3 lines and بتيعملي in 1 (u33, 2026-11-05/06)."
+  },
+  {
+    "ar": "تصبح",
+    "heTranslit": "תִצְבַּח",
+    "send": "تيصْبَحْ",
+    "heard": true,
+    "note": "heard tuṣbaḥ; تِصْبَحْ and تْصْبَح rejected, Ben picked تيصْبَحْ (u33, 2026-11-06)."
+  },
+  {
+    "ar": "قدّام",
+    "heTranslit": "אֻדַּאם",
+    "send": "أُدّام",
+    "heard": true,
+    "note": "in front of; --qaf gave أدّام, heard addaam; Ben picked أُدّام in 2 lines (u33, 2026-11-06)."
+  },
+  {
+    "ar": "ناس",
+    "heTranslit": "נַאס",
+    "send": "نَاسْ",
+    "heard": true,
+    "note": "people; mid-sentence heard naase; Ben picked نَاسْ in 2 lines (u33, 2026-11-06); ناسْ alone did not help."
+  },
+  {
+    "ar": "دقايق",
+    "heTranslit": "דַאאַיֶא",
+    "send": "دْأايِءْ",
+    "heard": true,
+    "note": "minutes; --qaf gave دأايأ; Ben picked دْأايِءْ in 1 line (u33, 2026-11-06), other spellings rejected."
+  },
+  {
+    "ar": "مشروع",
+    "heTranslit": "מַשְרוּע",
+    "send": "مَشْرُوعْ",
+    "heard": true,
+    "note": "project; plain read with MSA -un (mashroo3un) (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "جديد",
+    "heTranslit": "ג'דִיד",
+    "send": "جْدِيدْ",
+    "heard": true,
+    "note": "new; plain read with MSA -un (jadiidun) (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "موعد",
+    "heTranslit": "מַוְעֵד",
+    "send": "مَوْعِدْ",
+    "heard": true,
+    "note": "appointment / due time; plain read maw3idu (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "التسليم",
+    "heTranslit": "אִתַּסְלִים",
+    "send": "إتّسْلِيمْ",
+    "heard": true,
+    "note": "the handover; picked as مَوْعِدْ إتّسْلِيمْ (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "بعتّلك",
+    "heTranslit": "בַּעַתְּלַכּ",
+    "send": "بَعَتّْلَكْ",
+    "heard": true,
+    "note": "I sent you (m); plain read -lik (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "وصلك",
+    "heTranslit": "וִצְלַכּ",
+    "send": "وِصْلَكْ",
+    "heard": true,
+    "note": "did it reach you (m); plain read wislik (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "بعتّلِك",
+    "heTranslit": "בַּעַתְּלִכּ",
+    "send": "بَعَتّْلِكْ",
+    "heard": true,
+    "note": "I sent you (f) (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "وصلكِ",
+    "heTranslit": "וִצְלִכּ",
+    "send": "وِصْلِكْ",
+    "heard": true,
+    "note": "did it reach you (f); plain read wasalek (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "رأيكِ",
+    "heTranslit": "רַאְיִכּ",
+    "send": "رَأْيِيك",
+    "heard": true,
+    "note": "your opinion (f); read ra'yak until the long-i spelling (as تيعمل) (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "فريق",
+    "heTranslit": "פַרִיא",
+    "send": "فَرِيءْ",
+    "heard": true,
+    "note": "team; --qaf فريأ read fari'a (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "كلّنا",
+    "heTranslit": "כֻּלְּנַא",
+    "send": "كُلْنا",
+    "heard": true,
+    "note": "all of us; picked with هُونْ (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "أروّح",
+    "heTranslit": "אַרַוֵּח",
+    "send": "أَرَوّْحْ",
+    "heard": true,
+    "note": "go home; plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "اكتبي",
+    "heTranslit": "אֻכְּתְבִּי",
+    "send": "اُكْتْبي",
+    "heard": true,
+    "note": "write (f); plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "خلّص",
+    "heTranslit": "ח'ַלֵּץ",
+    "send": "خَلِّصْ",
+    "heard": true,
+    "note": "finish (m); plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "خلّصي",
+    "heTranslit": "ח'ַלְּצִי",
+    "send": "خَلّْصي",
+    "heard": true,
+    "note": "finish (f); plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "جاهزة",
+    "heTranslit": "ג'ַאהְזֶה",
+    "send": "جاهْزِهْ",
+    "heard": true,
+    "note": "ready (f); --imala جاهزِهْ marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "متأخّرين",
+    "heTranslit": "מִתְאַחְּ'רִין",
+    "send": "مِتْأَخّْرِين",
+    "heard": true,
+    "note": "late (pl.); plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "التقرير",
+    "heTranslit": "אִתַּאְרִיר",
+    "send": "إتّأْرير",
+    "heard": true,
+    "note": "the report; --qaf التأرير marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "بدّو",
+    "heTranslit": "בִּדּוֹ",
+    "send": "بِدّو",
+    "heard": true,
+    "note": "he wants / it needs; plain heard baddo (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "وبدّو",
+    "heTranslit": "וּבִּדּוֹ",
+    "send": "وْبِدّو",
+    "heard": true,
+    "note": "and it needs; plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "بشوفو",
+    "heTranslit": "בְּשׁוּפוֹ",
+    "send": "بْشوفُه",
+    "heard": true,
+    "note": "I see him; plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "تصبحي",
+    "heTranslit": "תִצְבְּחִי",
+    "send": "تيصْبَحي",
+    "heard": true,
+    "note": "good night (f); read tuṣbiḥi; long i as in تيصْبَحْ (u31, Ben 2026-11-07; Gemini-screened)"
+  }
 ]
