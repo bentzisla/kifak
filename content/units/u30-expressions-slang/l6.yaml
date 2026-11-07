@@ -1,0 +1,209 @@
+id: u30.l6
+type: story
+titleHe: "צ'אט על הים"
+newItems: []
+reviewItems:
+- c.bi3tazer
+- w.watsab
+- w.elsabt
+- c.rah_nrooh
+- w.ba7r
+- c.ya_reet
+- w.laazem
+- c.laazem_ashtghil
+- c.ya_haram
+- w.tayyeb_ok
+- w.shughol
+- w.ba3d
+- c.baqdar_aji
+- w.khamse
+- w.maashi
+- w.fikra
+- w.helw
+- c.lissa_ma_ija
+- w.ween
+- w.inta
+- c.surt
+- w.mit2akhkher
+- c.mish_mushkile
+- w.3aadi
+- c.kull_ta2kheera
+- w.balaakheer
+- c.ijat
+- c.ya_salaam
+- c.bijannin
+- c.laannu
+- c.naamat
+- c.kaanat
+- w.mareed
+- w.biddha
+- c.raahet
+exercises:
+- kind: story
+  titleHe: צ'אט לפני שבת
+  sceneHe: מג'ד בן ה-17 כותב לסמירה, בת הדודה שלו, בוואטסאפ.
+  lines:
+  - speaker: narrator
+    text:
+      ar: مجد وسميرة على الواتساب.
+      heTranslit: מַגְ'ד וְסַמִירַה עַלַא אִלְוַאתְסַאפּ.
+    phrases:
+    - ar: مجد وسميرة
+      he: מג'ד וסמירה
+    - ar: على الواتساب.
+      he: בוואטסאפ.
+  - speaker: majd
+    text:
+      ar: سميرة! يوم السبت رح نروح على البحر. بدِّك تيجي؟
+      heTranslit: סַמִירַה! יוֹם אִסַּבְּת רַח נְרוּח עַלַא אִלְבַּחְר. בִּדִּכּ תִּיגִ'י?
+    phrases:
+    - ar: سميرة!
+      he: סמירה!
+    - ar: يوم السبت رح نروح على البحر.
+      he: בשבת נלך לים.
+    - ar: بدِّك تيجي؟
+      he: את רוצה לבוא?
+  - speaker: samira
+    text:
+      ar: يا ريت! بس لازم أشتغل يوم السبت.
+      heTranslit: יַא רֵית! בַּס לַאזִם אַשְׁתְעֵ'ל יוֹם אִסַּבְּת.
+    phrases:
+    - ar: يا ريت!
+      he: הלוואי!
+    - ar: بس لازم أشتغل يوم السبت.
+      he: אבל אני צריכה לעבוד בשבת.
+    check:
+      kind: meaning
+      promptHe: מה סמירה עונה?
+      optionsHe:
+      - היא רוצה לבוא, אבל היא צריכה לעבוד
+      - היא לא אוהבת את הים
+      - היא כבר הייתה בים
+      - היא חולה
+      answer: 0
+  - speaker: majd
+    text:
+      ar: يا حرام! طيّب، وبعد الشغل؟
+      heTranslit: יַא חַרַאם! טַיֵּבּ, וּבַּעְד אִשֻּׁע'וֹל?
+    phrases:
+    - ar: يا حرام!
+      he: חבל!
+    - ar: طيّب، وبعد الشغل؟
+      he: טוב, ואחרי העבודה?
+  - speaker: samira
+    text:
+      ar: بعد الشغل بقدر أجي. الساعة خمسة، ماشي؟
+      heTranslit: בַּעְד אִשֻּׁע'וֹל בַּאְדַר אַגִ'י. אִסַּאעַה ח'ַמְסֶה, מַאשִי?
+    phrases:
+    - ar: بعد الشغل بقدر أجي.
+      he: אחרי העבודה אני יכולה לבוא.
+    - ar: الساعة خمسة، ماشي؟
+      he: בחמש, בסדר?
+  - speaker: majd
+    text:
+      ar: ماشي! فكرة حلوة.
+      heTranslit: מַאשִי! פִכְּרַה חִלְוֶה.
+    phrases:
+    - ar: ماشي!
+      he: סגור!
+    - ar: فكرة حلوة.
+      he: רעיון טוב.
+    check:
+      kind: reply
+      distractors:
+      - ar: يا حرام!
+        heTranslit: יַא חַרַאם!
+      - ar: شو بدّنا نعمل؟
+        heTranslit: שוּ בִּדְּנַא נַעְמַל?
+  - speaker: narrator
+    text:
+      ar: يوم السبت، الساعة خمسة. سميرة لسّا ما إجت.
+      heTranslit: יוֹם אִסַּבְּת, אִסַּאעַה ח'ַמְסֶה. סַמִירַה לִסַּא מַא אִגַ'ת.
+    phrases:
+    - ar: يوم السبت، الساعة خمسة.
+      he: בשבת, בחמש.
+    - ar: سميرة لسّا ما إجت.
+      he: סמירה עוד לא הגיעה.
+  - speaker: majd
+    text:
+      ar: وين إنتِ يا سميرة؟
+      heTranslit: וֵין אִנְתִ יַא סַמִירַה?
+    phrases:
+    - ar: وين إنتِ يا سميرة؟
+      he: איפה את, סמירה?
+  - speaker: samira
+    text:
+      ar: بعتذر، الباص ما إجا! صرت متأخّرة.
+      heTranslit: בַּעְתַזֵר, אִלְבַּאס מַא אִגַ'א! צִרְת מִתְאַחַּ'רַה.
+    phrases:
+    - ar: بعتذر،
+      he: סליחה,
+    - ar: الباص ما إجا!
+      he: האוטובוס לא הגיע!
+    - ar: صرت متأخّرة.
+      he: אני מאחרת.
+    check:
+      kind: meaning
+      promptHe: למה סמירה מאחרת?
+      optionsHe:
+      - האוטובוס לא הגיע
+      - היא לא רצתה לבוא
+      - היא הייתה חולה
+      - היא הלכה לשוק
+      answer: 0
+  - speaker: majd
+    text:
+      ar: مش مشكلة، عادي. كل تأخيرة فيها خيرة!
+      heTranslit: מִש מֻשְכְּלֶה, עַאדִי. כֻּלּ תַאְח'ִירַה פִיהַא ח'ֵירַה!
+    phrases:
+    - ar: مش مشكلة، عادي.
+      he: לא נורא, זה בסדר.
+    - ar: كل تأخيرة فيها خيرة!
+      he: כל עיכוב לטובה!
+    check:
+      kind: build
+      distractors:
+      - فضيحة
+      - زهقت
+  - speaker: narrator
+    text:
+      ar: بالآخر سميرة إجت على البحر.
+      heTranslit: בִּלְאַאח'ִר סַמִירַה אִגַ'ת עַלַא אִלְבַּחְר.
+    phrases:
+    - ar: بالآخر سميرة إجت
+      he: בסוף סמירה הגיעה
+    - ar: على البحر.
+      he: לים.
+  - speaker: samira
+    text:
+      ar: يا سلام! البحر بجنّن!
+      heTranslit: יַא סַלַאם! אִלְבַּחְר בִּגַ'נִּן!
+    phrases:
+    - ar: يا سلام!
+      he: וואו!
+    - ar: البحر بجنّن!
+      he: הים מדהים!
+- kind: translate_select
+  promptHe: למה סמירה איחרה לים?
+  options:
+  - ar: لأنّو الباص ما إجا.
+    heTranslit: לַאַנּוּ אִלְבַּאס מַא אִגַ'א.
+  - ar: لأنّو نامت كتير.
+    heTranslit: לַאַנּוּ נַאמַת כְּתִיר.
+  - ar: لأنّو كانت مريضة.
+    heTranslit: לַאַנּוּ כַּאנַת מַרִיצַ'ה.
+  - ar: لأنّو ما بدّها تيجي.
+    heTranslit: לַאַנּוּ מַא בִּדְּהַא תִּיגִ'י.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: شو صار مع سميرة يوم السبت؟
+    heTranslit: שוּ צַאר מַע סַמִירַה יוֹם אִסַּבְּת?
+  promptHe: ספרו בקצרה מה קרה לסמירה ביום שבת.
+  expected:
+  - ar: الباص ما إجا، بس بالآخر راحت على البحر.
+    heTranslit: אִלְבַּאס מַא אִגַ'א, בַּס בִּלְאַאח'ִר רַאחַת עַלַא אִלְבַּחְר.
+  - ar: سميرة كانت متأخّرة.
+    heTranslit: סַמִירַה כַּאנַת מִתְאַחַּ'רַה.
+  - ar: راحت على البحر مع مجد.
+    heTranslit: רַאחַת עַלַא אִלְבַּחְר מַע מַגְ'ד.

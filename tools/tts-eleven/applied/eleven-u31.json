@@ -1,0 +1,1199 @@
+[
+ {
+  "key": "c9d4b3c08eb9aa72",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مشروع",
+  "sent": "مشروع"
+ },
+ {
+  "key": "890458595d27e7d8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تقرير",
+  "sent": "تأرير"
+ },
+ {
+  "key": "f3881a2d638d997a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "موضوع",
+  "sent": "موضوع"
+ },
+ {
+  "key": "e0e734902470a667",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا نبلّش",
+  "sent": "يلّا نبلّش"
+ },
+ {
+  "key": "051be51f2bb42eda",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عنّا اجتماع الصبح.",
+  "sent": "عِنّا اجتماع الصبح."
+ },
+ {
+  "key": "f87ed1c252175327",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عنّا مشروع جديد.",
+  "sent": "عِنّا مشروع جديد."
+ },
+ {
+  "key": "c65244b330814b94",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اجتماع",
+  "sent": "اجتماع"
+ },
+ {
+  "key": "0319555d99728996",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عنّا اجتماع بكرا الصبح.",
+  "sent": "عِنّا اجتماع بكرا الصبح."
+ },
+ {
+  "key": "c0be8b376664f909",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كلّنا هون؟ يلّا نبلّش!",
+  "sent": "كلّنا هون؟ يلّا نبلّش!"
+ },
+ {
+  "key": "c543d22558ff4fc4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو الموضوع اليوم؟",
+  "sent": "شو الموضوع اليوم؟"
+ },
+ {
+  "key": "47750ba4811a6149",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عنّا اجتماع يوم الأحد الصبح.",
+  "sent": "عِنّا اجتماع يوم الأحد الصبح."
+ },
+ {
+  "key": "338379adcdb1dd09",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان عندي اجتماع يوم الأحد.",
+  "sent": "كانْ عندي اجتماع يوم الأحد."
+ },
+ {
+  "key": "708132efae0a26c7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في اجتماع يوم الأحد.",
+  "sent": "ما في اجتماع يوم الأحد."
+ },
+ {
+  "key": "7cf60c186625b4a8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عنّا مشروع جديد في الفريق.",
+  "sent": "عِنّا مَشْرُوعْ جْدِيدْ في الفريأ."
+ },
+ {
+  "key": "914cc9cacab809c1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اكتب",
+  "sent": "اكتب"
+ },
+ {
+  "key": "ce4cd8e7600d64c6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خلّصت",
+  "sent": "خلّصت"
+ },
+ {
+  "key": "8b9c8c6c4e8d3b20",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جاهز",
+  "sent": "جاهز"
+ },
+ {
+  "key": "04f0dfffc2bf95b5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بسرعة",
+  "sent": "بسرعة"
+ },
+ {
+  "key": "99929a10451ef868",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حاضر",
+  "sent": "حاضر"
+ },
+ {
+  "key": "20a6e36b3333b538",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ملفّ",
+  "sent": "ملفّ"
+ },
+ {
+  "key": "0753bc3e57f3a23f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اكتب التقرير، لو سمحت.",
+  "sent": "اكتب التأرير، لو سمحت."
+ },
+ {
+  "key": "3477ef65fb23eae7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خلّصي الشغل، لو سمحتِ.",
+  "sent": "خلّصي الشغل، لو سمحتِ."
+ },
+ {
+  "key": "a93b5693a3ae8282",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا ما خلّصت التقرير.",
+  "sent": "لسّا ما خلّصت التأرير."
+ },
+ {
+  "key": "c39e1ace6fc6b6e7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ابعتيلي الملفّ بسرعة، لو سمحتِ.",
+  "sent": "ابعتيلي الملفّ بسرعة، لو سمحتِ."
+ },
+ {
+  "key": "03502e0886af1b60",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حاضر، هلّق.",
+  "sent": "حاضر، هلّأ."
+ },
+ {
+  "key": "748e90c975b8d257",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا ما خلّصت.",
+  "sent": "لسّا ما خلّصت."
+ },
+ {
+  "key": "d6b2f6afdef54d06",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، التقرير جاهز. خلّصت مبارح.",
+  "sent": "آه، التأرير جاهز. خلّصت مبارح."
+ },
+ {
+  "key": "269105f6cc5f0c73",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اكتب التقرير بسرعة، لو سمحت.",
+  "sent": "اكتب التأرير بسرعة، لو سمحت."
+ },
+ {
+  "key": "46005340311cad3a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خلّصي التقرير، لو سمحتِ.",
+  "sent": "خلّصي التأرير، لو سمحتِ."
+ },
+ {
+  "key": "5cc5cc8855ea88fd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الصبح كان عندي اجتماع.",
+  "sent": "الصبح كانْ عندي اجتماع."
+ },
+ {
+  "key": "36af34338c854eb9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو سمحت، ممكن تبعتلي الملفّ بسرعة؟",
+  "sent": "لو سمحت، ممكن تبعتلي الملفّ بسرعة؟"
+ },
+ {
+  "key": "3ed8da68003ef851",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو سمحتِ، ممكن تبعتيلي الملفّ بسرعة؟",
+  "sent": "لو سمحتِ، ممكن تبعتيلي الملفّ بسرعة؟"
+ },
+ {
+  "key": "131412a5739fe40b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حاضر!",
+  "sent": "حاضر!"
+ },
+ {
+  "key": "bf0536a952397e11",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "من عيوني!",
+  "sent": "من عيوني!"
+ },
+ {
+  "key": "302b14e190d85f84",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ملاحظات",
+  "sent": "ملاحظات"
+ },
+ {
+  "key": "758f6a44513c290c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّها تعديل",
+  "sent": "بِدّها تعديل"
+ },
+ {
+  "key": "6e8341b1c0007e48",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صفحة",
+  "sent": "صفحة"
+ },
+ {
+  "key": "f1acc46713016d54",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زبّط",
+  "sent": "زبّط"
+ },
+ {
+  "key": "7fc41b558ff3b0a9",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زبّطي",
+  "sent": "زبّطي"
+ },
+ {
+  "key": "57a11bf54cb373de",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش زابط",
+  "sent": "مش زابط"
+ },
+ {
+  "key": "2feab66c84179b09",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممتاز! برافو عليك.",
+  "sent": "ممتاز! برافو عليك."
+ },
+ {
+  "key": "1bc7e80d0c602774",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التقرير ممتاز!",
+  "sent": "التأرير ممتاز!"
+ },
+ {
+  "key": "3c152c2c4af433bb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التقرير منيح كتير، بس عندي ملاحظات.",
+  "sent": "التأرير منيح كتير، بس عندي ملاحظات."
+ },
+ {
+  "key": "e284b0802e676476",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أوّل صفحة بدّها تعديل.",
+  "sent": "أوّل صفحة بِدّها تعديل."
+ },
+ {
+  "key": "4e37c2a0c1703c39",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي ملاحظات على التقرير.",
+  "sent": "عندي ملاحظات على التأرير."
+ },
+ {
+  "key": "b8d2070b391d5054",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا! شفت التقرير؟",
+  "sent": "مرحبى! شفت التأرير؟"
+ },
+ {
+  "key": "fc9c2f916cc211ce",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا! شفتي التقرير؟",
+  "sent": "مرحبى! شفتي التأرير؟"
+ },
+ {
+  "key": "1abc7d7451838935",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، شفت التقرير. منيح كتير!",
+  "sent": "آه، شفت التأرير. منيح كتير!"
+ },
+ {
+  "key": "8f9c0380f06f882d",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "يسلمو! بس شو رأيكِ بصراحة؟ في ملاحظات؟",
+  "sent": "يسلمو! بس شو رَأْيِيك بصراحة؟ في ملاحظات؟"
+ },
+ {
+  "key": "0f66b7c434966100",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بصراحة، أوّل صفحة بدّها تعديل.",
+  "sent": "بصراحة، أوّل صفحة بِدّها تعديل."
+ },
+ {
+  "key": "cbbc5a7c31c4597c",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ليش؟ شو مش زابط؟",
+  "sent": "ليش؟ شو مش زابط؟"
+ },
+ {
+  "key": "8d8ccbfaad5749b9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الصفحة طويلة كتير.",
+  "sent": "الصفحة طويلِهْ كتير."
+ },
+ {
+  "key": "1bc7df0d0c601829",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التقرير ممتاز.",
+  "sent": "التأرير ممتاز."
+ },
+ {
+  "key": "5b128aef07079d6a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في ملاحظات.",
+  "sent": "ما في ملاحظات."
+ },
+ {
+  "key": "d69bab6d0f6d35af",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، بزبّط الصفحة هلّق.",
+  "sent": "تمام، بزبّط الصفحة هلّأ."
+ },
+ {
+  "key": "a879229a65cae436",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يعطيك العافية يا كريم!",
+  "sent": "يعطيك العافيِهْ يا كريم!"
+ },
+ {
+  "key": "2e750172c0388b69",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التقرير بدّو وقت · الصفحة بدّها تعديل · المشروع بدّو شغل",
+  "sent": "التأرير بدّو وَءْت · الصفحة بِدّها تعديل · المشروع بدّو شغل"
+ },
+ {
+  "key": "7b2f1b6d60177400",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لحدّ",
+  "sent": "لحدّ"
+ },
+ {
+  "key": "444a887235f52e79",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم نسلّم",
+  "sent": "لازم نسلّم"
+ },
+ {
+  "key": "fe0cbc651535200f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم نسلّم التقرير لحدّ يوم الخميس.",
+  "sent": "لازم نسلّم التأرير لحدّ يوم الخميس."
+ },
+ {
+  "key": "ffb6d79b9775afb9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "موعد التسليم يوم الخميس.",
+  "sent": "موعِدْ إتّسليمْ يومْ إلْخميس."
+ },
+ {
+  "key": "74038ffd4c36a1d4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إحنا متأخّرين شوي. ممكن نأجّل التسليم؟",
+  "sent": "إحنا متأخّرين شوي. ممكن نأجّل التسليم؟"
+ },
+ {
+  "key": "a7e62ae94af5c977",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم نسلّم ع الوقت.",
+  "sent": "لازم نسلّم ع الوأت."
+ },
+ {
+  "key": "d4d8cd1ebd2502f7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم لازم أشتغل.",
+  "sent": "اليوم لازم أشتغل."
+ },
+ {
+  "key": "b564b813e8030962",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إيمتى موعد التسليم؟",
+  "sent": "إيمتى موعد التسليم؟"
+ },
+ {
+  "key": "deaf191aab8825fa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لحدّ يوم الخميس.",
+  "sent": "لحدّ يوم الخميس."
+ },
+ {
+  "key": "ad7d14e2d88586f3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يوم الخميس.",
+  "sent": "يوم الخميس."
+ },
+ {
+  "key": "bd7888ac90fc3650",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعتّلك",
+  "sent": "بعتّلك"
+ },
+ {
+  "key": "c57563f7193b7ba7",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعتّلِك",
+  "sent": "بعتّلِك"
+ },
+ {
+  "key": "92d29211f24e24e6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وصلك؟",
+  "sent": "وصلك؟"
+ },
+ {
+  "key": "a5bb09c67ad17cf0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وصلني",
+  "sent": "وصلني"
+ },
+ {
+  "key": "5d10cfe6861bcef3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وصلك الإيميل؟ آه، وصلني.",
+  "sent": "وصلك الإيميل؟ آه، وصلني."
+ },
+ {
+  "key": "ddf2114a19f99591",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، وصلني. بشوفو هلّق.",
+  "sent": "آه، وصلني. بشوفو هلّأ."
+ },
+ {
+  "key": "6c7a5dcfb2ab23b5",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح الخير! كلّنا هون؟ يلّا نبلّش.",
+  "sent": "صباح الخير! كلّنا هون؟ يلّا نبلّش."
+ },
+ {
+  "key": "416b20e048bd931b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح النور! آه، يلّا.",
+  "sent": "صباح النور! آه، يلّا."
+ },
+ {
+  "key": "ffc5c2c44b5dcbdb",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعتّلك إيميل مبارح. وصلك؟",
+  "sent": "بَعَتّْلَكْ إيميل مبارح. وِصْلَكْ؟"
+ },
+ {
+  "key": "12bbc55e95bf16d8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، وصلني. شكرا.",
+  "sent": "آه، وصلني. شكرا."
+ },
+ {
+  "key": "a48b681e6c74277e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعتّلك إيميل.",
+  "sent": "بعتّلك إيميل."
+ },
+ {
+  "key": "2e363fb2d876d56e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممتاز! برافو عليكِ.",
+  "sent": "ممتاز! برافو عليكِ."
+ },
+ {
+  "key": "1ff35ecd4ca34e9b",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. التقرير جاهز؟ موعد التسليم بكرا.",
+  "sent": "تمام. التأرير جاهز؟ موعد التسليم بكرا."
+ },
+ {
+  "key": "a8be83ddd85c866b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعتذر، إحنا متأخّرين شوي. ممكن نأجّل لحدّ يوم الخميس؟",
+  "sent": "بَعْتَزِر، إحنا متأخّرين شوي. ممكن نأجّل لحدّ يوم الخميس؟"
+ },
+ {
+  "key": "5fd832067829dc8d",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ماشي، لحدّ يوم الخميس. بس لازم نسلّم ع الوقت!",
+  "sent": "ماشي، لحدّ يوم الخميس. بس لازم نسلّم ع الوأت!"
+ },
+ {
+  "key": "626d72960354e48a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكيد! بوعدكِ.",
+  "sent": "أكيد! بوعدِك."
+ },
+ {
+  "key": "1a07587de8555781",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يعطيك العافية!",
+  "sent": "يعطيك العافيِهْ!"
+ },
+ {
+  "key": "7edbd2a87f71e3a8",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يعطيكِ العافية!",
+  "sent": "يعطيكِ العافيِهْ!"
+ },
+ {
+  "key": "daa21229961d36d2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، وصلني.",
+  "sent": "آه، وصلني."
+ },
+ {
+  "key": "0a34f04e4de49151",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يوم الأحد الصبح. كريم عنده اجتماع مع رنا، المديرة.",
+  "sent": "يوم الأحد الصبح. كريم عنده اجتماع مع رنا، المديرة."
+ },
+ {
+  "key": "f09939d755d5cb42",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح الخير يا كريم! كلّنا هون؟ يلّا نبلّش.",
+  "sent": "صباح الخير يا كريم! كلّنا هون؟ يلّا نبلّش."
+ },
+ {
+  "key": "e686b598c0b62893",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح النور! آه، يلّا.",
+  "sent": "صباح النور! آه، يلّا."
+ },
+ {
+  "key": "fa801b3cd696ba20",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وصلك الإيميل؟ موعد التسليم بكرا.",
+  "sent": "وصلك الإيميل؟ موعد التسليم بكرا."
+ },
+ {
+  "key": "0f93f4437ce103c4",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، وصلني. بس التقرير لسّا مش جاهز.",
+  "sent": "آه، وصلني. بس التأرير لسّا مش جاهز."
+ },
+ {
+  "key": "11dfe9a263641f66",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممتاز! برافو عليكِ.",
+  "sent": "ممتاز! برافو عليكِ."
+ },
+ {
+  "key": "64469456fcaed3ad",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ليش؟ شو صار؟",
+  "sent": "ليش؟ شو صار؟"
+ },
+ {
+  "key": "11e7d47d1c1f623b",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أوّل صفحة بدّها تعديل، وأنا لسّا ما خلّصت.",
+  "sent": "أوّل صفحة بِدّها تعديل، وأنا لسّا ما خلّصت."
+ },
+ {
+  "key": "997b760fb424660e",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش مشكلة. بس لازم نسلّم ع الوقت.",
+  "sent": "مش مشكلِهْ. بس لازم نسلّم ع الوأت."
+ },
+ {
+  "key": "fce5762f31dcb069",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، لحدّ يوم الخميس. بالتوفيق!",
+  "sent": "تمام، لحدّ يوم الخميس. بالتَّوفيءْ!"
+ },
+ {
+  "key": "156aa03774bdc71b",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يوم الخميس، كريم خلّص التقرير.",
+  "sent": "يوم الخميس، كريم خلّص التأرير."
+ },
+ {
+  "key": "3a54c92a59677396",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شفت التقرير. ممتاز! برافو عليك يا كريم.",
+  "sent": "شفت التأرير. ممتاز! برافو عليك يا كريم."
+ },
+ {
+  "key": "b6d3697e39390ee2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم خلّص التقرير يوم الخميس، والتقرير ممتاز.",
+  "sent": "كريم خلّص التأرير يوم الخميس، والتأرير ممتاز."
+ },
+ {
+  "key": "6c48b2c31dacae8b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم ما خلّص التقرير، ورنا زعلانة.",
+  "sent": "كريم ما خلّص التأرير، ورنا زعلانِهْ."
+ },
+ {
+  "key": "d9d9e3f62880122f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رنا كتبت التقرير، وكريم راح على البيت.",
+  "sent": "رنا كتبت التأرير، وكريم راح على البيت."
+ },
+ {
+  "key": "67225bfbf5987fe4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو صار مع التقرير؟",
+  "sent": "شو صار مع التأرير؟"
+ },
+ {
+  "key": "e51f2ef8bcb3178d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التسليم صار يوم الخميس، والتقرير ممتاز.",
+  "sent": "التسليم صار يوم الخميس، والتأرير ممتاز."
+ },
+ {
+  "key": "ccde1dbb163ac454",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم خلّص التقرير يوم الخميس.",
+  "sent": "كريم خلّص التأرير يوم الخميس."
+ },
+ {
+  "key": "d7fe325813023314",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أوّل صفحة كانت بدّها تعديل، وبالآخر التقرير صار ممتاز.",
+  "sent": "أوّل صفحة كانت بِدّها تعديل، وبالآخر التأرير صار ممتاز."
+ },
+ {
+  "key": "846cb8eb1d46c437",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الصفحة بدّها تعديل.",
+  "sent": "الصفحة بِدّها تعديل."
+ },
+ {
+  "key": "2f5685e76e956f58",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فريق",
+  "sent": "فَرِيءْ"
+ },
+ {
+  "key": "d96a6381f55a564f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كلّنا هون",
+  "sent": "كُلْنا هُونْ"
+ },
+ {
+  "key": "3eceeb02db807e5f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أروّح بعد الاجتماع.",
+  "sent": "بدّي أَرَوّْحْ بَعْدْ الاجتماع."
+ },
+ {
+  "key": "df95905c23ec0583",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اكتبي",
+  "sent": "اُكْتْبي"
+ },
+ {
+  "key": "69a147912050f091",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خلّص",
+  "sent": "خَلِّصْ"
+ },
+ {
+  "key": "262266a80efaabb3",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خلّصي",
+  "sent": "خَلّْصي"
+ },
+ {
+  "key": "22daba9a3d7c469e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جاهزة",
+  "sent": "جاهْزِهْ"
+ },
+ {
+  "key": "9d62380892024f8b",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "يسلمو! بس شو رأيك بصراحة؟ في ملاحظات؟",
+  "sent": "يسلمو! بس شو رأيك بصراحة؟ في ملاحظات؟"
+ },
+ {
+  "key": "c8125dba48eb6b8d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "موعد التسليم",
+  "sent": "مَوْعِدْ إتّسْلِيمْ"
+ },
+ {
+  "key": "36948dded9825f57",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "متأخّرين",
+  "sent": "مِتْأَخّْرِين"
+ },
+ {
+  "key": "375549ba5bfab69b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن نأجّل ؟",
+  "sent": "مُمْكِن نأجِّل؟"
+ },
+ {
+  "key": "d8cf066667752431",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ع الوقت",
+  "sent": "عَ الوَءْتْ"
+ },
+ {
+  "key": "d63b5a5a35c84177",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التقرير بدّو وقت.",
+  "sent": "إتّأْرير بِدّو وَءْتْ."
+ },
+ {
+  "key": "7d19a06e27f48a65",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وصلكِ؟",
+  "sent": "وِصْلِكْ؟"
+ },
+ {
+  "key": "2c3976cd3299b852",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشوفو",
+  "sent": "بْشوفُه"
+ },
+ {
+  "key": "d0a2ac4edb602304",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "بعتّلك التقرير. وصلك؟",
+  "sent": "بَعَتّْلَكْ التأرير. وِصْلَكْ؟"
+ },
+ {
+  "key": "0291b8aa82cf3278",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "ممكن نأجّل الاجتماع لبكرا؟",
+  "sent": "مُمْكِن نْأَجِّلْ الاجتماع لبكرا؟"
+ },
+ {
+  "key": "5d54b7facdb8154b",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعتّلِك إيميل مبارح. وصلكِ؟",
+  "sent": "بَعَتّْلِكْ إيميل مبارح. وِصْلِكْ؟"
+ },
+ {
+  "key": "21945928e6e5d513",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تصبحي على خير!",
+  "sent": "تيصْبَحي على خيرْ!"
+ },
+ {
+  "key": "c238007e27910928",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "ممكن نأجّل التسليم لحدّ يوم الخميس؟",
+  "sent": "ممكن نأجّل التسليم لحدّ يوم الخميس؟"
+ },
+ {
+  "key": "1a63ce3b9d4938c1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم خلّص التقرير يوم الأحد، وبدّو تعديل.",
+  "sent": "كريم خلّص التأرير يوم الأحد، وْبِدّو تعديل."
+ },
+ {
+  "key": "c6a1b14b25af2c21",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "عنّا اجتماع يوم الخميس المسا.",
+  "sent": "عِنّا اجتماع يوم الخميس المَسَاءْ!"
+ },
+ {
+  "key": "a194523af3299fce",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وصلك الملفّ ولّا لأ؟",
+  "sent": "وِصْلَكْ إلْمِلَفّ ولّا لأ؟"
+ },
+ {
+  "key": "9e1468afd6f6484b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وصلكِ الملفّ ولّا لأ؟",
+  "sent": "وِصْلِكْ إلْمِلَفّ ولّا لأ؟"
+ }
+]

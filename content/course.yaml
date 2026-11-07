@@ -45,6 +45,9 @@ sections:
   - id: r04
     titleHe: צלילים מהגרון
     dir: r04-letters
+  - id: r05
+    titleHe: אותיות כבדות
+    dir: r05-letters
 - id: 1
   titleHe: השיחה הראשונה
   cefr: Pre-A1 → A1
@@ -159,8 +162,10 @@ sections:
     dir: u29-requests-complaints
   - id: u30
     titleHe: ביטויים וסלנג נפוץ
+    dir: u30-expressions-slang
   - id: u31
     titleHe: מקום עבודה מעורב
+    dir: u31-mixed-workplace
   - id: u32
     titleHe: בתי חולים ומרפאות
 - id: 5

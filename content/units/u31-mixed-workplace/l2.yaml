@@ -1,0 +1,140 @@
+id: u31.l2
+type: frame
+titleHe: "הוראות בעבודה"
+newItems:
+- c.iktob
+- c.khallis
+- c.khallast
+- w.jahez
+- w.bisur3a
+- c.hadir
+- w.milaff
+reviewItems:
+- c.ib3atli
+- f.ib3atli_X
+- w.imeel
+- w.taqreer
+- c.law_samaht
+- c.lissa
+- f.lissa_ma_X
+- w.hallaq
+- w.mbareh
+- c.kaan_endi
+- w.ijtimaa3
+- w.shughol
+- f.law_samaht_mumkin_X
+- g.mumkin_verb
+exercises:
+- kind: intro_card
+  item: c.iktob
+- kind: intro_card
+  item: c.khallis
+- kind: tip_card
+  titleHe: "הוראות בעבודה: לגבר ולאישה"
+  bodyHe: |-
+    בעבודה נותנים הרבה הוראות קצרות.
+    לגבר אומרים {ar:اكتب} ו{ar:خلّص}, ולאישה מוסיפים {b:-י}: {ar:اكتبي}, {ar:خلّصي}.
+    - {ar:اكتب التقرير} = כתוב את הדוח
+    - {ar:خلّصي الشغل} = סיימי את העבודה
+    עם {ar:لو سمحت} זה נשמע מנומס.
+  examples:
+  - ar: اكتب التقرير، لو سمحت.
+    heTranslit: אֻכְּתֹבּ אִתַּאְרִיר, לַו סַמַחְתּ.
+  - ar: خلّصي الشغل، لو سمحتِ.
+    heTranslit: ח'ַלְּצִי אִשֻּׁע'וֹל, לַו סַמַחְתִּי.
+- kind: intro_card
+  item: c.khallast
+- kind: intro_card
+  item: w.jahez
+- kind: fill_gap
+  sentence:
+    ar: لسّا ما خلّصت التقرير.
+    heTranslit: לִסַּא מַא ח'ַלַּצְת אִתַּאְרִיר.
+  gapIndex: 2
+  options:
+  - أكلت
+  - خلّصت
+  - نمت
+  answer: 1
+  meaningHe: עוד לא סיימתי את הדוח.
+  explainHe: '{ar:خلّصت} פירושו "סיימתי", ועם {ar:لسّا ما} זה "עוד לא סיימתי".'
+- kind: intro_card
+  item: w.bisur3a
+- kind: intro_card
+  item: c.hadir
+- kind: intro_card
+  item: w.milaff
+- kind: listen_select
+  prompt:
+    ar: ابعتيلي الملفّ بسرعة، لو سمحتِ.
+    heTranslit: אִבְּעַתִילִי אִלְמִלַפּ בְּסֻרְעַה, לַו סַמַחְתִּי.
+  options:
+  - שלחי לי את הקובץ מהר, בבקשה.
+  - כתבי את הקובץ מהר, בבקשה.
+  - שלחי לי את הדוח מחר, בבקשה.
+  - הקובץ מוכן, תודה.
+  answer: 0
+- kind: what_would_you_say
+  situationHe: רנא, המנהלת שלך, מבקשת {שתשלח|שתשלחי} לה את הקובץ. {אתה מסכים|את מסכימה}. מה {תענה|תעני}?
+  options:
+  - ar: حاضر، هلّق.
+    heTranslit: חַאצֵ'ר, הַלַּא.
+  - ar: لسّا ما خلّصت.
+    heTranslit: לִסַּא מַא ח'ַלַּצְת.
+  - ar: نعيما!
+    heTranslit: נַעִימַן!
+  - ar: مع السلامة!
+    heTranslit: מַע אִסַּלַאמֶה!
+  answer: 0
+  explainHe: '{ar:حاضر} היא הדרך הקצרה והמנומסת להסכים לבקשה בעבודה: "בסדר, מיד".'
+- kind: tile_build
+  promptHe: כן, הדוח מוכן. סיימתי אתמול.
+  answer:
+    ar: آه، التقرير جاهز. خلّصت مبارح.
+    heTranslit: אַהּ, אִתַּאְרִיר ג'ַאהֵז. ח'ַלַּצְת מְבַּארֵח.
+  distractors:
+  - بكرا
+  - قهوة
+  - ولّا
+- kind: tile_build
+  promptHe: כתוב את הדוח מהר, בבקשה (מדברים עם כרים)
+  answer:
+    ar: اكتب التقرير بسرعة، لو سمحت.
+    heTranslit: אֻכְּתֹבּ אִתַּאְרִיר בְּסֻרְעַה, לַו סַמַחְתּ.
+  distractors:
+  - مبارح
+  - جاهز
+  - ولّا
+- kind: type_ar
+  promptHe: סיימתי
+  answers:
+  - خلّصت
+- kind: say_he_to_ar
+  promptHe: סיימי את הדוח, בבקשה (מדברים עם עמיתה לעבודה)
+  target:
+    ar: خلّصي التقرير، لو سمحتِ.
+    heTranslit: ח'ַלְּצִי אִתַּאְרִיר, לַו סַמַחְתִּי.
+- kind: say_he_to_ar
+  promptHe: בבוקר הייתה לי ישיבה
+  target:
+    ar: الصبح كان عندي اجتماع.
+    heTranslit: אִצֻּבְּח כַּאן עִנְדִי אִגְ'תִמַאע.
+- kind: speak_respond
+  questionAudio:
+    ar: لو سمحت، ممكن تبعتلي الملفّ بسرعة؟ / لو سمحتِ، ممكن تبعتيلي الملفّ بسرعة؟
+    heTranslit: לַו סַמַחְתּ, מֻמְכִּן תִבְּעַתְלִי אִלְמִלַפּ בְּסֻרְעַה? / לַו סַמַחְתִּי, מֻמְכִּן תִבְּעַתִילִי אִלְמִלַפּ בְּסֻרְעַה?
+    byGender:
+      m:
+        ar: لو سمحت، ممكن تبعتلي الملفّ بسرعة؟
+        heTranslit: לַו סַמַחְתּ, מֻמְכִּן תִבְּעַתְלִי אִלְמִלַפּ בְּסֻרְעַה?
+      f:
+        ar: لو سمحتِ، ممكن تبعتيلي الملفّ بسرعة؟
+        heTranslit: לַו סַמַחְתִּי, מֻמְכִּן תִבְּעַתִילִי אִלְמִלַפּ בְּסֻרְעַה?
+  expected:
+  - ar: حاضر، هلّق.
+    heTranslit: חַאצֵ'ר, הַלַּא.
+  - ar: حاضر!
+    heTranslit: חַאצֵ'ר!
+  - ar: من عيوني!
+    heTranslit: מִן עְיוּנִי!
+  promptHe: "מבקשים ממך לשלוח את הקובץ מהר. {הסכם|הסכימי} בקול: בסדר, עכשיו."

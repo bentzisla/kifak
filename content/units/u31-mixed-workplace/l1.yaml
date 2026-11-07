@@ -1,0 +1,146 @@
+id: u31.l1
+type: intro
+titleHe: "יש לנו ישיבה"
+newItems:
+- w.mashroo3
+- w.fareeq
+- w.taqreer
+- w.mawdoo3
+- c.kullna_hon
+- c.yalla_nballish
+reviewItems:
+- w.ijtimaa3
+- w.3inna
+- f.endi_ijtimaa3_X
+- c.biddi_arawweh
+- w.zameel
+- w.mudeer
+- w.shughol
+- w.jdeed
+- w.elhad
+- w.issobh
+- w.bukra
+- c.yalla
+exercises:
+- kind: intro_card
+  item: w.mashroo3
+- kind: intro_card
+  item: w.fareeq
+- kind: intro_card
+  item: w.taqreer
+- kind: tip_card
+  titleHe: "{ar:عنّا اجتماع}: יש לנו ישיבה"
+  bodyHe: |-
+    כבר למדנו {ar:عنّا} ("אצלנו, יש לנו") ו{ar:اجتماع} ("ישיבה").
+    ביחד: {ar:عنّا اجتماع} = יש לנו ישיבה.
+    - {ar:عنّا مشروع جديد} = יש לנו פרויקט חדש
+    - {ar:عنّا تقرير بكرا} = יש לנו דוח מחר
+  examples:
+  - ar: عنّا اجتماع الصبح.
+    heTranslit: עִנַּא אִגְ'תִמַאע אִצֻּבְּח.
+  - ar: عنّا مشروع جديد.
+    heTranslit: עִנַּא מַשְרוּע ג'דִיד.
+- kind: listen_select
+  prompt: w.fareeq
+  options:
+  - צוות
+  - פרויקט
+  - דוח
+  - משרד
+  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مشروع
+      heTranslit: מַשְרוּע
+    he: פרויקט
+  - ar:
+      ar: فريق
+      heTranslit: פַרִיא
+    he: צוות
+  - ar:
+      ar: تقرير
+      heTranslit: תַאְרִיר
+    he: דוח
+  - ar:
+      ar: اجتماع
+      heTranslit: אִגְ'תִמַאע
+    he: ישיבה
+  - ar:
+      ar: مدير
+      heTranslit: מֻדִיר
+    he: מנהל
+- kind: intro_card
+  item: w.mawdoo3
+- kind: intro_card
+  item: c.kullna_hon
+- kind: intro_card
+  item: c.yalla_nballish
+- kind: tip_card
+  titleHe: "ישיבה, מייל, דדליין: עברית בתוך ערבית"
+  bodyHe: |-
+    במקום עבודה מעורב תשמעו הרבה עברית בתוך משפט ערבי.
+    למשל {b:עִנַּא ישיבה}, {b:אִבְּעַתְלִי מייל} או {b:פִי דדליין בֻּכְּרַא}.
+    זה טבעי לגמרי, וכדאי לזהות את זה.
+    אבל כשאתם מדברים, נסו את המילה הערבית: {ar:اجتماع}, {ar:إيميل}, {ar:تقرير}.
+  examples:
+  - ar: عنّا اجتماع بكرا الصبح.
+    heTranslit: עִנַּא אִגְ'תִמַאע בֻּכְּרַא אִצֻּבְּח.
+- kind: what_would_you_say
+  situationHe: "{אתה מנהל|את מנהלת} את הישיבה, וכל הצוות כבר בחדר. מה {תגיד|תגידי} כדי להתחיל?"
+  options:
+  - ar: كلّنا هون؟ يلّا نبلّش!
+    heTranslit: כֻּלְּנַא הוֹן? יַלַּא נְבַּלֵּש!
+  - ar: مع السلامة!
+    heTranslit: מַע אִסַּלַאמֶה!
+  - ar: شبعت، الحمد لله.
+    heTranslit: שְבִּעְת, אִלְחַמְדִלְלַה.
+  - ar: نعيما!
+    heTranslit: נַעִימַן!
+  answer: 0
+  explainHe: 'כך פותחים ישיבה: {ar:كلّنا هون؟} ("כולם כאן?") ו-{ar:يلّا نبلّش} ("יאללה, נתחיל").'
+- kind: read_select
+  prompt:
+    ar: شو الموضوع اليوم؟
+    heTranslit: שוּ אִלְמַוְצ'וּע אִלְיוֹם?
+  options:
+  - מה הנושא היום?
+  - מי כאן היום?
+  - איפה הישיבה היום?
+  - מה עשית היום?
+  answer: 0
+- kind: translate_select
+  promptHe: יש לנו ישיבה ביום ראשון בבוקר.
+  options:
+  - ar: عنّا اجتماع يوم الأحد الصبح.
+    heTranslit: עִנַּא אִגְ'תִמַאע יוֹם אִלְאַחַד אִצֻּבְּח.
+  - ar: كان عندي اجتماع يوم الأحد.
+    heTranslit: כַּאן עִנְדִי אִגְ'תִמַאע יוֹם אִלְאַחַד.
+  - ar: ما في اجتماع يوم الأحد.
+    heTranslit: מַא פִי אִגְ'תִמַאע יוֹם אִלְאַחַד.
+  - ar: عنّا اجتماع يوم الخميس المسا.
+    heTranslit: עִנַּא אִגְ'תִמַאע יוֹם אִלְח'ַמִיס אִלְמַסַא.
+  answer: 0
+- kind: tile_build
+  promptHe: יש לנו פרויקט חדש בצוות.
+  answer:
+    ar: عنّا مشروع جديد في الفريق.
+    heTranslit: עִנַּא מַשְרוּע ג'דִיד פִי אִלְפַרִיא.
+  distractors:
+  - مبارح
+  - ولّا
+  - شاي
+- kind: listen_type
+  audio: w.taqreer
+  answers:
+  - تقرير
+- kind: say_he_to_ar
+  promptHe: אני רוצה ללכת הביתה אחרי הישיבה
+  target:
+    ar: بدّي أروّح بعد الاجتماع.
+    heTranslit: בִּדִּי אַרַוֵּח בַּעְד אִלְאִגְ'תִמַאע.
+- kind: speak
+  target:
+    ar: كلّنا هون؟ يلّا نبلّش!
+    heTranslit: כֻּלְּנַא הוֹן? יַלַּא נְבַּלֵּש!
+  promptHe: "אמרו בקול בפתיחת הישיבה: כולם כאן? יאללה, נתחיל!"

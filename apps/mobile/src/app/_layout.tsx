@@ -6,6 +6,7 @@ import { AppState, I18nManager, Platform } from 'react-native';
 
 import { appVersion, contentDownloadsEnabled, deviceTimeZone, onConnectionChange, onNetworkBack, setReportTransport, setReviewStepsEnabled, setSectionRefreshEnabled, setSyncTransport, useAppStore } from '@/data';
 import { accountAvailable, reportTransport, syncTransport, useAccountStore } from '@/features/account';
+import { LaunchSplash } from '@/features/boot/LaunchSplash';
 import { InitError } from '@/features/boot/InitError';
 import { useNudgeFetching } from '@/features/friends/useNudges';
 import { installErrorHandlers } from '@/features/errors/install';
@@ -197,9 +198,12 @@ export default function RootLayout() {
   const fontsOk = fontsLoaded || !!fontError;
   const appReady = ready && fontsOk;
   const showInitError = !ready && fontsOk && (initError !== undefined || retrying);
+  // On a phone the native splash stays until the launch overlay is drawn over it (LaunchSplash hides it); the web has none.
+  const [launching, setLaunching] = useState(Platform.OS !== 'web');
+  const launchDone = useCallback(() => setLaunching(false), []);
   useEffect(() => {
-    if (appReady || showInitError) SplashScreen.hideAsync().catch(() => {});
-  }, [appReady, showInitError]);
+    if (showInitError || (appReady && !launching)) SplashScreen.hideAsync().catch(() => {});
+  }, [appReady, showInitError, launching]);
 
   if (showInitError) {
     return (
@@ -224,6 +228,7 @@ export default function RootLayout() {
           />
         </Stack>
       </ReportHost>
+      {launching && <LaunchSplash onDone={launchDone} />}
     </ThemeProvider>
   );
 }
