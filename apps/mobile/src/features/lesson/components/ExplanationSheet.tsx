@@ -3,7 +3,7 @@ import { useEffect, useMemo } from 'react';
 import { BackHandler, Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button, SheetGrabber, elevation, space, surfaceShadow, useTheme } from '@/ui';
+import { Button, SheetGrabber, SheetRise, elevation, space, surfaceShadow, useTheme } from '@/ui';
 
 import { ExerciseView } from '../exercises';
 import type { LastExplanation } from '../explanation';
@@ -50,7 +50,7 @@ export function ExplanationSheet({ explanation, gender, showTranslit, lessonId, 
     <Modal visible transparent animationType="fade" statusBarTranslucent onRequestClose={onClose}>
       <View style={[styles.scrim, { backgroundColor: c.scrim }]}>
         <Pressable style={StyleSheet.absoluteFill} accessibilityLabel="סגירה" onPress={onClose} />
-        <View
+        <SheetRise
           testID="explanation-sheet"
           accessibilityViewIsModal
           style={[
@@ -75,7 +75,7 @@ export function ExplanationSheet({ explanation, gender, showTranslit, lessonId, 
             </GlossProvider>
           </ScrollView>
           <Button title="המשך" fullWidth testID="explanation-close" onPress={onClose} />
-        </View>
+        </SheetRise>
       </View>
     </Modal>
   );

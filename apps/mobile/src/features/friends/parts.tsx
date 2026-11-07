@@ -7,7 +7,7 @@ import { useEffect, type ReactNode } from 'react';
 import { BackHandler, Modal, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppText, ArchFrame, Button, SheetGrabber, fonts, light, mk, useTheme } from '@/ui';
+import { AppText, ArchFrame, Button, SheetGrabber, SheetRise, fonts, light, mk, useTheme } from '@/ui';
 
 import { AccountIcon } from '../account/AccountIcon';
 import { ToastHost } from './toast';
@@ -179,6 +179,8 @@ export function Overlay({
     return () => sub.remove();
   }, [visible, dismissable, onClose]);
 
+  // A bottom sheet rises from below (the mockup's `.acc`); a centred dialog only fades with its scrim.
+  const Sheet = placement === 'bottom' ? SheetRise : View;
   const body = scroll ? (
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: theme.space.s4 }}>
       {children}
@@ -198,7 +200,7 @@ export function Overlay({
           style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0 }}
           onPress={dismissable ? onClose : undefined}
         />
-        <View
+        <Sheet
           testID={testID}
           accessibilityViewIsModal
           style={
@@ -219,7 +221,7 @@ export function Overlay({
         >
           {placement === 'bottom' ? <SheetGrabber /> : null}
           {body}
-        </View>
+        </Sheet>
         {/* The screen's own host is hidden behind the modal, so a toast shown while a sheet is open needs one here. */}
         <ToastHost bottom={insets.bottom + theme.space.s5} />
       </View>

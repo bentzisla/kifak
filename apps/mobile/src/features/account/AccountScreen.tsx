@@ -5,7 +5,7 @@ import { AccessibilityInfo, Linking, Platform, Pressable, View } from 'react-nat
 
 import { useAppStore } from '@/data';
 import { reportError } from '@/features/errors/report';
-import { AppText, Button, Card, Icon, Screen, SheetGrabber, Star8, fonts, mk, useTheme } from '@/ui';
+import { AppText, Button, Card, Icon, Screen, SheetGrabber, SheetRise, Star8, fonts, mk, useTheme } from '@/ui';
 import { textAlignStart } from '@/features/lesson/components/layout';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { personInitialSource, personName } from '@/features/friends/display';
@@ -332,7 +332,7 @@ function FirstLessonSheet({ onLeave, children }: { onLeave: () => void; children
   return (
     <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: c.scrim }} testID="account-signed-out">
       <Pressable accessibilityRole="button" accessibilityLabel={copy.firstLesson.skip} importantForAccessibility="no" accessibilityElementsHidden style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0 }} onPress={onLeave} />
-      <View
+      <SheetRise
         accessibilityViewIsModal
         style={{ backgroundColor: c.surfaceRaised, borderTopLeftRadius: mk(30), borderTopRightRadius: mk(30), paddingHorizontal: mk(16), paddingTop: mk(12), paddingBottom: mk(16) + insets.bottom, gap: mk(10), width: '100%', maxWidth: 560, alignSelf: 'center' }}
       >
@@ -345,7 +345,7 @@ function FirstLessonSheet({ onLeave, children }: { onLeave: () => void; children
         <Pressable testID="account-skip" accessibilityRole="button" onPress={onLeave} hitSlop={8} style={{ minHeight: 44, justifyContent: 'center' }}>
           <AppText style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13), lineHeight: mk(18), color: c.textSecondary, textAlign: 'center' }}>{copy.firstLesson.skip}</AppText>
         </Pressable>
-      </View>
+      </SheetRise>
     </View>
   );
 }
