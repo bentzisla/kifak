@@ -1,0 +1,155 @@
+[
+ {
+  "key": "e1782405799a8429",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "اليوم",
+  "sent": "إلْيوم"
+ },
+ {
+  "key": "68cc5ca72304a8ad",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الخميس",
+  "sent": "إلْخَمِيس"
+ },
+ {
+  "key": "707e07eb06b4f0d8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الجمعة",
+  "sent": "إلْجُمْعَة"
+ },
+ {
+  "key": "7a17149665af8c6a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "السبت",
+  "sent": "إسَّبْتْ"
+ },
+ {
+  "key": "cff099af58db1c3a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الصبح",
+  "sent": "إصُّبْحْ"
+ },
+ {
+  "key": "9d989f59a94a3020",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ستّة",
+  "sent": "سِتِّهْ"
+ },
+ {
+  "key": "19d3f90f4a30c541",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بطّيخ",
+  "sent": "بَطِّيخ"
+ },
+ {
+  "key": "5a4c8c2df0b0edeb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "رمّان",
+  "sent": "رُمّان"
+ },
+ {
+  "key": "093945533f361d0a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "على",
+  "sent": "عَلى"
+ },
+ {
+  "key": "3d413ba45dfb57ac",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "٧",
+  "sent": "سَبْعَة"
+ },
+ {
+  "key": "fa38418b8717ec68",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "٤",
+  "sent": "أَرْبَعَة"
+ },
+ {
+  "key": "1b19c38aaf5fb908",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "٨",
+  "sent": "تْمانِهْ"
+ },
+ {
+  "key": "5b8f1fb78a5da7c6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "١٠",
+  "sent": "عَشْرَة"
+ },
+ {
+  "key": "f8bb2a9402ffccb8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "٢",
+  "sent": "إتْنين"
+ },
+ {
+  "key": "18b9431bceb4b64c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "٩",
+  "sent": "تِسْعَة"
+ },
+ {
+  "key": "88f4644a7bbaa2a6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "٢٠",
+  "sent": "عِشْرين"
+ },
+ {
+  "key": "ecded1834c754b18",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "على الخطّ",
+  "sent": "عَلى الخَطّ"
+ }
+]

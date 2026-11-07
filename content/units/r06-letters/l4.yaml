@@ -1,0 +1,109 @@
+# Reading track (ADR 0025), unit 6: ال with sun and moon letters (l1), shadda and ى (l2), tanwin and digits (l3),
+# messages without vowel points (l4). A reading lesson drills reading only (ADR 0025 §10): nothing is asked before its card.
+# Words are course vocabulary with the lexicon's heTranslit, so they reuse its clips; a tanwin spelling and a digit take
+# the heTranslit of the lexicon's word (same clip). TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r06.l4
+type: real_life
+titleHe: הודעות בוואטסאפ
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: הודעות בלי ניקוד
+  bodyHe: 'זהו, אתם קוראים. בהודעות, בשלטים ובתפריטים אין ניקוד, וכך קוראים גם עברית: מזהים את המילה מהאותיות ומההקשר. כל המילים כאן מוכרות לכם מהקורס.'
+- kind: read_select
+  prompt:
+    ar: صباح الخير
+    heTranslit: צַבַּאח אִלְח'ֵיר
+  options:
+  - צַבַּאח אִלְח'ֵיר
+  - צַבַּאח אִלְח'ֵיר
+  - מַסַא אִלְח'ֵיר
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: صباح الخير
+    heTranslit: צַבַּאח אִלְח'ֵיר
+  answers:
+  - צבאח אלח'יר
+- kind: read_select
+  prompt:
+    ar: يلّا
+    heTranslit: יַלַּא
+  options:
+  - יַלַּא
+  - יַלַּא
+  - יַלַא
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: مسا النور
+    heTranslit: מַסַא אִנּוּר
+  answers:
+  - מסא אנור
+- kind: read_select
+  prompt:
+    ar: على الخطّ
+    heTranslit: עַלַא אִלְחַ'טּ
+  options:
+  - עַלַא אִלְחַ'טּ
+  - עַלַא אִלְחַ'טּ
+  - עַלַא חַ'טּ
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: الحمد لله
+    heTranslit: אִלְחַמְדִלְלַה
+  answers:
+  - אלחמדללה
+- kind: read_select
+  prompt:
+    ar: كلّ
+    heTranslit: כֻּלּ
+  options:
+  - כֻּלּ
+  - כֻּלּ
+  - כֻּל
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: شكرا
+    heTranslit: שֻכְּרַן
+  answers:
+  - שכרן
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: صباح الخير
+      heTranslit: צַבַּאח אִלְח'ֵיר
+    he: צַבַּאח אִלְח'ֵיר
+  - ar:
+      ar: مع السلامة
+      heTranslit: מַע אִסַּלַאמֶה
+    he: מַע אִסַּלַאמֶה
+  - ar:
+      ar: يلّا
+      heTranslit: יַלַּא
+    he: יַלַּא
+  - ar:
+      ar: طيّب
+      heTranslit: טַיֵּבּ
+    he: טַיֵּבּ
+- kind: type_translit
+  prompt:
+    ar: هلّق
+    heTranslit: הַלַּא
+  answers:
+  - הלא
+- kind: type_translit
+  prompt:
+    ar: بكّير
+    heTranslit: בַּכִּיר
+  answers:
+  - בכיר
+- kind: type_translit
+  prompt:
+    ar: السبت
+    heTranslit: אִסַּבְּת
+  answers:
+  - אסבת
