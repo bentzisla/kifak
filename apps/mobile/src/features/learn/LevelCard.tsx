@@ -274,7 +274,8 @@ function MeaningCard({ level }: { level: Level }) {
 function Gaps({ est }: { est: LearnerLevel }) {
   const { theme } = useTheme();
   const upTo = Math.min(SCALE_LEVELS.length - 1, Math.floor(est.position) + 1);
-  const rows = est.proven.rows.filter((r) => r.untaught > 0 && SCALE_LEVELS.indexOf(r.level) <= upTo);
+  // Only levels the app can prove against (`verifiable`, ADR 0027 §2): an unwritten list (B1 today) has no gap to report.
+  const rows = est.proven.rows.filter((r) => r.verifiable && r.untaught > 0 && SCALE_LEVELS.indexOf(r.level) <= upTo);
   if (rows.length === 0) return null;
   return (
     <View style={{ gap: theme.space.s2 }} testID="level-gaps">
