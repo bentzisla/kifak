@@ -24341,6 +24341,15 @@
     ]
   },
   {
+    "key": "9e1468afd6f6484b",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "وِصْلِك إِلْمِلَب وَلَّا لَاأ؟",
+    "heTranslit": "וִצְלִכּ אִלְמִלַפּ וַלַּא לַאא?",
+    "sources": [
+      "u31.l5#12:speak_respond"
+    ]
+  },
+  {
     "key": "9e1edad91a13f1e0",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "هِيِّه تَعْبَانِه.",
@@ -24867,6 +24876,15 @@
     "sources": [
       "lexicon:c.bahadder",
       "u33.l1#10:match_pairs"
+    ]
+  },
+  {
+    "key": "a194523af3299fce",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "وِصْلَك إِلْمِلَب وَلَّا لَاأ؟",
+    "heTranslit": "וִצְלַכּ אִלְמִלַפּ וַלַּא לַאא?",
+    "sources": [
+      "u31.l5#12:speak_respond"
     ]
   },
   {
@@ -28544,15 +28562,6 @@
     "gender": "m",
     "sources": [
       "u31.l3#14:dialogue"
-    ]
-  },
-  {
-    "key": "b8d26a3084aae843",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "إِلْمِلَب، وِصْلَك؟",
-    "heTranslit": "אִלְמִלַפּ, וִצְלַכּ?",
-    "sources": [
-      "u31.l5#12:speak_respond"
     ]
   },
   {
@@ -36629,15 +36638,6 @@
     "gender": "f",
     "sources": [
       "u33.l6#0:story"
-    ]
-  },
-  {
-    "key": "ecf0d6106bee8612",
-    "voice": "ar-LB-LaylaNeural",
-    "ttsText": "إِلْمِلَب، وِصْلِك؟",
-    "heTranslit": "אִלְמִלַפּ, וִצְלִכּ?",
-    "sources": [
-      "u31.l5#12:speak_respond"
     ]
   },
   {
