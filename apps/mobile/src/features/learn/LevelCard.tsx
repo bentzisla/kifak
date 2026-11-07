@@ -19,6 +19,7 @@ import { useLevel, type LearnerLevel } from './useLevel';
 export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
   const { theme } = useTheme();
   const learned = useAppStore((s) => s.learnedCount);
+  const gender = useAppStore((s) => s.prefs.addressGender);
   const est = useLevel();
   const [picked, setPicked] = useState<Level | undefined>(undefined);
   const top = SCALE_LEVELS.length - 1;
@@ -33,7 +34,7 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
       <DualScale material={material} proven={proven} />
       {est.openCatchUp > 0 ? (
         <AppText variant="heSmall" color="textSecondary" testID="level-catch-up">
-          {est.openCatchUp === 1 ? 'שיעור השלמה אחד פתוח: החומר יעלה רמה אחריו.' : `${est.openCatchUp} שיעורי השלמה פתוחים: החומר יעלה רמה אחריהם.`}
+          {est.openCatchUp === 1 ? 'שיעור השלמה אחד פתוח: "למדת עד" יעלה רמה אחריו.' : `${est.openCatchUp} שיעורי השלמה פתוחים: "למדת עד" יעלה רמה אחריהם.`}
         </AppText>
       ) : null}
       <LevelLadder material={material} proven={proven} selected={shown} onSelect={setPicked} />
@@ -56,7 +57,7 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
       </Card>
       <AppText variant="heCaption" color="textTertiary" testID="level-note">
         {
-          'הסולם הוא CEFR (מועצת אירופה) לערבית מדוברת, לא לקריאה ולכתיבה. "החומר" הוא מה שהקורס לימד אותך. "מוכח" הוא מילות הרמה שענית עליהן נכון בניסיון הראשון, בלי רמז, אחרי השיעור שבו למדת אותן, ושעוד לא נשכחו; גם מבחן יחידה נחשב. רמה מוכחת כש-90% מהמילים שלה מוכחות.'
+          heG('הסולם הוא CEFR (מועצת אירופה) לערבית מדוברת, לא לקריאה ולכתיבה. "למדת עד" הוא החומר שהקורס כבר לימד. "{שולט|שולטת}" נקבע לפי מילות הרמה שענית עליהן נכון בניסיון הראשון, בלי רמז, אחרי השיעור שבו למדת אותן, ושעוד לא נשכחו; גם מבחן יחידה נחשב. רמה נחשבת בשליטה כש-90% מהמילים שלה כאלה.', gender)
         }
       </AppText>
     </View>
@@ -65,6 +66,7 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
 
 /** The two levels at the top: the material's, with its meaning and the words learned, and the proven one. */
 function Summary({ est, learned, provenLevel }: { est: LearnerLevel; learned: number; provenLevel: Level }) {
+  const gender = useAppStore((s) => s.prefs.addressGender);
   const { theme } = useTheme();
   const c = theme.colors;
   const provenRow = est.proven.rows.find((r) => r.level === SCALE_LEVELS[Math.floor(est.proven.position) + 1]);
@@ -72,18 +74,18 @@ function Summary({ est, learned, provenLevel }: { est: LearnerLevel; learned: nu
   return (
     <View style={{ gap: theme.space.s3 }}>
       <View style={{ flexDirection: 'row', gap: theme.space.s3 }}>
-        <View style={[tile, { backgroundColor: c.primarySoft }]} testID="level-material" accessible accessibilityLabel={`החומר שסיימת: ${est.level}`}>
+        <View style={[tile, { backgroundColor: c.primarySoft }]} testID="level-material" accessible accessibilityLabel={`למדת עד ${est.level}`}>
           <AppText variant="heCaption" color="onPrimarySoft">
-            החומר שסיימת
+            למדת עד
           </AppText>
           <AppText variant="heH1" color="primary" testID="level-current">
             {iso(est.level)}
           </AppText>
           <AppText variant="heCaption" color="onPrimarySoft">{`${learned} מילים וביטויים`}</AppText>
         </View>
-        <View style={[tile, { backgroundColor: c.successSoft }]} testID="level-proven" accessible accessibilityLabel={`מוכח: ${provenLevel}`}>
+        <View style={[tile, { backgroundColor: c.successSoft }]} testID="level-proven" accessible accessibilityLabel={`${heG('{שולט|שולטת}', gender)} ב-${provenLevel}`}>
           <AppText variant="heCaption" color="onSuccessSoft">
-            מוכח
+            {heG('{שולט|שולטת} ב', gender)}
           </AppText>
           <AppText variant="heH1" color="success" testID="level-proven-current">
             {iso(provenLevel)}
@@ -103,6 +105,7 @@ function Summary({ est, learned, provenLevel }: { est: LearnerLevel; learned: nu
  * solid band inside it, each with its own dot. Positions are scale coordinates (0..4).
  */
 function DualScale({ material, proven }: { material: number; proven: number }) {
+  const gender = useAppStore((s) => s.prefs.addressGender);
   const { theme } = useTheme();
   const c = theme.colors;
   const top = SCALE_LEVELS.length - 1;
@@ -123,7 +126,7 @@ function DualScale({ material, proven }: { material: number; proven: number }) {
       </>,
     );
   return (
-    <View accessible accessibilityLabel={`סולם הרמות: החומר ב-${SCALE_LEVELS[Math.floor(material)]}, מוכח ${SCALE_LEVELS[Math.floor(proven)]}`} style={{ gap: theme.space.s2 }} testID="level-dual-scale">
+    <View accessible accessibilityLabel={`סולם הרמות: למדת עד ${SCALE_LEVELS[Math.floor(material)]}, ${heG('{שולט|שולטת}', gender)} ב-${SCALE_LEVELS[Math.floor(proven)]}`} style={{ gap: theme.space.s2 }} testID="level-dual-scale">
       <View style={{ paddingHorizontal: '10%' }}>
         <View style={{ height: 24 }}>
           {band(top, 16, { backgroundColor: c.bgSunken, borderWidth: 1, borderColor: c.border })}
@@ -143,8 +146,8 @@ function DualScale({ material, proven }: { material: number; proven: number }) {
         ))}
       </View>
       <View style={{ flexDirection: 'row', gap: theme.space.s4, justifyContent: 'center' }}>
-        <Legend color={c.primary} label="החומר" />
-        <Legend color={c.success} label="מוכח" />
+        <Legend color={c.primary} label="למדת" />
+        <Legend color={c.success} label={heG('{שולט|שולטת}', gender)} />
       </View>
     </View>
   );
@@ -187,8 +190,8 @@ function LevelLadder({ material, proven, selected, onSelect }: { material: numbe
         const on = i === at;
         const isSelected = lv === selected;
         const tags: string[] = [];
-        if (on) tags.push(`${heG('החומר שלך כאן', gender)} · ${Math.round((material - at) * 100)}%`);
-        if (i === provenAt) tags.push(`מוכח · ${Math.round((proven - provenAt) * 100)}%`);
+        if (on) tags.push(`למדת עד כאן · ${Math.round((material - at) * 100)}%`);
+        if (i === provenAt) tags.push(`${heG('{שולט|שולטת}', gender)} · ${Math.round((proven - provenAt) * 100)}%`);
         return (
           <Pressable
             key={lv}
@@ -219,7 +222,7 @@ function LevelLadder({ material, proven, selected, onSelect }: { material: numbe
                 <Text
                   key={t}
                   testID={k === 0 && on ? 'level-here' : undefined}
-                  style={{ fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: mk(15), color: t.startsWith('מוכח') ? c.success : c.primary, textAlign: textAlignStart }}
+                  style={{ fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: mk(15), color: t.startsWith('למדת') ? c.primary : c.success, textAlign: textAlignStart }}
                 >
                   {t}
                 </Text>
