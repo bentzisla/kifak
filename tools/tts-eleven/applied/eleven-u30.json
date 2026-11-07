@@ -1246,5 +1246,54 @@
   "take": "t0",
   "ar": "والله لازم تيجي!",
   "sent": "والله! لازم تيجي!"
+ },
+ {
+  "key": "599f26ce8f717b61",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "جلعاد مسكين، الباص ما إجا.",
+  "sent": "گلعاد مسكين، الباص ما إجا."
+ },
+ {
+  "key": "4c021a864655380d",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أهلين. والله اليوم ما زبط ولا إشي.",
+  "sent": "أهلين. والله اليوم ما زبط ولا إشي."
+ },
+ {
+  "key": "bc48c3e2f523fa6c",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الباص ما إجا، وصرت متأخّر على الشغل.",
+  "sent": "الباص ما إجا، وصرت مِتْأَخَّر على الشغل."
+ },
+ {
+  "key": "430284d941d06703",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بس المدير زعلان كتير.",
+  "sent": "بس المدير زعلان كتير."
+ },
+ {
+  "key": "47e9e365283e864e",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "يعني، إن شاء الله بكرا أحسن.",
+  "sent": "يعني، إن شاء الله بكرا أحسن."
  }
 ]

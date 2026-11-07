@@ -68,8 +68,8 @@ exercises:
   examples:
   - ar: يا حرام! شو صار؟
     heTranslit: יַא חַרַאם! שוּ צַאר?
-  - ar: كريم مسكين، الباص ما إجا.
-    heTranslit: כַּרִים מִסְכִּין, אִלְבַּאס מַא אִגַ'א.
+  - ar: جلعاد مسكين، الباص ما إجا.
+    heTranslit: גִלְעַאד מִסְכִּין, אִלְבַּאס מַא אִגַ'א.
 - kind: what_would_you_say
   situationHe: סמירה כותבת לך שהיא חולה היום. מה {תענה|תעני} לה?
   options:
@@ -109,7 +109,7 @@ exercises:
     he: מה אפשר לעשות?
 - kind: dialogue
   lines:
-  - speaker: karim
+  - speaker: gilad
     text:
       ar: أهلين. والله اليوم ما زبط ولا إشي.
       heTranslit: אַהְלֵין. וַלְלַה אִלְיוֹם מַא זַבַּט וַלַא אִשִי.
@@ -118,8 +118,8 @@ exercises:
       ar: يا حرام! شو صار؟
       heTranslit: יַא חַרַאם! שוּ צַאר?
     userTask: speak
-    hintHe: הביעו צער, ושאלו את כרים מה קרה
-  - speaker: karim
+    hintHe: הביעו צער, ושאלו את גלעד מה קרה
+  - speaker: gilad
     text:
       ar: الباص ما إجا، وصرت متأخّر على الشغل.
       heTranslit: אִלְבַּאס מַא אִגַ'א, וְצִרְת מִתְאַחַּ'ר עַלַא אִשֻּׁע'וֹל.
@@ -133,7 +133,7 @@ exercises:
     - مبارح
     - هون
     hintHe: "הרגיעו אותו: לא נורא, זה עניין קטן"
-  - speaker: karim
+  - speaker: gilad
     text:
       ar: بس المدير زعلان كتير.
       heTranslit: בַּס אִלְמֻדִיר זַעְלַאן כְּתִיר.
@@ -151,7 +151,7 @@ exercises:
       heTranslit: בְּרַאפוֹ עַלֵיכּ! אִלְמֻדִיר זַעְלַאן.
     answer: 0
     hintHe: אמרו לו שזה רגיל, שאין מה לעשות, ושככה זה בחיים
-  - speaker: karim
+  - speaker: gilad
     text:
       ar: يعني، إن شاء الله بكرا أحسن.
       heTranslit: יַעְנִי, אִנְשַאלְלַה בֻּכְּרַא אַחְסַן.
