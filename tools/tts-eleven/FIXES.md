@@ -43,3 +43,34 @@ document how ElevenLabs sound problems were solved").
 | u33 `ساكنة` | The best take still sounds saakine (the `ساكْنِهْ` row) | | Another spelling |
 | u33 `بعد خمس دقايق` | Heard "ba'deh, khamsi" | | |
 | u33 `شايفة` inside a question | Wrong | | |
+
+## Candidates (not yet heard by Ben)
+
+Spellings that only passed Gemini (both models, trusted claims) or come from another thread. Not rules yet: they move
+to "Rules" (and a `respell.json` row) when Ben picks a take that used them.
+
+| Word or symptom | Gemini heard | Candidate that passed Gemini | Source |
+|---|---|---|---|
+| ناوية (נַאוְיֶה), with `--imala` `ناويِهْ` | nawiha, nawih | `ناوْيِه` (sukun on و, none on the final ه) in 8 of 10 lines; `ناوْيِهْ` failed | u20 Gemini pass, 2026-11-07 |
+| كلّ | kulla (plain), kūl (`كول`) | `كُلْ`. Note: Ben approved `كول` in u22/u33 by ear, so Gemini's verdict on `كول` is a false alarm there | u12 Gemini pass |
+| سلطة (סַלַטַה) | sulṭa | `سَلَطَة` or `سَلَطة` | u09 Gemini pass |
+| أخوي (אַח'וּי) | akhuya | `أَخُويْ` | u07 Gemini pass |
+| ولد, ولاد | wulid, wleed | `وَلَد`, `وْلاد` | u07, u21 Gemini pass |
+| متأخّرة (מִתְאַחַּ'רַה) | muta'akhkhira | `مِتْأَخَّرَة` | u13 Gemini pass |
+| إشارة (אִשַׁארַה) | ishārahu | `إشارا` | u13 Gemini pass |
+| الساعة at the start | issāʿatu | `السّاعَهْ` | u16 Gemini pass |
+| طبخت, شربت, نام (a final -u / -a) | tabakhtu, nāma | a sukun on the last letter, a comma before و: `طبخْتْ غدى، وشْرِبْتْ`, `نامْ` | u17, u18 Gemini pass |
+| بعد in a v3 question | baʕda, baʕdi | `بعدْ` | u20 Gemini pass |
+| Literary -un endings | | a sukun on each final consonant (`مَشْرُوعْ جْدِيدْ`, `مَوْعِدْ`, `مْنَوَّرْ بْأَهْلو`) | u30–u32 thread, 2026-11-06 |
+| بعتلك / وصلك heard -lik | | `بَعَتّْلَكْ`, `وِصْلَكْ` | u30–u32 thread, 2026-11-06 |
+| رأيك (f.) heard ra'yak | | `رَأْيِيك` | u30–u32 thread, 2026-11-06 |
+| عند heard ʕinda | | `عِنْدْ` | u30–u32 thread, 2026-11-06 |
+| نادية | | `نادْيِه` | u30–u32 thread, 2026-11-06 |
+| يومين heard yawmayn | | `يُومِينْ` (Gemini still flagged it in u14) | u30–u32 thread, 2026-11-06 |
+| حبيبتي | | `حَبيبْتِي` | u30–u32 thread, 2026-11-06 |
+| زهقت heard zahaat | | `زْهِءْت` | u30–u32 thread, 2026-11-06 |
+
+Still failing every take in the Gemini pass (on Ben's pages in the "still failing" section): `و ربع` (u11), the
+construct-state card `غرفة النوم · مدرسة جودي · …` (u14, heard ghurfat / ghurfatu), `الاجتماع بعد يومين` (u14),
+`سميرة كتبت رسالة` (u17, as in the `كتبت` row's note), `شو بدّك؟` in Salma's voice (u17, heard biddik), two `ناوية`
+lines (u20).
