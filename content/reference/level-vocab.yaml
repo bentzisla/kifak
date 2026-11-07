@@ -653,10 +653,10 @@ words:
   - { level: A2, ar: يوم الغفران, he: יום כיפור, items: [c.yom_ilghufraan] }
   - { level: A2, ar: عيد العرش, he: סוכות, items: [c.3eed_il3arsh] }
   - { level: A2, ar: معايدة, he: ברכה לחג, items: [w.m3aayade] }
-  - { level: A2, ar: صلاة, he: תפילה, catchUp: u27 }
-  - { level: A2, ar: صلّى, he: התפלל, catchUp: u27 }
+  - { level: A2, ar: صلاة, he: תפילה, items: [w.salaa] }
+  - { level: A2, ar: صلّى, he: התפלל, items: [c.salla] }
   - { level: B1, ar: طلب السماح, he: ביקש סליחה, catchUp: u27 }
-  - { level: A2, ar: احتفل, he: חגג, catchUp: u27 }
+  - { level: A2, ar: احتفل, he: חגג, items: [c.ihtafalna], lemma: true }
   - { level: B1, ar: عرض, he: מופע, catchUp: u27 }
   - { level: B1, ar: فرقة موسيقية, he: "להקה, תזמורת", catchUp: u27 }
   - { level: B1, ar: مباشر, he: בשידור חי, catchUp: u27 }

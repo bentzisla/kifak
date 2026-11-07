@@ -599,3 +599,47 @@ items:
   tags:
   - u27
   reviewStatus: draft
+# ADR 0023 catch-up (u27.l8): صلاة, صلّى, احتفلنا.
+- id: w.salaa
+  kind: word
+  importance: 3
+  text:
+    ar: صلاة
+    heTranslit: צַלַאה
+  he:
+  - תפילה
+  pos: noun
+  audio: []
+  introducedIn: u27.l8
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.salla
+  kind: chunk
+  importance: 3
+  text:
+    ar: صلّى
+    heTranslit: צַלַּא
+  he:
+  - התפלל
+  pos: verb
+  audio: []
+  introducedIn: u27.l8
+  tags:
+  - u27
+  reviewStatus: draft
+# TODO(native): احتفلنا بـ___ (iḥtafalna) "we celebrated": everyday, or عيّدنا more common for a holiday?
+- id: c.ihtafalna
+  kind: chunk
+  importance: 3
+  text:
+    ar: احتفلنا
+    heTranslit: אִחְתַפַלְנַא
+  he:
+  - חגגנו
+  pos: verb
+  audio: []
+  introducedIn: u27.l8
+  tags:
+  - u27
+  reviewStatus: draft

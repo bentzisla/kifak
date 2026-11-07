@@ -29,6 +29,9 @@ canDoHe:
 frames:
 - f.mabrook_X
 newItems:
+- w.salaa
+- c.salla
+- c.ihtafalna
 - c.raas_issane
 - c.yom_ilghufraan
 - c.3eed_il3arsh
@@ -103,3 +106,4 @@ lessons:
 - l5
 - l6
 - l7
+- l8
