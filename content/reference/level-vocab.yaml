@@ -634,8 +634,8 @@ words:
   - { level: A1, ar: ممتاز, he: מצוין, items: [w.mumtaaz] }
   - { level: A2, ar: حاسس, he: מרגיש, catchUp: u16 }
   - { level: A2, ar: أصل, he: מקור (מאיפה במקור), items: [w.asl, f.asli_min_X, c.min_ween_aslak] }
-  - { level: A2, ar: جنوب, he: דרום, catchUp: u05 }
-  - { level: A2, ar: مركز, he: מרכז, catchUp: u05 }
+  - { level: A2, ar: جنوب, he: דרום, items: [w.janoob] }
+  - { level: A2, ar: مركز, he: מרכז, items: [w.markaz] }
   - { level: A2, ar: متقاعد, he: גמלאי, catchUp: u12 }
   - { level: A2, ar: لغة الأم, he: שפת אם, catchUp: u12 }
   - { level: A2, ar: مسلسل, he: סדרה (בטלוויזיה), catchUp: u12 }

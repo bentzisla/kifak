@@ -41,7 +41,7 @@ items:
   pos: adv
   msaContrast:
     ar: 'هنا'
-    note: '''{ar:هنا}'' נשמעת בחדשות; בדיבור — הוֹן'
+    note: "''{ar:هنا}'' נשמעת בחדשות; בדיבור — הוֹן"
   audio: []
   introducedIn: u05.l1
   tags:
@@ -269,7 +269,7 @@ items:
   pos: adv
   msaContrast:
     ar: 'يسار'
-    note: '''{ar:يسار}'' ספרותית; בדיבור — {ar:شمال} (גם ''צפון'' בהקשר אחר)'
+    note: "''{ar:يسار}'' ספרותית; בדיבור — {ar:شمال} (גם ''צפון'' בהקשר אחר)"
   audio: []
   introducedIn: u05.l3
   tags:
@@ -280,14 +280,14 @@ items:
   importance: 2
   text:
     ar: 'دغري'
-    heTranslit: 'דְּע''רִי'
+    heTranslit: "דְּע''רִי"
   he:
   - 'ישר'
   - 'ישר קדימה'
   pos: adv
   msaContrast:
     ar: 'مباشرةً'
-    note: '''{ar:مباشرةً}'' ספרותית; בדיבור — דְע''רִי (נשמע גם בעברית: דוגרי)'
+    note: "''{ar:مباشرةً}'' ספרותית; בדיבור — דְע''רִי (נשמע גם בעברית: דוגרי)"
   audio: []
   introducedIn: u05.l3
   tags:
@@ -417,6 +417,39 @@ items:
   pos: noun
   audio: []
   introducedIn: u05.l6
+  tags:
+  - u05
+  reviewStatus: draft
+# TODO(native): ADR 0023 catch-up (u05.l7). جنوب: ג'נוּבּ with ج = ž as everywhere in the course?
+- id: w.janoob
+  kind: word
+  importance: 3
+  text:
+    ar: 'جنوب'
+    heTranslit: "גְ'נוּבּ"
+  he:
+  - 'דרום'
+  pos: noun
+  msaContrast:
+    ar: 'جَنوب'
+    note: 'אותה מילה; בדיבור בלי סיומות'
+  audio: []
+  introducedIn: u05.l7
+  tags:
+  - u05
+  reviewStatus: draft
+# TODO(native): ADR 0023 catch-up (u05.l7). مركز المدينة for "the city centre" in speech, or البلد / وسط البلد?
+- id: w.markaz
+  kind: word
+  importance: 3
+  text:
+    ar: 'مركز'
+    heTranslit: 'מַרְכַּז'
+  he:
+  - 'מרכז'
+  pos: noun
+  audio: []
+  introducedIn: u05.l7
   tags:
   - u05
   reviewStatus: draft

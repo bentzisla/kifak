@@ -1,0 +1,140 @@
+# ADR 0023 catch-up lesson: جنوب and مركز, using only u01-u05 items.
+# TODO(native): المحطّة في مركز المدينة and السوق في جنوب المدينة: natural word order and construct?
+id: u05.l7
+type: intro
+titleHe: "במרכז ובדרום"
+newItems:
+- w.markaz
+- w.janoob
+reviewItems:
+- w.madine
+- f.fi_X
+- w.mahatta
+- w.soo
+- w.matam
+- w.bank
+- w.saydaliyye
+- w.bayt
+- w.ween
+- f.ween_X
+- w.hunak
+- w.areeb
+- w.baaeed
+- c.areeb_min
+- c.mish_baeed
+- w.haifa
+exercises:
+- kind: intro_card
+  item: w.markaz
+- kind: intro_card
+  item: w.janoob
+- kind: tip_card
+  titleHe: "מרכז העיר, דרום העיר"
+  bodyHe: "{ar:مركز المدينة} = מרכז העיר. {ar:جنوب المدينة} = דרום העיר. כמו בעברית, המילה הראשונה בלי {ar:ال}, והשנייה עם {ar:ال}."
+  examples:
+  - ar: 'مركز المدينة'
+    heTranslit: 'מַרְכַּז אִלְמַדִינֶה'
+  - ar: 'جنوب المدينة'
+    heTranslit: "גְ'נוּבּ אִלְמַדִינֶה"
+- kind: listen_select
+  prompt: w.janoob
+  options:
+  - 'דרום'
+  - 'מרכז'
+  - 'רחוק'
+  - 'תחנה'
+  answer: 0
+- kind: listen_select
+  prompt: w.markaz
+  options:
+  - 'שוק'
+  - 'מרכז'
+  - 'קרוב'
+  - 'בית מרקחת'
+  answer: 1
+- kind: tile_build
+  promptHe: 'התחנה במרכז העיר.'
+  answer:
+    ar: 'المحطّة في مركز المدينة.'
+    heTranslit: 'אִלְמַחַטַּה פִי מַרְכַּז אִלְמַדִינֶה.'
+  distractors:
+  - 'جنوب'
+  - 'بعيد'
+  - 'وين'
+- kind: fill_gap
+  meaningHe: 'השוק בדרום העיר.'
+  sentence:
+    ar: 'السوق في جنوب المدينة.'
+    heTranslit: "אִסּוּא פִי גְ'נוּבּ אִלְמַדִינֶה."
+  gapIndex: 2
+  options:
+  - 'جنوب'
+  - 'مركز'
+  - 'قريب'
+  answer: 0
+  explainHe: '{ar:جنوب} = דרום.'
+- kind: say_he_to_ar
+  promptHe: 'הבנק במרכז העיר.'
+  target:
+    ar: 'البنك في مركز المدينة.'
+    heTranslit: 'אִלְבַּנְכּ פִי מַרְכַּז אִלְמַדִינֶה.'
+- kind: type_ar
+  promptHe: '{כתוב|כתבי}: מרכז'
+  answers:
+  - 'مركز'
+  answersTranslit:
+  - 'מַרְכַּז'
+  - 'מרכז'
+- kind: say_he_to_ar
+  promptHe: 'איפה מרכז העיר?'
+  target:
+    ar: 'وين مركز المدينة؟'
+    heTranslit: 'וֵין מַרְכַּז אִלְמַדִינֶה?'
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: 'مركز'
+      heTranslit: 'מַרְכַּז'
+    he: 'מרכז'
+  - ar:
+      ar: 'جنوب'
+      heTranslit: "גְ'נוּבּ"
+    he: 'דרום'
+  - ar:
+      ar: 'قريب'
+      heTranslit: 'אַרִיבּ'
+    he: 'קרוב'
+  - ar:
+      ar: 'بعيد'
+      heTranslit: 'בַּעִיד'
+    he: 'רחוק'
+- kind: speak
+  target:
+    ar: 'المطعم في مركز المدينة.'
+    heTranslit: 'אִלְמַטְעַם פִי מַרְכַּז אִלְמַדִינֶה.'
+  promptHe: '{אמור|אמרי} בקול: המסעדה במרכז העיר.'
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: 'وين البيت؟ في مركز المدينة؟'
+      heTranslit: 'וֵין אִלְבֵּית? פִי מַרְכַּז אִלְמַדִינֶה?'
+  - speaker: user
+    text:
+      ar: 'لأ، في جنوب المدينة.'
+      heTranslit: "לַאא, פִי גְ'נוּבּ אִלְמַדִינֶה."
+    userTask: say
+    hintHe: 'לא, בדרום העיר.'
+    alsoAccept:
+    - ar: 'في جنوب المدينة.'
+      heTranslit: "פִי גְ'נוּבּ אִלְמַדִינֶה."
+  - speaker: samira
+    text:
+      ar: 'بعيد؟'
+      heTranslit: 'בַּעִיד?'
+  - speaker: user
+    text:
+      ar: 'مش بعيد. قريب من المحطّة.'
+      heTranslit: 'מִש בַּעִיד. אַרִיבּ מִן אִלְמַחַטַּה.'
+    userTask: speak
+    hintHe: '{אמור|אמרי}: לא רחוק, קרוב לתחנה'
