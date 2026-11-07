@@ -42,6 +42,12 @@ sections:
   - id: r03
     titleHe: השוק
     dir: r03-letters
+  - id: r04
+    titleHe: צלילים מהגרון
+    dir: r04-letters
+  - id: r05
+    titleHe: אותיות כבדות
+    dir: r05-letters
 - id: 1
   titleHe: השיחה הראשונה
   cefr: Pre-A1 → A1

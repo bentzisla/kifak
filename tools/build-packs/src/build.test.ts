@@ -12,7 +12,7 @@ describe("buildBundle (real content)", () => {
   });
 
   it("orders lessons from u00.l1 (Section 0), then the reading units, then u01.l1", () => {
-    expect(lessonOrder(bundle).slice(0, 16)).toEqual(["u00.l1", "u00.l2", "u00.l3", "r01.l1", "r01.l2", "r01.l3", "r01.l4", "r02.l1", "r02.l2", "r02.l3", "r02.l4", "r03.l1", "r03.l2", "r03.l3", "r03.l4", "u01.l1"]);
+    expect(lessonOrder(bundle).slice(0, 24)).toEqual(["u00.l1", "u00.l2", "u00.l3", "r01.l1", "r01.l2", "r01.l3", "r01.l4", "r02.l1", "r02.l2", "r02.l3", "r02.l4", "r03.l1", "r03.l2", "r03.l3", "r03.l4", "r04.l1", "r04.l2", "r04.l3", "r04.l4", "r05.l1", "r05.l2", "r05.l3", "r05.l4", "u01.l1"]);
   });
 
   it("every lesson has exercises", () => {

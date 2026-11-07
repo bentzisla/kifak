@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { AppText, useTheme } from '@/ui';
+import { AppText, fonts, mk, useTheme } from '@/ui';
 
 import { copy } from './copy';
 import { requestGoogleIdToken } from './google';
@@ -12,8 +12,8 @@ import { accountConfig } from './runtime';
 export type { GoogleSignInButtonProps } from './googleTypes';
 
 /**
- * "Continue with Google" (iOS and Android; the web version is GoogleSignInButton.web.tsx). It looks like the app's
- * secondary button (surface face, outline depth), which meets Google's branding guidelines in light and dark, with
+ * "Continue with Google" (iOS and Android; the web version is GoogleSignInButton.web.tsx). It is the mockup's
+ * white pill (surface face, a thin line), which meets Google's branding guidelines in light and dark, with
  * Google's own mark at the start. It never throws: every outcome comes back through `onResult`.
  */
 export function GoogleSignInButton({ onResult, loading = false, offline = false, testID = 'account-google' }: GoogleSignInButtonProps) {
@@ -44,20 +44,18 @@ export function GoogleSignInButton({ onResult, loading = false, offline = false,
       disabled={busy}
       onPress={press}
       style={({ pressed }) => ({
-        minHeight: 56,
-        paddingVertical: theme.space.s2,
-        borderRadius: 16,
+        // The mockup's `.btn` on white with a 1.5 pt line: a full pill, ink text.
+        minHeight: mk(46),
+        borderRadius: mk(23),
         paddingHorizontal: theme.space.s5,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: theme.space.s4,
+        gap: theme.space.s3,
         backgroundColor: theme.colors.surface,
-        borderWidth: 1,
+        borderWidth: 1.5,
         borderColor: theme.colors.border,
-        borderBottomWidth: pressed ? 1 : 4,
-        borderBottomColor: theme.colors.outline,
-        transform: [{ translateY: pressed ? 3 : 0 }],
+        opacity: pressed ? 0.85 : 1,
       })}
     >
       {busy ? (
@@ -69,7 +67,7 @@ export function GoogleSignInButton({ onResult, loading = false, offline = false,
       ) : (
         <>
           <GoogleMark size={20} />
-          <AppText variant="heButton" color="primary" maxFontSizeMultiplier={1.4}>
+          <AppText variant="heButton" maxFontSizeMultiplier={1.4} style={{ fontFamily: fonts.fontUi[800], fontSize: mk(15), color: theme.colors.text }}>
             {copy.google.cta}
           </AppText>
         </>

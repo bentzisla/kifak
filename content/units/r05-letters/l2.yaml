@@ -1,0 +1,143 @@
+# Reading track (ADR 0025), unit 5: ص ط (l1), ض ظ (l2), ق ث ذ written one way and said another (l3), a menu (l4).
+# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# only after its card, and a distractor uses only sounds taught by then. Words are course vocabulary with the lexicon's
+# heTranslit, so they reuse its clips. No shadda and no ال yet (r06). TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r05.l2
+type: intro
+titleHe: צ' ו-ט'
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: '{ar:ض} היא צ'''
+  bodyHe: 'זו {ar:ص} עם נקודה מעל: {ar:ض} לבד ובסוף, {ar:ضـ} בהתחלה ובאמצע. הצליל: ד כבדה, באותה דרך של {ar:ص} ו-{ar:ط}: הלשון למטה והקול עמוק. בתעתיק כותבים צ'': {ar:رمضان} היא רַמַצַ''אן. יש ארבע אותיות כבדות, ושלוש מהן כבר לפניכם, כל אחת אחות כבדה של אות שכבר למדתם: {ar:ص} של {ar:س}, {ar:ط} של {ar:ت}, {ar:ض} של {ar:د}.'
+  examples:
+  - ar: بيض
+    heTranslit: בֵּיצ'
+  - ar: رمضان
+    heTranslit: רַמַצַ'אן
+- kind: read_select
+  prompt:
+    ar: بيض
+    heTranslit: בֵּיצ'
+  options:
+  - בֵּיצ'
+  - בֵּיד
+  - בֵּיצ
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: بيض
+    heTranslit: בֵּיצ'
+  answers:
+  - ביצ'
+- kind: read_select
+  prompt:
+    ar: رمضان
+    heTranslit: רַמַצַ'אן
+  options:
+  - רַמַצַ'אן
+  - רַמַדַאן
+  - רַמַצַאן
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: رمضان
+    heTranslit: רַמַצַ'אן
+  answers:
+  - רמצ'אן
+- kind: read_select
+  prompt:
+    ar: ضروري
+    heTranslit: צַ'רוּרִי
+  options:
+  - צַ'רוּרִי
+  - צַרוּרִי
+  - דַרוּרִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: ضروري
+    heTranslit: צַ'רוּרִי
+  answers:
+  - צ'רורי
+- kind: read_select
+  prompt:
+    ar: رياضة
+    heTranslit: רִיַאצַ'ה
+  options:
+  - רִיַאצַ'ה
+  - רִיַאצַה
+  - רִיַאטַה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: خضرة
+    heTranslit: ח'ֻצְ'רַה
+  answers:
+  - ח'צ'רה
+- kind: tip_card
+  titleHe: '{ar:ظ} היא ט'''
+  bodyHe: זו {ar:ط} עם נקודה. הרביעית הכבדה, והאות הנדירה ביותר בערבית. במדוברת אומרים אותה לרוב כמו {ar:ض}, ד כבדה, ובמילים "גבוהות" כמו ז כבדה. בתעתיק כותבים ט'. כשאתם רואים {ar:ط} עם נקודה, זו {ar:ظ}.
+  examples:
+  - ar: لحظة
+    heTranslit: לַחְטַ'ה
+- kind: read_select
+  prompt:
+    ar: لحظة
+    heTranslit: לַחְטַ'ה
+  options:
+  - לַחְטַ'ה
+  - לַחְטַה
+  - לַחְצַ'ה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: لحظة
+    heTranslit: לַחְטַ'ה
+  answers:
+  - לחט'ה
+- kind: type_translit
+  prompt:
+    ar: وظيفة
+    heTranslit: וַטִ'יפֶה
+  answers:
+  - וט'יפה
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بيض
+      heTranslit: בֵּיצ'
+    he: בֵּיצ'
+  - ar:
+      ar: بصل
+      heTranslit: בַּצַל
+    he: בַּצַל
+  - ar:
+      ar: رمضان
+      heTranslit: רַמַצַ'אן
+    he: רַמַצַ'אן
+  - ar:
+      ar: لحظة
+      heTranslit: לַחְטַ'ה
+    he: לַחְטַ'ה
+- kind: translate_select
+  promptHe: בֵּיצ'
+  options:
+  - ar: بيض
+    heTranslit: בֵּיצ'
+  - ar: باص
+    heTranslit: בַּאס
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: ضهر
+    heTranslit: צַ'הַר
+  answers:
+  - צ'הר
+- kind: type_translit
+  prompt:
+    ar: غلط
+    heTranslit: ע'ַלַט
+  answers:
+  - ע'לט

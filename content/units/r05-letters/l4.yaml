@@ -1,0 +1,109 @@
+# Reading track (ADR 0025), unit 5: ص ط (l1), ض ظ (l2), ق ث ذ written one way and said another (l3), a menu (l4).
+# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# only after its card, and a distractor uses only sounds taught by then. Words are course vocabulary with the lexicon's
+# heTranslit, so they reuse its clips. No shadda and no ال yet (r06). TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r05.l4
+type: real_life
+titleHe: התפריט
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: בבית הקפה
+  bodyHe: 'תפריט של בית קפה או מסעדה קטנה: עם האותיות של היחידה הזו כבר אפשר לקרוא את רובו. המילים מוכרות לכם מהקורס, והן כתובות בלי ניקוד, כמו בתפריט אמיתי. זכרו: {ar:ق} של {ar:قهوة} נאמרת א.'
+- kind: read_select
+  prompt:
+    ar: مطعم
+    heTranslit: מַטְעַם
+  options:
+  - מַטְעַם
+  - מַתְעַם
+  - מַטְבַּח'
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: مطعم
+    heTranslit: מַטְעַם
+  answers:
+  - מטעם
+- kind: read_select
+  prompt:
+    ar: قهوة
+    heTranslit: אַהְוֶה
+  options:
+  - אַהְוֶה
+  - כַּהְוֶה
+  - אַהְלַה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: عصير
+    heTranslit: עַצִיר
+  answers:
+  - עציר
+- kind: read_select
+  prompt:
+    ar: سلطة
+    heTranslit: סַלַטַה
+  options:
+  - סַלַטַה
+  - סַלַתַה
+  - שַנְטַה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: بطاطا
+    heTranslit: בַּטַאטַא
+  answers:
+  - בטאטא
+- kind: read_select
+  prompt:
+    ar: فطور
+    heTranslit: פְטוּר
+  options:
+  - פְטוּר
+  - פְתוּר
+  - פוֹא
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: صحن
+    heTranslit: צַחְן
+  answers:
+  - צחן
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: قهوة
+      heTranslit: אַהְוֶה
+    he: אַהְוֶה
+  - ar:
+      ar: عصير
+      heTranslit: עַצִיר
+    he: עַצִיר
+  - ar:
+      ar: سلطة
+      heTranslit: סַלַטַה
+    he: סַלַטַה
+  - ar:
+      ar: بيض
+      heTranslit: בֵּיצ'
+    he: בֵּיצ'
+- kind: type_translit
+  prompt:
+    ar: ثوم
+    heTranslit: תוּם
+  answers:
+  - תום
+- kind: type_translit
+  prompt:
+    ar: خضرة
+    heTranslit: ח'ֻצְ'רַה
+  answers:
+  - ח'צ'רה
+- kind: type_translit
+  prompt:
+    ar: مطبخ
+    heTranslit: מַטְבַּח'
+  answers:
+  - מטבח'

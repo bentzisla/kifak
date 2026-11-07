@@ -1,28 +1,32 @@
 import { USER_ID_PATTERN, type FullSummary, type ReportReason, type UserSummary } from '@app/sync-protocol';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { RefreshControl, View } from 'react-native';
+import { Image } from 'expo-image';
+import { Pressable, RefreshControl, Text, View } from 'react-native';
 
-import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
+import { resolveGender } from '@app/core';
+
+import { getUnit, lexicon, useAppStore } from '@/data';
+import { AccentProvider, AppText, Button, Card, Icon, Screen, accentForUnit, fonts, light, mk, mockBg2, useTheme } from '@/ui';
+import { rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
 import { Choice } from '@/features/onboarding/Choice';
 
 import { BackRow } from '../account/AccountParts';
-import { ActivityChart } from './ActivityChart';
 import { ltr } from '../account/format';
-import { PersonAvatar } from '../account/PersonAvatar';
+import { initialsOf } from '../account/avatar';
+import { avatarTone } from '../account/PersonAvatar';
 import { agoHe } from './ago';
-import { actionErrorText, copy, lastActiveLabel, lessonsLabel } from './copy';
+import { actionErrorText, copy } from './copy';
 import {
   activityDays,
   friendLevel,
   friendStreakNow,
   friendWeek,
-  groupDigits,
+  activeDayCount,
+  type ActivityDay,
   hasPersonName,
-  lastActiveKind,
   personInitialSource,
   personName,
-  recentDayBars,
   unitInfoOf,
 } from './display';
 import type { FailureKind } from './errors';
@@ -30,12 +34,11 @@ import { hapticLight, hapticSuccess } from './feedback';
 import { FriendsIcon } from './FriendsIcon';
 import { HandleSheet } from './HandleSheet';
 import { useCourseView, useFriendsAccess, useFriendsSession, useHandleGate, useNow, useToday } from './hooks';
-import { LevelScale, levelText } from './LevelScale';
-import { NudgeButton } from './NudgeButton';
+import { levelText } from './LevelScale';
 import { nudgeCopy } from './nudgeCopy';
 import { nudgeState } from './nudgeRules';
 import { NudgeSheet } from './NudgeSheet';
-import { Chip, ConfirmBody, IconButton, Overlay, RetryButton, SheetRow, SkeletonBlock, StatePanel } from './parts';
+import { ConfirmBody, IconButton, Overlay, RetryButton, SheetRow, SkeletonBlock, StatePanel } from './parts';
 import { useFriendsStore } from './runtime';
 import { SignInPrompt } from './SignInPrompt';
 import { showToast, ToastHost } from './toast';
@@ -76,18 +79,102 @@ export function FriendProfileScreen() {
   return <Profile viewerId={viewerId} userId={userId} onBack={back} />;
 }
 
-function Stat({ value, label, icon }: { value: string; label: string; icon?: ReactNode }) {
+/** The mockup's `.kpis div`: a sunken tile with a heavy number over a quiet label. */
+function Kpi({ value, label, testID }: { value: string; label: string; testID?: string }) {
+  const { theme, colorScheme } = useTheme();
+  const c = theme.colors;
   return (
-    <View style={{ flex: 1, minWidth: 120, gap: 2 }} accessible accessibilityLabel={`${value} ${label}`}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-        {icon}
-        <AppText variant="heH2" style={{ fontVariant: ['tabular-nums'] }}>
-          {value}
-        </AppText>
+    <View style={{ flex: 1, backgroundColor: mockBg2(c, colorScheme), borderRadius: mk(16), padding: mk(8), alignItems: 'center' }} accessible accessibilityLabel={`${value} ${label}`} testID={testID}>
+      <Text numberOfLines={1} adjustsFontSizeToFit style={{ fontFamily: fonts.fontUi[900], fontSize: mk(20), lineHeight: mk(26), color: c.text, fontVariant: ['tabular-nums'] }}>{value}</Text>
+      <Text style={{ fontFamily: fonts.fontUi[600], fontSize: mk(11), lineHeight: mk(15), color: c.textSecondary, textAlign: 'center' }}>{label}</Text>
+    </View>
+  );
+}
+
+/** The mockup's grey `.btn` beside "send a nudge": the follow state, ink on the sunken grey. */
+function GreyAction({ title, onPress, disabled, testID, accessibilityLabel }: { title: string; onPress: () => void; disabled: boolean; testID: string; accessibilityLabel: string }) {
+  const { theme, colorScheme } = useTheme();
+  const c = theme.colors;
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => ({ minHeight: mk(46), borderRadius: mk(23), alignItems: 'center', justifyContent: 'center', paddingHorizontal: mk(14), backgroundColor: mockBg2(c, colorScheme), opacity: disabled ? 0.6 : pressed ? 0.8 : 1 })}
+    >
+      <AppText style={{ fontFamily: fonts.fontUi[800], fontSize: mk(15), lineHeight: mk(20), color: c.text }}>{title}</AppText>
+    </Pressable>
+  );
+}
+
+/** The mockup's `.arch`: the friend's initial (or photo) in an arch, on their fixed tone. */
+function ArchAvatar({ name, userId, photoUrl, showPhoto }: { name: string; userId: string; photoUrl?: string | null; showPhoto: boolean }) {
+  const [failed, setFailed] = useState(false);
+  const w = mk(76);
+  const h = mk(88);
+  const photo = showPhoto && photoUrl && !failed ? photoUrl : null;
+  return (
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={{ width: w, height: h, borderTopLeftRadius: w / 2, borderTopRightRadius: w / 2, borderBottomLeftRadius: mk(14), borderBottomRightRadius: mk(14), overflow: 'hidden', alignItems: 'center', justifyContent: 'center', backgroundColor: avatarTone(userId) }}
+    >
+      {photo ? (
+        <Image source={{ uri: photo }} style={{ width: w, height: h }} contentFit="cover" onError={() => setFailed(true)} />
+      ) : (
+        <Text style={{ color: light.onPrimaryFill, fontFamily: fonts.fontUi[900], fontSize: mk(34), lineHeight: mk(44) }}>{initialsOf(name)}</Text>
+      )}
+    </View>
+  );
+}
+
+/** The mockup's `.fwhere`: "now in" and the friend's unit, on that unit's colour, with the unit's key word in Arabic. */
+function WhereBanner({ unitId, number, title }: { unitId: string; number: number; title: string }) {
+  const gender = useAppStore((st) => st.prefs.addressGender);
+  const keyId = (getUnit(unitId)?.newItems ?? []).find((id) => !id.startsWith('g.') && lexicon[id]);
+  const keyWord = keyId ? resolveGender(lexicon[keyId]!.text, gender).ar : null;
+  return (
+    <AccentProvider accent={accentForUnit(unitId)}>
+      <WhereBody keyWord={keyWord} label={number === 0 ? title : `${copy.profile.unitWord} ${number} · ${title}`} />
+    </AccentProvider>
+  );
+}
+
+function WhereBody({ keyWord, label }: { keyWord: string | null; label: string }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  return (
+    <View testID="friend-where" accessible accessibilityLabel={`${copy.profile.nowIn} ${label}`} style={{ minHeight: mk(44), borderRadius: mk(14), backgroundColor: c.primaryFill, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: mk(14), paddingVertical: mk(4), gap: mk(10) }}>
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mk(11), lineHeight: mk(14), color: c.onPrimaryFill, opacity: 0.9, textAlign: textAlignStart }}>{copy.profile.nowIn}</Text>
+        <Text numberOfLines={1} style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13), lineHeight: mk(18), color: c.onPrimaryFill, textAlign: textAlignStart }}>{label}</Text>
       </View>
-      <AppText variant="heSmall" color="textSecondary">
-        {label}
-      </AppText>
+      {keyWord ? <Text accessibilityLanguage="ar" numberOfLines={1} style={{ fontFamily: fonts.fontAr[500], fontSize: mk(22), lineHeight: mk(34), color: c.onPrimaryFill, writingDirection: 'rtl', maxWidth: '45%' }}>{keyWord}</Text> : null}
+    </View>
+  );
+}
+
+/** The mockup's `.heat`: the last 30 days as squares, ten to a row, oldest first from the right; a day with activity is filled. */
+function MonthSquares({ days }: { days: readonly ActivityDay[] }) {
+  const { theme, colorScheme } = useTheme();
+  const c = theme.colors;
+  const n = activeDayCount(days);
+  const rows = [days.slice(0, 10), days.slice(10, 20), days.slice(20, 30)];
+  return (
+    <View style={{ gap: mk(6) }} testID="friend-activity" accessible accessibilityLabel={copy.profile.activityA11y(n, days.length)}>
+      <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(16), color: c.text, textAlign: textAlignStart }}>{copy.profile.activity30Title}</Text>
+      <View style={{ gap: mk(4) }}>
+        {rows.map((row, r) => (
+          <View key={r} style={{ flexDirection: rowFromRight, gap: mk(4) }}>
+            {row.map((d) => (
+              <View key={d.day} style={{ flex: 1, aspectRatio: 1, borderRadius: mk(4), backgroundColor: d.active ? c.primaryFill : mockBg2(c, colorScheme) }} />
+            ))}
+          </View>
+        ))}
+      </View>
     </View>
   );
 }
@@ -256,7 +343,11 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
 
   const header = (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-      <BackRow onPress={onBack} testID="friend-back" />
+      <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel={copy.back} testID="friend-back" hitSlop={10} style={{ minWidth: 44, minHeight: 44, justifyContent: 'center' }}>
+        <View style={{ transform: [{ rotate: '-90deg' }], alignSelf: 'flex-start' }}>
+          <Icon name="chevronDown" size={24} color="textSecondary" />
+        </View>
+      </Pressable>
       {showMore ? (
         <IconButton testID="friend-more" label={copy.profile.moreA11y} onPress={() => { setReason(null); setOverlay('more'); }}>
           <FriendsIcon name="more" size={24} />
@@ -307,127 +398,58 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
     );
   } else {
     const relation = data.relation;
-    const week = full ? friendWeek(full, today) : null;
     const streak = full ? friendStreakNow(full, today) : 0;
     const level = full ? friendLevel(full.completedLessons, view.sections) : null;
     const unit = full ? unitInfoOf(full.currentStepId, view.index) : null;
-    const lastActive = full ? lastActiveLabel(lastActiveKind(full, today)) : '';
-    // The 7- and 30-day chart needs the server's list; an older server sends none and the profile keeps the week dots and the note.
-    const week7 = full ? activityDays(full, today, 7) : null;
     const month30 = full ? activityDays(full, today, 30) : null;
-    // The 7-day row is bars of XP and sessions when the server sent `recentDays` (ADR 0010), else the squares.
-    const dayBars = full ? recentDayBars(full.recentDays, full.lastActiveDay, today) : null;
+    // An older server sends no 30-day list: the week dots stand in for the squares, and the week's count for the month's.
+    const week = full && !month30 ? friendWeek(full, today) : null;
     const followsMe = relation === 'follows_you';
     // The friend's latest day of activity: the fresher of the profile and the list row.
     const latestDay = [full?.lastActiveDay, listRow?.lastActiveDay].filter((d): d is string => typeof d === 'string').sort().pop() ?? null;
     const nudge = nudgeState(listRow ? { id: userId, mutual: listRow.mutual, lastActiveDay: latestDay } : null, today, nudgedToday);
     const showPhoto = !!full && relation !== 'none';
+    const handleLine = [data.handle && hasPersonName(data) ? ltr(`@${data.handle}`) : null, followsMe ? copy.profile.followsMe : null].filter(Boolean).join(' · ');
 
+    // The mockup's `.fact`: "send a nudge" in the friend's unit colour beside the follow state in grey.
+    const nudgeButton =
+      nudge === 'can' || nudge === 'sent' ? (
+        <AccentProvider accent={accentForUnit(unit?.unitId ?? null)}>
+          <Button testID={`nudge-${userId}`} title={nudge === 'sent' ? nudgeCopy.sentToday : copy.profile.sendNudge} size="lg" fullWidth disabled={nudge === 'sent'} accessibilityLabel={nudge === 'sent' ? nudgeCopy.sentToday : nudgeCopy.buttonA11y(name)} onPress={() => setNudgeOpen(true)} />
+        </AccentProvider>
+      ) : null;
     let button: ReactNode = null;
     if (relation === 'following') {
-      button = <Button testID="friend-follow" title={copy.profile.following} variant="secondary" size="lg" fullWidth loading={busy} disabled={actionsDisabled} accessibilityLabel={copy.profile.followingA11y(name)} onPress={() => setOverlay('unfollow')} />;
+      button = <GreyAction testID="friend-follow" title={copy.profile.followingCheck} disabled={busy || actionsDisabled} accessibilityLabel={copy.profile.followingA11y(name)} onPress={() => setOverlay('unfollow')} />;
     } else if (relation === 'requested') {
-      button = (
-        <View style={{ gap: theme.space.s2 }}>
-          <Button testID="friend-follow" title={copy.profile.requested} variant="secondary" size="lg" fullWidth loading={busy} disabled={actionsDisabled} accessibilityLabel={copy.profile.requestedA11y} onPress={() => void cancelRequest()} />
-          <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }}>
-            {copy.profile.requestedHint}
-          </AppText>
-        </View>
-      );
+      button = <GreyAction testID="friend-follow" title={copy.profile.requested} disabled={busy || actionsDisabled} accessibilityLabel={copy.profile.requestedA11y} onPress={() => void cancelRequest()} />;
     } else if (relation !== 'self') {
       button = <Button testID="friend-follow" title={data.private ? copy.profile.followPrivate : copy.profile.follow} size="lg" fullWidth loading={busy} disabled={actionsDisabled} accessibilityLabel={copy.profile.followA11y(name)} onPress={() => void follow()} />;
     }
 
     body = (
-      <View style={{ gap: theme.space.s5 }}>
-        <View style={{ alignItems: 'center', gap: theme.space.s3 }}>
-          <PersonAvatar name={personInitialSource(data)} userId={data.id} size="xl" photoUrl={full?.avatarUrl} showPhoto={showPhoto} />
-          <AppText variant="heH1" accessibilityRole="header" style={{ textAlign: 'center' }} testID="friend-name">
+      <View style={{ gap: mk(12) }}>
+        <View style={{ alignItems: 'center', gap: 2 }}>
+          <ArchAvatar name={personInitialSource(data)} userId={data.id} photoUrl={full?.avatarUrl} showPhoto={showPhoto} />
+          <Text accessibilityRole="header" testID="friend-name" style={{ marginTop: mk(6), fontFamily: fonts.fontUi[900], fontSize: mk(20), lineHeight: mk(28), color: theme.colors.text, textAlign: 'center' }}>
             {name}
-          </AppText>
-          <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center', gap: theme.space.s3 }}>
-            {data.handle && hasPersonName(data) ? (
-              <AppText variant="heSmall" color="textSecondary" testID="friend-handle">
-                {ltr(`@${data.handle}`)}
-              </AppText>
-            ) : null}
-            {followsMe ? <Chip label={copy.profile.followsMe} testID="friend-follows-me" /> : null}
-          </View>
+          </Text>
+          {handleLine ? (
+            <Text testID="friend-handle" style={{ fontFamily: fonts.fontUi[500], fontSize: mk(12), lineHeight: mk(17), color: theme.colors.textSecondary, textAlign: 'center' }}>
+              {handleLine}
+            </Text>
+          ) : null}
         </View>
 
-        {button}
-        {actionsDisabled && button ? (
-          <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }} testID="friend-offline-actions">
-            {copy.offlineActions}
-          </AppText>
-        ) : null}
-
-        {nudge === 'can' || nudge === 'sent' ? (
-          <View style={{ alignItems: 'center' }}>
-            <NudgeButton userId={userId} state={nudge} name={name} onPress={() => setNudgeOpen(true)} />
-          </View>
-        ) : null}
-        {nudge === 'studied' ? (
-          <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }} testID="friend-studied-today">
-            {nudgeCopy.studiedToday}
-          </AppText>
-        ) : null}
-
-        {full && week && level ? (
+        {full && level ? (
           <>
-            <Card variant="raised" style={{ gap: theme.space.s5 }} testID="friend-stats">
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.space.s5 }}>
-                <Stat value={String(streak)} label={copy.profile.statStreak} icon={<Icon name="flame" size={22} color={streak > 0 ? 'streak' : 'textTertiary'} />} />
-                <Stat value={String(full.streakLongest)} label={copy.profile.statLongest} />
-                <Stat value={String(week.strengthened)} label={copy.profile.statStrengthened} />
-              </View>
-              <View style={{ gap: theme.space.s3 }}>
-                <AppText variant="heCaption" color="textSecondary">
-                  {copy.profile.weekTitle}
-                </AppText>
-                <WeekDots week={week} labels testID="friend-week" />
-              </View>
-              <AppText variant="heCaption" color="textTertiary" testID="friend-xp">
-                {copy.profile.statXp(groupDigits(full.totalXp))}
-              </AppText>
-            </Card>
-
-            <Card variant="flat" style={{ gap: theme.space.s4 }} testID="friend-level">
-              <AppText variant="heCaption" color="textSecondary">
-                {copy.profile.levelTitle}
-              </AppText>
-              <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: theme.space.s3, flexWrap: 'wrap' }}>
-                <AppText variant="heH2" color="primary" testID="friend-level-current">
-                  {levelText(level.level)}
-                </AppText>
-                {level.nextLevel ? (
-                  <AppText variant="heSmall" color="textSecondary">
-                    {copy.profile.levelToTarget(`${Math.round(level.fractionToNext * 100)}%`, levelText(level.nextLevel))}
-                  </AppText>
-                ) : null}
-              </View>
-              <LevelScale level={level.level} position={level.position} />
-              {full.currentStepId === null || unit ? (
-                <AppText variant="heSmall" color="textSecondary">
-                  {copy.profile.unitCurrent(unit)}
-                </AppText>
-              ) : null}
-              <AppText variant="heSmall" color="textSecondary">
-                {lessonsLabel(full.completedLessons)}
-              </AppText>
-              <AppText variant="heCaption" color="textTertiary">
-                {lastActive}
-              </AppText>
-            </Card>
-
-            {week7 && month30 ? (
-              <ActivityChart week={week7} month={month30} bars={dayBars} />
-            ) : (
-              <AppText variant="heCaption" color="textTertiary" testID="friend-activity-note">
-                {copy.profile.activityNote}
-              </AppText>
-            )}
+            {unit ? <WhereBanner unitId={unit.unitId} number={unit.number} title={unit.title} /> : null}
+            <View style={{ flexDirection: rowFromRight, gap: mk(6) }} testID="friend-stats">
+              <Kpi value={String(streak)} label={copy.profile.statStreak} />
+              <Kpi value={levelText(level.level)} label={copy.profile.statLevel} testID="friend-level-current" />
+              {month30 ? <Kpi value={String(activeDayCount(month30))} label={copy.profile.statMonth} /> : <Kpi value={String(full.streakLongest)} label={copy.profile.statLongest} />}
+            </View>
+            {month30 ? <MonthSquares days={month30} /> : week ? <WeekDots week={week} labels testID="friend-week" /> : null}
           </>
         ) : (
           <Card variant="soft" style={{ flexDirection: 'row', alignItems: 'flex-start', gap: theme.space.s4 }} testID="friend-locked">
@@ -443,9 +465,29 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
           </Card>
         )}
 
-        {entry && entry.fetchedAt > 0 ? (
+        <View style={{ flexDirection: rowFromRight, gap: mk(8), marginTop: mk(4) }}>
+          {nudgeButton ? <View style={{ flex: 1 }}>{nudgeButton}</View> : null}
+          {button ? <View style={{ flex: 1 }}>{button}</View> : null}
+        </View>
+        {relation === 'requested' ? (
+          <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }}>
+            {copy.profile.requestedHint}
+          </AppText>
+        ) : null}
+        {nudge === 'studied' ? (
+          <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }} testID="friend-studied-today">
+            {nudgeCopy.studiedToday}
+          </AppText>
+        ) : null}
+        {actionsDisabled && button ? (
+          <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }} testID="friend-offline-actions">
+            {copy.offlineActions}
+          </AppText>
+        ) : null}
+
+        {entry && entry.fetchedAt > 0 && stale === 'offline' ? (
           <AppText variant="heCaption" color="textTertiary" testID="friend-updated">
-            {stale === 'offline' ? copy.offlineBanner(agoHe(entry.fetchedAt, now)) : copy.updated(agoHe(entry.fetchedAt, now))}
+            {copy.offlineBanner(agoHe(entry.fetchedAt, now))}
           </AppText>
         ) : null}
         {stale && stale !== 'offline' ? (

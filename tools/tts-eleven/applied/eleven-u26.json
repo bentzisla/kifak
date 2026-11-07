@@ -724,9 +724,9 @@
   "gender": "f",
   "voice": "Salma",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t1",
   "ar": "ولا يهمِّك",
-  "sent": "ولا يهمِّك"
+  "sent": "ولا يْهِمِّك"
  },
  {
   "key": "9cac017f50a24a6b",
@@ -904,9 +904,9 @@
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t1",
   "ar": "شرّفتنا",
-  "sent": "شرّفتنا"
+  "sent": "شَرَّفْتْنا"
  },
  {
   "key": "6dfc7f6e7f9b4d49",
@@ -1102,9 +1102,9 @@
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t1",
   "ar": "شرّفتنا!",
-  "sent": "شرّفتنا!"
+  "sent": "شَرَّفْتْنا!"
  },
  {
   "key": "7f59f0c2d4e487b8",
@@ -1246,9 +1246,9 @@
   "gender": "f",
   "voice": "Salma",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t1",
   "ar": "لسّا بكّير! بس تمام، شرّفتنا يا كريم.",
-  "sent": "لسّا بكّير! بس تمام، شرّفتنا يا كريم."
+  "sent": "لسّا بكّير! بس تمام، شَرَّفْتْنا يا كريم."
  },
  {
   "key": "7463492d9ecfb6a7",

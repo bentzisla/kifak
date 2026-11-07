@@ -9,6 +9,7 @@ import { AppText, Button, Icon, fonts, mk, space, type, useReduceMotion, useThem
 
 import { lexicon, type CardRef } from '@/data';
 import { answerCardLabel, feedbackBodyMaxHeight, listenMeaning, wordChangeLines } from '../feedbackLayout';
+import { dialectNoteLines } from '../dialectNotes';
 import { arTextsOf } from '../inlineTranslit';
 import { isArabicAnswer, lexiconTranslit } from '../text';
 import { ArabicBlock } from './ArabicBlock';
@@ -63,6 +64,8 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   // answer, so it gets no second card; its audio sits beside the edit.
   // The mockup's wrong sheet: the learner's own sentence with the wrong word struck and the right one beside it. A typed
   // answer, or tiles with a wrong, missing or extra tile (core leaves `words` out for tiles only in the wrong order).
+  // A correct answer in a spoken variant of the taught form: why it is also right (Ben, 2026-11-06).
+  const dialectLines = v === 'correct' ? dialectNoteLines(result.dialect) : [];
   const attempt = answer?.kind === 'typed' ? answer.text : answer?.kind === 'tiles' ? answer.tiles.join(' ') : undefined;
   const editShowsAnswer = v === 'wrong' && !isPairs && attempt !== undefined && !!result.words && typeof result.correctAnswer !== 'string';
   const answerLabel = answerCardLabel({
@@ -72,6 +75,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
     skipped: result.skipped,
     expectedCount: exercise.kind === 'speak_respond' ? exercise.expected.length : undefined,
     matched: result.matched,
+    dialect: dialectLines.length > 0,
   });
 
   // match_pairs "wrong" = pairs were matched after mistakes: a gentle "done" sheet without the answer.
@@ -206,6 +210,19 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
         )}
         {editShowsAnswer && answer?.kind === 'tiles' && (
           <TypedAttempt typed={attempt!} diff={undefined} words={result.words} correct={result.correctAnswer} verb="בחרת" />
+        )}
+        {dialectLines.length > 0 && (
+          <View testID="feedback-dialect" style={styles.explain}>
+            <View style={styles.explainHead}>
+              <Icon name="lightbulb" size={18} color="primary" />
+              <AppText variant="heSmall" color="primary" style={{ flex: 1 }}>
+                גם ככה נכון. למה?
+              </AppText>
+            </View>
+            {dialectLines.map((line) => (
+              <RichLine key={line} line={RLM + line} variant="heSmall" translit={explainTranslit} />
+            ))}
+          </View>
         )}
         {answerLabel !== null && !editShowsAnswer && (
           <LabelCard label={answerLabel} tone="good">

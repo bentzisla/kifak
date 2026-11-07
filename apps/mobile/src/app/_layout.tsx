@@ -214,7 +214,15 @@ export default function RootLayout() {
   return (
     <ThemeProvider scheme={themePref === 'system' ? undefined : themePref}>
       <ReportHost>
-        <Stack screenOptions={{ headerShown: false }} />
+        <Stack screenOptions={{ headerShown: false }}>
+          {/* The one-time "save your progress" offer after the first lesson is a sheet over the screen below it (the mockup's `.ccard`). */}
+          <Stack.Screen
+            name="account/index"
+            options={({ route }) =>
+              (route.params as { from?: string } | undefined)?.from === 'first-lesson' ? { presentation: 'transparentModal', animation: 'fade' } : {}
+            }
+          />
+        </Stack>
       </ReportHost>
     </ThemeProvider>
   );

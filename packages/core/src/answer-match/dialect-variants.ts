@@ -19,7 +19,7 @@
  */
 import { normalizeArabic } from './arabic';
 import { normalizeTranslit } from './translit';
-import type { AnswerScript } from './bas-order';
+import { expandBasAnswers, type AnswerScript } from './bas-order';
 
 /** At most this many forms of one text (several ما in one answer multiply). */
 const MAX_VARIANTS = 48;
@@ -37,20 +37,28 @@ const AR_PLURAL_SUFFIX_EXCEPT = new Set(['بفهم', 'افهم', 'تفهم', 'ي
 
 type Rewrite = (words: readonly string[]) => string[][];
 
-/** Every way to rewrite one occurrence of a rule, applied to each occurrence in turn (kept below `MAX_VARIANTS`). */
-function expandWith(texts: string[], rewrite: Rewrite): string[] {
-  const out = [...texts];
-  const seen = new Set(out);
-  for (let i = 0; i < out.length && out.length < MAX_VARIANTS; i++) {
-    for (const words of rewrite(out[i]!.split(' '))) {
+/**
+ * The rules above, by name: `future` رح / راح, `negation` the ش forms, `last` اللي فات / الماضي / هداك, `keefHaal` كيفك /
+ * كيف حالك, `pluralSuffix` ـكو / ـكم and ـهن / ـهم. The feedback sheet explains the one a correct answer used.
+ */
+export type DialectRule = 'future' | 'negation' | 'last' | 'keefHaal' | 'pluralSuffix';
+
+/**
+ * Every way to rewrite one occurrence of a rule, applied to each occurrence in turn (kept below `MAX_VARIANTS`). `forms`
+ * maps each form to the rules that made it from the original text; a new form adds `id` to its source's rules.
+ */
+function expandWith(forms: Map<string, readonly DialectRule[]>, id: DialectRule, rewrite: Rewrite): void {
+  const list = [...forms.keys()];
+  for (let i = 0; i < list.length && forms.size < MAX_VARIANTS; i++) {
+    const from = forms.get(list[i]!)!;
+    for (const words of rewrite(list[i]!.split(' '))) {
       const s = words.join(' ');
-      if (s !== '' && !seen.has(s) && out.length < MAX_VARIANTS) {
-        seen.add(s);
-        out.push(s);
+      if (s !== '' && !forms.has(s) && forms.size < MAX_VARIANTS) {
+        forms.set(s, from.includes(id) ? from : [...from, id]);
+        list.push(s);
       }
     }
   }
-  return out;
 }
 
 /** Each word `i` for which `at` gives replacement words: one rewrite per (position, replacement). */
@@ -141,9 +149,20 @@ const heKeefHaal = perWord((w, i) => {
   return m ? [['כיפ', `חאל${m[1]}`]] : undefined;
 });
 
-const RULES: Partial<Record<string, Rewrite[]>> = {
-  ar: [arFuture, arNegation, arLast, arKeefHaal, arPluralSuffix],
-  translit: [heFuture, heNegation, heLast, heKeefHaal],
+const RULES: Partial<Record<string, [DialectRule, Rewrite][]>> = {
+  ar: [
+    ['future', arFuture],
+    ['negation', arNegation],
+    ['last', arLast],
+    ['keefHaal', arKeefHaal],
+    ['pluralSuffix', arPluralSuffix],
+  ],
+  translit: [
+    ['future', heFuture],
+    ['negation', heNegation],
+    ['last', heLast],
+    ['keefHaal', heKeefHaal],
+  ],
 };
 
 /** Words that say "not" by themselves: ما, مش, and the fixed فش / مفش / مكنش. */
@@ -157,23 +176,48 @@ function negationMarks(text: string): number {
   return text.split(' ').filter((w) => NEGATION_WORDS.has(w)).length;
 }
 
+/** The normalized form of `text` and its variants, each with the rules that made it (the original: none). */
+function variantRules(text: string, mode: AnswerScript): Map<string, readonly DialectRule[]> | undefined {
+  // An "A / B" text is matched by its parts elsewhere (`slashAlternatives`); normalizing would merge them into one.
+  const rules = RULES[mode];
+  if (!rules || text.includes('/')) return undefined;
+  const norm = mode === 'ar' ? normalizeArabic(text) : normalizeTranslit(text);
+  const forms = new Map<string, readonly DialectRule[]>([[norm, []]]);
+  for (const [id, rule] of rules) expandWith(forms, id, rule);
+  return forms;
+}
+
 /**
  * `text` and the spoken variants the course also accepts for it (the authored text first). `speech`: only the variants
  * that keep every ما (see `negationMarks`).
  */
 export function dialectVariants(text: string, mode: AnswerScript, opts: { speech?: boolean } = {}): string[] {
-  // An "A / B" text is matched by its parts elsewhere (`slashAlternatives`); normalizing would merge them into one.
-  const rules = RULES[mode];
-  if (!rules || text.includes('/')) return [text];
-  const norm = mode === 'ar' ? normalizeArabic(text) : normalizeTranslit(text);
-  let forms = [norm];
-  for (const rule of rules) forms = expandWith(forms, rule);
-  const marks = negationMarks(norm);
-  const extra = forms.slice(1).filter((f) => f !== norm && (!opts.speech || negationMarks(f) >= marks));
+  const forms = variantRules(text, mode);
+  if (!forms) return [text];
+  const [norm, ...rest] = [...forms.keys()];
+  const marks = negationMarks(norm!);
+  const extra = rest.filter((f) => f !== norm && (!opts.speech || negationMarks(f) >= marks));
   return [text, ...extra];
 }
 
 /** Every text of `texts` with its dialect variants, without repeats. */
 export function withDialectVariants(texts: readonly string[], mode: AnswerScript, opts: { speech?: boolean } = {}): string[] {
   return [...new Set(texts.flatMap((t) => dialectVariants(t, mode, opts)))];
+}
+
+/**
+ * Which dialect rules a typed answer used, against the authored answers it was accepted for: none when it is one of
+ * them (in any بس order), else the rules of the first authored answer's variant it spells exactly. A typo on top of a
+ * variant, or an answer accepted some other way (a lexicon `acceptedVariants` form the rules do not make), gives none.
+ */
+export function dialectRulesUsed(input: string, authored: readonly string[], mode: AnswerScript): DialectRule[] {
+  const norm = mode === 'ar' ? normalizeArabic : normalizeTranslit;
+  const typed = norm(input);
+  const forms = authored.flatMap((a) => expandBasAnswers(a, mode));
+  if (forms.some((f) => norm(f) === typed)) return [];
+  for (const f of forms) {
+    const rules = variantRules(f, mode)?.get(typed);
+    if (rules && rules.length > 0) return [...rules];
+  }
+  return [];
 }
