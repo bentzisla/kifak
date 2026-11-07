@@ -250,8 +250,7 @@ sections:
     id: cp7
     titleHe: 'Checkpoint 7: משא ומתן על חוזה (5 דקות)'
 - id: 8
-  titleHe: דקויות ומגוון
-  cefr: C1
+  titleHe: 'העמקה: דקויות ומגוון'
   units:
   - id: u63
     titleHe: מבטאים א' — עיר, כפר, בדואים
@@ -277,8 +276,7 @@ sections:
     id: cp8
     titleHe: 'Checkpoint 8: פאנל הורים + שחזור סיפור (10 דקות)'
 - id: 9
-  titleHe: כמו מקומי
-  cefr: C2
+  titleHe: 'העמקה: כמו מקומי'
   units:
   - id: u73
     titleHe: ניבים ופתגמים ב'
@@ -302,4 +300,4 @@ sections:
     titleHe: גמר
   checkpoint:
     id: cp9
-    titleHe: 'Checkpoint 9: הערכת C2'
+    titleHe: 'Checkpoint 9: סיכום ההעמקה'

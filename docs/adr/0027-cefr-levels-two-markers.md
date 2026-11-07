@@ -1,14 +1,14 @@
 # ADR 0027 · CEFR levels: one definition, two markers, and what a level means
 
-- Status: **accepted** (Ben, 2026-11-07, project thread "Align the app's levels with CEFR": "מקבל את ההמלצות שלך לחלוטין", with a double scale and a can-do description per level added).
-- Amends: [ADR 0005](0005-learner-feedback-explanations-levels.md) (the level map: two markers, no hours), [ADR 0022](0022-level-vocabulary-standard.md) (`verifiable` in the level list; its section deadlines become the app's level boundaries), [ADR 0023](0023-catch-up-lessons.md) §5 (the cap now uses the same boundaries as the scale).
+- Status: **accepted** (Ben, 2026-11-07, project thread "Align the app's levels with CEFR": "מקבל את ההמלצות שלך לחלוטין", with a double scale and a can-do description per level added; §6 the same day, on the decision card "מה לעשות עם מקטעים 8 ו-9 שמסומנים C1 ו-C2?": "עד B2, ואז העמקה").
+- Amends: [ADR 0006](0006-full-syllabus-to-c2.md) (§6: the syllabus past B2 is deepening, not C1–C2), [ADR 0005](0005-learner-feedback-explanations-levels.md) (the level map: two markers, no hours), [ADR 0022](0022-level-vocabulary-standard.md) (`verifiable` in the level list; its section deadlines become the app's level boundaries), [ADR 0023](0023-catch-up-lessons.md) §5 (the cap now uses the same boundaries as the scale).
 - Builds on: the CEFR review of 2026-11-07 ([report](https://claude.ai/artifact/HC5n2XfkKvVuimkaFuXF1q)): the content of U01–U16 covers A1 and U17–U24 covers A2 in speech, but the app showed each level one boundary early, counted 60 hours for what the path teaches in about 4, and measured nothing.
 
 ## Decision
 
 ### 1. One definition of a level
 
-A learner reaches a level when the course has taught the section that completes it (ADR 0022 §2): **A1 at the end of U16, A2 at the end of U24, B1 at the end of U42, B2 at the end of U62**, C1 at U72, C2 at U82. The scale's section bands (`SECTION_BANDS`, `packages/core/src/progress/level.ts`) follow it: Section 1 0 → 0.5, Section 2 0.5 → 1, Section 3 1 → 2, Section 4 2 → 2.5, Section 5 2.5 → 3, Section 6 3 → 3.5, Section 7 3.5 → 4, Section 8 4 → 5, Section 9 5 → 6. The section labels in `content/course.yaml` (`cefr`) say what each section's material is: Pre-A1, A1, A2, A2+, B1, B1+, B2, C1, C2. The catch-up cap of ADR 0023 §5 (`LEVEL_LAST_UNIT`) already used these boundaries; scale and cap now agree.
+A learner reaches a level when the course has taught the section that completes it (ADR 0022 §2): **A1 at the end of U16, A2 at the end of U24, B1 at the end of U42, B2 at the end of U62**; B2 is the top (§6). The scale's section bands (`SECTION_BANDS`, `packages/core/src/progress/level.ts`) follow it: Section 1 0 → 0.5, Section 2 0.5 → 1, Section 3 1 → 2, Section 4 2 → 2.5, Section 5 2.5 → 3, Section 6 3 → 3.5, Section 7 3.5 → 4; Sections 8 and 9 are not mapped (§6). The section labels in `content/course.yaml` (`cefr`) say what each section's material is: Pre-A1, A1, A2, A2+, B1, B1+, B2, and none for Sections 8 and 9 (§6). The catch-up cap of ADR 0023 §5 (`LEVEL_LAST_UNIT`) already used these boundaries; scale and cap now agree.
 
 ### 2. Two markers on one scale
 
@@ -30,6 +30,14 @@ The map no longer counts guided-study hours (`CUMULATIVE_HOURS` is removed). The
 ### 5. Wording
 
 "הרמה שהגעת אליה" becomes "החומר שסיימת"; the note that the scale is CEFR for speech and that the material is not a test is always visible, not behind a toggle; B1's name on the ladder is "מסתדר ברוב המצבים" (CEFR B1 is familiar topics, not "the world").
+
+### 6. The app's claims stop at B2
+
+C1 and C2 are near-native command: effortless understanding of almost anything heard, fine shades of meaning, register and humour on demand (CEFR global scale). They take on the order of 1,000–1,200 guided hours plus years of real conversation, include reading and writing (out of scope, ADR 0001), and are judged on exactly what no reviewer can check here today (ADR 0024). A short-lesson app cannot credibly promise them. So:
+
+- `LEVELS` ends at B2; no screen, label or estimate names C1 or C2.
+- Sections 8 and 9 stay in the syllabus (docs/07, ADR 0006) as **deepening** (העמקה): accents, registers, Hebrew inside Arabic, idioms, humour, fast speech, media. Their `course.yaml` sections carry no `cefr` and their titles say "העמקה"; they add nothing to the scale (`SECTION_BANDS` does not map them, as Section 0).
+- docs/07 keeps the content of U63–U82 and its own targets as a plan; the CEFR column and headers say "past B2" instead of C1/C2, and checkpoint CP9 is "a deepening checkpoint", not a C2 assessment.
 
 ## Consequences
 

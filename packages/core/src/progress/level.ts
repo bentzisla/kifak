@@ -7,10 +7,11 @@
 
 import { LESSON_XP, XP_PER_GOAL_MINUTE } from './xp';
 
-export const LEVELS = ['Pre-A1', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
+/** The scale stops at B2 (ADR 0027 §6): the app never claims C1 or C2. */
+export const LEVELS = ['Pre-A1', 'A1', 'A2', 'B1', 'B2'] as const;
 export type Level = (typeof LEVELS)[number];
 
-/** Scale coordinate: Pre-A1 = 0, A1 = 1, A2 = 2, B1 = 3, B2 = 4, C1 = 5, C2 = 6; fractions are progress toward the next level. */
+/** Scale coordinate: Pre-A1 = 0, A1 = 1, A2 = 2, B1 = 3, B2 = 4; fractions are progress toward the next level. */
 export type LevelPosition = number;
 
 /**
@@ -23,8 +24,7 @@ export const LESSON_MINUTES = LESSON_XP / XP_PER_GOAL_MINUTE;
 export const TARGET_LEVEL: Level = 'B2';
 
 /**
- * The levels the app draws as its scale: Pre-A1 up to the target. C1 and C2 exist in `LEVELS` (the position and the
- * level label keep counting) but the learner's map stops at the goal, where the position clamps.
+ * The levels the app draws as its scale: Pre-A1 up to the target, which is the top of `LEVELS` (ADR 0027 §6).
  */
 export const SCALE_LEVELS: readonly Level[] = LEVELS.slice(0, LEVELS.indexOf(TARGET_LEVEL) + 1);
 
@@ -39,10 +39,10 @@ export const PACE_MIN_ACTIVE_DAYS = 2;
 /**
  * Where each course section (docs/07 §5, content/course.yaml `cefr`) starts and ends on the scale. ADR 0027 §1: a level is
  * reached at the end of the section that completes its word list (ADR 0022 §2): A1 at U16 (end of Section 2), A2 at U24
- * (Section 3), B1 at U42 (Section 5), B2 at U62 (Section 7), C1 at U72 (Section 8), C2 at U82 (Section 9). Section 1
+ * (Section 3), B1 at U42 (Section 5), B2 at U62 (Section 7). Section 1
  * (survival Arabic) covers the first half of A1 and Section 4 (a bridge, ADR 0022 §2) the first half of B1; Section 6
  * (B1+) the first half of B2. `LEVEL_LAST_UNIT` (./catchUp.ts) names the same boundaries for the catch-up cap.
- * Section 0 (sounds, reading) is pre-level and not mapped.
+ * Section 0 (sounds, reading) is pre-level and Sections 8-9 (deepening, past B2, ADR 0027 §6) post-level: neither is mapped.
  */
 export const SECTION_BANDS: Record<number, readonly [number, number]> = {
   1: [0, 0.5],
@@ -52,8 +52,6 @@ export const SECTION_BANDS: Record<number, readonly [number, number]> = {
   5: [2.5, 3],
   6: [3, 3.5],
   7: [3.5, 4],
-  8: [4, 5],
-  9: [5, 6],
 };
 
 export type LevelSection = { id: number; plannedLessons: number };
@@ -127,13 +125,13 @@ export type LevelEstimate = {
   position: LevelPosition;
   /** The level the finished material reaches (floor of the position). */
   level: Level;
-  /** The next level on the scale, or undefined at C2. */
+  /** The next level on the scale, or undefined at B2 (the top, ADR 0027 §6). */
   nextLevel?: Level;
   /** 0..1 progress from `level` to `nextLevel`. */
   fractionToNext: number;
   /** Lessons finished on the guided path (inputs echoed for UI). */
   completedLessons: number;
-  /** Planned lessons across mapped sections (to C2; B2 and beyond also need outside practice). */
+  /** Planned lessons across mapped sections (Sections 8-9 are past the scale, ADR 0027 §6; B2 also needs outside practice). */
   plannedLessons: number;
   /** Lessons on the path up to the end of the B2 material. */
   lessonsAtTarget: number;

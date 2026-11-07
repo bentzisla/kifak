@@ -14,7 +14,7 @@ describe('level', () => {
     expect(LESSON_MINUTES).toBe(5);
     expect(e.monthsToTarget).toBeCloseTo((280 * 5) / 10 / 30); // two lessons a day
     expect(e.monthsToNext).toBeCloseTo((80 * 5) / 10 / 30);
-    expect(e.plannedLessons).toBe(360);
+    expect(e.plannedLessons).toBe(280); // Sections 8-9 are past the scale (ADR 0027 §6)
     expect(e.completedLessons).toBe(0);
     expect(e.fractionToTarget).toBe(0);
     expect(e.paceSource).toBe('goal');
@@ -28,12 +28,12 @@ describe('level', () => {
     expect(levelPosition(sections, 200)).toBeCloseTo(3);
     expect(levelPosition(sections, 240)).toBeCloseTo(3.5);
     expect(levelPosition(sections, 280)).toBeCloseTo(4);
-    expect(levelPosition(sections, 320)).toBeCloseTo(5);
-    expect(levelPosition(sections, 10_000)).toBeCloseTo(6);
+    expect(levelPosition(sections, 320)).toBe(4); // Sections 8-9 add no level (ADR 0027 §6)
+    expect(levelPosition(sections, 10_000)).toBe(4);
   });
   it('lessonsToReach inverts levelPosition', () => {
-    for (const n of [0, 13, 40, 80, 97, 120, 200, 279, 280, 360]) expect(lessonsToReach(sections, levelPosition(sections, n))).toBe(n);
-    expect(lessonsToReach(sections, 7)).toBe(360);
+    for (const n of [0, 13, 40, 80, 97, 120, 200, 279, 280]) expect(lessonsToReach(sections, levelPosition(sections, n))).toBe(n);
+    expect(lessonsToReach(sections, 7)).toBe(280);
   });
   it('shortens with a bigger daily goal and with progress', () => {
     const a = levelEstimate({ sections, completedLessons: 10, dailyGoalMinutes: 10 });
@@ -56,18 +56,18 @@ describe('level', () => {
     expect(levelEstimate({ sections, completedLessons: 199, dailyGoalMinutes: 10 }).level).toBe('A2');
     expect(levelEstimate({ sections, completedLessons: 200, dailyGoalMinutes: 10 }).level).toBe('B1');
   });
-  it('labels B2 / C1 / C2; the estimate to the B2 target hits zero at B2', () => {
+  it('stops at B2 (ADR 0027 §6): the estimate hits zero there, and Sections 8-9 never raise the level', () => {
     const b2 = levelEstimate({ sections, completedLessons: 280, dailyGoalMinutes: 10 });
     expect(b2.level).toBe('B2');
-    expect(b2.nextLevel).toBe('C1');
+    expect(b2.position).toBe(4);
+    expect(b2.nextLevel).toBeUndefined();
     expect(b2.lessonsToTarget).toBe(0);
     expect(b2.monthsToTarget).toBe(0);
+    expect(b2.monthsToNext).toBe(0);
     expect(b2.fractionToTarget).toBe(1);
-    expect(levelEstimate({ sections, completedLessons: 320, dailyGoalMinutes: 10 }).level).toBe('C1');
     const end = levelEstimate({ sections, completedLessons: 360, dailyGoalMinutes: 10 });
-    expect(end.level).toBe('C2');
-    expect(end.nextLevel).toBeUndefined();
-    expect(end.monthsToNext).toBe(0);
+    expect(end.level).toBe('B2');
+    expect(end.position).toBe(4);
   });
   it('progresses mid-course: section 6 lessons move the position and shorten the way to B2', () => {
     const before = levelEstimate({ sections, completedLessons: 200, dailyGoalMinutes: 10 });

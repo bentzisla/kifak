@@ -8,7 +8,7 @@ rules and pointers; the detail lives in the docs it links (audit DOC-17: keep it
 **כיפכ** (Kifak; bundle id `com.bentzisla.kifak`, scheme `kifak://`), a short-lesson app (iOS, Android, web) teaching
 **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, built to get learners speaking everyday sentences as
 fast as possible. The spec phase is closed: scope changes go through a new ADR (`docs/adr/README.md` is the index). The
-app plays Units 1–29 (u30–u32 wait on the `section4` branch for Ben's listening); the syllabus runs to C2 (docs/07).
+app plays Units 1–29 (u30–u32 wait on the `section4` branch for Ben's listening); the syllabus runs to U82 (docs/07): B2 at U62, then deepening with no C1/C2 claim (ADR 0027 §6).
 Nothing in the lexicon is native-approved, and no native reviewer is available for now (ADR 0024).
 
 ## Commands
@@ -88,7 +88,7 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 | `docs/adr/` | Scope decisions that override older text anywhere. **Index and what each decides today: `docs/adr/README.md`.** |
 | `docs/04-curriculum.md` | **Linguistic constitution**: reference dialect (§2), MSA Guard (§3), Hebrew transliteration (§4), scope & sequence U01–U32 (§5), QA (§7). |
 | `docs/curriculum/sources.md`, `docs/curriculum/decisions.md` | Who decides an Arabic form and on which source; the log of dialect decisions. The "three native reviewers" files count as unverified (audit D3): a decision resting only on them is `proposed`. |
-| `docs/07-syllabus.md` | Full scope & sequence Pre-A1 → C2 (U00–U82), Hebrew bridge, spiral. Authority for U33+ (ADR 0006). |
+| `docs/07-syllabus.md` | Full scope & sequence Pre-A1 → B2, then deepening (U00–U82), Hebrew bridge, spiral. Authority for U33+ (ADR 0006). |
 | `docs/05-content-schema.md` | Content types, the 19 exercise kinds, answer matching, validator rules. The Zod schema and the validator mirror it. |
 | `docs/02-architecture.md` | Stack and 🔒 decisions, the code layout (§2), Continue's order (§3), audio. |
 | `docs/01-product-spec.md`, `docs/03-design-system.md`, `docs/screens/` | Features, gamification rules, UI. |

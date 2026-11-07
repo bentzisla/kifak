@@ -46,7 +46,7 @@ export function catchUpGate(input: {
  * The last unit of the section that completes each level (ADR 0022 §2; `content/reference/level-vocab.yaml` `levels`).
  * B1+ (Section 6) is a band inside B1 on the app's scale, so it has no entry.
  */
-export const LEVEL_LAST_UNIT: Readonly<Record<string, string>> = { A1: 'u16', A2: 'u24', B1: 'u42', B2: 'u62', C1: 'u72', C2: 'u82' };
+export const LEVEL_LAST_UNIT: Readonly<Record<string, string>> = { A1: 'u16', A2: 'u24', B1: 'u42', B2: 'u62' };
 
 /**
  * ADR 0023 §5: the index in `LEVELS` the learner may not reach while these catch-up lessons are unplayed: the lowest level
