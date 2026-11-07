@@ -133,5 +133,23 @@
   "take": "t1",
   "ar": "مطعم",
   "sent": "مطعم"
+ },
+ {
+  "key": "342df402e8573a52",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "قريب",
+  "sent": "أَرِيبْ"
+ },
+ {
+  "key": "0f021472adea56a4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "ثوم",
+  "sent": "تُومْ"
  }
 ]
