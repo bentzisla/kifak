@@ -640,12 +640,12 @@ words:
   - { level: A2, ar: لغة الأم, he: שפת אם, catchUp: u12 }
   - { level: A2, ar: مسلسل, he: סדרה (בטלוויזיה), catchUp: u12 }
   - { level: A2, ar: إحكيلي عن حالك, he: ספר לי על עצמך, catchUp: u24 }
-  - { level: A2, ar: فاهم, he: מבין (עכשיו), catchUp: u08 }
-  - { level: A2, ar: مفهوم, he: מובן, catchUp: u08 }
-  - { level: A2, ar: واضح, he: ברור, catchUp: u08 }
-  - { level: A2, ar: ترجم, he: תרגם, catchUp: u08 }
-  - { level: A2, ar: شو معنى, he: מה הפירוש של, catchUp: u08 }
-  - { level: A2, ar: تمرين, he: תרגיל, catchUp: u08 }
+  - { level: A2, ar: فاهم, he: מבין (עכשיו), items: [w.faahem] }
+  - { level: A2, ar: مفهوم, he: מובן, items: [c.mafhoom] }
+  - { level: A2, ar: واضح, he: ברור, items: [w.waadeh] }
+  - { level: A2, ar: ترجم, he: תרגם, items: [c.tarjimli], lemma: true }
+  - { level: A2, ar: شو معنى, he: מה הפירוש של, items: [f.shu_ma3na_X] }
+  - { level: A2, ar: تمرين, he: תרגיל, items: [w.tamreen] }
   - { level: A2, ar: على فكرة, he: דרך אגב, catchUp: u28 }
   - { level: A2, ar: رائع, he: מדהים, catchUp: u28 }
   - { level: A2, ar: بالزبط, he: בדיוק, catchUp: u28 }
