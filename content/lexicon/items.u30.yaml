@@ -29,7 +29,7 @@ items:
     ar: حسنا
     note: "נשמע כמו ספר; בדיבור אומרים {ar:طيّب} או {ar:ماشي}"
   audio: []
-  introducedIn: u30.l1
+  introducedIn: u03.l6
   tags:
   - u30
   reviewStatus: draft
@@ -82,7 +82,7 @@ items:
   importance: 2
   pos: phrase
   audio: []
-  introducedIn: u30.l1
+  introducedIn: u03.l6
   tags:
   - u30
   reviewStatus: draft
@@ -126,7 +126,7 @@ items:
   importance: 2
   pos: adj
   audio: []
-  introducedIn: u30.l2
+  introducedIn: u03.l6
   tags:
   - u30
   reviewStatus: draft

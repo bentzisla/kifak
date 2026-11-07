@@ -4,8 +4,8 @@ titleHe: "וואו, מטורף, הלוואי"
 newItems:
 - c.ya_salaam
 - c.bijannin
-- w.mumtaaz
 reviewItems:
+- w.mumtaaz
 - c.brafo_3aleek
 - c.ya_reet
 - w.fikra
@@ -27,8 +27,6 @@ exercises:
   item: c.ya_salaam
 - kind: intro_card
   item: c.bijannin
-- kind: intro_card
-  item: w.mumtaaz
 - kind: tip_card
   titleHe: וואו! מטורף!
   bodyHe: |-
@@ -42,6 +40,14 @@ exercises:
     heTranslit: יַא סַלַאם! אִלְאַכֶל בִּגַ'נִּן!
   - ar: القهوة بتجنّن!
     heTranslit: אִלְאַהְוֶה בִּתְגַ'נִּן!
+- kind: listen_select
+  prompt: c.brafo_3aleek
+  options:
+  - כל הכבוד!
+  - מצוין
+  - הלוואי
+  - מטורף
+  answer: 0
 - kind: listen_select
   prompt:
     ar: يا سلام! الأكل بجنّن!

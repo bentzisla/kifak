@@ -34,13 +34,10 @@ canDoHe:
 frames: []
 newItems:
 - w.wallah
-- w.tayyeb_ok
 - w.maashi
 - c.ya_zalame
-- c.habibi
 - c.ya_salaam
 - c.bijannin
-- w.mumtaaz
 - c.baseeta
 - c.ya_haram
 - w.miskeen
