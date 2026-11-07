@@ -6,9 +6,15 @@ measured it is §16 of the [ElevenLabs plan](../../docs/plans/2026-10-elevenlabs
 
 ## The rule
 
-**Gemini never replaces Ben's listening.** Every clip still ships only after Ben heard it (ADR 0015 §4). Gemini runs
-**after** his pass and sends back the few clips worth a second listen. On its own it misses about half of what Ben
-hears.
+**Gemini runs first, Ben hears what ships** (Ben, 2026-11-06: "שקודם יעבור ב-gemini ורק אז יגיע אלי", and in the
+CX-03d thread: "לא לשכוח להעביר אצל gemini קודם"). Every new recording goes through Gemini before Ben's listening page:
+
+1. Run both models on all first takes (Steps below).
+2. A line both models flag with a trusted claim gets a retake before Ben hears it (`retake.mjs`, the rules in
+   `FIXES.md`); if every take of it is flagged, it goes on the page in a separate section with Gemini's reason.
+3. Ben's page then holds every line, with Gemini's notes next to the clips it flagged. Every clip still ships only
+   after Ben heard it (ADR 0015 §4): Gemini misses about half of what he hears, so it narrows nothing, it only clears
+   the faults it can catch before he listens.
 
 ## What it is good for
 
@@ -31,11 +37,10 @@ can hear. Most of them are small, the kind that slips past a pass over a whole u
 
 ## When to run it
 
-1. **A new unit, after Ben's mark page.** Run it on the first takes he did **not** mark, and give him the flags as a
-   claims page. Expect 5–10 lines in a unit of 150.
+1. **Every new recording, before Ben's mark page** (the rule above). Expect 5–10 flagged lines in a unit of 150.
 2. **A sweep of a released unit**, on the clips in the app (`app` as the clips dir). The full u18–u29 sweep found 51
    flags still in the app; Ben confirmed 42 of them (25 blind, 17 once named) and retook 22 (1.10.11).
-3. **Before a pick page, optionally,** on the retakes, to spot one that still has the old fault.
+3. **Before a pick page,** on the retakes, to spot one that still has the old fault.
 
 Do not use it to skip a listening page, to choose between takes Ben has not heard, or for ق, consonants, intonation or
 stress.
@@ -44,13 +49,20 @@ stress.
 
 - `GEMINI_API_KEY`: a Google AI Studio key (aistudio.google.com/apikey) in the user environment on Ben's PC. Never in
   the app or the repo.
-- **Free tier** (Ben chose it, 2026-10-24): about 9 requests a day per model in October 2026, so the script sends 20
-  clips per request (one answer per clip; checked against single-clip requests, the answers matched). That is about
-  180 clips a day per model. Each model has its own quota, so run both models side by side. On the free tier Google may
-  use what is sent to improve its models; the clips are course audio, nothing personal.
+- **Paid, Tier 1** (since 2026-11-06; the free tier of 2026-10-24 allowed about 9 requests a day per model). The
+  script still sends 20 clips per request (one answer per clip; checked against single-clip requests, the answers
+  matched). 96 clips took about 10 minutes per model, with no quota stop.
 - Models: `gemini-3.8-flash` and `gemini-3.7-flash` (the defaults). They agree on 95% of clips; asking both and
-  keeping only what both flag halves the false alarms. A model can be busy for hours (HTTP 503 "high demand", or no
+  keeping only what both flag halves the false alarms. Run 3.8 first and 3.7 with `--after` (Steps). A model can be busy for hours (HTTP 503 "high demand", or no
   answer): the script retries, and a rerun picks up where it stopped.
+- **Spending cap** (Ben, 2026-11-07): every request from any worktree is priced into one shared ledger,
+  `C:\dev\gemini-spend.jsonl` (next to the repo folders; `GEMINI_SPEND_LEDGER` moves it), at US$ 0.75 per million input
+  and 3.75 per million output tokens, thinking counted as output. Before each request `gemini.mjs ask` (and the Python
+  scripts in `tools/tts-triage`, through `spend.py`) adds the request's worst case (4,000 thinking tokens) to the ledger's
+  total since `GEMINI_SPEND_SINCE` (default 2026-11-06T23:35Z) and stops with exit code 3, "Gemini cap reached: $X of $3;
+  ask Ben", past `GEMINI_SPEND_CAP` (default 3). Only Ben raises the cap or moves the start. `gemini.mjs cost [dir ...]`
+  prices the per-dir `usage.jsonl` files and prints the ledger's total. Measured: thinking is most of the bill (a 2-clip
+  request: 532 input, 144 output, 1,013 thinking tokens).
 
 ## Steps
 
@@ -59,11 +71,15 @@ From the repo root, for a unit whose first takes are in `tts-samples/eleven-u33/
 
 ```powershell
 node tools/tts-eleven/gemini.mjs ask tts-samples/eleven-u33/lines.json tts-samples/eleven-u33/v4 tts-samples/eleven-u33/gemini --model gemini-3.8-flash
-node tools/tts-eleven/gemini.mjs ask tts-samples/eleven-u33/lines.json tts-samples/eleven-u33/v4 tts-samples/eleven-u33/gemini --model gemini-3.7-flash
+node tools/tts-eleven/gemini.mjs ask tts-samples/eleven-u33/lines.json tts-samples/eleven-u33/v4 tts-samples/eleven-u33/gemini --model gemini-3.7-flash --after gemini-3.8-flash
 node tools/tts-eleven/gemini.mjs flags tts-samples/eleven-u33/lines.json tts-samples/eleven-u33/gemini
 node tools/tts-eleven/gemini.mjs page tts-samples/eleven-u33/lines.json tts-samples/eleven-u33/v4 tts-samples/eleven-u33/gemini tts-samples/eleven-u33/gemini.html
 ```
 
+- **The second model hears only what the first flagged** (`--after gemini-3.8-flash`): a flag needs both models, so
+  asking 3.7 about the lines 3.8 passed cannot change the result, and it costs about a tenth of a second full run.
+- Every request's `usageMetadata` (tokens in and out) goes to `<out dir>/usage.jsonl`, one JSON line per request, and
+  `ask` prints the tokens of each request; that is the record of what a run cost.
 - `ask` caches one answer per clip in `<out dir>/<model>/<key>.json`; when the daily quota runs out it says so and
   stops; rerun the same command the next day (`--wait` sleeps until Google's retry time instead). `--keys k1,k2` asks
   about some lines only (for example only the ones Ben did not mark).

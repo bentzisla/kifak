@@ -20,6 +20,7 @@ from datetime import datetime
 from pathlib import Path
 
 from judge import API
+from spend import check_cap, record
 
 HEADER = """You are a native speaker of Palestinian Arabic checking text-to-speech clips for a course that teaches spoken Palestinian/Israeli Levantine Arabic (urban, Jerusalem/Galilee style).
 
@@ -130,7 +131,9 @@ def main():
             break
         while True:
             try:
+                check_cap(len(batch))
                 answers, usage = ask(args.model, key, batch)
+                record(args.model, len(batch), usage, out)
                 break
             except DailyQuota as q:
                 log(f"daily quota used up; sleeping {q.wait / 3600:.1f} h")
