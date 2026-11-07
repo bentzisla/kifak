@@ -52,6 +52,7 @@ frames:
 - f.mumkin_X
 - f.mamnoo3_X
 newItems:
+- c.khalleeni
 - g.modal_verb
 - w.laazem
 - c.laazem_arooh
@@ -121,3 +122,4 @@ lessons:
 
 - l6
 - l7
+- l8

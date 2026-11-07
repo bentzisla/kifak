@@ -661,3 +661,19 @@ items:
   tags:
   - u23
   reviewStatus: draft
+# ADR 0023 catch-up (u23.l8): خلّيني.
+# TODO(native): خلّيني + verb (خلّيني أشوف, خلّيني أجي معك): the everyday "let me"?
+- id: c.khalleeni
+  kind: chunk
+  importance: 2
+  text:
+    ar: خلّيني
+    heTranslit: ח'ַלִּינִי
+  he:
+  - "{תן|תני} לי (ל...)"
+  pos: phrase
+  audio: []
+  introducedIn: u23.l8
+  tags:
+  - u23
+  reviewStatus: draft

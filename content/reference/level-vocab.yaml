@@ -497,7 +497,7 @@ words:
   - { level: A1, ar: باي, he: ביי, items: [c.bye] }
   - { level: A1, ar: حبيبي, he: "חביבי, יקירי (פנייה)", items: [c.habibi] }
   - { level: A2, ar: جوّا, he: בפנים, items: [w.juwwa] }
-  - { level: A2, ar: خلّيني, he: תן לי (ל...), catchUp: u23 }
+  - { level: A2, ar: خلّيني, he: תן לי (ל...), items: [c.khalleeni] }
   - { level: A2, ar: بلد, he: "עיר, כפר (המקום שלי)", catchUp: u24 }
   # Found 2026-10-24 by an independent blind list (689 words written without seeing this list), missing from both
   - { level: A2, ar: بالنصّ, he: באמצע, items: [c.bin_nuss] }
