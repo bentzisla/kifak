@@ -911,6 +911,9 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
     if (!items.length) return 'soon';
     if (items.every((i) => isDone(i.index))) return 'done';
     if (items.some((i) => i.index === nextIndex)) return 'current';
+    // A finished unit that gained a lesson later (a catch-up lesson, ADR 0023): every step is behind the frontier and
+    // the unplayed ones are new, so the unit is open, not locked.
+    if (items.every((i) => i.index < nextIndex)) return 'current';
     return 'locked';
   };
 
