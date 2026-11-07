@@ -33,6 +33,14 @@ document how ElevenLabs sound problems were solved").
 | A wrong vowel in a verb or word (u33 round 4) | `respell.json` rows: تعمل→`تيعمل`, بتعمل→`بْتِعْمَل`, تعملي→`تِعِمْلي`, بتعملي→`بِتِعِمْلي` (all heard with a), تصبح→`تيصْبَحْ` (heard tu), دوشة→`دوشِهْ` (heard du-sheh), قدّام→`أُدّام` (heard a-ddam), ناس→`نَاسْ` (an -a added), دقايق→`دْأايِءْ` (garbled) | The plain words; `تِعْمَلْ` | u33, Ben 2026-11-06 |
 | A global row not enough in one line (سميرة قاعدة) | Per line: `سميرة اعدِه` | The `قاعدة` row | u33, Ben 2026-11-06 |
 | Learned MSA tanwin (ghadan, marhaban) | Write the alif as ى: `غدى`, `مرحبى` | `مَرْحَبا` | u17, u22 |
+| A literary -un / -u ending on an indefinite noun | A sukun on the last letter: `مَشْرُوعْ جْدِيدْ`, `مَوْعِدْ` | The plain words | u31, Ben's picks (2026-11-07) |
+| The article not assimilated before ت (it-taslim heard il-taslim) | Write `إتّ`: `إتّسْلِيمْ`, `إتّأْرير` (like `إلْبيتْ`) | | u31, Ben's picks (2026-11-07) |
+| 2nd person -lak read -lik, or -lik read -ak | Spell the vowel and put a sukun on ك: m `بَعَتّْلَكْ` / `وِصْلَكْ`, f `بَعَتّْلِكْ` / `وِصْلِكْ` | | u31, Ben's picks (2026-11-07) |
+| An i read as a or u | A long yod: `رَأْيِيك`, `تيصْبَحي` (like `تيعمل`) | | u31, Ben's picks (2026-11-07) |
+| بدّو heard baddo | `بِدّو`; at the start of a phrase with و, `وْبِدّو` | | u31, Ben's picks (2026-11-07) |
+| A yes/no question heard as a statement, even on v3 and after reordering | Reword it as an "or not" question (`… ولّا لأ؟`); then v4 worked for both genders | `وصلك الملفّ؟`, `الملفّ، وصلك؟` (v3 and v4) | u31, Ben's picks (2026-11-07) |
+| المسا at the end of a sentence stressed on ma | `المَسَاءْ!` (an exclamation mark), v3 | | u31, Ben's picks (2026-11-07) |
+| Other full spellings that worked | `فَرِيءْ`, `كُلْنا`, `أَرَوّْحْ`, `اُكْتْبي`, `خَلِّصْ` / `خَلّْصي`, `مِتْأَخّْرِين`, `بْشوفُه` | The plain words | u31, Ben's picks (2026-11-07) |
 
 ## Open
 
@@ -61,9 +69,6 @@ to "Rules" (and a `respell.json` row) when Ben picks a take that used them.
 | الساعة at the start | issāʿatu | `السّاعَهْ` | u16 Gemini pass |
 | طبخت, شربت, نام (a final -u / -a) | tabakhtu, nāma | a sukun on the last letter, a comma before و: `طبخْتْ غدى، وشْرِبْتْ`, `نامْ` | u17, u18 Gemini pass |
 | بعد in a v3 question | baʕda, baʕdi | `بعدْ` | u20 Gemini pass |
-| Literary -un endings | | a sukun on each final consonant (`مَشْرُوعْ جْدِيدْ`, `مَوْعِدْ`, `مْنَوَّرْ بْأَهْلو`) | u30–u32 thread, 2026-11-06 |
-| بعتلك / وصلك heard -lik | | `بَعَتّْلَكْ`, `وِصْلَكْ` | u30–u32 thread, 2026-11-06 |
-| رأيك (f.) heard ra'yak | | `رَأْيِيك` | u30–u32 thread, 2026-11-06 |
 | عند heard ʕinda | | `عِنْدْ` | u30–u32 thread, 2026-11-06 |
 | نادية | | `نادْيِه` | u30–u32 thread, 2026-11-06 |
 | يومين heard yawmayn | | `يُومِينْ` (Gemini still flagged it in u14) | u30–u32 thread, 2026-11-06 |
