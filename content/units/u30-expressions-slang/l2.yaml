@@ -5,8 +5,8 @@ newItems:
 - c.ya_salaam
 - c.bijannin
 - w.mumtaaz
-- c.brafo_3aleek
 reviewItems:
+- c.brafo_3aleek
 - c.ya_reet
 - w.fikra
 - w.helw
@@ -52,8 +52,6 @@ exercises:
   - שלום! יש אוכל?
   - האוכל יקר מאוד.
   answer: 0
-- kind: intro_card
-  item: c.brafo_3aleek
 - kind: tip_card
   titleHe: הלוואי! = {ar:يا ريت}
   bodyHe: |-

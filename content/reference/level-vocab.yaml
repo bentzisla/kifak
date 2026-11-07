@@ -142,7 +142,7 @@ words:
   - { level: A2, ar: صحّ, he: נכון, items: [w.sahh] }
   - { level: A2, ar: غلط, he: לא נכון, items: [w.ghalat] }
   - { level: A2, ar: يعني, he: כלומר, items: [w.yaani] }
-  - { level: A2, ar: برافو, he: כל הכבוד, catchUp: u25 }   # ما شاء الله is not برافو (CX-04)
+  - { level: A2, ar: برافو, he: כל הכבוד, items: [c.brafo_3aleek] }   # ما شاء الله is not برافو (CX-04)
   - { level: A2, ar: يا ريت, he: הלוואי, items: [c.ya_reet] }
   # Numbers
   - { level: A1, ar: واحد, he: אחת, items: [w.wahed, w.wahde] }
@@ -618,13 +618,13 @@ words:
   - { level: A2, ar: أشهر, he: חודשים, items: [w.ashhur] }
   - { level: A2, ar: نصّ الليل, he: חצות, items: [w.nuss_elleil] }
   - { level: A2, ar: مغرب, he: ערב (שקיעה), items: [w.elmaghrib], lemma: true }
-  - { level: A2, ar: مرحبتين, he: 'תשובה ל"מרחבא"', catchUp: u25 }
-  - { level: A2, ar: نهارك سعيد, he: יום טוב, catchUp: u25 }
+  - { level: A2, ar: مرحبتين, he: 'תשובה ל"מרחבא"', items: [c.marhabtein] }
+  - { level: A2, ar: نهارك سعيد, he: יום טוב, items: [c.naharak_sa3eed] }
   - { level: A2, ar: متأسف, he: מצטער, catchUp: u25 }
   - { level: A2, ar: ما صار إشي, he: לא קרה כלום, catchUp: u25 }
-  - { level: A2, ar: منحكي, he: נדבר (בפרידה), catchUp: u25 }
-  - { level: A2, ar: منلتقي, he: ניפגש, catchUp: u25 }
-  - { level: A2, ar: دير بالك, he: שמור על עצמך, catchUp: u25 }
+  - { level: A2, ar: منحكي, he: נדבר (בפרידה), items: [c.mnihki] }
+  - { level: A2, ar: منلتقي, he: ניפגש, items: [c.mniltqi] }
+  - { level: A2, ar: دير بالك, he: שמור על עצמך, items: [c.deer_baalak] }
   - { level: A2, ar: بتعمل معروف, he: תעשה טובה (בבקשה), catchUp: u25 }
   - { level: B1, ar: أغلبك, he: להטריח (בבקשה), catchUp: u25 }
   - { level: A2, ar: نشكر الله, he: תודה לאל, catchUp: u25 }

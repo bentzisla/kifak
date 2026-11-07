@@ -552,3 +552,92 @@ items:
   tags:
   - u25
   reviewStatus: draft
+# ADR 0023 catch-up (u25.l7): مرحبتين, نهارك سعيد, منحكي, منلتقي, دير بالك (برافو عليك moved here from u30.l2).
+- id: c.marhabtein
+  kind: chunk
+  importance: 2
+  text:
+    ar: مرحبتين
+    heTranslit: מַרְחַבְּתֵין
+  he:
+  - תשובה ל"מרחבא" (פעמיים מרחבא)
+  pos: phrase
+  audio: []
+  introducedIn: u25.l7
+  tags:
+  - u25
+  reviewStatus: draft
+# TODO(native): نهارك سعيد / نهارِك سعيد "have a nice day": everyday, or more formal?
+- id: c.naharak_sa3eed
+  kind: chunk
+  importance: 3
+  text:
+    ar: نهارك سعيد / نهارِك سعيد
+    heTranslit: נְהַארַכּ סַעִיד / נְהַארִכּ סַעִיד
+    byGender:
+      m:
+        ar: نهارك سعيد
+        heTranslit: נְהַארַכּ סַעִיד
+      f:
+        ar: نهارِك سعيد
+        heTranslit: נְהַארִכּ סַעִיד
+  he:
+  - יום טוב
+  pos: phrase
+  audio: []
+  introducedIn: u25.l7
+  tags:
+  - u25
+  reviewStatus: draft
+# TODO(native): منحكي (mniḥki) as a goodbye, "we'll talk": מְנִחְכִּי as written?
+- id: c.mnihki
+  kind: chunk
+  importance: 2
+  text:
+    ar: منحكي
+    heTranslit: מְנִחְכִּי
+  he:
+  - נדבר (בפרידה)
+  pos: verb
+  audio: []
+  introducedIn: u25.l7
+  tags:
+  - u25
+  reviewStatus: draft
+# TODO(native): منلتقي (mniltiʔi) "we'll meet": מְנִלְתְאִי as written?
+- id: c.mniltqi
+  kind: chunk
+  importance: 3
+  text:
+    ar: منلتقي
+    heTranslit: מְנִלְתְאִי
+  he:
+  - ניפגש
+  pos: verb
+  audio: []
+  introducedIn: u25.l7
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.deer_baalak
+  kind: chunk
+  importance: 2
+  text:
+    ar: دير بالك / ديري بالِك
+    heTranslit: דִיר בַּאלַכּ / דִירִי בַּאלִכּ
+    byGender:
+      m:
+        ar: دير بالك
+        heTranslit: דִיר בַּאלַכּ
+      f:
+        ar: ديري بالِك
+        heTranslit: דִירִי בַּאלִכּ
+  he:
+  - "{שמור|שמרי} על עצמך"
+  - "{תיזהר|תיזהרי}"
+  pos: phrase
+  audio: []
+  introducedIn: u25.l7
+  tags:
+  - u25
+  reviewStatus: draft
