@@ -175,7 +175,7 @@ items:
   importance: 2
   pos: adv
   audio: []
-  introducedIn: u31.l2
+  introducedIn: u13.l7
   tags:
   - u31
   reviewStatus: draft
@@ -330,7 +330,7 @@ items:
   importance: 2
   pos: prep
   audio: []
-  introducedIn: u31.l4
+  introducedIn: u13.l8
   tags:
   - u31
   reviewStatus: draft

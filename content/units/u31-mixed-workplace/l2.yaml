@@ -6,10 +6,10 @@ newItems:
 - c.khallis
 - c.khallast
 - w.jahez
-- w.bisur3a
 - c.hadir
 - w.milaff
 reviewItems:
+- w.bisur3a
 - c.ib3atli
 - f.ib3atli_X
 - w.imeel
@@ -58,8 +58,6 @@ exercises:
   answer: 1
   meaningHe: עוד לא סיימתי את הדוח.
   explainHe: '{ar:خلّصت} פירושו "סיימתי", ועם {ar:لسّا ما} זה "עוד לא סיימתי".'
-- kind: intro_card
-  item: w.bisur3a
 - kind: intro_card
   item: c.hadir
 - kind: intro_card
