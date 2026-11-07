@@ -6,9 +6,11 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { catchUpGateState, course, getLesson, lexicon, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
 import { endEdge, endPadding, rowFromRight } from '@/features/lesson/components/layout';
 import { useArabicAudio } from '@/features/audio';
+import { Breathe } from '@/features/characters/Breathe';
 import { characterImages } from '@/features/characters/art';
 import { AccentProvider, Icon, accentForUnit, mk, useTheme } from '@/ui';
 
+import { useHeroZoom } from './HeroZoom';
 import { heroDetail, heroSubtitle, heroTitle, waitingLine } from './continueHero';
 import { useUnitHost } from './useUnitHost';
 
@@ -117,6 +119,7 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
   const art = host ? characterImages(host, 'idle') : undefined;
   const { play, playing } = useArabicAudio();
   const sayId = promiseItem(lesson?.newItems);
+  const zoom = useHeroZoom(c.primaryFill, mk(28));
 
   // The path is finished and nothing is due: LearnScreen shows the "כל הכבוד" notice instead.
   if (action.kind === 'finished') return null;
@@ -135,17 +138,14 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
   // the far side above the button; the text keeps clear of it (Ben, 2026-11-05: no text over a character).
   return (
     <View
+      ref={zoom.card}
       testID="continue-block"
       style={{ backgroundColor: c.primaryFill, borderRadius: mk(28), paddingTop: mk(16), paddingHorizontal: mk(16), paddingBottom: mk(14), minHeight: mk(236), overflow: 'hidden' }}
     >
       {art ? (
-        <Image
-          source={art.full}
-          contentFit="contain"
-          contentPosition="bottom"
-          accessibilityIgnoresInvertColors
-          style={{ position: 'absolute', [endEdge]: mk(-14), bottom: mk(52), width: mk(110), height: mk(150) }}
-        />
+        <Breathe style={{ position: 'absolute', [endEdge]: mk(-14), bottom: mk(52), width: mk(110), height: mk(150) }}>
+          <Image source={art.full} contentFit="contain" contentPosition="bottom" accessibilityIgnoresInvertColors style={{ width: '100%', height: '100%' }} />
+        </Breathe>
       ) : null}
       <View style={{ [endPadding]: art ? mk(80) : 0 }}>
         <Text testID="continue-detail" style={[styles.k, muted]}>
@@ -191,11 +191,12 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
         testID="continue-path"
         accessibilityRole="button"
         accessibilityLabel={`המשך, ${title}${unitLabel !== undefined ? `, ${unitLabel}` : ''}, ${subtitle}`}
-        onPress={onContinue}
+        onPress={() => (action.kind === 'lesson' ? zoom.start(onContinue) : onContinue())}
         style={({ pressed }) => ({ height: mk(44), borderRadius: mk(22), backgroundColor: c.onPrimaryFill, alignItems: 'center', justifyContent: 'center', transform: [{ scale: pressed ? 0.97 : 1 }] })}
       >
         <Text style={[styles.go, { color: c.primaryFill }]}>{action.kind === 'lesson' ? 'יאללה, מתחילים' : 'המשך'}</Text>
       </Pressable>
+      {zoom.overlay}
     </View>
   );
 }
