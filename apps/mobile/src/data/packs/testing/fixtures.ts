@@ -52,6 +52,8 @@ export interface ServerSpec {
   clips?: Record<string, string[]>;
   /** ttsKey -> a variant number; different variants have different bytes. */
   clipVariant?: Record<string, number>;
+  /** The app version the packs were built with (default 1.0.0). */
+  minAppVersion?: string;
 }
 
 export const fakeClip = (key: string, variant = 0): Uint8Array => Uint8Array.from([...new TextEncoder().encode(`${key}#${variant}`), 0xff, 0xfb, 0x90]);
@@ -62,7 +64,7 @@ export function buildServer(spec: ServerSpec): BuiltPacks {
   return buildPacks({
     bundle: spec.bundle,
     ttsRows: rows,
-    minAppVersion: '1.0.0',
+    minAppVersion: spec.minAppVersion ?? '1.0.0',
     readClip: (key) => fakeClip(key, spec.clipVariant?.[key] ?? 0),
   });
 }

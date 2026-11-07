@@ -430,6 +430,23 @@ describe('packs built for an older app than the running one (rule A)', () => {
     expect((await loadLocal(io, '1.0.0')).units).toHaveLength(1);
   });
 
+  it('re-stamps the packs on the device after an app update whose packs did not change, so they are used again', async () => {
+    // Ben, 2026-11-07: 1.10.21 changed no content. The packs on the phone kept 1.10.20's minAppVersion, the update found
+    // nothing to fetch and never rewrote it, so every downloaded unit (U09 on) stayed hidden as "בקרוב".
+    const io = fresh(v2);
+    expect((await run(io)).status).toBe('updated');
+    expect((await loadLocal(io, '1.1.0')).units).toEqual([]);
+    serve(io, buildServer({ bundle: makeBundle({ units: [...U3, 'u04'], edited: ['u02'], lexiconNote: 'n' }), clips: CLIPS, clipVariant: { [c]: 1 }, minAppVersion: '1.1.0' }));
+    io.requests.length = 0;
+    const summary = await runUpdate({ io, baseUrl: BASE_URL, baseline, appVersion: '1.1.0' }, {});
+    expect(summary).toMatchObject({ status: 'updated', downloaded: [] });
+    expect(io.requests).toEqual([url('manifest.json')]);
+    expect(applied(io).minAppVersion).toBe('1.1.0');
+    expect((await loadLocal(io, '1.1.0')).units).toHaveLength(1);
+    // And once re-stamped, the next run is up to date.
+    expect((await runUpdate({ io, baseUrl: BASE_URL, baseline, appVersion: '1.1.0' }, {})).status).toBe('up-to-date');
+  });
+
   it('treats an applied manifest without minAppVersion (written before) as the oldest', async () => {
     const io = fresh(v2);
     await run(io);
