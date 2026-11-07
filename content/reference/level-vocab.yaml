@@ -649,10 +649,10 @@ words:
   - { level: A2, ar: على فكرة, he: דרך אגב, items: [c.3ala_fikra] }
   - { level: A2, ar: رائع, he: מדהים, items: [w.raa2e3] }
   - { level: A2, ar: بالزبط, he: בדיוק, items: [c.bizzabt] }
-  - { level: A2, ar: راس السنة, he: ראש השנה, catchUp: u27 }
-  - { level: A2, ar: يوم الغفران, he: יום כיפור, catchUp: u27 }
-  - { level: A2, ar: عيد العرش, he: סוכות, catchUp: u27 }
-  - { level: A2, ar: معايدة, he: ברכה לחג, catchUp: u27 }
+  - { level: A2, ar: راس السنة, he: ראש השנה, items: [c.raas_issane] }
+  - { level: A2, ar: يوم الغفران, he: יום כיפור, items: [c.yom_ilghufraan] }
+  - { level: A2, ar: عيد العرش, he: סוכות, items: [c.3eed_il3arsh] }
+  - { level: A2, ar: معايدة, he: ברכה לחג, items: [w.m3aayade] }
   - { level: A2, ar: صلاة, he: תפילה, catchUp: u27 }
   - { level: A2, ar: صلّى, he: התפלל, catchUp: u27 }
   - { level: B1, ar: طلب السماح, he: ביקש סליחה, catchUp: u27 }
