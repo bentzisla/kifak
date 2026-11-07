@@ -41,11 +41,15 @@ document how ElevenLabs sound problems were solved").
 | A yes/no question heard as a statement, even on v3 and after reordering | Reword it as an "or not" question (`… ولّا لأ؟`); then v4 worked for both genders | `وصلك الملفّ؟`, `الملفّ، وصلك؟` (v3 and v4) | u31, Ben's picks (2026-11-07) |
 | المسا at the end of a sentence stressed on ma | `المَسَاءْ!` (an exclamation mark), v3 | | u31, Ben's picks (2026-11-07) |
 | Other full spellings that worked | `فَرِيءْ`, `كُلْنا`, `أَرَوّْحْ`, `اُكْتْبي`, `خَلِّصْ` / `خَلّْصي`, `مِتْأَخّْرِين`, `بْشوفُه` | The plain words | u31, Ben's picks (2026-11-07) |
+| A gap after a first word that ends in sukun | Add a linking vowel to that word instead of the sukun | The sukun | u30–u32, Ben's picks (2026-11-07) |
+| A doubled consonant after the article swallowed (الممرّضة heard il-marrDa) | `إلْمُمَرّْضَة`, v4 | The plain word | u30–u32, Ben's picks (2026-11-07) |
+| v3 returns a cut-off clip (about 2.5 s for a three-part sentence) | Make the take again; trimming is not the cause | | u30–u32, Ben's picks (2026-11-07) |
 
 ## Open
 
 | Line | Symptom | Tried | Next |
 |---|---|---|---|
+| u30 `والله لازم تيجي!` | A pause after والله | | |
 | u33 `بالسوق` | With `--qaf` it goes out as `بالسوأ`, heard su'a | | `بالسّوءْ`, not heard yet |
 | u33 and later | Ben preferred the 2026-10-31 take over one made 2026-11-05 with identical settings (same text, v4, Hadi N, 64 kbps / 44.1 kHz) on 5 of 6 lines he had approved: a "new, odd sound" | | v4 drift or take-to-take variance; recheck in a few days with the same lines |
 | u33 `ساكنة` | The best take still sounds saakine (the `ساكْنِهْ` row) | | Another spelling |
