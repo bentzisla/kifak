@@ -620,14 +620,14 @@ words:
   - { level: A2, ar: مغرب, he: ערב (שקיעה), items: [w.elmaghrib], lemma: true }
   - { level: A2, ar: مرحبتين, he: 'תשובה ל"מרחבא"', items: [c.marhabtein] }
   - { level: A2, ar: نهارك سعيد, he: יום טוב, items: [c.naharak_sa3eed] }
-  - { level: A2, ar: متأسف, he: מצטער, catchUp: u25 }
-  - { level: A2, ar: ما صار إشي, he: לא קרה כלום, catchUp: u25 }
+  - { level: A2, ar: متأسف, he: מצטער, items: [w.mit2asef] }
+  - { level: A2, ar: ما صار إشي, he: לא קרה כלום, items: [c.ma_saar_ishi] }
   - { level: A2, ar: منحكي, he: נדבר (בפרידה), items: [c.mnihki] }
   - { level: A2, ar: منلتقي, he: ניפגש, items: [c.mniltqi] }
   - { level: A2, ar: دير بالك, he: שמור על עצמך, items: [c.deer_baalak] }
-  - { level: A2, ar: بتعمل معروف, he: תעשה טובה (בבקשה), catchUp: u25 }
+  - { level: A2, ar: بتعمل معروف, he: תעשה טובה (בבקשה), items: [c.bta3mal_ma3roof] }
   - { level: B1, ar: أغلبك, he: להטריח (בבקשה), catchUp: u25 }
-  - { level: A2, ar: نشكر الله, he: תודה לאל, catchUp: u25 }
+  - { level: A2, ar: نشكر الله, he: תודה לאל, items: [c.nushkur_allah] }
   - { level: A2, ar: شو الوضع, he: מה המצב, items: [c.shu_elwad3] }
   - { level: A2, ar: كيف أمورك, he: מה העניינים, items: [c.keef_umoorak] }
   - { level: A1, ar: هيك هيك, he: ככה ככה, items: [c.heek_heek] }

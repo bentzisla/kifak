@@ -28,6 +28,10 @@ frames:
 - f.tislam_iid_X
 - f.allah_X
 newItems:
+- w.mit2asef
+- c.ma_saar_ishi
+- c.bta3mal_ma3roof
+- c.nushkur_allah
 - c.marhabtein
 - c.naharak_sa3eed
 - c.mnihki
@@ -98,3 +102,4 @@ lessons:
 - l5
 - l6
 - l7
+- l8
