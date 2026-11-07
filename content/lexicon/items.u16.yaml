@@ -848,7 +848,7 @@ items:
   hearAlso:
   - ar: حاسس حالي
     heTranslit: חַאסֵס חַאלִי
-    region: עכשיו, ברגע זה; לא פריט
+    region: עכשיו, ברגע זה
   audio: []
   introducedIn: u16.l9
   tags:
@@ -897,6 +897,44 @@ items:
   pos: verb
   audio: []
   introducedIn: u16.l9
+  tags:
+  - u16
+  reviewStatus: draft
+# ADR 0023 catch-up (u16.l11): حاسس حالي (right now, beside بحسّ حالي), بتمرّن.
+# TODO(native): حاسس حالي / حاسّة حالي "I feel (right now)" beside بحسّ حالي (u16.l9): both everyday? حاسّة as חַאסֶּה?
+- id: c.haases_haali
+  kind: chunk
+  importance: 2
+  text:
+    ar: حاسس حالي / حاسّة حالي
+    heTranslit: חַאסֵס חַאלִי / חַאסֶּה חַאלִי
+    byGender:
+      m:
+        ar: حاسس حالي
+        heTranslit: חַאסֵס חַאלִי
+      f:
+        ar: حاسّة حالي
+        heTranslit: חַאסֶּה חַאלִי
+  he:
+  - "אני {מרגיש|מרגישה} (עכשיו)"
+  pos: phrase
+  audio: []
+  introducedIn: u16.l11
+  tags:
+  - u16
+  reviewStatus: draft
+# TODO(native): بتمرّن (batmarran) "I work out, I train": the everyday verb for the gym?
+- id: c.batmarran
+  kind: chunk
+  importance: 3
+  text:
+    ar: بتمرّن
+    heTranslit: בַּתְמַרַּן
+  he:
+  - "אני {מתאמן|מתאמנת}"
+  pos: verb
+  audio: []
+  introducedIn: u16.l11
   tags:
   - u16
   reviewStatus: draft

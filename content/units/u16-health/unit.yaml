@@ -43,6 +43,8 @@ frames:
 - f.booja3ni_X
 - f.ana_mood_X
 newItems:
+- c.haases_haali
+- c.batmarran
 - w.raas
 - w.batn
 - w.iid
@@ -138,6 +140,7 @@ lessons:
 - l8
 - l9
 - l10
+- l11
 checkpoint:
   promptHe: "{הזמן|הזמיני} אוכל ושתייה, {שאל|שאלי} איך מגיעים לבית המרקחת, ו{קבע|קבעי} לבוא מחר."
   turns:

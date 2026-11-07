@@ -632,7 +632,7 @@ words:
   - { level: A2, ar: كيف أمورك, he: מה העניינים, items: [c.keef_umoorak] }
   - { level: A1, ar: هيك هيك, he: ככה ככה, items: [c.heek_heek] }
   - { level: A1, ar: ممتاز, he: מצוין, items: [w.mumtaaz] }
-  - { level: A2, ar: حاسس, he: מרגיש, catchUp: u16 }
+  - { level: A2, ar: حاسس, he: מרגיש, items: [c.haases_haali] }
   - { level: A2, ar: أصل, he: מקור (מאיפה במקור), items: [w.asl, f.asli_min_X, c.min_ween_aslak] }
   - { level: A2, ar: جنوب, he: דרום, items: [w.janoob] }
   - { level: A2, ar: مركز, he: מרכז, items: [w.markaz] }
@@ -678,7 +678,7 @@ words:
   - { level: A2, ar: بيانو, he: פסנתר, items: [w.piano] }
   - { level: B1, ar: عزف, he: ניגן, catchUp: u12 }
   - { level: B1, ar: حلقة, he: פרק (בסדרה), catchUp: u12 }
-  - { level: A2, ar: اتمرّن, he: התאמן, catchUp: u16 }
+  - { level: A2, ar: اتمرّن, he: התאמן, items: [c.batmarran], lemma: true }
   - { level: A2, ar: مليان, he: מלא, catchUp: u21 }
   - { level: A2, ar: واطي, he: נמוך, catchUp: u21 }
   - { level: A2, ar: شخص, he: "אדם, איש", catchUp: u21 }
