@@ -1,0 +1,155 @@
+[
+ {
+  "key": "8b6d508305c42d07",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "سلطة",
+  "sent": "سَلَطَة"
+ },
+ {
+  "key": "cc85d4ed6a86b14d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "فطور",
+  "sent": "فطور"
+ },
+ {
+  "key": "187ab74d83d2257d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بيض",
+  "sent": "بيض"
+ },
+ {
+  "key": "daaad43b62d3ef13",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "رياضة",
+  "sent": "رياضة"
+ },
+ {
+  "key": "b5062b275f6cce8e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "باص",
+  "sent": "باص"
+ },
+ {
+  "key": "e30eeb26d8a05bcc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ضهر",
+  "sent": "ضهر"
+ },
+ {
+  "key": "e700315b2184fc0c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "سوق",
+  "sent": "سُوءْ"
+ },
+ {
+  "key": "0f020d85bf931370",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ثاني",
+  "sent": "تاني"
+ },
+ {
+  "key": "59ed274278a894a2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تذكرة",
+  "sent": "تزكرة"
+ },
+ {
+  "key": "7d3a7e0770d68986",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بطاطا",
+  "sent": "بطاطا"
+ },
+ {
+  "key": "b36c469312fdd9c7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مطبخ",
+  "sent": "مطبخ"
+ },
+ {
+  "key": "22d4e3e80e1dad8f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بصل",
+  "sent": "بصل"
+ },
+ {
+  "key": "3e24e3431445d0a5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "صوت",
+  "sent": "صوت"
+ },
+ {
+  "key": "478f4c5e5cefe125",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بطن",
+  "sent": "بطن"
+ },
+ {
+  "key": "199c4acfc9cc4e54",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مطعم",
+  "sent": "مطعم"
+ },
+ {
+  "key": "342df402e8573a52",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "قريب",
+  "sent": "أَرِيبْ"
+ },
+ {
+  "key": "0f021472adea56a4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "ثوم",
+  "sent": "تُومْ"
+ }
+]
