@@ -482,7 +482,7 @@ words:
   - { level: A1, ar: بعمل, he: אני עושה, items: [c.ba3mal] }
   - { level: A1, ar: ما بفهم, he: אני לא מבין, items: [c.ma_bafham] }
   - { level: A1, ar: بشوف, he: אני רואה, items: [c.bashoof] }
-  - { level: A1, ar: بقول, he: אני אומר, catchUp: u12 }
+  - { level: A1, ar: بقول, he: אני אומר, items: [c.ba2ool] }
   - { level: A1, ar: باكل, he: אני אוכל, items: [c.bakol] }
   - { level: A1, ar: بشرب, he: אני שותה, items: [c.bashrab] }
   - { level: A1, ar: بنام, he: אני ישן, items: [c.banaam] }
@@ -636,9 +636,9 @@ words:
   - { level: A2, ar: أصل, he: מקור (מאיפה במקור), items: [w.asl, f.asli_min_X, c.min_ween_aslak] }
   - { level: A2, ar: جنوب, he: דרום, items: [w.janoob] }
   - { level: A2, ar: مركز, he: מרכז, items: [w.markaz] }
-  - { level: A2, ar: متقاعد, he: גמלאי, catchUp: u12 }
-  - { level: A2, ar: لغة الأم, he: שפת אם, catchUp: u12 }
-  - { level: A2, ar: مسلسل, he: סדרה (בטלוויזיה), catchUp: u12 }
+  - { level: A2, ar: متقاعد, he: גמלאי, items: [w.mit2aa3ed] }
+  - { level: A2, ar: لغة الأم, he: שפת אם, items: [c.lughti_il2umm], lemma: true }
+  - { level: A2, ar: مسلسل, he: סדרה (בטלוויזיה), items: [w.musalsal] }
   - { level: A2, ar: إحكيلي عن حالك, he: ספר לי על עצמך, catchUp: u24 }
   - { level: A2, ar: فاهم, he: מבין (עכשיו), items: [w.faahem] }
   - { level: A2, ar: مفهوم, he: מובן, items: [c.mafhoom] }
@@ -673,9 +673,9 @@ words:
   - { level: A2, ar: رتّب, he: סידר, catchUp: u14 }
   - { level: A2, ar: شريك, he: שותף, catchUp: u14 }
   - { level: A2, ar: صاحبة, he: "חברה (ידידה)", items: [w.sahbti], lemma: true }   # صديقة is the written form (msaContrast); زوج is the written form of جوز, listed at A1
-  - { level: A2, ar: دراسة, he: לימודים, catchUp: u12 }
-  - { level: A2, ar: ضغط, he: "עומס, לחץ", catchUp: u12 }
-  - { level: A2, ar: بيانو, he: פסנתר, catchUp: u12 }
+  - { level: A2, ar: دراسة, he: לימודים, items: [w.diraase] }
+  - { level: A2, ar: ضغط, he: "עומס, לחץ", items: [w.daghet] }
+  - { level: A2, ar: بيانو, he: פסנתר, items: [w.piano] }
   - { level: B1, ar: عزف, he: ניגן, catchUp: u12 }
   - { level: B1, ar: حلقة, he: פרק (בסדרה), catchUp: u12 }
   - { level: A2, ar: اتمرّن, he: התאמן, catchUp: u16 }
