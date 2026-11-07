@@ -73,6 +73,21 @@ newItems:
 - c.ruh_doktor
 - c.biddi_ashoof_doktor
 - c.biddi_artah
+- w.wijj
+- w.manakheer
+- w.isba3
+- w.jism
+- w.rasheh
+- w.ahha
+- w.is3aaf
+- w.m3assab
+- w.mishtaa
+- w.farhaan
+- w.mirtaah
+- c.bhiss_haali
+- c.bidhak
+- c.babki
+- c.bkhaaf
 grammarTip:
   titleHe: האיבר כואב, אני עייף
   bodyHe: |-
@@ -120,6 +135,9 @@ lessons:
 - l5
 - l6
 - l7
+- l8
+- l9
+- l10
 checkpoint:
   promptHe: "{הזמן|הזמיני} אוכל ושתייה, {שאל|שאלי} איך מגיעים לבית המרקחת, ו{קבע|קבעי} לבוא מחר."
   turns:

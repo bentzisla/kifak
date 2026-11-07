@@ -6,8 +6,8 @@ newItems:
 - c.bijannin
 - w.mumtaaz
 - c.brafo_3aleek
-- c.ya_reet
 reviewItems:
+- c.ya_reet
 - w.fikra
 - w.helw
 - w.kteer
@@ -54,8 +54,6 @@ exercises:
   answer: 0
 - kind: intro_card
   item: c.brafo_3aleek
-- kind: intro_card
-  item: c.ya_reet
 - kind: tip_card
   titleHe: הלוואי! = {ar:يا ريت}
   bodyHe: |-

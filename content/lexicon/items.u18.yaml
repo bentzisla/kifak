@@ -599,3 +599,18 @@ items:
   tags:
   - u18
   reviewStatus: draft
+- id: c.tarakt
+  kind: chunk
+  importance: 3
+  text:
+    ar: تركت / ترك
+    heTranslit: תַרַכְּת / תַרַכּ
+  he:
+  - עזבתי / הוא עזב
+  - השארתי / הוא השאיר
+  pos: verb
+  audio: []
+  introducedIn: u18.l8
+  tags:
+  - u18
+  reviewStatus: draft

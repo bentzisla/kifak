@@ -1,0 +1,209 @@
+# Catch-up lesson (ADR 0023): words of level-vocab.yaml (catchUp: u14). Uses only u01-u14.
+# TODO(native): هاد الغرض إلك؟ (החפץ הזה שלך?) טבעי, או שאומרים هاد الإشي إلك؟
+# TODO(native): آه، معي قلم (כן, יש עליי עט) טבעי כתשובה ל-عندك قلم؟
+id: u14.l9
+type: frame
+titleHe: "ספר, עט ודף"
+newItems:
+- w.ktaab
+- w.wara2a
+- w.alam
+- w.gharad
+- c.hutt
+- c.la2eet
+reviewItems:
+- f.biddi_X
+- w.tawle
+- w.3ala
+- w.taht
+- w.khazane
+- w.miftaah
+- w.daftar
+- f.endak_X
+- f.endi_X
+- c.ma3i
+- c.ili
+- w.jamb
+- c.sabah_elkheer
+- c.tfaddal
+- c.yislamo
+- w.hada
+- w.fi
+- w.laa
+- w.aah
+exercises:
+- kind: intro_card
+  item: w.ktaab
+- kind: intro_card
+  item: w.wara2a
+- kind: intro_card
+  item: w.alam
+- kind: tip_card
+  titleHe: ה-ق נשמעת א
+  bodyHe: |-
+    כמו ב-{ar:قدّيش}: {ar:قلم} (אַלַם, עט) ו-{ar:ورقة} (וַרַאַה, דף).
+    {ar:كتاب} (כְּתַאבּ) הוא ספר, ו-{ar:دفتر} שלמדת הוא מחברת.
+  examples:
+  - ar: قلم
+    heTranslit: אַלַם
+  - ar: ورقة
+    heTranslit: וַרַאַה
+- kind: listen_select
+  prompt: w.alam
+  options:
+  - עט
+  - ספר
+  - דף
+  - מחברת
+  answer: 0
+- kind: tile_build
+  promptHe: אני רוצה דף ועט.
+  answer:
+    ar: بدّي ورقة وقلم.
+    heTranslit: בִּדִּי וַרַאַה וּאַלַם.
+  distractors:
+  - كتاب
+  - دفتر
+  - مفتاح
+- kind: translate_select
+  promptHe: הספר על השולחן
+  options:
+  - ar: الكتاب على الطاولة
+    heTranslit: אִלְכְּתַאבּ עַלַא אִטַּאוְלֶה
+  - ar: الكتاب تحت الطاولة
+    heTranslit: אִלְכְּתַאבּ תַחְת אִטַּאוְלֶה
+  - ar: القلم على الطاولة
+    heTranslit: אִלְאַלַם עַלַא אִטַּאוְלֶה
+  - ar: الورقة في الخزانة
+    heTranslit: אִלְוַרַאַה פִי אִלְחַ'זַאנֶה
+  answer: 0
+- kind: intro_card
+  item: w.gharad
+- kind: intro_card
+  item: c.hutt
+- kind: intro_card
+  item: c.la2eet
+- kind: tip_card
+  titleHe: "{שים|שימי}, מצאתי"
+  bodyHe: |-
+    {ar:حطّ} (חֻטּ) לגבר, {ar:حطّي} (חֻטִּי) לאישה: {ar:حطّ الكتاب هون} ({שים|שימי} את הספר כאן).
+    {ar:لقيت} (לַאֵית) = מצאתי, ו-{ar:ما لقيت} = לא מצאתי, כמו {ar:ما فهمت}.
+  examples:
+  - ar: لقيت المفتاح!
+    heTranslit: לַאֵית אִלְמִפְתַאח!
+  - ar: ما لقيت القلم.
+    heTranslit: מַא לַאֵית אִלְאַלַם.
+- kind: tile_build
+  promptHe: "{שים|שימי} את הספר על השולחן."
+  answer:
+    ar: حطّ الكتاب على الطاولة.
+    heTranslit: חֻטּ אִלְכְּתַאבּ עַלַא אִטַּאוְלֶה.
+    byGender:
+      m:
+        ar: حطّ الكتاب على الطاولة.
+        heTranslit: חֻטּ אִלְכְּתַאבּ עַלַא אִטַּאוְלֶה.
+      f:
+        ar: حطّي الكتاب على الطاولة.
+        heTranslit: חֻטִּי אִלְכְּתַאבּ עַלַא אִטַּאוְלֶה.
+  distractors:
+  - تحت
+  - قلم
+  - غرض
+- kind: fill_gap
+  meaningHe: לא מצאתי את העט
+  sentence:
+    ar: ما لقيت القلم.
+    heTranslit: מַא לַאֵית אִלְאַלַם.
+  gapIndex: 1
+  options:
+  - لقيت
+  - حطّ
+  - بدّي
+  answer: 0
+  explainHe: "{ar:لقيت} = מצאתי. {ar:ما لقيت} = לא מצאתי."
+- kind: say_he_to_ar
+  promptHe: יש לי עט
+  target:
+    ar: عندي قلم.
+    heTranslit: עִנְדִי אַלַם.
+  alsoAccept:
+  - ar: معي قلم.
+    heTranslit: מַעִי אַלַם.
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: صباح الخير! عندك قلم؟ / صباح الخير! عندِك قلم؟
+      heTranslit: צַבַּאח אִלְח'ֵיר! עִנְדַכּ אַלַם? / צַבַּאח אִלְח'ֵיר! עִנְדִכּ אַלַם?
+      byGender:
+        m:
+          ar: صباح الخير! عندك قلم؟
+          heTranslit: צַבַּאח אִלְח'ֵיר! עִנְדַכּ אַלַם?
+        f:
+          ar: صباح الخير! عندِك قلم؟
+          heTranslit: צַבַּאח אִלְח'ֵיר! עִנְדִכּ אַלַם?
+  - speaker: user
+    text:
+      ar: آه، معي قلم. تفضّل.
+      heTranslit: אַהּ, מַעִי אַלַם. תְפַצַּ'ל.
+    userTask: say
+    hintHe: 'כן, יש לי עט. בבקשה.'
+    alsoAccept:
+    - ar: آه، عندي قلم. تفضّل.
+      heTranslit: אַהּ, עִנְדִי אַלַם. תְפַצַּ'ל.
+  - speaker: karim
+    text:
+      ar: يسلمو. وفي ورقة؟
+      heTranslit: יִסְלַמוּ. וּפִי וַרַאַה?
+  - speaker: user
+    text:
+      ar: الورقة على الطاولة، جنب الكتاب.
+      heTranslit: אִלְוַרַאַה עַלַא אִטַּאוְלֶה, גַ'נְבּ אִלְכְּתַאבּ.
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} שהדף על השולחן, ליד הספר"
+    distractors:
+    - تحت
+    - قلم
+    - غرض
+  - speaker: karim
+    text:
+      ar: لقيت الورقة! وهاد الغرض إلك؟ / لقيت الورقة! وهاد الغرض إلكِ؟
+      heTranslit: לַאֵית אִלְוַרַאַה! וּהַאד אִלְע'ַרַצ' אִלַכּ? / לַאֵית אִלְוַרַאַה! וּהַאד אִלְע'ַרַצ' אִלִכּ?
+      byGender:
+        m:
+          ar: لقيت الورقة! وهاد الغرض إلك؟
+          heTranslit: לַאֵית אִלְוַרַאַה! וּהַאד אִלְע'ַרַצ' אִלַכּ?
+        f:
+          ar: لقيت الورقة! وهاد الغرض إلكِ؟
+          heTranslit: לַאֵית אִלְוַרַאַה! וּהַאד אִלְע'ַרַצ' אִלִכּ?
+  - speaker: user
+    text:
+      ar: لأ، مش إلي.
+      heTranslit: לַאא, מִש אִלִי.
+    userTask: speak
+    hintHe: "{אמור|אמרי} שזה לא שלך"
+- kind: say_he_to_ar
+  promptHe: "{שים|שימי} את המפתח בארון"
+  target:
+    ar: حطّ المفتاح في الخزانة.
+    heTranslit: חֻטּ אִלְמִפְתַאח פִי אִלְחַ'זַאנֶה.
+    byGender:
+      m:
+        ar: حطّ المفتاح في الخزانة.
+        heTranslit: חֻטּ אִלְמִפְתַאח פִי אִלְחַ'זַאנֶה.
+      f:
+        ar: حطّي المفتاح في الخزانة.
+        heTranslit: חֻטִּי אִלְמִפְתַאח פִי אִלְחַ'זַאנֶה.
+- kind: say_he_to_ar
+  promptHe: מצאתי את המפתח!
+  target:
+    ar: لقيت المفتاح!
+    heTranslit: לַאֵית אִלְמִפְתַאח!
+- kind: listen_type
+  audio:
+    ar: بدّي كتاب وقلم.
+    heTranslit: בִּדִּי כְּתַאבּ וּאַלַם.
+  answers:
+  - بدّي كتاب وقلم.
+  explainHe: "{ar:كتاب} = ספר, {ar:قلم} = עט."
+  meaningHe: אני רוצה ספר ועט.

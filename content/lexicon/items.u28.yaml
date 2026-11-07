@@ -502,3 +502,65 @@ items:
   tags:
   - u28
   reviewStatus: draft
+- id: w.mazboot
+  kind: word
+  importance: 2
+  text:
+    ar: مزبوط
+    heTranslit: מַזְבּוּט
+  he:
+  - בדיוק
+  - נכון
+  pos: adj
+  hearAlso:
+  - ar: بالزبط
+    heTranslit: בִּזַּבְּט
+    region: נשמע גם ("בדיוק"); המורה משתמשת בשתיהן
+  audio: []
+  introducedIn: u28.l7
+  tags:
+  - u28
+  reviewStatus: draft
+- id: w.mathalan
+  kind: word
+  importance: 2
+  text:
+    ar: مثلا
+    heTranslit: מַסַלַן
+    translitOverride: true
+  he:
+  - למשל
+  pos: adv
+  hearAlso:
+  - ar: مثلا
+    heTranslit: מַתַלַן
+    region: נשמע גם עם ת
+  # TODO(native): مثلا בפה: מַסַלַן (ث כ-s, כמו במילים "גבוהות") או מַתַלַן?
+  audio: []
+  introducedIn: u28.l7
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.saddi2ni
+  kind: chunk
+  importance: 2
+  text:
+    ar: صدّقني / صدّقيني
+    heTranslit: צַדְּאְנִי / צַדְּאִינִי
+    byGender:
+      m:
+        ar: صدّقني
+        heTranslit: צַדְּאְנִי
+      f:
+        ar: صدّقيني
+        heTranslit: צַדְּאִינִי
+  he:
+  - תאמין לי
+  - תאמיני לי
+  pos: phrase
+  # TODO(native): להאמין = صدّق; נלמד בצורת صدّقني / صدّقيني ("תאמין לי"). התעתיק צַדְּאְנִי?
+  audio: []
+  introducedIn: u28.l7
+  tags:
+  - u28
+  reviewStatus: draft

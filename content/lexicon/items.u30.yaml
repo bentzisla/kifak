@@ -27,7 +27,7 @@ items:
   pos: particle
   msaContrast:
     ar: حسنا
-    note: נשמע כמו ספר; בדיבור אומרים طيّب או ماشي
+    note: "נשמע כמו ספר; בדיבור אומרים {ar:طيّب} או {ar:ماشي}"
   audio: []
   introducedIn: u30.l1
   tags:
@@ -162,7 +162,7 @@ items:
   importance: 2
   pos: phrase
   audio: []
-  introducedIn: u30.l2
+  introducedIn: u20.l10
   tags:
   - u30
   reviewStatus: draft
@@ -178,13 +178,13 @@ items:
   pos: phrase
   msaContrast:
     ar: لا مشكلة
-    note: נשמע כמו ספר; בדיבור مش مشكلة
+    note: "נשמע כמו ספר; בדיבור {ar:مش مشكلة}"
   hearAlso:
   - ar: مش مشكلة
     heTranslit: מִש מִשְכְּלֶה
     region: הגייה נפוצה גם כך
   audio: []
-  introducedIn: u30.l3
+  introducedIn: u29.l7
   tags:
   - u30
   reviewStatus: draft
@@ -199,7 +199,7 @@ items:
   importance: 1
   pos: adj
   audio: []
-  introducedIn: u30.l3
+  introducedIn: u21.l9
   tags:
   - u30
   reviewStatus: draft
@@ -258,7 +258,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ماذا نفعل؟
-    note: ماذا ספרותי; בדיבור شو
+    note: "{ar:ماذا} ספרותי; בדיבור {ar:شو}"
   audio: []
   introducedIn: u30.l3
   tags:

@@ -65,6 +65,9 @@ newItems:
 - c.3ala_kull_hal
 - c.kull_wahad_ilo_ra2yo
 - c.ittafa2na
+- w.mazboot
+- w.mathalan
+- c.saddi2ni
 grammarTip:
   titleHe: ש- = {ar:إنّو}
   bodyHe: |-
@@ -95,3 +98,4 @@ lessons:
 - l4
 - l5
 - l6
+- l7

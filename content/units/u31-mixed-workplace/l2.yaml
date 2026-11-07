@@ -4,11 +4,11 @@ titleHe: "הוראות בעבודה"
 newItems:
 - c.iktob
 - c.khallis
-- c.khallast
-- w.jahez
 - c.hadir
 - w.milaff
 reviewItems:
+- w.jahez
+- c.khallast
 - w.bisur3a
 - c.ib3atli
 - f.ib3atli_X
@@ -42,10 +42,6 @@ exercises:
     heTranslit: אֻכְּתֹבּ אִתַּאְרִיר, לַו סַמַחְתּ.
   - ar: خلّصي الشغل، لو سمحتِ.
     heTranslit: ח'ַלְּצִי אִשֻּׁע'וֹל, לַו סַמַחְתִּי.
-- kind: intro_card
-  item: c.khallast
-- kind: intro_card
-  item: w.jahez
 - kind: fill_gap
   sentence:
     ar: لسّا ما خلّصت التقرير.

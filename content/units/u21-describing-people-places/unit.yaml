@@ -44,6 +44,7 @@ frames:
 - f.ahla_min_X
 - f.zayy_X
 newItems:
+- w.3aadi
 - w.taweel
 - w.qaseer
 - w.jdeed
@@ -73,6 +74,39 @@ newItems:
 - w.latif
 - w.abyad
 - c.bdawwer_3ala
+- w.bantalon
+- w.fustan
+- w.jakeet
+- w.kanze
+- w.jrabaat
+- w.taaiyye
+- w.naddaraat
+- w.labes
+- w.asfar
+- w.zahri
+- w.burtuani
+- c.farjeeni
+- c.ikhtar
+- w.mureeh
+- w.aktar
+- w.aqall
+- w.nafs
+- w.mukhtalif
+- w.ghareeb
+- w.bashi3
+- w.shabb
+- w.sabiyye
+- w.awi
+- w.da3eef
+- w.ghani
+- w.faqeer
+- c.intaalt
+- w.3imara
+- w.hawaleen
+- w.saree3
+- w.bate2
+- w.khafeef
+- w.taqeel
 grammarTip:
   titleHe: התואר מתאים לשם
   bodyHe: |-
@@ -105,3 +139,8 @@ lessons:
 - l5
 
 - l6
+- l7
+- l8
+- l9
+- l10
+- l11

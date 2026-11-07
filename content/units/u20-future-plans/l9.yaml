@@ -1,0 +1,174 @@
+# Catch-up lesson (ADR 0023): seasons and places from level-vocab.yaml (catchUp: u20).
+# TODO(native): על ההר: على الجبل (נבחר) או في الجبل? ورح نروح على الجبل עם على, כמו على البحر.
+id: u20.l9
+type: intro
+titleHe: עונות וחופשה
+newItems:
+- w.rabee3
+- w.khareef
+- w.jabal
+- w.talj
+- w.funduq
+reviewItems:
+- w.seef
+- w.shita
+- w.ittaas
+- w.hawa
+- w.gheem
+- w.helw
+- w.fi
+- w.areeb
+- w.min
+- w.ba7r
+- w.ghali
+- c.fi_arkhas
+- c.rah_nrooh
+- c.shu_rah_ta3mal
+- c.nawi_arooh
+- f.bahibb_X
+exercises:
+- kind: intro_card
+  item: w.rabee3
+- kind: intro_card
+  item: w.khareef
+- kind: tip_card
+  titleHe: ארבע עונות
+  bodyHe: |-
+    {ar:في الصيف} פירושו "בקיץ", וכך גם {ar:في الشتا} ("בחורף"), {ar:في الربيع} ("באביב") ו-{ar:في الخريف} ("בסתיו").
+    כמו בעברית, ה-{ar:ال} ("ה") באה על העונה.
+  examples:
+  - ar: في الربيع
+    heTranslit: פִי אִרַּבִּיע
+  - ar: في الخريف
+    heTranslit: פִי אִלְח'ַרִיף
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: في الصيف
+      heTranslit: פִי אִצֵּיף
+    he: בקיץ
+  - ar:
+      ar: في الشتا
+      heTranslit: פִי אִשִּׁתַא
+    he: בחורף
+  - ar:
+      ar: في الربيع
+      heTranslit: פִי אִרַּבִּיע
+    he: באביב
+  - ar:
+      ar: في الخريف
+      heTranslit: פִי אִלְח'ַרִיף
+    he: בסתיו
+- kind: tile_build
+  promptHe: באביב מזג האוויר יפה
+  answer:
+    ar: في الربيع الطقس حلو.
+    heTranslit: פִי אִרַּבִּיע אִטַּאְס חִלוּ.
+  alsoAccept:
+  - ar: الطقس حلو في الربيع.
+    heTranslit: אִטַּאְס חִלוּ פִי אִרַּבִּיע.
+  distractors:
+  - الخريف
+  - شمس
+- kind: intro_card
+  item: w.jabal
+- kind: intro_card
+  item: w.talj
+- kind: intro_card
+  item: w.funduq
+- kind: say_he_to_ar
+  promptHe: בסתיו יש רוח ועננים
+  target:
+    ar: في الخريف في هوا وغيم.
+    heTranslit: פִי אִלְח'ַרִיף פִי הַוַא וְע'ֵים.
+  alsoAccept:
+  - ar: في الخريف في غيم وهوا.
+    heTranslit: פִי אִלְח'ַרִיף פִי ע'ֵים וְהַוַא.
+- kind: listen_select
+  prompt:
+    ar: في ثلج على الجبل.
+    heTranslit: פִי תַלְג' עַלַא אִלְגַ'בַּל.
+  options:
+  - יש שלג על ההר
+  - יש שמש על ההר
+  - יש מלון על ההר
+  answer: 0
+- kind: tile_build
+  promptHe: בחורף נלך להר
+  answer:
+    ar: في الشتا رح نروح على الجبل.
+    heTranslit: פִי אִשִּׁתַא רַח נְרוּח עַלַא אִלְגַ'בַּל.
+  alsoAccept:
+  - ar: رح نروح على الجبل في الشتا.
+    heTranslit: רַח נְרוּח עַלַא אִלְגַ'בַּל פִי אִשִּׁתַא.
+  distractors:
+  - الصيف
+  - البحر
+- kind: type_ar
+  promptHe: איך אומרים "מלון"?
+  answers:
+  - فندق
+- kind: say_he_to_ar
+  promptHe: המלון קרוב לים
+  target:
+    ar: الفندق قريب من البحر.
+    heTranslit: אִלְפֻנְדֻא אַרִיבּ מִן אִלְבַּּחְר.
+- kind: what_would_you_say
+  situationHe: המלון יקר. {אתה רוצה|את רוצה} מלון זול יותר. מה שואלים?
+  options:
+  - ar: في فندق أرخص؟
+    heTranslit: פִי פֻנְדֻא אַרְחַ'צ?
+  - ar: الفندق غالي كتير.
+    heTranslit: אִלְפֻנְדֻא ע'ַאלִי כְּתִיר.
+  - ar: في ثلج على الجبل؟
+    heTranslit: פִי תַלְג' עַלַא אִלְגַ'בַּל?
+  answer: 0
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: شو رح تعمل في الشتا؟ / شو رح تعملي في الشتا؟
+      heTranslit: שוּ רַח תִעְמַל פִי אִשִּׁתַא? / שוּ רַח תִעְמְלִי פִי אִשִּׁתַא?
+      byGender:
+        m:
+          ar: شو رح تعمل في الشتا؟
+          heTranslit: שוּ רַח תִעְמַל פִי אִשִּׁתַא?
+        f:
+          ar: شو رح تعملي في الشتا؟
+          heTranslit: שוּ רַח תִעְמְלִי פִי אִשִּׁתַא?
+  - speaker: user
+    text:
+      ar: ناوي أروح على الجبل. / ناوية أروح على الجبل.
+      heTranslit: נַאוִי אַרוּח עַלַא אִלְגַ'בַּל. / נַאוְיֶה אַרוּח עַלַא אִלְגַ'בַּל.
+      byGender:
+        m:
+          ar: ناوي أروح على الجبل.
+          heTranslit: נַאוִי אַרוּח עַלַא אִלְגַ'בַּל.
+        f:
+          ar: ناوية أروح على الجبل.
+          heTranslit: נַאוְיֶה אַרוּח עַלַא אִלְגַ'בַּל.
+    userTask: say
+    hintHe: "{אני מתכוון|אני מתכוונת} ללכת להר."
+  - speaker: samira
+    text:
+      ar: حلو! في ثلج على الجبل في الشتا.
+      heTranslit: חִלוּ! פִי תַלְג' עַלַא אִלְגַ'בַּל פִי אִשִּׁתַא.
+  - speaker: user
+    text:
+      ar: آه، وفي فندق قريب من الجبل.
+      heTranslit: אַהּ, וּפִי פֻנְדֻא אַרִיבּ מִן אִלְגַ'בַּּל.
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} שכן, ושיש מלון קרוב להר"
+    distractors:
+    - البحر
+    - ثلج
+  - speaker: samira
+    text:
+      ar: أنا بحبّ الربيع. الطقس حلو.
+      heTranslit: אַנַא בַּחִבּ אִרַּבִּיע. אִטַּאְס חִלוּ.
+  - speaker: user
+    text:
+      ar: وأنا بحبّ الخريف.
+      heTranslit: וְאַנַא בַּחִבּ אִלְח'ַרִיף.
+    userTask: speak
+    hintHe: "{אמור|אמרי}: ואני {אוהב|אוהבת} את הסתיו."
