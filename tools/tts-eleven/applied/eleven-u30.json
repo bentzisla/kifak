@@ -1100,5 +1100,133 @@
   "take": "t0",
   "ar": "يا حرام!",
   "sent": "يا حرام!"
+ },
+ {
+  "key": "10e27df798b9a6b8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا زلمة",
+  "sent": "يا زَلَمِه"
+ },
+ {
+  "key": "14341c26379cdc64",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سلام! الأكل بجنّن!",
+  "sent": "يا سلامْ! إلْأَكِلْ بِجَنِّنْ!"
+ },
+ {
+  "key": "11b94d3a41d830c3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "القهوة بتجنّن!",
+  "sent": "الأهوِهْ بِتْجَنِّنْ!"
+ },
+ {
+  "key": "11493b3279037ce2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سلام! البحر بجنّن!",
+  "sent": "يا سلامْ! إلْبَحْرْ بِجَنِّنْ!"
+ },
+ {
+  "key": "dbb5cc52dcf8fd3f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا حرام! سلامتكِ.",
+  "sent": "يا حرام! سَلَامِتِك."
+ },
+ {
+  "key": "e18bc3c3cf18c8ef",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سلام! سلامتكِ.",
+  "sent": "يا سلام! سَلامِتِكْ."
+ },
+ {
+  "key": "0f077a24914ab855",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة صاحبتي.",
+  "sent": "سميرة صاحْبْتي."
+ },
+ {
+  "key": "1fca68f494e37707",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زهقت",
+  "sent": "زْهِءْت"
+ },
+ {
+  "key": "cd8b0ad98e773dc7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كل تأخيرة فيها خيرة",
+  "sent": "كول تَأْخِيرَة فِيها خَيْرَة"
+ },
+ {
+  "key": "ba8158ad149e32eb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كل تأخيرة فيها خيرة.",
+  "sent": "كول تَأْخِيرَة فِيها خَيْرَة."
+ },
+ {
+  "key": "89eff14542c6c5a5",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ألو! بدّي أحكي معكِ إشي.",
+  "sent": "ألو! بِدّي أَحْكي مَعِكْ إشي."
+ },
+ {
+  "key": "0f7ca401c225f1fb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "مش مشكلة، اللي فات مات! يلّا نروح بكرا؟",
+  "sent": "مش مشكلِهْ، اللي فات مات! يلّا نْروح بُكرا؟"
+ },
+ {
+  "key": "27957582c173c2b7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الساعة عشرة الصبح، ماشي؟",
+  "sent": "الساعة عشرة الصبح، ماشي؟؟"
+ },
+ {
+  "key": "f93a3cfe387463a2",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو بدّنا نعمل؟",
+  "sent": "شو بِدّْنا نَعْمَلْ؟"
  }
 ]
