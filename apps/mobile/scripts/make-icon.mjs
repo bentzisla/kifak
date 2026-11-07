@@ -42,7 +42,7 @@ function highlighter(x, y, w, h, fill = '#000') {
  */
 function mark(colors, { scale = 1, mono, id = 'm' } = {}) {
   const word = (fill) => run(glyphs.word, C, 420, 700, fill);
-  const band = highlighter(170, 330, 700, 250);
+  const band = highlighter(155, 282, 730, 300);
   const body = mono
     ? word(mono) + run(glyphs.translit, C, 730, 330, mono)
     : band.replace('fill="#000"', `fill="${colors.mark}"`) +
