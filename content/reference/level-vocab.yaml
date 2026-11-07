@@ -358,7 +358,7 @@ words:
   - { level: A1, ar: غالي, he: יקר, items: [w.ghali] }
   - { level: A1, ar: رخيص, he: זול, items: [w.rakhees] }
   - { level: A2, ar: حامي, he: חם (למגע), items: [w.hami] }
-  - { level: A2, ar: بارد, he: קר, catchUp: u09 }   # w.bard is the noun "a cold" (CX-04)
+  - { level: A2, ar: بارد, he: קר, items: [w.baared] }   # w.bard is the noun "a cold" (CX-04)
   - { level: A2, ar: طويل, he: "גבוה, ארוך", items: [w.taweel] }
   - { level: A2, ar: قصير, he: "נמוך, קצר", items: [w.qaseer] }
   - { level: A2, ar: سهل, he: קל, items: [w.sahl] }
@@ -660,11 +660,11 @@ words:
   - { level: B1, ar: عرض, he: מופע, catchUp: u27 }
   - { level: B1, ar: فرقة موسيقية, he: "להקה, תזמורת", catchUp: u27 }
   - { level: B1, ar: مباشر, he: בשידור חי, catchUp: u27 }
-  - { level: A2, ar: عسل, he: דבש, catchUp: u09 }
-  - { level: A2, ar: نبيذ, he: יין, catchUp: u09 }
-  - { level: A2, ar: شوربة, he: מרק, catchUp: u09 }
-  - { level: A2, ar: وجبة, he: "ארוחה, מנה", catchUp: u09 }
-  - { level: A2, ar: أكلة, he: מאכל, catchUp: u09 }
+  - { level: A2, ar: عسل, he: דבש, items: [w.3asal] }
+  - { level: A2, ar: نبيذ, he: יין, items: [w.nbeed] }
+  - { level: A2, ar: شوربة, he: מרק, items: [w.shorba] }
+  - { level: A2, ar: وجبة, he: "ארוחה, מנה", items: [w.wajbe] }
+  - { level: A2, ar: أكلة, he: מאכל, items: [w.akle] }
   - { level: B1, ar: جزيرة, he: אי, catchUp: u13 }
   - { level: A2, ar: مشوار, he: "טיול קצר, סיבוב", catchUp: u13 }
   - { level: A2, ar: برّا البلاد, he: חוץ לארץ, catchUp: u20 }
