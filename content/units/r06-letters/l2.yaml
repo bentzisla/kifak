@@ -1,0 +1,137 @@
+# Reading track (ADR 0025), unit 6: ال with sun and moon letters (l1), shadda and ى (l2), tanwin and digits (l3),
+# messages without vowel points (l4). A reading lesson drills reading only (ADR 0025 §10): nothing is asked before its card.
+# Words are course vocabulary with the lexicon's heTranslit, so they reuse its clips; a tanwin spelling and a digit take
+# the heTranslit of the lexicon's word (same clip). TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r06.l2
+type: intro
+titleHe: שדה ו-{ar:ى}
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: 'שַדָּה: אות כפולה'
+  bodyHe: 'הסימן הקטן {ar:ّ} מעל אות, כמו w קטנה, הוא שַדָּה. הוא אומר שהאות כפולה: {ar:حمّام} היא חַמְּמַאם, עם מ ארוכה. כמו דגש חזק בעברית, רק שבערבית שומעים אותו באמת, והוא משנה מילים. בתעתיק השדה כתובה כדגש: חַמַּאם. לרוב היא כתובה גם כשאין ניקוד אחר, ולפעמים משמיטים גם אותה.'
+  examples:
+  - ar: حمّام
+    heTranslit: חַמַּאם
+  - ar: سكّر
+    heTranslit: סֻכַּר
+- kind: read_select
+  prompt:
+    ar: حمّام
+    heTranslit: חַמַּאם
+  options:
+  - חַמַּאם
+  - חַמַּאם
+  - חַמַאמַה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: حمّام
+    heTranslit: חַמַּאם
+  answers:
+  - חמאם
+- kind: read_select
+  prompt:
+    ar: سكّر
+    heTranslit: סֻכַּר
+  options:
+  - סֻכַּר
+  - סֻכַּר
+  - סֻכְּרִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: سكّر
+    heTranslit: סֻכַּר
+  answers:
+  - סכר
+- kind: read_select
+  prompt:
+    ar: عمّي
+    heTranslit: עַמִּי
+  options:
+  - עַמִּי
+  - עַמִּי
+  - עַמַי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: ستّة
+    heTranslit: סִתֶּה
+  answers:
+  - סתה
+- kind: type_translit
+  prompt:
+    ar: بطّيخ
+    heTranslit: בַּטִּיח'
+  answers:
+  - בטיח'
+- kind: type_translit
+  prompt:
+    ar: رمّان
+    heTranslit: רֻמַּאן
+  answers:
+  - רמאן
+- kind: tip_card
+  titleHe: '{ar:ى} היא א בסוף'
+  bodyHe: '{ar:ى} נראית כמו {ar:ي} בלי הנקודות, ובאה רק בסוף מילה. הצליל: אַ ארוכה, כמו {ar:ا}. {ar:على} היא עַלַא, {ar:أحلى} היא אַחְלַא. כמו שבעברית כותבים ה בסוף "עשה" וקוראים אָ. בלי הנקודות זו {ar:ى}, ועם שתי נקודות למטה זו {ar:ي}, י.'
+  examples:
+  - ar: على
+    heTranslit: עַלַא
+  - ar: أحلى
+    heTranslit: אַחְלַא
+- kind: read_select
+  prompt:
+    ar: على
+    heTranslit: עַלַא
+  options:
+  - עַלַא
+  - עַלַא
+  - עַלִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: على
+    heTranslit: עַלַא
+  answers:
+  - עלא
+- kind: read_select
+  prompt:
+    ar: أحلى
+    heTranslit: אַחְלַא
+  options:
+  - אַחְלַא
+  - אַחְלַא
+  - אַחְלִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: مستشفى
+    heTranslit: מֻסְתַשְׁפַא
+  answers:
+  - מסתשפא
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: حمّام
+      heTranslit: חַמַּאם
+    he: חַמַּאם
+  - ar:
+      ar: سكّر
+      heTranslit: סֻכַּר
+    he: סֻכַּר
+  - ar:
+      ar: على
+      heTranslit: עַלַא
+    he: עַלַא
+  - ar:
+      ar: أحلى
+      heTranslit: אַחְלַא
+    he: אַחְלַא
+- kind: type_translit
+  prompt:
+    ar: طيّب
+    heTranslit: טַיֵּבּ
+  answers:
+  - טיב

@@ -6,6 +6,14 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.10.18',
+    date: '2026-11-07',
+    items: [
+      'קריאה 6, האחרונה במסלול הקריאה: {ar:ال} עם אותיות שמש וירח, שדה, {ar:ى}, תנווין, ספרות ערביות, וקריאת הודעות בלי ניקוד',
+      '17 מילים קיבלו הקלטה חדשה, בקול של שאר מסלול הקריאה',
+    ],
+  },
+  {
     version: '1.10.17',
     date: '2026-11-07',
     items: ['באתר אפשר לדבר בתרגילי הדיבור: {לחץ|לחצי} על המיקרופון והדפדפן יבקש רשות. אם המיקרופון חסום, מוסבר איך לאפשר אותו'],

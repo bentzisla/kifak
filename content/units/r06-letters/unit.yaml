@@ -1,0 +1,21 @@
+# Reading track (ADR 0025), unit 6: ال, shadda, ى, tanwin, digits, reading without vowel points.
+# TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r06
+section: 0
+titleHe: בלי גלגלי עזר
+goalHe: 'לקרוא הודעה בלי ניקוד: {ar:صباح الخير}, {ar:يلّا}, {ar:مع السلامة}.'
+canDoHe:
+- לקרוא {ar:ال} עם אותיות שמש וירח
+- לקרוא שדה, {ar:ى} ותנווין
+- לקרוא ספרות ערביות
+- לקרוא הודעה קצרה בלי ניקוד
+frames: []
+newItems: []
+readingDrill: true
+newLetters:
+- ى
+lessons:
+- l1
+- l2
+- l3
+- l4

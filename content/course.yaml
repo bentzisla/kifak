@@ -48,6 +48,9 @@ sections:
   - id: r05
     titleHe: אותיות כבדות
     dir: r05-letters
+  - id: r06
+    titleHe: בלי גלגלי עזר
+    dir: r06-letters
 - id: 1
   titleHe: השיחה הראשונה
   cefr: Pre-A1 → A1
