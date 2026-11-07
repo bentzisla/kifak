@@ -1,176 +1,288 @@
-import { heG, SCALE_LEVELS } from '@app/core';
-import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
-import { View } from 'react-native';
-import Animated, { FadeIn } from 'react-native-reanimated';
+import { heG, SCALE_LEVELS, type Level } from '@app/core';
+import { useState, type ReactNode } from 'react';
+import { Pressable, Text, View } from 'react-native';
+
+import { textAlignStart } from '@/features/lesson/components/layout';
 
 import { useAppStore } from '@/data';
-import { AppText, Button, Card, Icon, ProgressBar, useReduceMotion, useTheme } from '@/ui';
+import { AppText, Card, fonts, mk, mockBg2, useTheme } from '@/ui';
 
-import { formatMonths, formatPaceMinutes, iso, MEANING, percentHe } from './levelFormat';
-import { useLevel } from './useLevel';
+import { CAN_DO, formatMonths, formatPaceMinutes, IN_ISRAEL, iso, MEANING } from './levelFormat';
+import { useLevel, type LearnerLevel } from './useLevel';
 
 /**
- * The learner's spoken-Arabic level (Profile > settings, docs/screens/profile.md §3). The card shows the level, what it
- * means and the five-step scale; the progress toward B2 and the time estimate appear only after the learner asks for
- * them, and the card is collapsed again on the next visit (local state).
+ * The learner's level map (`/level`, "הרמה שלי", ADR 0027): one CEFR scale with two flagged markers: the
+ * material the learner finished (`levelEstimate`, ADR 0027 §1) and what the app can vouch for (`provenLevel`, §2). Then
+ * the ladder of levels (a tap shows what a level means), what the selected level means (CEFR can-do and what it means in
+ * Israel, §3), the words a level still misses, the time at the learner's pace (§4) and what the two markers count.
  */
 export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
   const { theme } = useTheme();
-  const c = theme.colors;
-  const reduceMotion = useReduceMotion();
+  const learned = useAppStore((s) => s.learnedCount);
   const gender = useAppStore((s) => s.prefs.addressGender);
   const est = useLevel();
-  const doubledMinutes = Math.min(120, Math.round(est.paceMinutesPerDay * 2));
-  const doubled = useLevel(doubledMinutes);
-  const [expanded, setExpanded] = useState(false);
-  // The Profile tab stays mounted: collapse when the learner leaves, so every entry to the screen starts collapsed.
-  useFocusEffect(useCallback(() => () => setExpanded(false), []));
+  const [picked, setPicked] = useState<Level | undefined>(undefined);
   const top = SCALE_LEVELS.length - 1;
-  const p = Math.max(0, Math.min(top, est.position));
-  const ratio = p / top;
-  const next = est.nextLevel;
-  const paceLine =
-    est.paceSource === 'history'
-      ? `בקצב שלך: בערך ${formatMonths(est.monthsToTarget)} ל-${iso('B2')}.`
-      : `לפי היעד היומי: בערך ${formatMonths(est.monthsToTarget)} ל-${iso('B2')}.`;
+  const material = Math.max(0, Math.min(top, est.position));
+  const proven = Math.max(0, Math.min(top, est.proven.position));
+  const provenLevel = SCALE_LEVELS[Math.floor(proven)]!;
+  const shown = picked ?? est.level;
 
   return (
-    <Card variant="flat" style={{ gap: theme.space.s5 }} testID={testID}>
-      <View style={{ gap: theme.space.s2 }}>
-        <AppText variant="heCaption" color="textSecondary">
-          הרמה שלך בערבית מדוברת
+    <View style={{ gap: theme.space.s5 }} testID={testID}>
+      <Summary est={est} learned={learned} provenLevel={provenLevel} />
+      <DualScale material={material} proven={proven} />
+      {est.openCatchUp > 0 ? (
+        <AppText variant="heSmall" color="textSecondary" testID="level-catch-up">
+          {est.openCatchUp === 1 ? 'שיעור השלמה אחד פתוח: "למדת עד" יעלה רמה אחריו.' : `${est.openCatchUp} שיעורי השלמה פתוחים: "למדת עד" יעלה רמה אחריהם.`}
         </AppText>
-        <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: theme.space.s3 }}>
+      ) : null}
+      <LevelLadder material={material} proven={proven} selected={shown} onSelect={setPicked} />
+      <MeaningCard level={shown} />
+      <Gaps est={est} />
+      <Card variant="flat" style={{ gap: theme.space.s3 }} testID="level-estimate">
+        <AppText variant="heBodyStrong">
+          {est.nextLevel && est.lessonsToNext > 0
+            ? `עוד ${est.lessonsToNext} שיעורים עד סוף החומר של ${iso(est.nextLevel)}.`
+            : 'סיימת את החומר של הרמה הזאת.'}
+        </AppText>
+        {est.lessonsToTarget > 0 ? (
+          <AppText variant="heSmall" color="textSecondary">
+            {`${est.paceSource === 'history' ? 'בקצב שלך' : 'לפי היעד היומי'} (כ-${formatPaceMinutes(est.paceMinutesPerDay)} ביום): בערך ${formatMonths(est.monthsToNext)} עד ${iso(est.nextLevel ?? 'B2')}, ובערך ${formatMonths(est.monthsToTarget)} עד סוף החומר של ${iso('B2')}.`}
+          </AppText>
+        ) : null}
+        <AppText variant="heCaption" color="textTertiary">
+          לרמה אמיתית צריך גם לדבר עם אנשים, מחוץ לאפליקציה.
+        </AppText>
+      </Card>
+      <AppText variant="heCaption" color="textTertiary" testID="level-note">
+        {
+          heG('הסולם הוא CEFR (מועצת אירופה) לערבית מדוברת, לא לקריאה ולכתיבה. "למדת עד" הוא החומר שהקורס כבר לימד. "{שולט|שולטת}" נקבע לפי מילות הרמה שענית עליהן נכון בניסיון הראשון, בלי רמז, אחרי השיעור שבו למדת אותן, ושעוד לא נשכחו; גם מבחן יחידה נחשב. רמה נחשבת בשליטה כש-90% מהמילים שלה כאלה.', gender)
+        }
+      </AppText>
+    </View>
+  );
+}
+
+/** The two levels at the top: the material's, with its meaning and the words learned, and the proven one. */
+function Summary({ est, learned, provenLevel }: { est: LearnerLevel; learned: number; provenLevel: Level }) {
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const provenRow = est.proven.rows.find((r) => r.level === SCALE_LEVELS[Math.floor(est.proven.position) + 1]);
+  const tile = { flex: 1, borderRadius: 20, padding: theme.space.s4, gap: 2 } as const;
+  return (
+    <View style={{ gap: theme.space.s3 }}>
+      <View style={{ flexDirection: 'row', gap: theme.space.s3 }}>
+        <View style={[tile, { backgroundColor: c.primarySoft }]} testID="level-material" accessible accessibilityLabel={`למדת עד ${est.level}`}>
+          <AppText variant="heCaption" color="onPrimarySoft">
+            למדת עד
+          </AppText>
           <AppText variant="heH1" color="primary" testID="level-current">
             {iso(est.level)}
           </AppText>
-          <AppText variant="heSmall" color="textSecondary">
-            {est.level === 'Pre-A1' ? 'בתחילת הדרך' : 'הרמה שהגעת אליה'}
+          <AppText variant="heCaption" color="onPrimarySoft">{`${learned} מילים וביטויים`}</AppText>
+        </View>
+        <View style={[tile, { backgroundColor: c.successSoft }]} testID="level-proven" accessible accessibilityLabel={`${heG('{שולט|שולטת}', gender)} ב-${provenLevel}`}>
+          <AppText variant="heCaption" color="onSuccessSoft">
+            {heG('{שולט|שולטת} ב', gender)}
+          </AppText>
+          <AppText variant="heH1" color="success" testID="level-proven-current">
+            {iso(provenLevel)}
+          </AppText>
+          <AppText variant="heCaption" color="onSuccessSoft">
+            {provenRow && provenRow.verifiable ? `${provenRow.proven} מתוך ${provenRow.words} מילות ${iso(provenRow.level)}` : 'אין עוד רשימה לרמה הבאה'}
           </AppText>
         </View>
-        <AppText variant="heBody">{MEANING[est.level]}</AppText>
-        {est.openCatchUp > 0 ? (
-          // ADR 0023 §5: the level waits for the catch-up lessons of the units already passed.
-          <AppText variant="heSmall" color="textSecondary" testID="level-catch-up">
-            {est.openCatchUp === 1
-              ? 'שיעור השלמה אחד פתוח: הרמה תעלה אחריו.'
-              : `${est.openCatchUp} שיעורי השלמה פתוחים: הרמה תעלה אחריהם.`}
-          </AppText>
-        ) : null}
       </View>
+      <AppText variant="heBody">{MEANING[est.level]}</AppText>
+    </View>
+  );
+}
 
-      {/* The scale: 5 equal columns; the track spans the centres of the first and last column. */}
-      <View accessible accessibilityLabel={`הרמה הנוכחית ${est.level}`} style={{ gap: theme.space.s3 }}>
-        <View style={{ paddingHorizontal: '10%' }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', height: 20 }}>
-            <View
-              style={{
-                position: 'absolute',
-                start: 0,
-                end: 0,
-                height: 6,
-                borderRadius: 3,
-                backgroundColor: c.bgSunken,
-                borderWidth: 1,
-                borderColor: c.border,
-              }}
-            />
-            <View style={{ flex: ratio, height: 6, borderRadius: 3, backgroundColor: c.primary }} />
-            <View
-              style={{
-                width: 20,
-                height: 20,
-                borderRadius: 10,
-                backgroundColor: c.surface,
-                borderWidth: 4,
-                borderColor: c.primary,
-                marginHorizontal: -10,
-              }}
-            />
-            <View style={{ flex: 1 - ratio }} />
-          </View>
-        </View>
-        <View style={{ flexDirection: 'row' }}>
-          {SCALE_LEVELS.map((lv, i) => {
-            const reached = p >= i;
-            const isCurrent = lv === est.level;
-            return (
-              <View key={lv} style={{ flex: 1, alignItems: 'center', gap: 2 }}>
-                {lv === 'B2' ? <Icon name="flag" size={14} color={reached ? 'primary' : 'textTertiary'} /> : null}
-                <AppText
-                  variant={isCurrent ? 'heSmall' : 'heCaption'}
-                  color={isCurrent ? 'primary' : reached ? 'text' : 'textTertiary'}
-                  style={{ textAlign: 'center' }}
-                >
-                  {iso(lv)}
-                </AppText>
-              </View>
-            );
-          })}
-        </View>
-      </View>
-
-      <Button
-        testID="level-progress-toggle"
-        title={expanded ? `הסתרת ההתקדמות ל-${iso('B2')}` : `הצגת ההתקדמות ל-${iso('B2')}`}
-        variant="secondary"
-        size="sm"
-        fullWidth
-        accessibilityRole="button"
-        accessibilityState={{ expanded }}
-        onPress={() => setExpanded((open) => !open)}
-      />
-
-      {expanded ? (
-        <Animated.View
-          entering={reduceMotion ? undefined : FadeIn.duration(200)}
-          style={{ gap: theme.space.s5 }}
-          testID="level-details"
-        >
-          {/* Progress toward B2: lessons on the path + hours on the scale. */}
-          <View style={{ gap: theme.space.s3 }} testID="level-progress">
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: theme.space.s3 }}>
-              <AppText variant="heBodyStrong">ההתקדמות ל-{iso('B2')}</AppText>
-              <AppText variant="heSmall" color="textSecondary" testID="level-progress-pct">
-                {percentHe(est.fractionToTarget)}
-              </AppText>
+/**
+ * The double scale: one track over Pre-A1..B2, filled light up to the material and solid green up to the proven level,
+ * with a flag for each: "למדת" above the track, "שולט" below it, each naming its level. Positions are scale coordinates
+ * (0..4).
+ */
+function DualScale({ material, proven }: { material: number; proven: number }) {
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const top = SCALE_LEVELS.length - 1;
+  const at = (p: number) => SCALE_LEVELS[Math.floor(p)]!;
+  // Rows of flex shares, not absolute offsets, so the scale runs from the start side in RTL as the labels below do.
+  const share = (p: number, child: ReactNode) => (
+    <View style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, flexDirection: 'row' }}>
+      {child}
+      <View style={{ flex: Math.max(0, 1 - p / top) }} />
+    </View>
+  );
+  const fill = (p: number, color: string, opacity = 1) => share(p, <View style={{ flex: p / top, borderRadius: 5, backgroundColor: color, opacity }} />);
+  /** A flag on the track at `p`: a pill with a pointer toward the track, kept inside the scale near its ends. */
+  const flag = (p: number, color: string, ink: string, label: string, below: boolean, testID: string) => {
+    const align = p < 0.5 ? 'flex-start' : p > top - 0.5 ? 'flex-end' : 'center';
+    const pointer = <View style={{ width: 8, height: 8, backgroundColor: color, transform: [{ rotate: '45deg' }], marginVertical: -4 }} />;
+    return (
+      <View style={{ flexDirection: 'row', height: 30 }}>
+        <View style={{ flex: p / top }} />
+        <View style={{ width: 0, alignItems: align, justifyContent: below ? 'flex-start' : 'flex-end' }}>
+          <View style={{ alignItems: align === 'center' ? 'center' : align, flexDirection: 'column' }}>
+            {below ? pointer : null}
+            <View testID={testID} style={{ backgroundColor: color, borderRadius: 11, paddingHorizontal: 9, paddingVertical: 3, marginHorizontal: align === 'center' ? 0 : -6 }}>
+              <Text style={{ fontFamily: fonts.fontUi[800], fontSize: 12, lineHeight: 16, color: ink }} numberOfLines={1}>
+                {label}
+              </Text>
             </View>
-            <ProgressBar ratio={est.fractionToTarget} variant="thin" />
-            <AppText variant="heSmall" color="textSecondary" testID="level-lessons">
-              {`${est.completedLessons} מתוך ${est.plannedLessons} שיעורים`}
-            </AppText>
-            {next ? (
-              <AppText variant="heCaption" color="textTertiary">
-                {`עד ${iso(next)}: עוד כ-${Math.round(est.hoursToNext)} שעות לימוד.`}
-              </AppText>
-            ) : null}
+            {below ? null : pointer}
           </View>
+        </View>
+        <View style={{ flex: Math.max(0, 1 - p / top) }} />
+      </View>
+    );
+  };
+  const inControl = heG('{שולט|שולטת}', gender);
+  return (
+    <View accessible accessibilityLabel={`סולם הרמות: למדת עד ${at(material)}, ${inControl} ב-${at(proven)}`} style={{ gap: theme.space.s1 }} testID="level-dual-scale">
+      <View style={{ paddingHorizontal: '10%', gap: 4 }}>
+        {flag(material, c.primaryFill, c.onPrimaryFill, `למדת · ${iso(at(material))}`, false, 'level-flag-learned')}
+        <View style={{ height: 10, borderRadius: 5, backgroundColor: c.bgSunken, overflow: 'hidden' }}>
+          {material > 0 ? fill(material, c.primaryFill, 0.35) : null}
+          {proven > 0 ? fill(proven, c.successFill) : null}
+        </View>
+        {flag(proven, c.successFill, c.onSuccessFill, `${inControl} · ${iso(at(proven))}`, true, 'level-flag-control')}
+      </View>
+      <View style={{ flexDirection: 'row' }}>
+        {SCALE_LEVELS.map((lv) => (
+          <View key={lv} style={{ flex: 1, alignItems: 'center' }}>
+            <AppText variant="heCaption" color="textSecondary">
+              {iso(lv)}
+            </AppText>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
 
-          <View style={{ gap: theme.space.s3, borderTopWidth: 1, borderTopColor: c.border, paddingTop: theme.space.s4 }} testID="level-estimate">
-            <AppText variant="heBodyStrong">{paceLine}</AppText>
-            {next ? (
-              <AppText variant="heSmall" color="textSecondary">
-                {`עד ${iso(next)} (${MEANING[next].replace(/\.$/, '')}): בערך ${formatMonths(est.monthsToNext)}.`}
-              </AppText>
-            ) : null}
-            {est.paceMinutesPerDay < 60 ? (
-              <AppText variant="heSmall" color="textSecondary">
-                {heG(
-                  `אם {תכפיל|תכפילי} את הקצב (כ-${formatPaceMinutes(doubledMinutes)} ביום): בערך ${formatMonths(doubled.monthsToTarget)} ל-${iso('B2')}.`,
-                  gender,
-                )}
-              </AppText>
-            ) : null}
-            <AppText variant="heCaption" color="textTertiary">
-              הערכה גסה. ל-B2 צריך גם הרבה שיחה אמיתית מחוץ לאפליקציה.
-            </AppText>
-            <AppText variant="heCaption" color="textTertiary">
-              הסולם הוא לפי CEFR לדיבור יומיומי (לא לקריאה ולכתיבה בערבית ספרותית).
-            </AppText>
-          </View>
-        </Animated.View>
+/** Short names for the ladder, as the mockup's "הרמה שלי". */
+const LADDER_NAME: Record<string, string> = {
+  'Pre-A1': 'בתחילת הדרך',
+  A1: 'מתחיל · שיחה ראשונה',
+  A2: 'מסתדר בחיי היום-יום',
+  B1: 'מסתדר ברוב המצבים',
+  B2: 'שיחה חופשית',
+};
+
+/**
+ * The mockup's level map as a vertical ladder: each level a square badge with its name; the material's level in the unit
+ * colour, with how far into it the material and the proven marker are. A tap on a level shows what it means.
+ */
+function LevelLadder({ material, proven, selected, onSelect }: { material: number; proven: number; selected: Level; onSelect: (lv: Level) => void }) {
+  const { theme, colorScheme } = useTheme();
+  const c = theme.colors;
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  const at = Math.floor(material);
+  const provenAt = Math.floor(proven);
+  return (
+    <View testID="level-ladder">
+      {SCALE_LEVELS.map((lv, i) => {
+        const on = i === at;
+        const isSelected = lv === selected;
+        const tags: string[] = [];
+        if (on) tags.push(`למדת עד כאן · ${Math.round((material - at) * 100)}%`);
+        if (i === provenAt) tags.push(`${heG('{שולט|שולטת}', gender)} · ${Math.round((proven - provenAt) * 100)}%`);
+        return (
+          <Pressable
+            key={lv}
+            testID={`level-row-${lv}`}
+            onPress={() => onSelect(lv)}
+            accessibilityRole="button"
+            accessibilityState={{ selected: isSelected }}
+            accessibilityLabel={`${lv}, ${LADDER_NAME[lv] ?? ''}${tags.length ? `, ${tags.join(', ')}` : ''}. מה זה אומר`}
+            style={({ pressed }) => ({
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: mk(10),
+              paddingVertical: mk(7),
+              paddingHorizontal: mk(6),
+              borderRadius: mk(18),
+              backgroundColor: isSelected ? c.bgSunken : 'transparent',
+              opacity: pressed ? 0.7 : 1,
+            })}
+          >
+            <View style={{ width: mk(52), height: mk(52), borderRadius: mk(16), alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.primaryFill : mockBg2(c, colorScheme) }}>
+              <Text style={{ fontFamily: fonts.fontUi[900], fontSize: mk(lv.length > 2 ? 12 : 14), color: on ? c.onPrimaryFill : i < at ? c.text : c.textTertiary }}>{iso(lv)}</Text>
+            </View>
+            <View style={{ flex: 1, gap: 1 }}>
+              <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mk(12.5), lineHeight: mk(18), color: on || i < at ? c.text : c.textTertiary, textAlign: textAlignStart }}>
+                {LADDER_NAME[lv] ?? lv}
+              </Text>
+              {tags.map((t, k) => (
+                <Text
+                  key={t}
+                  testID={k === 0 && on ? 'level-here' : undefined}
+                  style={{ fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: mk(15), color: t.startsWith('למדת') ? c.primary : c.success, textAlign: textAlignStart }}
+                >
+                  {t}
+                </Text>
+              ))}
+            </View>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+/** What a level means (ADR 0027 §3): the CEFR can-do lines for speech, then what it means for a Hebrew speaker in Israel. */
+function MeaningCard({ level }: { level: Level }) {
+  const { theme } = useTheme();
+  const can = CAN_DO[level];
+  const israel = IN_ISRAEL[level];
+  if (!can) return null;
+  const row = (label: string, text: string) => (
+    <View style={{ gap: 2 }}>
+      <AppText variant="heSmall" color="textSecondary">
+        {label}
+      </AppText>
+      <AppText variant="heBody">{text}</AppText>
+    </View>
+  );
+  return (
+    <Card variant="outlined" style={{ gap: theme.space.s4 }} testID="level-meaning">
+      <AppText variant="heBodyStrong">{`מה אפשר לעשות ברמה ${iso(level)}`}</AppText>
+      {row('להבין', can.listening)}
+      {row('לשוחח', can.interaction)}
+      {row('לספר', can.production)}
+      {israel ? (
+        <View style={{ gap: 2, borderTopWidth: 1, borderTopColor: theme.colors.border, paddingTop: theme.space.s4 }}>
+          <AppText variant="heSmall" color="textSecondary">
+            מה זה אומר בישראל, לדובר עברית
+          </AppText>
+          <AppText variant="heBody">{israel}</AppText>
+        </View>
       ) : null}
+      <AppText variant="heCaption" color="textTertiary">
+        לפי טבלת ההערכה העצמית של CEFR. זה תיאור הרמה, לא בדיקה שלך.
+      </AppText>
     </Card>
+  );
+}
+
+/** The levels up to the next one whose word list still has words no lesson teaches yet (ADR 0027 §2). */
+function Gaps({ est }: { est: LearnerLevel }) {
+  const { theme } = useTheme();
+  const upTo = Math.min(SCALE_LEVELS.length - 1, Math.floor(est.position) + 1);
+  const rows = est.proven.rows.filter((r) => r.untaught > 0 && SCALE_LEVELS.indexOf(r.level) <= upTo);
+  if (rows.length === 0) return null;
+  return (
+    <View style={{ gap: theme.space.s2 }} testID="level-gaps">
+      {rows.map((r) => (
+        <AppText key={r.level} variant="heSmall" color="textSecondary">
+          {`ברשימת המילים של ${iso(r.level)} יש ${r.untaught} מתוך ${r.words} שהקורס עוד לא מלמד. הן ייכנסו בשיעורי השלמה, ועד אז אי אפשר להוכיח את ${iso(r.level)}.`}
+        </AppText>
+      ))}
+    </View>
   );
 }

@@ -1,0 +1,140 @@
+# Reading track (ADR 0025), unit 6: ال with sun and moon letters (l1), shadda and ى (l2), tanwin and digits (l3),
+# messages without vowel points (l4). A reading lesson drills reading only (ADR 0025 §10): nothing is asked before its card.
+# Words are course vocabulary with the lexicon's heTranslit, so they reuse its clips; a tanwin spelling and a digit take
+# the heTranslit of the lexicon's word (same clip). TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r06.l3
+type: frame
+titleHe: תנווין וספרות
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: 'ן בסוף: תנווין'
+  bodyHe: 'בכמה מילים נפוצות ה-{ar:ا} שבסוף נקראת אַן: {ar:شكرا} היא שֻכְּרַן, {ar:طبعا} היא טַבְּעַן. בערבית הספרותית מסמנים את ה-ן בשני קווים מעל, {ar:شكراً}, ובמדוברת, בשלטים ובהודעות לרוב לא. כשאתם רואים את שני הקווים, קראו אַן.'
+  examples:
+  - ar: شكرا
+    heTranslit: שֻכְּרַן
+  - ar: طبعا
+    heTranslit: טַבְּעַן
+- kind: read_select
+  prompt:
+    ar: شكرا
+    heTranslit: שֻכְּרַן
+  options:
+  - שֻכְּרַן
+  - שֻכְּרַן
+  - שֻכְּרַא
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: شكرا
+    heTranslit: שֻכְּרַן
+  answers:
+  - שכרן
+- kind: read_select
+  prompt:
+    ar: طبعا
+    heTranslit: טַבְּעַן
+  options:
+  - טַבְּעַן
+  - טַבְּעַן
+  - טַבְּעַא
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: تقريبا
+    heTranslit: תַאְרִיבַּן
+  answers:
+  - תאריבן
+- kind: tip_card
+  titleHe: ספרות
+  bodyHe: 'בשלטים, במחירים ובשעון תפגשו גם את הספרות הערביות: {ar:٢} 2, {ar:٣} 3, {ar:٤} 4, {ar:٥} 5, {ar:٦} 6, {ar:٧} 7, {ar:٨} 8, {ar:٩} 9, ו-{ar:١٠} 10. מספר נכתב משמאל לימין, כמו בעברית, גם בתוך שורה ערבית. שימו לב: {ar:٥} היא 5 ולא 0, ו-{ar:٦} היא 6 ולא 7.'
+  examples:
+  - ar: ٣
+    heTranslit: תַלַאתֶה
+  - ar: ٥
+    heTranslit: ח'ַמְסֶה
+- kind: read_select
+  prompt:
+    ar: ٣
+    heTranslit: תַלַאתֶה
+  options:
+  - תַלַאתֶה
+  - תַלַאתֶה
+  - תְמַאנֶה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: ٣
+    heTranslit: תַלַאתֶה
+  answers:
+  - תלאתה
+- kind: read_select
+  prompt:
+    ar: ٥
+    heTranslit: ח'ַמְסֶה
+  options:
+  - ח'ַמְסֶה
+  - ח'ַמְסֶה
+  - עַשְׁרַה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: ٧
+    heTranslit: סַבְּעַה
+  answers:
+  - סבעה
+- kind: read_select
+  prompt:
+    ar: ٦
+    heTranslit: סִתֶּה
+  options:
+  - סִתֶּה
+  - סִתֶּה
+  - סַבְּעַה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: ٤
+    heTranslit: אַרְבַּעַה
+  answers:
+  - ארבעה
+- kind: read_select
+  prompt:
+    ar: ٨
+    heTranslit: תְמַאנֶה
+  options:
+  - תְמַאנֶה
+  - תְמַאנֶה
+  - סִתֶּה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: ١٠
+    heTranslit: עַשְׁרַה
+  answers:
+  - עשרה
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ٢
+      heTranslit: אִתְנֵין
+    he: אִתְנֵין
+  - ar:
+      ar: ٣
+      heTranslit: תַלַאתֶה
+    he: תַלַאתֶה
+  - ar:
+      ar: ٥
+      heTranslit: ח'ַמְסֶה
+    he: ח'ַמְסֶה
+  - ar:
+      ar: ٩
+      heTranslit: תִסְעַה
+    he: תִסְעַה
+- kind: type_translit
+  prompt:
+    ar: ٢٠
+    heTranslit: עִשְׁרִין
+  answers:
+  - עשרין

@@ -1,11 +1,14 @@
-import { reviewXpV2, type SessionSummary } from '@app/core';
+import type { Lesson } from '@app/content-schema';
+import { resolveGender, reviewXpV2, testedItems, type SessionSummary } from '@app/core';
 import { router } from 'expo-router';
-import { useCallback } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import { View } from 'react-native';
 
-import { useAppStore } from '@/data';
+import { lexicon, useAppStore } from '@/data';
+import { SessionIntro } from '@/features/lesson/components/SessionIntro';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
 import { recordAndHandOff } from '@/features/lesson/result';
-import { AppText, Button, Screen } from '@/ui';
+import { AppText, Button, Screen, mk, useTheme } from '@/ui';
 
 /**
  * `/review`: plays the synthetic review lesson built by `startReview` (Practice tab or Learn "Continue").
@@ -13,6 +16,8 @@ import { AppText, Button, Screen } from '@/ui';
  */
 export default function ReviewRoute() {
   const lesson = useAppStore((s) => s.reviewLesson);
+  const origin = useAppStore((s) => s.reviewOrigin);
+  const [started, setStarted] = useState(false);
 
   const onFinish = useCallback(async (summary: SessionSummary) => {
     const result = {
@@ -43,5 +48,49 @@ export default function ReviewRoute() {
     );
   }
 
+  if (origin.kind === 'sectionRefresh' && !started) {
+    return <RefreshIntro lesson={lesson} sectionId={origin.sectionId} onStart={() => setStarted(true)} />;
+  }
+
   return <LessonPlayer key={lesson.id} lesson={lesson} stepIndex={-1} onFinish={onFinish} />;
+}
+
+/** The mockup's "רענון" intro: what the refresh is for, the words it brings back, how long it takes. */
+function RefreshIntro({ lesson, sectionId, onStart }: { lesson: Lesson; sectionId: number; onStart: () => void }) {
+  const { theme } = useTheme();
+  const gender = useAppStore((s) => s.prefs.addressGender) ?? 'm';
+  const words = useMemo(() => {
+    const ids = [...new Set(lesson.exercises.flatMap((e) => testedItems(e, lexicon)))];
+    return ids.map((id) => lexicon[id]).filter((it) => it !== undefined).slice(0, 8);
+  }, [lesson]);
+  return (
+    <SessionIntro
+      title="רענון"
+      heading={`רענון של חלק ${sectionId}`}
+      sub={`לפני שעוברים לחלק ${sectionId + 1}, נחזק את מה שמתחיל להישכח.`}
+      stats={[
+        { value: String(lesson.exercises.length), label: 'תרגילים' },
+        { value: `~${Math.max(1, Math.round(lesson.exercises.length / 2))}`, label: 'דקות' },
+      ]}
+      startLabel="להתחיל רענון"
+      startTestID="refresh-start"
+      onStart={onStart}
+      testID="refresh-intro"
+    >
+      {words.length > 0 ? (
+        <View style={{ flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', gap: mk(6), paddingVertical: mk(6) }}>
+          {words.map((w) => (
+            <View
+              key={w.id}
+              style={{ borderRadius: mk(14), borderWidth: 1.5, borderBottomWidth: 3.5, borderColor: theme.colors.border, paddingHorizontal: mk(12), paddingVertical: mk(2) }}
+            >
+              <AppText variant="arS" style={{ fontSize: mk(19), lineHeight: mk(30) }}>
+                {resolveGender(w.text, gender).ar}
+              </AppText>
+            </View>
+          ))}
+        </View>
+      ) : null}
+    </SessionIntro>
+  );
 }

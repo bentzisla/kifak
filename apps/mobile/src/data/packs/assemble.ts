@@ -170,6 +170,8 @@ export function assembleCourseWithReport(bundled: CourseBundle, packs: LoadedPac
       characters: core ? core.characters : bundled.characters,
       lexicon: lexicon ? withBundledItems(lexicon.lexicon, bundled.lexicon) : bundled.lexicon,
       units,
+      // ADR 0027 §2: the level word list comes only with the app's own build; packs do not carry it.
+      ...(bundled.levelVocab ? { levelVocab: bundled.levelVocab } : {}),
     },
     ignored,
     used,

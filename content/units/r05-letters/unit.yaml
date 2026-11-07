@@ -1,0 +1,25 @@
+# Reading track (ADR 0025), unit 5: ص ط ض ظ, ق ث ذ. TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r05
+section: 0
+titleHe: אותיות כבדות
+goalHe: 'לקרוא תפריט: {ar:قهوة}, {ar:سلطة}, {ar:عصير}.'
+canDoHe:
+- להבדיל בכתב בין {ar:ص} ל-{ar:س}, {ar:ط} ל-{ar:ت} ו-{ar:ض} ל-{ar:د}
+- לקרוא {ar:ق}, {ar:ث} ו-{ar:ذ} כמו שאומרים אותן
+- לקרוא תפריט פשוט
+frames: []
+newItems: []
+readingDrill: true
+newLetters:
+- ص
+- ط
+- ض
+- ظ
+- ق
+- ث
+- ذ
+lessons:
+- l1
+- l2
+- l3
+- l4

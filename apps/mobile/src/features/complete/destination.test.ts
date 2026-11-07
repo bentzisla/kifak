@@ -14,8 +14,8 @@ describe('completeDestination', () => {
     expect(completeDestination({ isReview: false, reviewOrigin: practice, offerSave: false })).toBe('/learn');
     expect(completeDestination({ isReview: false, reviewOrigin: refresh, offerSave: false })).toBe('/learn');
   });
-  it('a review returns to where it was started from: Practice for the smart review, Learn for the section refresh and a targeted review', () => {
-    expect(completeDestination({ isReview: true, reviewOrigin: practice, offerSave: false })).toBe('/practice');
+  it('a review returns to Today too: the smart review now starts from Today, like the section refresh and a targeted review', () => {
+    expect(completeDestination({ isReview: true, reviewOrigin: practice, offerSave: false })).toBe('/learn');
     expect(completeDestination({ isReview: true, reviewOrigin: refresh, offerSave: false })).toBe('/learn');
     expect(completeDestination({ isReview: true, reviewOrigin: { kind: 'learn' }, offerSave: false })).toBe('/learn');
   });

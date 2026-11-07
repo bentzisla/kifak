@@ -101,22 +101,26 @@ for (const unit of units) {
       if (!/100/.test(score)) fail(`${unit.id} checkpoint score is ${score}, expected 100%`);
       await shot('checkpoint-' + unit.id);
     }
-    await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
+    await h.throughStories(); await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
   }
 }
 
 // ---- Settings: the challenge row ----------------------------------------------------------------------------------
 await openSettings();
-await p.locator(sel('settings-challenge-gentle')).first().scrollIntoViewIfNeeded();
+// The challenge level is a row of its own that opens its own screen (the 2026-11 mockup's "רמת אתגר").
+await p.locator(sel('settings-challenge-row')).first().scrollIntoViewIfNeeded();
+await click('settings-challenge-row');
 if (!(await selected('settings-challenge-adaptive'))) fail('challenge level is not "מותאמת" by default');
 await click('settings-challenge-gentle');
 if (!(await selected('settings-challenge-gentle'))) fail('"עדינה" was not selected');
 await pause(500);
+await click('challenge-back'); await pause(800);
 await closeSettings();
 await p.reload(); await pause(2500);
 await openSettings();
-await p.locator(sel('settings-challenge-gentle')).first().scrollIntoViewIfNeeded();
-if (!(await selected('settings-challenge-gentle'))) fail('"עדינה" did not survive a reload');
+await p.locator(sel('settings-challenge-row')).first().scrollIntoViewIfNeeded();
+if (!(await p.getByTestId('settings-challenge-row').innerText()).includes('עדינה')) fail('"עדינה" did not survive a reload');
+await click('settings-challenge-row');
 await shot('profile-challenge');
 await b.close(); server.close();
 

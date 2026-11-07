@@ -103,10 +103,7 @@ export function DeleteAccountScreen() {
     return (
       <Screen scroll>
         <View style={{ gap: theme.space.s5 }} testID="delete-not-signed-in">
-          <BackRow onPress={back} />
-          <AppText variant="heH1" accessibilityRole="header">
-            {copy.delete.title}
-          </AppText>
+          <BackRow onPress={back} title={copy.delete.title} />
           <AppText variant="heBody">{copy.delete.notSignedIn}</AppText>
           <Button title={copy.google.cta} variant="secondary" fullWidth onPress={() => router.replace('/account')} />
         </View>
@@ -118,10 +115,7 @@ export function DeleteAccountScreen() {
   return (
     <Screen scroll>
       <View style={{ gap: theme.space.s5 }} testID="delete-screen">
-        <BackRow onPress={back} testID="delete-back" />
-        <AppText variant="heH1" accessibilityRole="header">
-          {copy.delete.title}
-        </AppText>
+        <BackRow onPress={back} testID="delete-back" title={copy.delete.title} />
         <AppText variant="heBody">{copy.delete.intro}</AppText>
 
         <Card variant="flat" style={{ gap: theme.space.s4 }}>

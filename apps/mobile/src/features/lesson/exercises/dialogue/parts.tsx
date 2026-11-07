@@ -30,11 +30,14 @@ export function Avatar({
   size = 32,
   talking = false,
   tint,
+  round = false,
 }: {
   id: string;
   label: string;
   size?: number;
   talking?: boolean;
+  /** A round face (the 2026-11 chat's `.msg .av`) instead of the stone arch. */
+  round?: boolean;
   /** A colour of its own (a story gives each of its two characters one); defaults to the dialogue's `speakerTint`. */
   tint?: string;
 }) {
@@ -45,7 +48,7 @@ export function Avatar({
   // The portrait (docs/plans/2026-10-ui-redesign.md §5): a small stone arch with the character's art (a head crop, the
   // "talking" pose while they speak where it exists), or the speaker's initial in their colour when there is no art yet
   // (the learner always). The arch is symmetric, so it needs no direction.
-  const height = Math.round(size * 1.2);
+  const height = round ? size : Math.round(size * 1.2);
   const art = id === 'user' ? undefined : characterImages(id, talking ? 'talking' : 'idle');
   return (
     <View
@@ -58,9 +61,9 @@ export function Avatar({
           height,
           borderTopLeftRadius: size / 2,
           borderTopRightRadius: size / 2,
-          borderBottomLeftRadius: radius.sm / 2,
-          borderBottomRightRadius: radius.sm / 2,
-          backgroundColor: c.primarySoft,
+          borderBottomLeftRadius: round ? size / 2 : radius.sm / 2,
+          borderBottomRightRadius: round ? size / 2 : radius.sm / 2,
+          backgroundColor: round && art ? '#EBDCC0' : c.primarySoft,
           borderWidth: talking ? 2 : 0,
           borderColor: talking ? c.focusRing : 'transparent',
         },

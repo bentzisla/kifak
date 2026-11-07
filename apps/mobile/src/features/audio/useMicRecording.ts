@@ -17,29 +17,39 @@ import {
   type ListenWindow,
 } from './listenWindow';
 import { playLocalFile, restorePlaybackMode, stopClipIfOwned } from './useArabicAudio';
+import { peekWebMic, probeWebMic, requestWebMic, subscribeWebMic } from './webMic';
 
-export type MicPermission = 'checking' | 'granted' | 'unavailable';
+export type MicPermission = 'checking' | 'granted' | 'ask' | 'blocked' | 'unavailable';
 
-/**
- * Safety net for a permission request that never resolves (web without a device). Native has a system dialog the
- * learner may read for as long as they like, so there it is only a long backstop; a late grant is accepted either way.
- */
-const PERMISSION_TIMEOUT_MS = Platform.OS === 'web' ? 2500 : 60000;
+/** Safety net for a native permission request that never resolves; a late grant is accepted either way. */
+const PERMISSION_TIMEOUT_MS = 60000;
 /** The recorder with its input level, for the listen window (./listenWindow). */
 const RECORDING_OPTIONS = { ...RecordingPresets.HIGH_QUALITY, isMeteringEnabled: true };
 
 /**
- * Asks for microphone permission once `enabled` is true. 'unavailable' covers denied, unsupported (web without
- * getUserMedia / no device) and a request that never resolves: the caller then shows only the self-check buttons
- * (docs/screens/lesson-player.md §3 G, "נפילה שקטה"). The time-box starts only when the request starts and never
- * ends the wait for an open system dialog early on a phone; a grant that arrives late still wins. Pass `enabled`
- * false when something else covers the exercise (the speech recognizer): then nothing is requested.
+ * The microphone for record & compare, once `enabled` is true. Pass `enabled` false when something else covers the exercise
+ * (the speech recognizer): then nothing is read or requested.
+ *  - Native: asks for permission (the system dialog) and answers 'granted' or 'unavailable' (denied, or a request that never
+ *    resolves). The time-box starts only when the request starts and never ends the wait for an open dialog early; a grant
+ *    that arrives late still wins.
+ *  - Web (./webMic): never prompts on its own. 'granted', 'ask' (show the mic; its tap asks, see `useMicRecording`),
+ *    'blocked' (the site may not use the microphone: say how to allow it) or 'unavailable' (the browser cannot record).
+ * On 'blocked' and 'unavailable' the caller shows only the self-check buttons (docs/screens/lesson-player.md §3 G, "נפילה
+ * שקטה"), so the exercise is never stuck.
  */
 export function useMicPermission(enabled: boolean): MicPermission {
-  const [result, setResult] = useState<Exclude<MicPermission, 'checking'> | null>(null);
+  const [result, setResult] = useState<Exclude<MicPermission, 'checking'> | null>(() => (Platform.OS === 'web' ? (peekWebMic() ?? null) : null));
   useEffect(() => {
     if (!enabled) return;
     let alive = true;
+    if (Platform.OS === 'web') {
+      const off = subscribeWebMic((s) => alive && setResult(s));
+      void probeWebMic().then((s) => alive && setResult(peekWebMic() ?? s));
+      return () => {
+        alive = false;
+        off();
+      };
+    }
     let timer: ReturnType<typeof setTimeout> | undefined;
     const settle = (granted: boolean) => {
       if (!alive) return;
@@ -71,6 +81,9 @@ export function useMicPermission(enabled: boolean): MicPermission {
   return !enabled ? 'unavailable' : (result ?? 'checking');
 }
 
+/** The mic shows (record & compare): granted, or on web askable on the tap. */
+export const micUsable = (p: MicPermission) => p === 'granted' || p === 'ask';
+
 export type MicPhase = 'idle' | 'recording' | 'recorded';
 
 /**
@@ -86,6 +99,8 @@ export function useMicRecording() {
   const [phase, setPhase] = useState<MicPhase>('idle');
   const [playingMine, setPlayingMine] = useState(false);
   const [failed, setFailed] = useState(false);
+  /** Web: the browser's microphone prompt is open (the tap asked for it). */
+  const [asking, setAsking] = useState(false);
   /** The clip hooks of "play my recording" (the shared player, see `playLocalFile`). */
   const clip = useRef<{ onStart: () => void; onEnd: () => void } | null>(null);
   const autoStop = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -133,6 +148,18 @@ export function useMicRecording() {
     releasePlayer();
     if (armed.current) return;
     armed.current = true;
+    // Web: the browser's microphone prompt comes with this tap, not when the exercise opens (./webMic). A refusal or no
+    // microphone changes `useMicPermission`, and the caller swaps the mic for the self-check; a passing failure says so here.
+    if (Platform.OS === 'web' && peekWebMic() !== 'granted') {
+      setAsking(true);
+      const ok = await requestWebMic();
+      setAsking(false);
+      if (!ok || !armed.current) {
+        armed.current = false;
+        if (!ok && peekWebMic() === 'ask') setFailed(true);
+        return;
+      }
+    }
     try {
       // The start earcon plays to its end before recording, so it is never in the learner's recording.
       await cueBeforeListening();
@@ -220,5 +247,5 @@ export function useMicRecording() {
   /** The file of the current recording ('recorded'), or null. */
   const recorded = useCallback(() => uri.current, []);
 
-  return { phase, start, stop, playMine, playingMine, reset, failed, recorded, level: meter };
+  return { phase, start, stop, playMine, playingMine, reset, failed, asking, recorded, level: meter };
 }

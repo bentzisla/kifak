@@ -16,3 +16,4 @@ export * from './text/hebrew';
 export * from './text/translit';
 export * from './text/letters';
 export * from './lesson';
+export * from './deep';

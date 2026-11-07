@@ -1,11 +1,13 @@
 import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Linking, Platform, Pressable, View } from 'react-native';
 
 import { useAppStore } from '@/data';
 import { reportError } from '@/features/errors/report';
-import { AppText, Button, Card, Icon, Screen, Star8, useTheme } from '@/ui';
+import { AppText, Button, Card, Icon, Screen, SheetGrabber, SheetRise, Star8, fonts, mk, useTheme } from '@/ui';
+import { textAlignStart } from '@/features/lesson/components/layout';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { personInitialSource, personName } from '@/features/friends/display';
 import { FriendsSettingsLink } from '@/features/friends/FriendsSettingsLink';
 
@@ -83,6 +85,11 @@ export function AccountScreen() {
   );
 
   const leave = useCallback(() => {
+    // The first-lesson offer is a sheet over the screen it opened on: closing it uncovers that screen.
+    if (entry.from === 'first-lesson' && router.canGoBack()) {
+      router.back();
+      return;
+    }
     const dest = destinationOnLeave(entry);
     if (dest) router.replace(dest as Href);
     else if (router.canGoBack()) router.back();
@@ -165,8 +172,7 @@ export function AccountScreen() {
     return (
       <Screen scroll>
         <View style={{ gap: 16 }} testID="account-unavailable">
-          <BackRow onPress={leave} testID="account-back" />
-          <AppText variant="heH1">{copy.title}</AppText>
+          <BackRow onPress={leave} testID="account-back" title={copy.title} />
           <InfoCard body={copy.card.unavailableBody} />
         </View>
       </Screen>
@@ -224,6 +230,20 @@ function SignedOutView({
     ) : error === 'google' ? (
       <InfoCard testID="account-error" body={copy.error.googleBody} actionTitle={copy.error.retry} onAction={onRetry} />
     ) : null;
+
+  if (firstLesson) {
+    return (
+      <FirstLessonSheet onLeave={onLeave}>
+        {errorCard}
+        {!online ? (
+          <AppText variant="heSmall" color="textSecondary" testID="account-offline">
+            {copy.error.networkBody}
+          </AppText>
+        ) : null}
+        <GoogleSignInButton onResult={onGoogleResult} loading={busy} offline={!online} />
+      </FirstLessonSheet>
+    );
+  }
 
   return (
     <Screen scroll>
@@ -298,6 +318,35 @@ function SignedOutView({
         {expired ? <SignOutLink /> : null}
       </View>
     </Screen>
+  );
+}
+
+/**
+ * The one-time offer after the first lesson (the mockup's "הצעה להתחבר"): a calm sheet over the screen below, a title,
+ * one paragraph, the Google button and "maybe later". Tapping the dimmed screen is "maybe later" too.
+ */
+function FirstLessonSheet({ onLeave, children }: { onLeave: () => void; children: ReactNode }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: c.scrim }} testID="account-signed-out">
+      <Pressable accessibilityRole="button" accessibilityLabel={copy.firstLesson.skip} importantForAccessibility="no" accessibilityElementsHidden style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0 }} onPress={onLeave} />
+      <SheetRise
+        accessibilityViewIsModal
+        style={{ backgroundColor: c.surfaceRaised, borderTopLeftRadius: mk(30), borderTopRightRadius: mk(30), paddingHorizontal: mk(16), paddingTop: mk(12), paddingBottom: mk(16) + insets.bottom, gap: mk(10), width: '100%', maxWidth: 560, alignSelf: 'center' }}
+      >
+        <SheetGrabber />
+        <AppText accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mk(18), lineHeight: mk(26), color: c.text, textAlign: textAlignStart }}>
+          {copy.firstLesson.title}
+        </AppText>
+        <AppText style={{ fontFamily: fonts.fontUi[400], fontSize: mk(13), lineHeight: mk(20), color: c.textSecondary, textAlign: textAlignStart }}>{copy.firstLesson.body}</AppText>
+        {children}
+        <Pressable testID="account-skip" accessibilityRole="button" onPress={onLeave} hitSlop={8} style={{ minHeight: 44, justifyContent: 'center' }}>
+          <AppText style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13), lineHeight: mk(18), color: c.textSecondary, textAlign: 'center' }}>{copy.firstLesson.skip}</AppText>
+        </Pressable>
+      </SheetRise>
+    </View>
   );
 }
 
@@ -381,10 +430,7 @@ function SignedInView({ note, onLeave }: { note: boolean; onLeave: () => void })
   return (
     <Screen scroll>
       <View style={{ gap: theme.space.s5 }} testID="account-signed-in">
-        <BackRow onPress={onLeave} testID="account-back" />
-        <AppText variant="heH1" accessibilityRole="header">
-          {copy.title}
-        </AppText>
+        <BackRow onPress={onLeave} testID="account-back" title={copy.title} />
 
         {note ? (
           <InfoCard testID="account-success" icon="checkCircle" body={g(copy.signInSuccess, gender)} />

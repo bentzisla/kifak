@@ -3,10 +3,10 @@ import { heG, normalizeArabic } from '@app/core';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Animated, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { afterListening, useArabicAudio, useMicPermission, useMicRecording } from '@/features/audio';
+import { afterListening, micUsable, useArabicAudio, useMicPermission, useMicRecording } from '@/features/audio';
 import { useAppStore } from '@/data';
 import { getSpeechStatus, recordAttempt, useSpeechCheck, type SpeechCheck } from '@/features/speech';
-import { AppText, Button, Icon, fonts, space, useReduceMotion, useTheme } from '@/ui';
+import { AppText, Button, Icon, fonts, mk, space, useReduceMotion, useTheme } from '@/ui';
 
 import { AudioButton } from './AudioButton';
 import { BarSlot, BarSlotLink } from './BottomBar';
@@ -44,8 +44,9 @@ interface Props {
  * any error or timeout falls back silently, for that exercise, to the record & compare flow below.
  * Record & compare (ADR 0003 fallback flow, docs/screens/lesson-player.md §3 G):
  *  1. play the native speaker, 2. record with expo-audio, 3. play the recording back, 4. "אמרתי נכון" / "לנסות שוב".
- * When the microphone is denied or unavailable (web, no device, prefs.micOn off) only the self-check buttons
- * are shown, so the exercise is never blocked. The recording is temporary and never sent anywhere; only with
+ * When the microphone is denied or unavailable (no device, prefs.micOn off) only the self-check buttons are shown, so the
+ * exercise is never blocked. On web the mic shows whenever the browser can record and its tap asks for permission
+ * (features/audio/webMic); a site with the microphone blocked says how to allow it above the self-check. The recording is temporary and never sent anywhere; only with
  * `onKeepRecording` (the unit's final `speak_respond`) is a copy kept, on the device.
  */
 export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, rivals, onCantSpeak, hideNative, onKeepRecording }: Props) {
@@ -94,7 +95,7 @@ export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, ri
         <AppText variant="heSmall" color="textSecondary">
           בודקים מיקרופון…
         </AppText>
-      ) : perm === 'granted' ? (
+      ) : micUsable(perm) ? (
         <>
           <SpeechOffLine speech={speech} fellBack={fellBack} onRetry={() => retryStt(speech, setFellBack)} />
           <Recorder disabled={disabled} onSelfOk={selfOk} onKeep={onKeepRecording} />
@@ -104,13 +105,36 @@ export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, ri
           בודקים מיקרופון…
         </AppText>
       ) : (
-        <SelfCheckButtons disabled={disabled} onSelfOk={selfOk} onRetry={undefined} />
+        <>
+          {perm === 'blocked' && <MicBlockedLine />}
+          <SelfCheckButtons disabled={disabled} onSelfOk={selfOk} onRetry={undefined} />
+        </>
       )}
 
       {onCantSpeak && !disabled && (
         <BarSlotLink label={heG('לא {יכול|יכולה} לדבר עכשיו', gender)} testID="cant-speak" onPress={onCantSpeak} />
       )}
     </View>
+  );
+}
+
+/** The line under the record & compare mic. */
+function recorderHint(rec: { phase: string; failed: boolean; asking: boolean }): string {
+  if (rec.phase === 'recording') return LISTENING_HINT;
+  // Web: the browser's microphone prompt, opened by the tap (features/audio/webMic).
+  if (rec.asking) return '{אשר|אשרי} את המיקרופון בחלון של הדפדפן';
+  return rec.failed ? 'ההקלטה לא הצליחה. {נסה|נסי} שוב.' : IDLE_HINT;
+}
+
+/**
+ * Web: the site may not use the microphone (the learner or the browser blocked it). Says how to allow it; the exercise goes
+ * on with the self-check below. Allowing it in the site settings brings the mic back at once (features/audio/webMic).
+ */
+function MicBlockedLine() {
+  return (
+    <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }} testID="mic-blocked">
+      {'המיקרופון חסום באתר הזה. כדי לדבר, {פתח|פתחי} את הגדרות האתר (הסמל שליד הכתובת) {ואפשר|ואפשרי} מיקרופון.'}
+    </AppText>
   );
 }
 
@@ -310,7 +334,7 @@ function SttPanel({
 function MicGlyph({ state, color }: { state: 'mic' | 'stop' | 'wait'; color: string }) {
   if (state === 'stop') return <View style={[styles.stopSquare, { backgroundColor: color }]} />;
   if (state === 'wait') return <AppText variant="heH2" style={{ color }}>...</AppText>;
-  return <Icon name="mic" size={32} color={color} />;
+  return <Icon name="mic" size={mk(28)} color={color} />;
 }
 
 const IDLE_HINT = '{לחץ|לחצי} על המיקרופון {ודבר|ודברי}';
@@ -379,39 +403,70 @@ function MicButton({
           ? 'הקשה להתחלת הקלטה'
           : 'הקשה להתחלת דיבור';
   return (
-    <View style={styles.micWrap}>
-      {listening && (
-        <Animated.View
-          pointerEvents="none"
-          testID="mic-listening"
+    <View style={styles.micCol}>
+      <View style={styles.micWrap}>
+        {listening && (
+          <Animated.View
+            pointerEvents="none"
+            testID="mic-listening"
+            style={[
+              styles.micRing,
+              { borderColor: c.errorFill, backgroundColor: c.errorFill },
+              follow
+                ? {
+                    opacity: level.interpolate({ inputRange: [0, 1], outputRange: [0.18, 0.4], extrapolate: 'clamp' }),
+                    transform: [{ scale: level.interpolate({ inputRange: [0, 1], outputRange: [1.12, 1.45], extrapolate: 'clamp' }) }],
+                  }
+                : { opacity: 0.18, transform: [{ scale: 1.12 }] },
+            ]}
+          />
+        )}
+        <Pressable
+          testID="mic"
+          accessibilityRole="button"
+          accessibilityLabel={label}
+          accessibilityState={{ busy: live || phase === 'processing' }}
+          disabled={disabled || phase === 'processing'}
+          onPress={onPress}
           style={[
-            styles.micRing,
-            { borderColor: c.errorFill, backgroundColor: c.errorFill },
-            follow
-              ? {
-                  opacity: level.interpolate({ inputRange: [0, 1], outputRange: [0.18, 0.4], extrapolate: 'clamp' }),
-                  transform: [{ scale: level.interpolate({ inputRange: [0, 1], outputRange: [1.12, 1.45], extrapolate: 'clamp' }) }],
-                }
-              : { opacity: 0.18, transform: [{ scale: 1.12 }] },
+            styles.mic,
+            // The *Fill / on*Fill pairs (docs/03 §5): in dark the bright `primary` / `error` are text colours, and a light
+            // glyph on them fails 3:1 (audit UI-02).
+            {
+              backgroundColor: live ? c.errorFill : c.primaryFill,
+              opacity: phase === 'processing' ? 0.6 : 1,
+              ...(live ? {} : { outlineWidth: mk(8), outlineColor: c.primarySoft, outlineStyle: 'solid' as const }),
+            },
+          ]}
+        >
+          <MicGlyph state={live ? 'stop' : phase === 'processing' ? 'wait' : 'mic'} color={live ? c.onErrorFill : c.onPrimaryFill} />
+        </Pressable>
+      </View>
+      <Wave color={live ? c.errorFill : c.primaryFill} level={follow ? level : undefined} live={listening} />
+    </View>
+  );
+}
+
+/** Bar heights of the mockup's `.gwave` under the mic, in mockup points. */
+const WAVE = [10, 20, 13, 26, 16, 28, 13, 22, 10];
+
+/**
+ * The mockup's live sound wave (`.gwave`) under the mic: nine thin bars in the unit colour. Resting they are drawn quiet;
+ * while the microphone is open they follow the input level, so the learner sees the app hearing them.
+ */
+function Wave({ color, level, live }: { color: string; level?: Animated.Value; live: boolean }) {
+  return (
+    <View style={styles.wave} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      {WAVE.map((h, i) => (
+        <Animated.View
+          key={i}
+          style={[
+            styles.waveBar,
+            { height: mk(h), backgroundColor: color, opacity: live ? 1 : 0.35 },
+            level ? { transform: [{ scaleY: level.interpolate({ inputRange: [0, 1], outputRange: [0.35 + (i % 3) * 0.1, 1], extrapolate: 'clamp' }) }] } : null,
           ]}
         />
-      )}
-      <Pressable
-        testID="mic"
-        accessibilityRole="button"
-        accessibilityLabel={label}
-        accessibilityState={{ busy: live || phase === 'processing' }}
-        disabled={disabled || phase === 'processing'}
-        onPress={onPress}
-        style={[
-          styles.mic,
-          // The *Fill / on*Fill pairs (docs/03 §5): in dark the bright `primary` / `error` are text colours, and a light
-          // glyph on them fails 3:1 (audit UI-02).
-          { backgroundColor: live ? c.errorFill : c.primaryFill, borderColor: live ? c.errorDepth : c.primaryDepth, opacity: phase === 'processing' ? 0.6 : 1 },
-        ]}
-      >
-        <MicGlyph state={live ? 'stop' : phase === 'processing' ? 'wait' : 'mic'} color={live ? c.onErrorFill : c.onPrimaryFill} />
-      </Pressable>
+      ))}
     </View>
   );
 }
@@ -426,7 +481,7 @@ function Recorder({ disabled, onSelfOk, onKeep }: { disabled: boolean; onSelfOk:
         <>
           <MicButton recorder level={rec.level} phase={recording ? 'listening' : 'idle'} disabled={disabled} onPress={() => void (recording ? rec.stop() : rec.start())} />
           <AppText variant="heSmall" color="textSecondary">
-            {recording ? LISTENING_HINT : rec.failed ? 'ההקלטה לא הצליחה. {נסה|נסי} שוב.' : IDLE_HINT}
+            {recorderHint(rec)}
           </AppText>
         </>
       )}
@@ -451,6 +506,19 @@ function Recorder({ disabled, onSelfOk, onKeep }: { disabled: boolean; onSelfOk:
 function SelfCheckButtons({ disabled, onSelfOk, onRetry }: { disabled: boolean; onSelfOk: () => void; onRetry: (() => void) | undefined }) {
   // Local guard so a double tap cannot submit twice.
   const [done, setDone] = useState(false);
+  const press = () => {
+    setDone(true);
+    onSelfOk();
+  };
+  // Nothing to retry (no microphone): the mockup's `.gtwo`, "אמרתי נכון ✓" as a small green pill on the same line as
+  // "לא יכול לדבר עכשיו", not a big button floating mid-screen.
+  if (!onRetry) {
+    return (
+      <BarSlot order={2}>
+        <OkPill disabled={disabled || done} onPress={press} />
+      </BarSlot>
+    );
+  }
   return (
     <BarButtons
       primary={
@@ -554,7 +622,7 @@ export function RecallFlow({ nativeAudio, expected, rivals, disabled, revealed, 
         <AppText variant="heSmall" color="textSecondary">
           בודקים מיקרופון…
         </AppText>
-      ) : perm === 'granted' ? (
+      ) : micUsable(perm) ? (
         <>
           {!revealed && <SpeechOffLine speech={speech} fellBack={fellBack} onRetry={() => retryStt(speech, setFellBack)} />}
           <RecallRecorder disabled={disabled} revealed={revealed} onReveal={onReveal} onSelf={onSelf} />
@@ -563,6 +631,7 @@ export function RecallFlow({ nativeAudio, expected, rivals, disabled, revealed, 
         <View style={styles.wrap} testID="recall-no-mic">
           {!revealed ? (
             <>
+              {perm === 'blocked' && <MicBlockedLine />}
               <AppText variant="heBody" style={{ textAlign: 'center' }}>
                 {'{אמור|אמרי} בקול, ואז {הצג|הציגי} את התשובה'}
               </AppText>
@@ -762,7 +831,7 @@ function RecallRecorder({ disabled, revealed, onReveal, onSelf }: { disabled: bo
         <>
           <MicButton recorder level={rec.level} phase={recording ? 'listening' : 'idle'} disabled={disabled} onPress={() => void (recording ? rec.stop() : rec.start())} />
           <AppText variant="heSmall" color="textSecondary">
-            {recording ? LISTENING_HINT : rec.failed ? 'ההקלטה לא הצליחה. {נסה|נסי} שוב.' : IDLE_HINT}
+            {recorderHint(rec)}
           </AppText>
         </>
       )}
@@ -780,6 +849,28 @@ function RecallRecorder({ disabled, revealed, onReveal, onSelf }: { disabled: bo
  * "אמרתי נכון" / "לא הצלחתי": the learner judges their own attempt after seeing and hearing the answer. With a recording to
  * redo, "לנסות שוב" records again (the answer stays on screen; only the final judgement is submitted).
  */
+/** The mockup's `.gok`: a green-tinted pill, 800 12 pt, "אמרתי נכון ✓". testID `self-ok`. */
+function OkPill({ disabled, onPress }: { disabled: boolean; onPress: () => void }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  return (
+    <Pressable
+      testID="self-ok"
+      accessibilityRole="button"
+      accessibilityLabel="אמרתי נכון"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      hitSlop={8}
+      style={({ pressed }) => [styles.okPill, { opacity: disabled ? 0.5 : 1, transform: [{ scale: pressed ? 0.96 : 1 }] }]}
+    >
+      <View style={[styles.okInner, { backgroundColor: c.successSoft }]}>
+        <Text style={[styles.okText, { color: c.success }]}>אמרתי נכון ✓</Text>
+      </View>
+    </Pressable>
+  );
+}
+
 function SelfJudgeButtons({ disabled, onSelf, onRetry }: { disabled: boolean; onSelf: (ok: boolean) => void; onRetry?: () => void }) {
   const [done, setDone] = useState(false);
   const press = (ok: boolean) => {
@@ -821,9 +912,13 @@ const styles = StyleSheet.create({
   wrap: { alignItems: 'center', gap: space.s4 },
   audioRow: { flexDirection: 'row', alignItems: 'center', gap: space.s5 },
   selfRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s4 },
-  micWrap: { width: 120, height: 120, alignItems: 'center', justifyContent: 'center' },
-  micRing: { position: 'absolute', width: 80, height: 80, borderRadius: 40, borderWidth: 4 },
-  mic: { width: 80, height: 80, borderRadius: 40, borderWidth: 3, alignItems: 'center', justifyContent: 'center' },
+  micCol: { alignItems: 'center', gap: mk(4) },
+  wave: { flexDirection: 'row', alignItems: 'center', gap: mk(3), height: mk(30) },
+  waveBar: { width: mk(4), borderRadius: mk(2) },
+  micWrap: { width: mk(66) + 2 * mk(8) + 16, height: mk(66) + 2 * mk(8) + 16, alignItems: 'center', justifyContent: 'center' },
+  micRing: { position: 'absolute', width: mk(66), height: mk(66), borderRadius: mk(33), borderWidth: 4 },
+  // The mockup's `.mic`: a 66 pt disc in the unit colour inside an 8 pt halo of it.
+  mic: { width: mk(66), height: mk(66), borderRadius: mk(33), alignItems: 'center', justifyContent: 'center' },
   wordRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   stopSquare: { width: 22, height: 22, borderRadius: 4 },
   heard: { alignItems: 'center', gap: space.s2, alignSelf: 'stretch' },
@@ -835,6 +930,9 @@ const styles = StyleSheet.create({
   offLine: { flexDirection: rowFromRight, flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: space.s3 },
   offer: { borderWidth: 1, borderRadius: 16, padding: space.s4, gap: space.s3, alignItems: 'center', alignSelf: 'stretch' },
   barButtons: { gap: space.s3 },
+  okPill: { minHeight: 44, justifyContent: 'center' },
+  okInner: { borderRadius: mk(16), paddingHorizontal: mk(12), paddingVertical: mk(8) },
+  okText: { fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(16) },
   barRow: { flexDirection: 'row', gap: space.s3 },
   barCell: { flex: 1 },
 });

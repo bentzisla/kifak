@@ -80,7 +80,8 @@ describe("buildPacks", () => {
     expect(manifest.core.file).toMatch(/^core\.[0-9a-f]{16}\.json$/);
     const pack = json(files.get(manifest.core.file));
     expect(pack).toEqual({ packVersion: 1, course: courseJson.course, characters: courseJson.characters, version: courseJson.version });
-    // Together with the lexicon and the unit packs it is the whole bundle: nothing of course.json is left out.
+    // Together with the lexicon and the unit packs it is the whole bundle, except the level word list, which only the
+    // app's own build carries (ADR 0027 §2): nothing else of course.json is left out.
     expect(Object.keys(pack)).toEqual(["packVersion", "course", "characters", "version"]);
     const rebuilt = {
       version: pack.version,
@@ -89,7 +90,9 @@ describe("buildPacks", () => {
       lexicon: json(files.get(manifest.lexicon.file)).lexicon,
       units: manifest.order.map((id) => json(files.get(manifest.units[id]!.file)).unit),
     };
-    expect(rebuilt).toEqual(courseJson);
+    const { levelVocab, ...packed } = courseJson as typeof courseJson & { levelVocab?: unknown };
+    expect(levelVocab).toBeDefined();
+    expect(rebuilt).toEqual(packed);
   });
 
   it("puts each unit exactly as in course.json into units/<unitId>.<hash>.json", () => {

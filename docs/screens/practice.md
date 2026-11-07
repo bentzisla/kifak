@@ -1,8 +1,12 @@
 # Screen Spec · Practice (תרגול)
 
+> **עדכון 2026-11-05 ([תוכנית העיצוב 2026-11](../plans/2026-11-redesign.md), שלב 2):** כרטיס החזרה קומפקטי: "חזרה של N דקות" (או "אין מילים לחזרה היום", `practice-done`), "N מילים מתחילות להישכח" (`practice-count`), ושלוש המילים שהכי נשכחות עם פסי חוזק (`practice-words`).
+
+> **עדכון 2026-11-05 ([תוכנית העיצוב 2026-11](../plans/2026-11-redesign.md), שלב 2):** אין יותר טאב תרגול. כרטיס החזרה (`ReviewCard`) ושיעורי הקריאה והצלילים (`MoreToPractice`, `features/practice/PracticeParts.tsx`) נמצאים במסך **היום**, והמילים הן טאב משלהן. חזרה שהסתיימה חוזרת ל"היום" (`completeDestination`). התוכן וה-testIDs (`practice-hero`, `start-review`, `open-reading-*`, `open-sounds-*`) לא השתנו.
+
 **Tier:** T2 · **מקורות:** [01-product-spec §5](../01-product-spec.md), [02-architecture §3](../02-architecture.md), [03-design-system](../03-design-system.md), [ADR 0002](../adr/0002-v1-reliability-first.md)
 
-> **נבדק מול הקוד ב-2026-10-15** (`apps/mobile/src/features/practice/PracticeScreen.tsx`, `src/app/review.tsx`, `src/data/store/review.ts`, `packages/core/src/srs/practice.ts`, `packages/core/src/practice/review.ts`). הקוד הוא המקור; פריטי עיצוב שתוכננו ולא נבנו (דמות, Chip זמן, XPBadge, Skeleton, ErrorState, Toast הצלחה, pull-to-refresh, count-up) הוסרו.
+> **נבדק מול הקוד ב-2026-10-15** (`apps/mobile/src/features/practice/PracticeParts.tsx`, `src/app/review.tsx`, `src/data/store/review.ts`, `packages/core/src/srs/practice.ts`, `packages/core/src/practice/review.ts`). הקוד הוא המקור; פריטי עיצוב שתוכננו ולא נבנו (דמות, Chip זמן, XPBadge, Skeleton, ErrorState, Toast הצלחה, pull-to-refresh, count-up) הוסרו.
 
 > **v1 (ADR 0002):** בטאב התרגול יש **רק "חזרה חכמה" (SRS)**, הבנויה מפריטים שכבר נלמדו, וכרטיס כניסה ל"המילים שלמדת". כרטיסים נוספים (המילים שלי, מאמן דיבור, תרגול טעויות, שיחה עם דמות, מד חוזק זיכרון, תרגול חופשי) מחוץ להיקף v1 ואינם מוצגים — גם לא כ"בקרוב". הטאב הוא **תרגול חוזר אופציונלי** ([ADR 0003](../adr/0003-typing-speech-guided-path.md)): חימומי השיעורים ורענון סוף ה-Section ([ADR 0009](../adr/0009-refresh-unseen-items.md)) כבר מחזירים פריטים, ולכן אין חובה להיכנס לכאן. ("המשך" אינו מתחיל חזרה לפי ספירת due: ההוראה הזו בוטלה ב-2026-10-07.) תרגילים שנוצרים לפריט בלי תרגיל כתוב, חימומים ודירוג לפי חשיבות מתוארים ב-[ADR 0008](../adr/0008-retention-and-challenge.md) וב-[ADR 0012](../adr/0012-mastery-aware-repetition.md).
 

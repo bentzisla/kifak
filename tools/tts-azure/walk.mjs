@@ -23,7 +23,7 @@ export function createWalker(course, emit) {
   const genderMap = new Map(course.characters.filter((c) => c.gender === 'm' || c.gender === 'f').map((c) => [c.id, c.gender]));
   const genderOf = (s) => genderMap.get(s);
   const characterVoiceUnits = new Set(course.units.filter((u) => u.characterVoices).map((u) => u.id));
-  const characterVoices = (source) => characterVoiceUnits.has(/^([ur]\d+)[.:]/.exec(source)?.[1]);
+  const characterVoices = (source) => characterVoiceUnits.has(/^(?:deep\.)?([ur]\d+)[.:]/.exec(source)?.[1]);
 
   /**
    * A text outside a dialogue or story (intro cards, prompts, options, a speak_respond question): the learner-gender rule of
@@ -85,18 +85,25 @@ export function createWalker(course, emit) {
 
   const lexiconItem = (id, item) => walk(item.text, `lexicon:${id}`);
   const lesson = (l) => (l.exercises ?? []).forEach((ex, i) => walk(ex, `${l.id}#${i}:${ex.kind}`));
+  // A deep-lesson chapter (ADR 0026): its beats' examples and exercises, then its check; sources `deep.u03.d1#3:insight`.
+  const deepChapter = (ch) => {
+    (ch.steps ?? []).forEach((st, i) => walk(st.kind === 'exercise' ? st.exercise : st, `deep.${ch.id}#${i}:${st.kind === 'exercise' ? st.exercise?.kind : st.kind}`));
+    (ch.check ?? []).forEach((ex, i) => walk(ex, `deep.${ch.id}#check${i}:${ex.kind}`));
+  };
 
   return {
     walk,
     lexiconItem,
     lesson,
-    /** The whole course: lexicon, then per unit its grammar tip, checkpoint and every lesson. */
+    deepChapter,
+    /** The whole course: lexicon, then per unit its grammar tip, checkpoint, every lesson and every deep chapter. */
     course() {
       for (const [id, item] of Object.entries(course.lexicon)) lexiconItem(id, item);
       for (const unit of course.units) {
         walk(unit.grammarTip, `${unit.id}:grammarTip`);
         walk(unit.checkpoint, `${unit.id}:checkpoint`);
         for (const l of Object.values(unit.lessonsData ?? {})) lesson(l);
+        for (const ch of unit.deepChapters ?? []) deepChapter(ch);
       }
     },
   };

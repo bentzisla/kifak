@@ -1,7 +1,7 @@
 # ADR 0003 · Restore typing and speech recognition, guided path instead of "everything unlocked"
 
 - Status: **accepted** (Ben, 2026-10-01). §2 (the `stt-proxy` path) is replaced by [ADR 0004](0004-on-device-speech-recognition.md) (device recognizer, no backend). §3 (Continue priority) is amended by [ADR 0008](0008-retention-and-challenge.md) and [ADR 0009](0009-refresh-unseen-items.md): Continue is now the section-refresh gate, then the next lesson, then the unit's checkpoint; **there is no due-review step** (withdrawn 2026-10-07).
-- Amended by: [ADR 0004](0004-on-device-speech-recognition.md), [ADR 0017](0017-say-he-to-ar.md), [ADR 0023](0023-catch-up-lessons.md), [ADR 0025](0025-reading-course.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
+- Amended by: [ADR 0004](0004-on-device-speech-recognition.md), [ADR 0017](0017-say-he-to-ar.md), [ADR 0023](0023-catch-up-lessons.md), [ADR 0025](0025-reading-course.md), [ADR 0026](0026-deep-lesson.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
 - Amends: [ADR 0002](0002-v1-reliability-first.md). The three rows below replace the matching rows there. Everything else in 0002 still holds.
 
 ## 1. Typing exercises are back (`type_ar`, `listen_type`)

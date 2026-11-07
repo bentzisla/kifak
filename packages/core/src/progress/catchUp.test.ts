@@ -70,12 +70,12 @@ describe('the level waits for catch-up lessons (ADR 0023 §5)', () => {
   });
 
   it('keeps the shown level below the cap however far the learner is', () => {
-    const lessons = 120; // into Section 3: A2 on the scale
+    const lessons = 136; // the end of Section 3: A2 on the scale (ADR 0027 §1)
     expect(levelEstimate({ sections, completedLessons: lessons, dailyGoalMinutes: 10 }).level).toBe('A2');
     const capped = cappedCompletedLessons(sections, lessons, A2);
     expect(levelEstimate({ sections, completedLessons: capped, dailyGoalMinutes: 10 }).level).toBe('A1');
-    expect(capped).toBe(87); // one lesson short of the end of Section 2
-    expect(cappedCompletedLessons(sections, lessons, A1)).toBe(39);
+    expect(capped).toBe(135); // one lesson short of the end of Section 3
+    expect(cappedCompletedLessons(sections, lessons, A1)).toBe(87); // one lesson short of the end of Section 2 (U16)
     expect(cappedCompletedLessons(sections, lessons, undefined)).toBe(lessons);
     expect(cappedCompletedLessons(sections, 20, A2)).toBe(20); // already below the cap
   });

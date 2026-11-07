@@ -26,13 +26,14 @@ import {
 import { e2ePlain } from '@/features/lesson/e2e';
 import { correctHaptic } from '@/features/lesson/haptics';
 import { useLastResult } from '@/features/lesson/result';
-import { AppText, Button, Card, Icon, ProgressBar, Screen, Star8, useTheme } from '@/ui';
+import { AccentProvider, AppText, Button, Card, Icon, ProgressBar, Screen, Star8, accentForUnit, useTheme } from '@/ui';
 import { CharacterArt } from '@/features/characters/CharacterArt';
 import { fromMemoryLine } from '@/features/checkpoint/rubric';
 
 import { Celebration } from './Celebration';
 import { completeDestination } from './destination';
 import { AccuracyBandLine, SayableCard, WordPairRow, WorthAnotherLook } from './RecapBlocks';
+import { LessonStories } from './LessonStories';
 import { UnitMilestone } from './UnitMilestone';
 import { useCountUp } from './useCountUp';
 
@@ -179,7 +180,11 @@ export default function LessonCompleteScreen() {
         {/* LRM keeps the plus sign on the left of the digits in RTL ("+15", not "15+"). */}
         {stat(`\u200E+${shownXp}`, 'XP', 'complete-xp', 'xpText', { onLayout: setXpBox, a11y: `${xp} XP` })}
         {checkpoint && !checkpoint.assessed ? null : divider}
-        {checkpoint ? (checkpoint.assessed ? stat(`${pct}%`, 'ציון', 'complete-score') : null) : stat(`${pct}%`, 'דיוק', 'complete-accuracy')}
+        {checkpoint ? (
+          checkpoint.assessed ? stat(`${pct}%`, 'ציון', 'complete-score') : null
+        ) : (
+          stat(`${pct}%`, 'דיוק', 'complete-accuracy')
+        )}
         {divider}
         {stat(String(streak), 'ימי רצף', 'complete-streak', 'streakText')}
         {/* "Words strengthened" joins the quiet row (vibe-coded audit, finding 7): one row of numbers, not a second block. */}
@@ -223,7 +228,7 @@ export default function LessonCompleteScreen() {
     <Button
       testID="complete-continue"
       title="סיום"
-      variant={nextCatchUp && !offerSave ? 'ghost' : 'primary'}
+      variant={nextCatchUp && !offerSave ? 'ghost' : 'ink'}
       disabled={!armed}
       onPress={() => {
         if (!armed) return;
@@ -445,6 +450,40 @@ export default function LessonCompleteScreen() {
       </>,
       action,
       { gap: theme.space.s7, centered: true },
+    );
+  }
+
+  // A path lesson ends on three story cards in the unit's colour (docs/plans/2026-11-redesign.md, screen 7; LessonStories).
+  if (!isReview) {
+    return (
+      <AccentProvider accent={accentForUnit(last.lessonId)}>
+        <LessonStories
+          lessonId={last.lessonId}
+          stepIndex={last.stepIndex}
+          summary={summary}
+          outcome={outcome}
+          title={title}
+          pct={pct}
+          xp={xp}
+          shownXp={shownXp}
+          streak={streak}
+          todayXp={todayXp}
+          goalXp={goalXp}
+          gender={gender}
+          showTranslit={showTranslit}
+          challengeMode={challengeMode}
+          words={words}
+          worthALook={worthALook}
+          sayable={sayable}
+          offer={offer}
+          celebrate={celebrate}
+          armed={armed}
+          fade={fade}
+          nextCatchUp={nextCatchUp}
+          offerSave={offerSave}
+          onFinish={() => router.replace(completeDestination({ isReview, reviewOrigin, offerSave }))}
+        />
+      </AccentProvider>
     );
   }
 

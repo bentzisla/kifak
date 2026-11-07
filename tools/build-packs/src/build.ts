@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
-import { CharactersFile, Course, CourseBundle, Lesson, LexiconFile, Unit } from "@app/content-schema";
+import { CharactersFile, Course, CourseBundle, DeepFile, Lesson, LexiconFile, Unit } from "@app/content-schema";
 
 /**
  * The `msa` forms of `content/lint/msa-blocklist.yaml` (`replacements[].msa`), for the app's `msa` mistake type
@@ -13,6 +13,22 @@ export function readMsaForms(contentDir: string): string[] {
   const raw = parse(readFileSync(file, "utf-8")) as { replacements?: { msa?: unknown }[] } | null;
   const forms = (raw?.replacements ?? []).map((r) => r?.msa).filter((m): m is string => typeof m === "string" && m.trim() !== "");
   return [...new Set(forms)];
+}
+
+/**
+ * ADR 0027 §2: `content/reference/level-vocab.yaml` reduced to what the app proves a learner against: each word's level
+ * and items (none for a `catchUp` or `plan` word), and the `verifiable` levels. Undefined when the file is missing. The
+ * validator checks the file; this only copies it.
+ */
+export function readLevelVocab(contentDir: string): CourseBundle["levelVocab"] {
+  const file = join(contentDir, "reference", "level-vocab.yaml");
+  if (!existsSync(file)) return undefined;
+  const raw = parse(readFileSync(file, "utf-8")) as { verifiable?: unknown; words?: { level?: unknown; items?: unknown }[] } | null;
+  const verifiable = Array.isArray(raw?.verifiable) ? raw.verifiable.filter((l): l is string => typeof l === "string") : [];
+  const words = (raw?.words ?? [])
+    .filter((w) => typeof w?.level === "string")
+    .map((w) => ({ level: w.level as string, items: Array.isArray(w.items) ? w.items.filter((i): i is string => typeof i === "string") : [] }));
+  return { verifiable, words };
 }
 
 interface Schema<T> {
@@ -52,10 +68,13 @@ export function buildBundle(contentDir: string): CourseBundle {
     if (!existsSync(dir)) throw new Error(`course.yaml lists unit ${cu.id} with dir "${cu.dir}" but ${dir} does not exist`);
     const unit = load(join(dir, "unit.yaml"), Unit);
     const lessonsData = unit.lessons.map((l) => load(join(dir, `${l}.yaml`), Lesson));
-    units.push({ ...unit, lessonsData });
+    const deepFile = join(dir, "deep.yaml");
+    const deepChapters = existsSync(deepFile) ? load(deepFile, DeepFile).chapters : undefined;
+    units.push({ ...unit, lessonsData, ...(deepChapters ? { deepChapters } : {}) });
   }
 
-  const result = CourseBundle.safeParse({ version: course.version, course, characters, lexicon, units });
+  const levelVocab = readLevelVocab(contentDir);
+  const result = CourseBundle.safeParse({ version: course.version, course, characters, lexicon, units, ...(levelVocab ? { levelVocab } : {}) });
   if (!result.success) {
     const issues = result.error.issues.map((i) => `  ${i.path.join(".")}: ${i.message}`);
     throw new Error(`bundle\n${issues.join("\n")}`);

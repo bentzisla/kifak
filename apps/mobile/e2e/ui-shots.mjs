@@ -31,6 +31,9 @@ const errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m
 let badVerdicts = 0;
 const pause = (ms = 350) => p.waitForTimeout(ms);
 const click = async (id) => { await p.locator(`[data-testid="${id}"]:visible`).first().click({ timeout: 8000 }); await pause(); };
+
+/** A path lesson ends on story cards (LessonStories): "הבא" until the last one, where "סיום" is. */
+const throughStories = async () => { for (let i = 0; i < 4 && (await p.locator('[data-testid="complete-next"]:visible').count()) > 0; i++) await click('complete-next'); };
 // Dialogues are paced (one line at a time): tap "הבא" until the learner's control for this line shows up.
 const awaitTask = async (line) => {
   // A `say` line (ADR 0021) offers "לא יודע/ת" before its attempt, spoken or typed.
@@ -64,7 +67,7 @@ await p.goto(base); await pause(2500);
 await shot('onb-1'); await p.getByTestId('name-input').fill('בן'); await click('onb-next');
 await click('gender-' + G); await shot('onb-2'); await click('onb-next');
 await click('reading-good'); await click('onb-next');
-await click('goal-10'); await shot('onb-3'); await click('onb-next'); await shot('onb-4'); await click('onb-skip-reminder'); await pause(1500);
+await click('goal-10'); await shot('onb-4'); await click('onb-skip-reminder'); await pause(1500);
 let stepNo = 0;
 async function playLesson(lesson) {
   for (const [ei, ex] of lesson.exercises.entries()) {
@@ -116,7 +119,7 @@ for (const unit of course.units.slice(0, 1)) {
     if (stepNo++ > 0) { await click('continue-path'); await pause(1000); }
     await playLesson(lesson);
     await pause(1500); await shot('complete-' + lesson.id);
-    await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
+    await throughStories(); await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
   }
   if (unit.checkpoint) {
     await click('continue-path'); await pause(1000);
@@ -125,18 +128,18 @@ for (const unit of course.units.slice(0, 1)) {
     await playLesson(checkpointLesson(unit));
     await p.locator('[data-testid="complete-checkpoint-title"]:visible').first().waitFor({ timeout: 8000 });
     await shot('checkpoint-' + unit.id);
-    await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
+    await throughStories(); await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
   }
 }
 await shot('learn-end');
 const full = (n) => p.screenshot({ path: `${shotsDir}/${n}.png`, fullPage: true });
-await click('tab-practice'); await pause(800); await full('practice');
+await click('tab-learn'); await pause(800); await full('today');
 await click('start-review'); await pause(1200); await shot('review-first');
 await p.goBack(); await pause(800);
 await click('tab-profile'); await pause(800); await full('profile');
 await click('profile-settings'); await pause(1000); await full('settings');
 await click('app-settings-back'); await pause(800);
-await click('tab-learn'); await pause(800); await full('learn-full');
+await click('tab-path'); await pause(800); await full('path-full');
 await b.close(); server.close();
 if (badVerdicts) { console.log(`${badVerdicts} exercise(s) did not grade correct`); process.exit(1); }
 if (errs.length) { console.log('console errors:', errs.slice(0, 8)); process.exit(1); }

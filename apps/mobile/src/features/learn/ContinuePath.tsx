@@ -1,15 +1,20 @@
-import { continueAction, isReadingUnitId, resolveGender, type ContinueAction } from '@app/core';
+import { continueAction, heG, isReadingUnitId, resolveGender, type ContinueAction } from '@app/core';
 import { useMemo } from 'react';
-import { Text, View } from 'react-native';
+import { Image } from 'expo-image';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { catchUpGateState, course, getLesson, lexicon, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
-import { rowFromRight } from '@/features/lesson/components/layout';
-import { AppText, Button, useTheme } from '@/ui';
+import { endEdge, endPadding, rowFromRight } from '@/features/lesson/components/layout';
+import { useArabicAudio } from '@/features/audio';
+import { Breathe } from '@/features/characters/Breathe';
+import { characterImages } from '@/features/characters/art';
+import { AccentProvider, Icon, accentForUnit, mk, useTheme } from '@/ui';
 
-import { heroSubtitle, heroTitle, waitingLine } from './continueHero';
-import { GoalRing } from './GoalRing';
+import { useHeroZoom } from './HeroZoom';
+import { heroDetail, heroSubtitle, heroTitle, waitingLine } from './continueHero';
+import { useUnitHost } from './useUnitHost';
 
-function unitIdOf(action: ContinueAction): string | undefined {
+export function unitIdOf(action: ContinueAction): string | undefined {
   if (action.kind === 'lesson') return action.lessonId.split('.')[0];
   if (action.kind === 'checkpoint' || action.kind === 'review') return action.unitId;
   return undefined;
@@ -78,18 +83,43 @@ export function useReviewFirst(): { kind: 'refresh'; count: number } | { kind: '
  * Primary Learn CTA, a hero card: the next step (caption, title, unit and minutes), the daily-goal ring at the end, a
  * line that says what is waiting (`waitingLine`), and one full-width Continue button underneath. `testID="continue-path"` stays on the button the e2e presses.
  */
-export function ContinuePath({ onContinue }: { onContinue: () => void }) {
-  const { theme, colorScheme } = useTheme();
+/** The Continue hero, in the colour of the unit it continues (one accent per unit). */
+export function ContinuePath(props: { onContinue: () => void }) {
+  const unitId = unitIdOf(useContinueAction());
+  return (
+    <AccentProvider accent={accentForUnit(unitId)}>
+      <ContinueHero {...props} />
+    </AccentProvider>
+  );
+}
+
+/** The phrase the hero promises ("אחרי השיעור תדע להגיד …"): the lesson's first new phrase of two words or more, else its first new item. */
+function promiseItem(newItems: readonly string[] | undefined): string | undefined {
+  const items = (newItems ?? []).filter((id) => !!lexicon[id] && !id.startsWith('g.'));
+  return items.find((id) => (lexicon[id]!.text.ar ?? '').trim().includes(' ')) ?? items[0];
+}
+
+/**
+ * Today's Continue card (docs/plans/2026-11-redesign.md, screen 1): the unit's colour, what comes next and how long it
+ * takes, the name of the lesson, and what the learner will be able to say after it, with its audio. The unit's host
+ * character looks in from the far side; the button says "יאללה, מתחילים". `continue-path` stays on the button.
+ */
+function ContinueHero({ onContinue }: { onContinue: () => void }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
   const gender = useAppStore((s) => s.prefs.addressGender);
   const translitPref = useAppStore((s) => s.prefs.translit);
   // The hero follows the transliteration switch; "by stage" (null) shows it, as the early sections do.
   const showTranslit = translitPref !== false;
-  const todayXp = useAppStore((s) => s.todayXp);
-  const goalXp = useAppStore((s) => s.goalXp);
   const dueCount = useAppStore((s) => s.dueCount);
   const action = useContinueAction();
   const unitId = unitIdOf(action);
   const lesson = action.kind === 'lesson' ? getLesson(action.lessonId) : undefined;
+  const host = useUnitHost(unitId);
+  const art = host ? characterImages(host, 'idle') : undefined;
+  const { play, playing } = useArabicAudio();
+  const sayId = promiseItem(lesson?.newItems);
+  const zoom = useHeroZoom(c.primaryFill, mk(28));
 
   // The path is finished and nothing is due: LearnScreen shows the "כל הכבוד" notice instead.
   if (action.kind === 'finished') return null;
@@ -98,69 +128,84 @@ export function ContinuePath({ onContinue }: { onContinue: () => void }) {
   const title = heroTitle(action, { lessonType: lesson?.type, lessonTitle: lesson?.titleHe });
   const subtitle = heroSubtitle(action.kind, { refreshCount: action.kind === 'refresh' || action.kind === 'review' ? action.count : undefined });
   const waiting = waitingLine(action.kind, dueCount);
+  const detail = heroDetail(action.kind, { refreshCount: action.kind === 'refresh' || action.kind === 'review' ? action.count : undefined, unitLabel });
+  const say = sayId ? resolveGender(lexicon[sayId]!.text, gender) : undefined;
+  const meaning = sayId ? lexicon[sayId]!.he[0] : undefined;
+  const white = c.onPrimaryFill;
+  const muted = { color: white, opacity: 0.85 };
 
-  // The lesson's new phrases in Arabic (docs/plans/2026-10-ui-redesign.md §3 C2: Arabic is the hero of every main screen).
-  const preview = (lesson?.newItems ?? [])
-    .map((id) => lexicon[id])
-    .filter((item): item is NonNullable<typeof item> => !!item)
-    .slice(0, 3)
-    .map((item) => resolveGender(item.text, gender));
-  const c = theme.colors;
-  const arSize = 22;
-
+  // The mockup's `.heroC`, every size through `mk` (the mockup's 284 pt phone scaled to this one). The figure stands on
+  // the far side above the button; the text keeps clear of it (Ben, 2026-11-05: no text over a character).
   return (
     <View
+      ref={zoom.card}
       testID="continue-block"
-      style={{ backgroundColor: c.primaryFill, borderRadius: theme.radius.xl, padding: theme.space.s6, gap: theme.space.s4 }}
+      style={{ backgroundColor: c.primaryFill, borderRadius: mk(28), paddingTop: mk(16), paddingHorizontal: mk(16), paddingBottom: mk(14), minHeight: mk(236), overflow: 'hidden' }}
     >
-      <View style={{ flexDirection: rowFromRight, alignItems: 'flex-start', gap: theme.space.s4 }}>
-        <View style={{ flex: 1, gap: theme.space.s1 }}>
-          <AppText variant="heSmall" color="onPrimaryFillMuted" testID="continue-detail">
-            {subtitle}
-          </AppText>
-          <AppText variant="heH1" color="onPrimaryFill" testID="continue-caption">
-            {title}
-          </AppText>
-        </View>
-        <GoalRing todayXp={todayXp} goalXp={goalXp} onFill />
-      </View>
-      {preview.length > 0 ? (
-        <View style={{ gap: theme.space.s2 }} testID="continue-preview">
-          <AppText variant="heSmall" color="onPrimaryFillMuted">בשיעור הזה:</AppText>
-          <View style={{ flexDirection: rowFromRight, flexWrap: 'wrap', gap: theme.space.s3 }}>
-            {preview.map((t) => (
-              <View
-                key={t.ar}
-                style={{ backgroundColor: colorScheme === 'dark' ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.14)', borderRadius: theme.radius.md, paddingHorizontal: theme.space.s4, paddingBottom: theme.space.s2, alignItems: 'center' }}
+      {art ? (
+        <Breathe style={{ position: 'absolute', [endEdge]: mk(-14), bottom: mk(52), width: mk(110), height: mk(150) }}>
+          <Image source={art.full} contentFit="contain" contentPosition="bottom" accessibilityIgnoresInvertColors style={{ width: '100%', height: '100%' }} />
+        </Breathe>
+      ) : null}
+      <View style={{ [endPadding]: art ? mk(80) : 0 }}>
+        <Text testID="continue-detail" style={[styles.k, muted]}>
+          {detail}
+        </Text>
+        <Text testID="continue-caption" style={[styles.h5, { color: white }]} accessibilityRole="header">
+          {title}
+        </Text>
+        {say ? (
+          <View testID="continue-preview">
+            <Text style={[styles.say, muted]}>{heG('אחרי השיעור {תדע|תדעי} להגיד', gender)}</Text>
+            <View style={{ flexDirection: rowFromRight, alignItems: 'center', gap: mk(8) }}>
+              <Text accessibilityLanguage="ar" style={[styles.ar, { color: white }]}>
+                {say.ar}
+              </Text>
+              <Pressable
+                testID="continue-say-audio"
+                accessibilityRole="button"
+                accessibilityLabel="השמעה"
+                onPress={() => play(sayId!)}
+                hitSlop={8}
+                style={({ pressed }) => ({ width: mk(28), height: mk(28), borderRadius: mk(14), alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.25)', opacity: pressed ? 0.7 : 1 })}
               >
-                <Text accessibilityLanguage="ar" style={{ fontFamily: theme.type.arS.fontFamily, fontSize: arSize, lineHeight: Math.round(arSize * 1.8), color: c.onPrimaryFill, writingDirection: 'rtl' }}>
-                  {t.ar}
-                </Text>
-                {showTranslit ? (
-                  <AppText variant="trS" color="onPrimaryFillMuted" style={{ marginTop: -4 }}>
-                    {t.heTranslit}
-                  </AppText>
-                ) : null}
-              </View>
-            ))}
+                {playing ? (
+                  <Icon name="speaker" size={mk(13)} color="onPrimaryFill" />
+                ) : (
+                  <View style={{ width: 0, height: 0, marginLeft: 3, borderTopWidth: mk(6), borderBottomWidth: mk(6), borderLeftWidth: mk(9), borderTopColor: 'transparent', borderBottomColor: 'transparent', borderLeftColor: white }} />
+                )}
+              </Pressable>
+            </View>
+            <Text style={[styles.trw, { color: white, opacity: 0.9 }]}>{[showTranslit ? say.heTranslit : undefined, meaning].filter(Boolean).join(' · ')}</Text>
           </View>
-        </View>
-      ) : null}
-      {/* What is waiting, in words (ADR 0016 §3): the due reviews, then the step Continue starts. */}
-      {waiting ? (
-        <AppText variant="heSmall" color="onPrimaryFillMuted" testID="continue-waiting">
-          {waiting}
-        </AppText>
-      ) : null}
-      <Button
+        ) : null}
+        {/* What is waiting, in words (ADR 0016 §3): the due reviews, then the step Continue starts. */}
+        {waiting ? (
+          <Text testID="continue-waiting" style={[styles.say, muted]}>
+            {waiting}
+          </Text>
+        ) : null}
+      </View>
+      <View style={{ flex: 1, minHeight: mk(14) }} />
+      <Pressable
         testID="continue-path"
-        title="המשך"
-        variant="secondary"
-        size="lg"
-        onPress={onContinue}
-        fullWidth
+        accessibilityRole="button"
         accessibilityLabel={`המשך, ${title}${unitLabel !== undefined ? `, ${unitLabel}` : ''}, ${subtitle}`}
-      />
+        onPress={() => (action.kind === 'lesson' ? zoom.start(onContinue) : onContinue())}
+        style={({ pressed }) => ({ height: mk(44), borderRadius: mk(22), backgroundColor: c.onPrimaryFill, alignItems: 'center', justifyContent: 'center', transform: [{ scale: pressed ? 0.97 : 1 }] })}
+      >
+        <Text style={[styles.go, { color: c.primaryFill }]}>{action.kind === 'lesson' ? 'יאללה, מתחילים' : 'המשך'}</Text>
+      </Pressable>
+      {zoom.overlay}
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  k: { fontFamily: 'Heebo_700Bold', fontSize: mk(11), lineHeight: mk(16), textAlign: 'auto', writingDirection: 'rtl' },
+  h5: { fontFamily: 'Heebo_900Black', fontSize: mk(21), lineHeight: mk(28), marginTop: mk(2), letterSpacing: -0.4, textAlign: 'auto', writingDirection: 'rtl' },
+  say: { fontFamily: 'Heebo_600SemiBold', fontSize: mk(11), lineHeight: mk(16), marginTop: mk(12), textAlign: 'auto', writingDirection: 'rtl' },
+  ar: { fontFamily: 'NotoNaskhArabic_500Medium', fontSize: mk(30), lineHeight: mk(45), marginTop: mk(-2), writingDirection: 'rtl', flexShrink: 1 },
+  trw: { fontFamily: 'Heebo_500Medium', fontSize: mk(12), lineHeight: mk(17), textAlign: 'auto', writingDirection: 'rtl' },
+  go: { fontFamily: 'Heebo_900Black', fontSize: mk(15) },
+});

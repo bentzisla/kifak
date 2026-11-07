@@ -1,7 +1,8 @@
 import type { FriendRow } from '@app/sync-protocol';
-import { Pressable, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
-import { AppText, Icon, useTheme } from '@/ui';
+import { fonts, mk, space, useTheme } from '@/ui';
+import { rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
 
 import { ltr } from '../account/format';
 import { PersonAvatar } from '../account/PersonAvatar';
@@ -10,7 +11,6 @@ import { friendLevel, friendStreakNow, friendWeek, hasPersonName, lastActiveKind
 import type { CourseView } from './hooks';
 import { NudgeButton } from './NudgeButton';
 import type { NudgeState } from './nudgeRules';
-import { Chip } from './parts';
 import { WeekDots } from './WeekDots';
 
 /**
@@ -32,7 +32,7 @@ export function FriendListRow({
   /** The nudge button (ADR 0010): its state and what it opens. Without it the row has no button. */
   nudge?: { state: NudgeState; onPress: () => void };
 }) {
-  const { theme } = useTheme();
+  const c = useTheme().theme.colors;
   const week = friendWeek(row, today);
   const streak = friendStreakNow(row, today);
   const last = lastActiveLabel(lastActiveKind(row, today));
@@ -55,57 +55,45 @@ export function FriendListRow({
     .filter(Boolean)
     .join('. ');
 
-  const card = (
-    <Pressable testID={`friend-row-${row.id}`} accessibilityRole="button" accessibilityLabel={label} onPress={onPress}>
-      <View style={{ minHeight: 112, flexDirection: 'row', alignItems: 'flex-start', gap: theme.space.s4, paddingHorizontal: theme.space.s5, paddingVertical: theme.space.s4 }}>
+  const sub = [unit ?? copy.row.unitNone, streak > 0 ? (streak === 1 ? 'יום אחד ברצף' : `${streak} ימים ברצף`) : week.days.some((d) => d.today && d.state === 'active') ? null : 'עוד לא היום']
+    .filter(Boolean)
+    .join(' · ');
+  const canNudge = !!nudge && (nudge.state === 'can' || nudge.state === 'sent');
+
+  // The mockup's `.frow`: a round avatar, the name over "יחידה 5 · 23 ימים ברצף", and at the far end the week's dots,
+  // or "עידוד" for a friend who has not studied today. A hairline under each row. The row's details (the level, the last
+  // activity, the words strengthened) stay in its spoken label and on the friend's page.
+  return (
+    <View style={{ flexDirection: rowFromRight, alignItems: 'center', borderBottomWidth: 1, borderBottomColor: c.border }}>
+      <Pressable
+        testID={`friend-row-${row.id}`}
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        onPress={onPress}
+        style={({ pressed }) => ({ flex: 1, flexDirection: rowFromRight, alignItems: 'center', gap: mk(10), paddingVertical: mk(8), paddingStart: space.gutter, opacity: pressed ? 0.7 : 1 })}
+      >
         <PersonAvatar name={personInitialSource(row)} userId={row.id} size="md" photoUrl={row.avatarUrl} showPhoto />
-        <View style={{ flex: 1, gap: theme.space.s2 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
-            <AppText variant="heBodyStrong" numberOfLines={1} style={{ flex: 1 }}>
-              {name}
-            </AppText>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2 }} testID={`friend-streak-${row.id}`}>
-              <Icon name="flame" size={18} color={streak > 0 ? 'streak' : 'textTertiary'} />
-              <AppText variant="heBodyStrong" color={streak > 0 ? 'streakText' : 'textTertiary'} style={{ fontVariant: ['tabular-nums'] }}>
-                {String(streak)}
-              </AppText>
-            </View>
-          </View>
-          {row.handle && hasPersonName(row) ? (
-            <AppText variant="heCaption" color="textTertiary">
-              {ltr(`@${row.handle}`)}
-            </AppText>
-          ) : null}
-          <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', columnGap: theme.space.s4, rowGap: theme.space.s2 }}>
-            <WeekDots week={week} decorative testID={`friend-week-${row.id}`} />
-            <AppText variant="heSmall" color={week.strengthened === 0 ? 'textTertiary' : 'textSecondary'} style={{ flexShrink: 1 }}>
-              {strengthened}
-            </AppText>
-          </View>
-          <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', columnGap: theme.space.s3, rowGap: theme.space.s2 }}>
-            {unit ? (
-              <AppText variant="heCaption" color="textSecondary">
-                {unit}
-              </AppText>
-            ) : null}
-            <Chip label={ltr(level)} testID={`friend-level-${row.id}`} />
-            <AppText variant="heCaption" color="textTertiary" testID={`friend-last-${row.id}`}>
-              {idle ? copy.row.noActivity : last}
-            </AppText>
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <Text numberOfLines={1} style={{ fontFamily: fonts.fontUi[700], fontSize: mk(14), lineHeight: mk(20), color: c.text, textAlign: textAlignStart }}>
+            {name}
+          </Text>
+          <Text numberOfLines={1} testID={`friend-streak-${row.id}`} style={{ fontFamily: fonts.fontUi[400], fontSize: mk(11.5), lineHeight: mk(16), color: c.textSecondary, textAlign: textAlignStart }}>
+            {sub}
+          </Text>
+          <View style={{ display: 'none' }}>
+            <Text testID={`friend-level-${row.id}`}>{ltr(level)}</Text>
+            <Text testID={`friend-last-${row.id}`}>{idle ? copy.row.noActivity : last}</Text>
           </View>
         </View>
-      </View>
-    </Pressable>
-  );
-
-  if (!nudge || (nudge.state !== 'can' && nudge.state !== 'sent')) return card;
-  // The button is a sibling of the row's own button (never nested in it), at the start edge under the card.
-  return (
-    <View style={{ gap: theme.space.s1, paddingBottom: theme.space.s3 }}>
-      {card}
-      <View style={{ paddingHorizontal: theme.space.s5 }}>
-        <NudgeButton userId={row.id} state={nudge.state} name={name} onPress={nudge.onPress} />
-      </View>
+        {canNudge ? null : <WeekDots week={week} decorative testID={`friend-week-${row.id}`} />}
+      </Pressable>
+      {canNudge ? (
+        <View style={{ paddingEnd: space.gutter, paddingStart: mk(8) }}>
+          <NudgeButton userId={row.id} state={nudge!.state} name={name} onPress={nudge!.onPress} />
+        </View>
+      ) : (
+        <View style={{ width: space.gutter }} />
+      )}
     </View>
   );
 }

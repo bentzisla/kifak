@@ -1,10 +1,10 @@
 import { PROBLEM_REPORT_LIMITS } from '@app/sync-protocol';
 import { Image } from 'expo-image';
 import { useEffect, useRef, useState } from 'react';
-import { BackHandler, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, TextInput, View, type LayoutChangeEvent } from 'react-native';
+import { BackHandler, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppText, Button, PillButton, SheetGrabber, space, surfaceShadow, elevation, useKeyboardHeight, useKeyboardInput, useTheme } from '@/ui';
+import { AppText, Button, PillButton, SheetGrabber, SheetRise, Toggle, fonts, mk, space, surfaceShadow, elevation, useKeyboardHeight, useKeyboardInput, useTheme } from '@/ui';
 
 import { reasonsOf, type ReportTarget } from './build';
 import { copy } from './copy';
@@ -101,7 +101,7 @@ export function ReportSheet({ target, shot: captured, onClose, onSend }: Props) 
     >
       <View style={[styles.scrim, { backgroundColor: c.scrim }]} onLayout={onLayout}>
         <Pressable style={StyleSheet.absoluteFill} accessibilityLabel={copy.close} onPress={onClose} />
-        <View
+        <SheetRise
           testID="report-sheet"
           accessibilityViewIsModal
           style={[
@@ -112,7 +112,7 @@ export function ReportSheet({ target, shot: captured, onClose, onSend }: Props) 
           ]}
         >
           <SheetGrabber />
-          <AppText variant="heH2" accessibilityRole="header">
+          <AppText variant="heH2" accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mk(17), lineHeight: mk(23) }}>
             {copy.title}
           </AppText>
           <ScrollView
@@ -160,7 +160,8 @@ export function ReportSheet({ target, shot: captured, onClose, onSend }: Props) 
                 ) : null}
               </View>
             ) : null}
-            <View accessibilityRole="radiogroup" style={{ gap: space.s2 }}>
+            {/* The mockup's reasons: short chips in a wrapping row, the chosen one in ink. */}
+            <View accessibilityRole="radiogroup" style={styles.reasons}>
               {reasons.map((r) => {
                 const selected = reason === r;
                 return (
@@ -170,14 +171,9 @@ export function ReportSheet({ target, shot: captured, onClose, onSend }: Props) 
                     accessibilityRole="radio"
                     accessibilityState={{ selected }}
                     onPress={() => setReason(r)}
-                    style={[styles.reason, { borderColor: selected ? c.primary : c.border, backgroundColor: selected ? c.primarySoft : c.surface }]}
+                    style={[styles.reason, selected ? { backgroundColor: c.text, borderColor: c.text } : { backgroundColor: c.bg, borderColor: c.border }]}
                   >
-                    <View style={[styles.radio, { borderColor: selected ? c.primary : c.textTertiary }]}>
-                      {selected ? <View style={[styles.radioDot, { backgroundColor: c.primary }]} /> : null}
-                    </View>
-                    <AppText variant="heBody" style={{ flex: 1, textAlign: 'auto' }}>
-                      {copy.reasons[r] ?? r}
-                    </AppText>
+                    <Text style={[styles.reasonText, { color: selected ? c.bg : c.text }]}>{copy.reasons[r] ?? r}</Text>
                   </Pressable>
                 );
               })}
@@ -234,17 +230,7 @@ export function ReportSheet({ target, shot: captured, onClose, onSend }: Props) 
                     {copy.shotNote}
                   </AppText>
                 </View>
-                <Switch
-                  testID="report-shot-attach"
-                  value={attach}
-                  onValueChange={setAttach}
-                  accessibilityLabel={`${copy.shotAttach}, ${attach ? 'מופעל' : 'כבוי'}`}
-                  trackColor={{ true: c.primary, false: c.outline }}
-                  thumbColor={c.surface}
-                  ios_backgroundColor={c.outline}
-                  // The native thumb translate is not mirrored in RTL: keep the switch itself left-to-right (as SwitchRow).
-                  style={{ direction: 'ltr' }}
-                />
+                <Toggle testID="report-shot-attach" value={attach} onValueChange={setAttach} onColor={c.primary} accessibilityLabel={`${copy.shotAttach}, ${attach ? 'מופעל' : 'כבוי'}`} />
               </View>
             ) : null}
             <AppText variant="heCaption" color="textSecondary" testID="report-sent-line">
@@ -259,7 +245,7 @@ export function ReportSheet({ target, shot: captured, onClose, onSend }: Props) 
             onPress={() => reason !== null && onSend(reason, note, sending && shot ? shot.base64 : null)}
           />
           <Button title={copy.cancel} variant="ghost" fullWidth testID="report-cancel" onPress={onClose} />
-        </View>
+        </SheetRise>
         {preview && shot && shotUri ? (
           <View
             testID="report-shot-preview"
@@ -306,16 +292,9 @@ const styles = StyleSheet.create({
   bodyContent: { gap: space.s4, paddingBottom: space.s3 },
   tip: { borderWidth: 1, borderRadius: 16, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
   tipHead: { minHeight: 32, flexDirection: rowFromRight, alignItems: 'center' },
-  reason: {
-    minHeight: 48,
-    flexDirection: rowFromRight,
-    alignItems: 'center',
-    gap: space.s4,
-    borderWidth: 2,
-    borderRadius: 16,
-    paddingHorizontal: space.s4,
-    paddingVertical: space.s3,
-  },
+  reasons: { flexDirection: rowFromRight, flexWrap: 'wrap', gap: mk(6) },
+  reason: { minHeight: 40, justifyContent: 'center', borderWidth: 1.5, borderRadius: mk(16), paddingHorizontal: mk(12), paddingVertical: mk(6) },
+  reasonText: { fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(17) },
   shotRow: {
     flexDirection: rowFromRight,
     alignItems: 'center',
@@ -329,8 +308,6 @@ const styles = StyleSheet.create({
   thumb: { height: THUMB_HEIGHT, minWidth: 44, maxWidth: 96, borderRadius: 8, borderWidth: 1, overflow: 'hidden' },
   preview: { justifyContent: 'space-between', gap: space.s4 },
   previewImage: { flex: 1, width: '100%' },
-  radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-  radioDot: { width: 10, height: 10, borderRadius: 5 },
   note: {
     minHeight: 88,
     maxHeight: 140,

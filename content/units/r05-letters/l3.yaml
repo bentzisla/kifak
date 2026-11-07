@@ -1,0 +1,158 @@
+# Reading track (ADR 0025), unit 5: ص ط (l1), ض ظ (l2), ق ث ذ written one way and said another (l3), a menu (l4).
+# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# only after its card, and a distractor uses only sounds taught by then. Words are course vocabulary with the lexicon's
+# heTranslit, so they reuse its clips. No shadda and no ال yet (r06). TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r05.l3
+type: frame
+titleHe: כתוב כך, אומרים אחרת
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: '{ar:ق} נכתבת ק ונאמרת א'
+  bodyHe: 'כמו {ar:ف} עם שתי נקודות במקום אחת, והזנב שלה יורד עמוק יותר: {ar:ق} לבד ובסוף, {ar:قـ} בהתחלה ובאמצע. בכתב זו ק, ובמדוברת שלנו אומרים אותה כעצירה, כמו {ar:ء}. לכן התעתיק כותב א: {ar:قال} היא "אַאל". למה לא כותבים {ar:ء}? כי הכתב שומר על השורש, ובכפרים ובמילים "גבוהות" אומרים ק. זו האות הראשונה מתוך שלוש שנכתבות בדרך אחת ונאמרות בדרך אחרת.'
+  examples:
+  - ar: قال
+    heTranslit: אָאל
+  - ar: قهوة
+    heTranslit: אַהְוֶה
+- kind: read_select
+  prompt:
+    ar: قال
+    heTranslit: אָאל
+  options:
+  - אָאל
+  - כַּאל
+  - פַאל
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: قال
+    heTranslit: אָאל
+  answers:
+  - אאל
+- kind: read_select
+  prompt:
+    ar: قهوة
+    heTranslit: אַהְוֶה
+  options:
+  - אַהְוֶה
+  - כַּהְוֶה
+  - פַהְוֶה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: قهوة
+    heTranslit: אַהְוֶה
+  answers:
+  - אהוה
+- kind: read_select
+  prompt:
+    ar: سوق
+    heTranslit: סוּא
+  options:
+  - סוּא
+  - סוּכּ
+  - סוּף
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: وقت
+    heTranslit: וַאְת
+  answers:
+  - ואת
+- kind: type_translit
+  prompt:
+    ar: قريب
+    heTranslit: אַרִיבּ
+  answers:
+  - אריב
+- kind: tip_card
+  titleHe: '{ar:ث} נכתבת ת'' ונאמרת ת'
+  bodyHe: 'כמו {ar:ت} עם שלוש נקודות במקום שתיים: {ar:ث} לבד ובסוף, {ar:ثـ} בהתחלה ובאמצע. בכתב זו th של "think" באנגלית, ובמדוברת אומרים ת. לכן התעתיק כותב ת: {ar:ثلاثة} היא "תַלַאתֶה", כמו "שלוש" בעברית. הכתב שומר על המילה המקורית, והתעתיק כותב את מה שאומרים.'
+  examples:
+  - ar: ثلاثة
+    heTranslit: תַלַאתֶה
+  - ar: ثوم
+    heTranslit: תוּם
+- kind: read_select
+  prompt:
+    ar: ثلاثة
+    heTranslit: תַלַאתֶה
+  options:
+  - תַלַאתֶה
+  - תַלַאתֶה
+  - בַּלַאבֶּה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: ثلاثة
+    heTranslit: תַלַאתֶה
+  answers:
+  - תלאתה
+- kind: read_select
+  prompt:
+    ar: ثوم
+    heTranslit: תוּם
+  options:
+  - תוּם
+  - תוּת
+  - נוּם
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: ثاني
+    heTranslit: תַאנִי
+  answers:
+  - תאני
+- kind: tip_card
+  titleHe: '{ar:ذ} נכתבת ד'' ונאמרת ד או ז'
+  bodyHe: זו {ar:د} עם נקודה מעל, והיא לא מתחברת שמאלה, כמו {ar:د}. בכתב זו th של "this" באנגלית. במדוברת אומרים ד במילים יומיומיות, וז במילים "גבוהות" שבאו מהספרים, כמו {ar:تذكرة}, כרטיס, ו-{ar:بعتذر}, אני מתנצל. התעתיק כותב תמיד מה שאומרים, אז הוא יגיד לכם אם זו ד או ז.
+  examples:
+  - ar: تذكرة
+    heTranslit: תַזְכַּרַה
+- kind: read_select
+  prompt:
+    ar: تذكرة
+    heTranslit: תַזְכַּרַה
+  options:
+  - תַזְכַּרַה
+  - תַדְכַּרַה
+  - תַרְכַּרַה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: تذكرة
+    heTranslit: תַזְכַּרַה
+  answers:
+  - תזכרה
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: قال
+      heTranslit: אָאל
+    he: אָאל
+  - ar:
+      ar: ثوم
+      heTranslit: תוּם
+    he: תוּם
+  - ar:
+      ar: سوق
+      heTranslit: סוּא
+    he: סוּא
+  - ar:
+      ar: تذكرة
+      heTranslit: תַזְכַּרַה
+    he: תַזְכַּרַה
+- kind: type_translit
+  prompt:
+    ar: فوق
+    heTranslit: פוֹא
+  answers:
+  - פוא
+- kind: type_translit
+  prompt:
+    ar: ثلاثين
+    heTranslit: תְלַאתִין
+  answers:
+  - תלאתין

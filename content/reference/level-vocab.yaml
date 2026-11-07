@@ -19,6 +19,7 @@ levels:   # level: [first, last] unit of the section that completes it (docs/07-
   B2: [u53, u62]
   C1: [u63, u72]
   C2: [u73, u82]
+verifiable: [A1, A2]   # ADR 0027 §2: levels whose list is complete, so the app can prove a learner against it. Add B1 when its list is written (open item A5).
 words:
   # Personal pronouns
   - { level: A1, ar: أنا, he: אני, items: [w.ana] }

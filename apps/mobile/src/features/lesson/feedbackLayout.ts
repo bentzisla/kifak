@@ -30,6 +30,8 @@ export interface AnswerCardInput {
   expectedCount?: number;
   /** `CheckResult.matched`: which of them the learner said. */
   matched?: number;
+  /** `CheckResult.dialect`: a correct answer in a spoken variant of the taught form, which the card then shows. */
+  dialect?: boolean;
 }
 
 /**
@@ -37,11 +39,13 @@ export interface AnswerCardInput {
  * that has no diff cards, show the answer. Decision D4 (2026-10-25 audit, PLY-02): a correct `speak_respond` always
  * shows its model answer too, so a learner who answered without the recognizer ("I said it right") still sees and hears
  * it; "תשובה אפשרית" when several answers are listed and it is not known which one was said. match_pairs and dialogue
- * have their own cards.
+ * have their own cards. A correct answer in a spoken variant (ـكم for the taught ـكو) shows the taught form beside the
+ * "גם ככה נכון" note.
  */
 export function answerCardLabel(x: AnswerCardInput): string | null {
   if (x.kind === 'match_pairs' || x.kind === 'dialogue') return null;
   if (x.verdict === 'wrong') return 'התשובה הנכונה';
+  if (x.verdict === 'correct' && x.dialect) return 'הצורה שלמדנו';
   if (x.verdict === 'almost') return x.answerKind === 'typed' ? null : 'התשובה הנכונה';
   if (x.kind !== 'speak_respond' || x.skipped) return null;
   return (x.expectedCount ?? 1) > 1 && x.matched === undefined ? 'תשובה אפשרית' : 'התשובה הנכונה';
@@ -68,7 +72,7 @@ export const WORD_CHANGE_LINES_MAX = 3;
  * (a transliteration word is `{b:…}`), for `AppText`. Empty when the answer has too many changes to list
  * (`WORD_CHANGE_LINES_MAX`): the marked words carry it alone then.
  */
-export function wordChangeLines(words: readonly WordDiff[] | undefined): string[] {
+export function wordChangeLines(words: readonly WordDiff[] | undefined, verb: 'כתבת' | 'בחרת' = 'כתבת'): string[] {
   if (!words) return [];
   const changes = words.filter((w) => w.type !== 'same');
   if (changes.length === 0 || changes.length > WORD_CHANGE_LINES_MAX) return [];
@@ -76,7 +80,7 @@ export function wordChangeLines(words: readonly WordDiff[] | undefined): string[
   const lines: string[] = [];
   for (const w of changes) {
     if (w.type === 'changed') {
-      lines.push(`כתבת ${mark(w.typed)} במקום ${mark(w.expected)}`);
+      lines.push(`${verb} ${mark(w.typed)} במקום ${mark(w.expected)}`);
       if (w.addressNumber === 'sg') lines.push(`${mark(w.typed)} פונה לאדם אחד, וכאן פונים לכמה אנשים`);
       if (w.addressNumber === 'pl') lines.push(`${mark(w.typed)} פונה לכמה אנשים, וכאן פונים לאדם אחד`);
     } else if (w.type === 'missing') lines.push(`חסרה המילה ${mark(w.expected)}`);

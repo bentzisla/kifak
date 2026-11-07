@@ -37,7 +37,7 @@ function ArabicChoices({
           // A reading drill (ADR 0025 §10) asks for the spelling: the options' sound would answer it, so it waits for the result.
           audio: readingDrill && !result ? undefined : o,
           a11y: `${r.heTranslit}, ערבית`,
-          node: <ArabicBlock text={o} gender={gender} showTranslit={showTranslit} size={showTranslit ? 'S' : 'M'} glossable asPhrase bothForms={bothForms} />,
+          node: <ArabicBlock text={o} gender={gender} showTranslit={showTranslit} size="M" align="start" glossable asPhrase bothForms={bothForms} />,
         };
       })}
       disabled={disabled}

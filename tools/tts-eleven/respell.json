@@ -182,8 +182,9 @@
  {
   "ar": "تعمل",
   "heTranslit": "תִעְמַל",
-  "send": "تِعْمَل",
-  "note": "she / you do; read as ta'mal (u23)"
+  "send": "تيعمل",
+  "note": "she / you do; read as ta'mal (u23) u33 2026-11-06: every vowelled spelling (تِعْمَل, تِعْمَلْ) was still heard ta3mal; the long-i spelling تيعمل was picked (Ben).",
+  "heard": true
  },
  {
   "ar": "قبل",
@@ -290,8 +291,9 @@
  {
   "ar": "دوشة",
   "heTranslit": "דּוֹשֶה",
-  "send": "دوشِة",
-  "note": "noise, dōshe. Plain دوشِهْ (--imala) is read as dusha; دوْشِهْ accepted, دَوْشِهْ and دوشِه not chosen (u15.l5, 2026-10-23). u29 (2026-10-23): دوْشِهْ marked bad; دوشِة accepted."
+  "send": "دوشِهْ",
+  "note": "noise, dōshe. Plain دوشِهْ (--imala) is read as dusha; دوْشِهْ accepted, دَوْشِهْ and دوشِه not chosen (u15.l5, 2026-10-23). u29 (2026-10-23): دوْشِهْ marked bad; دوشِة accepted. u33 2026-11-06: دوشِة heard dushe; Ben picked دوشِهْ in 2 of 3 lines. noise; the row's دوشِة was heard wrong; دوشِهْ picked over دُوشِهْ (CX-03d 3821e7e05afe7cfa, Ben 2026-11-07, PR 275)",
+  "heard": true
  },
  {
   "ar": "عنّا",
@@ -410,8 +412,8 @@
  {
   "ar": "معقول",
   "heTranslit": "מַעְאוּל",
-  "send": "مَعْءول",
-  "note": "in مش معقول; --qaf (معأول) gave maʕʔūʔl (u29, 2026-10-23). مَعْأُول also accepted."
+  "send": "مَعْءُولْ",
+  "note": "in مش معقول; --qaf (معأول) gave maʕʔūʔl (u29, 2026-10-23). مَعْأُول also accepted. Still ma'awwal in u29 (Gemini flagged it, Ben heard it in 3 lines); مَعْءُولْ picked in 3 of 3, مَعْؤُول not (Ben, 2026-11-07)."
  },
  {
   "ar": "إذا",
@@ -577,8 +579,8 @@
  {
   "ar": "السوق",
   "heTranslit": "אִסּוּא",
-  "send": "السّوءْ",
-  "note": "the market; --qaf gave السوأ, read is-suʔa (u10 catch-up, Ben 2026-10-24). Ben approved the retake."
+  "send": "إسُّوءْ",
+  "note": "the market; --qaf gave السوأ, read is-suʔa (u10 catch-up, Ben 2026-10-24). Ben approved the retake. u05 2026-11-05: Ben picked إسُّوءْ over السّوءْ. u33 2026-11-05: after على, إسُّوءْ left a pause before the word; Ben picked على السّوءْ (per-line text, the row stays)."
  },
  {
   "ar": "أشتري",
@@ -589,8 +591,8 @@
  {
   "ar": "ببلاش",
   "heTranslit": "בִּבַּלַאש",
-  "send": "بِبَلاشْ",
-  "note": "for free; misread (u10 catch-up, Ben 2026-10-24). Ben approved the retake."
+  "send": "بِبَلاش",
+  "note": "for free; the row's بِبَلاشْ was heard wrong; بِبَلاش picked over plain ببلاش (CX-03d d017500c7e12e21c, Ben 2026-11-07, PR 275); was بِبَلاشْ: for free; misread (u10 catch-up, Ben 2026-10-24). Ben approved the retake."
  },
  {
   "ar": "زغير",
@@ -649,8 +651,8 @@
  {
   "ar": "أحيانا",
   "heTranslit": "אַחְיַאנַן",
-  "send": "أَحْيانَنْ",
-  "note": "sometimes; final n not heard; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+  "send": "أَحْيَانًا",
+  "note": "sometimes; Gemini heard a7yaanun with the row's أَحْيانَنْ; أَحْيَانًا accepted in two lines (CX-03d 3c0d39be8ddbf629, Ben 2026-11-07, PR 275); was أَحْيانَنْ: sometimes; final n not heard; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
  },
  {
   "ar": "طالبة",
@@ -680,14 +682,15 @@
  {
   "ar": "كلّ",
   "heTranslit": "כֻּלּ",
-  "send": "كُلّ",
-  "note": "every; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake. In u12.l11 كُلّ يوم was heard kulla yōm; كول worked (Ben 2026-10-28)."
+  "send": "كول",
+  "note": "every; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake. In u12.l11 كُلّ يوم was heard kulla yōm; كول worked (Ben 2026-10-28). u33 2026-11-05: كُلّ was heard wrong again in v4; Ben picked كول in both كلّ يوم lines.",
+  "heard": true
  },
  {
   "ar": "موسيقى",
   "heTranslit": "מוּסִיאַא",
-  "send": "مُوسِيأا",
-  "note": "music; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+  "send": "مُوسِيءى",
+  "note": "music; Gemini heard musii'an with the row's مُوسِيأا; مُوسِيءى accepted, مُوسِيأى flagged (CX-03d e1a7c5d6b4bde631, Ben 2026-11-07, PR 275); was مُوسِيأا: music; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
  },
  {
   "ar": "بغنّي",
@@ -734,8 +737,8 @@
  {
   "ar": "بنام",
   "heTranslit": "בַּנַאם",
-  "send": "بَنام",
-  "note": "I sleep; plain heard binām (u12.l11, Ben 2026-10-28). Ben approved the retake."
+  "send": "بَنَامْ",
+  "note": "I sleep; Gemini heard binaam with the row's بَنام; بَنَامْ accepted (CX-03d 3c0d39be8ddbf629, Ben 2026-11-07, PR 275); was بَنام: I sleep; plain heard binām (u12.l11, Ben 2026-10-28). Ben approved the retake."
  },
  {
   "ar": "سكّر",
@@ -763,9 +766,10 @@
  },
  {
   "ar": "طالبة",
-  "heTranslit": "טַאלִבֶּה",
+  "heTranslit": "טַאלִבֶה",
   "send": "طالِبِهْ",
-  "note": "student (f); marked (u02, Ben 2026-10-31). Ben approved the retake."
+  "note": "student (f); Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
+  "heard": false
  },
  {
   "ar": "مهندسة",
@@ -805,8 +809,8 @@
  },
  {
   "ar": "عندك",
-  "heTranslit": "עִנְדִכּ",
-  "send": "عندِكْ",
+  "heTranslit": "עִנְדַכּ",
+  "send": "عِنْدَكْ",
   "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
  },
  {
@@ -826,5 +830,399 @@
   "heTranslit": "אִלְעַפוּ",
   "send": "العَفُوءْ",
   "note": "you are welcome; plain العفو and العَفُو, العْفُو, العَفْو, العَفُوّ, العَفُووْ were stressed on the ع; العَفُوءْ gave il-ʕa-FU in 2 of 2 lines (Ben, 2026-11-05, PR 236)"
+ },
+ {
+  "ar": "بقدر",
+  "heTranslit": "בַּאְדַר",
+  "send": "بَأْدَرْ",
+  "note": "I can; --qaf (بأدر) and plain were heard bi'ader / biadder (u23). بَأْدَرْ picked in 2 of 3 lines, ما بَءْدَر in the third; بَئْدَرْ not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+ },
+ {
+  "ar": "بتقدر",
+  "heTranslit": "בְּתִאְדַר",
+  "send": "بْتِأْدَرْ",
+  "note": "you can; بتأدر was heard bit'adder (u23). بْتِأْدَرْ picked in 2 of 2 lines (one a v4 question); بْتِءْدَر, بتِئْدَرْ and v3 not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+ },
+ {
+  "ar": "شرّفتنا",
+  "heTranslit": "שַׁרַּפְתְנַא",
+  "send": "شَرَّفْتْنا",
+  "note": "you honoured us; plain was heard sharrafatna (u26). شَرَّفْتْنا picked in 3 of 3 lines; شرّفْتْنا not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+ },
+ {
+  "ar": "الباقية",
+  "heTranslit": "אִלְבַּאאְיֶה",
+  "send": "الباءْيِهْ",
+  "note": "in حياتك الباقية; الباأيِهْ lost its ending (il-baaʔi, u27). الباءْيِهْ picked in 2 of 2 lines; إلْباأْيِهْ not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+ },
+ {
+  "ar": "بفكّر",
+  "heTranslit": "בְּפַכֵּר",
+  "send": "بْفَكِّر",
+  "note": "I think; plain was heard bifakker (u28). بْفَكِّر picked; بْفَكّر not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+ },
+ {
+  "ar": "تاكلي",
+  "heTranslit": "תַאכְלִי",
+  "send": "تاكْلِي",
+  "note": "you (f) eat, in a question; plain was heard taaklin (u25). تاكْلِي picked; تَاكْلي and v3 not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+ },
+ {
+  "ar": "عيد",
+  "heTranslit": "עִיד",
+  "send": "عيدْ",
+  "note": "feast; plain was heard ʕidu (u27, عيد الميلاد and عيد الفطر). عيدْ picked in 2 of 2 lines (with إلْفِطْرْ in one). Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+ },
+ {
+  "ar": "شوب",
+  "heTranslit": "שוֹבּ",
+  "send": "شوبْ",
+  "note": "heat; plain was heard shop with a vowel after it (u29). شوبْ picked; شُوبْ not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+ },
+ {
+  "ar": "قريب",
+  "heTranslit": "אַרִיבּ",
+  "send": "أَرِيب",
+  "note": "near; marked (u05, Ben 2026-11-05). Ben approved the retake."
+ },
+ {
+  "ar": "هناك",
+  "heTranslit": "הֻנַאכּ",
+  "send": "هُناك",
+  "note": "there; marked (u05, Ben 2026-11-05). Ben approved the retake."
+ },
+ {
+  "ar": "البنك",
+  "heTranslit": "אִלְבַּנְכּ",
+  "send": "اِلْبَنْك",
+  "note": "the bank; marked (u05, Ben 2026-11-05). Ben approved the retake."
+ },
+ {
+  "ar": "قدّيش",
+  "heTranslit": "אַדֵּיש",
+  "send": "أَدِّيش",
+  "note": "how much; marked (u06, Ben 2026-11-05). Ben approved the v3 retake."
+ },
+ {
+  "ar": "بالسوق",
+  "heTranslit": "בִּסּוּא",
+  "send": "بالسّوءْ",
+  "heard": false,
+  "note": "at the market; --qaf gives بالسوأ, and أ before a final long vowel is read -ʔa (FIXES.md). Guess from على السّوءْ (u33 2026-11-05)."
+ },
+ {
+  "ar": "واقف",
+  "heTranslit": "וַאאֵף",
+  "send": "وَاإِفْ",
+  "heard": true,
+  "note": "standing; --qaf gave واأف, marked (u33, Ben 2026-11-06); Ben picked وَاإِفْ over واءِف and واأِف."
+ },
+ {
+  "ar": "بالقدس",
+  "heTranslit": "בִּלְאֻדְס",
+  "send": "بِلْأُدْسْ",
+  "heard": true,
+  "note": "in Jerusalem; --qaf gave بالأدس, marked (u33, Ben 2026-11-06); Ben picked بِلْأُدْسْ in 2 of 2 lines over بِالْأُدْس and بِلْ إُدْس."
+ },
+ {
+  "ar": "ساكنين",
+  "heTranslit": "סַאכְּנִין",
+  "send": "سَاكْنِينْ",
+  "heard": true,
+  "note": "living (pl.); Ben picked سَاكْنِينْ in 2 of 2 lines (u33, 2026-11-06)."
+ },
+ {
+  "ar": "قاعدين",
+  "heTranslit": "אַאעְדִין",
+  "send": "آعْدين",
+  "heard": true,
+  "note": "sitting (pl.); --qaf gave أاعدين, marked (u33). Ben picked آعْدين in 2 lines and ءاعْدين in 1 (2026-11-06)."
+ },
+ {
+  "ar": "بتعمل",
+  "heTranslit": "בְּתִעְמַל",
+  "send": "بْتِعْمَل",
+  "heard": true,
+  "note": "you do (m.); heard bta3mal in every u33 round-3 spelling; Ben picked بْتِعْمَل (sukun on ب) in 2 lines and بتيعمل in 1 (2026-11-06)."
+ },
+ {
+  "ar": "تعملي",
+  "heTranslit": "תִעְמְלִי",
+  "send": "تِعِمْلي",
+  "heard": true,
+  "note": "you do (f.); heard ta3mli; Ben picked تِعِمْلي (u33, 2026-11-06)."
+ },
+ {
+  "ar": "بتعملي",
+  "heTranslit": "בְּתִעְמְלִי",
+  "send": "بِتِعِمْلي",
+  "heard": true,
+  "note": "you do (f.); heard bta3mli; Ben picked بِتِعِمْلي in 3 lines and بتيعملي in 1 (u33, 2026-11-05/06)."
+ },
+ {
+  "ar": "تصبح",
+  "heTranslit": "תִצְבַּח",
+  "send": "تيصْبَحْ",
+  "heard": true,
+  "note": "heard tuṣbaḥ; تِصْبَحْ and تْصْبَح rejected, Ben picked تيصْبَحْ (u33, 2026-11-06)."
+ },
+ {
+  "ar": "قدّام",
+  "heTranslit": "אֻדַּאם",
+  "send": "أُدّام",
+  "heard": true,
+  "note": "in front of; --qaf gave أدّام, heard addaam; Ben picked أُدّام in 2 lines (u33, 2026-11-06)."
+ },
+ {
+  "ar": "ناس",
+  "heTranslit": "נַאס",
+  "send": "نَاسْ",
+  "heard": true,
+  "note": "people; mid-sentence heard naase; Ben picked نَاسْ in 2 lines (u33, 2026-11-06); ناسْ alone did not help."
+ },
+ {
+  "ar": "دقايق",
+  "heTranslit": "דַאאַיֶא",
+  "send": "دْأايِءْ",
+  "heard": true,
+  "note": "minutes; --qaf gave دأايأ; Ben picked دْأايِءْ in 1 line (u33, 2026-11-06), other spellings rejected."
+ },
+ {
+  "ar": "مشروع",
+  "heTranslit": "מַשְרוּע",
+  "send": "مَشْرُوعْ",
+  "heard": true,
+  "note": "project; plain read with MSA -un (mashroo3un) (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "جديد",
+  "heTranslit": "ג'דִיד",
+  "send": "جْدِيدْ",
+  "heard": true,
+  "note": "new; plain read with MSA -un (jadiidun) (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "موعد",
+  "heTranslit": "מַוְעֵד",
+  "send": "مَوْعِدْ",
+  "heard": true,
+  "note": "appointment / due time; plain read maw3idu (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "التسليم",
+  "heTranslit": "אִתַּסְלִים",
+  "send": "إتّسْلِيمْ",
+  "heard": true,
+  "note": "the handover; picked as مَوْعِدْ إتّسْلِيمْ (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "بعتّلك",
+  "heTranslit": "בַּעַתְּלַכּ",
+  "send": "بَعَتّْلَكْ",
+  "heard": true,
+  "note": "I sent you (m); plain read -lik (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "وصلك",
+  "heTranslit": "וִצְלַכּ",
+  "send": "وِصْلَكْ",
+  "heard": true,
+  "note": "did it reach you (m); plain read wislik (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "بعتّلِك",
+  "heTranslit": "בַּעַתְּלִכּ",
+  "send": "بَعَتّْلِكْ",
+  "heard": true,
+  "note": "I sent you (f) (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "وصلكِ",
+  "heTranslit": "וִצְלִכּ",
+  "send": "وِصْلِكْ",
+  "heard": true,
+  "note": "did it reach you (f); plain read wasalek (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "رأيكِ",
+  "heTranslit": "רַאְיִכּ",
+  "send": "رَأْيِيك",
+  "heard": true,
+  "note": "your opinion (f); read ra'yak until the long-i spelling (as تيعمل) (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "فريق",
+  "heTranslit": "פַרִיא",
+  "send": "فَرِيءْ",
+  "heard": true,
+  "note": "team; --qaf فريأ read fari'a (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "كلّنا",
+  "heTranslit": "כֻּלְּנַא",
+  "send": "كُلْنا",
+  "heard": true,
+  "note": "all of us; picked with هُونْ (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "أروّح",
+  "heTranslit": "אַרַוֵּח",
+  "send": "أَرَوّْحْ",
+  "heard": true,
+  "note": "go home; plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "اكتبي",
+  "heTranslit": "אֻכְּתְבִּי",
+  "send": "اُكْتْبي",
+  "heard": true,
+  "note": "write (f); plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "خلّص",
+  "heTranslit": "ח'ַלֵּץ",
+  "send": "خَلِّصْ",
+  "heard": true,
+  "note": "finish (m); plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "خلّصي",
+  "heTranslit": "ח'ַלְּצִי",
+  "send": "خَلّْصي",
+  "heard": true,
+  "note": "finish (f); plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "جاهزة",
+  "heTranslit": "ג'ַאהְזֶה",
+  "send": "جاهْزِهْ",
+  "heard": true,
+  "note": "ready (f); --imala جاهزِهْ marked (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "متأخّرين",
+  "heTranslit": "מִתְאַחְּ'רִין",
+  "send": "مِتْأَخّْرِين",
+  "heard": true,
+  "note": "late (pl.); plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "التقرير",
+  "heTranslit": "אִתַּאְרִיר",
+  "send": "إتّأْرير",
+  "heard": true,
+  "note": "the report; --qaf التأرير marked (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "بدّو",
+  "heTranslit": "בִּדּוֹ",
+  "send": "بِدّو",
+  "heard": true,
+  "note": "he wants / it needs; plain heard baddo (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "وبدّو",
+  "heTranslit": "וּבִּדּוֹ",
+  "send": "وْبِدّو",
+  "heard": true,
+  "note": "and it needs; plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "بشوفو",
+  "heTranslit": "בְּשׁוּפוֹ",
+  "send": "بْشوفُه",
+  "heard": true,
+  "note": "I see him; plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "تصبحي",
+  "heTranslit": "תִצְבְּחִי",
+  "send": "تيصْبَحي",
+  "heard": true,
+  "note": "good night (f); read tuṣbiḥi; long i as in تيصْبَحْ (u31, Ben 2026-11-07; Gemini-screened)"
+ },
+ {
+  "ar": "الحساب",
+  "heTranslit": "אִלְחִסַאבּ",
+  "send": "إلْحِسابْ",
+  "note": "the bill; plain was heard wrong; إلْحِسابْ picked over الحِسَاب (CX-03d df5a465b64d947ab, Ben 2026-11-07, PR 275)"
+ },
+ {
+  "ar": "القميص",
+  "heTranslit": "אִלְאַמִיצ",
+  "send": "إلْأَمِيص",
+  "note": "the shirt; plain marked; إلْأَمِيص picked (v3 of the plain line also tried) (CX-03d b50e765d3bf6f2ee, Ben 2026-11-07, PR 275)"
+ },
+ {
+  "ar": "أسألَك",
+  "heTranslit": "אַסְאַלַכּ",
+  "send": "أَسْأَلَكْ",
+  "note": "ask you; plain marked; أَسْأَلَكْ picked over أسْألَك (CX-03d 88f160faf6e6e1d8, Ben 2026-11-07, PR 275)"
+ },
+ {
+  "ar": "وقميص",
+  "heTranslit": "וּאַמִיצ",
+  "send": "وْأَمِيص",
+  "note": "and a shirt; plain marked; وْأَمِيص picked over وأَمِيصْ (CX-03d 33c8cadea41c2180, Ben 2026-11-07, PR 275)"
+ },
+ {
+  "ar": "العربيّ",
+  "heTranslit": "אִלְעַרַבִּי",
+  "send": "إلْعَرَبي",
+  "note": "Arabic; plain stressed on the ب, the course stresses the ع; إلْعَرَبي came closest in v4 and was picked in v3 (that line's question); العَرَبي was picked in another line (CX-03d 308ec5ca2126ec0b, Ben 2026-11-07, PR 275)"
+ },
+ {
+  "ar": "وقّف",
+  "heTranslit": "וַאְאֵף",
+  "send": "وَاإِفْ",
+  "note": "standing (stop); the --qaf form وأّف was heard wrong; وَاإِفْ picked over واءِف (FIXES: per word) (CX-03d 46560b9eb4b74c26, Ben 2026-11-07, PR 275)"
+ },
+ {
+  "ar": "التخت",
+  "heTranslit": "אִתַּחְ'תּ",
+  "send": "التَّخْتْ",
+  "note": "the bed; plain marked; التَّخْتْ picked over إتَّخْتْ (CX-03d cccd4994bc6a676d, Ben 2026-11-07, PR 275)"
+ },
+ {
+  "ar": "وحبّة",
+  "heTranslit": "וּחַבֵּה",
+  "send": "وْحَبِّهْ",
+  "note": "and a (melon); heard w-habbo; وْحَبِّهْ picked in two lines, وحَبِّه failed (CX-03d 76995ad2abbe3463, Ben 2026-11-07, PR 275)"
+ },
+ {
+  "ar": "اطلع",
+  "heTranslit": "אִטְלַע",
+  "send": "اِطْلَع",
+  "note": "go up; plain, اِطْلَعْ and إطْلَع marked; اِطْلَع picked (CX-03d 279083949ef075aa, Ben 2026-11-07, PR 275)"
+ },
+ {
+  "ar": "وإنتِ",
+  "heTranslit": "וּאִנְתִ",
+  "send": "وإنْتي",
+  "note": "and you (f); Gemini heard w-inte; وإنْتي accepted (Gemini clean); وِنْتي flagged (CX-03d 7aecc65f1dc351e1, Ben 2026-11-07, PR 275)"
+ },
+ {
+  "ar": "بيّاع",
+  "heTranslit": "בַּיַּאע",
+  "send": "بَيّاعْ",
+  "note": "seller; Gemini heard bayya'un; بَيّاعْ accepted, بَيَّاع flagged (CX-03d 209741c5df5953fd, Ben 2026-11-07, PR 275)"
+ },
+ {
+  "ar": "بروّح",
+  "heTranslit": "בְּרַוַּח",
+  "send": "بْرَوِّح",
+  "note": "I go home; Gemini heard baruuh; بْرَوِّح accepted, بْرَوَّح flagged (CX-03d e1a7c5d6b4bde631, Ben 2026-11-07, PR 275)"
+ },
+ {
+  "ar": "قدّامك",
+  "heTranslit": "אֻדַּאמַכּ",
+  "send": "أُدّامَكْ",
+  "note": "in front of you; Gemini heard uddamek; أُدّامَكْ accepted (CX-03d ea7d3862bcc9ba7d, Ben 2026-11-07, PR 275)"
+ },
+ {
+  "ar": "المدرسة",
+  "heTranslit": "אִלְמַדְרַסֶה",
+  "send": "المَدْرَسِهْ",
+  "note": "the school; Gemini heard mudarrese with --imala's المدرسِهْ; المَدْرَسِهْ accepted (CX-03d 7ebf48669d876f52, Ben 2026-11-07, PR 275)"
  }
 ]
