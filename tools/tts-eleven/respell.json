@@ -937,5 +937,159 @@
     "send": "دْأايِءْ",
     "heard": true,
     "note": "minutes; --qaf gave دأايأ; Ben picked دْأايِءْ in 1 line (u33, 2026-11-06), other spellings rejected."
+  },
+  {
+    "ar": "مشروع",
+    "heTranslit": "מַשְרוּע",
+    "send": "مَشْرُوعْ",
+    "heard": true,
+    "note": "project; plain read with MSA -un (mashroo3un) (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "جديد",
+    "heTranslit": "ג'דִיד",
+    "send": "جْدِيدْ",
+    "heard": true,
+    "note": "new; plain read with MSA -un (jadiidun) (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "موعد",
+    "heTranslit": "מַוְעֵד",
+    "send": "مَوْعِدْ",
+    "heard": true,
+    "note": "appointment / due time; plain read maw3idu (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "التسليم",
+    "heTranslit": "אִתַּסְלִים",
+    "send": "إتّسْلِيمْ",
+    "heard": true,
+    "note": "the handover; picked as مَوْعِدْ إتّسْلِيمْ (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "بعتّلك",
+    "heTranslit": "בַּעַתְּלַכּ",
+    "send": "بَعَتّْلَكْ",
+    "heard": true,
+    "note": "I sent you (m); plain read -lik (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "وصلك",
+    "heTranslit": "וִצְלַכּ",
+    "send": "وِصْلَكْ",
+    "heard": true,
+    "note": "did it reach you (m); plain read wislik (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "بعتّلِك",
+    "heTranslit": "בַּעַתְּלִכּ",
+    "send": "بَعَتّْلِكْ",
+    "heard": true,
+    "note": "I sent you (f) (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "وصلكِ",
+    "heTranslit": "וִצְלִכּ",
+    "send": "وِصْلِكْ",
+    "heard": true,
+    "note": "did it reach you (f); plain read wasalek (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "رأيكِ",
+    "heTranslit": "רַאְיִכּ",
+    "send": "رَأْيِيك",
+    "heard": true,
+    "note": "your opinion (f); read ra'yak until the long-i spelling (as تيعمل) (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "فريق",
+    "heTranslit": "פַרִיא",
+    "send": "فَرِيءْ",
+    "heard": true,
+    "note": "team; --qaf فريأ read fari'a (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "كلّنا",
+    "heTranslit": "כֻּלְּנַא",
+    "send": "كُلْنا",
+    "heard": true,
+    "note": "all of us; picked with هُونْ (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "أروّح",
+    "heTranslit": "אַרַוֵּח",
+    "send": "أَرَوّْحْ",
+    "heard": true,
+    "note": "go home; plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "اكتبي",
+    "heTranslit": "אֻכְּתְבִּי",
+    "send": "اُكْتْبي",
+    "heard": true,
+    "note": "write (f); plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "خلّص",
+    "heTranslit": "ח'ַלֵּץ",
+    "send": "خَلِّصْ",
+    "heard": true,
+    "note": "finish (m); plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "خلّصي",
+    "heTranslit": "ח'ַלְּצִי",
+    "send": "خَلّْصي",
+    "heard": true,
+    "note": "finish (f); plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "جاهزة",
+    "heTranslit": "ג'ַאהְזֶה",
+    "send": "جاهْزِهْ",
+    "heard": true,
+    "note": "ready (f); --imala جاهزِهْ marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "متأخّرين",
+    "heTranslit": "מִתְאַחְּ'רִין",
+    "send": "مِتْأَخّْرِين",
+    "heard": true,
+    "note": "late (pl.); plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "التقرير",
+    "heTranslit": "אִתַּאְרִיר",
+    "send": "إتّأْرير",
+    "heard": true,
+    "note": "the report; --qaf التأرير marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "بدّو",
+    "heTranslit": "בִּדּוֹ",
+    "send": "بِدّو",
+    "heard": true,
+    "note": "he wants / it needs; plain heard baddo (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "وبدّو",
+    "heTranslit": "וּבִּדּוֹ",
+    "send": "وْبِدّو",
+    "heard": true,
+    "note": "and it needs; plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "بشوفو",
+    "heTranslit": "בְּשׁוּפוֹ",
+    "send": "بْشوفُه",
+    "heard": true,
+    "note": "I see him; plain marked (u31, Ben 2026-11-07; Gemini-screened)"
+  },
+  {
+    "ar": "تصبحي",
+    "heTranslit": "תִצְבְּחִי",
+    "send": "تيصْبَحي",
+    "heard": true,
+    "note": "good night (f); read tuṣbiḥi; long i as in تيصْبَحْ (u31, Ben 2026-11-07; Gemini-screened)"
   }
 ]
