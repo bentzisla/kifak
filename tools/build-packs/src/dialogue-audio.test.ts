@@ -44,7 +44,8 @@ describe("dialogue audio of the real course", () => {
           if (c.ttsText.trim() && !existsSync(resolve(mp3Dir, `${c.key}.mp3`))) missing.push(`${d.where} line ${i} (${g})`);
         });
     expect(missing).toEqual([]);
-  });
+    // every line of every dialogue twice: about 7 s on Ben's PC under a full turbo run, past vitest's 5 s default
+  }, 30_000);
 
   it("a male character is always heard with one voice inside a dialogue", () => {
     const bad: string[] = [];
