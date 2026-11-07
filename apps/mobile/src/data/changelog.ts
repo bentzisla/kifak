@@ -6,6 +6,15 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.10.18',
+    date: '2026-11-07',
+    items: [
+      'מפת הרמות מראה שני דברים: החומר שסיימת, והרמה שהאפליקציה יכולה להוכיח לפי המילים שענית עליהן נכון בלי רמז',
+      'הרמות מסודרות לפי CEFR: A1 בסוף יחידה 16 ו-A2 בסוף יחידה 24. לכן אצל חלק מהלומדים הרמה שמוצגת ירדה, כי קודם היא הקדימה את החומר',
+      'נגיעה ברמה במפה מראה מה אפשר לעשות בה בערבית מדוברת, ומה זה אומר בישראל',
+    ],
+  },
+  {
     version: '1.10.17',
     date: '2026-11-07',
     items: ['באתר אפשר לדבר בתרגילי הדיבור: {לחץ|לחצי} על המיקרופון והדפדפן יבקש רשות. אם המיקרופון חסום, מוסבר איך לאפשר אותו'],

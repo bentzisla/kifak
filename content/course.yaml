@@ -50,7 +50,7 @@ sections:
     dir: r05-letters
 - id: 1
   titleHe: השיחה הראשונה
-  cefr: Pre-A1 → A1
+  cefr: Pre-A1
   units:
   - id: u01
     titleHe: שלום! מה נשמע?
@@ -81,7 +81,7 @@ sections:
     titleHe: 'Checkpoint 1: שיחת היכרות של 60 שניות עם דמות'
 - id: 2
   titleHe: חיים יומיומיים
-  cefr: A1 → A2
+  cefr: A1
   units:
   - id: u09
     titleHe: אוכל ושתייה
@@ -143,7 +143,7 @@ sections:
     titleHe: 'Checkpoint 3: לספר על סוף השבוע ותוכניות לשבוע הבא (90 שניות)'
 - id: 4
   titleHe: שטף חברתי
-  cefr: A2 → B1
+  cefr: A2+
   units:
   - id: u25
     titleHe: ברכות ונימוסים

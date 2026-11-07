@@ -196,8 +196,9 @@ describe('friendLevel', () => {
   it('is Pre-A1 at the start and climbs with completed lessons', () => {
     expect(friendLevel(0, sections)).toMatchObject({ level: 'Pre-A1', nextLevel: 'A1', position: 0 });
     expect(friendLevel(5, sections).level).toBe('Pre-A1');
-    expect(friendLevel(10, sections)).toMatchObject({ level: 'A1' });
-    expect(friendLevel(20, sections).level).toBe('A2');
+    expect(friendLevel(10, sections)).toMatchObject({ level: 'Pre-A1', position: 0.5 }); // ADR 0027: Section 1 is half of A1
+    expect(friendLevel(15, sections)).toMatchObject({ level: 'A1' });
+    expect(friendLevel(35, sections).level).toBe('A2');
   });
 
   it('is the very same estimate the learner sees', () => {

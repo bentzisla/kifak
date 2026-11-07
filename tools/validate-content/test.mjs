@@ -1030,6 +1030,11 @@ const lvLemma = levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', items: 
 check('lemma: true lets a dictionary form stand for the forms its items teach', lvErrors(lvLemma).length === 0, JSON.stringify(lvErrors(lvLemma)));
 check('lemma on a planned word is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01', lemma: true }]), /lemma is for a taught word/));
 check('a level whose section exists with no words is an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }], 'u17'), /units of A2's section \(u17-u24\) exist but no A2 words/));
+const lvVerifiable = (verifiable) => mutated((edit, tmp) => {
+  fs.mkdirSync(path.join(tmp, 'reference'));
+  writeY(tmp, 'reference/level-vocab.yaml', { levels: LEVELS, verifiable, words: [{ level: 'A1', ar: 'السلام', he: 'שלום', items: ['w.salam'] }] });
+});
+check('verifiable lists levels of the file (ADR 0027)', lvErrors(lvVerifiable(['A1', 'A2'])).length === 0 && hasErr(lvVerifiable(['B7']), /verifiable: "B7" is not one of/) && hasErr(lvVerifiable('A1'), /verifiable must be a list/));
 
 console.log('audit 2026-10-25: MSA in checkpoint tiles and select options; new items never graded (CX-05)');
 const cpTileMsa = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => {
