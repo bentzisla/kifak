@@ -263,7 +263,16 @@ export async function runUpdate(ctx: UpdateContext, options: UpdateOptions = {})
     // Compared with what the manifest file says, not with the usable part of it: dangling entries get rewritten.
     const diff = diffSlots(plan.next, storedSlots);
     const missingUnits = plan.missingUnits.length > 0 ? plan.missingUnits : undefined;
-    if (plan.fetch.length === 0 && !diff.changed) return summary({ status: 'up-to-date', contentVersion, missingUnits, serverUnits });
+    // The manifest on disk also says which app its packs were built for (`loadLocal` ignores them when that is older than
+    // the app). An app update that changed no pack fetches nothing, so without this the old stamp stayed and every
+    // downloaded unit stayed hidden (Ben, 2026-11-07: U09 on read "בקרוב" after 1.10.21): rewrite it whenever it differs.
+    const restamp =
+      stored !== null &&
+      (stored.minAppVersion !== remote.minAppVersion ||
+        stored.schemaVersion !== remote.schemaVersion ||
+        stored.packVersion !== remote.packVersion ||
+        stored.contentVersion !== remote.contentVersion);
+    if (plan.fetch.length === 0 && !diff.changed && !restamp) return summary({ status: 'up-to-date', contentVersion, missingUnits, serverUnits });
 
     const downloaded: string[] = [];
     let downloadedBytes = 0;
