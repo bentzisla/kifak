@@ -11,7 +11,7 @@ import { CAN_DO, formatMonths, formatPaceMinutes, IN_ISRAEL, iso, MEANING } from
 import { useLevel, type LearnerLevel } from './useLevel';
 
 /**
- * The learner's level map (`/level`, "הרמה שלי", ADR 0027): one CEFR scale with two markers, one inside the other: the
+ * The learner's level map (`/level`, "הרמה שלי", ADR 0027): one CEFR scale with two flagged markers: the
  * material the learner finished (`levelEstimate`, ADR 0027 §1) and what the app can vouch for (`provenLevel`, §2). Then
  * the ladder of levels (a tap shows what a level means), what the selected level means (CEFR can-do and what it means in
  * Israel, §3), the words a level still misses, the time at the learner's pace (§4) and what the two markers count.
@@ -101,40 +101,56 @@ function Summary({ est, learned, provenLevel }: { est: LearnerLevel; learned: nu
 }
 
 /**
- * The double scale: one track over Pre-A1..B2 with the material as a wide light band and the proven level as a narrow
- * solid band inside it, each with its own dot. Positions are scale coordinates (0..4).
+ * The double scale: one track over Pre-A1..B2, filled light up to the material and solid green up to the proven level,
+ * with a flag for each: "למדת" above the track, "שולט" below it, each naming its level. Positions are scale coordinates
+ * (0..4).
  */
 function DualScale({ material, proven }: { material: number; proven: number }) {
   const gender = useAppStore((s) => s.prefs.addressGender);
   const { theme } = useTheme();
   const c = theme.colors;
   const top = SCALE_LEVELS.length - 1;
+  const at = (p: number) => SCALE_LEVELS[Math.floor(p)]!;
   // Rows of flex shares, not absolute offsets, so the scale runs from the start side in RTL as the labels below do.
-  const share = (p: number, child: ReactNode, align: 'center' | 'stretch' = 'center') => (
-    <View style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, flexDirection: 'row', alignItems: align }}>
+  const share = (p: number, child: ReactNode) => (
+    <View style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, flexDirection: 'row' }}>
       {child}
       <View style={{ flex: Math.max(0, 1 - p / top) }} />
     </View>
   );
-  const band = (p: number, height: number, style: object) => share(p, <View style={[{ flex: p / top, height, borderRadius: height / 2 }, style]} />);
-  const dot = (p: number, color: string, size: number) =>
-    share(
-      p,
-      <>
+  const fill = (p: number, color: string, opacity = 1) => share(p, <View style={{ flex: p / top, borderRadius: 5, backgroundColor: color, opacity }} />);
+  /** A flag on the track at `p`: a pill with a pointer toward the track, kept inside the scale near its ends. */
+  const flag = (p: number, color: string, ink: string, label: string, below: boolean, testID: string) => {
+    const align = p < 0.5 ? 'flex-start' : p > top - 0.5 ? 'flex-end' : 'center';
+    const pointer = <View style={{ width: 8, height: 8, backgroundColor: color, transform: [{ rotate: '45deg' }], marginVertical: -4 }} />;
+    return (
+      <View style={{ flexDirection: 'row', height: 30 }}>
         <View style={{ flex: p / top }} />
-        <View style={{ width: size, height: size, marginHorizontal: -size / 2, borderRadius: size / 2, backgroundColor: c.surface, borderWidth: size > 12 ? 4 : 3, borderColor: color }} />
-      </>,
-    );
-  return (
-    <View accessible accessibilityLabel={`סולם הרמות: למדת עד ${SCALE_LEVELS[Math.floor(material)]}, ${heG('{שולט|שולטת}', gender)} ב-${SCALE_LEVELS[Math.floor(proven)]}`} style={{ gap: theme.space.s2 }} testID="level-dual-scale">
-      <View style={{ paddingHorizontal: '10%' }}>
-        <View style={{ height: 24 }}>
-          {band(top, 16, { backgroundColor: c.bgSunken, borderWidth: 1, borderColor: c.border })}
-          {material > 0 ? band(material, 16, { backgroundColor: c.primarySoft, borderWidth: 1, borderColor: c.primary }) : null}
-          {proven > 0 ? band(proven, 6, { backgroundColor: c.success }) : null}
-          {dot(material, c.primary, 20)}
-          {dot(proven, c.success, 12)}
+        <View style={{ width: 0, alignItems: align, justifyContent: below ? 'flex-start' : 'flex-end' }}>
+          <View style={{ alignItems: align === 'center' ? 'center' : align, flexDirection: 'column' }}>
+            {below ? pointer : null}
+            <View testID={testID} style={{ backgroundColor: color, borderRadius: 11, paddingHorizontal: 9, paddingVertical: 3, marginHorizontal: align === 'center' ? 0 : -6 }}>
+              <Text style={{ fontFamily: fonts.fontUi[800], fontSize: 12, lineHeight: 16, color: ink }} numberOfLines={1}>
+                {label}
+              </Text>
+            </View>
+            {below ? null : pointer}
+          </View>
         </View>
+        <View style={{ flex: Math.max(0, 1 - p / top) }} />
+      </View>
+    );
+  };
+  const inControl = heG('{שולט|שולטת}', gender);
+  return (
+    <View accessible accessibilityLabel={`סולם הרמות: למדת עד ${at(material)}, ${inControl} ב-${at(proven)}`} style={{ gap: theme.space.s1 }} testID="level-dual-scale">
+      <View style={{ paddingHorizontal: '10%', gap: 4 }}>
+        {flag(material, c.primaryFill, c.onPrimaryFill, `למדת · ${iso(at(material))}`, false, 'level-flag-learned')}
+        <View style={{ height: 10, borderRadius: 5, backgroundColor: c.bgSunken, overflow: 'hidden' }}>
+          {material > 0 ? fill(material, c.primaryFill, 0.35) : null}
+          {proven > 0 ? fill(proven, c.successFill) : null}
+        </View>
+        {flag(proven, c.successFill, c.onSuccessFill, `${inControl} · ${iso(at(proven))}`, true, 'level-flag-control')}
       </View>
       <View style={{ flexDirection: 'row' }}>
         {SCALE_LEVELS.map((lv) => (
@@ -145,22 +161,6 @@ function DualScale({ material, proven }: { material: number; proven: number }) {
           </View>
         ))}
       </View>
-      <View style={{ flexDirection: 'row', gap: theme.space.s4, justifyContent: 'center' }}>
-        <Legend color={c.primary} label="למדת" />
-        <Legend color={c.success} label={heG('{שולט|שולטת}', gender)} />
-      </View>
-    </View>
-  );
-}
-
-function Legend({ color, label }: { color: string; label: string }) {
-  const { theme } = useTheme();
-  return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2 }}>
-      <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
-      <AppText variant="heCaption" color="textSecondary">
-        {label}
-      </AppText>
     </View>
   );
 }
