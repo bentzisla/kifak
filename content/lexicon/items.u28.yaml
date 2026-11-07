@@ -564,3 +564,48 @@ items:
   tags:
   - u28
   reviewStatus: draft
+# ADR 0023 catch-up (u28.l8): على فكرة, بالزبط, رائع.
+- id: c.3ala_fikra
+  kind: chunk
+  importance: 2
+  text:
+    ar: على فكرة
+    heTranslit: עַלַא פִכְּרַה
+  he:
+  - דרך אגב
+  pos: phrase
+  audio: []
+  introducedIn: u28.l8
+  tags:
+  - u28
+  reviewStatus: draft
+# TODO(native): بالزبط (bizzabṭ) "exactly", beside مزبوط (u28.l7).
+- id: c.bizzabt
+  kind: chunk
+  importance: 2
+  text:
+    ar: بالزبط
+    heTranslit: בִּזַּבְּט
+  he:
+  - בדיוק
+  pos: phrase
+  audio: []
+  introducedIn: u28.l8
+  tags:
+  - u28
+  reviewStatus: draft
+# TODO(native): رائع / رائعة (rāʔiʕ) in everyday speech, or does it sound written? (حلو كتير / ممتاز beside it)
+- id: w.raa2e3
+  kind: word
+  importance: 3
+  text:
+    ar: رائع / رائعة
+    heTranslit: רַאאִע / רַאאְעַה
+  he:
+  - מדהים / מדהימה
+  pos: adj
+  audio: []
+  introducedIn: u28.l8
+  tags:
+  - u28
+  reviewStatus: draft

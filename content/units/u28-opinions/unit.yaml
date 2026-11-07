@@ -38,6 +38,9 @@ frames:
 - f.btfakker_innu_X
 - f.shaklo_X
 newItems:
+- c.3ala_fikra
+- c.bizzabt
+- w.raa2e3
 - c.shu_ra2yak
 - c.bra2yi
 - w.fikra
@@ -99,3 +102,4 @@ lessons:
 - l5
 - l6
 - l7
+- l8

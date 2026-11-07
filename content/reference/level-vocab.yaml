@@ -646,9 +646,9 @@ words:
   - { level: A2, ar: ترجم, he: תרגם, items: [c.tarjimli], lemma: true }
   - { level: A2, ar: شو معنى, he: מה הפירוש של, items: [f.shu_ma3na_X] }
   - { level: A2, ar: تمرين, he: תרגיל, items: [w.tamreen] }
-  - { level: A2, ar: على فكرة, he: דרך אגב, catchUp: u28 }
-  - { level: A2, ar: رائع, he: מדהים, catchUp: u28 }
-  - { level: A2, ar: بالزبط, he: בדיוק, catchUp: u28 }
+  - { level: A2, ar: على فكرة, he: דרך אגב, items: [c.3ala_fikra] }
+  - { level: A2, ar: رائع, he: מדהים, items: [w.raa2e3] }
+  - { level: A2, ar: بالزبط, he: בדיוק, items: [c.bizzabt] }
   - { level: A2, ar: راس السنة, he: ראש השנה, catchUp: u27 }
   - { level: A2, ar: يوم الغفران, he: יום כיפור, catchUp: u27 }
   - { level: A2, ar: عيد العرش, he: סוכות, catchUp: u27 }
