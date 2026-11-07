@@ -44,6 +44,10 @@ frames:
 - f.ahla_min_X
 - f.zayy_X
 newItems:
+- w.malyaan
+- w.waati
+- w.shakhs
+- w.ashkhaas
 - w.3aadi
 - w.taweel
 - w.qaseer
@@ -144,3 +148,4 @@ lessons:
 - l9
 - l10
 - l11
+- l12

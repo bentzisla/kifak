@@ -1211,3 +1211,63 @@ items:
   tags:
   - u21
   reviewStatus: draft
+# ADR 0023 catch-up (u21.l12): مليان, واطي, شخص, أشخاص.
+- id: w.malyaan
+  kind: word
+  importance: 2
+  text:
+    ar: مليان / مليانة
+    heTranslit: מַלְיַאן / מַלְיַאנֶה
+  he:
+  - מלא / מלאה
+  pos: adj
+  audio: []
+  introducedIn: u21.l12
+  tags:
+  - u21
+  reviewStatus: draft
+# TODO(native): واطي / واطية "low": וַאטִי / וַאטְיֶה as written?
+- id: w.waati
+  kind: word
+  importance: 3
+  text:
+    ar: واطي / واطية
+    heTranslit: וַאטִי / וַאטְיֶה
+  he:
+  - נמוך / נמוכה
+  pos: adj
+  audio: []
+  introducedIn: u21.l12
+  tags:
+  - u21
+  reviewStatus: draft
+- id: w.shakhs
+  kind: word
+  importance: 3
+  text:
+    ar: شخص
+    heTranslit: שַח'ְץ
+  he:
+  - אדם
+  - איש
+  pos: noun
+  audio: []
+  introducedIn: u21.l12
+  tags:
+  - u21
+  reviewStatus: draft
+# TODO(native): أشخاص after a number (تلت أشخاص), beside ناس for "people" in general: right split?
+- id: w.ashkhaas
+  kind: word
+  importance: 3
+  text:
+    ar: أشخاص
+    heTranslit: אַשְח'ַאץ
+  he:
+  - אנשים (אחרי מספר)
+  pos: noun
+  audio: []
+  introducedIn: u21.l12
+  tags:
+  - u21
+  reviewStatus: draft
