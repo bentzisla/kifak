@@ -1228,13 +1228,13 @@
  {
   "ar": "أصلي",
   "heTranslit": "אַצְלִי",
-  "send": "أَصْلِي",
-  "note": "my origin. Plain spelling is read as usalli (I pray), Ben and Gemini on every u02 catch-up line (2026-11-08). Spelling not heard yet."
+  "send": "أصْلِي",
+  "note": "my origin. Plain spelling is read as usalli (I pray), Ben and Gemini on every u02 catch-up line (2026-11-08). Round 1 (v4, أَصْلِي): Ben kept 2 of 11 lines (b38bb1164869bf06, ab225ba277b8aeb0). Round 2 on the 9 he rejected, his picks (2026-11-08): أصْلِي (sukun only) won 6, 4 on v4 (f210cd137fffff1a, 577ecf4bb9e62db1, 85ff43f26d401306, 08d276300e3c077a) and 2 on v3 (ebf046770e3fd430, dff7aa98e195cca1); أَصْلِي on v3 won 3 (dfcc7fbc55fddf59, 3de00a4462b300be, 3bc3857f784ad9fc); اَصْلي and أَصْلي on v4 never won."
  },
  {
   "ar": "أصلك",
   "heTranslit": "אַצְלַכּ",
   "send": "أَصْلَك",
-  "note": "your (m) origin; same misreading as أصلي (u02 catch-up, 2026-11-08). Spelling not heard yet."
+  "note": "your (m) origin; same misreading as أصلي (u02 catch-up, 2026-11-08). In its question Ben picked أَصْلَك on v3 (c42b2abc54dc58d2); the v4 takes lost. The line carried a fatha (أصلَك), so this row did not match it: the text was written in."
  }
 ]
