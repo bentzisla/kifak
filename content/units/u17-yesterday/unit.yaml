@@ -38,9 +38,6 @@ frames:
 - f.ana_X_mbareh
 - f.eljum3a_illi_fatat_X
 newItems:
-- c.wsilt
-- c.a3adt
-- c.ittasalt
 - c.shu_3milt_mbareh
 - c.3milt
 - c.akalt
@@ -71,8 +68,6 @@ newItems:
 - c.shribt
 - c.smi3t
 - c.3milna
-- c.inbasatt
-- c.tmashsheet
 grammarTip:
   titleHe: 'פועל בעבר: בלי ב-, ו"כתבתי" בלי י'
   bodyHe: |-
@@ -106,5 +101,3 @@ lessons:
 - l5
 
 - l6
-- l7
-- l8

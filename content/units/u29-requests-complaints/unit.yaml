@@ -38,7 +38,6 @@ frames:
 - f.mumkin_tsalleh_X
 - f.emta_rah_X
 newItems:
-- c.mish_mushkile
 - c.mumkin_tsa3edni
 - c.shu_fi
 - w.musaa3ade
@@ -66,9 +65,6 @@ newItems:
 - c.rah_yiji
 - w.taslee7
 - w.maqtoo3
-- w.iza
-- c.biddi_aghayyir
-- c.mish_muhimm
 grammarTip:
   titleHe: מבקשים בנימוס
   bodyHe: |-
@@ -102,4 +98,3 @@ lessons:
 - l4
 - l5
 - l6
-- l7

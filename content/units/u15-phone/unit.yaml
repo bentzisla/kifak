@@ -72,8 +72,6 @@ newItems:
 - g.arabizi
 - c.shoof
 - c.mish_hallaq
-- w.faadi
-- w.3an
 grammarTip:
   titleHe: בטלפון לומדים ביטויים שלמים
   bodyHe: |-
@@ -139,4 +137,3 @@ lessons:
 - l5
 
 - l6
-- l7

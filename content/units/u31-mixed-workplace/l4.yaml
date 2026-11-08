@@ -4,12 +4,12 @@ titleHe: "מועד ההגשה"
 newItems:
 - g.bidd_need
 - c.maw3ed_eltasleem
+- w.la7add
 - f.laazem_nsallim_X
 - c.mit2akhkhreen
 - f.mumkin_n2ajjil_X
 - c.3al_waat
 reviewItems:
-- w.la7add
 - w.biddo
 - w.biddha
 - f.biddi_X
@@ -42,6 +42,8 @@ exercises:
   explainHe: "{ar:تقرير} הוא זכר, ולכן אומרים {ar:بدّو}. על עמוד ({ar:صفحة}) אומרים {ar:بدّها}."
 - kind: intro_card
   item: c.maw3ed_eltasleem
+- kind: intro_card
+  item: w.la7add
 - kind: intro_card
   item: f.laazem_nsallim_X
 - kind: tip_card
