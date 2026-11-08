@@ -1132,5 +1132,167 @@
   "take": "t0",
   "ar": "باكل حمّص كلّ يوم",
   "sent": "باكل حمّص كُلّ يوم"
+ },
+ {
+  "key": "b77c78e740d75c15",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بقول",
+  "sent": "بَأُولْ"
+ },
+ {
+  "key": "4450573f9cd5c72f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيانو",
+  "sent": "بيانو"
+ },
+ {
+  "key": "ea7ebba4c66f1ff7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "متقاعد",
+  "sent": "مِتْأاعِدْ"
+ },
+ {
+  "key": "f38990e2eca7e2e5",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "متقاعدة",
+  "sent": "مِتْأاعْدِهْ"
+ },
+ {
+  "key": "fb0e50076d6dab74",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لغتي الأم",
+  "sent": "لغتي الأم"
+ },
+ {
+  "key": "4c860ffbe62d2e14",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دراسة",
+  "sent": "دراسِهْ"
+ },
+ {
+  "key": "43d6429712d5e1ca",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "ضغط",
+  "sent": "ضَغِط"
+ },
+ {
+  "key": "bb10d50175a670b5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "جدّي متقاعد.",
+  "sent": "جدّي مِتْأاعِدْ."
+ },
+ {
+  "key": "0cfa1083ec57a2e0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي ضغط كتير بالشغل",
+  "sent": "عندي ضغط كتير بالشغل"
+ },
+ {
+  "key": "6f69360719a0972d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لغتي الأم عبراني",
+  "sent": "لغتي الأم عبراني"
+ },
+ {
+  "key": "f05dd1108be09a19",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لغتي الأم عبراني.",
+  "sent": "لغتي الأم عبراني."
+ },
+ {
+  "key": "36198f56007d4dee",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بالعربي بقول شكرا.",
+  "sent": "بالعربي بَأُولْ شكرا."
+ },
+ {
+  "key": "648cde2a98e9a40a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي ضغط كتير بالشغل.",
+  "sent": "عندي ضغط كتير بالشغل."
+ },
+ {
+  "key": "d2b7c5fc2e9f2ee2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بحبّ هاد المسلسل.",
+  "sent": "بحبّ هاد المسلسل."
+ },
+ {
+  "key": "ffd6151b2041717c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أنا متقاعد. بتعلّم بيانو.",
+  "sent": "أنا مِتْأاعِدْ. بتعلّم بيانو."
+ },
+ {
+  "key": "878e6be80755cc84",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أنا متقاعدة. بتعلّم بيانو.",
+  "sent": "أنا مِتْأاعْدِهْ. بتعلّم بيانو."
+ },
+ {
+  "key": "87218880e8b73cea",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلو كتير!",
+  "sent": "حلو كتير!"
+ },
+ {
+  "key": "2a67f66cd7c9a63b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بحبّ الموسيقى كتير.",
+  "sent": "بحبّ الموسيأى كتير."
  }
 ]

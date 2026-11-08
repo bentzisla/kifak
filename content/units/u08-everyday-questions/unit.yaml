@@ -16,6 +16,12 @@ frames:
 - f.shu_X
 - f.leesh_X
 newItems:
+- w.faahem
+- c.mafhoom
+- w.waadeh
+- f.shu_ma3na_X
+- c.tarjimli
+- w.tamreen
 - w.shu
 - f.shu_X
 - c.shu_hada
@@ -76,6 +82,7 @@ lessons:
 - l5
 - l6
 - l7
+- l8
 checkpoint:
   promptHe: 'פגשת את סמירה בבית קפה. {ברך|ברכי} אותה ו{שאל|שאלי} מה נשמע, {ספר|ספרי} מאיפה {אתה|את}, ו{שאל|שאלי} אותה שאלה אחת מכל מילת שאלה: מה, מי, איך, מתי, למה.'
   turns:

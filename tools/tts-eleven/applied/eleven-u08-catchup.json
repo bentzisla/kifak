@@ -367,5 +367,194 @@
   "take": "t0",
   "ar": "بدّي أسألِك",
   "sent": "بدّي أَسْأَلِك"
+ },
+ {
+  "key": "b8a9c1ee6f71689a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مفهوم",
+  "sent": "مفهوم"
+ },
+ {
+  "key": "0f8de68cf90ced96",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "واضح",
+  "sent": "واضح"
+ },
+ {
+  "key": "c41544fd7f032225",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو معنى ؟",
+  "sent": "شو معنى ؟"
+ },
+ {
+  "key": "24ee527dd32b4787",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ترجملي",
+  "sent": "ترجملي"
+ },
+ {
+  "key": "dc2bc57b69c31cdf",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ترجميلي",
+  "sent": "ترجميلي"
+ },
+ {
+  "key": "27db9f4c39706177",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمرين",
+  "sent": "تمرين"
+ },
+ {
+  "key": "de4536d063d254b9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا فاهم",
+  "sent": "أنا فاهم"
+ },
+ {
+  "key": "7c452460b94a20ae",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش فاهمة",
+  "sent": "مش فاهمِهْ"
+ },
+ {
+  "key": "0f5c8475a8c224ae",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو معنى هاي الكلمة؟",
+  "sent": "شو معنى هاي الكلمِهْ؟"
+ },
+ {
+  "key": "81f0bb199e65bc95",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا فاهم.",
+  "sent": "أنا فاهم."
+ },
+ {
+  "key": "b4fd6fec4f98b8c1",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "أنا فاهمة.",
+  "sent": "أنا فاهْمِه."
+ },
+ {
+  "key": "c422dcf452a1812a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما فهمت، مش واضح.",
+  "sent": "ما فهمت، مش واضح."
+ },
+ {
+  "key": "ead6a468067657f0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ترجملي لو سمحت.",
+  "sent": "ترجملي لو سمحت."
+ },
+ {
+  "key": "9e604d18fa54ba3a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ترجميلي لو سمحتِ.",
+  "sent": "ترجميلي لو سمحتِ."
+ },
+ {
+  "key": "d604eb175941d305",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "واضح، شكرا!",
+  "sent": "واضح، شكرا!"
+ },
+ {
+  "key": "cb1d833a8c7da8da",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فاهم؟",
+  "sent": "فاهم؟"
+ },
+ {
+  "key": "3f89028018540afd",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فاهمة؟",
+  "sent": "فاهمِهْ؟"
+ },
+ {
+  "key": "95ccf3ade65e70e3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، مش فاهم. اشرحيلي كمان مرّة.",
+  "sent": "لأ، مش فاهم. اشرحيلي كمان مرّة."
+ },
+ {
+  "key": "cb0718ea48d1414d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، مش فاهمة. اشرحيلي كمان مرّة.",
+  "sent": "لأ، مش فاهمِهْ. اشرحيلي كمان مرّة."
+ },
+ {
+  "key": "70db0f74da357e54",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هلّق واضح؟",
+  "sent": "هلّأ واضح؟"
+ },
+ {
+  "key": "367d5eb838a3d4ff",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، واضح. شكرا!",
+  "sent": "آه، واضح. شكرا!"
  }
 ]

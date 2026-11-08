@@ -6,8 +6,8 @@ newItems:
 - c.shu_3am_bta3mal
 - c.bahadder
 - f.batfarraj_3ala_X
-- w.musalsal
 reviewItems:
+- w.musalsal
 - c.am
 - c.bashrab
 - w.ahwe
@@ -74,8 +74,6 @@ exercises:
   - رحت
 - kind: intro_card
   item: f.batfarraj_3ala_X
-- kind: intro_card
-  item: w.musalsal
 - kind: listen_select
   prompt:
     ar: عم بتفرّج على مسلسل.

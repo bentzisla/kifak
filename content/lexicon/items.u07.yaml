@@ -764,3 +764,21 @@ items:
     tags:
       - u07
     reviewStatus: draft
+  # TODO(native): ADR 0023 catch-up (u07.l9). صاحبتي (צַאחְבְּתִי) for "my (female) friend": the everyday form, and does it also mean "my girlfriend"?
+  - id: w.sahbti
+    kind: word
+    importance: 2
+    text:
+      ar: صاحبتي
+      heTranslit: צַאחְבְּתִי
+    he:
+      - החברה שלי
+    pos: noun
+    msaContrast:
+      ar: صديقتي
+      note: "{ar:صديقتي} נשמע רשמי; בדיבור: {ar:صاحبتي}"
+    audio: []
+    introducedIn: u07.l9
+    tags:
+      - u07
+    reviewStatus: draft

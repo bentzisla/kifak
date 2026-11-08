@@ -536,3 +536,97 @@ items:
   tags:
     - u08
   reviewStatus: draft
+# TODO(native): ADR 0023 catch-up (u08.l8). فاهم / فاهمة "I understand (now)", and مش فاهم for "I don't understand": the default beside ما فهمت?
+- id: w.faahem
+  kind: word
+  importance: 2
+  text:
+    ar: فاهم / فاهمة
+    heTranslit: פַאהֵם / פַאהְמֶה
+  he:
+  - מבין / מבינה (עכשיו)
+  pos: adj
+  audio: []
+  introducedIn: u08.l8
+  tags:
+  - u08
+  reviewStatus: draft
+- id: c.mafhoom
+  kind: chunk
+  importance: 3
+  text:
+    ar: مفهوم
+    heTranslit: מַפְהוּם
+  he:
+    - מובן
+  pos: phrase
+  audio: []
+  introducedIn: u08.l8
+  tags:
+    - u08
+  reviewStatus: draft
+- id: w.waadeh
+  kind: word
+  importance: 3
+  text:
+    ar: واضح
+    heTranslit: וַאצֶ'ח
+  he:
+    - ברור
+  pos: adj
+  audio: []
+  introducedIn: u08.l8
+  tags:
+    - u08
+  reviewStatus: draft
+# TODO(native): شو معنى ___؟ beside شو يعني ___؟ (u08.l4): both everyday?
+- id: f.shu_ma3na_X
+  kind: frame
+  importance: 3
+  text:
+    ar: شو معنى ___؟
+    heTranslit: שוּ מַעְנַא ___?
+  he:
+    - מה הפירוש של ___?
+  pos: phrase
+  audio: []
+  introducedIn: u08.l8
+  tags:
+    - u08
+  reviewStatus: draft
+# TODO(native): ترجملي / ترجميلي (תַרְגִ'מְלִי) "translate for me": stress and the ج.
+- id: c.tarjimli
+  kind: chunk
+  importance: 3
+  text:
+    ar: ترجملي / ترجميلي
+    heTranslit: תַרְגִ'מְלִי / תַרְגִ'מִילִי
+    byGender:
+      m:
+        ar: ترجملي
+        heTranslit: תַרְגִ'מְלִי
+      f:
+        ar: ترجميلي
+        heTranslit: תַרְגִ'מִילִי
+  he:
+    - "{תתרגם|תתרגמי} לי"
+  pos: phrase
+  audio: []
+  introducedIn: u08.l8
+  tags:
+    - u08
+  reviewStatus: draft
+- id: w.tamreen
+  kind: word
+  importance: 3
+  text:
+    ar: تمرين
+    heTranslit: תַמְרִין
+  he:
+    - תרגיל
+  pos: noun
+  audio: []
+  introducedIn: u08.l8
+  tags:
+    - u08
+  reviewStatus: draft

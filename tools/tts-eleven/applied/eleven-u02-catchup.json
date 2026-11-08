@@ -232,5 +232,140 @@
   "take": "t0",
   "ar": "ساكنة بحيفا",
   "sent": "ساكْنِهْ بحيفا"
+ },
+ {
+  "key": "a0c15faf3296a956",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أصل",
+  "sent": "أصل"
+ },
+ {
+  "key": "ebf046770e3fd430",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "أصلي من",
+  "sent": "أصْلِي من"
+ },
+ {
+  "key": "26ea31e83db5802c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "من وين أصلَك؟",
+  "sent": "من وين أصلَك؟"
+ },
+ {
+  "key": "b38bb1164869bf06",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أنا من حيفا، وأصلي من عكّا.",
+  "sent": "أنا من حيفا، وأَصْلِي من عكّا."
+ },
+ {
+  "key": "dff7aa98e195cca1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "أصلي من الناصرة",
+  "sent": "أصْلِي من الناصرة"
+ },
+ {
+  "key": "ab225ba277b8aeb0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أنا من يافا. أصلي من القدس.",
+  "sent": "أنا من يافا. أَصْلِي من الأُدْس."
+ },
+ {
+  "key": "dfcc7fbc55fddf59",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t3",
+  "ar": "أصلي من حيفا",
+  "sent": "أَصْلِي من حيفا"
+ },
+ {
+  "key": "3de00a4462b300be",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t3",
+  "ar": "أصلي من عكّا",
+  "sent": "أَصْلِي من عكّا"
+ },
+ {
+  "key": "f210cd137fffff1a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t5",
+  "ar": "أصلي من القدس",
+  "sent": "أصْلِي من الأُدْس"
+ },
+ {
+  "key": "577ecf4bb9e62db1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t5",
+  "ar": "أصلي من يافا",
+  "sent": "أصْلِي من يافا"
+ },
+ {
+  "key": "85ff43f26d401306",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t5",
+  "ar": "أصلي من تل أبيب",
+  "sent": "أصْلِي من تل أبيب"
+ },
+ {
+  "key": "3bc3857f784ad9fc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t3",
+  "ar": "أنا من تل أبيب، وأصلي من يافا.",
+  "sent": "أنا من تل أبيب، وأَصْلِي من يافا."
+ },
+ {
+  "key": "c42b2abc54dc58d2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t5",
+  "ar": "أنا من حيفا. ومن وين أصلَك؟",
+  "sent": "أنا من حيفا. ومن وين أَصْلَك؟"
+ },
+ {
+  "key": "08d276300e3c077a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t5",
+  "ar": "أنا من الناصرة، وأصلي من عكّا.",
+  "sent": "أنا من الناصرة، وأصْلِي من عكّا."
+ },
+ {
+  "key": "4c28a6caecfd12b2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تشرّفنا!",
+  "sent": "تشرّفنا!"
  }
 ]

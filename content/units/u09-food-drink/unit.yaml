@@ -41,6 +41,12 @@ frames:
 - f.biddi_ashrab_X
 - f.bahibb_X
 newItems:
+- w.baared
+- w.shorba
+- w.3asal
+- w.nbeed
+- w.wajbe
+- w.akle
 - w.jawaan
 - w.atshaan
 - w.khubz
@@ -124,3 +130,4 @@ lessons:
 - l6
 - l7
 - l8
+- l10

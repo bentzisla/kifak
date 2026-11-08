@@ -1,0 +1,175 @@
+# Catch-up lesson (ADR 0023): understanding and asking for meaning. فاهم, مفهوم, واضح, شو معنى, ترجملي, تمرين. Uses only u01-u08.
+# TODO(native): مش فاهم / مش فاهمة beside ما فهمت: both everyday for "I don't understand"?
+# TODO(native): شو معنى هاي الكلمة؟ and هلّق واضح؟: natural?
+id: u08.l8
+type: intro
+titleHe: "הבנתי, לא הבנתי"
+newItems:
+- w.faahem
+- c.mafhoom
+- w.waadeh
+- f.shu_ma3na_X
+- c.tarjimli
+- w.tamreen
+reviewItems:
+- c.ma_fhimt
+- c.shu_yaani
+- c.ishrahli
+- c.kaman_marra
+- w.kilme
+- w.jumle
+- c.law_samaht
+- w.shukran
+- w.aah
+- w.laa
+- w.ana
+- w.hay
+- w.hallaq
+exercises:
+- kind: intro_card
+  item: w.faahem
+- kind: intro_card
+  item: c.mafhoom
+- kind: tip_card
+  titleHe: "{מבין|מבינה}, לא {מבין|מבינה}"
+  bodyHe: "{ar:فاهم} (לאישה {ar:فاهمة}) = {מבין|מבינה} עכשיו. {ar:مش فاهم} = לא {מבין|מבינה}. {ar:ما فهمت} = לא הבנתי. {ar:مفهوم} = מובן, ו{ar:واضح} = ברור."
+  examples:
+  - ar: أنا فاهم
+    heTranslit: אַנַא פַאהֵם
+  - ar: مش فاهمة
+    heTranslit: מִש פַאהְמֶה
+- kind: listen_select
+  prompt: w.faahem
+  options:
+  - "{מבין|מבינה}"
+  - ברור
+  - לא הבנתי
+  - תרגיל
+  answer: 0
+- kind: intro_card
+  item: w.waadeh
+- kind: intro_card
+  item: f.shu_ma3na_X
+- kind: tile_build
+  promptHe: מה הפירוש של המילה הזאת?
+  answer:
+    ar: شو معنى هاي الكلمة؟
+    heTranslit: שוּ מַעְנַא הַאי אִלְכִּלְמֶה?
+  distractors:
+  - هاد
+  - جملة
+  - واضح
+- kind: intro_card
+  item: c.tarjimli
+- kind: intro_card
+  item: w.tamreen
+- kind: listen_select
+  prompt: w.waadeh
+  options:
+  - מובן
+  - ברור
+  - תרגיל
+  - שוב
+  answer: 1
+- kind: say_he_to_ar
+  promptHe: "אני {מבין|מבינה}."
+  target:
+    ar: أنا فاهم / أنا فاهمة
+    heTranslit: אַנַא פַאהֵם / אַנַא פַאהְמֶה
+    byGender:
+      m:
+        ar: أنا فاهم.
+        heTranslit: אַנַא פַאהֵם.
+      f:
+        ar: أنا فاهمة.
+        heTranslit: אַנַא פַאהְמֶה.
+- kind: fill_gap
+  meaningHe: לא הבנתי, לא ברור.
+  sentence:
+    ar: ما فهمت، مش واضح.
+    heTranslit: מַא פְהִמְת, מִש וַאצֶ'ח.
+  gapIndex: 3
+  options:
+  - واضح
+  - تمرين
+  - مفهوم
+  answer: 0
+  explainHe: "{ar:مش واضح} = לא ברור."
+- kind: type_ar
+  promptHe: "{כתוב|כתבי}: מובן"
+  answers:
+  - مفهوم
+  answersTranslit:
+  - מַפְהוּם
+  - מפהום
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: واضح
+      heTranslit: וַאצֶ'ח
+    he: ברור
+  - ar:
+      ar: مفهوم
+      heTranslit: מַפְהוּם
+    he: מובן
+  - ar:
+      ar: تمرين
+      heTranslit: תַמְרִין
+    he: תרגיל
+  - ar:
+      ar: كلمة
+      heTranslit: כִּלְמֶה
+    he: מילה
+- kind: say_he_to_ar
+  promptHe: "{תתרגם|תתרגמי} לי, בבקשה."
+  target:
+    ar: ترجملي لو سمحت / ترجميلي لو سمحتِ
+    heTranslit: תַרְגִ'מְלִי לַו סַמַחְתּ / תַרְגִ'מִילִי לַו סַמַחְתִּי
+    byGender:
+      m:
+        ar: ترجملي لو سمحت.
+        heTranslit: תַרְגִ'מְלִי לַו סַמַחְתּ.
+      f:
+        ar: ترجميلي لو سمحتِ.
+        heTranslit: תַרְגִ'מִילִי לַו סַמַחְתִּי.
+- kind: speak
+  target:
+    ar: واضح، شكرا!
+    heTranslit: וַאצֶ'ח, שֻכְּרַן!
+  promptHe: "{אמור|אמרי} בקול: ברור, תודה!"
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: فاهم؟ / فاهمة؟
+      heTranslit: פַאהֵם? / פַאהְמֶה?
+      byGender:
+        m:
+          ar: فاهم؟
+          heTranslit: פַאהֵם?
+        f:
+          ar: فاهمة؟
+          heTranslit: פַאהְמֶה?
+  - speaker: user
+    text:
+      ar: لأ، مش فاهم. اشرحيلي كمان مرّة. / لأ، مش فاهمة. اشرحيلي كمان مرّة.
+      heTranslit: לַאא, מִש פַאהֵם. אִשְרַחִילִי כַּמַאן מַרַּה. / לַאא, מִש פַאהְמֶה. אִשְרַחִילִי כַּמַאן מַרַּה.
+      byGender:
+        m:
+          ar: لأ، مش فاهم. اشرحيلي كمان مرّة.
+          heTranslit: לַאא, מִש פַאהֵם. אִשְרַחִילִי כַּמַאן מַרַּה.
+        f:
+          ar: لأ، مش فاهمة. اشرحيلي كمان مرّة.
+          heTranslit: לַאא, מִש פַאהְמֶה. אִשְרַחִילִי כַּמַאן מַרַּה.
+    userTask: say
+    hintHe: 'לא, אני לא {מבין|מבינה}. {בקש|בקשי} שתסביר לך עוד פעם.'
+  - speaker: samira
+    text:
+      ar: هلّق واضح؟
+      heTranslit: הַלַּא וַאצֶ'ח?
+  - speaker: user
+    text:
+      ar: آه، واضح. شكرا!
+      heTranslit: אַהּ, וַאצֶ'ח. שֻכְּרַן!
+    userTask: speak
+    hintHe: 'כן, ברור. תודה!'

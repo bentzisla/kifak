@@ -63,20 +63,6 @@ items:
   tags:
   - u33
   reviewStatus: draft
-- id: w.musalsal
-  kind: word
-  text:
-    ar: مسلسل
-    heTranslit: מֻסַלְסַל
-  he:
-  - סדרה (בטלוויזיה)
-  importance: 3
-  pos: noun
-  audio: []
-  introducedIn: u33.l1
-  tags:
-  - u33
-  reviewStatus: draft
 - id: w.qaa3ed
   kind: word
   text:
@@ -144,20 +130,6 @@ items:
   pos: phrase
   audio: []
   introducedIn: u33.l2
-  tags:
-  - u33
-  reviewStatus: draft
-- id: w.faahem
-  kind: word
-  text:
-    ar: فاهم / فاهمة
-    heTranslit: פַאהֵם / פַאהְמֶה
-  he:
-  - מבין / מבינה (עכשיו)
-  importance: 2
-  pos: adj
-  audio: []
-  introducedIn: u33.l3
   tags:
   - u33
   reviewStatus: draft

@@ -358,7 +358,7 @@ words:
   - { level: A1, ar: غالي, he: יקר, items: [w.ghali] }
   - { level: A1, ar: رخيص, he: זול, items: [w.rakhees] }
   - { level: A2, ar: حامي, he: חם (למגע), items: [w.hami] }
-  - { level: A2, ar: بارد, he: קר, catchUp: u09 }   # w.bard is the noun "a cold" (CX-04)
+  - { level: A2, ar: بارد, he: קר, items: [w.baared] }   # w.bard is the noun "a cold" (CX-04)
   - { level: A2, ar: طويل, he: "גבוה, ארוך", items: [w.taweel] }
   - { level: A2, ar: قصير, he: "נמוך, קצר", items: [w.qaseer] }
   - { level: A2, ar: سهل, he: קל, catchUp: u23 }
@@ -482,7 +482,7 @@ words:
   - { level: A1, ar: بعمل, he: אני עושה, items: [c.ba3mal] }
   - { level: A1, ar: ما بفهم, he: אני לא מבין, items: [c.ma_bafham] }
   - { level: A1, ar: بشوف, he: אני רואה, items: [c.bashoof] }
-  - { level: A1, ar: بقول, he: אני אומר, catchUp: u12 }
+  - { level: A1, ar: بقول, he: אני אומר, items: [c.ba2ool] }
   - { level: A1, ar: باكل, he: אני אוכל, items: [c.bakol] }
   - { level: A1, ar: بشرب, he: אני שותה, items: [c.bashrab] }
   - { level: A1, ar: بنام, he: אני ישן, items: [c.banaam] }
@@ -494,7 +494,7 @@ words:
   - { level: A2, ar: اتّصلت, he: התקשרתי, catchUp: u17 }
   - { level: A2, ar: الشهر الجاي, he: בחודש הבא, catchUp: u20 }
   - { level: A2, ar: السنة الجاية, he: בשנה הבאה, catchUp: u20 }
-  - { level: A1, ar: باي, he: ביי, catchUp: u01 }
+  - { level: A1, ar: باي, he: ביי, items: [c.bye] }
   - { level: A1, ar: حبيبي, he: "חביבי, יקירי (פנייה)", items: [c.habibi] }
   - { level: A2, ar: جوّا, he: בפנים, catchUp: u14 }
   - { level: A2, ar: خلّيني, he: תן לי (ל...), catchUp: u23 }
@@ -628,24 +628,24 @@ words:
   - { level: A2, ar: بتعمل معروف, he: תעשה טובה (בבקשה), catchUp: u25 }
   - { level: B1, ar: أغلبك, he: להטריח (בבקשה), catchUp: u25 }
   - { level: A2, ar: نشكر الله, he: תודה לאל, catchUp: u25 }
-  - { level: A2, ar: شو الوضع, he: מה המצב, catchUp: u01 }
-  - { level: A2, ar: كيف أمورك, he: מה העניינים, catchUp: u01 }
-  - { level: A1, ar: هيك هيك, he: ככה ככה, catchUp: u01 }
-  - { level: A1, ar: ممتاز, he: מצוין, catchUp: u01 }
+  - { level: A2, ar: شو الوضع, he: מה המצב, items: [c.shu_elwad3] }
+  - { level: A2, ar: كيف أمورك, he: מה העניינים, items: [c.keef_umoorak] }
+  - { level: A1, ar: هيك هيك, he: ככה ככה, items: [c.heek_heek] }
+  - { level: A1, ar: ممتاز, he: מצוין, items: [w.mumtaaz] }
   - { level: A2, ar: حاسس, he: מרגיש, catchUp: u16 }
-  - { level: A2, ar: أصل, he: מקור (מאיפה במקור), catchUp: u02 }
-  - { level: A2, ar: جنوب, he: דרום, catchUp: u05 }
-  - { level: A2, ar: مركز, he: מרכז, catchUp: u05 }
-  - { level: A2, ar: متقاعد, he: גמלאי, catchUp: u12 }
-  - { level: A2, ar: لغة الأم, he: שפת אם, catchUp: u12 }
-  - { level: A2, ar: مسلسل, he: סדרה (בטלוויזיה), catchUp: u12 }
+  - { level: A2, ar: أصل, he: מקור (מאיפה במקור), items: [w.asl, f.asli_min_X, c.min_ween_aslak] }
+  - { level: A2, ar: جنوب, he: דרום, items: [w.janoob] }
+  - { level: A2, ar: مركز, he: מרכז, items: [w.markaz] }
+  - { level: A2, ar: متقاعد, he: גמלאי, items: [w.mit2aa3ed] }
+  - { level: A2, ar: لغة الأم, he: שפת אם, items: [c.lughti_il2umm], lemma: true }
+  - { level: A2, ar: مسلسل, he: סדרה (בטלוויזיה), items: [w.musalsal] }
   - { level: A2, ar: إحكيلي عن حالك, he: ספר לי על עצמך, catchUp: u24 }
-  - { level: A2, ar: فاهم, he: מבין (עכשיו), catchUp: u08 }
-  - { level: A2, ar: مفهوم, he: מובן, catchUp: u08 }
-  - { level: A2, ar: واضح, he: ברור, catchUp: u08 }
-  - { level: A2, ar: ترجم, he: תרגם, catchUp: u08 }
-  - { level: A2, ar: شو معنى, he: מה הפירוש של, catchUp: u08 }
-  - { level: A2, ar: تمرين, he: תרגיל, catchUp: u08 }
+  - { level: A2, ar: فاهم, he: מבין (עכשיו), items: [w.faahem] }
+  - { level: A2, ar: مفهوم, he: מובן, items: [c.mafhoom] }
+  - { level: A2, ar: واضح, he: ברור, items: [w.waadeh] }
+  - { level: A2, ar: ترجم, he: תרגם, items: [c.tarjimli], lemma: true }
+  - { level: A2, ar: شو معنى, he: מה הפירוש של, items: [f.shu_ma3na_X] }
+  - { level: A2, ar: تمرين, he: תרגיל, items: [w.tamreen] }
   - { level: A2, ar: على فكرة, he: דרך אגב, catchUp: u28 }
   - { level: A2, ar: رائع, he: מדהים, catchUp: u28 }
   - { level: A2, ar: بالزبط, he: בדיוק, catchUp: u28 }
@@ -660,11 +660,11 @@ words:
   - { level: B1, ar: عرض, he: מופע, catchUp: u27 }
   - { level: B1, ar: فرقة موسيقية, he: "להקה, תזמורת", catchUp: u27 }
   - { level: B1, ar: مباشر, he: בשידור חי, catchUp: u27 }
-  - { level: A2, ar: عسل, he: דבש, catchUp: u09 }
-  - { level: A2, ar: نبيذ, he: יין, catchUp: u09 }
-  - { level: A2, ar: شوربة, he: מרק, catchUp: u09 }
-  - { level: A2, ar: وجبة, he: "ארוחה, מנה", catchUp: u09 }
-  - { level: A2, ar: أكلة, he: מאכל, catchUp: u09 }
+  - { level: A2, ar: عسل, he: דבש, items: [w.3asal] }
+  - { level: A2, ar: نبيذ, he: יין, items: [w.nbeed] }
+  - { level: A2, ar: شوربة, he: מרק, items: [w.shorba] }
+  - { level: A2, ar: وجبة, he: "ארוחה, מנה", items: [w.wajbe] }
+  - { level: A2, ar: أكلة, he: מאכל, items: [w.akle] }
   - { level: B1, ar: جزيرة, he: אי, catchUp: u13 }
   - { level: A2, ar: مشوار, he: "טיול קצר, סיבוב", catchUp: u13 }
   - { level: A2, ar: برّا البلاد, he: חוץ לארץ, catchUp: u20 }
@@ -672,11 +672,10 @@ words:
   - { level: A2, ar: فرشاية, he: מברשת, catchUp: u14 }
   - { level: A2, ar: رتّب, he: סידר, catchUp: u14 }
   - { level: A2, ar: شريك, he: שותף, catchUp: u14 }
-  - { level: A2, ar: صديقة, he: "ידידה, חברה", catchUp: u07 }
-  - { level: A2, ar: زوج, he: בעל, catchUp: u07 }
-  - { level: A2, ar: دراسة, he: לימודים, catchUp: u12 }
-  - { level: A2, ar: ضغط, he: "עומס, לחץ", catchUp: u12 }
-  - { level: A2, ar: بيانو, he: פסנתר, catchUp: u12 }
+  - { level: A2, ar: صاحبة, he: "חברה (ידידה)", items: [w.sahbti], lemma: true }   # صديقة is the written form (msaContrast); زوج is the written form of جوز, listed at A1
+  - { level: A2, ar: دراسة, he: לימודים, items: [w.diraase] }
+  - { level: A2, ar: ضغط, he: "עומס, לחץ", items: [w.daghet] }
+  - { level: A2, ar: بيانو, he: פסנתר, items: [w.piano] }
   - { level: B1, ar: عزف, he: ניגן, catchUp: u12 }
   - { level: B1, ar: حلقة, he: פרק (בסדרה), catchUp: u12 }
   - { level: A2, ar: اتمرّن, he: התאמן, catchUp: u16 }

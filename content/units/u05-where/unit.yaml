@@ -16,6 +16,8 @@ canDoHe:
 frames:
 - f.ween_X
 newItems:
+- w.markaz
+- w.janoob
 - w.ween
 - f.ween_X
 - w.hon
@@ -70,6 +72,7 @@ lessons:
 - l4
 - l5
 - l6
+- l7
 checkpoint:
   promptHe: '{אתה|את} ברחוב ו{מחפש|מחפשת} בית מרקחת. {שאל|שאלי} את כרים איפה הוא, {הבן|הבני} הסבר קצר ("ישר ואז ימינה"), ובסוף {הודה|הודי}.'
   turns:

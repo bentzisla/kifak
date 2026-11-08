@@ -16,6 +16,9 @@ frames:
 - f.biddi_X
 - f.biddak_X
 newItems:
+- w.mumtaaz
+- w.tayyeb_ok
+- c.habibi
 - w.ahwe
 - w.shay
 - w.mayy
@@ -60,6 +63,7 @@ lessons:
 - l3
 - l4
 - l5
+- l6
 checkpoint:
   promptHe: "{אתה|את} בבית הקפה של אבו סמיר. {הזמן|הזמיני} משקה לעצמך (עם או בלי סוכר), {סרב|סרבי} בנימוס להצעה נוספת, ו{הודה|הודי}."
   turns:

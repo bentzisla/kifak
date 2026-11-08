@@ -2,13 +2,13 @@ id: u33.l3
 type: listening
 titleHe: מבין, יודע, שומע
 newItems:
-- w.faahem
 - w.3aaref
 - c.faahem_3alayy
 - w.shaayef
 - w.saame3
 - w.mistanni
 reviewItems:
+- w.faahem
 - c.ma_fhimt
 - c.kaman_marra
 - c.law_samaht
@@ -20,8 +20,6 @@ reviewItems:
 - c.btisma3ni
 - w.shari3
 exercises:
-- kind: intro_card
-  item: w.faahem
 - kind: intro_card
   item: w.3aaref
 - kind: tip_card
