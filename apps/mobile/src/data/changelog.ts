@@ -6,6 +6,19 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.10.24',
+    date: '2026-11-07',
+    items: [
+      'יחידה 32, בתי חולים ומרפאות: לספר מה כואב, לענות לרופאה ולהבין הוראות לתרופות, ובסופה מבחן מסכם לחלק 4',
+      'יחידה 33, מה קורה עכשיו: {ar:شو عم بتعمل؟} לפעולה שקורית ברגע זה, ו{ar:قاعد}, {ar:نايم}, {ar:فاهم} ועוד מילים כמו "יושב" בעברית',
+    ],
+  },
+  {
+    version: '1.10.23',
+    date: '2026-11-07',
+    items: ['תיקון: אחרי עדכון של האפליקציה, יחידות שכבר הורדו הופיעו במסלול כ{b:בקרוב}. מעכשיו הן נשארות זמינות, וההתקדמות לא נפגעת'],
+  },
+  {
     version: '1.10.22',
     date: '2026-11-07',
     items: ['במפת הרמות, 17 מילים שהקורס כבר מלמד כבר לא נספרות כחסרות, ורשימת החסרים מופיעה רק לרמות שאפשר להוכיח'],

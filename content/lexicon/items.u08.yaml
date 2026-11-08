@@ -542,21 +542,14 @@ items:
   importance: 2
   text:
     ar: فاهم / فاهمة
-    heTranslit: פַאהֶם / פַאהְמֶה
-    byGender:
-      m:
-        ar: فاهم
-        heTranslit: פַאהֶם
-      f:
-        ar: فاهمة
-        heTranslit: פַאהְמֶה
+    heTranslit: פַאהֵם / פַאהְמֶה
   he:
-    - "{מבין|מבינה}"
+  - מבין / מבינה (עכשיו)
   pos: adj
   audio: []
   introducedIn: u08.l8
   tags:
-    - u08
+  - u08
   reviewStatus: draft
 - id: c.mafhoom
   kind: chunk
