@@ -1236,5 +1236,17 @@
   "heTranslit": "אַצְלַכּ",
   "send": "أَصْلَك",
   "note": "your (m) origin; same misreading as أصلي (u02 catch-up, 2026-11-08). In its question Ben picked أَصْلَك on v3 (c42b2abc54dc58d2); the v4 takes lost. The line carried a fatha (أصلَك), so this row did not match it: the text was written in."
+ },
+ {
+  "ar": "تفضّل",
+  "heTranslit": "תְפַצַּ'ל",
+  "send": "تفَضَّلْ",
+  "note": "please (m). Plain spelling is read te-faddal (Ben, u03 catch-up, 2026-11-08). He picked v3 تفَضَّلْ حبيبي! (87fa66afad88a44a t6); تْفَضَّل and تْفَضَّلْ (sukun on ت) on v4 and v3, and تفَضَّلْ on v4, lost. Make the take with --model eleven_v3."
+ },
+ {
+  "ar": "تفضّلي",
+  "heTranslit": "תְפַצַּ'לִי",
+  "send": "تْفَضَّلِي",
+  "note": "please (f). Plain spelling is read te-faddali (Ben, u03 catch-up, 2026-11-08). He picked v3 تْفَضَّلِي حَبيبْتِي! (96e553984e718b87 t5); تْفَضَّلي and تفَضَّلي on v4 and v3 lost. Make the take with --model eleven_v3."
  }
 ]
