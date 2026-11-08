@@ -1260,5 +1260,59 @@
   "heTranslit": "פַאהְמֶה",
   "send": "فاهْمِه",
   "note": "understanding (f). The --imala form فاهمِهْ is read faheme (Ben, u08 catch-up, 2026-11-08). He picked v4 أنا فاهْمِه. (b4fd6fec4f98b8c1 t2); فاهْمِهْ (sukun on the final ه too) and فَاهْمِهْ lost on v4 and v3."
+ },
+ {
+  "ar": "شوربة",
+  "heTranslit": "שוֹרְבַּה",
+  "send": "شورْبة",
+  "note": "soup. Plain spelling is read shoraba (Ben and Gemini, u09 catch-up, 2026-11-08). Ben picked v4 شورْبة in شوربة (37a752573515014b t1) and بدّي شوربة. (72ec60ebfaeb329d t1), and on v3 in آه، بدّي شوربة.; شُورْبَة and شورْبَه lost."
+ },
+ {
+  "ar": "نبيذ",
+  "heTranslit": "נְבִּיד",
+  "send": "نْبيد",
+  "note": "wine (ذ = d). Ben marked the plain take (u09 catch-up, 2026-11-08) and picked v4 نْبيد (88faad23e29368dc t2); نْبِيدْ and نبيدْ lost."
+ },
+ {
+  "ar": "وجبة",
+  "heTranslit": "וַגְ'בֶּה",
+  "send": "وَجْبِهْ",
+  "note": "meal. The --imala form وجبِهْ is read wajabeh (Ben and Gemini, u09 catch-up, 2026-11-08); Ben picked v4 وَجْبِهْ (b0054da33e190659 t1)."
+ },
+ {
+  "ar": "أكلة",
+  "heTranslit": "אַכְּלֶה",
+  "send": "أكْلِهْ",
+  "note": "dish. The --imala form أكلِهْ is read akaleh (Ben and Gemini, u09 catch-up, 2026-11-08); Ben picked v4 أكْلِهْ (3e0ab2f0ce732c44 t1)."
+ },
+ {
+  "ar": "تشربي",
+  "heTranslit": "תִשְרְבִּי",
+  "send": "تِشْرَبي",
+  "note": "you (f) drink. In بدِّك تشربي؟ v4 did not sound like a question (Ben, u09 catch-up, 2026-11-08); he picked v3 تِشْرَبي (6c8bf91a01d2d0d3 t5). Make a question with --model eleven_v3."
+ },
+ {
+  "ar": "بقول",
+  "heTranslit": "בַּאוּל",
+  "send": "بَأُولْ",
+  "note": "I say. The --qaf form بأول is read bi'awwal (Ben and Gemini, u12 catch-up, 2026-11-08); Ben picked v4 بَأُولْ (b77c78e740d75c15 t1, 36198f56007d4dee t1); بَؤُول and بَاُولْ lost."
+ },
+ {
+  "ar": "متقاعد",
+  "heTranslit": "מִתְאַאעֶד",
+  "send": "مِتْأاعِدْ",
+  "note": "retired (m). The --qaf form متأاعد is read muta'aa'ed (Ben and Gemini, u12 catch-up, 2026-11-08); Ben picked v4 مِتْأاعِدْ in all three lines (ea7ebba4c66f1ff7, bb10d50175a670b5, ffd6151b2041717c, t1); مِتْآعِدْ and مِتْءاعِد lost."
+ },
+ {
+  "ar": "متقاعدة",
+  "heTranslit": "מִתְאַאעְדֶה",
+  "send": "مِتْأاعْدِهْ",
+  "note": "retired (f). The --qaf form is read muta'aa'ideh (Ben and Gemini, u12 catch-up, 2026-11-08); Ben picked v4 مِتْأاعْدِهْ (f38990e2eca7e2e5 t1, 878e6be80755cc84 t1); مِتْآعْدِه and مِتْءاعْدِه lost."
+ },
+ {
+  "ar": "ضغط",
+  "heTranslit": "צַ'ע'ֶט",
+  "send": "ضَغِط",
+  "note": "blood pressure. Ben marked the plain take (u12 catch-up, 2026-11-08) and picked v4 ضَغِط (43d6429712d5e1ca t2); ضَغِطْ and ضغِطْ lost."
  }
 ]
