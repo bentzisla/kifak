@@ -1248,5 +1248,17 @@
   "heTranslit": "תְפַצַּ'לִי",
   "send": "تْفَضَّلِي",
   "note": "please (f). Plain spelling is read te-faddali (Ben, u03 catch-up, 2026-11-08). He picked v3 تْفَضَّلِي حَبيبْتِي! (96e553984e718b87 t5); تْفَضَّلي and تفَضَّلي on v4 and v3 lost. Make the take with --model eleven_v3."
+ },
+ {
+  "ar": "صاحبتي",
+  "heTranslit": "צַאחְבְּתִי",
+  "send": "صاحْبْتي",
+  "note": "my (f) friend. Plain spelling is read sahibati (Ben, u07 catch-up, 2026-11-08). He picked v4 صاحْبْتي in all three lines (c5bf166178c12fb1 t1, fb84754c936c95ea t2, c00260ea10e0b090 t2); صَاحْبِتِي and صاحبْتي lost on v4 and v3. In هاي صاحبتي a gap after هاي went away without the final period (هاي صاحْبْتي) and, in a longer line, with a comma before it (أهلا فيك، هاي …)."
+ },
+ {
+  "ar": "فاهمة",
+  "heTranslit": "פַאהְמֶה",
+  "send": "فاهْمِه",
+  "note": "understanding (f). The --imala form فاهمِهْ is read faheme (Ben, u08 catch-up, 2026-11-08). He picked v4 أنا فاهْمِه. (b4fd6fec4f98b8c1 t2); فاهْمِهْ (sukun on the final ه too) and فَاهْمِهْ lost on v4 and v3."
  }
 ]
