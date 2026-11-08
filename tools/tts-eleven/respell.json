@@ -1224,5 +1224,17 @@
   "heTranslit": "אִלְמַדְרַסֶה",
   "send": "المَدْرَسِهْ",
   "note": "the school; Gemini heard mudarrese with --imala's المدرسِهْ; المَدْرَسِهْ accepted (CX-03d 7ebf48669d876f52, Ben 2026-11-07, PR 275)"
+ },
+ {
+  "ar": "أصلي",
+  "heTranslit": "אַצְלִי",
+  "send": "أَصْلِي",
+  "note": "my origin. Plain spelling is read as usalli (I pray), Ben and Gemini on every u02 catch-up line (2026-11-08). Spelling not heard yet."
+ },
+ {
+  "ar": "أصلك",
+  "heTranslit": "אַצְלַכּ",
+  "send": "أَصْلَك",
+  "note": "your (m) origin; same misreading as أصلي (u02 catch-up, 2026-11-08). Spelling not heard yet."
  }
 ]
