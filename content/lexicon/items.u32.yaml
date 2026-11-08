@@ -166,24 +166,6 @@ items:
   tags:
   - u32
   reviewStatus: draft
-- id: w.ahha
-  kind: word
-  text:
-    ar: قحّة
-    heTranslit: אַחַּה
-  he:
-  - שיעול
-  importance: 3
-  pos: noun
-  hearAlso:
-  - ar: سعلة
-    heTranslit: סַעְלֶה
-    region: נשמע גם כך
-  audio: []
-  introducedIn: u32.l2
-  tags:
-  - u32
-  reviewStatus: draft
 - id: w.dayikh
   kind: word
   text:

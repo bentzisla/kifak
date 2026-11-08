@@ -44,6 +44,7 @@ const REFERENT = [
   'w.taweel', 'w.qaseer', 'w.jdeed', 'w.adeem', 'w.ahmar', 'w.azraq', 'w.akhdar', 'w.aswad', 'w.abyad', 'w.kbeer', 'w.zghir', 'w.zaaki', 'w.helw',
   'w.3atlaan', 'w.shaghghaal', 'w.kharbaan', 'w.maqtoo3', 'c.mish_mneeh', 'c.mish_jaay',
   'w.shatir', 'w.hadi', 'w.kaslaan', 'w.latif', 'w.zameel', 'w.mudeer', 'w.jaar',
+  'w.malyaan', 'w.waati', 'w.raa2e3', // catch-up adjectives (ADR 0023)
   // the Arabic ending is the listener's, while the Hebrew verb was the speaker's (CD-07, CC-2002)
   'c.boo3dak', 'c.ma_bisma3ak', 'c.ana_ma3ak', 'c.elbaqiyye_b7ayatak',
   // u33: participles (the speaker, the listener or a third person)

@@ -1,0 +1,143 @@
+# Catch-up lesson (ADR 0023): إحكيلي عن حالك, بلد, ثاني (ordinal), حاولت. Uses only u01-u24.
+# TODO(native): بلدي جنب حيفا, وين بلدك؟, أنا الولد الثاني في العيلة, حاولت أحكي عربيّ: natural?
+id: u24.l10
+type: intro
+titleHe: "ספר לי על עצמך"
+newItems:
+- c.ihkeeli_3an_haalak
+- w.balad
+- w.taani
+- c.haawalt
+reviewItems:
+- w.taalet
+- w.raabe3
+- w.haifa
+- w.jamb
+- f.bashtghil_X
+- c.bit3allam
+- w.arabi
+- w.kteer
+- c.awwal_shi
+exercises:
+- kind: intro_card
+  item: c.ihkeeli_3an_haalak
+- kind: listen_select
+  prompt: c.ihkeeli_3an_haalak
+  options:
+  - "{ספר|ספרי} לי על עצמך"
+  - "מאיפה {אתה|את}?"
+  - "מה {אתה עושה|את עושה}?"
+  - "{תסביר|תסבירי} לי"
+  answer: 0
+- kind: intro_card
+  item: w.balad
+- kind: intro_card
+  item: w.taani
+- kind: tip_card
+  titleHe: "הכפר שלי, השני"
+  bodyHe: "{ar:بلد} = המקום שממנו באים, עיר או כפר: {ar:بلدي} = הכפר שלי. {ar:ثاني} = שני, כמו {ar:ثالث} = שלישי. בדיבור שומעים ת: {ar:تاني}."
+  examples:
+  - ar: بلدي جنب حيفا
+    heTranslit: בַּלַדִי גַ'נְבּ חֵיפַא
+  - ar: أنا الولد الثاني في العيلة
+    heTranslit: אַנַא אִלְוַלַד אִתַּאנִי פִי אִלְעֵילֶה
+- kind: tile_build
+  promptHe: הכפר שלי ליד חיפה.
+  answer:
+    ar: بلدي جنب حيفا.
+    heTranslit: בַּלַדִי גַ'נְבּ חֵיפַא.
+  distractors:
+  - بيتي
+  - بعيد
+  - ثاني
+- kind: intro_card
+  item: c.haawalt
+- kind: listen_select
+  prompt: c.haawalt
+  options:
+  - התחלתי
+  - ניסיתי
+  - הגעתי
+  - סיפרתי
+  answer: 1
+- kind: fill_gap
+  meaningHe: אני הילד השני במשפחה.
+  sentence:
+    ar: أنا الولد الثاني في العيلة.
+    heTranslit: אַנַא אִלְוַלַד אִתַּאנִי פִי אִלְעֵילֶה.
+  gapIndex: 2
+  options:
+  - الثاني
+  - الثالث
+  - الرابع
+  answer: 0
+  explainHe: "{ar:الثاني} = השני."
+- kind: say_he_to_ar
+  promptHe: "(לכרים) ספר לי על עצמך."
+  target:
+    ar: إحكيلي عن حالك.
+    heTranslit: אִחְכִּילִי עַן חַאלַכּ.
+- kind: say_he_to_ar
+  promptHe: ניסיתי לדבר ערבית.
+  target:
+    ar: حاولت أحكي عربيّ.
+    heTranslit: חַאוַלְת אַחְכִּי עַרַבִּי.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ثاني
+      heTranslit: תַאנִי
+    he: שני
+  - ar:
+      ar: ثالث
+      heTranslit: תַאלֵת
+    he: שלישי
+  - ar:
+      ar: رابع
+      heTranslit: רַאבֵּע
+    he: רביעי
+  - ar:
+      ar: بلد
+      heTranslit: בַּלַד
+    he: עיר, כפר
+- kind: speak
+  target:
+    ar: حاولت كتير!
+    heTranslit: חַאוַלְת כְּתִיר!
+  promptHe: "{אמור|אמרי} בקול: ניסיתי הרבה!"
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: إحكيلي عن حالك! / إحكيلي عن حالِك!
+      heTranslit: אִחְכִּילִי עַן חַאלַכּ! / אִחְכִּילִי עַן חַאלִכּ!
+      byGender:
+        m:
+          ar: إحكيلي عن حالك!
+          heTranslit: אִחְכִּילִי עַן חַאלַכּ!
+        f:
+          ar: إحكيلي عن حالِك!
+          heTranslit: אִחְכִּילִי עַן חַאלִכּ!
+  - speaker: user
+    text:
+      ar: أنا بشتغل في حيفا، وبتعلّم عربيّ.
+      heTranslit: אַנַא בַּשְתְע'ֵל פִי חֵיפַא, וּבִּתְעַלַּם עַרַבִּי.
+    userTask: say
+    hintHe: 'אני {עובד|עובדת} בחיפה, ו{לומד|לומדת} ערבית.'
+  - speaker: karim
+    text:
+      ar: ووين بلدك؟ / ووين بلدِك؟
+      heTranslit: וּוֵין בַּלַדַכּ? / וּוֵין בַּלַדִכּ?
+      byGender:
+        m:
+          ar: ووين بلدك؟
+          heTranslit: וּוֵין בַּלַדַכּ?
+        f:
+          ar: ووين بلدِك؟
+          heTranslit: וּוֵין בַּלַדִכּ?
+  - speaker: user
+    text:
+      ar: بلدي جنب حيفا.
+      heTranslit: בַּלַדִי גַ'נְבּ חֵיפַא.
+    userTask: speak
+    hintHe: 'הכפר שלי ליד חיפה.'

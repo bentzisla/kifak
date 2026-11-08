@@ -45,6 +45,10 @@ frames:
 - f.lamma_X
 - f.saar_X
 newItems:
+- c.ihkeeli_3an_haalak
+- w.balad
+- w.taani
+- c.haawalt
 - g.connectors
 - c.awwal_shi
 - w.balaakheer
@@ -70,6 +74,22 @@ newItems:
 - c.akher_usbu3
 - c.rje3t
 - c.ahsan_shi
+- w.taalet
+- w.raabe3
+- w.khaames
+- w.saades
+- w.saabe3
+- w.taamen
+- w.taase3
+- w.3aasher
+- c.ballasht
+- c.kammalt
+- w.el3aalam
+- w.badaal
+- w.law
+- w.hatta
+- w.mishaan
+- c.lahek
 grammarTip:
   titleHe: לפני ש- ואחרי ש- = {ar:قبل ما} / {ar:بعد ما}
   bodyHe: |-
@@ -100,6 +120,10 @@ lessons:
 - l4
 - l5
 - l6
+- l7
+- l8
+- l9
+- l10
 checkpoint:
   promptHe: "{ספר|ספרי} מה עשית ביום שישי שעבר (קודם, אחר כך, בסוף), למה, ומה התוכניות שלך לשבוע הבא."
   turns:

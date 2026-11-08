@@ -499,3 +499,314 @@ items:
   tags:
   - u24
   reviewStatus: draft
+- id: w.taalet
+  kind: word
+  importance: 3
+  text:
+    ar: ثالث
+    heTranslit: תַאלֵת
+  he:
+  - שלישי
+  pos: adj
+  acceptedVariants:
+  - تالت
+  audio: []
+  introducedIn: u24.l7
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.raabe3
+  kind: word
+  importance: 3
+  text:
+    ar: رابع
+    heTranslit: רַאבֵּע
+  he:
+  - רביעי
+  pos: adj
+  audio: []
+  introducedIn: u24.l7
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.khaames
+  kind: word
+  importance: 3
+  text:
+    ar: خامس
+    heTranslit: "ח'ַאמֵס"
+  he:
+  - חמישי
+  pos: adj
+  audio: []
+  introducedIn: u24.l7
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.saades
+  kind: word
+  importance: 4
+  text:
+    ar: سادس
+    heTranslit: סַאדֵס
+  he:
+  - שישי
+  pos: adj
+  audio: []
+  introducedIn: u24.l7
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.saabe3
+  kind: word
+  importance: 4
+  text:
+    ar: سابع
+    heTranslit: סַאבֵּע
+  he:
+  - שביעי
+  pos: adj
+  audio: []
+  introducedIn: u24.l7
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.taamen
+  kind: word
+  importance: 4
+  text:
+    ar: ثامن
+    heTranslit: תַאמֵן
+  he:
+  - שמיני
+  pos: adj
+  acceptedVariants:
+  - تامن
+  audio: []
+  introducedIn: u24.l8
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.taase3
+  kind: word
+  importance: 4
+  text:
+    ar: تاسع
+    heTranslit: תַאסֵע
+  he:
+  - תשיעי
+  pos: adj
+  audio: []
+  introducedIn: u24.l8
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.3aasher
+  kind: word
+  importance: 4
+  text:
+    ar: عاشر
+    heTranslit: עַאשֵר
+  he:
+  - עשירי
+  pos: adj
+  audio: []
+  introducedIn: u24.l8
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.ballasht
+  kind: chunk
+  importance: 2
+  text:
+    ar: بلّشت / بلّش
+    heTranslit: בַּלַּשְׁת / בַּלַּש
+  he:
+  - התחלתי / הוא התחיל
+  pos: verb
+  # TODO(native): بلّشت أشتغل ("התחלתי לעבוד", הפועל בלי ب): טבעי? התעתיק בַּלַּשְׁת?
+  audio: []
+  introducedIn: u24.l8
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.kammalt
+  kind: chunk
+  importance: 3
+  text:
+    ar: كمّلت / كمّل
+    heTranslit: כַּמַּלְת / כַּמַּל
+  he:
+  - המשכתי / הוא המשיך
+  pos: verb
+  # TODO(native): كمّلت أشتغل في البيت ("המשכתי לעבוד בבית"): טבעי?
+  audio: []
+  introducedIn: u24.l8
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.el3aalam
+  kind: word
+  importance: 3
+  text:
+    ar: العالم
+    heTranslit: אִלְעַאלַם
+  he:
+  - העולם
+  - עולם
+  pos: noun
+  # TODO(native): العالم בדיבור גם "האנשים" (العالم كانوا كتير). לא נלמד כאן; להזכיר?
+  audio: []
+  introducedIn: u24.l8
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.badaal
+  kind: word
+  importance: 3
+  text:
+    ar: بدال
+    heTranslit: בְּדַאל
+  he:
+  - במקום
+  pos: prep
+  hearAlso:
+  - ar: بدل
+    heTranslit: בַּדַל
+    region: נשמע גם, באותה משמעות
+  # TODO(native): بدال القهوة، بدّي شاي: טבעי? بدال מול بدل?
+  audio: []
+  introducedIn: u24.l9
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.law
+  kind: word
+  importance: 2
+  text:
+    ar: لو
+    heTranslit: לַו
+  he:
+  - לו
+  - אילו
+  pos: particle
+  # TODO(native): لو كان عندي وقت، كنت جيت ("לו היה לי זמן, הייתי בא"): כך אומרים? או كان جيت?
+  audio: []
+  introducedIn: u24.l9
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.hatta
+  kind: word
+  importance: 2
+  text:
+    ar: حتّى
+    heTranslit: חַתַּא
+  he:
+  - אפילו
+  pos: particle
+  audio: []
+  introducedIn: u24.l9
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.mishaan
+  kind: word
+  importance: 3
+  text:
+    ar: مشان
+    heTranslit: מִשַּאן
+  he:
+  - בשביל
+  - כדי
+  pos: particle
+  # TODO(native): مشان (= عشان) נפוץ בצפון, או נשמע סורי/לבנוני?
+  audio: []
+  introducedIn: u24.l9
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.lahek
+  kind: chunk
+  importance: 2
+  text:
+    ar: لهيك
+    heTranslit: לְהֵיכּ
+  he:
+  - לכן
+  - בגלל זה
+  pos: adv
+  audio: []
+  introducedIn: u24.l9
+  tags:
+  - u24
+  reviewStatus: draft
+# ADR 0023 catch-up (u24.l10): إحكيلي عن حالك, بلد, ثاني (ordinal), حاولت.
+# TODO(native): إحكيلي عن حالك / إحكيلي عن حالِك "tell me about yourself": natural?
+- id: c.ihkeeli_3an_haalak
+  kind: chunk
+  importance: 2
+  text:
+    ar: إحكيلي عن حالك / إحكيلي عن حالِك
+    heTranslit: אִחְכִּילִי עַן חַאלַכּ / אִחְכִּילִי עַן חַאלִכּ
+    byGender:
+      m:
+        ar: إحكيلي عن حالك
+        heTranslit: אִחְכִּילִי עַן חַאלַכּ
+      f:
+        ar: إحكيلي عن حالِك
+        heTranslit: אִחְכִּילִי עַן חַאלִכּ
+  he:
+  - "{ספר|ספרי} לי על עצמך"
+  pos: phrase
+  audio: []
+  introducedIn: u24.l10
+  tags:
+  - u24
+  reviewStatus: draft
+# TODO(native): بلد "my town or village" (بلدي, وين بلدك؟), feminine in speech?
+- id: w.balad
+  kind: word
+  importance: 2
+  text:
+    ar: بلد
+    heTranslit: בַּלַד
+  he:
+  - עיר, כפר (המקום שלי)
+  pos: noun
+  audio: []
+  introducedIn: u24.l10
+  tags:
+  - u24
+  reviewStatus: draft
+# The ordinal "second" (u24.l7 taught ثالث and on). Same word as w.tani "other" (u10.l4).
+- id: w.taani
+  kind: word
+  importance: 3
+  text:
+    ar: ثاني
+    heTranslit: תַאנִי
+  he:
+  - שני (במספור)
+  pos: adj
+  acceptedVariants:
+  - تاني
+  audio: []
+  introducedIn: u24.l10
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.haawalt
+  kind: chunk
+  importance: 3
+  text:
+    ar: حاولت
+    heTranslit: חַאוַלְת
+  he:
+  - ניסיתי
+  pos: verb
+  audio: []
+  introducedIn: u24.l10
+  tags:
+  - u24
+  reviewStatus: draft

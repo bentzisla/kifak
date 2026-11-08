@@ -502,3 +502,110 @@ items:
   tags:
   - u28
   reviewStatus: draft
+- id: w.mazboot
+  kind: word
+  importance: 2
+  text:
+    ar: مزبوط
+    heTranslit: מַזְבּוּט
+  he:
+  - בדיוק
+  - נכון
+  pos: adj
+  hearAlso:
+  - ar: بالزبط
+    heTranslit: בִּזַּבְּט
+    region: נשמע גם ("בדיוק"); המורה משתמשת בשתיהן
+  audio: []
+  introducedIn: u28.l7
+  tags:
+  - u28
+  reviewStatus: draft
+- id: w.mathalan
+  kind: word
+  importance: 2
+  text:
+    ar: مثلا
+    heTranslit: מַסַלַן
+    translitOverride: true
+  he:
+  - למשל
+  pos: adv
+  hearAlso:
+  - ar: مثلا
+    heTranslit: מַתַלַן
+    region: נשמע גם עם ת
+  # TODO(native): مثلا בפה: מַסַלַן (ث כ-s, כמו במילים "גבוהות") או מַתַלַן?
+  audio: []
+  introducedIn: u28.l7
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.saddi2ni
+  kind: chunk
+  importance: 2
+  text:
+    ar: صدّقني / صدّقيني
+    heTranslit: צַדְּאְנִי / צַדְּאִינִי
+    byGender:
+      m:
+        ar: صدّقني
+        heTranslit: צַדְּאְנִי
+      f:
+        ar: صدّقيني
+        heTranslit: צַדְּאִינִי
+  he:
+  - תאמין לי
+  - תאמיני לי
+  pos: phrase
+  # TODO(native): להאמין = صدّق; נלמד בצורת صدّقني / صدّقيني ("תאמין לי"). התעתיק צַדְּאְנִי?
+  audio: []
+  introducedIn: u28.l7
+  tags:
+  - u28
+  reviewStatus: draft
+# ADR 0023 catch-up (u28.l8): على فكرة, بالزبط, رائع.
+- id: c.3ala_fikra
+  kind: chunk
+  importance: 2
+  text:
+    ar: على فكرة
+    heTranslit: עַלַא פִכְּרַה
+  he:
+  - דרך אגב
+  pos: phrase
+  audio: []
+  introducedIn: u28.l8
+  tags:
+  - u28
+  reviewStatus: draft
+# TODO(native): بالزبط (bizzabṭ) "exactly", beside مزبوط (u28.l7).
+- id: c.bizzabt
+  kind: chunk
+  importance: 2
+  text:
+    ar: بالزبط
+    heTranslit: בִּזַּבְּט
+  he:
+  - בדיוק
+  pos: phrase
+  audio: []
+  introducedIn: u28.l8
+  tags:
+  - u28
+  reviewStatus: draft
+# TODO(native): رائع / رائعة (rāʔiʕ) in everyday speech, or does it sound written? (حلو كتير / ممتاز beside it)
+- id: w.raa2e3
+  kind: word
+  importance: 3
+  text:
+    ar: رائع / رائعة
+    heTranslit: רַאאִע / רַאאְעַה
+  he:
+  - מדהים / מדהימה
+  pos: adj
+  audio: []
+  introducedIn: u28.l8
+  tags:
+  - u28
+  reviewStatus: draft

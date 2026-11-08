@@ -125,7 +125,7 @@ items:
   importance: 2
   pos: verb
   audio: []
-  introducedIn: u31.l2
+  introducedIn: u14.l12
   tags:
   - u31
   reviewStatus: draft
@@ -139,7 +139,7 @@ items:
   importance: 2
   pos: verb
   audio: []
-  introducedIn: u31.l2
+  introducedIn: u14.l10
   tags:
   - u31
   reviewStatus: draft
@@ -160,7 +160,7 @@ items:
   importance: 2
   pos: adj
   audio: []
-  introducedIn: u31.l2
+  introducedIn: u14.l11
   tags:
   - u31
   reviewStatus: draft
@@ -175,7 +175,7 @@ items:
   importance: 2
   pos: adv
   audio: []
-  introducedIn: u31.l2
+  introducedIn: u13.l7
   tags:
   - u31
   reviewStatus: draft
@@ -330,7 +330,7 @@ items:
   importance: 2
   pos: prep
   audio: []
-  introducedIn: u31.l4
+  introducedIn: u13.l8
   tags:
   - u31
   reviewStatus: draft

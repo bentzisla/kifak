@@ -1,0 +1,139 @@
+# Catch-up lesson (ADR 0023): بيروح (he goes) beside بروح and بيجي, and مشوار. Uses only u01-u13.
+# TODO(native): عندي مشوار بالباص, كريم بيروح على الشغل بالباص, لوين بيروح؟: natural?
+id: u13.l9
+type: intro
+titleHe: "הוא הולך"
+newItems:
+- c.byrooh
+- w.mishwaar
+reviewItems:
+- c.brooh
+- c.biji
+- c.btrooh
+- c.byoosal
+- c.ween_raayeh
+- w.laween
+- w.baas
+- w.taksi
+- w.3ala
+- w.shughol
+- w.hallaq
+exercises:
+- kind: intro_card
+  item: c.byrooh
+- kind: listen_select
+  prompt: c.byrooh
+  options:
+  - הוא הולך
+  - אני הולך
+  - הוא בא
+  - הוא מגיע
+  answer: 0
+- kind: intro_card
+  item: w.mishwaar
+- kind: tip_card
+  titleHe: "אני הולך, הוא הולך"
+  bodyHe: "{ar:بروح} = אני הולך. {ar:بيروح} = הוא הולך. כמו {ar:بيجي} = הוא בא, ו{ar:بيوصل} = הוא מגיע. {ar:مشوار} = סידור או נסיעה קצרה: {ar:عندي مشوار} = יש לי סידור."
+  examples:
+  - ar: كريم بيروح بالباص
+    heTranslit: כַּרִים בִּירוּח בִּלְבַּאס
+  - ar: عندي مشوار
+    heTranslit: עִנְדִי מִשְוַאר
+- kind: listen_select
+  prompt: w.mishwaar
+  options:
+  - כרטיס
+  - דרך
+  - סידור
+  - פקק
+  answer: 2
+- kind: tile_build
+  promptHe: כרים הולך לעבודה באוטובוס.
+  answer:
+    ar: كريم بيروح على الشغل بالباص.
+    heTranslit: כַּרִים בִּירוּח עַלַא אִשֻּׁע'וֹל בִּלְבַּאס.
+  distractors:
+  - بروح
+  - بيجي
+  - تكسي
+- kind: say_he_to_ar
+  promptHe: לאן הוא הולך?
+  target:
+    ar: لوين بيروح؟
+    heTranslit: לְוֵין בִּירוּח?
+- kind: fill_gap
+  meaningHe: יש לי סידור עכשיו.
+  sentence:
+    ar: عندي مشوار هلّق.
+    heTranslit: עִנְדִי מִשְוַאר הַלַּא.
+  gapIndex: 1
+  options:
+  - مشوار
+  - طريق
+  - باص
+  answer: 0
+  explainHe: "{ar:مشوار} = סידור, נסיעה קצרה."
+- kind: type_ar
+  promptHe: "{כתוב|כתבי}: סידור (נסיעה קצרה)"
+  answers:
+  - مشوار
+  answersTranslit:
+  - מִשְוַאר
+  - משואר
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بيروح
+      heTranslit: בִּירוּח
+    he: הוא הולך
+  - ar:
+      ar: بروح
+      heTranslit: בְּרוּח
+    he: אני הולך
+  - ar:
+      ar: بيجي
+      heTranslit: בִּיגִ'י
+    he: הוא בא
+  - ar:
+      ar: بيوصل
+      heTranslit: בִּיוּצַל
+    he: הוא מגיע
+- kind: say_he_to_ar
+  promptHe: יש לי סידור.
+  target:
+    ar: عندي مشوار.
+    heTranslit: עִנְדִי מִשְוַאר.
+- kind: speak
+  target:
+    ar: كريم بيروح بالتكسي.
+    heTranslit: כַּרִים בִּירוּח בִּתַּכְּסִי.
+  promptHe: "{אמור|אמרי} בקול: כרים נוסע במונית."
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: وين رايح؟ / وين رايحة؟
+      heTranslit: וֵין רַאיֵח? / וֵין רַאיְחַה?
+      byGender:
+        m:
+          ar: وين رايح؟
+          heTranslit: וֵין רַאיֵח?
+        f:
+          ar: وين رايحة؟
+          heTranslit: וֵין רַאיְחַה?
+  - speaker: user
+    text:
+      ar: عندي مشوار بالباص.
+      heTranslit: עִנְדִי מִשְוַאר בִּלְבַּאס.
+    userTask: say
+    hintHe: 'יש לי סידור, באוטובוס.'
+  - speaker: karim
+    text:
+      ar: وأبو سمير؟
+      heTranslit: וּאַבּוּ סַמִיר?
+  - speaker: user
+    text:
+      ar: أبو سمير بيروح بالتكسي.
+      heTranslit: אַבּוּ סַמִיר בִּירוּח בִּתַּכְּסִי.
+    userTask: speak
+    hintHe: 'אבו סמיר נוסע במונית.'

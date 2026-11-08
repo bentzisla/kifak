@@ -557,3 +557,80 @@ items:
   tags:
   - u17
   reviewStatus: draft
+- id: c.inbasatt
+  kind: chunk
+  importance: 2
+  text:
+    ar: انبسطت / انبسط
+    heTranslit: אִנְבַּסַטְת / אִנְבַּסַט
+  he:
+  - נהניתי / הוא נהנה
+  - נהנית (לגבר)
+  pos: verb
+  audio: []
+  introducedIn: u17.l7
+  tags:
+  - u17
+  reviewStatus: draft
+# TODO(native): تمشّيت — תְמַשֵּׁית (או אִתְמַשֵּׁית?), טיול ברגל בשביל הכיף. تمشّينا بالسوق טבעי?
+- id: c.tmashsheet
+  kind: chunk
+  importance: 3
+  text:
+    ar: تمشّيت / تمشّى
+    heTranslit: תְמַשֵּׁית / תְמַשַּׁא
+  he:
+  - טיילתי ברגל / הוא טייל ברגל
+  - טיילת ברגל (לגבר)
+  pos: verb
+  audio: []
+  introducedIn: u17.l7
+  tags:
+  - u17
+  reviewStatus: draft
+# ADR 0023 catch-up (u17.l8): وصلت, قعدت, اتّصلت.
+- id: c.wsilt
+  kind: chunk
+  importance: 2
+  text:
+    ar: وصلت
+    heTranslit: וְצִלְת
+  he:
+  - הגעתי
+  pos: verb
+  audio: []
+  introducedIn: u17.l8
+  tags:
+  - u17
+  reviewStatus: draft
+# TODO(native): قعدت (ʔaʕadt) "I sat, I stayed": אַעַדְת as written? قعدت بالبيت for "I stayed home"?
+- id: c.a3adt
+  kind: chunk
+  importance: 2
+  text:
+    ar: قعدت
+    heTranslit: אַעַדְת
+  he:
+  - ישבתי
+  - נשארתי
+  pos: verb
+  audio: []
+  introducedIn: u17.l8
+  tags:
+  - u17
+  reviewStatus: draft
+# TODO(native): اتّصلت ب___ (ittaṣalt) "I called": everyday, or رنّيت ل___ more common?
+- id: c.ittasalt
+  kind: chunk
+  importance: 2
+  text:
+    ar: اتّصلت
+    heTranslit: אִתַּצַלְת
+  he:
+  - התקשרתי
+  pos: verb
+  audio: []
+  introducedIn: u17.l8
+  tags:
+  - u17
+  reviewStatus: draft
