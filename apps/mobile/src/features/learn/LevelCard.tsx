@@ -7,7 +7,7 @@ import { textAlignStart } from '@/features/lesson/components/layout';
 import { useAppStore } from '@/data';
 import { AppText, Card, fonts, mk, mockBg2, useTheme } from '@/ui';
 
-import { CAN_DO, formatMonths, formatPaceMinutes, IN_ISRAEL, iso, MEANING } from './levelFormat';
+import { CAN_DO, formatMonths, formatPaceMinutes, IN_ISRAEL, iso, LADDER_NAME, MEANING } from './levelFormat';
 import { useLevel, type LearnerLevel } from './useLevel';
 
 /**
@@ -164,15 +164,6 @@ function DualScale({ material, proven }: { material: number; proven: number }) {
     </View>
   );
 }
-
-/** Short names for the ladder, as the mockup's "הרמה שלי". */
-const LADDER_NAME: Record<string, string> = {
-  'Pre-A1': 'בתחילת הדרך',
-  A1: 'מתחיל · שיחה ראשונה',
-  A2: 'מסתדר בחיי היום-יום',
-  B1: 'מסתדר ברוב המצבים',
-  B2: 'שיחה חופשית',
-};
 
 /**
  * The mockup's level map as a vertical ladder: each level a square badge with its name; the material's level in the unit

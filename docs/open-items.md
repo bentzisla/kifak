@@ -41,7 +41,11 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | u02.l2 speak (web) | Note about the dagesh in الناصرة (אִנַּאצְרַה). | The transliteration is right; unclear what was wrong; watch. |
 | u23.l1 warm-up listen_select (1.9.18, audio) | ناوي أروح sounds MSA. | Not triaged yet; with A2 (أروح). |
 | u22.l5 type_ar #11 (1.9.16, marked_wrong) | The learner's word order for "פעם היו כאן הרבה אנשים". | Native check N4. |
-| u08.l7 speak_respond #13 (1.9.81, other) | "No way to know what I should answer" (hears عندَك سؤال؟, prompt "שואלים אם יש לך שאלה"). No screenshot; the prompt names the task. | Watch; act on a second report. |
+| u30.l6 story (1.10.25, other) | ماشي in the story's clip sounds like a question. | Needs an ElevenLabs retake Ben picks (`tools/tts-eleven/README.md`). |
+| u30.l3 warm-up w5, w7 (1.10.24, stuck) and a review (1.10.1, stuck) | Silent audio for مقتنع, اتّفقنا (u28 items) and أحسن in a warm-up or review; the clips are in the manifest. Probably a unit pack whose audio is not on the phone. | Needs repro on the phone: does u28's own lesson play? |
+| u02.l7 say_he_to_ar #7 (1.10.25, other) | "أصلك was not taught before it was asked." The lesson's third card introduces من وين أصلَك؟, four exercises before. | Ask Ben whether that card was shown. |
+| u29.l3 say_he_to_ar #14 (1.10.7, display) | A woman's picture with a masculine Hebrew sentence ("סליחה, אני מצטער"). | Owner decision: should the prompt follow the pictured character's gender? |
+| u28.l3 translate_select (1.9.92, other) | Tapping an Arabic option should play it at once. | Proposal; owner decision. |
 
 ## 5. Proposed improvements (not started)
 

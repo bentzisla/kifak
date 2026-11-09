@@ -82,3 +82,12 @@ export function formatPaceMinutes(minutes: number): string {
 export function percentHe(fraction: number): string {
   return `${Math.round(Math.max(0, Math.min(1, fraction)) * 100)}%`;
 }
+
+/** Short names for the ladder, as the mockup's "הרמה שלי". */
+export const LADDER_NAME: Record<string, string> = {
+  'Pre-A1': 'בתחילת הדרך',
+  A1: 'מתחיל · שיחה ראשונה',
+  A2: 'מסתדר בחיי היום-יום',
+  B1: 'מסתדר ברוב המצבים',
+  B2: 'שיחה חופשית',
+};

@@ -67,10 +67,15 @@ export function catchUpLevelCap(catchUpLessonIds: readonly string[]): number | u
  * The completed-lesson count to show while `cap` holds: the largest count up to `completedLessons` whose position on
  * the scale (`levelPosition`) stays below level `cap`. Passing it to `levelEstimate` keeps the level, the bar and a
  * friend's view of it below that level. Unchanged without a cap.
+ *
+ * ADR 0023 §5 as amended 2026-11-09 (Ben's report: B1 fell to Pre-A1 when the u01-u12 catch-up lessons came): open
+ * catch-up lessons hold the level back by one level at most. The cap is never lower than the level the completed lessons
+ * reach, so a learner at B1 shows the top of A2, not the bottom of the scale.
  */
 export function cappedCompletedLessons(sections: readonly LevelSection[], completedLessons: number, cap: number | undefined): number {
   if (cap === undefined) return completedLessons;
   let n = Math.max(0, completedLessons);
-  while (n > 0 && levelPosition(sections, n) >= cap) n--;
+  const floor = Math.max(cap, Math.floor(levelPosition(sections, n)));
+  while (n > 0 && levelPosition(sections, n) >= floor) n--;
   return n;
 }
