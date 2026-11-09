@@ -92,3 +92,67 @@ export function withOptionalYom(candidates: string[], mode: AnswerScript): strin
   }
   return out;
 }
+
+/** Words a vocative may run to after يا (يا سميرة, يا أبو سمير, يا أم سمير الحلوة). */
+const MAX_VOCATIVE_WORDS = 3;
+const AR_YA = normalizeArabic('يا');
+/** Clause punctuation: a vocative runs from يا up to the next one, or to the end. */
+const CLAUSE_END = /[،,.!؟?؛;:]/;
+
+/**
+ * `text` without each vocative it carries (Ben's reports, 2026-10-30 and 2026-11-09: ولو! for ولو يا سميرة! and
+ * كيف أمورَك؟ for كيف أمورَك يا أبو سمير؟ were wrong). A vocative is يا that is not the first word of its clause, with the
+ * one to three words after it up to the clause's punctuation or the end; the punctuation stays. يا opening a clause
+ * (يا ريت, يا سلام, يا الله) is an expression, not an address, and stays. Each vocative is dropped on its own and all
+ * of them together; `[]` when there is none. Arabic only: a transliterated answer is not rewritten.
+ */
+export function optionalVocativeVariants(text: string): string[] {
+  const tokens = text.split(/\s+/).filter((t) => t !== '');
+  const spans: { from: number; to: number }[] = [];
+  let clauseStart = 0;
+  for (let i = 0; i < tokens.length; i++) {
+    const bare = tokens[i]!.replace(/[،,.!؟?؛;:]+$/, '');
+    if (normalizeArabic(bare) === AR_YA && i > clauseStart && !CLAUSE_END.test(tokens[i]!)) {
+      // The vocative's last word ends the clause (its punctuation) or the text, within MAX_VOCATIVE_WORDS.
+      let end = -1;
+      for (let k = i + 1; k < tokens.length && k - i <= MAX_VOCATIVE_WORDS; k++) {
+        if (CLAUSE_END.test(tokens[k]!) || k === tokens.length - 1) {
+          end = k;
+          break;
+        }
+      }
+      if (end >= 0) {
+        const j = end;
+        spans.push({ from: i, to: j });
+        clauseStart = j + 1;
+        i = j;
+        continue;
+      }
+    }
+    if (CLAUSE_END.test(tokens[i]!)) clauseStart = i + 1;
+  }
+  if (spans.length === 0 || spans.length > MAX_WEEKDAYS) return [];
+  const out: string[] = [];
+  for (let mask = 1; mask < 1 << spans.length; mask++) {
+    const next = [...tokens];
+    spans.forEach((s, k) => {
+      if (!(mask & (1 << k))) return;
+      // Keep the clause's punctuation on the word before the vocative.
+      const punct = /[،,.!؟?؛;:]+$/.exec(tokens[s.to]!)?.[0] ?? '';
+      for (let t = s.from; t <= s.to; t++) next[t] = '';
+      next[s.from - 1] = `${next[s.from - 1]!.replace(/[،,.!؟?؛;:]+$/, '')}${punct}`;
+    });
+    out.push(next.filter((t) => t !== '').join(' '));
+  }
+  return out;
+}
+
+/** `candidates` plus their optional-يوم variants and, in Arabic, the variants without a vocative; authored first, no duplicates. */
+export function withOptionalWords(candidates: string[], mode: AnswerScript): string[] {
+  const out = withOptionalYom(candidates, mode);
+  if (mode !== 'ar') return out;
+  for (const c of [...out]) {
+    for (const v of optionalVocativeVariants(c)) if (!out.includes(v)) out.push(v);
+  }
+  return out;
+}

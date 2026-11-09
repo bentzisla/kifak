@@ -21,6 +21,7 @@ import {
   type InputMode,
   type WordDiff,
   type Verdict,
+  withOptionalWords,
   withOptionalYom,
 } from '../answer-match';
 import { isCheckpointLessonId, CHECKPOINT_LESSON_PREFIX } from './checkpoint';
@@ -511,7 +512,7 @@ function speech(a: Answer, expected: ArText[], g: Gender, alternatives = false):
   if (s.kind === 'self') return s.ok ? passed() : wrong(correctAnswer);
   // No "almost" in speech (lesson-player.md §3): below the pass score it is wrong, and the
   // learner can still accept with "I said it right" (a 'self' answer).
-  const { verdict } = scoreSpeech(s.transcript, withOptionalYom(texts.map((t) => t.ar), 'ar'), { rivals: otherGenderArabic(expected, g) });
+  const { verdict } = scoreSpeech(s.transcript, withOptionalWords(texts.map((t) => t.ar), 'ar'), { rivals: otherGenderArabic(expected, g) });
   if (verdict !== 'correct') return wrong(correctAnswer);
   return passed(alternatives && texts.length > 1 ? bestSpokenAlternative(s.transcript, texts) : undefined);
 }
@@ -520,7 +521,7 @@ function speech(a: Answer, expected: ArText[], g: Gender, alternatives = false):
 function bestSpokenAlternative(transcript: string, texts: readonly ArText[]): number | undefined {
   let best: { i: number; score: number } | undefined;
   texts.forEach((t, i) => {
-    const r = scoreSpeech(transcript, withOptionalYom([t.ar], 'ar'));
+    const r = scoreSpeech(transcript, withOptionalWords([t.ar], 'ar'));
     if (r.verdict === 'correct' && (!best || r.score > best.score)) best = { i, score: r.score };
   });
   return best?.i;
@@ -583,7 +584,7 @@ function sayHeToAr(exercise: Extract<Exercise, { kind: 'say_he_to_ar' }>, a: Ans
   if (s.kind === 'dont_know') return wrong(correctAnswer);
   if (s.kind === 'skipped') return { verdict: 'correct', correctAnswer, skipped: true };
   if (s.kind === 'self') return { verdict: s.ok ? 'correct' : 'wrong', correctAnswer };
-  const base = withOptionalYom(withAlternatives([...texts.map((t) => t.ar), ...arabicAndTranslit(texts.map((t) => t.ar), ctx).variants]), 'ar');
+  const base = withOptionalWords(withAlternatives([...texts.map((t) => t.ar), ...arabicAndTranslit(texts.map((t) => t.ar), ctx).variants]), 'ar');
   const candidates = [...base, ...subjectDropped(base)];
   const r = scoreSpeech(s.transcript, candidates, { rivals: otherGenderArabic([exercise.target, ...(exercise.alsoAccept ?? [])], ctx.addressGender) });
   if (r.verdict === 'correct') return { verdict: 'correct', correctAnswer };
@@ -775,7 +776,7 @@ function checkTyping(
   const answers = exercise.kind === 'type_ar' ? (exercise.answersByGender?.[ctx.addressGender] ?? exercise.answers) : exercise.answers;
   const lex = arabicAndTranslit(answers, ctx);
   const translation = exercise.kind === 'type_ar';
-  const arCandidates = withOptionalYom(translation ? withAlternatives([...answers, ...lex.variants]) : [...answers, ...lex.variants], 'ar');
+  const arCandidates = translation ? withOptionalWords(withAlternatives([...answers, ...lex.variants]), 'ar') : withOptionalYom([...answers, ...lex.variants], 'ar');
   const translitCandidates = withOptionalYom(translation ? withAlternatives(typingTranslits(exercise, ctx)) : typingTranslits(exercise, ctx), 'translit');
   const first = answers[0] ?? '';
   const shown: ArText | string = typingAnswerText(exercise, first, ctx) ?? first;

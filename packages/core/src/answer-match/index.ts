@@ -2,7 +2,7 @@ export { normalizeArabic, normalizeArabicCarrier } from './arabic';
 export { basOrderVariants, expandBasAnswers, type AnswerScript } from './bas-order';
 export { subjectDrop } from './subject-drop';
 export { dialectRulesUsed, dialectVariants, withDialectVariants, type DialectRule } from './dialect-variants';
-export { optionalYomVariants, withOptionalYom } from './optional-words';
+export { optionalVocativeVariants, optionalYomVariants, withOptionalWords, withOptionalYom } from './optional-words';
 export { slashAlternatives } from './alternatives';
 export { otherGenderArabic } from './rivals';
 export { knownWordTokens } from './known-words';

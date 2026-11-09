@@ -44,6 +44,8 @@ A later lesson may use a catch-up word as known (U33 may say هدول). When the
 
 Profile's level estimate counts completed lessons through the section bands. While a catch-up lesson that teaches words, in a unit up to a level's last unit (ADR 0022: A1 U16, A2 U24), is unplayed, the estimate stays below that level ("A1 · השלמות פתוחות: 3"), however far the learner is. Friends see the same capped level. A lesson added behind the learner that teaches no words (the story lessons ADR 0013 added to U09–U24) is offered on the card like any catch-up lesson but never holds the level back.
 
+**Amended 2026-11-09 (Ben's report on 1.10.25):** the cap holds the level back by **one level at most**. When the u01–u12 catch-up lessons shipped, a learner at B1 with six of them open was shown Pre-A1, which reads as a punishment for content the course added. The capped level is now never lower than one level below what the completed lessons reach (B1 shows the top of A2; `cappedCompletedLessons` in `packages/core/src/progress/catchUp.ts`). The level map's line on open catch-up lessons stays.
+
 ## Consequences
 
 - Every learner ends up with the same words at each level, whichever version of the course they started on, and nobody's place on the path moves.

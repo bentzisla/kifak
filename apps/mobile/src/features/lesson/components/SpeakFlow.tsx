@@ -737,7 +737,8 @@ function RecallStt({
           <Heard transcript={transcript} marked={marked} />
           {buttons && (
             <AppText variant="heBody" testID="speech-miss">
-              {attempt === 0 ? 'לא בדיוק. הנה איך אומרים' : passed ? 'יפה, ככה אומרים' : 'עדיין לא בדיוק. אפשר לנסות שוב'}
+              {/* After "אמרתי נכון" the sheet says "נכון!": the miss line would contradict it (Ben's report on u01.l7, 2026-11-09). */}
+              {done ? 'סימנת שאמרת נכון' : attempt === 0 ? 'לא בדיוק. הנה איך אומרים' : passed ? 'יפה, ככה אומרים' : 'עדיין לא בדיוק. אפשר לנסות שוב'}
             </AppText>
           )}
           {buttons && (
