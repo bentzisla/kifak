@@ -1,7 +1,8 @@
-import { otherGenderArabic, resolveGender } from '@app/core';
+import { otherGenderArabic, resolveGender, sayCandidates, spokenCandidates } from '@app/core';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { lexicon } from '@/data';
 import { voiceStore } from '@/data/voice';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
 import { AppText, Button, mk, mockBg2, space, useTheme } from '@/ui';
@@ -36,6 +37,7 @@ export function Speak({ exercise, gender, showTranslit, onAnswerChange, disabled
       <SpeakFlow
         nativeAudio={exercise.target}
         expected={[target.ar]}
+        score={spokenCandidates([target.ar], lexicon)}
         rivals={otherGenderArabic([exercise.target], gender)}
         disabled={disabled}
         onCantSpeak={onCantSpeak}
@@ -68,6 +70,7 @@ export function SayHeToAr({ exercise, gender, showTranslit, onAnswerChange, disa
         }
         nativeAudio={exercise.target}
         expected={expected}
+        score={sayCandidates(expected, { lexicon, addressGender: gender })}
         rivals={otherGenderArabic([exercise.target, ...(exercise.alsoAccept ?? [])], gender)}
         disabled={disabled}
         revealed={revealed}
@@ -143,6 +146,7 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
         nativeAudio={expected}
         hideNative={!revealed}
         expected={exercise.expected.map((e) => resolveGender(e, gender).ar)}
+        score={spokenCandidates(exercise.expected.map((e) => resolveGender(e, gender).ar), lexicon)}
         rivals={otherGenderArabic(exercise.expected, gender)}
         disabled={disabled}
         onCantSpeak={onCantSpeak}
