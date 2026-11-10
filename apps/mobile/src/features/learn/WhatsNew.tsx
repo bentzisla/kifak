@@ -3,13 +3,14 @@ import { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { appVersion, changelog, useAppStore } from '@/data';
+import { appVersion, pendingWhatsNew, useAppStore, whatsNew, whatsNewItems } from '@/data';
 import { AppText, Button, SheetGrabber, SheetRise, fonts, mk, useTheme } from '@/ui';
 import { textAlignStart } from '@/features/lesson/components/layout';
 
 /**
  * One-time "What's new" sheet after the installed version changes. A brand-new install records the version at the
- * end of onboarding, so it never sees this. A version without a changelog entry is recorded silently.
+ * end of onboarding, so it never sees this. It lists the learner-facing entries since the last version the learner
+ * saw (a learner who skipped updates sees all of them); when there is none, the version is recorded silently (D9).
  */
 export function WhatsNew() {
   const { theme } = useTheme();
@@ -19,22 +20,26 @@ export function WhatsNew() {
   const lastSeen = useAppStore((s) => s.prefs.lastSeenVersion);
   const updatePrefs = useAppStore((s) => s.updatePrefs);
   const [open, setOpen] = useState(false);
+  // Taken when the sheet opens: closing records appVersion, which must not empty the list while the sheet fades out.
+  const [items, setItems] = useState<string[]>([]);
 
-  const entry = changelog.find((e) => e.version === appVersion);
   const changed = ready && onboarded && lastSeen !== appVersion;
 
   useEffect(() => {
     if (!changed) return;
-    if (entry) setOpen(true);
-    else void updatePrefs({ lastSeenVersion: appVersion });
-  }, [changed, entry, updatePrefs]);
+    const pending = whatsNewItems(pendingWhatsNew(whatsNew, lastSeen, appVersion));
+    if (pending.length) {
+      setItems(pending);
+      setOpen(true);
+    } else void updatePrefs({ lastSeenVersion: appVersion });
+  }, [changed, lastSeen, updatePrefs]);
 
   const close = () => {
     setOpen(false);
     void updatePrefs({ lastSeenVersion: appVersion });
   };
 
-  if (!entry) return null;
+  if (!items.length) return null;
   const c = theme.colors;
   const gender = useAppStore.getState().prefs.addressGender;
   return (
@@ -55,9 +60,9 @@ export function WhatsNew() {
             מה חדש
           </AppText>
           {/* A long list scrolls inside the sheet; the button below always stays on screen (Ben, 1.9.68). */}
-          {entry.items.length ? (
+          {items.length ? (
             <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={{ gap: mk(8) }} testID="whats-new-list">
-              {entry.items.map((item) => {
+              {items.map((item) => {
                 const { title, body } = splitItem(heG(item, gender));
                 return (
                   <View key={item} testID="whats-new-item">
@@ -69,7 +74,7 @@ export function WhatsNew() {
             </ScrollView>
           ) : null}
           <View style={{ marginTop: mk(4) }}>
-            <Button testID="whats-new-close" title="יופי" onPress={close} fullWidth />
+            <Button testID="whats-new-close" title="סגירה" onPress={close} fullWidth />
           </View>
         </SheetRise>
       </View>

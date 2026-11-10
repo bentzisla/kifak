@@ -1,6 +1,6 @@
 # 06 · Roadmap
 
-> **Status: checked against the code on 2026-10-28.** The table says what has shipped and what is still planned; counts are left out on purpose (the course is `content/course.yaml`, the version `expo.version` in `apps/mobile/app.json`, the changes `apps/mobile/src/data/changelog.ts`). Scope decisions live in [adr/](adr/README.md).
+> **Status: checked against the code on 2026-10-28.** The table says what has shipped and what is still planned; counts are left out on purpose (the course is `content/course.yaml`, the version `expo.version` in `apps/mobile/app.json`, the changes [changelog.md](changelog.md)). Scope decisions live in [adr/](adr/README.md).
 
 | Phase | Scope | State |
 |---|---|---|
