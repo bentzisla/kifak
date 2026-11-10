@@ -1,5 +1,5 @@
 import type { DialogueLine } from '@app/content-schema';
-import { checkAnswer, heG, lineVoices, otherGenderArabic, resolveGender, type CheckResult, type SimpleAnswer } from '@app/core';
+import { checkAnswer, heG, lineVoices, otherGenderArabic, resolveGender, sayCandidates, spokenCandidates, type CheckResult, type SimpleAnswer } from '@app/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -546,6 +546,7 @@ function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSp
           holdForClip
           nativeAudio={line.text}
           expected={expected}
+          score={sayCandidates(expected, { lexicon, addressGender: gender })}
           rivals={otherGenderArabic([line.text, ...(line.alsoAccept ?? [])], gender)}
           disabled={disabled}
           revealed={revealed}
@@ -592,6 +593,7 @@ function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSp
     <SpeakFlow
       nativeAudio={line.text}
       expected={[line.text, ...(line.alsoAccept ?? [])].map((t) => resolveGender(t, gender).ar)}
+      score={spokenCandidates([line.text, ...(line.alsoAccept ?? [])].map((t) => resolveGender(t, gender).ar), lexicon)}
       rivals={otherGenderArabic([line.text, ...(line.alsoAccept ?? [])], gender)}
       disabled={disabled}
       onCantSpeak={onCantSpeak}
