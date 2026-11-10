@@ -2,7 +2,7 @@
   "expo": {
     "name": "כיפכ",
     "slug": "kifak",
-    "version": "1.10.36",
+    "version": "1.10.37",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "kifak",
@@ -67,8 +67,8 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "האפליקציה משתמשת במיקרופון כדי לשמוע אתכם אומרים משפטים בערבית ולבדוק את ההגייה. הקלטות מהתרגילים נשמרות רק במכשיר הזה, ואפשר למחוק אותן בהגדרות.",
-          "speechRecognitionPermission": "האפליקציה משתמשת בזיהוי הדיבור של המכשיר כדי לבדוק את ההגייה שלכם בערבית. כשאין במכשיר זיהוי ערבית מובנה, הדיבור נשלח לזיהוי בשירות הדיבור של הטלפון (באנדרואיד: Google).",
+          "microphonePermission": "האפליקציה משתמשת במיקרופון כדי לשמוע את המשפטים שנאמרים בערבית ולבדוק את ההגייה. הקלטות מהתרגילים נשמרות רק במכשיר הזה, ואפשר למחוק אותן בהגדרות.",
+          "speechRecognitionPermission": "האפליקציה משתמשת בזיהוי הדיבור של המכשיר כדי לבדוק את ההגייה בערבית. כשאין במכשיר זיהוי ערבית מובנה, הדיבור נשלח לזיהוי בשירות הדיבור של הטלפון (באנדרואיד: Google).",
           "androidSpeechServicePackages": [
             "com.google.android.googlequicksearchbox",
             "com.google.android.as",

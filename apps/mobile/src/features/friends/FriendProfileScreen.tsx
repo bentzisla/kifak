@@ -445,7 +445,7 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
           <>
             {unit ? <WhereBanner unitId={unit.unitId} number={unit.number} title={unit.title} /> : null}
             <View style={{ flexDirection: rowFromRight, gap: mk(6) }} testID="friend-stats">
-              <Kpi value={String(streak)} label={copy.profile.statStreak} />
+              <Kpi value={String(streak)} label={streak === 1 ? copy.profile.statStreakOne : copy.profile.statStreak} />
               <Kpi value={levelText(level.level)} label={copy.profile.statLevel} testID="friend-level-current" />
               {month30 ? <Kpi value={String(activeDayCount(month30))} label={copy.profile.statMonth} /> : <Kpi value={String(full.streakLongest)} label={copy.profile.statLongest} />}
             </View>
