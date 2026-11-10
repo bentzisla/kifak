@@ -883,7 +883,7 @@
   "ar": "قريب",
   "heTranslit": "אַרִיבּ",
   "send": "أَرِيب",
-  "note": "near; marked (u05, Ben 2026-11-05). Ben approved the retake."
+  "note": "near; marked (u05, Ben 2026-11-05). Ben approved the retake. In المطار قريب. (u13 catch-up, 2026-11-10) أَرِيب was still marked; Ben picked v3 ئَرِيب (d17cab12ba70ef6f t5) over v4 أَرِيبْ and أريبْ."
  },
  {
   "ar": "هناك",
@@ -1314,5 +1314,41 @@
   "heTranslit": "צַ'ע'ֶט",
   "send": "ضَغِط",
   "note": "blood pressure. Ben marked the plain take (u12 catch-up, 2026-11-08) and picked v4 ضَغِط (43d6429712d5e1ca t2); ضَغِطْ and ضغِطْ lost."
+ },
+ {
+  "ar": "قطار",
+  "heTranslit": "אִטַאר",
+  "send": "أِطار",
+  "note": "train. The --qaf form أطار is read atar (Ben, u13 catch-up, 2026-11-10); he picked v4 أِطار (9cc238ee423a7fc3 t1); ءِطار and إطار lost."
+ },
+ {
+  "ar": "القطار",
+  "heTranslit": "אִלְאִטַאר",
+  "send": "إلْإِطار",
+  "note": "the train. The --qaf form الأطار is read il-atar (Ben, u13 catch-up, 2026-11-10); he picked إلْإِطار on v4 (eef843a3ea28a1c8 t1) and v3 (b32fb54bd896d76a t4); إلْأِطار and الإِطار lost."
+ },
+ {
+  "ar": "الطيّارة",
+  "heTranslit": "אִטַּיַּארַה",
+  "send": "إطّيّارة",
+  "note": "the plane: the article must assimilate (it-tayyara). Ben marked the plain spelling (u13 catch-up, 2026-11-10) and picked v4 إطّيّارة in both lines (98fd94c4456692dd t1, 5d76bc81ed4bb2e9 t1); إطَّيَّارَة and اِطّيّارَه lost."
+ },
+ {
+  "ar": "بسوق",
+  "heTranslit": "בְּסוּא",
+  "send": "بْسُوءْ",
+  "note": "I drive. The --qaf form بسوأ is read baswa' (Ben and Gemini, u13 catch-up, 2026-11-10); he picked بْسُوءْ in all four lines, on v4 (ddefbf8a0fde27da t1, e2de1849d888d375 t1) and v3 (34cae497c38ffd1d t4, 96acecaf1246891c t4); بِسوء and بْسوءْ lost."
+ },
+ {
+  "ar": "بركب",
+  "heTranslit": "בַּרְכַּבּ",
+  "send": "بَرْكَبْ",
+  "note": "I ride. Ben marked the plain take (u13 catch-up, 2026-11-10) and picked v4 بَرْكَبْ (58b59c33ef06da99 t1); برْكب and بَرْكَب lost."
+ },
+ {
+  "ar": "أزمة",
+  "heTranslit": "אַזְמֶה",
+  "send": "أزْمِهْ",
+  "note": "traffic jam. The --imala form أزمِهْ is read azmihi (Ben and Gemini, u13 catch-up, 2026-11-10); he picked v4 أزْمِهْ (5024741a2109bebe t3); أزْمِه and أَزْمِه lost."
  }
 ]
