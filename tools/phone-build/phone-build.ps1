@@ -48,9 +48,10 @@ param(
   [switch]$Store
 )
 $ErrorActionPreference = 'Continue'   # native tools write progress to stderr; Run and throw check every failure
-# Renamed 2026-10-25 (the app under the old package id stays installed as a separate app). Release builds are signed
+# Renamed 2026-10-25 and again 2026-11-11 (com.bentzisla.kifak -> app.kifak, before the first Play upload): the app under
+# an old package id stays installed as a separate app. Release builds are signed
 # with the Kifak release key when ~/.gradle/gradle.properties has KIFAK_UPLOAD_* (apps/mobile/AUTH-SETUP.md 1a).
-$package = 'com.bentzisla.kifak'
+$package = 'app.kifak'
 $bucket = 'kifak-releases'
 $apiOrigin = 'https://arabic-api.arabic-v1.workers.dev'
 $clock = [Diagnostics.Stopwatch]::StartNew()

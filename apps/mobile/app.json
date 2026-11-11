@@ -2,14 +2,14 @@
   "expo": {
     "name": "כיפכ",
     "slug": "kifak",
-    "version": "1.10.28",
+    "version": "1.10.29",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "kifak",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/images/icon.png",
-      "bundleIdentifier": "com.bentzisla.kifak"
+      "bundleIdentifier": "app.kifak"
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +19,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.bentzisla.kifak",
+      "package": "app.kifak",
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",
