@@ -6,6 +6,14 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.10.30',
+    date: '2026-11-11',
+    items: [
+      'שיעור שנקטע באמצע (האפליקציה נסגרה או קרסה) מחכה לך במסך {b:היום}: אפשר להמשיך בדיוק מאיפה שהוא נעצר, עד יום אחרי',
+      'במסך הפתיחה יש עכשיו {b:יש לי כבר חשבון}: בטלפון חדש מתחברים ומקבלים את ההתקדמות מיד, בלי השאלות ובלי שיעור ראשון',
+    ],
+  },
+  {
     version: '1.10.29',
     date: '2026-11-11',
     items: ['לקראת Google Play האפליקציה הותקנה מחדש בשם חדש. ההתקדמות עוברת דרך החשבון: {התחבר|התחברי} עם אותו חשבון Google שבגרסה הקודמת'],
