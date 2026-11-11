@@ -15,18 +15,20 @@
 
 ## 2. Entry / Exit
 - **Routes (Expo Router):** `/account` ו-`/account/remove` (Stack מעל הטאבים; בלי header מובנה: שורת "חזרה" כמו ב-`WordsScreen`). המסך נקרא `remove` ולא `delete` כי ה-Worker עונה בעצמו ב-`/account/delete` בדף הציבורי של מחיקת חשבון (הקישור של Google Play), ולכן מסך באפליקציה בשם הזה לא היה נטען ברענון באתר (סקירת האבטחה, F17).
-- **פרמטרים של `/account`:** `from=first-lesson | profile | friends | invite` (קובע כותרת ויציאה), `returnTo` (נתיב פנימי מתוך רשימה סגורה: `/add/<code>`, `/friends/add`, `/(tabs)/friends`; כל ערך אחר מתעלמים ממנו). כל פרמטר אחר מתעלמים ממנו (גם `section=privacy` הישן: הגדרות הפרטיות נמצאות ב-`/friends/settings`).
+- **פרמטרים של `/account`:** `from=first-lesson | profile | friends | invite | onboarding` (קובע כותרת ויציאה), `returnTo` (נתיב פנימי מתוך רשימה סגורה: `/add/<code>`, `/friends/add`, `/(tabs)/friends`; כל ערך אחר מתעלמים ממנו). כל פרמטר אחר מתעלמים ממנו (גם `section=privacy` הישן: הגדרות הפרטיות נמצאות ב-`/friends/settings`).
 - **כניסה:**
 
 | מאיפה | איך | `from` |
 |---|---|---|
 | אחרי השיעור הראשון שהושלם | "סיום" ב-`LessonCompleteScreen`, אם האפליקציה במצב אורח (`signed-out`) ומחוברת ל-backend, ההצעה עוד לא הוצגה במכשיר (`auth.promptSeen`) והלומד השלים לכל היותר שיעור אחד (`shouldOfferSaveProgress`; לא חזרה/צ'קפוינט). `router.replace`, לא `push` | `first-lesson` |
+| Onboarding, שלב 1 | הקישור "יש לי כבר חשבון" (`onb-sign-in`, רק כשיש חשבונות בגרסה והלומד מנותק). `router.replace` (audit UX-09) | `onboarding` |
 | Profile | `AccountCard` בפרופיל (§3.4) | `profile` |
 | טאב חברים | כפתור "התחברות" כשמנותקים ([friends.md](friends.md) §4) | `friends` |
 | קישור הזמנה | נחיתה ב-`/add/<code>` כשמנותקים ([add-friend.md](add-friend.md) §3.3) | `invite` + `returnTo` |
 | Add friend | שורת "פרטיות" ([add-friend.md](add-friend.md)) ← `/friends/settings`, **לא** `/account` | — |
 
-- **יציאה:** `first-lesson`: התחברות או "לא עכשיו" ← `router.replace('/learn')`. `returnTo` קיים ← `router.replace(returnTo)`. אחרת "חזרה" ← `router.back()` (ל-Profile). מחיקה מוצלחת ← מסך סיום ← `/learn`.
+- **יציאה:** `onboarding`: כותרת "כניסה לחשבון" בלי רשימת היתרונות; "חזרה" (וגם חזרה של אנדרואיד) ← `router.replace('/onboarding')`. אחרי ההתחברות המסך מביא את ההתקדמות (`account-restoring`, "מביאים את ההתקדמות שלך…": סנכרון עד שההיסטוריה הגיעה כולה). לחשבון שיש לו היסטוריה או הגדרות המכשיר נחשב כמי שעבר onboarding (`reloadAfterSync`) ← `/learn`; חשבון חדש ← `/onboarding` עם השורה "החשבון מחובר. עוד כמה שאלות קצרות ומתחילים." (`onb-signed-in`). כשל בסנכרון ← `account-restore-failed` עם "לנסות שוב" ו"להמשיך בינתיים" (← `/onboarding`). `destinationAfterRestore` ב-`navigation.ts`. בווב ה-redirect של Google חוזר ל-`/account`, והמסך חוזר ל-`?from=onboarding` לפי מה שנשמר לפני היציאה (`rememberAfterSignIn`).
+- `first-lesson`: התחברות או "לא עכשיו" ← `router.replace('/learn')`. `returnTo` קיים ← `router.replace(returnTo)`. אחרת "חזרה" ← `router.back()` (ל-Profile). מחיקה מוצלחת ← מסך סיום ← `/learn`.
 - **הצעה חד-פעמית:** `auth.promptSeen = '1'` (דגל מכשיר ב-kv של החשבון) נכתב ברגע שהמסך מוצג (גם אם האפליקציה נסגרה), ולכן הוא לא חוזר. אחרי הדילוג החשבון נשאר זמין **רק** ב-Profile. אין תזכורות נוספות ואין "בואו נשמור" חוזר.
 - **Deep link:** אין. `/account` פנימי בלבד.
 - **ממומש במסכים קיימים:** `LessonCompleteScreen` (כלל ה"סיום", ראו [lesson-complete.md §2](lesson-complete.md)); `ProfileScreen` (`AccountCard` מתחת לשדה השם, ושורת "אחסון ואופליין", [profile.md](profile.md); משפט הפרטיות ב"אודות" הוא "ההתקדמות נשמרת במכשיר ומגובה בחשבון שלך. לא נאספים נתוני שימוש." / "ההתקדמות נשמרת רק במכשיר הזה. החשבון אופציונלי, ולא נאספים נתוני שימוש."); `_layout.tsx` (אתחול החשבון, סנכרון בחזרה לחזית וברשת).
