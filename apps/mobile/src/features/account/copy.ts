@@ -30,6 +30,18 @@ export const copy = {
     skip: 'אולי אחר כך',
     skipNote: 'אפשר להתחבר בכל רגע מהפרופיל.',
   },
+  /** "יש לי כבר חשבון" on the first onboarding step (audit UX-09). The gender is not known yet: neutral wording only. */
+  onboarding: {
+    link: 'יש לי כבר חשבון',
+    title: 'כניסה לחשבון',
+    body: 'ההתקדמות שלך תחזור למכשיר הזה, וממשיכים בדיוק מאיפה שהפסקת.',
+    restoring: 'מביאים את ההתקדמות שלך…',
+    failedTitle: 'לא הצלחנו להביא את ההתקדמות',
+    failedBody: 'אין חיבור, או שהשרת לא ענה. אפשר לנסות שוב, או להמשיך בינתיים: ההתקדמות תגיע כשיחזור החיבור.',
+    retry: 'לנסות שוב',
+    skip: 'להמשיך בינתיים',
+    newAccount: 'החשבון מחובר. עוד כמה שאלות קצרות ומתחילים.',
+  },
   benefit: {
     backupTitle: 'גיבוי',
     backupBody: 'ההתקדמות לא הולכת לאיבוד כשמחליפים או מאפסים טלפון.',

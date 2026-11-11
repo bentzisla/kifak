@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { destinationAfterSignIn, destinationOnLeave, parseAccountEntry, safeReturnTo } from './navigation';
+import { destinationAfterRestore, destinationAfterSignIn, destinationOnLeave, parseAccountEntry, safeReturnTo } from './navigation';
 
 describe('destinationAfterSignIn', () => {
   it('goes to the place the sign-in was started for, else back to the path after the first lesson, else stays', () => {
@@ -43,5 +43,22 @@ describe('the rest of the account navigation (unchanged)', () => {
     expect(destinationOnLeave({ from: 'invite', returnTo: '/add/ABCDEFGHJK' })).toBe('/add/ABCDEFGHJK');
     expect(destinationOnLeave({ from: 'first-lesson' })).toBe('/learn');
     expect(destinationOnLeave({ from: 'profile' })).toBeNull();
+  });
+});
+
+describe('signing in from onboarding (audit UX-09)', () => {
+  it('reads the entry, stays on the screen after the sign-in, and "back" returns to onboarding', () => {
+    expect(parseAccountEntry({ from: 'onboarding' })).toEqual({ from: 'onboarding' });
+    expect(destinationAfterSignIn({ from: 'onboarding' })).toBeNull();
+    // A remembered invite waits until the learner is onboarded (it opens from Friends then).
+    expect(destinationAfterSignIn({ from: 'onboarding' }, 'ABCDEFGHJK')).toBeNull();
+    expect(destinationOnLeave({ from: 'onboarding' })).toBe('/onboarding');
+  });
+
+  it('after the first sync: Today for a returning learner, onboarding for a new account, nowhere while it failed', () => {
+    expect(destinationAfterRestore({ synced: true, onboarded: true })).toBe('/learn');
+    expect(destinationAfterRestore({ synced: false, onboarded: true })).toBe('/learn');
+    expect(destinationAfterRestore({ synced: true, onboarded: false })).toBe('/onboarding');
+    expect(destinationAfterRestore({ synced: false, onboarded: false })).toBeNull();
   });
 });
