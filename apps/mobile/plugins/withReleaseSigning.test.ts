@@ -11,9 +11,9 @@ const appJson = JSON.parse(readFileSync(new URL('../app.json', import.meta.url),
 
 // The relevant part of the app/build.gradle that `expo prebuild` (Expo SDK 57) generates.
 const TEMPLATE = `android {
-    namespace 'com.bentzisla.kifak'
+    namespace 'app.kifak'
     defaultConfig {
-        applicationId 'com.bentzisla.kifak'
+        applicationId 'app.kifak'
         versionCode 1
         versionName "1.0.0"
     }
@@ -81,8 +81,8 @@ describe('app identity (audit 2026-10-25, GAP-05)', () => {
     const { expo } = appJson;
     expect(expo.name).toBe('כיפכ');
     expect(expo.slug).toBe('kifak');
-    expect(expo.android.package).toBe('com.bentzisla.kifak');
-    expect(expo.ios.bundleIdentifier).toBe('com.bentzisla.kifak');
+    expect(expo.android.package).toBe('app.kifak');
+    expect(expo.ios.bundleIdentifier).toBe('app.kifak');
   });
 
   it('opens kifak:// links', () => {
