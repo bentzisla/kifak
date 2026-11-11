@@ -15,8 +15,8 @@ What you need: the backend deployed (`backend/api/README.md`, "One-time setup") 
 | Client | Settings | Where its id goes |
 |---|---|---|
 | **Web application** | Authorized JavaScript origins: the Worker origin, e.g. `https://arabic-api.<account>.workers.dev` (add your custom domain too, and `http://localhost:8787` for `wrangler dev`). Authorized redirect URIs: `<origin>/v1/auth/google/web-callback` for each of those origins. | `extra.googleWebClientId` in `app.json` (Android and web both use it) and `GOOGLE_CLIENT_IDS` in `backend/api/wrangler.jsonc` |
-| **Android** | Package name `com.bentzisla.kifak`, and the SHA-1 of every key that signs the app, one Android client per key: the **release key** (section 1a) for the phone builds, the debug keystore for dev builds, and the **Play App Signing** key (Play Console > Setup > App signing) for store builds. | Not in the app, but **required in `GOOGLE_CLIENT_IDS`**: Google checks package and SHA-1 against the client, and the ID token an Android app gets names that Android client as its `azp`, which the Worker checks against `GOOGLE_CLIENT_IDS` (the `aud` stays the Web client id). Redeploy the Worker after adding it. |
-| **iOS** (when there is an iOS build) | Bundle ID `com.bentzisla.kifak`. | `extra.googleIosClientId` in `app.json`, and `GOOGLE_CLIENT_IDS` |
+| **Android** | Package name `app.kifak` (since 2026-11-11; `com.bentzisla.kifak` before), and the SHA-1 of every key that signs the app, one Android client per key: the **release key** (section 1a) for the phone builds, the debug keystore for dev builds, and the **Play App Signing** key (Play Console > Setup > App signing) for store builds. | Not in the app, but **required in `GOOGLE_CLIENT_IDS`**: Google checks package and SHA-1 against the client, and the ID token an Android app gets names that Android client as its `azp`, which the Worker checks against `GOOGLE_CLIENT_IDS` (the `aud` stays the Web client id). Redeploy the Worker after adding it. |
+| **iOS** (when there is an iOS build) | Bundle ID `app.kifak`. | `extra.googleIosClientId` in `app.json`, and `GOOGLE_CLIENT_IDS` |
 
 The redirect URI matters: the web app signs in by redirect (a popup is unreliable in an iPhone home-screen web app),
 so Google posts the sign-in result to `/v1/auth/google/web-callback` and refuses any URI that is not listed.
@@ -61,6 +61,23 @@ Signing with this key as the upload key, add one more Android client with the Pl
 
 **On the phone:** a new package is a new app. The old "ערבית מדוברת" app stays installed with its data; guest progress
 does not move. Sign in on the old app first (so it syncs), then sign in on כיפכ to get the progress back.
+
+## 1b. Second rename: `app.kifak` (2026-11-11, 1.10.29)
+
+Before the first Google Play upload the package and bundle id became `app.kifak` (Ben: no personal name in the id; Play
+shows it in the app's URL and it can never change after the first upload). Same key, same SHA-1, same scheme `kifak`.
+
+**Google Cloud, once, before Google sign-in works in 1.10.29** (until then the new app gets `DEVELOPER_ERROR`):
+
+1. Credentials > Create credentials > OAuth client ID > **Android**. Name `Kifak Android app.kifak (release key)`,
+   package `app.kifak`, SHA-1 `22:C8:B8:75:BE:31:66:45:05:EC:A6:E3:C7:4B:E5:68:50:59:8A:54` (section 1a). Create.
+2. Add the new client id to `GOOGLE_CLIENT_IDS` in `backend/api/wrangler.jsonc`; the merge to `main` redeploys the Worker. Done 2026-11-11: `787077342280-svf10h72…`.
+3. When no phone runs `com.bentzisla.kifak` any more, delete its two Android clients (`a4iltdmk…`, `cji50tocc…`, open
+   item E6) in the Console and drop them from `GOOGLE_CLIENT_IDS`.
+
+**On phones:** `app.kifak` installs next to the old app. The old app's update prompt offers the new APK, which installs
+as the second app. Progress moves through the account only: sign in on the old app (it syncs), then sign in on the new
+one. Guest progress stays in the old app. Uninstall the old app afterwards.
 
 ## 2. `apps/mobile/app.json`
 

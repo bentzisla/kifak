@@ -22,9 +22,15 @@ import { createSyncTransport } from './syncTransport';
 export const accountConfig = readAccountConfig(Constants.expoConfig?.extra, Platform.OS);
 export const accountAvailable = accountConfigured(accountConfig);
 
-/** `expo.extra.privacyPolicyUrl` (https only). Empty until the policy page exists: the account screen then shows no link. */
-const rawPolicyUrl = (Constants.expoConfig?.extra as Record<string, unknown> | undefined)?.['privacyPolicyUrl'];
-export const privacyPolicyUrl = typeof rawPolicyUrl === 'string' && /^https:\/\//i.test(rawPolicyUrl.trim()) ? rawPolicyUrl.trim() : '';
+/** An https URL from `expo.extra`, or '' (then the screens show no link). */
+function extraHttpsUrl(key: string): string {
+  const raw = (Constants.expoConfig?.extra as Record<string, unknown> | undefined)?.[key];
+  return typeof raw === 'string' && /^https:\/\//i.test(raw.trim()) ? raw.trim() : '';
+}
+/** `expo.extra.privacyPolicyUrl`: the Worker's /privacy page (backend/api/src/routes/legal.ts). */
+export const privacyPolicyUrl = extraHttpsUrl('privacyPolicyUrl');
+/** `expo.extra.termsUrl`: the Worker's /terms page. */
+export const termsUrl = extraHttpsUrl('termsUrl');
 
 export const authStorage = createAuthStorage(kv);
 
