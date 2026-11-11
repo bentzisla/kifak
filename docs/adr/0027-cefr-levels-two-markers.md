@@ -44,5 +44,5 @@ C1 and C2 are near-native command: effortless understanding of almost anything h
 - A learner's displayed level drops by up to one boundary on update (a learner at U20 goes from A2 to A1). The "What's new" entry says why.
 - The proven marker is honest only as far as the level list is: it is a draft until a native teacher checks it (K36).
 - `verifiable` must be added for B1 when its list is complete (open item A5). Until then no learner can be proven past A2.
-- Open: a checkpoint for Section 4 and an unscripted speaking turn in each section checkpoint (the report's recommendation 6) need new Arabic lines and Ben's ElevenLabs takes; recorded in `docs/open-items.md`.
+- Recommendation 6 is built (2026-11-11, 1.10.28): Section 4's checkpoint is u32's, and each section checkpoint (u08, u16, u24, u32) has one unscripted turn (`open`, schema 8, docs/05 §2), answered in the learner's own words and judged leniently. The turns reuse lines that already had clips, so no new take was needed.
 - The bundle carries the level list (`levelVocab` in `generated/content/course.json`, optional); content packs do not, so a catch-up lesson that arrives by pack is counted as taught only after the next app update.

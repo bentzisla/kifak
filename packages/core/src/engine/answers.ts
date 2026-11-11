@@ -23,6 +23,7 @@ import {
   type Verdict,
   withOptionalWords,
   withOptionalYom,
+  openTurnPasses,
 } from '../answer-match';
 import { isCheckpointLessonId, CHECKPOINT_LESSON_PREFIX } from './checkpoint';
 import { answerTextOf } from './answer-text';
@@ -461,10 +462,12 @@ export function isSayLine(l: Pick<Line, 'speaker' | 'userTask'>): boolean {
 }
 
 export function testedItemsOfDialogueLine(
-  line: Pick<Line, 'text'>,
+  line: Pick<Line, 'text' | 'open'>,
   lexicon: Record<string, LexiconItem>,
   opts?: TestedItemsOptions,
 ): ItemId[] {
+  // An unscripted turn (I44) tests no item: its `text` is only a model answer.
+  if (line.open) return [];
   return itemsForArabic(allForms(line.text).map((f) => f.ar), lexicon, opts);
 }
 
@@ -894,6 +897,7 @@ function checkDialogueLine(line: Line, a: SimpleAnswer, ctx: AnswerContext): Che
       return { verdict: matchTiles(placed, text.ar), correctAnswer: text };
     }
     case 'say': {
+      if (line.open) return openTurn(line, a, ctx);
       // ADR 0021 §3: graded as a `say_he_to_ar` with `hintHe` and `text`; typed (speaking off) as its `type_ar`.
       const say = sayLineExercise(line);
       if (a.kind !== 'typed') return sayHeToAr(say, a, ctx);
@@ -906,6 +910,21 @@ function checkDialogueLine(line: Line, a: SimpleAnswer, ctx: AnswerContext): Che
       // for يسلمو). The line's own text stays the answer shown.
       return speech(a, [line.text, ...(line.alsoAccept ?? [])], g, ctx.lexicon);
   }
+}
+
+/**
+ * An unscripted checkpoint turn (`open`, I44): no sentence to match, so any answer of a few course words passes
+ * (`openTurnPasses`), spoken or typed in either script. `text` is the model answer the sheet shows.
+ */
+function openTurn(line: Line, a: SimpleAnswer, ctx: AnswerContext): CheckResult {
+  const correctAnswer = resolveGender(line.text, ctx.addressGender);
+  if (a.kind === 'dont_know') return wrong(correctAnswer);
+  if (a.kind === 'skipped') return { verdict: 'correct', correctAnswer, skipped: true };
+  if (a.kind === 'self') return { verdict: a.ok ? 'correct' : 'wrong', correctAnswer };
+  const t = need(a, 'stt', 'typed');
+  const ok = t.kind === 'stt' ? openTurnPasses(t.transcript, knownWordsOf(ctx)) : openTurnPasses(t.text, knownWordsOf(ctx), t.mode);
+  const retried = t.kind === 'stt' && (t.priorMisses ?? 0) > 0;
+  return ok ? { verdict: 'correct', correctAnswer, ...(retried ? { retried: true as const } : {}) } : wrong(correctAnswer);
 }
 
 /** One check of a story: the same rules as the exercise of that shape (`choice`, `tile_build`), never `almost`. */

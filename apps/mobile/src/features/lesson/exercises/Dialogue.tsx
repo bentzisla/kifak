@@ -1,5 +1,5 @@
 import type { DialogueLine } from '@app/content-schema';
-import { checkAnswer, heG, lineVoices, otherGenderArabic, resolveGender, sayCandidates, spokenCandidates, type CheckResult, type SimpleAnswer } from '@app/core';
+import { checkAnswer, heG, lineVoices, otherGenderArabic, resolveGender, sayCandidates, scoreOpenTurn, spokenCandidates, type CheckResult, type SimpleAnswer } from '@app/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -271,7 +271,7 @@ export function Dialogue({
               speakerId={l.speaker}
               pending={pendingTask}
               hintHe={pendingTask ? l.hintHe : undefined}
-              recall={pendingTask && l.userTask === 'say' ? { revealed: !!revealed[i] } : undefined}
+              recall={pendingTask && l.userTask === 'say' ? { revealed: !!revealed[i], ...(l.open ? { open: true } : {}) } : undefined}
               gender={gender}
               showTranslit={showTranslit}
               text={shownText}
@@ -403,8 +403,11 @@ function Turn({
   speakerId: string;
   pending: boolean;
   hintHe?: string;
-  /** A pending `say` line (ADR 0021): the bubble asks for the Arabic of `hintHe`, and shows it once `revealed`. */
-  recall?: { revealed: boolean };
+  /**
+   * A pending `say` line (ADR 0021): the bubble asks for the Arabic of `hintHe`, and shows it once `revealed`. `open`: an
+   * unscripted checkpoint turn (I44), answered in the learner's own words; the line is then only an example.
+   */
+  recall?: { revealed: boolean; open?: boolean };
   gender: ExerciseProps['gender'];
   showTranslit: boolean;
   text: DialogueLine['text'];
@@ -425,14 +428,19 @@ function Turn({
   const bubble = pending && recall ? (
     <View style={[styles.bubble, styles.pending, { borderColor: colors.primary, gap: space.s2 }, corner]} testID={`dialogue-say-${index}`}>
       <AppText variant="heCaption" color="textSecondary">
-        איך אומרים בערבית?
+        {recall.open ? '{ענה|עני} במילים שלך, בערבית' : 'איך אומרים בערבית?'}
       </AppText>
       {/* ADR 0020 §5: a word of the meaning opens its Arabic in this line, as a hint that costs that item. */}
       <View testID={`dialogue-hint-${index}`}>
-        <GlossableHebrew text={heG(hintHe ?? '', gender)} variant="heH3" style={{ textAlign: 'auto' }} arabic={[resolveGender(text, gender).ar]} />
+        <GlossableHebrew text={heG(hintHe ?? '', gender)} variant="heH3" style={{ textAlign: 'auto' }} arabic={recall.open ? [] : [resolveGender(text, gender).ar]} />
       </View>
       {recall.revealed ? (
         <View testID={`dialogue-say-answer-${index}`} style={{ paddingTop: space.s1 }}>
+          {recall.open ? (
+            <AppText variant="heCaption" color="textSecondary">
+              למשל:
+            </AppText>
+          ) : null}
           <ArabicBlock text={text} gender={gender} showTranslit={showTranslit} size="S" align="start" />
         </View>
       ) : null}
@@ -539,14 +547,15 @@ function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSp
   if (line.userTask === 'say') {
     // ADR 0021 §2: the recall flow of `say_he_to_ar` (no phrase hints, record & compare, no mic), or typing with speaking off.
     if (skipSpeaking) return <SayTyped gender={gender} disabled={disabled} onCommit={onCommit} />;
-    const expected = [line.text, ...(line.alsoAccept ?? [])].map((t) => resolveGender(t, gender).ar);
+    // An unscripted turn (I44) has no sentence to compare with: the transcript is scored by itself (core `scoreOpenTurn`).
+    const expected = line.open ? [] : [line.text, ...(line.alsoAccept ?? [])].map((t) => resolveGender(t, gender).ar);
     return (
       <View style={{ alignSelf: 'stretch' }} testID="line-say">
         <RecallFlow
           holdForClip
           nativeAudio={line.text}
           expected={expected}
-          score={sayCandidates(expected, { lexicon, addressGender: gender })}
+          {...(line.open ? { scorer: (t: string) => scoreOpenTurn(t, knownWords()) } : { score: sayCandidates(expected, { lexicon, addressGender: gender }) })}
           rivals={otherGenderArabic([line.text, ...(line.alsoAccept ?? [])], gender)}
           disabled={disabled}
           revealed={revealed}

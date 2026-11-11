@@ -190,17 +190,10 @@ exercises:
     heTranslit: אַנַא מִן אִלְאֻדְס
   promptHe: אבו סמיר שואל מאיפה {אתה|את}. {ענה|עני}.
 - kind: say_he_to_ar
-  promptHe: מה {שְׁלוֹמְךָ|שְׁלוֹמֵךְ}?
+  promptHe: '{שאל|שאלי} את אבו סמיר: מה שלומך?'
   target:
-    ar: كيفك؟
-    heTranslit: כִּיפַכּ / כִּיפִכּ
-    byGender:
-      m:
-        ar: كيفَك؟
-        heTranslit: כִּיפַכּ
-      f:
-        ar: كيفِك؟
-        heTranslit: כִּיפִכּ
+    ar: كيفَك؟
+    heTranslit: כִּיפַכּ
 - kind: speak_respond
   questionAudio:
     ar: تشرّفنا

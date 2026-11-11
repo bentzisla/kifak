@@ -529,6 +529,10 @@ function validateDialogueLine(ctx, file, line, where) {
   if (line.speaker === 'user' && line.userTask !== 'say' && !(isStr(line.hintHe) && line.hintHe.trim() !== '')) {
     report.error(file, `${where}.hintHe`, 'a learner turn (speaker: user) needs a non-empty hintHe: what to say, in Hebrew meaning (docs/05 §2)');
   }
+  // I44: `open` (an unscripted turn) only on a checkpoint's learner `speak` line; validateCheckpoint checks the rest.
+  if (line.open !== undefined && (line.open !== true || !/^checkpoint\./.test(where))) {
+    report.error(file, `${where}.open`, 'open is "true" or absent, and only on a learner turn of a unit checkpoint (an unscripted turn, I44)');
+  }
   if (line.userTask === 'say') validateSayLine(ctx, file, line, where);
   else if (line.userTask === 'tile_build' && line.alsoAccept !== undefined) validateTileLineAlternatives(report, file, line, where);
   else if ((line.userTask ?? 'speak') === 'speak' && line.alsoAccept !== undefined) {
@@ -1342,7 +1346,18 @@ function validateCheckpoint(ctx, file, unit) {
   cp.turns.forEach((t, i) => {
     validateDialogueLine(ctx, file, t, `checkpoint.turns[${i}]`);
     if (isObj(t) && t.userTask === 'say') ctx.report.error(file, `checkpoint.turns[${i}].userTask`, 'userTask "say" is not allowed in a checkpoint: its rubric is open speech (ADR 0021 §4)');
+    if (isObj(t) && t.open === true) {
+      // An unscripted turn (I44): the learner answers the hint's open question in their own words; `text` is a model answer.
+      if (t.speaker !== 'user' || (t.userTask ?? 'speak') !== 'speak') ctx.report.error(file, `checkpoint.turns[${i}].open`, 'an open turn is a learner line (speaker: user) with userTask "speak"');
+      if (t.alsoAccept !== undefined) ctx.report.error(file, `checkpoint.turns[${i}].alsoAccept`, 'an open turn takes any answer: it has no alsoAccept');
+      if (isObj(t.text) && isStr(t.text.ar) && t.text.ar.trim().split(/\s+/).length < 3) ctx.report.error(file, `checkpoint.turns[${i}].text`, 'the model answer of an open turn has at least 3 words (core OPEN_MIN_WORDS), or it would not pass itself');
+    }
   });
+  // ADR 0027 recommendation 6: a section checkpoint has one unscripted turn, judged leniently; another checkpoint at most one.
+  const openTurns = cp.turns.filter((t) => isObj(t) && t.open === true).length;
+  if (openTurns > 1 || (openTurns === 0 && ctx.sectionCheckpointUnits?.has(unit.id))) {
+    ctx.report.warn(file, 'checkpoint.turns', 'a section checkpoint has exactly one unscripted learner turn (open: true), any other checkpoint at most one: an open question answered in the learner\'s own words (I44)');
+  }
   validateSpeakerCap(ctx, file, cp.turns, 'checkpoint.turns');
 }
 
@@ -1537,6 +1552,10 @@ export function validate(contentDir, options = {}) {
     try {
       course = loadYaml(coursePath);
       if (course && Array.isArray(course.enabledExerciseKinds)) ctx.enabledKinds = new Set(course.enabledExerciseKinds);
+      // The last unit of each section that has a section checkpoint (cp1..): its own checkpoint is that section's (I44).
+      if (course && Array.isArray(course.sections)) {
+        ctx.sectionCheckpointUnits = new Set(course.sections.filter((sec) => isObj(sec) && isObj(sec.checkpoint) && Array.isArray(sec.units) && sec.units.length > 0).map((sec) => sec.units[sec.units.length - 1]?.id));
+      }
       hebrewCopy.push({ file: 'course.yaml', data: course });
     } catch (e) {
       report.error('course.yaml', '', `YAML parse error: ${e.message}`);
