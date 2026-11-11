@@ -7,8 +7,8 @@ import type { AppEnv } from "../env";
  * text; `docs/privacy-policy.md` points here. Fixed strings with no request data, so nothing to escape.
  * A change of substance updates UPDATED_HE / UPDATED_EN and says so in the app's What's new (policy §8).
  */
-const UPDATED_HE = "10 בנובמבר 2026";
-const UPDATED_EN = "10 November 2026";
+const UPDATED_HE = "11 בנובמבר 2026";
+const UPDATED_EN = "11 November 2026";
 const CONTACT = "kifak.app@gmail.com";
 
 function page(title: string, body: string): string {
@@ -73,7 +73,7 @@ export const PRIVACY_PAGE = page(
   <li><b>כל משתמש מחובר</b>: יכול לחפש אותך לפי שם משתמש (אם יש לך ובחרת שיהיה אפשר למצוא אותך), ולראות שם ושם משתמש.</li>
   <li><b>מי שאישרת שיעקוב אחריך</b>: תמונה, רצף, היום האחרון שלמדת, ימי הלימוד השבוע, כמה מילים התחזקו השבוע, היחידה והרמה; בפרופיל גם הרצף הארוך, XP כולל וגרף של ימים.</li>
   <li><b>אף אחד</b> לא רואה את האימייל או את המזהה ב-Google. אין דירוג לפי XP.</li>
-  <li><b>אנחנו</b>: קוראים דיווחי בעיות כדי לתקן את הקורס. לא מוכרים מידע, אין פרסומות, אין כלי ניתוח (אנליטיקס) ואין מעקב.</li>
+  <li><b>אנחנו</b>: קוראים דיווחי בעיות כדי לתקן את הקורס. לא מוכרים מידע, אין פרסומות ואין מעקב.</li>
 </ul>
 
 <h2>4. צדדים שלישיים</h2>
@@ -136,7 +136,7 @@ export const PRIVACY_PAGE = page(
   <li><b>Any signed-in user</b>: can find you by handle (if you have one and chose to be findable) and see your name and handle.</li>
   <li><b>People you approved as followers</b>: your photo, streak, last active day, active days this week, words strengthened this week, current unit and level; on your profile also your longest streak, total XP and a day chart.</li>
   <li><b>Nobody</b> sees your email or Google id. Nothing ranks people by XP.</li>
-  <li><b>We</b> read problem reports to fix the course. We do not sell data, show ads, use analytics or track you.</li>
+  <li><b>We</b> read problem reports to fix the course. We do not sell data, show ads or track you.</li>
 </ul>
 
 <h2>4. Third parties</h2>
