@@ -6,6 +6,8 @@
 
 const CLITIC_PREFIXES = ['ال', 'و', 'ب', 'ل']; // longest first for ال
 const CLITIC_SUFFIXES = ['كم', 'هم', 'ها', 'نا', 'ي', 'ك', 'و']; // longest first
+/** Possessive endings that take the place of the -i ("my") a lexicon word is listed with. */
+const POSSESSIVE_SUFFIXES = ['كم', 'كو', 'هم', 'هن', 'كن', 'ها', 'نا', 'ك', 'و', 'ه'];
 
 /** Marks dropped before any comparison: tashkeel U+064B-0652, dagger alef U+0670, tatweel U+0640. */
 export function stripArabicMarks(s) {
@@ -80,6 +82,14 @@ export function tokenKnown(token, knownStems) {
       if (!seen.has(rest)) { seen.add(rest); queue.push(rest); }
     }
   }
+
+  // A possessive on a word the lexicon lists with "my" (بدّي, أختي, ابني): بدّك, أختو, أختها, ابنك are the same word.
+  for (const sfx of POSSESSIVE_SUFFIXES) {
+    if (norm.endsWith(sfx) && norm.length > sfx.length + 1 && knownStems.has(`${norm.slice(0, -sfx.length)}ي`)) return true;
+  }
+
+  // The feminine of a listed adjective or noun: قريبة for قريب.
+  if (norm.endsWith('ة') && norm.length > 3 && knownStems.has(norm.slice(0, -1))) return true;
 
   // ة ↔ ه tolerance on the original token
   const alt = norm.endsWith('ه')
@@ -191,7 +201,8 @@ export function checkLessonTokenComposition(lesson, file, knownStems, warn) {
   const visitAr = (ar, where) => {
     if (typeof ar !== 'string' || !ar.trim()) return;
     if (!isComposedOfKnown(ar, knownStems)) {
-      warn(file, where, `Arabic not composed of known lexicon/character stems: "${ar}"`);
+      const unknown = [...new Set(tokenizeArabic(ar).filter((t) => !/^_+$/.test(t) && !tokenKnown(t, knownStems)))];
+      warn(file, where, `Arabic not composed of known lexicon/character stems: "${ar}"${unknown.length ? ` (unknown: ${unknown.join(' ')})` : ''}`);
     }
   };
 

@@ -1,13 +1,33 @@
-import type { LocalContent, UpdateOptions, UpdateSummary } from './types';
+import manifestJson from '../../../../../generated/packs/manifest.json';
+import { bundledUnitIds } from '../content';
+import type { LocalContent, RemoteManifest, UpdateOptions, UpdateSummary } from './types';
+import { fetchWebUnits, type WebContent } from './webContent';
 
 /**
- * Web has no content store. The deployed web app is built together with the content it serves (one origin, ADR 0007
- * §5), so it always ships the current bundled content and has nothing to download or keep. Same API as
- * store.native.ts; every function is a no-op.
+ * The web content store. Same API as store.native.ts. The web app is built together with the content it serves (one
+ * origin, ADR 0007 §4/§5): it bundles Section 0/1 and `loadLocalPacks` fetches every later unit of the same build
+ * from `/content/` (webContent.ts). Nothing is downloaded to keep: the browser's HTTP cache holds the unit files, and
+ * there is nothing to update or remove.
  */
 
+let loading: Promise<WebContent> | undefined;
+
+function load(): Promise<WebContent> {
+  if (!loading) {
+    const fetchFn = typeof fetch === 'function' ? fetch : undefined;
+    loading = fetchFn
+      ? fetchWebUnits({ manifest: manifestJson as unknown as RemoteManifest, bundledUnitIds, fetch: fetchFn })
+      : Promise.resolve({ local: { units: [], applied: null, clipKeys: new Set<string>(), problems: [] }, inventory: {} });
+    // A load that missed units is not kept, so the next boot tries them again.
+    void loading.then((c) => {
+      if (c.local.problems.length > 0) loading = undefined;
+    });
+  }
+  return loading;
+}
+
 export async function loadLocalPacks(): Promise<LocalContent> {
-  return { units: [], applied: null, clipKeys: new Set(), problems: [] };
+  return (await load()).local;
 }
 
 export async function updatePacks(_options?: UpdateOptions): Promise<UpdateSummary> {
@@ -19,9 +39,9 @@ export function contentDownloadsEnabled(): boolean {
   return false;
 }
 
-/** Bytes of each downloaded unit: nothing is downloaded on web. */
+/** Bytes of each unit fetched from the build's own packs, so they count as on the device. */
 export async function contentInventory(): Promise<Record<string, number>> {
-  return {};
+  return { ...(await load()).inventory };
 }
 
 /** Deletes a downloaded unit: there is none on web. */

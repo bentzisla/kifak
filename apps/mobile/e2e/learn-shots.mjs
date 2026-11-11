@@ -2,22 +2,12 @@
 // Usage: node e2e/learn-shots.mjs  (SHOTS_DIR to choose the folder; CHROMIUM_PATH to use an installed browser).
 import { chromium } from 'playwright';
 import fs from 'node:fs';
-import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { serveDist } from './lib/harness.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const webDir = path.resolve(here, '../dist-web');
-const server = http.createServer((req, res) => {
-  let f = path.join(webDir, decodeURIComponent(req.url.split('?')[0]));
-  if (!f.startsWith(webDir)) { res.writeHead(403); return res.end(); }
-  if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
-  if (!fs.existsSync(f)) f = path.join(webDir, 'index.html');
-  const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.ttf': 'font/ttf', '.png': 'image/png', '.json': 'application/json' };
-  res.writeHead(200, { 'content-type': types[path.extname(f)] ?? 'application/octet-stream' });
-  fs.createReadStream(f).pipe(res);
-}).listen(0);
-const base = `http://localhost:${server.address().port}/`;
+const { server, base } = serveDist(here);
 const out = process.env.SHOTS_DIR || path.resolve(here, '../dist-web-shots');
 fs.mkdirSync(out, { recursive: true });
 const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
