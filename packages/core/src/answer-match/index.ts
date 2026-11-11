@@ -6,6 +6,7 @@ export { optionalVocativeVariants, optionalYomVariants, withOptionalWords, withO
 export { slashAlternatives } from './alternatives';
 export { otherGenderArabic } from './rivals';
 export { knownWordTokens } from './known-words';
+export { openTurnPasses, openTurnWords, scoreOpenTurn, OPEN_MIN_KNOWN, OPEN_MIN_WORDS } from './open-turn';
 export { normalizeTranslit } from './translit';
 export { levenshtein, diffChars, type DiffSegment } from './distance';
 export { addressNumberSwap, type AddressNumber } from './address-number';

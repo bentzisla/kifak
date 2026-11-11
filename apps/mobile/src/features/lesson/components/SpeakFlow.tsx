@@ -1,5 +1,5 @@
 import type { ArText } from '@app/content-schema';
-import { heG, normalizeArabic } from '@app/core';
+import { heG, normalizeArabic, type SpeechResult } from '@app/core';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Animated, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -553,6 +553,8 @@ interface RecallProps {
   expected: string[];
   /** What the answer is scored against (core `spokenCandidates` / `sayCandidates`); absent: `expected`. */
   score?: string[];
+  /** Scores the transcript itself (an unscripted checkpoint turn, core `scoreOpenTurn`): `expected` is then empty. */
+  scorer?: (transcript: string) => SpeechResult;
   /** The other addressee gender's forms (`otherGenderArabic`): a transcript nearer to them is a miss (audit ENG-03). */
   rivals?: readonly string[];
   disabled: boolean;
@@ -590,7 +592,7 @@ interface RecallProps {
  *    "לא הצלחתי".
  *  - No microphone: "אמרו בקול, ואז הציגו את התשובה", "הצג תשובה", then the same two self-check buttons. Never blocks.
  */
-export function RecallFlow({ nativeAudio, expected, score, rivals, disabled, revealed, onReveal, onStt, onSelf, onDontKnow, onCantSpeak, answer, holdForClip = false }: RecallProps) {
+export function RecallFlow({ nativeAudio, expected, score, scorer, rivals, disabled, revealed, onReveal, onStt, onSelf, onDontKnow, onCantSpeak, answer, holdForClip = false }: RecallProps) {
   const micOn = useAppStore((s) => s.prefs.micOn);
   const gender = useAppStore((s) => s.prefs.addressGender);
   const { play, playing, enabled } = useArabicAudio();
@@ -625,7 +627,7 @@ export function RecallFlow({ nativeAudio, expected, score, rivals, disabled, rev
   return (
     <View style={styles.wrap}>
       {useStt ? (
-        <RecallStt speech={speech} expected={expected} {...(score ? { score } : {})} rivals={rivals} disabled={disabled} onReveal={onReveal} onSelf={onSelf} onStt={onStt} clipHeard={holdForClip ? clipHeard.current.promise : Promise.resolve()} />
+        <RecallStt speech={speech} expected={expected} {...(score ? { score } : {})} {...(scorer ? { scorer } : {})} rivals={rivals} disabled={disabled} onReveal={onReveal} onSelf={onSelf} onStt={onStt} clipHeard={holdForClip ? clipHeard.current.promise : Promise.resolve()} />
       ) : !speech.ready || perm === 'checking' ? (
         <AppText variant="heSmall" color="textSecondary">
           בודקים מיקרופון…
@@ -676,6 +678,7 @@ function RecallStt({
   speech,
   expected,
   score,
+  scorer,
   rivals,
   disabled,
   onReveal,
@@ -687,6 +690,7 @@ function RecallStt({
   expected: string[];
   /** What the answer is scored against (core `spokenCandidates` / `sayCandidates`); absent: `expected`. */
   score?: string[];
+  scorer?: (transcript: string) => SpeechResult;
   rivals?: readonly string[];
   disabled: boolean;
   onReveal: () => void;
@@ -738,7 +742,7 @@ function RecallStt({
             disabled={disabled}
             level={speech.level}
             // No phrase hints: the answer is recalled, not read (ADR 0017 decision 7).
-            onPress={() => (listening || state === 'starting' ? speech.stop() : speech.start(expected, { hints: false, ...(rivals ? { rivals } : {}), ...(score ? { score } : {}) }))}
+            onPress={() => (listening || state === 'starting' ? speech.stop() : speech.start(expected, { hints: false, ...(rivals ? { rivals } : {}), ...(score ? { score } : {}), ...(scorer ? { scorer } : {}) }))}
           />
           <SpeechHint state={state} heardNothing={speech.heardNothing} />
         </>

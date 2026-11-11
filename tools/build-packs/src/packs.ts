@@ -24,7 +24,7 @@ export const PACK_VERSION = 1;
 // 6: dialogue `userTask: "say"` + `alsoAccept` (ADR 0021): an older app would show the hidden line as a `speak` line.
 // 7: `Unit.readingDrill` + `Unit.newLetters` (ADR 0025): an older app would show a reading drill's transliteration and
 //    give the answer away.
-export const CONTENT_SCHEMA_VERSION = 7;
+export const CONTENT_SCHEMA_VERSION = 8;
 
 /** The part of a tools/tts-azure/manifest.json row this build needs. */
 export interface TtsManifestRow {
