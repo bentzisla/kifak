@@ -110,17 +110,10 @@ exercises:
     heTranslit: אַהּ
   answer: 0
 - kind: say_he_to_ar
-  promptHe: אהלן גם {לְךָ|לָךְ}
+  promptHe: '{ענה|עני} לאבו סמיר: אהלן גם לך'
   target:
-    ar: أهلا فيك / فيكِ
-    heTranslit: אַהְלַן פִיכּ / פִיכִּי
-    byGender:
-      m:
-        ar: أهلا فيك
-        heTranslit: אַהְלַן פִיכּ
-      f:
-        ar: أهلا فيكِ
-        heTranslit: אַהְלַן פִיכִּי
+    ar: أهلا فيك
+    heTranslit: אַהְלַן פִיכּ
 - kind: speak_respond
   questionAudio:
     ar: كيفك؟

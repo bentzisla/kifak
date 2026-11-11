@@ -6,6 +6,14 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.10.28',
+    date: '2026-11-11',
+    items: [
+      'ברכות שאומרים למישהו, כמו {ar:كيفك؟}, {ar:سلامتك} ו{ar:يعطيك العافية}, מוצגות עכשיו בשתי הצורות: לגבר ולאישה. הסיומת הולכת לפי מי ששומע, לא לפי מי שמדבר',
+      'בתרגילים שבהם {אתה פונה|את פונה} למישהו כתוב למי (למשל {b:שאלו את כרים: מה שלומך?})',
+    ],
+  },
+  {
     version: '1.10.27',
     date: '2026-11-09',
     items: [
