@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Platform, Pressable, View } from 'react-native';
+import { Linking, Platform, Pressable, View } from 'react-native';
 
 import { heG } from '@app/core';
 import { appVersion, changelog, contentDownloadsEnabled, useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
@@ -11,6 +11,7 @@ import { AppText, Button, Icon, Screen, SegmentedControl, mk, useTheme } from '@
 import { AccountCard } from '@/features/account/AccountCard';
 
 import { useAccountStore } from '@/features/account';
+import { privacyPolicyUrl, termsUrl } from '@/features/account/runtime';
 import { CollapseControl } from '@/features/whatsNew/CollapseControl';
 import { useSessionOpen } from '@/features/whatsNew/sessionOpen';
 
@@ -402,6 +403,18 @@ export function SettingsScreen() {
                 ? 'ההתקדמות נשמרת במכשיר ומגובה בחשבון שלך. לא נאספים נתוני שימוש.'
                 : 'ההתקדמות נשמרת רק במכשיר הזה. החשבון אופציונלי, ולא נאספים נתוני שימוש.'}
             </AppText>
+            {privacyPolicyUrl ? (
+              <>
+                <Divider />
+                <DisclosureRow testID="settings-privacy" title="מדיניות פרטיות" onPress={() => void Linking.openURL(privacyPolicyUrl)} />
+              </>
+            ) : null}
+            {termsUrl ? (
+              <>
+                <Divider />
+                <DisclosureRow testID="settings-terms" title="תנאי שימוש" onPress={() => void Linking.openURL(termsUrl)} />
+              </>
+            ) : null}
           </Group>
 
           <ResetProgress />
