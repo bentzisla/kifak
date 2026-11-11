@@ -6,8 +6,14 @@ the phone; `docs/release.md` says when.
 ```powershell
 powershell -File tools\phone-build\phone-build.ps1 [-Ref origin/main] [-Worktree C:\dev\ArabicLearning-build]
                [-ForcePrebuild] [-NoInstall] [-KeepDaemon] [-SkipChecks] [-NoPublish] [-Arch arm64-v8a]
-               [-Bundle section1|full]
+               [-Bundle section1|full] [-Store]
 ```
+
+**`-Store`: the Google Play build.** Same steps 1–5, but Gradle runs `bundleRelease` (an `.aab` with every ABI, which
+Play splits per phone) with `KIFAK_STORE=1`, so `extra.storeBuild` turns off the in-app "new version" prompt (Play forbids
+an app that updates itself outside Play). It never installs or publishes: upload
+`android\app\build\outputs\bundle\release\app-release.aab` in the Play Console. Every Play upload needs a higher
+versionCode, so bump `expo.version` first as for any release. The rest of the store steps: `docs/store/google-play.md`.
 
 What it does, in order (the script's header has the details):
 

@@ -11,9 +11,11 @@ import { AppText, Button, Icon, useTheme } from '@/ui';
 import { CHECK_INTERVAL_MS, fetchLatestRelease, megabytes, parseSnooze, UPDATE_SNOOZE_KEY, updateToOffer } from './offer';
 
 const baseUrl = readAccountConfig(Constants.expoConfig?.extra, Platform.OS).baseUrl;
+/** The Google Play build (`KIFAK_STORE=1`, app.config.js): Play updates it, and Play forbids any other update path. */
+const storeBuild = (Constants.expoConfig?.extra as Record<string, unknown> | undefined)?.['storeBuild'] === true;
 
 /**
- * "A new version is available" (Android only: the web app is always the newest, and Kifak is not in a store). Asks the
+ * "A new version is available" (Android builds outside Google Play only: the web app is always the newest, and Play updates its own build). Asks the
  * Worker's update channel on start and when the app comes back to the foreground, at most every CHECK_INTERVAL_MS, and
  * only after onboarding and the What's new sheet, so two sheets never stack. "Download" opens the APK's URL in the
  * browser, which downloads it for Android's installer; the APK is signed with the same key, so it installs over this
@@ -27,7 +29,7 @@ export function UpdatePrompt() {
   const [offer, setOffer] = useState<AndroidRelease | null>(null);
   const lastCheck = useRef(0);
 
-  const enabled = Platform.OS === 'android' && !__DEV__ && baseUrl !== '' && ready && onboarded && whatsNewSeen;
+  const enabled = Platform.OS === 'android' && !__DEV__ && !storeBuild && baseUrl !== '' && ready && onboarded && whatsNewSeen;
 
   const check = useCallback(async () => {
     const now = Date.now();

@@ -2,7 +2,7 @@
   "expo": {
     "name": "כיפכ",
     "slug": "kifak",
-    "version": "1.10.27",
+    "version": "1.10.28",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "kifak",
@@ -19,7 +19,16 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.bentzisla.kifak"
+      "package": "com.bentzisla.kifak",
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "com.google.android.c2dm.permission.RECEIVE"
+      ]
     },
     "web": {
       "output": "static",
@@ -51,7 +60,7 @@
         }
       ],
       "expo-sqlite",
-      "expo-audio",
+      ["expo-audio", { "enableBackgroundPlayback": false }],
       "expo-localization",
       "expo-notifications",
       [
@@ -84,7 +93,8 @@
       "apiBaseUrl": "https://arabic-api.arabic-v1.workers.dev",
       "googleWebClientId": "787077342280-pq9es8d66dh57e4bpr6vp076jv3h9qqk.apps.googleusercontent.com",
       "googleIosClientId": "",
-      "privacyPolicyUrl": ""
+      "privacyPolicyUrl": "https://arabic-api.arabic-v1.workers.dev/privacy",
+      "termsUrl": "https://arabic-api.arabic-v1.workers.dev/terms"
     }
   }
 }

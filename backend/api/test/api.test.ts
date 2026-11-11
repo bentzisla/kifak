@@ -70,6 +70,19 @@ describe("the deployed wiring", () => {
     expect(await res.text()).toContain("מחיקת חשבון");
   });
 
+  it("serves the privacy policy and the terms of use from the Worker, in Hebrew and English, with no [CHECK] left", async () => {
+    for (const [path, he, en] of [["/privacy", "מדיניות פרטיות", "Privacy policy"], ["/terms", "תנאי שימוש", "Terms of use"]] as const) {
+      const res = await get(path);
+      expect(res.status, path).toBe(200);
+      expect(res.headers.get("content-type"), path).toContain("text/html");
+      const html = await res.text();
+      expect(html, path).toContain(he);
+      expect(html, path).toContain(en);
+      expect(html, path).toContain("kifak.app@gmail.com");
+      expect(html, path).not.toMatch(/\[CHECK|\[\[DATE/);
+    }
+  });
+
   // The app's own screens live under /account too (/account and /account/remove). The Worker runs first for /account/*,
   // so a reload of one of them must be handed to the web app, and only /account/delete is the Worker's own page: the app's
   // deletion screen is /account/remove for that reason (security review F17).
