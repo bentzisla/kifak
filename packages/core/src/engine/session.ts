@@ -230,15 +230,21 @@ export interface QueueEntry {
 
 /**
  * Accumulated per-item outcome across all attempts in this session. `wrong` (again) and `almost` (hard) come from
- * an exercise that is the item's whole text; `weak` (hard) from a sentence the item only occurs in, which was
- * missed or almost right without the diff blaming this item; `slow` (hard) and `easy` come from answer latency.
- * `recall` / `recognized` say what kind of exercise answered the item right (ADR 0019 §3, `EVIDENCE_OF_KIND`).
- * Precedence: wrong > almost / weak / slow > easy > recall (good) > recognized only (hard) > neither (good).
+ * an exercise that is the item's whole text, or a sentence the item occurs in that was almost right (`almost`) or whose diff
+ * blamed this item (`wrong`); `weak` from a sentence the item only occurs in, which was missed without the diff blaming it; `hinted` from a hint that showed the item; `slow` (hard) and `easy` come from
+ * answer latency. `recall` / `recognized` say what kind of exercise answered the item right (ADR 0019 §3, `EVIDENCE_OF_KIND`).
+ * Precedence (decision D10): wrong > almost / slow > easy > recall (good) > recognized only (hard, recognition only) >
+ * anything else (weak, hinted, a clean pass of a re-queued exercise: no grade, no evidence either way).
  */
 export interface ItemOutcome {
   wrong: boolean;
   almost: boolean;
   weak: boolean;
+  /**
+   * Decision D10 (audit SRS-01): a hint showed this item (ADR 0020 §5), or the whole answer was found with a hint (§3). The learner
+   * did not produce it from memory, and did not fail it either: no grade unless another answer of the session gives one.
+   */
+  hinted?: boolean;
   /** A first-try correct answer much slower than the learner's median (or a choice after 12 s): FSRS `hard`. */
   slow: boolean;
   /** A first-try correct production answer much faster than the median: FSRS `easy` when nothing else is flagged. */
@@ -484,10 +490,20 @@ function markItems(
   return next;
 }
 
-function markConstituents(outcomes: Record<ItemId, ItemOutcome>, credit: ConstituentCredit): Record<ItemId, ItemOutcome> {
+function markHinted(outcomes: Record<ItemId, ItemOutcome>, ids: readonly ItemId[]): Record<ItemId, ItemOutcome> {
+  const next = { ...outcomes };
+  for (const id of ids) next[id] = { ...(next[id] ?? NO_OUTCOME), hinted: true };
+  return next;
+}
+
+/**
+ * `credit.weak` of an `almost` answer (a typo, "I said it right", a pass after a recognizer miss) is effortful recall: `almost`
+ * (hard). Of a wrong answer it is an item the diff did not blame: `weak`, no evidence either way (decision D10, audit C5).
+ */
+function markConstituents(outcomes: Record<ItemId, ItemOutcome>, credit: ConstituentCredit, verdict: Verdict): Record<ItemId, ItemOutcome> {
   const next = { ...outcomes };
   for (const id of credit.good) next[id] = next[id] ?? NO_OUTCOME;
-  for (const id of credit.weak) next[id] = { ...(next[id] ?? NO_OUTCOME), weak: true };
+  for (const id of credit.weak) next[id] = { ...(next[id] ?? NO_OUTCOME), ...(verdict === 'almost' ? { almost: true } : { weak: true }) };
   for (const id of credit.wrong) next[id] = { ...(next[id] ?? NO_OUTCOME), wrong: true };
   return next;
 }
@@ -521,6 +537,7 @@ function markExercise(
   evidence: Evidence = 'recall',
   revealed: ReadonlySet<ItemId> = NONE_REVEALED,
   requireAll = false,
+  hintedAll = false,
 ): Record<ItemId, ItemOutcome> {
   // A clean pass of a repetition kind proves nothing; `almost` (a pass only after a recognizer miss, a typo) still grades `hard`.
   if (evidence === 'repetition' && result.verdict === 'correct') return outcomes;
@@ -530,13 +547,14 @@ function markExercise(
     result.blamed && revealed.size > 0
       ? { ...blamed, wrong: blamed.wrong.filter((id) => !revealed.has(id)), weak: [...blamed.weak, ...blamed.wrong.filter((id) => revealed.has(id))] }
       : blamed;
-  let marked = markConstituents(markItems(outcomes, whole, result.verdict), credit);
+  let marked = markConstituents(markItems(outcomes, whole, result.verdict), credit, result.verdict);
   if (result.verdict !== 'correct') return marked;
-  // ADR 0020 §5: an item a hint showed was not produced from memory: `hard`, no evidence, no latency.
+  // ADR 0020 §3, §5: an item a hint showed (all of them when the answer was found with a hint) was not produced from memory:
+  // `hinted` (no grade, decision D10), no evidence, no latency.
   const credited = [...whole, ...credit.good];
-  const shown = credited.filter((id) => revealed.has(id));
-  const own = shown.length > 0 ? credited.filter((id) => !revealed.has(id)) : credited;
-  if (shown.length > 0) marked = markItems(marked, shown, 'almost');
+  const shown = hintedAll ? credited : credited.filter((id) => revealed.has(id));
+  const own = shown.length > 0 ? credited.filter((id) => !shown.includes(id)) : credited;
+  if (shown.length > 0) marked = markHinted(marked, shown);
   marked = markEvidence(marked, own, evidence);
   return latency ? markLatency(marked, own, latency) : marked;
 }
@@ -551,9 +569,13 @@ function recordItems(
   latency?: LatencyFlag,
   hinted = false,
   revealed: ReadonlySet<ItemId> = NONE_REVEALED,
+  retry = false,
 ): Record<ItemId, ItemOutcome> {
   // A skipped line / exercise is not assessed: no item is credited or blamed for it.
   if (result.skipped && exercise.kind !== 'dialogue') return outcomes;
+  // Decision D10: a re-queued exercise is answered after its correct answer was shown, so a clean pass of it credits
+  // nothing (as a clean pass of a repetition kind); a miss or an `almost` still grades as on a first try.
+  const evidenceOf = (e: Evidence): Evidence => (retry ? 'repetition' : e);
   if (exercise.kind === 'story') {
     let out = outcomes;
     if (answer.kind !== 'story') return out;
@@ -562,7 +584,7 @@ function recordItems(
       const checkResult = result.lines?.[i];
       if (!line || !checkResult) return;
       const evidence: Evidence = line.check?.kind === 'build' ? 'recall' : 'recognition';
-      out = markExercise(out, testedItemsOfDialogueLine(line, ctx.lexicon, ctx), [constituentTextOfDialogueLine(line, ctx.addressGender)], checkResult, ctx, undefined, evidence);
+      out = markExercise(out, testedItemsOfDialogueLine(line, ctx.lexicon, ctx), [constituentTextOfDialogueLine(line, ctx.addressGender)], checkResult, ctx, undefined, evidenceOf(evidence));
     });
     return out;
   }
@@ -579,7 +601,7 @@ function recordItems(
         lineHardOnly(line, lineAnswer, lineResult) ? { verdict: 'almost' } : lineResult,
         ctx,
         undefined,
-        LINE_EVIDENCE[line.userTask ?? ''] ?? 'recall',
+        evidenceOf(LINE_EVIDENCE[line.userTask ?? ''] ?? 'recall'),
         revealed,
       );
     });
@@ -590,15 +612,17 @@ function recordItems(
     let out = outcomes;
     exercise.pairs.forEach((pair, i) => {
       const v: Verdict = result.verdict === 'wrong' && (!missed || missed.includes(i)) ? 'wrong' : 'correct';
-      out = markExercise(out, testedItemsOfPair(pair, ctx.lexicon, ctx), [constituentTextOfPair(pair, ctx.addressGender)], { verdict: v }, ctx, latency, 'recognition');
+      out = markExercise(out, testedItemsOfPair(pair, ctx.lexicon, ctx), [constituentTextOfPair(pair, ctx.addressGender)], { verdict: v }, ctx, latency, evidenceOf('recognition'));
     });
     return out;
   }
   // `say_he_to_ar` and `speak_respond` answered "I said it right" (ADR 0017 §3, decision 1; decision D4 of the 2026-10-25
   // audit): a self-judgement, so the items are `hard`, not `good`.
   // A speaking pass after a recognizer miss (`retried`, `speak` / `speak_respond`) is `hard` too: not a first-try answer.
-  // So is a correct answer found with a hint (ADR 0020 §3).
-  const hardOnly = hardOutcomeOnly(exercise, answer, result, hinted);
+  // A correct answer found with a hint (ADR 0020 §3) grades nothing (decision D10): its items are `hinted`. A self-judged or
+  // retried pass stays `hard` even after a hint (decision D4: revealing the model answer first changes nothing).
+  const hardOnly = hardOutcomeOnly(exercise, answer, result);
+  const hintedAll = hinted && !hardOnly && result.verdict === 'correct';
   const scope = creditScope(exercise, result, ctx);
   return markExercise(
     outcomes,
@@ -606,10 +630,11 @@ function recordItems(
     scope.texts,
     hardOnly ? { verdict: 'almost' } : result,
     ctx,
-    hardOnly ? undefined : latency,
-    EVIDENCE_OF_KIND[exercise.kind],
+    hardOnly || hintedAll ? undefined : latency,
+    evidenceOf(EVIDENCE_OF_KIND[exercise.kind]),
     revealed,
     scope.requireAll,
+    hintedAll,
   );
 }
 
@@ -764,9 +789,9 @@ const SELF_GRADED_HARD: ReadonlySet<string> = new Set(['say_he_to_ar', 'speak_re
  * audit: the same `hard` whether or not the model answer was revealed first, so not looking pays nothing), and a speaking
  * pass after a recognizer miss (`retried`).
  */
-function hardOutcomeOnly(exercise: Exercise, answer: Answer, result: CheckResult, hinted = false): boolean {
+function hardOutcomeOnly(exercise: Exercise, answer: Answer, result: CheckResult): boolean {
   if (result.verdict !== 'correct') return false;
-  return hinted || result.retried === true || (SELF_GRADED_HARD.has(exercise.kind) && answer.kind === 'self');
+  return result.retried === true || (SELF_GRADED_HARD.has(exercise.kind) && answer.kind === 'self');
 }
 
 /** Milliseconds between `shownAt` and `answeredAt`; `undefined` when there is no usable timing. */
@@ -906,7 +931,7 @@ export function submit(
       firstTryInfo: first ? { ...state.firstTryInfo, [cur.slot]: firstTryInfoOf(cur.exercise, answer, result, ctx, ms, usedHint) } : state.firstTryInfo,
       itemOutcomes: first
         ? recordSignals(recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency, hinted, revealed), cur.exercise, answer, result, { ...ctx, msaForms: state.msaForms }, state.contrastPartners)
-        : recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency, hinted, revealed),
+        : recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency, hinted, revealed, true),
       ...(state.itemSources ? { itemSources: sourcesAfter(state.itemSources, cur, answer, result, ctx) } : {}),
       attempts: state.attempts + 1,
       correctRun,

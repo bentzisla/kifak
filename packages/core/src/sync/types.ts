@@ -30,6 +30,11 @@ export type ReviewEntry = {
   mistake?: { type: MistakeType; otherItemId?: string };
   /** ADR 0018 §3: a first-try correct choice in the session put this item next to its confusion partner `contrast`. */
   contrast?: string;
+  /**
+   * ADR 0019 §3 as amended by decision D10: the `hard` came only from recognition, which moves a card only when it is due and
+   * never changes its difficulty (`GradeContext.recognitionOnly`). An older client reads the entry as a plain `hard`.
+   */
+  recognitionOnly?: true;
 };
 
 /** A finished lesson, review, checkpoint, warm-up or unit test. Immutable once written. */

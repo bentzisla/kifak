@@ -89,8 +89,9 @@ describe('ENG-02: alternatives credit only what was said', () => {
 
   it('speak_respond missed: no alternative the learner never tried is blamed', () => {
     const g = grades([respond], [{ kind: 'dont_know' }]);
-    expect(g['w.biddi']).toBeDefined();
-    expect(g['w.ahwe']).toBe('good'); // only from the re-queued, right showing (expected[0])
+    // A miss with no transcript blames no word, and an unblamed word of a miss is no evidence (decision D10).
+    expect(g['w.biddi']).toBeUndefined();
+    expect(g['w.ahwe']).toBeUndefined(); // the re-queued, right showing (expected[0]) came after the answer was shown: no credit (D10)
     expect(g['w.shay']).toBeUndefined();
     expect(g['w.mayy']).toBeUndefined();
   });
