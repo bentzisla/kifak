@@ -130,7 +130,9 @@ Accounts switch on per platform when their settings are present:
   deployed and `extra.apiBaseUrl` is set: the build refuses to run with an empty `apiBaseUrl`, since a slim app without a
   backend would lose those units. Run `pnpm build-content` with the same value right before `expo export` or Gradle (it
   writes the app's inputs, `generated/content/app-course.json` and `app-tts-assets.ts`; `course.json` and the packs stay
-  complete), and `pnpm --filter build-packs size` prints what each scope bundles against the 80 MB target.
+  complete), and `pnpm --filter build-packs size` prints what each scope bundles against the 80 MB target. The web app
+  ignores `APP_BUNDLE`: it always imports `web-course.json` (Section 0/1) and fetches the later units from `/content/` of
+  its own deploy.
 
 ## 5. How it signs in (for reference)
 

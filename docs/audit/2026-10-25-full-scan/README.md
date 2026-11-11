@@ -828,7 +828,7 @@ Sorted by area, then severity. "re-rated" = the verifier confirmed the finding b
 | PERF-11 | medium | Performance & size | Audio encoding wastes about 40% for speech, and ElevenLabs (all of Section 4+) uses the larger format |  |
 | PERF-04 | low | Performance & size | The font barrel imports bundle 18 font files, of which 6 are used |  |
 | PERF-10 | low | Performance & size | 210 orphan mp3s (4.18 MB) ship in every full build and every web deploy |  |
-| PERF-12 | low | Performance & size | The web bundle is one 9.6 MB chunk with the course inlined and \u-escaped |  |
+| PERF-12 | low | Performance & size | The web bundle is one 9.6 MB chunk with the course inlined and \u-escaped | fixed 2026-11-11: units after Section 1 are fetched as packs, html2canvas is a lazy chunk (entry 9.1 → 6.6 MB) |
 | PERF-13 | low | Performance & size | 3,653 static asset `require`s; app startup and bundle size scale with the number of clips |  |
 | PERF-14 | low | Performance & size | Web plays each clip with a cold fetch; nothing is prefetched |  |
 | PERF-15 | nit | Performance & size | Counting unsynced events parses every unsynced payload |  |

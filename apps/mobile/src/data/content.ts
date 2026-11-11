@@ -1,17 +1,18 @@
 import type { CourseBundle, Gender, Lesson, LexiconItem } from '@app/content-schema';
 import { heG, knownWordTokens, isReadingUnitId, unitIdOfLessonId, type PathStep } from '@app/core';
 
-import courseJson from '../../../../generated/content/app-course.json';
 import msaFormsJson from '../../../../generated/content/app-msa-forms.json';
 
+import { bundledCourseJson } from './bundledCourse';
 import { assembleCourseWithReport, type AssembleReport } from './packs/assemble';
 import type { LoadedPacks } from './packs/types';
 
 /**
- * The course compiled into the app (`pnpm build-content`): `app-course.json`, which is the whole course (course.json)
- * unless the build has `APP_BUNDLE=section1`, then only Section 0/1 units. The baseline that downloaded packs are laid over.
+ * The course compiled into the app (`pnpm build-content`, `bundledCourse.ts`): on iOS / Android `app-course.json`,
+ * which is the whole course (course.json) unless the build has `APP_BUNDLE=section1`, then only Section 0/1 units; on
+ * web always Section 0/1 (`web-course.json`). The baseline that downloaded or fetched packs are laid over.
  */
-const bundled = courseJson as unknown as CourseBundle;
+const bundled = bundledCourseJson as CourseBundle;
 
 /** The `msa` forms of the MSA blocklist (`pnpm build-content`), for the `msa` mistake type (ADR 0018 §2). */
 export const msaForms: readonly string[] = msaFormsJson as string[];
