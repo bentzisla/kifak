@@ -12,12 +12,21 @@ import http from 'node:http';
 import path from 'node:path';
 import { isNarration, playNarration, playStory } from './story.mjs';
 
-/** A static server over `<here>/../dist-web` (the single-page app falls back to index.html). */
+/**
+ * A static server over `<here>/../dist-web` (the single-page app falls back to index.html), with the content packs of
+ * `pnpm build-content` (generated/packs) at `/content/`, as the Worker serves them: the web app bundles Section 0/1
+ * only and fetches every later unit from there (src/data/packs/store.web.ts).
+ */
 export function serveDist(here) {
   const webDir = path.resolve(here, '../dist-web');
+  const packsDir = path.resolve(here, '../../../generated/packs');
   const server = http.createServer((req, res) => {
-    let f = path.join(webDir, decodeURIComponent(req.url.split('?')[0]));
-    if (!f.startsWith(webDir)) { res.writeHead(403); return res.end(); }
+    const url = decodeURIComponent(req.url.split('?')[0]);
+    const content = url.startsWith('/content/');
+    const root = content ? packsDir : webDir;
+    let f = path.join(root, content ? url.slice('/content/'.length) : url);
+    if (!f.startsWith(root)) { res.writeHead(403); return res.end(); }
+    if (content && !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
     if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
     if (!fs.existsSync(f)) f = path.join(webDir, 'index.html');
     const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.ttf': 'font/ttf', '.png': 'image/png', '.json': 'application/json' };

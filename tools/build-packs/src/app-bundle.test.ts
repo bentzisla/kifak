@@ -6,6 +6,7 @@ import type { CourseBundle } from "@app/content-schema";
 import { ttsClipFor, type TtsGender } from "../../../packages/core/src/tts/ttsKey";
 import {
   APP_COURSE_FILE,
+  WEB_COURSE_FILE,
   APP_TTS_ASSETS_FILE,
   appBundleSummary,
   appClipKeys,
@@ -230,6 +231,17 @@ describe("writeAppBundle", () => {
     expect(appBundleSummary(summary)).toBe(
       `app bundle (APP_BUNDLE=full): ${ids.length} units (${ids[0]}-${ids[ids.length - 1]}), ${present.length} clips`,
     );
+  });
+
+  it("web-course.json holds Section 0/1 only, whatever the scope (the web app fetches the rest from the packs)", () => {
+    for (const scope of ["full", "section1"] as const) {
+      const { outDir } = run(scope);
+      const web = JSON.parse(readFileSync(join(outDir, WEB_COURSE_FILE), "utf8")) as CourseBundle;
+      expect(unitIdsOf(web)).toEqual(SECTION1_UNITS);
+      expect(web.lexicon).toEqual(bundle.lexicon);
+      expect(web.course).toEqual(bundle.course);
+      expect(web.levelVocab).toEqual(bundle.levelVocab);
+    }
   });
 
   it("section1: app-course.json holds only Section 0/1 units, and the asset map only their clips, with a require path that resolves from the file", () => {

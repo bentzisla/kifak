@@ -237,7 +237,7 @@ items:
   pos: verb
   msaContrast:
     ar: خذ
-    note: כתיב ספרותי; בדיבור خود
+    note: כתיב ספרותי; בדיבור {ar:خود}
   audio: []
   introducedIn: u32.l3
   tags:
@@ -317,7 +317,7 @@ items:
   pos: noun
   msaContrast:
     ar: دواء
-    note: כתיב ספרותי עם המזה; בדיבור دوا
+    note: כתיב ספרותי עם המזה; בדיבור {ar:دوا}
   audio: []
   introducedIn: u32.l4
   tags:

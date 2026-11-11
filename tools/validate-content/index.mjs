@@ -172,10 +172,14 @@ function lintTree(node, where, file, bl, report) {
 /**
  * TCP-06: Arabic inside `{ar:…}` markup in Hebrew copy (tip cards, explainHe, hintHe, canDoHe, culture cards) is shown to the
  * learner as course Arabic, so it gets the MSA lint too, except under `msaContrast`. A WARNING: Hebrew copy may name an MSA
- * form on purpose to contrast it (u19's culture card: "מי שלמד {ar:لم} או {ar:لن} בבית הספר ישמע פורמלי מדי").
+ * form on purpose to contrast it (u19's culture card: "מי שלמד {ar:لم} או {ar:لن} בבית הספר ישמע פורמלי מדי"). Copy that
+ * says so in so many words (MSA_CONTRAST_CUE: books, literary or formal Arabic, school, "in speech we say …") is that
+ * deliberate contrast and is not warned about.
  */
+export const MSA_CONTRAST_CUE = /ספרותי|בספרים|בספרי |בבית הספר|פורמלי|רשמי|פוּ?צְ?חַ?א|MSA|בדיבור (?:היומיומי )?אומרים|בשיחה (?:נשארים|אומרים)/;
 function lintArMarkup(node, where, file, bl, report) {
   if (typeof node === 'string') {
+    if (MSA_CONTRAST_CUE.test(node)) return;
     for (const [tok, inner] of node.matchAll(/\{ar:([^}]*)\}/g)) {
       for (const msg of msaHits(inner, bl)) report.warn(file, where, `${msg} in Arabic markup "${tok}" (fine only as a deliberate contrast that says it is MSA; otherwise write the spoken form)`);
     }
