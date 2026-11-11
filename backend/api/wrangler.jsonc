@@ -25,9 +25,9 @@
     // token), the Android client of each signing key (Android tokens carry it as azp), and the iOS client when there is one.
     // Web client pq9es8d… (the app and the web app); Kifak Android a4iltdmk… (release key, 2026-10-25); Android cji50tocc…:
     // the client Google actually names as `azp` in the phone's tokens (com.bentzisla.kifak, release key; seen 2026-11-04).
-    // Since 1.10.29 the package is app.kifak (2026-11-11): its Android client (release key) must be added here too,
+    // Since 1.10.29 the package is app.kifak (2026-11-11): its Android client svf10h72… (release key, Ben 2026-11-11) is listed;
     // and the two com.bentzisla.kifak clients can go once no phone runs the old package (apps/mobile/AUTH-SETUP.md 1b).
-    "GOOGLE_CLIENT_IDS": "787077342280-pq9es8d66dh57e4bpr6vp076jv3h9qqk.apps.googleusercontent.com,787077342280-a4iltdmk2tps9veeqvnhtq38olj43ovm.apps.googleusercontent.com,787077342280-cji50tocc51ecnjiba2o58fl3rfap70v.apps.googleusercontent.com",
+    "GOOGLE_CLIENT_IDS": "787077342280-pq9es8d66dh57e4bpr6vp076jv3h9qqk.apps.googleusercontent.com,787077342280-svf10h72q0djdh66bnm7o97ahep9q3cm.apps.googleusercontent.com,787077342280-a4iltdmk2tps9veeqvnhtq38olj43ovm.apps.googleusercontent.com,787077342280-cji50tocc51ecnjiba2o58fl3rfap70v.apps.googleusercontent.com",
     // Public origin of this Worker, e.g. https://arabic-api.<account>.workers.dev (used for invite links).
     "APP_ORIGIN": "https://arabic-api.arabic-v1.workers.dev"
   },

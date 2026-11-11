@@ -71,7 +71,7 @@ shows it in the app's URL and it can never change after the first upload). Same 
 
 1. Credentials > Create credentials > OAuth client ID > **Android**. Name `Kifak Android app.kifak (release key)`,
    package `app.kifak`, SHA-1 `22:C8:B8:75:BE:31:66:45:05:EC:A6:E3:C7:4B:E5:68:50:59:8A:54` (section 1a). Create.
-2. Add the new client id to `GOOGLE_CLIENT_IDS` in `backend/api/wrangler.jsonc`; the merge to `main` redeploys the Worker.
+2. Add the new client id to `GOOGLE_CLIENT_IDS` in `backend/api/wrangler.jsonc`; the merge to `main` redeploys the Worker. Done 2026-11-11: `787077342280-svf10h72…`.
 3. When no phone runs `com.bentzisla.kifak` any more, delete its two Android clients (`a4iltdmk…`, `cji50tocc…`, open
    item E6) in the Console and drop them from `GOOGLE_CLIENT_IDS`.
 
