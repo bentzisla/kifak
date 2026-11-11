@@ -18,6 +18,7 @@ import { TipBody } from '@/features/lesson/components/TipBody';
 import { UpdatePrompt } from '@/features/update/UpdatePrompt';
 import { characterImages } from '@/features/characters/art';
 import { canDoShort } from './canDo';
+import { coverWord } from './coverWord';
 import { LESSON_MINUTES } from './continueHero';
 import { unitPose, useUnitHost } from './useUnitHost';
 import { CatchUpCard } from './CatchUpCard';
@@ -397,7 +398,7 @@ function SectionRefreshRow({ state, count, onOpen }: { state: 'locked' | 'curren
       <View style={{ flex: 1 }}>
         <AppText variant="heBodyStrong" color={state === 'locked' ? 'textSecondary' : 'text'}>רענון סוף החלק</AppText>
         <AppText variant="heSmall" color="textSecondary">
-          {current ? `${count} מילים לרענון` : state === 'done' ? 'הושלם' : 'נפתח בסוף החלק'}
+          {current ? (count === 1 ? 'מילה אחת לרענון' : `${count} מילים לרענון`) : state === 'done' ? 'הושלם' : 'נפתח בסוף החלק'}
         </AppText>
       </View>
     </Pressable>
@@ -422,10 +423,10 @@ function UnitCover({ unitId, label, title, state, big }: { unitId: string; label
   const gender = useAppStore((s) => s.prefs.addressGender);
   const host = useUnitHost(big ? unitId : undefined);
   const art = host ? characterImages(host, unitPose(unitId)) : undefined;
-  const keyId = (getUnit(unitId)?.newItems ?? []).find((id) => !id.startsWith('g.') && lexicon[id]);
+  const itemWords = (getUnit(unitId)?.newItems ?? []).filter((id) => !id.startsWith('g.') && lexicon[id]).map((id) => resolveGender(lexicon[id]!.text, gender).ar);
   // A reading unit has no words of its own: its cover shows the letters it teaches, apart (the mockup's "ا ب ت").
   const letters = getUnit(unitId)?.newLetters;
-  const keyWord = keyId ? resolveGender(lexicon[keyId]!.text, gender).ar : letters?.length ? letters.slice(0, 3).join(' ') : undefined;
+  const keyWord = coverWord(itemWords) ?? (letters?.length ? letters.slice(0, 3).join(' ') : undefined);
   const fade = state === 'locked' ? 0.55 : 1;
   const arStyle = { fontFamily: fonts.fontAr[500], color: c.onPrimaryFill, writingDirection: 'rtl' as const };
   if (!big) {

@@ -22,6 +22,7 @@ export { ProgressBar } from './ProgressBar';
 export { PillButton } from './PillButton';
 export { FocusPressable, FocusRing, useFocusRing } from './FocusRing';
 export { Screen } from './Screen';
+export { AppFrame, FRAME_MAX_WIDTH } from './AppFrame';
 export { Tag } from './Tag';
 export { SheetGrabber } from './SheetGrabber';
 export { SheetRise } from './SheetRise';

@@ -64,7 +64,7 @@ export function LearningReportCard() {
           </View>
           {report.coreAtRisk > 0 ? (
             <AppText variant="heSmall" color="warning" testID="report-core-at-risk">
-              {`${ltr(String(report.coreAtRisk))} מילים חשובות כדאי לרענן`}
+              {report.coreAtRisk === 1 ? 'מילה חשובה אחת כדאי לרענן' : `${ltr(String(report.coreAtRisk))} מילים חשובות כדאי לרענן`}
             </AppText>
           ) : null}
           {meaning ? (
