@@ -20,6 +20,7 @@ export type MistakeType = z.infer<typeof MistakeType>;
 /*
  * `mistake` and `contrast` (ADR 0018 §2-§3) are new optional fields: this object is not strict, so a Worker that does
  * not know them strips them and the confusion pairs they carry never reach another device. Deploy the Worker first.
+ * `recognitionOnly` (decision D10) is the same kind of field; the Worker deploys with the app on every push to main.
  */
 export const ReviewEntry = z.object({
   itemId: ItemId,
@@ -30,6 +31,8 @@ export const ReviewEntry = z.object({
   skill: Skill.optional(),
   mistake: z.object({ type: MistakeType, otherItemId: ItemId.optional() }).optional(),
   contrast: ItemId.optional(),
+  /** ADR 0019 §3 as amended by decision D10: a `hard` from recognition only (moves a card only when due, never its difficulty). */
+  recognitionOnly: z.literal(true).optional(),
 });
 export type ReviewEntry = z.infer<typeof ReviewEntry>;
 
