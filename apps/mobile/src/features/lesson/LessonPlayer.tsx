@@ -21,8 +21,10 @@ import {
   isCorrectRunMilestone,
   isFinished,
   isReviewLessonId,
+  lessonFingerprint,
   opensNoFeedbackSheet,
   progress,
+  snapshotOf,
   submit,
   unitIdOfLessonId,
   voiceCaptureOf,
@@ -32,6 +34,7 @@ import {
   type GlossHint,
   type GlossPlace,
   type RevealedHint,
+  type SessionSnapshot,
   type SessionState,
   type SessionSummary,
   type WordGloss,
@@ -52,7 +55,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { characterVoicesOf, course, getUnit, knownWords, lexicon, useAppStore } from '@/data';
+import { characterVoicesOf, clearLessonSnapshot, course, getUnit, knownWords, lexicon, saveLessonSnapshot, useAppStore } from '@/data';
 import { CharacterVoicesContext } from '@/features/audio';
 import { exerciseFacts } from '@/features/reports/facts';
 import { registerLessonContext } from '@/features/reports/registry';
@@ -93,6 +96,8 @@ interface Props {
   onFinish?: (summary: SessionSummary, state: SessionState) => Promise<void> | void;
   /** A deep-lesson chapter (ADR 0026): its own header and teaching beats around the ordinary exercises. */
   deep?: DeepPlayerParts;
+  /** A lesson the app lost midway, picked up where it stopped (I36): its session instead of a new one. */
+  resume?: SessionSnapshot;
 }
 
 /** What a deep-lesson chapter adds to the player (`app/deep.tsx`). */
@@ -118,7 +123,7 @@ export function LessonPlayer(props: Props) {
   );
 }
 
-function LessonPlayerInner({ lesson, stepIndex, onFinish, deep }: Props) {
+function LessonPlayerInner({ lesson, stepIndex, onFinish, deep, resume }: Props) {
   // The lesson whose unit and words the screen uses: a deep chapter's covered lesson (ADR 0026), else the lesson itself.
   const contextId = deep?.contextLessonId ?? lesson.id;
   const { theme } = useTheme();
@@ -153,6 +158,7 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep }: Props) {
   // answer times. The e2e harness plays the authored list, so it asks for none of them and keeps the authored order (see ./e2e).
   // QA-01: a fresh seed per lesson run shows choice options in a new order (core reads no clock); the e2e list keeps them as authored.
   const [session, setSession] = useState<SessionState>(() =>
+    resume?.state ??
     createSession(
       lesson,
       { skipSpeaking: !prefs.micOn, skipListening: !prefs.audioOn },
@@ -178,9 +184,9 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep }: Props) {
   const submittedRef = useRef<Answer | undefined>(undefined);
   const reportsOn = useReportsAvailable();
   /** Session-level "I can't speak now": speak exercises are answered `self ok` automatically for the rest of the lesson. */
-  const [skipSpeaking, setSkipSpeaking] = useState(false);
+  const [skipSpeaking, setSkipSpeaking] = useState(resume?.skipSpeaking ?? false);
   /** Sound is off for the session: the preference, or "I can't listen now" pressed in this lesson. */
-  const [cantListen, setCantListen] = useState(false);
+  const [cantListen, setCantListen] = useState(resume?.cantListen ?? false);
   const skipListening = !prefs.audioOn || cantListen;
   const [exitOpen, setExitOpen] = useState(false);
   /** The last ungraded card the learner passed; reopened read-only in a sheet (engine state is untouched). */
@@ -477,11 +483,24 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep }: Props) {
     if (facts) openExerciseReport({ source: 'exercise', facts, route: routeTracker.current() });
   }, [reportFacts]);
 
+  // ---- resume (I36) ---------------------------------------------------------------------------------
+  // A lesson of the path (not a review, a checkpoint or a deep chapter, which hand their result to `onFinish`) is kept on
+  // the device after every answer and every step, so a lesson the app loses (killed, a crash, a closed tab) can be
+  // picked up from Today within a day. Finishing it or leaving it through the exit dialog drops it.
+  const keepsSnapshot = !onFinish && !deep;
+  const fingerprint = useMemo(() => (keepsSnapshot ? lessonFingerprint(lesson) : ''), [keepsSnapshot, lesson]);
+  useEffect(() => {
+    if (!keepsSnapshot || finishing.current || isFinished(session)) return;
+    const snap = snapshotOf(session, { stepIndex, fingerprint, savedAt: new Date(), skipSpeaking, cantListen });
+    if (snap) void saveLessonSnapshot(snap);
+  }, [keepsSnapshot, session, stepIndex, fingerprint, skipSpeaking, cantListen]);
+
   // ---- finish ---------------------------------------------------------------------------------------
   useEffect(() => {
     if (!isFinished(session) || finishing.current) return;
     finishing.current = true;
     const summary = finishSession(session, lesson);
+    if (!onFinish && !deep) void clearLessonSnapshot(lesson.id);
     void (async () => {
       if (onFinish) {
         try {
@@ -500,7 +519,7 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep }: Props) {
       );
       router.replace('/lesson-complete');
     })();
-  }, [session, lesson, stepIndex, onFinish]);
+  }, [session, lesson, stepIndex, onFinish, deep]);
 
   // ---- exit -----------------------------------------------------------------------------------------
   useEffect(() => {
@@ -547,6 +566,8 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep }: Props) {
   const leave = () => {
     setExitOpen(false);
     setLeaving(true);
+    // The learner chose to leave (the dialog says the answers are lost): nothing to offer back on Today.
+    if (keepsSnapshot) void clearLessonSnapshot(lesson.id);
   };
   const stay = () => {
     pendingExit.current = null;

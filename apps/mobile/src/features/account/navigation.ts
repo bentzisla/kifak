@@ -2,9 +2,10 @@
  * Route parameters of /account and where the screen leads next (docs/screens/account.md §2). Pure.
  */
 
-export type AccountFrom = 'first-lesson' | 'profile' | 'friends' | 'invite';
+/** `onboarding`: "יש לי כבר חשבון" on the first onboarding step (audit UX-09): a returning learner restores the account first. */
+export type AccountFrom = 'first-lesson' | 'profile' | 'friends' | 'invite' | 'onboarding';
 
-const FROMS: readonly AccountFrom[] = ['first-lesson', 'profile', 'friends', 'invite'];
+const FROMS: readonly AccountFrom[] = ['first-lesson', 'profile', 'friends', 'invite', 'onboarding'];
 
 /** The only internal routes a link may send the learner to after signing in; anything else is ignored. */
 const RETURN_TO = [/^\/add\/[A-Za-z0-9_-]{1,64}$/, /^\/friends\/add$/, /^\/\(tabs\)\/friends$/];
@@ -38,14 +39,27 @@ export function parseAccountEntry(params: Record<string, unknown>): AccountEntry
  */
 export function destinationAfterSignIn(entry: AccountEntry, pendingInviteCode?: string | null): string | null {
   if (entry.returnTo) return entry.returnTo;
+  // From onboarding the screen stays: it brings the account's progress first, then goes on (`destinationAfterRestore`).
+  if (entry.from === 'onboarding') return null;
   if (pendingInviteCode) return `/add/${pendingInviteCode}`;
   if (entry.from === 'first-lesson') return '/learn';
   return null;
 }
 
+/**
+ * Signed in from onboarding, after the first sync: Today when the account brought a learner who has been through
+ * onboarding (its history or settings, `reloadAfterSync`), else back to onboarding to answer the questions (a new
+ * account). Null while the sync failed: the screen says so and offers a retry.
+ */
+export function destinationAfterRestore(r: { synced: boolean; onboarded: boolean }): '/learn' | '/onboarding' | null {
+  if (r.onboarded) return '/learn';
+  return r.synced ? '/onboarding' : null;
+}
+
 /** What "back" / "not now" does: a route to replace with, or null for `router.back()`. */
 export function destinationOnLeave(entry: AccountEntry): string | null {
   if (entry.from === 'first-lesson') return '/learn';
+  if (entry.from === 'onboarding') return '/onboarding';
   if (entry.returnTo) return entry.returnTo;
   return null;
 }

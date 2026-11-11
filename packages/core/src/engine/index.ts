@@ -11,3 +11,4 @@ export * from './mistakes';
 export { sayHeToArAsTypeAr, sayLineExercise } from './say-he-to-ar';
 export { presentChoices, presentationSeed } from './shuffle-options';
 export { answerTextOf, withAnswerText } from './answer-text';
+export * from './snapshot';
