@@ -32,8 +32,18 @@ const rev = (itemId: string, grade: Grade, when: string, latencyMs?: number): Re
   ({ itemId, grade, at: when, ...(latencyMs === undefined ? {} : { latencyMs }) });
 
 /** What a replay means, written the slow way: fold FSRS over the reviews in the given (already sorted) order. */
+/**
+ * The reviews applied in order, as one device would live: a review on the same day (the UTC date, as `session` writes
+ * `localDay`) as the last one that changed the card is `sameDay` (decision D10); the start card's own day is not known.
+ */
 function fold(start: CardJson, reviews: readonly ReviewEntry[]): CardJson {
-  return reviews.reduce((card, r) => review(card, r.grade, new Date(r.at)), start);
+  let lastDay: string | undefined;
+  return reviews.reduce((card, r) => {
+    const day = r.at.slice(0, 10);
+    const next = review(card, r.grade, new Date(r.at), day === lastDay ? { sameDay: true } : {});
+    if (next.last_review !== card.last_review) lastDay = day;
+    return next;
+  }, start);
 }
 
 const BASE_PREFS: AccountPrefs = {
@@ -265,7 +275,8 @@ describe('deriveCards', () => {
     const events = [
       baseline('b1', t2, { cards: { 'c.kif_halak': card } }),
       session('s1', at('2026-09-14', 9), { reviews: [reviews[0]!] }),
-      session('s2', at('2026-09-25', 9), { reviews: [reviews[2]!, reviews[1]!] }),
+      session('s2', at('2026-09-20', 9), { reviews: [reviews[1]!] }),
+      session('s3', at('2026-09-25', 9), { reviews: [reviews[2]!] }),
     ];
     expect(deriveCards(events)['c.kif_halak']).toEqual(fold(card, reviews));
   });
@@ -802,7 +813,8 @@ describe('convergence of two devices (property tests, 200 random event logs)', {
       const expected = fold(card, later);
       const b = baseline('b1', iso(baselineMs), { cards: { 'c.kif_halak': card } });
 
-      expect(replayCard({ baseline: { card, at: b.createdAt }, reviews: r.shuffle([...stale, ...later]) }), `seed ${seed}`).toEqual(expected);
+      const dated = [...stale, ...later].map((e) => ({ ...e, day: e.at.slice(0, 10) }));
+      expect(replayCard({ baseline: { card, at: b.createdAt }, reviews: r.shuffle(dated) }), `seed ${seed}`).toEqual(expected);
       const events = [b, ...later.map((entry, i) => session(`s${i}`, entry.at, { reviews: [entry] })), session('stale', stale[0]!.at, { reviews: stale })];
       expect(deriveCards(r.shuffle(events))['c.kif_halak'], `seed ${seed}`).toEqual(expected);
     }

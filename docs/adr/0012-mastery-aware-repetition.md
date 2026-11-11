@@ -33,7 +33,7 @@ All rules are **pure functions in `packages/core`**, time passed in, determinist
 1. **Mastered** (`isMastered(card, now)`, `packages/core/src/srs/mastery.ts`): a card is mastered when all of these hold:
    - `state` is `Review` (not new, learning or relearning);
    - `stability ≥ MASTERY_MIN_STABILITY_DAYS` (**30**; 1.5× the 21 days at which the transliteration fades, ADR 0008 §4);
-   - `reps ≥ MASTERY_MIN_REPS` (**4**: the first exposure plus three graded answers; constituent credit counts, which is intended: a particle met in thirty correct sentences is known);
+   - `reps ≥ MASTERY_MIN_REPS` (**4**: the first exposure plus three graded answers; constituent credit counts, which is intended: a particle met in thirty correct sentences is known). Since decision D10 (2026-11-11, ADR 0019 §3 as amended) FSRS applies one grade per item per local day, so `reps` counts the days an item was graded;
    - `lapses < LEECH_LAPSES` (a leech, ADR 0008 §2, is never mastered); because a lapse resets stability to about 2.5 days, "no lapse in roughly the last six reviews" follows without storing history;
    - `retrievability(card, now) ≥ MASTERY_MIN_RETRIEVABILITY` (**0.9**) and `!isDue(card, now)`.
 

@@ -183,13 +183,8 @@ describe('constituent credit in a lesson session', () => {
     });
   });
 
-  it('a wrong sentence with no diff gives hard, never again', () => {
-    expect(gradesOf(typedExercise('أنا من فلسطين'), { kind: 'dont_know' })).toEqual({
-      'w.ana': 'hard',
-      'w.min': 'hard',
-      'w.falastin': 'hard',
-      'f.ana_min_X': 'hard',
-    });
+  it('a wrong sentence with no diff grades none of its words (decision D10: no evidence either way), never again', () => {
+    expect(gradesOf(typedExercise('أنا من فلسطين'), { kind: 'dont_know' })).toEqual({});
   });
 
   it('a later correct attempt does not erase an earlier miss (the same rule as whole-text items)', () => {
@@ -197,7 +192,8 @@ describe('constituent credit in a lesson session', () => {
     let s = createSession(lesson, { skipSpeaking: false, skipListening: false });
     s = advance(submit(s, typed('خطأ'), ctx).state);
     s = advance(submit(s, typed('أنا من فلسطين'), ctx).state);
-    expect(finishSession(s, lesson).itemGrades.every((g) => g.grade === 'hard')).toBe(true);
+    // The miss blamed nobody and the retry came after the answer was shown: no grade (decision D10), never good.
+    expect(finishSession(s, lesson).itemGrades).toEqual([]);
   });
 
   it('whole-text matches keep their own rules: wrong is again, and a constituent keeps its credit', () => {
@@ -239,10 +235,11 @@ describe('constituent credit in a lesson session', () => {
       kind: 'dialogue',
       lines: [{ kind: 'tiles', tiles: ['أنا', 'طالب'] }, { kind: 'tiles', tiles: ['من', 'أنا'] }],
     });
-    // Line 1 is right; line 2 is wrong. "أنا" is in both lines, so the miss wins.
+    // Line 1 is right; line 2 is wrong with no word blamed. "أنا" was built right in line 1, which the unblamed miss does not
+    // undo (decision D10); "من" is only in the missed line, so it is not graded.
     expect(g['w.talib']).toBe('good');
-    expect(g['w.ana']).toBe('hard');
-    expect(g['w.min']).toBe('hard');
+    expect(g['w.ana']).toBe('good');
+    expect(g['w.min']).toBeUndefined();
   });
 
   it('credits a match_pairs pair by whether it was missed', () => {
@@ -254,10 +251,11 @@ describe('constituent credit in a lesson session', () => {
       ],
     } as unknown as Exercise;
     const g = gradesOf(pairs, { kind: 'pairs', mistakes: 1, missedPairs: [1] });
-    // A matched pair is recognition evidence only (ADR 0019 §3): `hard`, like the missed pair's items.
+    // A matched pair is recognition evidence only (ADR 0019 §3): `hard` with `recognitionOnly`. A missed pair blames no word
+    // of its sentence, so its items are not graded (decision D10).
     expect(g['w.talib']).toBe('hard');
-    expect(g['c.ma_biddi']).toBe('hard');
-    expect(g['w.shway']).toBe('hard');
+    expect(g['c.ma_biddi']).toBeUndefined();
+    expect(g['w.shway']).toBeUndefined();
   });
 });
 
@@ -275,7 +273,8 @@ describe('introduced items', () => {
 
   it('in-lesson evidence wins over the default, and an item is graded once', () => {
     const g = gradesOf(typedExercise('أنا من فلسطين'), { kind: 'dont_know' }, ctx, ['w.ana', 'w.shway', 'w.shway']);
-    expect(g['w.ana']).toBe('hard');
+    expect(g['w.ana']).toBe('good'); // new here; the unblamed miss is no evidence (decision D10)
+    expect(g['w.min']).toBeUndefined();
     expect(g['w.shway']).toBe('good');
     const lesson = lessonOf([typedExercise('أنا من فلسطين')], ['w.ana', 'w.shway', 'w.shway']);
     let s = createSession(lesson, { skipSpeaking: false, skipListening: false });
@@ -300,55 +299,51 @@ describe('introduced items', () => {
 describe('word blame of a wrong typed answer (ADR 0008 §1, decision D2)', () => {
   const sentence = typedExercise('أنا من فلسطين');
 
-  it('a clear single-word mistake: again for that word, hard for the rest', () => {
-    expect(gradesOf(sentence, typed('أنا من سوريا'))).toEqual({
-      'w.ana': 'hard',
-      'w.min': 'hard',
-      'w.falastin': 'again',
-      'f.ana_min_X': 'hard', // its fixed words أنا من were typed right; the blank is not the frame's
-    });
+  it('a clear single-word mistake: again for that word, no grade for the rest (decision D10)', () => {
+    // f.ana_min_X: its fixed words أنا من were typed right; the blank is not the frame's
+    expect(gradesOf(sentence, typed('أنا من سوريا'))).toEqual({ 'w.falastin': 'again' });
     // a left-out word is blamed the same way
-    expect(gradesOf(sentence, typed('أنا فلسطين'))).toMatchObject({ 'w.min': 'again', 'w.ana': 'hard', 'w.falastin': 'hard', 'f.ana_min_X': 'again' });
+    expect(gradesOf(sentence, typed('أنا فلسطين'))).toEqual({ 'w.min': 'again', 'f.ana_min_X': 'again' });
   });
 
   it('a correct word is never punished, whatever is wrong elsewhere', () => {
     const g = gradesOf(typedExercise('أنا طالب من فلسطين'), typed('أنا طالب من لبنان'));
     expect(g['w.falastin']).toBe('again');
-    for (const id of ['w.ana', 'w.talib', 'w.min']) expect(g[id], id).toBe('hard');
+    for (const id of ['w.ana', 'w.talib', 'w.min']) expect(g[id], id).toBeUndefined();
   });
 
-  it('unclear blame keeps hard for every word', () => {
-    const allHard = { 'w.ana': 'hard', 'w.min': 'hard', 'w.falastin': 'hard', 'f.ana_min_X': 'hard' };
-    expect(gradesOf(sentence, typed('من أنا فلسطين'))).toEqual(allHard); // word order
-    expect(gradesOf(sentence, typed('هو من لبنان'))).toEqual(allHard); // most words wrong
+  it('unclear blame grades no word (decision D10: no evidence either way)', () => {
+    expect(gradesOf(sentence, typed('من أنا فلسطين'))).toEqual({}); // word order
+    expect(gradesOf(sentence, typed('هو من لبنان'))).toEqual({}); // most words wrong
     // Two nearest answers: only what both alternatives share is graded by the miss (ENG-02), so فلسطين of the first is not
-    // blamed; it is graded only by the retry, which typed it.
-    expect(gradesOf(typedExercise('أنا من فلسطين', 'أنا من سوريا'), typed('أنا من لبنان'))).toEqual({ ...allHard, 'w.falastin': 'good' });
-    expect(gradesOf(typedExercise('أنا طالب'), typed('أنا معلم'))).toMatchObject({ 'w.ana': 'hard', 'w.talib': 'hard' }); // too short to tell
+    // blamed; the retry that typed it came after the answer was shown, so it credits nothing either.
+    expect(gradesOf(typedExercise('أنا من فلسطين', 'أنا من سوريا'), typed('أنا من لبنان'))).toEqual({});
+    const short = gradesOf(typedExercise('أنا طالب'), typed('أنا معلم')); // too short to tell
+    expect([short['w.ana'], short['w.talib']]).toEqual([undefined, undefined]);
   });
 
   it('a transliterated answer blames the Arabic word in the same place', () => {
     const translit = (text: string): Answer => ({ kind: 'typed', mode: 'translit', text });
     const typeAr: Exercise = { kind: 'type_ar', promptHe: 'x', answers: ['أنا من فلسطين'], answersTranslit: ['אַנַא מִן פַלַסְטִין'] };
-    expect(gradesOf(typeAr, translit('אנא מן סוריא'))).toMatchObject({ 'w.falastin': 'again', 'w.ana': 'hard', 'w.min': 'hard' });
+    expect(gradesOf(typeAr, translit('אנא מן סוריא'))).toEqual({ 'w.falastin': 'again' });
     const typeTranslit: Exercise = {
       kind: 'type_translit',
       prompt: { ar: 'أنا من فلسطين', heTranslit: 'אַנַא מִן פַלַסְטִין' },
       answers: ['אַנַא מִן פַלַסְטִין'],
     } as Exercise;
-    expect(gradesOf(typeTranslit, translit('אנא מן סוריא'))).toMatchObject({ 'w.falastin': 'again', 'w.ana': 'hard', 'w.min': 'hard' });
+    expect(gradesOf(typeTranslit, translit('אנא מן סוריא'))).toEqual({ 'w.falastin': 'again' });
     // two Arabic answers of the same length: which one was spelled is not known, so nobody is blamed
     const twoAnswers: Exercise = { ...typeAr, answers: ['أنا من فلسطين', 'إحنا من فلسطين'] } as Exercise;
-    expect(gradesOf(twoAnswers, translit('אנא מן סוריא'))['w.falastin']).toBe('hard');
+    expect(gradesOf(twoAnswers, translit('אנא מן סוריא'))['w.falastin']).toBeUndefined();
   });
 
-  it('an item a hint showed (ADR 0020 §5) is never blamed: it keeps hard', () => {
+  it('an item a hint showed (ADR 0020 §5) is never blamed: it is not graded (decision D10)', () => {
     const lesson = lessonOf([sentence]);
     let s = createSession(lesson, { skipSpeaking: false, skipListening: false });
     s = advance(submit(s, typed('أنا من سوريا'), ctx, undefined, { hintedItems: ['w.falastin'] }).state);
     s = advance(submit(s, typed('أنا من فلسطين'), ctx).state);
     const grades = Object.fromEntries(finishSession(s, lesson).itemGrades.map((g) => [g.itemId, g.grade]));
-    expect(grades['w.falastin']).toBe('hard');
+    expect(grades['w.falastin']).toBeUndefined();
   });
 
   it('spoken answers keep their own blame (the words the recognizer missed)', () => {

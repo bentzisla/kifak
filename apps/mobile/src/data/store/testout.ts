@@ -71,6 +71,7 @@ export const createTestOutSlice: StateCreator<AppState, [], [], TestOutSlice> = 
       unitId,
       result,
       now,
+      dayOf: today,
       day,
       newEventId: newId,
       streak,

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  isMastered,
   newCard,
   pickPracticeItems,
   retrievability,
@@ -205,5 +206,170 @@ describe('retention simulation (365 days, 120 items, 24 per tier)', { timeout: 3
 
   it('is deterministic', () => {
     expect(simulate('new', 40, 7)).toEqual(simulate('new', 40, 7));
+  });
+});
+
+/*
+ * Decision D10 (audit SRS-01, SRS-04; ADR 0019 §3 as amended): the same year with a MIXED grade model. The learner's true
+ * memory is a hidden FSRS card per item that every real retrieval updates honestly (`good` when it worked, `again` when it
+ * did not, once per day: memory does not consolidate within a day). The scheduler's card is a separate one, graded by the
+ * app's rules, and only it decides what is reviewed. Each day the learner plays two lessons (8 items each: 4 of the last
+ * 5 days' items, 4 older ones; the exposure is a recall exercise 35%, a recognition one 45%, or an innocent word of a
+ * missed sentence 20%) and one Practice session of up to 15 due items (recognition for 70% of the items under 7 days of
+ * stability, recall for 70% of the rest). A recall succeeds with the true R, a recognition with 1 - (1 - R) / 2.
+ *   - "before": every grade applies (recognition-only `hard`, an innocent word `hard`, several a day).
+ *   - "D10":    one update per item per local day (`sameDay`), a recognition-only `hard` only when due and never on the
+ *               difficulty (`recognitionOnly`), an innocent word not graded.
+ * A second run plays lessons only while items are taught (days 1-60), then Practice alone: the case where a weak item is
+ * reviewed mostly by recognition, so a recognition that never moved the card would leave it due for ever.
+ * Recorded 2026-11-11, seed 20261005 (true R = mean true retrievability over days 300-365, all items and tier 1; reviews =
+ * Practice reviews in the year; D = mean scheduler difficulty on day 365, D>=9 = share of cards at least that hard; gap =
+ * mean |scheduler R - true R| over days 300-365; mastered = share `isMastered` on day 365):
+ *
+ *   lessons all year   true R  tier 1  reviews  D     D>=9   gap    mastered
+ *   before             0.996   0.995   410      9.93  1.000  0.009  0.950
+ *   D10                0.996   0.995   439      3.23  0.042  0.004  0.958
+ *
+ *   lessons days 1-60  true R  tier 1  reviews  D     D>=9   gap    mastered
+ *   before             0.991   0.994   1144     9.34  0.783  0.024  0.983
+ *   D10                0.989   0.991    942     3.35  0.075  0.002  0.975
+ *
+ * Seeds 1 and 2 agree (reviews: 379 -> 342 and 334 -> 328 with lessons all year; 1305 -> 891 and 1129 -> 880 without).
+ * Before D10 almost every card ends at the maximum difficulty; with D10 the scheduler's R tracks true memory 2-10x more
+ * closely, true retention stays within 0.004, and the Practice load is about the same with daily lessons and a fifth to a
+ * third lower without them. No card is left due for ever: a due recognition still moves it.
+ */
+
+interface MixedStats {
+  trueR: number;
+  reviews: number;
+  meanD: number;
+  hardShare: number;
+  gap: number;
+  mastered: number;
+  tier1TrueR: number;
+}
+
+function simulateMixed(policy: 'before' | 'd10', seed: number, lessonDays = DAYS): MixedStats {
+  const rand = prng(seed);
+  const items = makeItems();
+  const tierOf = new Map(items.map((it) => [it.id, it.tier] as const));
+  const importanceOf = (id: string): Importance => tierOf.get(id)!;
+  const sched = new Map<string, CardJson>();
+  const truth = new Map<string, { card: CardJson; day: number }>();
+  const schedDay = new Map<string, number>();
+  let reviews = 0;
+  let sumR = 0;
+  let sumR1 = 0;
+  let samples = 0;
+  let samples1 = 0;
+  let sumGap = 0;
+
+  const learn = (id: string, ok: boolean, day: number, now: Date) => {
+    const t = truth.get(id)!;
+    if (t.day === day) return;
+    truth.set(id, { card: review(t.card, ok ? 'good' : 'again', now, { importance: importanceOf(id) }), day });
+  };
+  type Kind = 'recall' | 'recognition' | 'weak';
+  const expose = (id: string, kind: Kind, day: number, now: Date) => {
+    const r = retrievability(truth.get(id)!.card, now);
+    if (kind === 'weak') {
+      if (policy === 'before') sched.set(id, review(sched.get(id)!, 'hard', now, { importance: importanceOf(id) }));
+      return;
+    }
+    const ok = rand() < (kind === 'recall' ? r : 1 - (1 - r) / 2);
+    learn(id, ok, day, now);
+    const grade = !ok ? 'again' : kind === 'recall' ? 'good' : 'hard';
+    const card = sched.get(id)!;
+    if (policy === 'before') {
+      sched.set(id, review(card, grade, now, { importance: importanceOf(id) }));
+      return;
+    }
+    const next = review(card, grade, now, {
+      importance: importanceOf(id),
+      ...(grade === 'hard' ? { recognitionOnly: true } : {}),
+      ...(schedDay.get(id) === day ? { sameDay: true } : {}),
+    });
+    if (next.last_review !== card.last_review) schedDay.set(id, day);
+    sched.set(id, next);
+  };
+
+  for (let day = 1; day <= DAYS; day++) {
+    const now = new Date(START + (day - 1) * DAY_MS);
+    if (day >= MEASURE_FROM_DAY) {
+      for (const [id, t] of truth) {
+        const tr = retrievability(t.card, now);
+        sumR += tr;
+        samples += 1;
+        if (importanceOf(id) === 1) {
+          sumR1 += tr;
+          samples1 += 1;
+        }
+        sumGap += Math.abs(retrievability(sched.get(id)!, now) - tr);
+      }
+    }
+    for (const it of items) {
+      if (it.introDay !== day) continue;
+      const first = review(newCard(now), 'good', now, { importance: it.tier });
+      sched.set(it.id, first);
+      schedDay.set(it.id, day);
+      truth.set(it.id, { card: first, day });
+    }
+    const taught = items.filter((it) => truth.has(it.id));
+    const recent = taught.filter((it) => it.introDay > day - 5);
+    for (let lesson = 0; lesson < (day <= lessonDays ? 2 : 0); lesson++) {
+      // A lesson is played a few hours after the day starts (the clock moves, the local day does not).
+      const at = new Date(now.getTime() + (lesson + 1) * 3 * 3_600_000);
+      const pick = (pool: readonly SimItem[]) => (pool.length > 0 ? pool[Math.floor(rand() * pool.length)]! : undefined);
+      for (let k = 0; k < 8; k++) {
+        const it = k < 4 ? (pick(recent) ?? pick(taught)) : pick(taught);
+        if (!it) continue;
+        const x = rand();
+        expose(it.id, x < 0.35 ? 'recall' : x < 0.8 ? 'recognition' : 'weak', day, at);
+      }
+    }
+    const evening = new Date(now.getTime() + 12 * 3_600_000);
+    const states: ItemState[] = [...sched].map(([itemId, card]) => ({ itemId, card }));
+    for (const { itemId, card } of pickPracticeItems(states, evening, SESSION_SIZE, { importanceOf })) {
+      const recognitionFirst = card.stability < 7 ? 0.7 : 0.3;
+      expose(itemId, rand() < recognitionFirst ? 'recognition' : 'recall', day, evening);
+      reviews += 1;
+    }
+  }
+  const end = new Date(START + DAYS * DAY_MS);
+  const cards = [...sched.values()];
+  return {
+    trueR: sumR / samples,
+    tier1TrueR: sumR1 / samples1,
+    reviews,
+    meanD: cards.reduce((a, c) => a + c.difficulty, 0) / cards.length,
+    hardShare: cards.filter((c) => c.difficulty >= 9).length / cards.length,
+    gap: sumGap / samples,
+    mastered: cards.filter((c) => isMastered(c, end)).length / cards.length,
+  };
+}
+
+describe('mixed grade model (decision D10: one update a day, weak evidence never raises difficulty)', { timeout: 60_000 }, () => {
+  it.each([
+    ['lessons all year', DAYS],
+    ['lessons only while items are taught (days 1-60), then Practice alone', INTRO_DAYS],
+  ])('%s: keeps difficulty honest, tracks true memory at least as well, and asks for about as many Practice reviews', (title, lessonDays) => {
+    SEEDS.forEach((seed, i) => {
+      const before = simulateMixed('before', seed, lessonDays);
+      const d10 = simulateMixed('d10', seed, lessonDays);
+      if (i === 0) {
+        const f = (x: number) => x.toFixed(3);
+        const row = (name: string, s: MixedStats) =>
+          `  ${name.padEnd(8)} ${f(s.trueR)}  ${f(s.tier1TrueR)}  ${String(s.reviews).padStart(6)}  ${s.meanD.toFixed(2).padStart(5)}  ${f(s.hardShare)}  ${f(s.gap)}  ${f(s.mastered)}`;
+        console.log([`mixed grade model, ${title}, seed ${seed}`, '  policy   true R tier1 R reviews  D      D>=9   gap    mastered', row('before', before), row('D10', d10)].join('\n'));
+      }
+      expect(d10.meanD).toBeLessThan(before.meanD - 1);
+      expect(d10.hardShare).toBeLessThan(before.hardShare);
+      expect(d10.gap).toBeLessThanOrEqual(before.gap + 0.01);
+      expect(d10.tier1TrueR).toBeGreaterThanOrEqual(0.9);
+      expect(d10.trueR).toBeGreaterThanOrEqual(before.trueR - 0.01);
+      // Same-day credits no longer push due dates out, so Practice reviews a little more often; it stays within 15%.
+      expect(d10.reviews).toBeLessThanOrEqual(before.reviews * 1.15);
+    });
   });
 });
