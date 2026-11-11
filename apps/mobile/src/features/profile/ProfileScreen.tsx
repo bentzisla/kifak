@@ -188,9 +188,9 @@ function Kpis() {
   );
   return (
     <View style={{ flexDirection: 'row', gap: theme.space.s3 }} testID="profile-kpis">
-      {tile(words, 'מילים', 'kpi-words')}
-      {tile(lessons, 'שיעורים', 'kpi-lessons')}
-      {tile(streak, 'ימים ברצף', 'kpi-streak')}
+      {tile(words, words === 1 ? 'מילה' : 'מילים', 'kpi-words')}
+      {tile(lessons, lessons === 1 ? 'שיעור' : 'שיעורים', 'kpi-lessons')}
+      {tile(streak, streak === 1 ? 'יום ברצף' : 'ימים ברצף', 'kpi-streak')}
     </View>
   );
 }

@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
 
 import { includesLocale, pickArabicLocale } from './locale';
+import { probe, type Probe } from './probe';
 
 /** Minimal slice of expo-speech-recognition that we use. Loaded lazily and only off web, so web never touches it. */
 export type SpeechModule = typeof import('expo-speech-recognition').ExpoSpeechRecognitionModule;
@@ -72,21 +73,6 @@ function settle(e: Engine | null, label: string, detail: string): Engine | null 
 const GOOGLE_APP = 'com.google.android.googlequicksearchbox';
 const ON_DEVICE = 'com.google.android.as';
 
-interface Probe {
-  service?: string;
-  locales: string[];
-  installed: string[];
-  error?: string;
-}
-
-async function probe(module: SpeechModule, service?: string): Promise<Probe> {
-  try {
-    const res = await module.getSupportedLocales(service ? { androidRecognitionServicePackage: service } : {});
-    return { service, locales: res.locales ?? [], installed: res.installedLocales ?? [] };
-  } catch (err) {
-    return { service, locales: [], installed: [], error: String(err) };
-  }
-}
 
 const isArabic = (l: string) => l.toLowerCase().startsWith('ar');
 const pick = (locales: string[]) => pickArabicLocale(locales) ?? locales.find(isArabic)?.replace('_', '-');

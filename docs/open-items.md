@@ -49,7 +49,6 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 
 | ID | Proposal | Source |
 |---|---|---|
-| I4 | App icon and splash are still the Expo template. | docs/03 pass |
 | I22 | ADR 0016 §5 "fun that teaches" candidates, each needing its own brief: illustrated characters in dialogues/stories/feedback, optional sound effects, celebrations at real milestones, ability achievements ("first conversation"), fluency drills on latency grades, a no-hints mastery challenge per unit, playful exercise forms (unscramble a conversation, minimal-pair listening games). | [ADR 0016](adr/0016-teacher-not-game.md) §5 |
 
 | I21 | Build ADR 0018 (accepted 2026-10-18). Step 1 is done (1.9.19, schema v4: mistake types and `contrast` on `ReviewEntry`, confusion pairs and contrast exercises, `remedyFor` cards in the next lesson with Units 22 and 23 linked as the pilot, the "קשות לך" words filter, "עזר לי / לא הבנתי" kept on the device); deploy the Worker before or with that release, or other devices never get the pairs (it strips the new fields). Step 2: Worker `/v1/learning-stats`, Settings opt-in after the first unit, privacy policy first, sending the card presses step 1 keeps (`card_feedback`). Step 3: weekly course-health agent with an Artifact report. Link more units' cards with `remedyFor` once the pilot is judged. Ben 2026-10-23: steps 2–3 wait until the app has learners besides him. | [adr/0018](adr/0018-learning-signals.md) §8 |

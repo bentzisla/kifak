@@ -89,6 +89,7 @@ export const copy = {
     unfollowConfirm: 'הפסקת מעקב', // friend.unfollow.confirm
     cancel: 'ביטול', // friend.unfollow.cancel
     statStreak: 'ימים ברצף', // friend.stats.streak
+    statStreakOne: 'יום ברצף',
     statLevel: 'רמה',
     statMonth: 'ימים החודש',
     nowIn: 'עכשיו ב',

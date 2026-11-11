@@ -43,7 +43,7 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
       <Card variant="flat" style={{ gap: theme.space.s3 }} testID="level-estimate">
         <AppText variant="heBodyStrong">
           {est.nextLevel && est.lessonsToNext > 0
-            ? `עוד ${est.lessonsToNext} שיעורים עד סוף החומר של ${iso(est.nextLevel)}.`
+            ? `${est.lessonsToNext === 1 ? 'עוד שיעור אחד' : `עוד ${est.lessonsToNext} שיעורים`} עד סוף החומר של ${iso(est.nextLevel)}.`
             : 'סיימת את החומר של הרמה הזאת.'}
         </AppText>
         {est.lessonsToTarget > 0 ? (

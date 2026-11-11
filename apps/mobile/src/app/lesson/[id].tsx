@@ -1,9 +1,9 @@
-import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 
 import { gateBeforeStep, getLesson, takeChosenLessonSnapshot, useAppStore } from '@/data';
+import { NotFound } from '@/features/errors/NotFound';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
-import { AppText, Button, Screen } from '@/ui';
 
 /**
  * `/lesson/<lessonId>?step=<path step index>[&resume=1]` (lesson id like "u01.l1"; without `step`, the lesson's own path step, or -1 off the path). The current step waits for the section refresh
@@ -25,14 +25,7 @@ export default function LessonRoute() {
   const [refreshFirst] = useState(() => !snapshot && gateBeforeStep(useAppStore.getState(), stepIndex, new Date(), 'lesson'));
 
   if (!lesson) {
-    return (
-      <Screen>
-        <AppText variant="heH2" style={{ textAlign: 'center', marginTop: 80 }}>
-          השיעור לא נמצא
-        </AppText>
-        <Button title="אחורה" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
-      </Screen>
-    );
+    return <NotFound title="השיעור לא נמצא" testID="lesson-not-found" />;
   }
 
   if (refreshFirst) return <Redirect href="/learn" />;
