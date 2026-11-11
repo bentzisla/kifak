@@ -24,7 +24,7 @@
   - **מבחן יחידה** (`/unit-test/[unitId]`): 12 תרגילים כתובים מהיחידה, מוגרלים לפי היום והיחידה (`?t=` מגריל מחדש), ללא חימום ובלי טרנספורמציות; מעבר ב-85% מסמן את שיעורי היחידה שנותרו כהושלמו ([lesson-complete.md](lesson-complete.md)).
 - `createSession(lesson, {skipSpeaking: !prefs.micOn, skipListening: !prefs.audioOn}, sessionOptionsFor(lesson))` ([02 §3]): התרגילים **כפי שנכתבו**, בסדרם, ואז: **ההעדפות מסירות תרגילים ואינן מחליפות אותם** (§4.1); **חימום** של עד 3 חזרות מפריטים שהגיע זמנם לפני תרגילי השיעור (ADR 0008 §3, סימון "חזרה קצרה" §3), **טרנספורמציות קושי** לפי רמת האתגר (`prefs.challenge`, לא ב-`real_life`/`story`/צ'קפוינט/חזרה/מבחן, ADR 0008 §4) והרשומות של זמני תשובה. חבילת ה-e2e (`__E2E_PLAIN__`) מנגנת את הרשימה הכתובה בלבד. (2026-10-16) **שני תרגילים רצופים עם אותה הנחיה לא מוצגים ברצף**: `createSession` מזיז את התרגיל המאוחר מבין השניים מטה בתור עד שבינהם יש תרגיל אחר (`promptKey` / `separateRepeats` ב-`packages/core/src/engine/repeats.ts`; ההנחיה = הערבית ב-`listen_select`/`listen_type`/`read_select`/`type_translit` או העברית ב-`tile_build`/`type_ar`/`translate_select`/`tile_build_he`; `speak` לא נספר). כך `listen_select` ואחריו `listen_type` של אותו הקלט (u19.l4) מופרדים. תרגיל לא מוקדם לעולם (כרטיס היכרות נשאר לפני הבדיקה); זוג ששום דבר לא מפריד (כל מה שנשאר באותה הנחיה) נשאר; ניסיון חוזר אחרי טעות נוסף בסוף התור כמקודם; מבחן יחידה מנגן את הרשימה הכתובה כמות שהיא.
 - **יציאה:** סיום → `recordLessonResult` (או `onFinish`) ו-`router.replace('/lesson-complete')` ([lesson-complete.md](lesson-complete.md)). יציאה ביוזמה → §6. Deep link: אין (פנימי בלבד).
-- **אין שמירת התקדמות באמצע שיעור** (`session_snapshot`, "המשך ל-24 שעות") — לא מומש (§12): יציאה באמצע מאבדת את השיעור, והדיאלוג אומר זאת.
+- **שיעור שנקטע** (I36, 2026-11-10): שיעור של המסלול נשמר במכשיר אחרי כל תשובה וכל מעבר (`snapshotOf` ב-core, `lesson_snapshot` ב-kv של ה-store, שיעור אחד: האחרון). אם האפליקציה נסגרה או קרסה באמצע, במסך "היום" מופיע עד 24 שעות הכרטיס "להמשיך את השיעור?" (`resume-card`): "להמשיך את השיעור" (`resume-go`) פותח `/lesson/<id>?step=<n>&resume=1` בדיוק מאיפה שנעצר, "להתחיל מחדש" (`resume-drop`) מוחק. שיעור שתוכנו השתנה בעדכון לא מוצע. סיום השיעור או "צא" בדיאלוג היציאה מוחקים את השמירה. חזרות, צ'קפוינטים ופרקי שיעור מעמיק לא נשמרים.
 
 ## 3. Layout — מסגרת (`LessonHeader` + גוף + פס תחתון)
 ```
@@ -281,7 +281,7 @@
   - כותרת: "לצאת מהשיעור?" ; גוף: "ההתקדמות בשיעור הזה לא תישמר." (אם ≥ 1 תרגיל מדורג הושלם) / "לא תפסידו כלום." (אם 0).
   - כפתורים: `Button primary` "אני נשאר/נשארת" (`exit-stay`) ; `Button danger` "צא" (`exit-leave`).
 - **Android back:** `BackHandler` פותח את אותו דיאלוג. ב-iOS אין חסימה של החלקת-חזרה (ה-Stack ברירת מחדל).
-- "צא" → `router.back()` (או `/`), **בלי** קנס XP/רצף (רצף לא נשבר); ההתקדמות בשיעור אובדת — אין `session_snapshot` ואין כרטיס "להמשיך את השיעור?" ב-Learn (לא מומש).
+- "צא" → `router.back()` (או `/`), **בלי** קנס XP/רצף (רצף לא נשבר); ההתקדמות בשיעור אובדת, כמו שהדיאלוג אומר: "צא" מוחק גם את השמירה של השיעור (§2, "שיעור שנקטע"), כי הלומד בחר לעזוב.
 
 ---
 
@@ -329,7 +329,8 @@
 ## 10. Data
 - **קורא:** תוכן מצורף (lesson, lexicon, קורס), `cards` (FSRS: חימום, `cardStability`), `prefs {micOn, audioOn, speechCheck, addressGender, arabicScale, translit, typingInputMode, challenge, theme}`, רמות אתגר וחציוני זמני תשובה (`sessionOptionsFor`).
 - **כותב (בסיום):** `recordLessonResult` / `recordReviewResult` / `recordCheckpointResult` / `recordTestOutResult` — שמירת תוצאה כאירוע session מקומי: `lesson_progress`, כרטיסי FSRS, XP, רצף, רמות אתגר, חציוני זמן. דירוג פריט: שגוי = Again; `almost`/חלש/איטי = Hard; תשובה נכונה בניסיון ראשון מהירה בהפקה (< 0.5 מהחציון של הלומד) = Easy; אחרת Good (ADR 0008 §5; `finishSession`). `speak` — "אמרתי נכון"/מעבר זיהוי = נכון, אלא אחרי החמצת מזהה (`priorMisses` > 0): אז `retried`, לא ניסיון ראשון ו-`hard` (ראו §3). `speak_respond` ו-`say_he_to_ar` — "אמרתי נכון" = נכון אבל הפריטים `hard` (שיפוט עצמי, החלטה D4). תוצאת זיהוי הדיבור לא נשמרת. `prefs.typingInputMode` נכתב בהחלפת המתג; `prefs.speechCheck` בהצעת המעבר לבדיקה עצמית.
-- **אין:** `session_snapshot`, `exercise_attempts`, `noMicUntil`/`noAudioUntil`, `noArabicKbdTipShown`, `hapticsOn`/`sfxOn`. מצב הסשן הוא `SessionState` בזיכרון (React state, לא Zustand).
+- **שמירת שיעור:** `SessionSnapshot` (core `engine/snapshot.ts`) ב-kv `lesson_snapshot` (`data/store/lessonSnapshot.ts`), לא מסונכרן.
+- **אין:** `exercise_attempts`, `noMicUntil`/`noAudioUntil`, `noArabicKbdTipShown`, `hapticsOn`/`sfxOn`. מצב הסשן הוא `SessionState` בזיכרון (React state, לא Zustand).
 - **רשת:** אין קריאת רשת מנגן השיעור: התוכן והשמע מצורפים או מורדים כחבילות, ובדיקת הדיבור רצה במכשיר ([ADR 0004](../adr/0004-on-device-speech-recognition.md)). סנכרון התקדמות של חשבון מחובר קורה מחוץ לנגן ([ADR 0007](../adr/0007-accounts-backend-sync-friends.md)).
 - אין אירועי analytics ב-v1 (ADR 0002); רק דיווחי שגיאות שהאפליקציה שולחת ל-`POST /v1/client-errors` של ה-Worker (ללא Sentry ובלי SDK חיצוני; [02-architecture §1](../02-architecture.md)).
 
@@ -351,4 +352,4 @@
 10. סיפור (ADR 0014): "מתחילים" ← "המשך" שורה אחר שורה, בדיקות בתוך הסיפור, בלי גיליון משוב, `speak_respond` בסוף.
 
 ## 12. תוכנן ולא מומש
-`fullScreenModal` עם `gestureEnabled:false`, `mode` ב-route, `session_snapshot` ושחזור שיעור (24 שעות) וכרטיס "להמשיך את השיעור?"; דמות ב-`intro_card`/`tile_build`/`dialogue`/`what_would_you_say`; גרירה ו-reorder של Tiles; צלילי `sfx` והפטיקה `medium` בהנחת Tile; "+1" מנצנץ ליד הפס; מתג שיטת הקלדה תמיד ובו טיפ "אין לך מקלדת ערבית" (`noArabicKbdTipShown`) ו-`KeyboardStickyView`; Sheet "כבה דיבור ל-15 דקות/שעה/עד שאחזור" (`noMicUntil`/`noAudioUntil`) ומחוון "מצב ללא דיבור"; החלפת `speak` ב-`tile_build` והחלפת `listen_select` ב-`read_select`; באנר "שיעור שקט"; Modal הסבר ו-`denied` להרשאת מיקרופון; MicButton עם טבעות פועמות ו"השמע הקלטה שלי" בתזרים הזיהוי האוטומטי; Toast "אין שמע לפריט הזה" ותווית "קול סינתטי"; Skeleton; הכרזת נגישות על שמע אוטומטי עם קורא מסך; ירידת פעמיות ב-`dialogue` ל-`Toast`-שורה.
+`fullScreenModal` עם `gestureEnabled:false`, `mode` ב-route; דמות ב-`intro_card`/`tile_build`/`dialogue`/`what_would_you_say`; גרירה ו-reorder של Tiles; צלילי `sfx` והפטיקה `medium` בהנחת Tile; "+1" מנצנץ ליד הפס; מתג שיטת הקלדה תמיד ובו טיפ "אין לך מקלדת ערבית" (`noArabicKbdTipShown`) ו-`KeyboardStickyView`; Sheet "כבה דיבור ל-15 דקות/שעה/עד שאחזור" (`noMicUntil`/`noAudioUntil`) ומחוון "מצב ללא דיבור"; החלפת `speak` ב-`tile_build` והחלפת `listen_select` ב-`read_select`; באנר "שיעור שקט"; Modal הסבר ו-`denied` להרשאת מיקרופון; MicButton עם טבעות פועמות ו"השמע הקלטה שלי" בתזרים הזיהוי האוטומטי; Toast "אין שמע לפריט הזה" ותווית "קול סינתטי"; Skeleton; הכרזת נגישות על שמע אוטומטי עם קורא מסך; ירידת פעמיות ב-`dialogue` ל-`Toast`-שורה.

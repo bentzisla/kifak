@@ -6,6 +6,8 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } fr
 
 import { appVersion, defaultPrefs, useAppStore, type UserPrefs } from "@/data";
 import { AppText, Button, Icon, Screen, fonts, mk, mockBg2, useTheme } from "@/ui";
+import { accountAvailable, useAccountStore } from "@/features/account";
+import { copy as accountCopy } from "@/features/account/copy";
 import { characterImages } from "@/features/characters/art";
 import { DisclosureRow, Divider, Group, SwitchRow } from "@/features/profile/parts";
 import { scheduleDailyReminder } from "@/features/reminder/reminder";
@@ -51,6 +53,12 @@ export default function OnboardingScreen() {
   const [whichOpen, setWhichOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  // "יש לי כבר חשבון" (audit UX-09): a returning learner signs in before the questions and gets their own path back.
+  // Hidden in a build without accounts; once signed in (a new account came back here) a line says so instead.
+  const accountStatus = useAccountStore((s) => s.status);
+  const accountReady = useAccountStore((s) => s.initialized);
+  const signedIn = accountStatus === "signed-in";
+  const offerSignIn = accountAvailable && accountReady && accountStatus !== "unavailable" && !signedIn;
 
   const canNext = step === 1 ? gender !== null : step === 2 ? reading !== null : true;
   const last = step === STEP_COUNT - 1;
@@ -138,6 +146,11 @@ export default function OnboardingScreen() {
             {whichOpen ? (
               <AppText variant="heSmall" color="textSecondary" style={{ textAlign: "center" }} testID="onb-which-text">
                 ערבית מדוברת, כמו שמדברים בגליל ובעיר. כמה שאלות קצרות ואנחנו כבר בשיעור הראשון. בלי הרשמה.
+              </AppText>
+            ) : null}
+            {signedIn ? (
+              <AppText variant="heSmall" color="textSecondary" style={{ textAlign: "center" }} testID="onb-signed-in">
+                {accountCopy.onboarding.newAccount}
               </AppText>
             ) : null}
           </View>
@@ -240,6 +253,17 @@ export default function OnboardingScreen() {
           </AppText>
         )}
         <Button testID="onb-next" title={last ? "יאללה, מתחילים" : "המשך"} onPress={next} disabled={!canNext} loading={busy} fullWidth />
+        {step === 0 && offerSignIn && (
+          <Pressable
+            testID="onb-sign-in"
+            accessibilityRole="button"
+            onPress={() => router.replace({ pathname: "/account", params: { from: "onboarding" } })}
+            hitSlop={6}
+            style={styles.skip}
+          >
+            <Text style={[styles.skipText, { color: c.textSecondary }]}>{accountCopy.onboarding.link}</Text>
+          </Pressable>
+        )}
         {last && (
           <Pressable testID="onb-skip-reminder" accessibilityRole="button" onPress={() => void finish(false)} disabled={busy} hitSlop={6} style={styles.skip}>
             <Text style={[styles.skipText, { color: c.textSecondary }]}>לא עכשיו</Text>

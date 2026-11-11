@@ -377,7 +377,7 @@ Sorted by area, then severity. "re-rated" = the verifier confirmed the finding b
 | UX-06 | medium | Screens & UX | No privacy policy link anywhere, although Google sign-in collects name, email and photo |  |
 | UX-07 | medium | Screens & UX | Web on a desktop or tablet stretches every screen to the full window width |  |
 | UX-08 | medium | Screens & UX | iOS microphone permission text says recordings are not kept, but "הקול שלך" keeps them |  |
-| UX-09 | medium | Screens & UX | A returning learner on a new phone cannot sign in before onboarding and a whole first lesson |  |
+| UX-09 | fixed (was medium) | Screens & UX | A returning learner on a new phone cannot sign in before onboarding and a whole first lesson | "יש לי כבר חשבון" on onboarding step 1 (`/account?from=onboarding`), 2026-11-10 |
 | UX-10 | low | Screens & UX | The daily goal the learner picks in minutes silently becomes a different XP goal ("goal creep") |  |
 | UX-11 | low | Screens & UX | The report confirmation is green with a check mark even when saving the report failed |  |
 | UX-12 | low | Screens & UX | Raw gender markup "{נסה |  |
