@@ -50,7 +50,7 @@ normal release bump gives.
 Permissions in the store build: microphone, internet, notifications, boot completed (to re-plan the reminder after a
 restart), vibrate, network state, Google sign-in's credential permissions and launcher-badge entries from
 expo-notifications. Removed in `app.json` (`android.blockedPermissions` and expo-audio's `enableBackgroundPlayback:
-false`): the overlay window, external storage, biometrics, the media-playback foreground service and FCM push. If the
+false`): the overlay window, external storage, biometrics, the media-playback foreground service, FCM push and the advertising id (`AD_ID`, so the Console's advertising-ID answer is "No"). If the
 Console still lists a foreground service or another surprise, read the merged manifest
 (`android\app\build\intermediates\merged_manifests\release`) before declaring anything.
 
