@@ -45,6 +45,8 @@ describe("ReviewEntry", () => {
   it("accepts the optional fields and rejects bad ones", () => {
     expect(ok(ReviewEntry, { itemId: "w.x", grade: "again", at: "2026-10-05T08:30:00Z" })).toBe(true);
     expect(ok(ReviewEntry, { itemId: "w.x", grade: "meh", at: "2026-10-05T08:30:00Z" })).toBe(false);
+    expect(ok(ReviewEntry, { itemId: "w.x", grade: "hard", at: "2026-10-05T08:30:00Z", recognitionOnly: true })).toBe(true);
+    expect(ok(ReviewEntry, { itemId: "w.x", grade: "hard", at: "2026-10-05T08:30:00Z", recognitionOnly: false })).toBe(false);
     expect(ok(ReviewEntry, { itemId: "w.x", grade: "good", at: "yesterday" })).toBe(false);
     expect(ok(ReviewEntry, { itemId: "w.x", grade: "good", at: "2026-10-05T08:30:00+02:00" })).toBe(false); // UTC only
     expect(ok(ReviewEntry, { itemId: "w.x", grade: "good", at: "2026-10-05T08:30:00Z", latencyMs: -1 })).toBe(false);
