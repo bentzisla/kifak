@@ -1,3 +1,4 @@
+import { heG } from '@app/core';
 import { useRouter } from 'expo-router';
 import { Alert, Pressable, View } from 'react-native';
 
@@ -38,6 +39,7 @@ export function StorageScreen() {
   const setDownloadOnCellular = useAppStore((s) => s.setDownloadOnCellular);
   const refreshContent = useAppStore((s) => s.refreshContent);
   const removeDownloadedUnit = useAppStore((s) => s.removeDownloadedUnit);
+  const gender = useAppStore((s) => s.prefs.addressGender);
 
   if (!contentDownloadsEnabled()) return null;
 
@@ -53,7 +55,7 @@ export function StorageScreen() {
     await refreshContent({ unitIds: [unitId], ...opts });
     const after = useAppStore.getState().contentStatus[unitId];
     if (after?.state === 'missing') {
-      Alert.alert('אי אפשר להוריד כרגע', after.reason === 'unpublished' ? 'היחידה הזאת עוד לא זמינה להורדה.' : 'ההורדה לא התחילה. {נסה|נסי} שוב בעוד רגע.');
+      Alert.alert('אי אפשר להוריד כרגע', after.reason === 'unpublished' ? 'היחידה הזאת עוד לא זמינה להורדה.' : heG('ההורדה לא התחילה. {נסה|נסי} שוב בעוד רגע.', gender));
     }
   };
 

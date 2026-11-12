@@ -414,6 +414,35 @@ describe('packs built for an older app than the running one (rule A)', () => {
     expect(io.files.size).toBe(0);
   });
 
+  it('still downloads the units the app does not bundle from an older manifest, and nothing the app bundles', async () => {
+    // Ben, 2026-11-12: the Worker stayed at 1.10.29 while the phone ran 1.10.38 (bundling U00-U08 only). Every later unit
+    // vanished, and its download "did not start".
+    const io = fresh(v2);
+    const summary = await runUpdate({ io, baseUrl: BASE_URL, baseline, appVersion: '1.1.0' }, { unitIds: ['u02', 'u04'] });
+    expect(summary).toMatchObject({ status: 'updated', ignoredOlder: true, serverUnits: [...U3, 'u04'] });
+    expect(summary.downloaded).toEqual([unitFile(v2, 'u04')]);
+    expect(Object.keys(applied(io).units)).toEqual(['u04']);
+    expect(applied(io).core).toBeUndefined();
+    expect(applied(io).lexicon).toBeUndefined();
+
+    // Loaded with the bundled units named: only u04. Without them, nothing (the old rule).
+    const local = await loadLocal(io, '1.1.0', new Set(U3));
+    expect(local.problems).toEqual([]);
+    expect(local.core).toBeUndefined();
+    expect(local.lexicon).toBeUndefined();
+    expect(local.units.map((u) => u.unit.id)).toEqual(['u04']);
+    expect((await loadLocal(io, '1.1.0')).units).toEqual([]);
+  });
+
+  it('loads only the non-bundled units of an older applied state that also holds bundled ones', async () => {
+    const io = fresh(v2);
+    expect((await run(io, { unitIds: ['u02', 'u04'] })).status).toBe('updated');
+    expect(Object.keys(applied(io).units).sort()).toEqual(['u02', 'u04']);
+    const local = await loadLocal(io, '1.1.0', new Set(U3));
+    expect(local.core).toBeUndefined();
+    expect(local.units.map((u) => u.unit.id)).toEqual(['u04']);
+  });
+
   it('downloads as before from a manifest of the same or a newer version', async () => {
     expect((await runUpdate({ io: fresh(v2), baseUrl: BASE_URL, baseline, appVersion: '1.0.0' }, {})).status).toBe('updated');
     expect((await runUpdate({ io: fresh(v2), baseUrl: BASE_URL, baseline, appVersion: '0.9.0' }, {})).status).toBe('updated');
