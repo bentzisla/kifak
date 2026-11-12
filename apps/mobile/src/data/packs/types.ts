@@ -126,7 +126,7 @@ export interface UpdateSummary {
   serverUnits?: string[];
   /** Files and clips deleted by the garbage collection. */
   removed: number;
-  /** The manifest was built for an older app than this one, so nothing was downloaded from it. */
+  /** The manifest was built for an older app than this one: only the units the app does not bundle were taken from it. */
   ignoredOlder?: boolean;
 }
 

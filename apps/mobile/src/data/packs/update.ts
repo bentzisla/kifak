@@ -209,6 +209,24 @@ async function fetchRemoteManifest(io: PackIO, baseUrl: string): Promise<RemoteM
   return parsed.value;
 }
 
+/** The bundled unit ids of a baseline: the units whose pack or audio the app itself carries. */
+export const bundledIdsOf = (baseline: SlotState): Set<string> => new Set([...Object.keys(baseline.units), ...Object.keys(baseline.audio)]);
+
+/**
+ * A baseline under which `planUpdate` treats the server's core, lexicon and bundled units as already bundled: nothing of
+ * them is fetched and a downloaded copy of them is dropped. Only the units the app does not bundle are planned.
+ */
+function bundleWins(remote: RemoteManifest, baseline: SlotState): SlotState {
+  const out: SlotState = { core: remote.core, lexicon: remote.lexicon, units: {}, audio: {} };
+  for (const id of bundledIdsOf(baseline)) {
+    const r = remote.units[id];
+    if (!r) continue;
+    out.units[id] = { file: r.file, size: r.size, sha256: r.sha256 };
+    if (r.audio) out.audio[id] = r.audio;
+  }
+  return out;
+}
+
 export interface UpdateContext {
   io: PackIO;
   /** `apiBaseUrl` without a trailing slash; '' disables downloading. */
@@ -248,17 +266,20 @@ export async function runUpdate(ctx: UpdateContext, options: UpdateOptions = {})
     await clearTmp(io);
     const remote = await fetchRemoteManifest(io, baseUrl);
     contentVersion = remote.contentVersion;
-    // Packs built with an older app than this one are older than the bundle: never download them (rule A, ADR 0007 §4).
-    if (packsOlderThanApp(remote.minAppVersion, ctx.appVersion)) {
-      return summary({ status: 'up-to-date', contentVersion, ignoredOlder: true });
-    }
+    // Packs built with an older app than this one are older than the bundle: they never replace what the app bundles
+    // (core, lexicon, the bundled units; rule A, ADR 0007 §4). Units the app does not bundle still come from them: an
+    // older copy beats none (2026-11-12: the Worker stayed at 1.10.29 while the phone ran 1.10.38, and every unit after
+    // U08 vanished, "back to my place" pointed at U08 and every download said it did not start).
+    const older = packsOlderThanApp(remote.minAppVersion, ctx.appVersion);
+    const baseline = older ? bundleWins(remote, ctx.baseline) : ctx.baseline;
     const serverUnits = [...new Set([...remote.order, ...Object.keys(remote.units)])].filter((id) => remote.units[id]);
 
     const index = await readClipIndex(io);
     const stored = (await readApplied(io)).applied;
     const storedSlots = stored ?? emptySlots();
     const applied = await usableSlots(io, storedSlots, index);
-    const plan = planUpdate({ remote, applied, baseline: ctx.baseline, unitIds: options.unitIds });
+    const plan = planUpdate({ remote, applied, baseline, unitIds: options.unitIds });
+    const ignoredOlder = older || undefined;
 
     // Compared with what the manifest file says, not with the usable part of it: dangling entries get rewritten.
     const diff = diffSlots(plan.next, storedSlots);
@@ -272,7 +293,7 @@ export async function runUpdate(ctx: UpdateContext, options: UpdateOptions = {})
         stored.schemaVersion !== remote.schemaVersion ||
         stored.packVersion !== remote.packVersion ||
         stored.contentVersion !== remote.contentVersion);
-    if (plan.fetch.length === 0 && !diff.changed && !restamp) return summary({ status: 'up-to-date', contentVersion, missingUnits, serverUnits });
+    if (plan.fetch.length === 0 && !diff.changed && !restamp) return summary({ status: 'up-to-date', contentVersion, missingUnits, serverUnits, ignoredOlder });
 
     const downloaded: string[] = [];
     let downloadedBytes = 0;
@@ -309,7 +330,7 @@ export async function runUpdate(ctx: UpdateContext, options: UpdateOptions = {})
     await writeAtomic(io, MANIFEST_FILE, JSON.stringify(manifest));
 
     const removed = await collectGarbage(io, manifest, nextIndex);
-    return summary({ status: 'updated', contentVersion, downloaded, downloadedBytes, units: diff.units, removed, missingUnits, serverUnits });
+    return summary({ status: 'updated', contentVersion, downloaded, downloadedBytes, units: diff.units, removed, missingUnits, serverUnits, ignoredOlder });
   } catch (e) {
     return summary({
       status: 'failed',
@@ -385,6 +406,13 @@ export async function loadInventory(io: PackIO): Promise<Record<string, number>>
   return out;
 }
 
+async function loadPackFile(io: PackIO, entry: PackFileEntry): Promise<unknown> {
+  if ((await io.size(entry.file)) !== entry.size) throw new Error(`${entry.file} is missing or has the wrong size`);
+  const text = await io.readText(entry.file);
+  if (text === undefined) throw new Error(`${entry.file} is missing`);
+  return JSON.parse(text) as unknown;
+}
+
 /**
  * Reads the downloaded content: the applied manifest, its pack files, and which clips exist. Never throws.
  * If anything the manifest references is missing, the wrong size or not JSON, ALL downloaded packs are ignored
@@ -392,10 +420,12 @@ export async function loadInventory(io: PackIO): Promise<Record<string, number>>
  * are independent files and stay usable.
  *
  * Packs applied from a manifest built for an OLDER app than `appVersion` (a missing `minAppVersion` counts as oldest)
- * are ignored the same way: the bundle came with the newer app and is newer than they are (rule A, ADR 0007 §4).
- * Their files stay on disk, harmless; a later update from a manifest that is not older replaces them.
+ * never replace what the app bundles: the bundle came with the newer app and is newer than they are (rule A, ADR 0007
+ * §4). Given `bundledUnitIds`, their units the app does not bundle are still loaded (an older unit beats no unit) and
+ * their core and lexicon are not; without it all of them are ignored. A later update from a manifest that is not older
+ * replaces them.
  */
-export async function loadLocal(io: PackIO, appVersion?: string): Promise<LocalContent> {
+export async function loadLocal(io: PackIO, appVersion?: string, bundledUnitIds?: ReadonlySet<string>): Promise<LocalContent> {
   const problems: string[] = [];
   let clipKeys = new Set<string>();
   try {
@@ -410,16 +440,18 @@ export async function loadLocal(io: PackIO, appVersion?: string): Promise<LocalC
     if (problem) problems.push(problem);
     if (!applied) return none();
     if (packsOlderThanApp(applied.minAppVersion, appVersion)) {
-      problems.push(`the downloaded packs were built for app ${applied.minAppVersion || '(unknown version)'}, older than ${appVersion}: the bundled content is newer`);
-      return { units: [], applied: null, clipKeys: new Set<string>(), problems };
+      // Without the list of bundled units nothing older is used. With it, only the units the app does not bundle are.
+      if (!bundledUnitIds) {
+        problems.push(`the downloaded packs were built for app ${applied.minAppVersion || '(unknown version)'}, older than ${appVersion}: the bundled content is newer`);
+        return { units: [], applied: null, clipKeys: new Set<string>(), problems };
+      }
+      const units: PackFileEntry[] = Object.entries(applied.units).filter(([id]) => !bundledUnitIds.has(id)).map(([, e]) => e);
+      const packs: LoadedPacks = { units: [], schemaVersion: applied.schemaVersion };
+      for (const entry of units) packs.units.push((await loadPackFile(io, entry)) as LoadedPacks['units'][number]);
+      return { ...packs, applied, clipKeys, problems };
     }
 
-    const load = async (entry: PackFileEntry): Promise<unknown> => {
-      if ((await io.size(entry.file)) !== entry.size) throw new Error(`${entry.file} is missing or has the wrong size`);
-      const text = await io.readText(entry.file);
-      if (text === undefined) throw new Error(`${entry.file} is missing`);
-      return JSON.parse(text) as unknown;
-    };
+    const load = (entry: PackFileEntry) => loadPackFile(io, entry);
     const packs: LoadedPacks = { units: [], schemaVersion: applied.schemaVersion };
     if (applied.core) packs.core = (await load(applied.core)) as LoadedPacks['core'];
     if (applied.lexicon) packs.lexicon = (await load(applied.lexicon)) as LoadedPacks['lexicon'];
