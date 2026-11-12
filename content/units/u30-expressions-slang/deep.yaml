@@ -58,17 +58,11 @@ chapters:
   - kind: exercise
     exercise:
       kind: intro_card
-      item: w.tayyeb_ok
-  - kind: exercise
-    exercise:
-      kind: intro_card
       item: w.maashi
   - kind: insight
-    move: anchor
-    titleHe: טַיֵּבּ, טוב
-    bodyHe: '{ar:طيّب} קרובה ל"טוב" העברית: אותו שורש, ט-י-ב בערבית, ט-ו-ב בעברית, כמו ב"היטיב" ו"מיטב". בערבית {ar:طيّب} היא "טוב" ו"טעים", ובשיחה גם "טוב, אז…".'
-    items:
-    - w.tayyeb_ok
+    move: why
+    titleHe: '"זה הולך"'
+    bodyHe: מילולית {ar:ماشي} היא "הולך". כשמשהו הולך, הוא בסדר. גם בעברית אומרים "זה הולך" על משהו שמסתדר.
   - kind: exercise
     exercise:
       kind: tip_card
@@ -90,9 +84,11 @@ chapters:
       - ar: ماشي، بكرا.
         heTranslit: מַאשִי, בֻּכְּרַא.
   - kind: insight
-    move: why
-    titleHe: '"זה הולך"'
-    bodyHe: מילולית {ar:ماشي} היא "הולך". כשמשהו הולך, הוא בסדר. גם בעברית אומרים "זה הולך" על משהו שמסתדר.
+    move: anchor
+    titleHe: טַיֵּבּ, טוב
+    bodyHe: '{ar:طيّب} קרובה ל"טוב" העברית: אותו שורש, ט-י-ב בערבית, ט-ו-ב בעברית, כמו ב"היטיב" ו"מיטב". בערבית {ar:طيّب} היא "טוב" ו"טעים", ובשיחה גם "טוב, אז…".'
+    items:
+    - w.tayyeb_ok
   - kind: exercise
     exercise:
       kind: match_pairs
@@ -121,10 +117,6 @@ chapters:
     exercise:
       kind: intro_card
       item: c.ya_zalame
-  - kind: exercise
-    exercise:
-      kind: intro_card
-      item: c.habibi
   - kind: insight
     move: culture
     titleHe: למי אומרים {ar:يا زلمة}
@@ -144,11 +136,15 @@ chapters:
       explainHe: '{ar:ماشي} פירושה "בסדר, סגור", והיא הדרך הקצרה להסכים.'
   - kind: exercise
     exercise:
-      kind: say_he_to_ar
-      promptHe: אני עוד לא אכלתי
-      target:
-        ar: أنا لسّا ما أكلت.
-        heTranslit: אַנַא לִסַּא מַא אַכַלְת.
+      kind: tile_build
+      promptHe: באמת שאני לא {יודע|יודעת}
+      answer:
+        ar: والله ما بعرف.
+        heTranslit: וַלְלַה מַא בַּעְרֵף.
+      distractors:
+      - مبارح
+      - هون
+      - كتير
   - kind: exercise
     exercise:
       kind: speak
@@ -157,15 +153,6 @@ chapters:
         heTranslit: וַלְלַה? עַן גַ'ד?
       promptHe: 'חבר מספר לך משהו מפתיע. אמרו בקול: באמת? ברצינות?'
   check:
-  - kind: tile_build
-    promptHe: באמת שאני לא {יודע|יודעת}
-    answer:
-      ar: والله ما بعرف.
-      heTranslit: וַלְלַה מַא בַּעְרֵף.
-    distractors:
-    - مبارح
-    - هون
-    - كتير
   - kind: read_select
     prompt:
       ar: يا زلمة، يلّا نروح!
@@ -197,6 +184,11 @@ chapters:
     - مبارح
     - ما
     - هون
+  - kind: say_he_to_ar
+    promptHe: אני עוד לא אכלתי
+    target:
+      ar: أنا لسّا ما أكلت.
+      heTranslit: אַנַא לִסַּא מַא אַכַלְת.
   missionHe: השבוע, בכל פעם {שאתה אומר|שאת אומרת} "סבבה", {חשוב|חשבי} {ar:ماشي}.
 - id: u30.d2
   covers: u30.l2
@@ -227,10 +219,6 @@ chapters:
       item: c.bijannin
   - kind: exercise
     exercise:
-      kind: intro_card
-      item: w.mumtaaz
-  - kind: exercise
-    exercise:
       kind: tip_card
       titleHe: וואו! מטורף!
       bodyHe: 'בעברית אומרים "מטורף!" על משהו טוב מאוד. גם בערבית:
@@ -247,10 +235,6 @@ chapters:
         heTranslit: יַא סַלַאם! אִלְאַכֶל בִּגַ'נִּן!
       - ar: القهوة بتجنّن!
         heTranslit: אִלְאַהְוֶה בִּתְגַ'נִּן!
-  - kind: insight
-    move: anchor
-    titleHe: שלום של התפעלות
-    bodyHe: '{ar:سلام} היא "שלום", ו-{ar:يا} פותחת קריאה. ביחד, {ar:يا سلام!} היא "וואו!". אותה מילה שאומרים בברכה משמשת כאן להתפעלות.'
   - kind: exercise
     exercise:
       kind: listen_select
@@ -263,6 +247,10 @@ chapters:
       - שלום! יש אוכל?
       - האוכל יקר מאוד.
       answer: 0
+  - kind: insight
+    move: anchor
+    titleHe: שלום של התפעלות
+    bodyHe: '{ar:سلام} היא "שלום", ו-{ar:يا} פותחת קריאה. ביחד, {ar:يا سلام!} היא "וואו!". אותה מילה שאומרים בברכה משמשת כאן להתפעלות.'
   - kind: exercise
     exercise:
       kind: intro_card
@@ -407,7 +395,7 @@ chapters:
   steps:
   - kind: scene
     titleHe: יום שלא הסתדר
-    bodyHe: כרים כותב לך שהיום שום דבר לא הסתדר. חבר טוב יודע מתי להרגיע, ומתי להשתתף בצער. בערבית אלה מילים שונות.
+    bodyHe: גלעד כותב לך שהיום שום דבר לא הסתדר. חבר טוב יודע מתי להרגיע, ומתי להשתתף בצער. בערבית אלה מילים שונות.
     items:
     - c.mish_mushkile
     - c.ya_haram
@@ -477,8 +465,8 @@ chapters:
       examples:
       - ar: يا حرام! شو صار؟
         heTranslit: יַא חַרַאם! שוּ צַאר?
-      - ar: كريم مسكين، الباص ما إجا.
-        heTranslit: כַּרִים מִסְכִּין, אִלְבַּאס מַא אִגַ'א.
+      - ar: جلعاد مسكين، الباص ما إجا.
+        heTranslit: גִלְעַאד מִסְכִּין, אִלְבַּאס מַא אִגַ'א.
   - kind: insight
     move: story
     titleHe: מסכן, מילה של שלוש שפות
@@ -543,17 +531,17 @@ chapters:
     exercise:
       kind: dialogue
       lines:
-      - speaker: karim
+      - speaker: gilad
         text:
           ar: أهلين. والله اليوم ما زبط ولا إشي.
-          heTranslit: אַהְלֵין. וַלְלַה אִלְיוֹם מַא זַבַט וַלַא אִשִי.
+          heTranslit: אַהְלֵין. וַלְלַה אִלְיוֹם מַא זַבַּט וַלַא אִשִי.
       - speaker: user
         text:
           ar: يا حرام! شو صار؟
           heTranslit: יַא חַרַאם! שוּ צַאר?
         userTask: speak
-        hintHe: הביעו צער, ושאלו את כרים מה קרה
-      - speaker: karim
+        hintHe: הביעו צער, ושאלו את גלעד מה קרה
+      - speaker: gilad
         text:
           ar: الباص ما إجا، وصرت متأخّر على الشغل.
           heTranslit: אִלְבַּאס מַא אִגַ'א, וְצִרְת מִתְאַחַּ'ר עַלַא אִשֻּׁע'וֹל.
@@ -567,7 +555,7 @@ chapters:
         - مبارح
         - هون
         hintHe: 'הרגיעו אותו: לא נורא, זה עניין קטן'
-      - speaker: karim
+      - speaker: gilad
         text:
           ar: بس المدير زعلان كتير.
           heTranslit: בַּס אִלְמֻדִיר זַעְלַאן כְּתִיר.
@@ -585,7 +573,7 @@ chapters:
           heTranslit: בְּרַאפוֹ עַלֵיכּ! אִלְמֻדִיר זַעְלַאן.
         answer: 0
         hintHe: אמרו לו שזה רגיל, שאין מה לעשות, ושככה זה בחיים
-      - speaker: karim
+      - speaker: gilad
         text:
           ar: يعني، إن شاء الله بكرا أحسن.
           heTranslit: יַעְנִי, אִנְשַאלְלַה בֻּכְּרַא אַחְסַן.
@@ -667,15 +655,15 @@ chapters:
     exercise:
       kind: tip_card
       titleHe: אותה מילה, משמעות אחרת
-      bodyHe: 'חלק מהסלנג העברי בא מערבית, אבל שינה משמעות:
+      bodyHe: 'כמה מילים עברו מערבית לסלנג העברי, ובדרך שינו משמעות. בערבית הן שומרות על המשמעות המקורית, אז אל {תשתמש|תשתמשי} בהן במובן העברי:
 
-        - "סחבק" (אני) בא מ-{ar:صاحبك}: "החבר שלך". {ar:صاحبي} = החבר שלי.
+        - {b:סחבק} בעברית זה "אני". בערבית {ar:صاحبك} פירושו "החבר שלך", ו-{ar:صاحبي} פירושו "החבר שלי".
 
-        - "כיף" בא מ-{ar:كيف} במובן "מצב רוח": {ar:على كيفك} = איך שנוח לך.
+        - {b:כיף} בעברית זה הנאה. בערבית {ar:على كيفك} פירושו "איך שנוח לך".
 
-        - "אחלה" באה מ-{ar:أحلى}: "יפה יותר". "אחלה!" בערבית: {ar:ممتاز!}
+        - {b:אחלה} בעברית זה "מעולה". בערבית {ar:أحلى} פירושו "יפה יותר". כדי להגיד "אחלה!" {אמור|אמרי} {ar:ممتاز!}
 
-        - "פדיחה" באה מ-{ar:فضيحة}, ובערבית זו שערורייה של ממש.'
+        - {b:פדיחה} בעברית זו מבוכה קטנה. בערבית {ar:فضيحة} היא שערורייה של ממש.'
       examples:
       - ar: هاد صاحبي.
         heTranslit: הַאד צַאחְבִּי.
@@ -951,7 +939,7 @@ chapters:
       - speaker: majd
         text:
           ar: ومبارح كان بدّي أروح على البحر، بس ما زبط.
-          heTranslit: וּמְבַּארֵח כַּאן בִּדִּי אַרוּח עַלַא אִלְבַּחְר, בַּס מַא זַבַט.
+          heTranslit: וּמְבַּארֵח כַּאן בִּדִּי אַרוּח עַלַא אִלְבַּחְר, בַּס מַא זַבַּט.
       - speaker: user
         text:
           ar: مش مشكلة، اللي فات مات! يلّا نروح بكرا؟
@@ -963,7 +951,7 @@ chapters:
         - ar: فضيحة! ما بدّي أروح.
           heTranslit: פַצִ'יחַה! מַא בִּדִּי אַרוּח.
         - ar: يا سلام! ما زبط.
-          heTranslit: יַא סַלַאם! מַא זַבַט.
+          heTranslit: יַא סַלַאם! מַא זַבַּט.
         answer: 0
         hintHe: עודדו אותו (מה שהיה היה), והציעו ללכת לים מחר
       - speaker: majd
@@ -991,7 +979,7 @@ chapters:
       kind: speak_respond
       questionAudio:
         ar: اليوم ما زبط ولا إشي! زهقت.
-        heTranslit: אִלְיוֹם מַא זַבַט וַלַא אִשִי! זְהִאְת.
+        heTranslit: אִלְיוֹם מַא זַבַּט וַלַא אִשִי! זְהִאְת.
       expected:
       - ar: يا حرام! الله يعينك.
         heTranslit: יַא חַרַאם! אַלְלַה יְעִינַכּ.
