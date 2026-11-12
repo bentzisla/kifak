@@ -12,6 +12,11 @@ export type WhatsNewEntry = { version: string; date: string; items: string[] };
  */
 export const whatsNew: WhatsNewEntry[] = [
   {
+    version: '1.10.40',
+    date: '2026-11-12',
+    items: ['כרטיס שיעורי ההשלמה במסך הראשי מציע גם את שיעורי הסיפור והדקדוק שנוספו ליחידות שכבר עברת'],
+  },
+  {
     version: '1.10.38',
     date: '2026-11-11',
     items: [

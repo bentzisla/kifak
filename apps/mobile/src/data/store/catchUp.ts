@@ -45,10 +45,19 @@ export async function hideCatchUpToday(now: Date): Promise<void> {
 }
 
 /**
- * The catch-up lessons the Learn card, the "next catch-up lesson" offer and the level count use: those that teach words
- * (`newItems`), in path order. A lesson added behind the learner that teaches none (the story lessons ADR 0013 added to
- * U09–U24) stays marked new on the path but is not pushed: the card promises words (Ben, 2026-10-24).
+ * The catch-up lessons the level count uses: those that teach words (`newItems`), in path order. A lesson added behind
+ * the learner that teaches none (a story or grammar lesson) never holds the level back (ADR 0023 §5).
  */
 export function wordCatchUpLessons(steps: readonly PathStep[], path: PathState): string[] {
   return catchUpLessons(steps, path.newBefore).filter((id) => (getLesson(id)?.newItems.length ?? 0) > 0);
+}
+
+/**
+ * The catch-up lessons the Today card, the path's "לשיעור ההשלמה" button and the "next catch-up lesson" offer push: every
+ * lesson behind the frontier the learner never completed, in path order, words or not. Ben, 2026-11-12: once the word
+ * catch-up lessons were done, the story and grammar lessons left behind (u09.l9, u13.l6, u16.l7 …) were marked new on
+ * the path only, and he had to hunt for them (ADR 0023 §3 as amended).
+ */
+export function openCatchUpLessons(steps: readonly PathStep[], path: PathState): string[] {
+  return catchUpLessons(steps, path.newBefore).filter((id) => getLesson(id) !== undefined);
 }
