@@ -12,7 +12,7 @@ export type WhatsNewEntry = { version: string; date: string; items: string[] };
  */
 export const whatsNew: WhatsNewEntry[] = [
   {
-    version: '1.10.41',
+    version: '1.10.40',
     date: '2026-11-12',
     items: ['שיעור מעמיק עם סמירה גם ביחידות 30 ו־31: 20, 40 או 60 דקות, בכרטיס שבמסך היום'],
   },

@@ -5,7 +5,7 @@ ships this log (open item D9, closed in 1.10.36): learners see only `whatsNew` i
 `apps/mobile/src/data/changelog.ts`, one sentence for each change a learner feels. Add an entry here with every
 version bump (`docs/release.md` §1).
 
-## 1.10.41 (2026-11-12)
+## 1.10.40 (2026-11-13)
 
 - שיעור מעמיק (ADR 0026) גם ליחידות 30 ו־31: חמישה פרקים לכל יחידה, שנבנו מחדש מהשיעורים כפי שהם במסלול היום. הם יצאו בלי סימון טיוטה, ובן עובר עליהם תוך כדי לימוד (ADR 0026 §8)
 
