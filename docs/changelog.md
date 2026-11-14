@@ -5,9 +5,13 @@ ships this log (open item D9, closed in 1.10.36): learners see only `whatsNew` i
 `apps/mobile/src/data/changelog.ts`, one sentence for each change a learner feels. Add an entry here with every
 version bump (`docs/release.md` §1).
 
-## 1.10.41 (2026-11-13)
+## 1.10.42 (2026-11-14)
 
 - כרטיס שיעורי ההשלמה במסך הראשי מציע עכשיו גם את שיעורי הסיפור והדקדוק שנוספו ליחידות שכבר עברת (כמו {b:מי רוצה?} ביחידה 9), לא רק שיעורים עם מילים חדשות. עד עכשיו, אחרי ששיעורי המילים נגמרו, השאר סומנו {b:חדש} רק במסלול. גם הכפתור {b:לשיעור ההשלמה} במסלול וההצעה בסוף שיעור השלמה כוללים אותם
+
+## 1.10.41 (2026-11-14)
+
+- התחברות עם Google בגרסת Google Play: השרת מקבל עכשיו כל לקוח Android של אותו פרויקט Google Cloud, כך שלקוח חדש למפתח החתימה של Play לא דורש עוד עדכון שרת. דיווח התקלה של "ההתחברות לא זמינה" כולל עכשיו את קוד השגיאה של Google (למשל DEVELOPER_ERROR). שאר התיקון הוא בקונסולות (AUTH-SETUP.md §1c)
 
 ## 1.10.40 (2026-11-13)
 
