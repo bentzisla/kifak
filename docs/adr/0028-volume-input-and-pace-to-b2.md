@@ -13,7 +13,7 @@ The report compared the course with Duolingo's Italian course, extended to B2 in
 2. **Kind of practice.** Duolingo's weakness is production: in its own study a third to a half of the learners who finished its A2 content did not speak at A2. This course has the opposite profile (33% of graded exercises are spoken), but its production is mostly recall of whole memorised sentences (PED-05), and its listening is short: 166 of 192 `listen_select` prompts are one to three words (PED-04), and a story is 8–12 lines.
 3. **Pace.** The vision promises free everyday conversation with past and future by month 3. That is about A2, which docs/07 puts at 125 total hours; three months at 15 minutes a day are about 23. Duolingo itself tells its learners that 5 minutes a day is not enough.
 
-Ben's limit on all of it: he cannot listen to large amounts of new audio (ADR 0015 makes his ear the gate for every clip). [ADR 0031](0031-audio-review-at-scale.md) proposes how new material gets past that; until it is decided, the work below is built from lines that already have a clip.
+Ben's limit on all of it: he cannot listen to large amounts of new audio (ADR 0015 makes his ear the gate for every clip). [ADR 0031](0031-audio-review-at-scale.md) decides how new material gets past that (he hears the risky clips and half of the rest); until its tooling exists, the work below is built from lines that already have a clip.
 
 ## Decision
 
@@ -62,5 +62,5 @@ No energy, hearts or limits (ADR 0001 §3); an update never marks unseen materia
 - Sections 5–7 roughly double in lessons. Most of the added lessons carry no new items, so the lexicon targets of docs/07 §7 stand.
 - The amount of new audio is the limit on how fast this is written (ADR 0031).
 - The vision's month-3 promise is weaker and truer. The level map and the store listing should not promise more than the milestones.
-- `say_he_to_ar` on a new combination needs a clip for its answer, or a decision that such an answer may be shown without one (ADR 0031 §3).
-- The work is tracked in [the plan](../plans/2026-11-duolingo-comparison.md) and open items I45–I53 and D18.
+- `say_he_to_ar` on a new combination needs a clip for its answer, or is shown without one (ADR 0031 §4).
+- The work is tracked in [the plan](../plans/2026-11-duolingo-comparison.md) and open items I45–I54.
