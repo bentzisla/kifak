@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { course, finishedSectionId, getLesson, getUnit, lexicon, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled, wordCatchUpLessons } from '@/data';
+import { course, finishedSectionId, getLesson, getUnit, lexicon, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled, openCatchUpLessons } from '@/data';
 import { AccentProvider, AppText, Card, Icon, Screen, accentForUnit, accents, elevation, fonts, surfaceShadow, mk, useNow, useTheme } from '@/ui';
 import { endEdge, endPadding, rowFromRight, startEdge, textAlignStart } from '@/features/lesson/components/layout';
 import { getQueuedReasonShort } from '@/features/storage/labels';
@@ -717,8 +717,8 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
   const nextRowRef = useRef<View>(null);
   const viewportH = useRef(0);
   const path = useAppStore((s) => s.path);
-  // ADR 0023: the catch-up lessons that teach words; the first one is the "לשיעור ההשלמה" button's target.
-  const catchUp = useMemo(() => wordCatchUpLessons(steps, path), [steps, path]);
+  // ADR 0023: the catch-up lessons (words or not); the first one is the "לשיעור ההשלמה" button's target.
+  const catchUp = useMemo(() => openCatchUpLessons(steps, path), [steps, path]);
   const catchUpRowRef = useRef<View>(null);
   const scrollY = useRef(0);
   const lastMeasure = useRef(0);

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('expo-localization', () => ({ getCalendars: () => [{ timeZone: 'UTC' }] }));
 
-import { catchUpGateState, wordCatchUpLessons } from './catchUp';
+import { catchUpGateState, openCatchUpLessons, wordCatchUpLessons } from './catchUp';
 import { allLessons, playedLessons } from './helpers';
 
 // Real course lessons: pretend u01.l2 was added behind a learner who is at u01.l4 (ADR 0023).
@@ -32,12 +32,29 @@ describe('catch-up lessons in the store (ADR 0023)', () => {
   });
 });
 
-describe('word catch-up lessons (Ben, 2026-10-24)', () => {
+describe('word catch-up lessons (the level count, ADR 0023 §5)', () => {
   it('leave out a lesson behind the learner that teaches no words (a story lesson added later)', () => {
     const story = allLessons().find((l) => l.type === 'story' && l.newItems.length === 0)!;
     const teaching = allLessons().find((l) => l.newItems.length > 0 && l.id !== story.id)!;
     const s: PathStep[] = [{ kind: 'lesson', lessonId: teaching.id }, { kind: 'lesson', lessonId: story.id }, { kind: 'lesson', lessonId: 'u29.l1' }];
     expect(wordCatchUpLessons(s, { nextIndex: 3, newBefore: [0, 1] })).toEqual([teaching.id]);
     expect(wordCatchUpLessons(s, { nextIndex: 3, newBefore: [1] })).toEqual([]);
+  });
+});
+
+describe('open catch-up lessons (the Today card, Ben 2026-11-12)', () => {
+  it('include the story and grammar lessons behind the learner that teach no words, in path order', () => {
+    // Ben, 2026-11-12: with the word catch-up lessons done, u09.l9, u13.l6, u16.l7 … were left on the path only.
+    const story = allLessons().find((l) => l.type === 'story' && l.newItems.length === 0)!;
+    const grammar = allLessons().find((l) => l.type === 'grammar' && l.newItems.length === 0)!;
+    const s: PathStep[] = [
+      { kind: 'lesson', lessonId: grammar.id },
+      { kind: 'checkpoint', unitId: 'u09' },
+      { kind: 'lesson', lessonId: story.id },
+      { kind: 'lesson', lessonId: 'u29.l1' },
+    ];
+    expect(openCatchUpLessons(s, { nextIndex: 4, newBefore: [0, 1, 2] })).toEqual([grammar.id, story.id]);
+    expect(wordCatchUpLessons(s, { nextIndex: 4, newBefore: [0, 1, 2] })).toEqual([]);
+    expect(openCatchUpLessons(s, { nextIndex: 4 })).toEqual([]);
   });
 });
