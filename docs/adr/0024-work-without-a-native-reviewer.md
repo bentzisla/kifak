@@ -1,6 +1,7 @@
 # ADR 0024 · Work goes on without a native reviewer for now
 
 - Status: **accepted** (2026-10-28, Ben: "a native reviewer won't happen soon; set it aside, move on without it, document everything that needs one and come back to it later").
+- Amended by: [ADR 0030](0030-teacher-forms-are-native-approved.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
 - Amends: [docs/04-curriculum.md](../04-curriculum.md) §7 step 3 (every item passes a native speaker) and [delegation/README.md](../../delegation/README.md) (a native approves all Arabic before merge), while this ADR is in force. **Not** amended: hard rule 5 (nothing is `native_approved` until a human native reviewer approves it), the MSA guard (§3), the settled pronunciation choices (§2), Ben's ear as the gate for every clip (ADR 0015 §5b).
 
 ## Context

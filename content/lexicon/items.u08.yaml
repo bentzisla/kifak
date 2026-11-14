@@ -380,7 +380,8 @@ items:
   introducedIn: u08.l5
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # Catch-up lessons (ADR 0023): u08.l6 (words, sentences, "again", "explain") and u08.l7 (questions, answers, "someone").
 - id: w.kilme
   kind: word
@@ -395,7 +396,8 @@ items:
   introducedIn: u08.l6
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.jumle
   kind: word
   importance: 3
@@ -409,7 +411,8 @@ items:
   introducedIn: u08.l6
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): أيّ (ayy) for "which" before a noun; ياتو / أنو are heard too. Confirm أيّ as the taught form.
 - id: w.ayy
   kind: word
@@ -443,7 +446,8 @@ items:
   introducedIn: u08.l6
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): اشرحلي / اشرحيلي (imperative + لي) as the everyday "explain to me".
 - id: c.ishrahli
   kind: chunk
@@ -479,7 +483,8 @@ items:
   introducedIn: u08.l7
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): بدّي أسألَك / أسألِك (as'alak): the spoken form of "ask" here.
 - id: c.biddi_as2alak
   kind: chunk
@@ -518,7 +523,8 @@ items:
   introducedIn: u08.l7
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.7ada
   kind: word
   importance: 2
@@ -564,7 +570,8 @@ items:
   introducedIn: u08.l8
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.waadeh
   kind: word
   importance: 3
@@ -578,7 +585,8 @@ items:
   introducedIn: u08.l8
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): شو معنى ___؟ beside شو يعني ___؟ (u08.l4): both everyday?
 - id: f.shu_ma3na_X
   kind: frame
@@ -629,4 +637,5 @@ items:
   introducedIn: u08.l8
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee

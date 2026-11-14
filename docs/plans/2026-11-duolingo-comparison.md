@@ -1,0 +1,30 @@
+# Plan: what the Duolingo comparison changes (2026-11-14)
+
+Source: the comparison of this course with Duolingo's Italian course to B2 ([report](https://claude.ai/artifact/DMd8G9A294WYgiuddnDMX5)). Ben accepted all ten recommendations on 2026-11-14 and added four points: his ear cannot carry large amounts of new audio; the teacher's material is marked as native-approved; analytics may be added; the first lessons teach phrases for talking to Arabic speakers.
+
+Decisions: [ADR 0028](../adr/0028-volume-input-and-pace-to-b2.md) (volume, input, building, pace, first-week phrases), [ADR 0029](../adr/0029-first-party-usage-analytics.md) (analytics), [ADR 0030](../adr/0030-teacher-forms-are-native-approved.md) (the teacher's forms), [ADR 0031](../adr/0031-audio-review-at-scale.md) (audio review, **proposed**).
+
+## Order of work
+
+Each row is its own PR. A row that adds audio waits for Ben's ear, so the rows that add none come first.
+
+| # | Work | Recommendation | New audio | Status | Open item |
+|---|---|---|---|---|---|
+| 1 | The four ADRs, docs/00 §1 milestones, docs/07 §7 volume, this plan | 1, 5, 8 | None | Done (this PR) | |
+| 2 | Mark the teacher's forms `native_approved` (83 items) | 9 | None | Done (this PR); the whole notebook is left | I51 |
+| 3 | Lesson u01.l8: "I am learning Arabic" and four more phrases, with a mission to use them that week | Ben's addition | 3 takes | Written; waits for the takes | I53 |
+| 4 | Lesson time measured on the device and used for the time left to a level | 7 | None | Not started | I49 |
+| 5 | Daily-goal copy: what each goal means in time to the next level, 15 minutes recommended | 6 | None | Not started | I48 |
+| 6 | Decide ADR 0031; then the continuous listening mode and `audio: none` | Ben's limit | Lowers it | Waits for Ben | D18 |
+| 7 | Build exercises: the validator's count, then new combinations in catch-up and review lessons | 3 | Depends on D18 | Not started | I46 |
+| 8 | Sentence-length listening prompts in Sections 1–4, from lines that have a clip | 10 | None at first | Not started | I47 |
+| 9 | The 184 A2 catch-up words (ADR 0022) and the B1 word list | 4, 8 | Yes | Running (earlier plan) | I44 |
+| 10 | The long-input kind (ADR, schema, player) and docs/07 for Sections 5–7 unit by unit | 1, 2 | Yes | Not started; before U34 | I45 |
+| 11 | The usage batch to the Worker, with the privacy policy and the Play Data safety form | 7 | None | Not started; after 4 | I50 |
+| 12 | A speaking part for the proven marker | 4 | None | Not started; after 9 | I52 |
+
+## What limits the pace
+
+- **Ben's ear** (ADR 0015): rows 3, 7, 9 and 10 add clips. Until D18 is decided, new lessons are composed from lines that already have an approved clip.
+- **No native reviewer** (ADR 0024): no taught form changes; the first-week phrases are forms the course already teaches (u08, u12, u15).
+- **Released units** change only through catch-up lessons (ADR 0023).

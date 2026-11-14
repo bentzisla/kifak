@@ -70,7 +70,8 @@ items:
   introducedIn: u28.l1
   tags:
   - u28
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.film
   kind: word
   text:
@@ -119,7 +120,8 @@ items:
   introducedIn: u28.l1
   tags:
   - u28
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.ghalat
   kind: word
   text:
@@ -134,7 +136,8 @@ items:
   introducedIn: u28.l2
   tags:
   - u28
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.la_mish_hek
   kind: chunk
   text:

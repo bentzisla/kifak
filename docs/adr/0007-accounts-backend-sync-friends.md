@@ -1,7 +1,7 @@
 # ADR 0007 · Optional Google accounts, a free backend, offline-first sync, friends and a web app
 
 - Status: **accepted** (Ben, 2026-10-05). Amended by [ADR 0010](0010-friend-day-chart-and-nudges.md) (§6: friend day chart, nudges), [ADR 0011](0011-problem-reports.md) (§7: problem reports go to the Worker).
-- Amended by: [ADR 0010](0010-friend-day-chart-and-nudges.md), [ADR 0011](0011-problem-reports.md), [ADR 0018](0018-learning-signals.md), [ADR 0023](0023-catch-up-lessons.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
+- Amended by: [ADR 0010](0010-friend-day-chart-and-nudges.md), [ADR 0011](0011-problem-reports.md), [ADR 0018](0018-learning-signals.md), [ADR 0023](0023-catch-up-lessons.md), [ADR 0029](0029-first-party-usage-analytics.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
 - Supersedes: [ADR 0001](0001-no-business-features.md) §2 (no accounts), §4 (progress local only), §5 (no friends), §6 (minimal backend). ADR 0001 §1 (no payments, ads or IAP), §3 (no usage limits) and §7 (no product analytics) still hold.
 - Amends: [02-architecture.md](../02-architecture.md) 🔒 *Backend* and *Local data*. ADR 0004 (on-device speech) is unchanged.
 - Plan: [docs/plans/2026-10-next-level.md](../plans/2026-10-next-level.md) §3 has the full design; this ADR records the decisions.

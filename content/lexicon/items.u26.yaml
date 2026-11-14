@@ -424,7 +424,8 @@ items:
   introducedIn: u26.l4
   tags:
   - u26
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.shbi3t
   kind: chunk
   text:

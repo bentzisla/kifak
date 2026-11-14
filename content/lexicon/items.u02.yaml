@@ -616,7 +616,8 @@ items:
   introducedIn: u02.l6
   tags:
   - u02
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.madine
   kind: word
   importance: 2
@@ -677,7 +678,8 @@ items:
   introducedIn: u02.l7
   tags:
   - u02
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: f.asli_min_X
   kind: frame
   importance: 2
@@ -705,4 +707,5 @@ items:
   introducedIn: u02.l7
   tags:
   - u02
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
