@@ -37,8 +37,9 @@ export function googleSignInAvailable(): boolean {
  */
 export async function requestGoogleIdToken(config: AccountConfig): Promise<GoogleIdTokenResult> {
   const lib = load();
-  if (!lib || !config.webClientId) return { ok: false, reason: 'unavailable' };
-  if (config.platform === 'ios' && !config.iosClientId) return { ok: false, reason: 'unavailable' };
+  if (!lib) return { ok: false, reason: 'unavailable', detail: 'no-module' };
+  if (!config.webClientId) return { ok: false, reason: 'unavailable', detail: 'no-web-client-id' };
+  if (config.platform === 'ios' && !config.iosClientId) return { ok: false, reason: 'unavailable', detail: 'no-ios-client-id' };
   const { GoogleOneTapSignIn, isSuccessResponse, isNoSavedCredentialFoundResponse, isErrorWithCode, statusCodes } = lib;
   try {
     GoogleOneTapSignIn.configure({
@@ -56,8 +57,10 @@ export async function requestGoogleIdToken(config: AccountConfig): Promise<Googl
     if (isErrorWithCode(e)) {
       if (e.code === statusCodes.SIGN_IN_CANCELLED) return { ok: false, reason: 'cancelled' };
       if (e.code === statusCodes.ONE_TAP_START_FAILED) return { ok: false, reason: 'network' };
+      // Play Services missing, a wrong SHA-1 or client id (DEVELOPER_ERROR), no activity: the code goes into the report.
+      return { ok: false, reason: 'unavailable', detail: String(e.code) };
     }
-    return { ok: false, reason: 'unavailable' }; // Play Services missing, a wrong SHA-1 or client id (DEVELOPER_ERROR), no activity
+    return { ok: false, reason: 'unavailable', detail: e instanceof Error ? e.name : 'unknown' };
   }
 }
 
