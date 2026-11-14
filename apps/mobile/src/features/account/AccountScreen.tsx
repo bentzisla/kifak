@@ -144,8 +144,9 @@ export function AccountScreen() {
         if (result.reason === 'cancelled') announce(copy.error.cancelledA11y);
         else if (result.reason === 'unavailable') {
           // Google's own step failed in a way the learner cannot fix (a wrong client or SHA-1, a class R8 removed: 1.9.87 to
-          // 1.9.96). Our problem: say so, and report it so it is seen the first time, not ten days later.
-          reportError('sign-in', { name: 'GoogleUnavailable', message: 'requestGoogleIdToken: unavailable' });
+          // 1.9.96). Our problem: say so, and report it so it is seen the first time, not ten days later. Google's error code
+          // (DEVELOPER_ERROR: a package or SHA-1 no Android client lists) says which.
+          reportError('sign-in', { name: 'GoogleUnavailable', message: `requestGoogleIdToken: unavailable (${result.detail ?? 'no detail'})` });
           setError('misconfigured');
         } else setError(result.reason === 'network' ? 'network' : 'google');
         return;

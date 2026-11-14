@@ -19,8 +19,8 @@ the account screen), and a store build with no self-update and no unused permiss
   `apps/mobile/AUTH-SETUP.md` §1a) with Google's PEPK tool. Then Play signs with the same key as the phone builds, so
   the APK already on phones updates from Play without an uninstall (an uninstall loses a guest's progress), and Google
   sign-in keeps working with the SHA-1 already registered. If you let Google create a new key instead, add one more
-  Android OAuth client with Play's SHA-1 (`AUTH-SETUP.md` §1a, last paragraph), and the APK users cannot move to Play
-  without reinstalling.
+  Android OAuth client with Play's SHA-1 (`apps/mobile/AUTH-SETUP.md` §1c), and the APK users cannot move to Play
+  without reinstalling. Without that client a tester who installed from Play cannot sign in (2026-11-14).
 - [ ] **Google consent screen** (Cloud Console > APIs and services > OAuth consent screen): app home page
   `https://arabic-api.arabic-v1.workers.dev/`, privacy policy `…/privacy`, terms `…/terms`, then **Publish app** (in
   "Testing" only listed test users can sign in and their sign-in lapses after 7 days). Scopes openid/email/profile with
