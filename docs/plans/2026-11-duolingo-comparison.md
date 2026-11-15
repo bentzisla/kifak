@@ -12,7 +12,7 @@ Each row is its own PR. A row that adds audio waits for Ben's ear, so the rows t
 |---|---|---|---|---|---|
 | 1 | The four ADRs, docs/00 §1 milestones, docs/07 §7 volume, this plan | 1, 5, 8 | None | Done (this PR) | |
 | 2 | Mark the teacher's forms `native_approved` (83 items) | 9 | None | Done (this PR); the whole notebook is left | I51 |
-| 3 | Lesson u01.l8: "I am learning Arabic" and four more phrases, with a mission to use them that week | Ben's addition | 3 takes | Done (1.10.43); U02 and reuse in u02–u05 are left | I53 |
+| 3 | Lesson u01.l8: "I am learning Arabic" and four more phrases, with a mission to use them that week | Ben's addition | 3 takes | Done (1.10.44); U02 and reuse in u02–u05 are left | I53 |
 | 4 | Lesson time measured on the device and used for the time left to a level | 7 | None | Not started | I49 |
 | 5 | Daily-goal copy: what each goal means in time to the next level, 15 minutes recommended | 6 | None | Not started | I48 |
 | 6 | The tooling of ADR 0031: sampler, Gemini on every take, `audio: none`, report count, continuous listening mode | Ben's limit | Lowers it | Not started | I54 |

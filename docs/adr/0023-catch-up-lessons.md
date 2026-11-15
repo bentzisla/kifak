@@ -40,6 +40,8 @@ No content marks a lesson as catch-up: any lesson inserted behind a learner is o
 
 A later lesson may use a catch-up word as known (U33 may say هدول). When the next step's lesson tests an item introduced only in an unplayed catch-up lesson, Continue first plays that catch-up lesson, with the caption "קודם שיעור השלמה קצר: {unit title}", as the section refresh gate does (ADR 0009 §3). So no exercise tests a word the learner never met, and the gate only appears when it is needed.
 
+**Amended 2026-11-15 (Ben: "why doesn't Today make me do the catch-up lessons I need?"):** Continue plays every open catch-up lesson first, words or not: the one the next lesson needs if any, else the first in path order (`catchUpGateState` in `apps/mobile/src/data/store/catchUp.ts`). The hero shows the lesson's own name under "שיעור השלמה · יחידה N" and how many are left ("נשארו 10 שיעורי השלמה, ואז ממשיכים ביחידה 31"). The card of §3 is gone from Today, and with it "לא היום": the learner can still open any later lesson from the path, but Continue does not move on until the catch-up lessons are done.
+
 ### 5. The level waits for them
 
 Profile's level estimate counts completed lessons through the section bands. While a catch-up lesson that teaches words, in a unit up to a level's last unit (ADR 0022: A1 U16, A2 U24), is unplayed, the estimate stays below that level ("A1 · השלמות פתוחות: 3"), however far the learner is. Friends see the same capped level. A lesson added behind the learner that teaches no words (the story lessons ADR 0013 added to U09–U24) is offered on the card like any catch-up lesson but never holds the level back.
