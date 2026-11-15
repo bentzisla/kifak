@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { Image } from 'expo-image';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { catchUpGateState, course, getLesson, lexicon, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
+import { catchUpGateState, course, getLesson, lexicon, openCatchUpLessons, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
 import { endEdge, endPadding, rowFromRight } from '@/features/lesson/components/layout';
 import { useArabicAudio } from '@/features/audio';
 import { Breathe } from '@/features/characters/Breathe';
@@ -11,11 +11,11 @@ import { characterImages } from '@/features/characters/art';
 import { AccentProvider, Icon, accentForUnit, mk, useTheme } from '@/ui';
 
 import { useHeroZoom } from './HeroZoom';
-import { heroDetail, heroSubtitle, heroTitle, waitingLine } from './continueHero';
+import { catchUpLine, heroDetail, heroSubtitle, heroTitle, waitingLine } from './continueHero';
 import { useUnitHost } from './useUnitHost';
 
 export function unitIdOf(action: ContinueAction): string | undefined {
-  if (action.kind === 'lesson') return action.lessonId.split('.')[0];
+  if (action.kind === 'lesson' || action.kind === 'catchUp') return action.lessonId.split('.')[0];
   if (action.kind === 'checkpoint' || action.kind === 'review') return action.unitId;
   return undefined;
 }
@@ -114,7 +114,9 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
   const dueCount = useAppStore((s) => s.dueCount);
   const action = useContinueAction();
   const unitId = unitIdOf(action);
-  const lesson = action.kind === 'lesson' ? getLesson(action.lessonId) : undefined;
+  const lesson = action.kind === 'lesson' || action.kind === 'catchUp' ? getLesson(action.lessonId) : undefined;
+  const steps = useAppStore((s) => s.steps);
+  const path = useAppStore((s) => s.path);
   const host = useUnitHost(unitId);
   const art = host ? characterImages(host, 'idle') : undefined;
   const { play, playing } = useArabicAudio();
@@ -128,6 +130,10 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
   const title = heroTitle(action, { lessonType: lesson?.type, lessonTitle: lesson?.titleHe });
   const subtitle = heroSubtitle(action.kind, { refreshCount: action.kind === 'refresh' || action.kind === 'review' ? action.count : undefined });
   const waiting = waitingLine(action.kind, dueCount);
+  // A catch-up lesson comes first (ADR 0023 §3 as amended 2026-11-15): say how many are left and where the path goes on.
+  const frontier = steps[path.nextIndex];
+  const frontierUnit = frontier ? (frontier.kind === 'lesson' ? frontier.lessonId.split('.')[0] : frontier.unitId) : undefined;
+  const catchUpNote = action.kind === 'catchUp' ? catchUpLine(openCatchUpLessons(steps, path).length, frontierUnit ? unitLabelHe(frontierUnit) : undefined) : undefined;
   const detail = heroDetail(action.kind, { refreshCount: action.kind === 'refresh' || action.kind === 'review' ? action.count : undefined, unitLabel });
   const say = sayId ? resolveGender(lexicon[sayId]!.text, gender) : undefined;
   const meaning = sayId ? lexicon[sayId]!.he[0] : undefined;
@@ -154,6 +160,11 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
         <Text testID="continue-caption" style={[styles.h5, { color: white }]} accessibilityRole="header">
           {title}
         </Text>
+        {catchUpNote ? (
+          <Text testID="continue-catch-up" style={[styles.say, muted, { marginTop: mk(4) }]}>
+            {catchUpNote}
+          </Text>
+        ) : null}
         {say ? (
           <View testID="continue-preview">
             <Text style={[styles.say, muted]}>{heG('אחרי השיעור {תדע|תדעי} להגיד', gender)}</Text>
@@ -191,10 +202,10 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
         testID="continue-path"
         accessibilityRole="button"
         accessibilityLabel={`המשך, ${title}${unitLabel !== undefined ? `, ${unitLabel}` : ''}, ${subtitle}`}
-        onPress={() => (action.kind === 'lesson' ? zoom.start(onContinue) : onContinue())}
+        onPress={() => (action.kind === 'lesson' || action.kind === 'catchUp' ? zoom.start(onContinue) : onContinue())}
         style={({ pressed }) => ({ height: mk(44), borderRadius: mk(22), backgroundColor: c.onPrimaryFill, alignItems: 'center', justifyContent: 'center', transform: [{ scale: pressed ? 0.97 : 1 }] })}
       >
-        <Text style={[styles.go, { color: c.primaryFill }]}>{action.kind === 'lesson' ? 'יאללה, מתחילים' : 'המשך'}</Text>
+        <Text style={[styles.go, { color: c.primaryFill }]}>{action.kind === 'lesson' || action.kind === 'catchUp' ? 'יאללה, מתחילים' : 'המשך'}</Text>
       </Pressable>
       {zoom.overlay}
     </View>
