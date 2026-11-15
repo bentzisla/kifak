@@ -4,7 +4,6 @@ titleHe: "לא הבנתי"
 newItems:
 - g.question_order
 - c.shu_yaani
-- c.ma_fhimt
 reviewItems:
 - w.shu
 - w.meen
@@ -21,13 +20,12 @@ reviewItems:
 - c.tamam
 - f.biddi_X
 - w.ahwe
+- c.ma_fhimt
 exercises:
 - kind: intro_card
   item: g.question_order
 - kind: intro_card
   item: c.shu_yaani
-- kind: intro_card
-  item: c.ma_fhimt
 - kind: grammar_tip
 - kind: tip_card
   titleHe: המשפטים שמצילים שיחה

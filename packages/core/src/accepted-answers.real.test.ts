@@ -66,7 +66,7 @@ describe('natural answers the course accepts (audit 2026-10-25)', () => {
     });
 
     it(`من فضلك wherever "please" is recalled (D17, Ben 2026-10-25) (${g})`, () => {
-      expect(checkAnswer(ex('u15.l4', 17, 'say_he_to_ar'), said('بدي شاحن من فضلك'), ctx(g)).verdict).toBe('correct');
+      expect(checkAnswer(ex('u15.l4', 16, 'say_he_to_ar'), said('بدي شاحن من فضلك'), ctx(g)).verdict).toBe('correct');
       expect(checkAnswer(sayHeToArAsTypeAr(ex('u04.l4', 12, 'say_he_to_ar')), typedAr('بدي مي، من فضلك'), ctx(g)).verdict).toBe('correct');
       expect(checkAnswer(sayLine('u03.l5', 15, 'صباح النور! بدّي قهوة، لو سمحت.'), said('صباح النور بدي قهوة من فضلك'), ctx(g)).verdict).toBe('correct');
     });
