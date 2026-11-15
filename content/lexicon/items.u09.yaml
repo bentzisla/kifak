@@ -317,7 +317,8 @@ items:
   introducedIn: u09.l3
   tags:
   - u09
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.enab
   kind: word
   importance: 4
@@ -709,7 +710,8 @@ items:
   introducedIn: u09.l8
   tags:
   - u09
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.samak
   kind: word
   importance: 3
@@ -755,7 +757,8 @@ items:
   introducedIn: u09.l8
   tags:
   - u09
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.ajabni
   kind: chunk
   importance: 3
@@ -821,7 +824,8 @@ items:
   introducedIn: u09.l10
   tags:
   - u09
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.3asal
   kind: word
   importance: 3
@@ -835,7 +839,8 @@ items:
   introducedIn: u09.l10
   tags:
   - u09
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.nbeed
   kind: word
   importance: 3
@@ -849,7 +854,8 @@ items:
   introducedIn: u09.l10
   tags:
   - u09
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): وجبة "a meal" in speech, or is it mostly written?
 - id: w.wajbe
   kind: word
@@ -865,7 +871,8 @@ items:
   introducedIn: u09.l10
   tags:
   - u09
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): أكلة "a dish" (أكلة فلسطينية), beside أكل "food" (u09).
 - id: w.akle
   kind: word
@@ -880,4 +887,5 @@ items:
   introducedIn: u09.l10
   tags:
   - u09
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee

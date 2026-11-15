@@ -743,7 +743,8 @@ items:
   introducedIn: u10.l9
   tags:
   - u10
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.kundara
   kind: word
   importance: 3
@@ -777,7 +778,8 @@ items:
   introducedIn: u10.l9
   tags:
   - u10
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.jeeb
   kind: chunk
   importance: 3

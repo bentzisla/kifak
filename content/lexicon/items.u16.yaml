@@ -408,7 +408,8 @@ items:
   introducedIn: u16.l3
   tags:
   - u16
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.sukhune
   kind: word
   importance: 3

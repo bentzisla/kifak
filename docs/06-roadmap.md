@@ -15,7 +15,7 @@
 ## Content production pipeline per unit (steady state)
 1. T2 writes unit spec from template → T1 spot-check.
 2. T2/T3 author lesson YAML → validator → T2 review.
-3. Native reviewer approves (target 2 units/week/reviewer). **Not yet running:** no item is `native_approved`.
+3. Native reviewer approves (target 2 units/week/reviewer). **Not yet running** (ADR 0024); the items whose form is recorded from Ben's teacher are `native_approved` (ADR 0030).
 4. Audio: every new or changed line gets an ElevenLabs clip Ben picks (`tools/tts-eleven`; no new Azure clip, ever: ADR 0015 §5b); the remaining Azure clips are frozen legacy (`tools/tts-azure/azure-legacy.json`) and are revoiced unit by unit; a recording session with native speakers (batch 4 units, loudness normalization -16 LUFS) is still the plan.
 5. `pnpm build-content` rebuilds the bundled JSON and the content packs → internal play-test → release (an APK on the phone today; EAS Update or a store release later).
 

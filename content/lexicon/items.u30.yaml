@@ -180,7 +180,8 @@ items:
   introducedIn: u30.l3
   tags:
   - u30
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.3aadi
   kind: word
   text:

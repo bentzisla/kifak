@@ -17,7 +17,8 @@ items:
   introducedIn: u25.l1
   tags:
   - u25
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.allah_y3afeek
   kind: chunk
   text:
@@ -31,7 +32,8 @@ items:
   introducedIn: u25.l1
   tags:
   - u25
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.zameel
   kind: word
   text:
@@ -123,7 +125,8 @@ items:
   introducedIn: u25.l2
   tags:
   - u25
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.3ala_albak
   kind: chunk
   text:
@@ -137,7 +140,8 @@ items:
   introducedIn: u25.l2
   tags:
   - u25
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.tislam_iidak
   kind: chunk
   text:
@@ -167,7 +171,8 @@ items:
   introducedIn: u25.l2
   tags:
   - u25
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: f.tislam_iid_X
   kind: frame
   text:

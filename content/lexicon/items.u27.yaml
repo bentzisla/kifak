@@ -12,7 +12,8 @@ items:
   introducedIn: u27.l1
   tags:
   - u27
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.kull_3aam_w_intu_bkheer
   kind: chunk
   text:
@@ -52,7 +53,8 @@ items:
   introducedIn: u27.l1
   tags:
   - u27
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.w_inta_bkheer
   kind: chunk
   text:
@@ -219,7 +221,8 @@ items:
   introducedIn: u27.l2
   tags:
   - u27
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.3eed_elmilad
   kind: chunk
   text:
@@ -251,7 +254,8 @@ items:
   introducedIn: u27.l3
   tags:
   - u27
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.3eed_elfis7
   kind: chunk
   text:
@@ -344,7 +348,8 @@ items:
   introducedIn: u27.l4
   tags:
   - u27
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: f.mabrook_X
   kind: frame
   text:
