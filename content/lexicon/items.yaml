@@ -819,3 +819,34 @@ items:
   - u01
   reviewStatus: native_approved
   reviewedBy: teacher-galilee
+# ADR 0028 §6 (u01.l8): whole sentences taught as chunks in the first unit, so a new learner can tell an Arabic
+# speaker they are learning. The same sentences as u12.l7 and u12.l2 (their clips are reused); بتعلّم and بحكي are
+# explained there. TODO(native): natural as an opener without أنا?
+- id: c.bat3allam_3arabi
+  kind: chunk
+  importance: 1
+  text:
+    ar: بتعلّم عربيّ
+    heTranslit: בִּתְעַלַּם עַרַבִּי
+  he:
+  - אני {לומד|לומדת} ערבית
+  pos: phrase
+  audio: []
+  introducedIn: u01.l8
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.bahki_3arabi_shway
+  kind: chunk
+  importance: 1
+  text:
+    ar: بحكي عربيّ شوي
+    heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
+  he:
+  - אני {מדבר|מדברת} קצת ערבית
+  pos: phrase
+  audio: []
+  introducedIn: u01.l8
+  tags:
+  - u01
+  reviewStatus: draft

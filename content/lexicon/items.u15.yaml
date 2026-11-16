@@ -465,9 +465,9 @@ items:
     heTranslit: עַלַא מַהְלַכּ
     region: לאט; התשובה הנדרשת احكي شوي شوي
   audio: []
-  introducedIn: u15.l4
+  introducedIn: u01.l8
   tags:
-  - u15
+  - u01
   reviewStatus: draft
 - id: w.dawsha
   kind: word

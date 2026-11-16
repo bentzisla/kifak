@@ -355,9 +355,9 @@ items:
     ar: لم أفهم
     note: "{ar:لم} + פועל הוא ספרותי; בדיבור {ar:ما فهمت}"
   audio: []
-  introducedIn: u08.l4
+  introducedIn: u01.l8
   tags:
-    - u08
+    - u01
   reviewStatus: draft
 # Native 2026-10-23 (Ben's teacher): "how do you say" is the impersonal كيف بقولو ___ بالعربي؟, one form for everyone (spec §11 q6).
 - id: c.keef_btool
@@ -443,9 +443,9 @@ items:
     ar: مرّة أخرى
     note: "{ar:مرّة أخرى} ספרותי; בדיבור: {ar:كمان مرّة}"
   audio: []
-  introducedIn: u08.l6
+  introducedIn: u01.l8
   tags:
-    - u08
+    - u01
   reviewStatus: native_approved
   reviewedBy: teacher-galilee
 # TODO(native): اشرحلي / اشرحيلي (imperative + لي) as the everyday "explain to me".

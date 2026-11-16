@@ -6,9 +6,9 @@ import { buildBundle } from "./build";
 const bundle = buildBundle(resolve(__dirname, "../../../content"));
 
 describe("buildBundle (real content)", () => {
-  it("has u01 with its 5 lessons and the catch-up lessons l6-l7 (ADR 0023)", () => {
+  it("has u01 with its 5 lessons and the catch-up lessons l6-l8 (ADR 0023)", () => {
     const u01 = bundle.units.find((u) => u.id === "u01");
-    expect(u01?.lessonsData.map((l) => l.id)).toEqual(["u01.l1", "u01.l2", "u01.l3", "u01.l4", "u01.l5", "u01.l6", "u01.l7"]);
+    expect(u01?.lessonsData.map((l) => l.id)).toEqual(["u01.l1", "u01.l2", "u01.l3", "u01.l4", "u01.l5", "u01.l6", "u01.l7", "u01.l8"]);
   });
 
   it("orders lessons from u00.l1 (Section 0), then the reading units, then u01.l1", () => {
