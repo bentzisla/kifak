@@ -3,9 +3,9 @@
 id: u08.l5
 type: real_life
 titleHe: "איך אומרים בערבית"
-newItems:
-- c.keef_btool
+newItems: []
 reviewItems:
+- c.keef_btool
 - w.shu
 - w.meen
 - w.leesh
@@ -29,8 +29,6 @@ reviewItems:
 - f.biddi_X
 - w.kaman
 exercises:
-- kind: intro_card
-  item: c.keef_btool
 - kind: listen_select
   prompt: c.keef_btool
   options:
