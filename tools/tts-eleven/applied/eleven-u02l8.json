@@ -1,0 +1,74 @@
+[
+ {
+  "key": "04693a20afac2e47",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أحكي عربيّ",
+  "sent": "بدّي أحكي عَرَبي"
+ },
+ {
+  "key": "5e72bbb23977f751",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أحكي عربيّ. ممكن؟",
+  "sent": "بدّي أحكي عَرَبي. ممكن؟"
+ },
+ {
+  "key": "466f4bb2c1b07cf9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما فهمت. شو يعني؟",
+  "sent": "ما فهمت. شو يعني؟"
+ },
+ {
+  "key": "3e81ffa22d03f1e5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا! بتعلّم عربيّ.",
+  "sent": "مرحبى! بتعلّم عَرَبي."
+ },
+ {
+  "key": "9ed8142daf3665d0",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين!",
+  "sent": "أهلين!"
+ },
+ {
+  "key": "206c1d86d8869281",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام! شو اسمَك؟",
+  "sent": "تمام! شو اسمَك؟"
+ },
+ {
+  "key": "1ac1f5d91f0d61f3",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام! شو اسمِك؟",
+  "sent": "تمام! شو اسمِك؟"
+ },
+ {
+  "key": "808c8807a4e58a1d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "تشرّفنا!",
+  "sent": "تشرّفنا!"
+ }
+]
