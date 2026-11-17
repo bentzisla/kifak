@@ -1,6 +1,6 @@
 import { bothGenders, heG } from '@app/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
 import { AppText, FocusPressable, Icon, fonts, mk, useTheme } from '@/ui';
@@ -164,7 +164,9 @@ function PairArabic({ text, showTranslit, color, translitColor }: { text: Parame
   const ar = showTranslit && t.arVocalized ? t.arVocalized : t.ar;
   return (
     <View style={{ alignItems: 'center', alignSelf: 'stretch' }}>
-      <Text accessibilityLanguage="ar" numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75} style={[styles.ar, { color }]}>
+      {/* No shrink-to-fit on Android: there it laid عيد الفطر out on two lines and clipped the second, so the tile read
+          only عيد (Ben's report, 2026-11-13). Two lines at the full size fit the tile, which grows with its row. */}
+      <Text accessibilityLanguage="ar" numberOfLines={2} adjustsFontSizeToFit={Platform.OS === 'ios'} minimumFontScale={0.75} style={[styles.ar, { color }]}>
         {ar}
       </Text>
       {showTranslit && t.heTranslit ? (

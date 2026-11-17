@@ -705,6 +705,11 @@ items:
   pos: phrase
   audio: []
   introducedIn: u02.l7
+  # "Where are you from originally?" said with the pronoun and بالأصل (a learner's answer, reported twice): accepted, not taught.
+  # TODO(native): is من وين إنتَ بالأصل؟ natural in our dialect? (docs/native-review-backlog.md N9)
+  acceptedVariants:
+  - من وين إنتَ بالأصل؟
+  - من وين إنتِ بالأصل؟
   tags:
   - u02
   reviewStatus: native_approved

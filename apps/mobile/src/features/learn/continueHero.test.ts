@@ -60,9 +60,9 @@ describe('waitingLine (ADR 0016 §3)', () => {
 
 describe('heroDetail', () => {
   it('joins the step, the unit and the minutes with dots', () => {
-    expect(heroDetail('lesson', { unitLabel: 'יחידה 3' })).toBe(`השיעור הבא · יחידה 3 · ${LESSON_MINUTES} דק׳`);
-    expect(heroDetail('refresh', { refreshCount: 12 })).toBe(`12 מילים לרענון · ${REVIEW_MINUTES} דק׳`);
-    expect(heroDetail('checkpoint', {})).toBe(`סוף היחידה · ${CHECKPOINT_MINUTES} דק׳`);
+    expect(heroDetail('lesson', { unitLabel: 'יחידה 3' })).toBe(`השיעור הבא · יחידה 3 · ${LESSON_MINUTES}\u00A0דק׳`);
+    expect(heroDetail('refresh', { refreshCount: 12 })).toBe(`12 מילים לרענון · ${REVIEW_MINUTES}\u00A0דק׳`);
+    expect(heroDetail('checkpoint', {})).toBe(`סוף היחידה · ${CHECKPOINT_MINUTES}\u00A0דק׳`);
   });
 });
 

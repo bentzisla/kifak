@@ -62,7 +62,8 @@ export function heroSubtitle(step: HeroStep, opts: { refreshCount?: number }): s
  * ("השיעור הבא · יחידה 3 · 6 דק׳"). The long sentence (`heroSubtitle`) stays the accessibility label.
  */
 export function heroDetail(step: HeroStep, opts: { refreshCount?: number; unitLabel?: string }): string {
-  const minutes = `${heroMinutes(step)} דק׳`;
+  // A no-break space: "5" and "דק׳" never part across lines (Ben's report, 2026-11-16).
+  const minutes = `${heroMinutes(step)}\u00A0דק׳`;
   const what =
     (step === 'review' || step === 'refresh') && opts.refreshCount !== undefined
       ? opts.refreshCount === 1

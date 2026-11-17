@@ -522,19 +522,22 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep, resume }: Props)
   }, [session, lesson, stepIndex, onFinish, deep]);
 
   // ---- exit -----------------------------------------------------------------------------------------
+  const navigation = useNavigation();
   useEffect(() => {
     if (Platform.OS === 'web') return; // BackHandler is Android-only
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      // A lesson left mounted under another screen (Profile opened over it) must not catch that screen's back: the
+      // dialog asked "leave the lesson?" on Profile (Ben's report, 2026-11-14).
+      if (!navigation.isFocused()) return false;
       setExitOpen(true);
       return true;
     });
     return () => sub.remove();
-  }, []);
+  }, [navigation]);
 
   // Any other way out while answers would be lost (audit PLY-09) asks first, with the same dialog: the browser's back
   // button and the iOS edge swipe (both remove this screen through the navigator), and a reload or a closed tab on web.
   // Finishing (its `replace` to Lesson Complete) and "leave" in the dialog are not stopped.
-  const navigation = useNavigation();
   const [leaving, setLeaving] = useState(false);
   const pendingExit = useRef<NavigationAction | null>(null);
   const guardExit = session.completedGraded > 0 && !isFinished(session) && !leaving;
@@ -706,6 +709,8 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep, resume }: Props)
               testID="deep-continue"
               onPress={() => {
                 if (beat.button.onPress?.() !== false) goNext();
+                // The beat stays and grows (a predict's reveal): bring the new part above the bar (Ben's report on deep.u31.d4, 2026-11-17).
+                else setTimeout(scrollToEnd, 80);
               }}
             />
           </View>
