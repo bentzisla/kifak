@@ -70,5 +70,14 @@
   "take": "t2",
   "ar": "تشرّفنا!",
   "sent": "تشرّفنا!"
+ },
+ {
+  "key": "fa3ed52ee2e8d681",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "شو يعني تمام؟",
+  "sent": "شو يعني تمام؟"
  }
 ]
