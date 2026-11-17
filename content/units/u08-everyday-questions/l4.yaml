@@ -3,8 +3,8 @@ type: grammar
 titleHe: "לא הבנתי"
 newItems:
 - g.question_order
-- c.shu_yaani
 reviewItems:
+- c.shu_yaani
 - w.shu
 - w.meen
 - w.leesh
@@ -24,8 +24,6 @@ reviewItems:
 exercises:
 - kind: intro_card
   item: g.question_order
-- kind: intro_card
-  item: c.shu_yaani
 - kind: grammar_tip
 - kind: tip_card
   titleHe: המשפטים שמצילים שיחה

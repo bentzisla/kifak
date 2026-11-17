@@ -2,7 +2,6 @@ id: u23.l3
 type: frame
 titleHe: "אפשר להיכנס"
 newItems:
-- w.mumkin
 - f.mumkin_X
 - c.mumkin_aji
 - c.mumkin_adkhul
@@ -10,6 +9,7 @@ newItems:
 - c.mish_masmooh
 - c.mish_mumkin
 reviewItems:
+- w.mumkin
 - c.rah_aji
 - f.biddi_akol_X
 - w.hon
@@ -18,8 +18,6 @@ reviewItems:
 - w.issobh
 - w.shway
 exercises:
-- kind: intro_card
-  item: w.mumkin
 - kind: intro_card
   item: f.mumkin_X
 - kind: intro_card

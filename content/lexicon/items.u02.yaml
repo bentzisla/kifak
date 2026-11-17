@@ -709,3 +709,19 @@ items:
   - u02
   reviewStatus: native_approved
   reviewedBy: teacher-galilee
+# ADR 0028 §6 (u02.l8): a request to speak Arabic, built from taught parts (بدّي u03, أحكي u23).
+# TODO(native): بدّي أحكي عربيّ said to a stranger: natural, or ممكن نحكي عربي؟ (native backlog N8).
+- id: c.biddi_ahki_3arabi
+  kind: chunk
+  importance: 1
+  text:
+    ar: بدّي أحكي عربيّ
+    heTranslit: בִּדִּי אַחְכִּי עַרַבִּי
+  he:
+  - אני רוצה לדבר ערבית
+  pos: phrase
+  audio: []
+  introducedIn: u02.l8
+  tags:
+  - u02
+  reviewStatus: draft

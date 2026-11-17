@@ -337,9 +337,9 @@ items:
     ar: ماذا يعني؟
     note: נשמע כמו תרגום
   audio: []
-  introducedIn: u08.l4
+  introducedIn: u02.l8
   tags:
-    - u08
+    - u02
   reviewStatus: draft
 # TODO(native): ما فهمت — same form for male/female speaker about themselves; frozen past, no ما…ش (spec §11 q5).
 - id: c.ma_fhimt
@@ -377,9 +377,9 @@ items:
       heTranslit: כִּיף בְּנְאוּל ___ בִּלְעַרַבִּי?
       region: "איך אנחנו אומרים"
   audio: []
-  introducedIn: u08.l5
+  introducedIn: u02.l8
   tags:
-    - u08
+    - u02
   reviewStatus: native_approved
   reviewedBy: teacher-galilee
 # Catch-up lessons (ADR 0023): u08.l6 (words, sentences, "again", "explain") and u08.l7 (questions, answers, "someone").
