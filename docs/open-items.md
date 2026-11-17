@@ -44,6 +44,11 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | u02.l7 say_he_to_ar #7 (1.10.25, other) | "أصلك was not taught before it was asked." The lesson's third card introduces من وين أصلَك؟, four exercises before. | Ask Ben whether that card was shown. |
 | u29.l3 say_he_to_ar #14 (1.10.7, display) | A woman's picture with a masculine Hebrew sentence ("סליחה, אני מצטער"). | Owner decision: should the prompt follow the pictured character's gender? |
 | u28.l3 translate_select (1.9.92, other) | Tapping an Arabic option should play it at once. | Proposal; owner decision. |
+| u13.l6 story and its questions (1.10.44, ×2), a review match_pairs (1.10.40) | Robotic, MSA-sounding clips: the story's last line (استنّى، في إشارة قدّام الدوّار) and other lines, and إنجليزيّ. They are Azure clips. | ElevenLabs takes Ben picks (`tools/tts-eleven/README.md`); A3. |
+| u12.l12 intro_card (1.10.27, display) | مسلسل sounds like "baul". | ElevenLabs retake Ben picks. |
+| A review (1.10.27, stuck) | "Many words I already know come back as intro cards." A review re-teaches a word missed again and again with its card (since 1.10.26 tagged תזכורת). | Watch: if it repeats, cap the re-teach cards per review. |
+| u12.l12 warm-up match_pairs (1.10.27, other) | The same five u12 verbs come back in every warm-up. | Check the warm-up pick (tier weights, ADR 0019) on Ben's events. |
+| u09.l9 listen_type #1 (1.10.44, other) | "The explanation could be better." The card has a link to the previous explanation; unclear which text is meant. | Ask Ben which explanation. |
 
 ## 5. Proposed improvements (not started)
 

@@ -4,7 +4,7 @@ import { Image } from 'expo-image';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { catchUpGateState, course, getLesson, lexicon, openCatchUpLessons, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
-import { endEdge, endPadding, rowFromRight } from '@/features/lesson/components/layout';
+import { endEdge, endMargin, endPadding, rowFromRight } from '@/features/lesson/components/layout';
 import { useArabicAudio } from '@/features/audio';
 import { Breathe } from '@/features/characters/Breathe';
 import { characterImages } from '@/features/characters/art';
@@ -149,7 +149,9 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
       style={{ backgroundColor: c.primaryFill, borderRadius: mk(28), paddingTop: mk(16), paddingHorizontal: mk(16), paddingBottom: mk(14), minHeight: mk(236), overflow: 'hidden' }}
     >
       {art ? (
-        <Breathe style={{ position: 'absolute', [endEdge]: mk(-14), bottom: mk(52), width: mk(110), height: mk(150) }}>
+        // The art is cut at mid-torso: it stands on the card's bottom edge, so the cut is the card's edge, and the button
+        // keeps to the other side of it (Ben's report, 2026-11-16: Samira looked sliced above the button).
+        <Breathe style={{ position: 'absolute', [endEdge]: mk(-14), bottom: 0, width: mk(110), height: mk(176) }}>
           <Image source={art.full} contentFit="contain" contentPosition="bottom" accessibilityIgnoresInvertColors style={{ width: '100%', height: '100%' }} />
         </Breathe>
       ) : null}
@@ -203,7 +205,7 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
         accessibilityRole="button"
         accessibilityLabel={`המשך, ${title}${unitLabel !== undefined ? `, ${unitLabel}` : ''}, ${subtitle}`}
         onPress={() => (action.kind === 'lesson' || action.kind === 'catchUp' ? zoom.start(onContinue) : onContinue())}
-        style={({ pressed }) => ({ height: mk(44), borderRadius: mk(22), backgroundColor: c.onPrimaryFill, alignItems: 'center', justifyContent: 'center', transform: [{ scale: pressed ? 0.97 : 1 }] })}
+        style={({ pressed }) => ({ height: mk(44), borderRadius: mk(22), backgroundColor: c.onPrimaryFill, alignItems: 'center', justifyContent: 'center', [endMargin]: art ? mk(84) : 0, transform: [{ scale: pressed ? 0.97 : 1 }] })}
       >
         <Text style={[styles.go, { color: c.primaryFill }]}>{action.kind === 'lesson' || action.kind === 'catchUp' ? 'יאללה, מתחילים' : 'המשך'}</Text>
       </Pressable>
