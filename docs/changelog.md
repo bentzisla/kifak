@@ -5,6 +5,10 @@ ships this log (open item D9, closed in 1.10.36): learners see only `whatsNew` i
 `apps/mobile/src/data/changelog.ts`, one sentence for each change a learner feels. Add an entry here with every
 version bump (`docs/release.md` §1).
 
+## 1.10.48 (2026-11-18)
+
+- u09.l9: הטיפ {b:אותו משפט, ארבעה אנשים} נכתב מחדש, ברשימות: {ar:بدّي} / {ar:بدّك} / {ar:بدّو} / {ar:بدّها} עם הפירוש של כל אחת, ואחר כך האות הראשונה של הפועל ({ar:أ}, {ar:ت}, {ar:ي}) כמו בעברית "אשתה, תשתה, ישתה" (דיווח של בן)
+
 ## 1.10.47 (2026-11-18)
 
 - מסך היום: משפט ערבי ארוך בכרטיס ההמשך ({ar:بدّي أحكي عربيّ.} בשיעור ההשלמה של יחידה 2) מוצג בגודל קטן יותר, בשורה אחת או שתיים, ולא מילה בכל שורה. הכרטיס כבר לא נמתח אל מתחת למסך ומסתיר את הכפתור
