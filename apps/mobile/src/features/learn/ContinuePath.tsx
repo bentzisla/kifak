@@ -171,7 +171,9 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
           <View testID="continue-preview">
             <Text style={[styles.say, muted]}>{heG('אחרי השיעור {תדע|תדעי} להגיד', gender)}</Text>
             <View style={{ flexDirection: rowFromRight, alignItems: 'center', gap: mk(8) }}>
-              <Text accessibilityLanguage="ar" style={[styles.ar, { color: white }]}>
+              {/* A sentence takes a smaller size so it stays on one or two lines: بدّي أحكي عربيّ. broke into three lines of one */}
+              {/* word and pushed the button off the screen (Ben's report on the u02.l8 catch-up, 2026-11-17). */}
+              <Text accessibilityLanguage="ar" style={[styles.ar, say.ar.length > 10 && styles.arLong, { color: white }]}>
                 {say.ar}
               </Text>
               <Pressable
@@ -218,7 +220,8 @@ const styles = StyleSheet.create({
   k: { fontFamily: 'Heebo_700Bold', fontSize: mk(11), lineHeight: mk(16), textAlign: 'auto', writingDirection: 'rtl' },
   h5: { fontFamily: 'Heebo_900Black', fontSize: mk(21), lineHeight: mk(28), marginTop: mk(2), letterSpacing: -0.4, textAlign: 'auto', writingDirection: 'rtl' },
   say: { fontFamily: 'Heebo_600SemiBold', fontSize: mk(11), lineHeight: mk(16), marginTop: mk(12), textAlign: 'auto', writingDirection: 'rtl' },
-  ar: { fontFamily: 'NotoNaskhArabic_500Medium', fontSize: mk(30), lineHeight: mk(45), marginTop: mk(-2), writingDirection: 'rtl', flexShrink: 1 },
+  ar: { fontFamily: 'NotoNaskhArabic_500Medium', fontSize: mk(30), lineHeight: mk(45), marginTop: mk(-2), writingDirection: 'rtl', flexShrink: 1, minWidth: 0 },
+  arLong: { fontSize: mk(22), lineHeight: mk(36), marginTop: mk(2) },
   trw: { fontFamily: 'Heebo_500Medium', fontSize: mk(12), lineHeight: mk(17), textAlign: 'auto', writingDirection: 'rtl' },
   go: { fontFamily: 'Heebo_900Black', fontSize: mk(15) },
 });
