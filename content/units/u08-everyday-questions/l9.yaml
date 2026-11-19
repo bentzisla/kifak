@@ -2,8 +2,11 @@
 # with Arabic speakers to improve my Arabic, to feel comfortable with Arabic" and "I want to be able to speak Arabic
 # with the Arabic speakers around me"). The learner says why they are learning. Six whole chunks, each said as a block;
 # the words inside them (مع, اللي, أحسن, ناس, بقدر, عشان) are taught on their own much later.
+# Ben 2026-11-19: too heavy for unit 2, moved to the end of u08 (Section 1's last unit), after ليش and لأنّو (u08.l2).
+# Samira's ليش عربي؟ is built from taught words (ليش u08, عربيّ u01).
+# TODO(native): ليش عربي؟ as a friendly "why Arabic?": natural? (native backlog N8)
 # TODO(native): every sentence here is composed by a model, none comes from the teacher (native backlog N8).
-id: u02.l9
+id: u08.l9
 type: intro
 titleHe: "למה דווקא ערבית?"
 newItems:
@@ -14,6 +17,7 @@ newItems:
 - c.biddi_a2dar_ahki_3arabi
 - c.illi_hawalayy
 reviewItems:
+- w.leesh
 - c.biddi_ahki_3arabi
 - c.bat3allam_3arabi
 - c.bahki_3arabi_shway
@@ -30,7 +34,7 @@ exercises:
   item: c.ma3_ennas
 - kind: tip_card
   titleHe: "לספר למה, במשפט אחד"
-  bodyHe: "מי ששומע אותך מנסה ערבית ירצה לדעת למה. התשובה בנויה מחלקים שנאמרים כמו מילה אחת, ואפשר לחבר אותם: {ar:بحاول أحكي عربيّ} (אני מנסה לדבר ערבית) + {ar:مع الناس} (עם האנשים) + {ar:عشان أحكي أحسن} (כדי לדבר טוב יותר). אין צורך להבין עכשיו כל מילה בנפרד: {למד|למדי} כל חלק כגוש אחד, והמילים עצמן יחזרו בהמשך הקורס."
+  bodyHe: "מי ששומע אותך מנסה ערבית ישאל {ar:ليش عربيّ؟} (למה ערבית?). התשובה בנויה מחלקים שנאמרים כמו מילה אחת, ואפשר לחבר אותם: {ar:بحاول أحكي عربيّ} (אני מנסה לדבר ערבית) + {ar:مع الناس} (עם האנשים) + {ar:عشان أحكي أحسن} (כדי לדבר טוב יותר). אין צורך להבין עכשיו כל מילה בנפרד: {למד|למדי} כל חלק כגוש אחד, והמילים עצמן יחזרו בהמשך הקורס."
   examples:
   - ar: بحاول أحكي عربيّ مع الناس
     heTranslit: בַּחַאוֵל אַחְכִּי עַרַבִּי מַע אִנַּאס
@@ -130,14 +134,14 @@ exercises:
     hintHe: 'שלום! אני {לומד|לומדת} ערבית.'
   - speaker: samira
     text:
-      ar: أهلين! تمام!
-      heTranslit: אַהְלֵין! תַמַאם!
+      ar: أهلين! ليش عربيّ؟
+      heTranslit: אַהְלֵין! לֵיש עַרַבִּי?
   - speaker: user
     text:
       ar: بحاول أحكي عربيّ مع الناس عشان أحكي أحسن
       heTranslit: בַּחַאוֵל אַחְכִּי עַרַבִּי מַע אִנַּאס עַשַּׁאן אַחְכִּי אַחְסַן
     userTask: speak
-    hintHe: '{ספר|ספרי} לה: אני מנסה לדבר ערבית עם האנשים כדי לדבר טוב יותר'
+    hintHe: 'היא שואלת למה ערבית. {ספר|ספרי} לה: אני מנסה לדבר ערבית עם האנשים כדי לדבר טוב יותר'
   - speaker: samira
     text:
       ar: تمام!
