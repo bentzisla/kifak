@@ -45,6 +45,7 @@ function mutated(mutate, options) {
   try { return runInProcess(tmp, options); } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
+const isPlainText = (t) => t && typeof t === 'object' && typeof t.ar === 'string';
 let passed = 0, failed = 0;
 function check(name, cond, detail) {
   if (cond) { passed++; console.log(`  ok   ${name}`); }
@@ -719,6 +720,15 @@ console.log('T13: the exercise-kind lists agree (validator, Zod schema, course.y
   check('the test fixture kind list above equals the validator list', same(KINDS, EXERCISE_KINDS));
 }
 
+console.log('ADR 0031 §4: audio: none only on a tile_build answer or a say_he_to_ar target');
+const noAudioErr = (r) => r.json.errors.filter((e) => /audio: none is only for|can only be "none"/.test(e.message));
+const firstOf = (d, kind) => d.exercises.find((e) => e.kind === kind);
+check('audio: none on a tile_build answer passes', noAudioErr(mutated((edit) => edit(L1, (d) => { firstOf(d, 'tile_build').answer.audio = 'none'; }))).length === 0);
+check('audio: none on a prompt is an error', noAudioErr(mutated((edit) => edit(L1, (d) => { const e = d.exercises.find((x) => isPlainText(x.prompt)); e.prompt.audio = 'none'; }))).length === 1);
+check('audio: none on a tile_build alsoAccept is an error', noAudioErr(mutated((edit) => edit(L1, (d) => { const e = firstOf(d, 'tile_build'); e.alsoAccept = [{ ...e.answer, audio: 'none' }]; }))).length === 1);
+check('another audio value on a text is an error', noAudioErr(mutated((edit) => edit(L1, (d) => { firstOf(d, 'tile_build').answer.audio = 'later'; }))).length === 1);
+check('audio: none on a lexicon item text is an error', noAudioErr(mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items[0].text.audio = 'none'; }))).length === 1);
+check('a listen_type audio text is not taken for the mark', noAudioErr(mutated(() => {})).length === 0);
 console.log('T-new-1: a tile distractor that normalises to an answer word');
 const tileMut = (fix) => mutated((edit) => edit(L1, (d) => { fix(d.exercises.find((e) => e.kind === 'tile_build')); }));
 const tileSame = tileMut((ex) => { ex.distractors = ['و', 'مَرحبا']; });

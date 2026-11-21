@@ -3,7 +3,7 @@
 // tools/tts-eleven/applied/eleven-<unit>.json (same key = row replaced in place, new keys appended). Idempotent.
 // Usage: node tools/tts-eleven/apply.mjs <unit> <lines.json> <clips dir> [--takes <dir>] [--take key=t2,key=t1]
 //          [--exclude key,key] [--model eleven_v4] [--text ar] [--respell <file>] [--qaf] [--imala] [--dry-run]
-//          [--voices <voices.json>] [--allow-pending]
+//          [--voices <voices.json>] [--allow-pending] [--sample]
 //   A character-voice line (`speaker`, ADR 0015 §1a) is applied only if its take used that character's voice in
 //   voices.json, and never while that voice is pending (unless --allow-pending).
 //   <clips dir>  the first takes of pilot.mjs (<key>.mp3, take t0); its sent.json gives the text sent per key
@@ -12,6 +12,8 @@
 //   --exclude    lines Ben rejected: left out (no Azure fallback, ADR 0015 §5b: make more takes or rewrite the line)
 //   --respell, --qaf, --imala, --text: only for a first take with no sent.json entry (a clips dir made before pilot.mjs
 //                logged it); the text is then recomputed as pilot.mjs made it, so pass the options of that run.
+//   --sample     ADR 0031 §2: record how each clip passed (`passed`: heard, sampled or unheard) from the unit's draws in
+//                tools/tts-eleven/samples (sample.mjs); an unheard clip is left out until its sample has a result.
 // A key already in another applied list keeps that clip unless --take names it. Lines with Latin letters or digits
 // are not speech (pilot.mjs skips them) and are left out. The CLI also removes every applied key from the Azure legacy
 // list (tools/tts-azure/azure-legacy.json), which may only shrink.
@@ -22,6 +24,7 @@ import { removeFromLegacy } from '../tts-azure/legacy.mjs';
 import { appliedDir as defaultAppliedDir, mp3Dir as defaultMp3Dir } from '../tts-azure/paths.mjs';
 import { makeTextOf, textOptions } from './text.mjs';
 import { loadVoiceMap, voiceForLine, voiceName } from './voice-map.mjs';
+import { listName, loadDraws, passedOf } from './sample.mjs';
 
 /** Voice ids of ADR 0015 §1 -> the names the applied lists use (other ids are named by voices.json, voice-map.mjs). */
 export const VOICE_NAMES = { IYnFszSKzmym2OstwHS0: 'Hadi N', a1KZUXKFVFDOb33I1uqr: 'Salma' };
@@ -43,7 +46,8 @@ export function parseTakes(spec = '') {
  * A character-voice line (`speaker`, ADR 0015 §1a) is applied only when its take was made with that character's voice
  * from voices.json: a pending speaker (`pending`) or a take in another voice (`wrongVoice`, e.g. the map changed since)
  * is left out unless `allowPending`. The applied row records the name of the voice actually used, and the speaker.
- * @returns {{ file, rows, noClip, elsewhere, excluded, recomputed, pending, wrongVoice }} rows = the rows written for this run
+ * `draws` (ADR 0031 §2, sample.mjs): each row then records how it passed; an unheard key whose sample has no result is left out (`notSampled`).
+ * @returns {{ file, rows, noClip, elsewhere, excluded, recomputed, pending, wrongVoice, notSampled }} rows = the rows written for this run
  */
 export function applyTakes({
   unit,
@@ -58,6 +62,7 @@ export function applyTakes({
   mp3Dir = defaultMp3Dir,
   voiceMap = loadVoiceMap(),
   allowPending = false,
+  draws,
   dryRun = false,
 }) {
   const name = `eleven-${unit.replace('.', '')}.json`;
@@ -83,6 +88,7 @@ export function applyTakes({
   const recomputed = [];
   const pending = [];
   const wrongVoice = [];
+  const notSampled = [];
   for (const line of speech) {
     if (exclude.has(line.key)) {
       excluded.push(line.key);
@@ -121,6 +127,11 @@ export function applyTakes({
       wrongVoice.push(`${line.key} (${line.speaker}: made with ${voiceName(log.voice, voiceMap)}, wants ${want.name})`);
       continue;
     }
+    const how = draws ? passedOf(draws, line.key, n ?? 0) : {};
+    if (how.blocked) {
+      notSampled.push(`${line.key} (${how.blocked})`);
+      continue;
+    }
     // Takes logged before sent.json recorded a voice were made with the voice voices.json gives (the gender voices then).
     const usedId = log.voice ?? want.id;
     rows.push({
@@ -132,6 +143,7 @@ export function applyTakes({
       take: `t${n ?? 0}`,
       ar: line.ar,
       sent: log.text,
+      ...(how.passed ? { passed: how.passed } : {}),
     });
     copies.push([from, join(mp3Dir, `${line.key}.mp3`)]);
   }
@@ -147,7 +159,7 @@ export function applyTakes({
     for (const [from, to] of copies) copyFileSync(from, to);
     if (rows.length) writeFileSync(path, JSON.stringify(merged, null, 1) + '\n');
   }
-  return { file: path, rows, noClip, elsewhere, excluded, recomputed, pending, wrongVoice };
+  return { file: path, rows, noClip, elsewhere, excluded, recomputed, pending, wrongVoice, notSampled };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -171,10 +183,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     textOf: makeTextOf(textOptions(args, opt)),
     voiceMap: loadVoiceMap(opt('voices')),
     allowPending: args.includes('--allow-pending'),
+    draws: args.includes('--sample') ? loadDraws(listName(unit)) : undefined,
     dryRun: args.includes('--dry-run'),
   });
   if (r.pending.length) console.log(`NOT applied, the speaker's voice is pending in voices.json: ${r.pending.join(' ')}`);
   if (r.wrongVoice.length) console.log(`NOT applied, take made in another voice than voices.json names (make a new take):\n  ${r.wrongVoice.join('\n  ')}`);
+  if (r.notSampled.length) console.log(`NOT applied, unheard clips whose sample is not marked yet:\n  ${r.notSampled.join('\n  ')}`);
+  if (args.includes('--sample')) {
+    const count = (p) => r.rows.filter((row) => row.passed === p).length;
+    console.log(`passed: ${count('heard')} heard, ${count('sampled')} sampled, ${count('unheard')} unheard, ${count(undefined)} in no draw (picked by Ben)`);
+  }
   console.log(`${args.includes('--dry-run') ? 'would apply' : 'applied'} ${r.rows.length} clips -> ${r.file}`);
   if (!args.includes('--dry-run')) {
     const left = removeFromLegacy(r.rows.map((row) => row.key));

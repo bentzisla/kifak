@@ -50,5 +50,5 @@ A native speaker who hears new clips with the same page takes over the sample an
 
 - Some wrong clips reach learners: at the blind test's rate about 3% of the unheard half, so about 1 or 2 in 100 new clips, less what Gemini catches.
 - Units released so far are not affected: their clips were all heard.
-- Nothing ships unheard until the tooling of §2, §3 and §5 exists (open item I54); until then ADR 0015's rule holds as written.
+- Nothing ships unheard until the tooling of §2, §3 and §5 exists (open item I54); until then ADR 0015's rule holds as written. Built in 1.10.52 (2026-11-21): `tools/tts-eleven/sample.mjs`, `reuse.mjs`, `page.mjs mark --continuous`, `apply.mjs --sample` and `audio: none`; the flow is in `tools/tts-eleven/README.md`. No unit has gone through it yet.
 - CLAUDE.md's audio rule and `tools/tts-eleven/README.md` change with that tooling.

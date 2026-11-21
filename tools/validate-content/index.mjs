@@ -352,6 +352,7 @@ function validateLexiconItem(item, file, idx, ctx) {
   const where = `items[${idx}]${item && item.id ? ` (${item.id})` : ''}`;
   if (!isObj(item)) return report.error(file, where, 'Lexicon item is not an object');
   if (!isStr(item.id)) { report.error(file, where, 'LexiconItem missing id'); return; }
+  checkNoAudio(report, file, item.text, `${where}.text`);
   if (ctx.lexicon.has(item.id)) report.error(file, where, `Duplicate item id ${item.id} (also in ${ctx.lexicon.get(item.id).file})`);
   else ctx.lexicon.set(item.id, { item, file });
   if (!LEXICON_KINDS.includes(item.kind)) report.error(file, where, `Invalid kind "${item.kind}"`);
@@ -498,6 +499,7 @@ function validateUnit(ctx, file, unit) {
   } else if (!unit.characterVoices && unitNo >= 27) {
     report.error(file, 'characterVoices', 'a unit from u27 on sets characterVoices: true (ADR 0015 §1a: each character has its own voice)');
   }
+  checkNoAudio(report, file, [unit.grammarTip, unit.checkpoint], 'unit');
   if (unit.grammarTip) {
     const words = String(unit.grammarTip.bodyHe || '').trim().split(/\s+/).filter(Boolean).length;
     if (words > 40) report.error(file, 'grammarTip.bodyHe', `grammarTip body has ${words} words (max 40)`);
@@ -873,10 +875,26 @@ function validateRemedyFor(ctx, file, ex, where) {
   if (!has('items') && !has('mistakes')) report.error(file, at, 'remedyFor needs a non-empty items and/or mistakes list');
 }
 
+/**
+ * ADR 0031 §4: `audio: none` marks an Arabic text that ships without a clip, and only the answer of a new combination may:
+ * a `tile_build` answer or a `say_he_to_ar` target (`allowed` = that text). Anywhere else a text needs its clip, so the
+ * mark is an error (the audio gate would otherwise pass a silent line).
+ */
+function checkNoAudio(report, file, node, where, allowed) {
+  if (Array.isArray(node)) return node.forEach((x, i) => checkNoAudio(report, file, x, `${where}[${i}]`, allowed));
+  if (!isObj(node)) return;
+  if (isStr(node.ar) && 'audio' in node) {
+    if (node.audio !== 'none') report.error(file, `${where}.audio`, `audio on an Arabic text can only be "none" (ADR 0031 §4), got ${JSON.stringify(node.audio)}`);
+    else if (node !== allowed) report.error(file, `${where}.audio`, 'audio: none is only for a tile_build answer or a say_he_to_ar target (ADR 0031 §4): every other Arabic text needs its clip');
+  }
+  for (const [k, v] of Object.entries(node)) if (isObj(v) || Array.isArray(v)) checkNoAudio(report, file, v, where ? `${where}.${k}` : k, allowed);
+}
+
 function validateExercise(ctx, file, ex, where) {
   const { report } = ctx;
   if (!isObj(ex)) return report.error(file, where, 'Exercise is not an object');
   if (!EXERCISE_KINDS.includes(ex.kind)) return report.error(file, where, `Unknown exercise kind "${ex.kind}"`);
+  checkNoAudio(report, file, ex, where, ex.kind === 'tile_build' ? ex.answer : ex.kind === 'say_he_to_ar' ? ex.target : undefined);
   if (ctx.enabledKinds && !ctx.enabledKinds.has(ex.kind)) report.error(file, where, `Exercise kind "${ex.kind}" is not enabled in course.yaml enabledExerciseKinds`);
   const needAnswerIdx = (opts) => {
     if (!Array.isArray(opts) || opts.length < 2) return report.error(file, where, `${ex.kind} needs options (at least 2)`);

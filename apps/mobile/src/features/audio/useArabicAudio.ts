@@ -102,7 +102,7 @@ function trace(text: string, via: 'downloaded' | 'bundled' | 'device' | 'none'):
 function resolveTarget(
   target: AudioTarget,
   gender: 'm' | 'f',
-): { itemId?: string; text: string; heTranslit?: string; source: TtsText } | undefined {
+): { itemId?: string; text: string; heTranslit?: string; source: TtsText; noAudio?: boolean } | undefined {
   if (typeof target === 'string') {
     // An item id, or (feedback "correct answer") a bare Arabic string: map it to its lexicon item so the bundled clip is found.
     const id = lexicon[target] ? target : itemsForArabic([target], lexicon)[0];
@@ -112,7 +112,8 @@ function resolveTarget(
     return { itemId: id, text: r.ar, heTranslit: r.heTranslit, source: item.text };
   }
   const r = resolveGender(target, gender);
-  return { itemId: itemsForArabic([r.ar], lexicon)[0], text: r.ar, heTranslit: r.heTranslit, source: target };
+  // `audio: none` (ADR 0031 §4): an answer that ships without a clip; when no clip is found that is not a gap.
+  return { itemId: itemsForArabic([r.ar], lexicon)[0], text: r.ar, heTranslit: r.heTranslit, source: target, ...(target.audio === 'none' ? { noAudio: true } : {}) };
 }
 
 /**
@@ -342,7 +343,7 @@ function clipExists(target: AudioTarget, gender: 'm' | 'f', opts: PlayOptions, c
 }
 
 function playClip(
-  resolved: { text: string; heTranslit?: string; source: TtsText },
+  resolved: { text: string; heTranslit?: string; source: TtsText; noAudio?: boolean },
   gender: 'm' | 'f',
   opts: PlayOptions,
   hooks: ClipHooks,
@@ -351,7 +352,7 @@ function playClip(
   const slow = opts.slow ?? false;
   const via = playBundled(resolved.source, gender, slow, opts.speakerGender, opts.dialogueJiimVoice ?? false, opts.characterId, hooks);
   if (via) return trace(resolved.text, via);
-  trace(resolved.text, 'none');
+  if (!resolved.noAudio) trace(resolved.text, 'none');
   hooks.onEnd(true);
 }
 
@@ -409,7 +410,16 @@ export function useArabicAudio() {
     [gender, characterVoices],
   );
 
-  return { play, stop, playing, enabled: audioOn, hasClip };
+  /**
+   * An answer that ships without a clip on purpose (`audio: none`, ADR 0031 §4) and has none from another line either:
+   * its speaker buttons are left out.
+   */
+  const silentByDesign = useCallback(
+    (target: AudioTarget, opts?: PlayOptions) => typeof target !== 'string' && target.audio === 'none' && !clipExists(target, gender, opts ?? {}, characterVoices),
+    [gender, characterVoices],
+  );
+
+  return { play, stop, playing, enabled: audioOn, hasClip, silentByDesign };
 }
 
 /** Plays `target` once when the component mounts (not with a screen reader on: docs §9). */
