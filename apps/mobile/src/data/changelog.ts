@@ -12,6 +12,11 @@ export type WhatsNewEntry = { version: string; date: string; items: string[] };
  */
 export const whatsNew: WhatsNewEntry[] = [
   {
+    version: '1.10.49',
+    date: '2026-11-21',
+    items: ['שיעור חדש בסוף יחידה 8: איך לספר לדובר ערבית למה {אתה לומד|את לומדת} ערבית'],
+  },
+  {
     version: '1.10.45',
     date: '2026-11-16',
     items: ['שיעור חדש ביחידה 2: שיחה ראשונה עם דובר ערבית, כולל איך לבקש לדבר ערבית ואיך לשאול על מילה'],
