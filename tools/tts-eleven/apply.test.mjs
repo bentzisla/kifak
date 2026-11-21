@@ -95,3 +95,14 @@ test('--take replaces a key applied in another unit', () => {
   assert.deepEqual(r.elsewhere, []);
   assert.deepEqual(r.rows.find((x) => x.key === K(4)), { key: K(4), gender: 'm', voice: 'Hadi N', model: 'eleven_v4', take: 't1', ar: 'بدّك', sent: 'بِدَّك' });
 });
+
+test('--sample: a row records how it passed, and an unheard clip waits for the sample result (ADR 0031 §2)', () => {
+  const dirs = fixture();
+  const d = { always: { [K(1)]: ['intro'] }, candidates: [K(2), K(3)], sampled: [K(2)], unheard: [K(3)] };
+  const waiting = run(dirs, { draws: [d] });
+  assert.deepEqual(waiting.rows.map((r) => [r.key, r.passed]), [[K(1), 'heard'], [K(2), 'sampled']]);
+  assert.match(waiting.notSampled[0], new RegExp(`^${K(3)} .*no result`));
+  const done = run(dirs, { draws: [{ ...d, result: { bad: [] } }] });
+  assert.deepEqual(done.rows.map((r) => [r.key, r.passed]), [[K(1), 'heard'], [K(2), 'sampled'], [K(3), 'unheard']]);
+  assert.equal(run(dirs).rows[0].passed, undefined);
+});

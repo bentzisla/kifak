@@ -33,6 +33,12 @@ describe("Lesson schema", () => {
     expect(Lesson.safeParse(bad).success).toBe(false);
   });
 
+  it("accepts audio: none on an ArText and no other audio value (ADR 0031 §4)", () => {
+    const build = (audio: string) => ({ kind: "tile_build", promptHe: "x", answer: { ...t("مرحبا", "מַרְחַבַּא"), audio }, distractors: [] });
+    expect(Lesson.safeParse({ ...validLesson, exercises: [build("none")] }).success).toBe(true);
+    expect(Lesson.safeParse({ ...validLesson, exercises: [build("later")] }).success).toBe(false);
+  });
+
   it("accepts a meaningHe on tip_card examples only", () => {
     const tip = { kind: "tip_card", titleHe: "סיומת", bodyHe: "גוף", examples: [{ ...t("اسمي", "אִסְמִי"), meaningHe: "השם שלי" }] };
     expect(Lesson.safeParse({ ...validLesson, exercises: [...validLesson.exercises, tip] }).success).toBe(true);
