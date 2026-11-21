@@ -20,8 +20,8 @@
  {
   "ar": "طبخ",
   "heTranslit": "טַבַּח'",
-  "send": "طَبَخْ",
-  "note": "he cooked; plain spelling read as tabkh or tabkhu (u17.l4-l6)"
+  "send": "طَبَّخ",
+  "note": "he cooked (tabbakh); the row's طَبَخْ was heard tabakha; طَبَّخ picked over طبّخْ (CX-03e 6c93173ad79922ae, Ben 2026-11-21, PR 282); was طَبَخْ: he cooked; plain spelling read as tabkh or tabkhu (u17.l4-l6)"
  },
  {
   "ar": "عملت",
@@ -122,8 +122,8 @@
  {
   "ar": "كنت",
   "heTranslit": "כֻּנְת",
-  "send": "كُنتْ",
-  "note": "I was; a vowel was added on the t (u22) كُنْت still gave kuntu; كُنتْ (sukun on t) worked (u22)."
+  "send": "كنتْ",
+  "note": "I was; the row's كُنتْ was heard kuntu in two lines; كنتْ picked in both over كُنْتْ (CX-03e 703f4cbb45033815, Ben 2026-11-21, PR 282); was كُنتْ: I was; a vowel was added on the t (u22) كُنْت still gave kuntu; كُنتْ (sukun on t) worked (u22)."
  },
  {
   "ar": "كل",
@@ -852,8 +852,8 @@
  {
   "ar": "الباقية",
   "heTranslit": "אִלְבַּאאְיֶה",
-  "send": "الباءْيِهْ",
-  "note": "in حياتك الباقية; الباأيِهْ lost its ending (il-baaʔi, u27). الباءْيِهْ picked in 2 of 2 lines; إلْباأْيِهْ not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
+  "send": "الباءْيِه",
+  "note": "the rest (condolence); the qaf form الباءْيِهْ was heard il-ba'i; الباءْيِه picked in two lines over إلْبَاءْيِهْ (CX-03e 49a3aa76f9a320b3, Ben 2026-11-21, PR 282); was الباءْيِهْ: in حياتك الباقية; الباأيِهْ lost its ending (il-baaʔi, u27). الباءْيِهْ picked in 2 of 2 lines; إلْباأْيِهْ not. Gemini flagged, Ben heard it blind or once named; picked over a second spelling (Ben, 2026-11-07)"
  },
  {
   "ar": "بفكّر",
@@ -1314,5 +1314,59 @@
   "heTranslit": "צַ'ע'ֶט",
   "send": "ضَغِط",
   "note": "blood pressure. Ben marked the plain take (u12 catch-up, 2026-11-08) and picked v4 ضَغِط (43d6429712d5e1ca t2); ضَغِطْ and ضغِطْ lost."
+ },
+ {
+  "ar": "شبكة",
+  "heTranslit": "שַׁבַּכֶּה",
+  "send": "شَبَكِه",
+  "note": "network (signal); --imala's شبكِهْ was heard shabke; شَبَكِه picked in two lines, شَبَكي not (CX-03e ca1a2f1c54a8992b, Ben 2026-11-21, PR 282)"
+ },
+ {
+  "ar": "إجري",
+  "heTranslit": "אִגְ'רִי",
+  "send": "إژْري",
+  "note": "my leg; ج was said as a hard g; ژ (Persian zhe) gave ž, picked in two lines over إِجْرِي (CX-03e 8ec24f892cded7b5, Ben 2026-11-21, PR 282)"
+ },
+ {
+  "ar": "برنامج",
+  "heTranslit": "בַּרְנַאמַג'",
+  "send": "بَرْنامِژ",
+  "note": "program; ج was said as a hard g; ژ gave ž, picked over بَرْنامِجْ (CX-03e ecce19a39d74dbf7, Ben 2026-11-21, PR 282)"
+ },
+ {
+  "ar": "جدّي",
+  "heTranslit": "ג'ִדִּי",
+  "send": "ژِدّي",
+  "note": "my grandfather; ج was said as a hard g (gaddi); ژِدّي picked over ژدّي (CX-03e 1398ae93c32fda04, Ben 2026-11-21, PR 282)"
+ },
+ {
+  "ar": "رسالة",
+  "heTranslit": "רִסַאלֶה",
+  "send": "رِسالِهْ",
+  "note": "letter; --imala's رسالِهْ was heard risalo; رِسالِهْ picked over رِسَالِه (CX-03e d218297f732ec30c, Ben 2026-11-21, PR 282)"
+ },
+ {
+  "ar": "طبخت",
+  "heTranslit": "טַבְּחַ'ת",
+  "send": "طَبْخَتْ",
+  "note": "she cooked; plain read as I-form; طَبْخَتْ picked over طبْخَت (CX-03e c2c0caf671e48acf, Ben 2026-11-21, PR 282)"
+ },
+ {
+  "ar": "سمعت",
+  "heTranslit": "סִמְעַת",
+  "send": "سِمْعَتْ",
+  "note": "she heard; plain heard simʕit; سِمْعَتْ picked over سِمْعَت (CX-03e b520df32cf57579b, Ben 2026-11-21, PR 282)"
+ },
+ {
+  "ar": "شقة",
+  "heTranslit": "שַאַּה",
+  "send": "شَأَّا",
+  "note": "flat (apartment); the --qaf شأة was heard sha'at (with t); شَأَّه and شأّه rejected; شَأَّا picked in two lines (CX-03e 65f94974e0bbb5ea, Ben 2026-11-21, PR 282)"
+ },
+ {
+  "ar": "نعيما",
+  "heTranslit": "נַעִימַא",
+  "send": "نعيمى",
+  "note": "said after a haircut or bath; plain heard na'iiman (tanwin, FIXES: alif as ى); نعيمى picked over نَعِيمَا (CX-03e 08c5b84aaa32a78e, Ben 2026-11-21, PR 282)"
  }
 ]
