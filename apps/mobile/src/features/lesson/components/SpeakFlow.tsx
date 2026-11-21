@@ -620,7 +620,7 @@ export function RecallFlow({ nativeAudio, expected, score, scorer, rivals, disab
   const onLayout = useGrow(onGrow);
   const micOn = useAppStore((s) => s.prefs.micOn);
   const gender = useAppStore((s) => s.prefs.addressGender);
-  const { play, playing, enabled } = useArabicAudio();
+  const { play, playing, enabled, silentByDesign } = useArabicAudio();
   const speech = useSpeechCheck();
   const [fellBack, setFellBack] = useState(false);
   useEffect(() => {
@@ -681,7 +681,7 @@ export function RecallFlow({ nativeAudio, expected, score, scorer, rivals, disab
       )}
 
       {revealed && answer}
-      {revealed && (
+      {revealed && !silentByDesign(nativeAudio) && (
         <View style={styles.audioRow}>
           <AudioButton size="lg" strong muted={!enabled} playing={playing} onPress={() => play(nativeAudio)} testID="native-audio" label="דובר ילידי, השמעה" />
           <AudioButton size="md" slow muted={!enabled} onPress={() => play(nativeAudio, { slow: true })} testID="native-audio-slow" />

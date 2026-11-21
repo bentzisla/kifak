@@ -16,6 +16,8 @@ CX-03d thread: "לא לשכוח להעביר אצל gemini קודם"). Every new
    after Ben heard it (ADR 0015 §4): Gemini misses about half of what he hears, so it narrows nothing, it only clears
    the faults it can catch before he listens.
 
+**In the sampling flow** ([ADR 0031](../../docs/adr/0031-audio-review-at-scale.md) §3, the README's "sampling flow"): both models run on every first take before the draw, and `sample.mjs plan --flags` puts every flagged line among the always heard. No flag proves nothing: an unflagged clip is still sampled.
+
 ## What it is good for
 
 Measured on 1,107 first takes of u18–u29 (121 of Ben's marks), then two blind pages where Ben did not know which clips

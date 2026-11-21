@@ -1,0 +1,29 @@
+[
+ {
+  "key": "f9f95b74e444591b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "المسا",
+  "sent": "المَسَاءْ"
+ },
+ {
+  "key": "647c7d4f56702d7d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "قبل المسا",
+  "sent": "أَبْل المَسَاءْ"
+ },
+ {
+  "key": "d0eb06dd21685b87",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آه. الساعة خمسة المسا.",
+  "sent": "آه. الساعة خمسِهْ المَسَاءْ."
+ }
+]

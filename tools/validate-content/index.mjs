@@ -352,6 +352,7 @@ function validateLexiconItem(item, file, idx, ctx) {
   const where = `items[${idx}]${item && item.id ? ` (${item.id})` : ''}`;
   if (!isObj(item)) return report.error(file, where, 'Lexicon item is not an object');
   if (!isStr(item.id)) { report.error(file, where, 'LexiconItem missing id'); return; }
+  checkNoAudio(report, file, item.text, `${where}.text`);
   if (ctx.lexicon.has(item.id)) report.error(file, where, `Duplicate item id ${item.id} (also in ${ctx.lexicon.get(item.id).file})`);
   else ctx.lexicon.set(item.id, { item, file });
   if (!LEXICON_KINDS.includes(item.kind)) report.error(file, where, `Invalid kind "${item.kind}"`);
@@ -487,17 +488,15 @@ function validateUnit(ctx, file, unit) {
       if (typeof l !== 'string' || [...l].length !== 1 || !isReadingLetter(l)) report.error(file, `newLetters[${i}]`, `not a letter the reading track teaches: ${JSON.stringify(l)}`);
     });
   }
-  // ADR 0015 §1a: per-character voices are ElevenLabs only (char:<id> keys), so only a unit from u25 on (§5a) may opt in,
-  // and every unit from u27 on (the first new units after Ben's request) must. Section 0 (u00, all ElevenLabs, a third voice
-  // for its minimal pairs) may too.
+  // ADR 0015 §1a: per-character voices (char:<id> keys, ElevenLabs only): every unit from u27 on must have them. An
+  // earlier unit may opt in (§1c, 2026-11-21), in the PR that brings the takes Ben picked for its character lines.
   const unitNo = Number(/^u(\d+)$/.exec(String(unit.id))?.[1]);
   if (unit.characterVoices !== undefined && typeof unit.characterVoices !== 'boolean') {
     report.error(file, 'characterVoices', 'Unit.characterVoices must be true or false');
-  } else if (unit.characterVoices && !(unitNo >= 25) && unit.section !== 0) {
-    report.error(file, 'characterVoices', 'characterVoices is only for units from u25 on (ADR 0015 §1a, §5a: their audio is ElevenLabs only)');
   } else if (!unit.characterVoices && unitNo >= 27) {
     report.error(file, 'characterVoices', 'a unit from u27 on sets characterVoices: true (ADR 0015 §1a: each character has its own voice)');
   }
+  checkNoAudio(report, file, [unit.grammarTip, unit.checkpoint], 'unit');
   if (unit.grammarTip) {
     const words = String(unit.grammarTip.bodyHe || '').trim().split(/\s+/).filter(Boolean).length;
     if (words > 40) report.error(file, 'grammarTip.bodyHe', `grammarTip body has ${words} words (max 40)`);
@@ -873,10 +872,26 @@ function validateRemedyFor(ctx, file, ex, where) {
   if (!has('items') && !has('mistakes')) report.error(file, at, 'remedyFor needs a non-empty items and/or mistakes list');
 }
 
+/**
+ * ADR 0031 §4: `audio: none` marks an Arabic text that ships without a clip, and only the answer of a new combination may:
+ * a `tile_build` answer or a `say_he_to_ar` target (`allowed` = that text). Anywhere else a text needs its clip, so the
+ * mark is an error (the audio gate would otherwise pass a silent line).
+ */
+function checkNoAudio(report, file, node, where, allowed) {
+  if (Array.isArray(node)) return node.forEach((x, i) => checkNoAudio(report, file, x, `${where}[${i}]`, allowed));
+  if (!isObj(node)) return;
+  if (isStr(node.ar) && 'audio' in node) {
+    if (node.audio !== 'none') report.error(file, `${where}.audio`, `audio on an Arabic text can only be "none" (ADR 0031 §4), got ${JSON.stringify(node.audio)}`);
+    else if (node !== allowed) report.error(file, `${where}.audio`, 'audio: none is only for a tile_build answer or a say_he_to_ar target (ADR 0031 §4): every other Arabic text needs its clip');
+  }
+  for (const [k, v] of Object.entries(node)) if (isObj(v) || Array.isArray(v)) checkNoAudio(report, file, v, where ? `${where}.${k}` : k, allowed);
+}
+
 function validateExercise(ctx, file, ex, where) {
   const { report } = ctx;
   if (!isObj(ex)) return report.error(file, where, 'Exercise is not an object');
   if (!EXERCISE_KINDS.includes(ex.kind)) return report.error(file, where, `Unknown exercise kind "${ex.kind}"`);
+  checkNoAudio(report, file, ex, where, ex.kind === 'tile_build' ? ex.answer : ex.kind === 'say_he_to_ar' ? ex.target : undefined);
   if (ctx.enabledKinds && !ctx.enabledKinds.has(ex.kind)) report.error(file, where, `Exercise kind "${ex.kind}" is not enabled in course.yaml enabledExerciseKinds`);
   const needAnswerIdx = (opts) => {
     if (!Array.isArray(opts) || opts.length < 2) return report.error(file, where, `${ex.kind} needs options (at least 2)`);

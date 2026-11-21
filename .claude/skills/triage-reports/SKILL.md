@@ -40,7 +40,7 @@ Order by a simple, explainable score: `severity × distinct users`, ties broken 
 | `marked_wrong` (esp. verdict `wrong`) | 3 | Teaches the learner that a correct answer is wrong; erodes trust. Often a missing accepted variant. |
 | `none_correct`, `several_correct` | 3 | The exercise is unanswerable or ambiguous; content bug. |
 | `stuck` | 3 | App bug blocking progress. |
-| `audio` | 2 | Wrong, missing or unclear clip. |
+| `audio` | 2 | Wrong, missing or unclear clip. If the clip shipped unheard (ADR 0031: `node tools/tts-eleven/sample.mjs unheard --keys` lists them) and the owner confirms it is wrong, record it with `node tools/tts-eleven/sample.mjs wrong <key>`: past 3% the sampling stops. |
 | `text`, `unclear` | 2 | Content or copy issue. |
 | `display` | 1–2 | Layout; 2 if it hides a control. |
 | `other` | 1 | Judge from the note. |
