@@ -5,7 +5,7 @@
  * Days are the FRIEND's local days, the viewer's `today` is the viewer's, so every rule is tolerant by a day.
  * Nothing in here ranks by XP: a list is sorted by recent activity only; the one place that reads XP is the day bars of one profile.
  */
-import { addLocalDays, dayDiff, levelEstimate, parseStepId, unitIdOfLessonId, weekdaySun0, type Level, type LevelSection, type LocalDay } from '@app/core';
+import { addLocalDays, dayDiff, levelEstimate, parseStepId, unitIdOfLessonId, weekdaySun0, type Level, type LevelSection, type LocalDay, plannedLessonsOfUnwrittenUnit } from '@app/core';
 import type { FriendRow, RecentDay } from '@app/sync-protocol';
 
 import { ltr } from '../account/format';
@@ -238,15 +238,14 @@ export function unitInfoOf(stepId: string | null, course: CourseIndex): UnitInfo
   return null;
 }
 
-/** Lessons per unit assumed for units without content, and per empty section: the same defaults as the learner's `useLevel`. */
-const DEFAULT_LESSONS_PER_UNIT = 5;
+/** Per empty section: the same default as the learner's `useLevel`; a unit without content counts `plannedLessonsOfUnwrittenUnit`. */
 const DEFAULT_EMPTY_SECTION_LESSONS = 20;
 
 /** Planned lessons per course section: the learner's own `plannedSections` (features/learn/useLevel.ts) with the data layer injected. */
 export function plannedSectionsOf(course: CourseIndex, lessonCount: (unitId: string) => number | undefined): LevelSection[] {
   return course.sections.map((s) => ({
     id: s.id,
-    plannedLessons: s.units.length ? s.units.reduce((n, u) => n + (lessonCount(u.id) ?? DEFAULT_LESSONS_PER_UNIT), 0) : DEFAULT_EMPTY_SECTION_LESSONS,
+    plannedLessons: s.units.length ? s.units.reduce((n, u) => n + (lessonCount(u.id) ?? plannedLessonsOfUnwrittenUnit(s.id)), 0) : DEFAULT_EMPTY_SECTION_LESSONS,
   }));
 }
 

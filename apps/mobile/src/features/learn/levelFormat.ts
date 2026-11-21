@@ -91,3 +91,25 @@ export const LADDER_NAME: Record<string, string> = {
   B1: 'מסתדר ברוב המצבים',
   B2: 'שיחה חופשית',
 };
+
+/** The daily goal the app recommends (ADR 0028 §4). */
+export const RECOMMENDED_GOAL_MINUTES = 15;
+
+/**
+ * What a daily goal means in time (ADR 0028 §4): the months to the end of the next level's material at that many
+ * minutes a day, then the recommendation. 5 minutes is said plainly: it keeps a habit and moves slowly. It names the
+ * next level only: its lessons are written, while the time to B2 rests on units that are still planned.
+ */
+export function goalPaceText(minutes: number, est: { nextLevel?: string | undefined; lessonsToNext: number; monthsToNext: number }): string {
+  const advice =
+    minutes < 10
+      ? `${formatPaceMinutes(minutes)} ביום שומרות על הרגל, אבל ההתקדמות איטית. ההמלצה: ${RECOMMENDED_GOAL_MINUTES} דקות.`
+      : minutes === RECOMMENDED_GOAL_MINUTES
+        ? 'זה היעד המומלץ.'
+        : minutes < RECOMMENDED_GOAL_MINUTES
+          ? `ההמלצה: ${RECOMMENDED_GOAL_MINUTES} דקות ביום.`
+          : '';
+  if (!est.nextLevel || est.lessonsToNext <= 0) return advice;
+  const time = `ב-${formatPaceMinutes(minutes)} ביום: בערך ${formatMonths(est.monthsToNext)} עד סוף החומר של ${iso(est.nextLevel)}.`;
+  return advice ? `${time} ${advice}` : time;
+}

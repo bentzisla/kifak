@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatMonths, formatPaceMinutes, iso, percentHe } from './levelFormat';
+import { formatMonths, formatPaceMinutes, goalPaceText, iso, percentHe } from './levelFormat';
 
 describe('formatMonths', () => {
   it('speaks months under a year, then years in halves', () => {
@@ -48,5 +48,29 @@ describe('what each level means (ADR 0027 §3)', () => {
       expect(CAN_DO[lv]?.production, lv).toBeTruthy();
       expect(IN_ISRAEL[lv], lv).toBeTruthy();
     }
+  });
+});
+
+describe('goalPaceText (ADR 0028 §4)', () => {
+  const est = { nextLevel: 'A1', lessonsToNext: 100, monthsToNext: 2 };
+
+  it('says what the goal means in time to the end of the next level, and never names a time to B2 from here', () => {
+    expect(goalPaceText(15, est)).toBe(`ב-15 דקות ביום: בערך חודשיים עד סוף החומר של ${iso('A1')}. זה היעד המומלץ.`);
+  });
+
+  it('says plainly that 5 minutes keeps a habit and moves slowly, and recommends 15', () => {
+    const text = goalPaceText(5, { ...est, monthsToNext: 6 });
+    expect(text).toContain('שומרות על הרגל, אבל ההתקדמות איטית');
+    expect(text).toContain('ההמלצה: 15 דקות');
+  });
+
+  it('recommends 15 below it and adds nothing above it', () => {
+    expect(goalPaceText(10, est)).toContain('ההמלצה: 15 דקות ביום.');
+    expect(goalPaceText(30, est).endsWith(`${iso('A1')}.`)).toBe(true);
+  });
+
+  it('gives only the advice when there is no next level or nothing is left to it', () => {
+    expect(goalPaceText(15, { lessonsToNext: 0, monthsToNext: 0 })).toBe('זה היעד המומלץ.');
+    expect(goalPaceText(30, { nextLevel: 'B2', lessonsToNext: 0, monthsToNext: 0 })).toBe('');
   });
 });

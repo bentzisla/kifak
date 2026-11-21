@@ -9,6 +9,8 @@ import { AppText, Button, Icon, Screen, fonts, mk, mockBg2, useTheme } from "@/u
 import { accountAvailable, useAccountStore } from "@/features/account";
 import { copy as accountCopy } from "@/features/account/copy";
 import { characterImages } from "@/features/characters/art";
+import { GoalPaceNote } from "@/features/learn/GoalPaceNote";
+import { RECOMMENDED_GOAL_MINUTES } from "@/features/learn/levelFormat";
 import { DisclosureRow, Divider, Group, SwitchRow } from "@/features/profile/parts";
 import { scheduleDailyReminder } from "@/features/reminder/reminder";
 import { REMINDER_TIMES, reminderPrefsAfterAsk } from "@/features/reminder/reminderLogic";
@@ -46,7 +48,7 @@ export default function OnboardingScreen() {
   const [name, setName] = useState("");
   const [gender, setGender] = useState<"m" | "f" | null>(null);
   const [reading, setReading] = useState<Reading | null>(null);
-  const [goal, setGoal] = useState<UserPrefs["dailyGoalMinutes"]>(10);
+  const [goal, setGoal] = useState<UserPrefs["dailyGoalMinutes"]>(RECOMMENDED_GOAL_MINUTES);
   const [remind, setRemind] = useState(true);
   const [timesOpen, setTimesOpen] = useState(false);
   const [reminderTime, setReminderTime] = useState(defaultPrefs.reminderTime);
@@ -212,6 +214,7 @@ export default function OnboardingScreen() {
               })}
             </View>
             <Text style={[styles.sub, { color: c.textSecondary, textAlign: "center" }]}>דקות. אפשר לשנות בכל רגע.</Text>
+            <GoalPaceNote testID="onb-goal-pace" minutes={goal} center />
             <Group>
               <SwitchRow testID="onb-reminder" title="תזכורת יומית" value={remind} onChange={setRemind} />
               {remind ? (
