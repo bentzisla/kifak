@@ -57,6 +57,14 @@ export const SECTION_BANDS: Record<number, readonly [number, number]> = {
 
 export type LevelSection = { id: number; plannedLessons: number };
 
+/**
+ * Lessons counted for a unit that is not written yet, by its section. Sections 5-7 (B1 to B2) plan at least 12 lessons a
+ * unit (ADR 0028 §1, docs/07 §7); counting them at the 5 of the early units made the time to B2 look a third of the plan.
+ */
+export function plannedLessonsOfUnwrittenUnit(sectionId: number): number {
+  return sectionId >= 5 && sectionId <= 7 ? 12 : 5;
+}
+
 /** Scale coordinate after `completedLessons` lessons, walking `sections` (course order) through their CEFR bands. */
 export function levelPosition(sections: readonly LevelSection[], completedLessons: number): LevelPosition {
   let left = Math.max(0, completedLessons);
