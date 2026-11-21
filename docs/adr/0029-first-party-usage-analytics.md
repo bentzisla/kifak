@@ -41,5 +41,5 @@ A script beside `backend/api/scripts/reports.mjs` prints: median active time per
 ## Consequences
 
 - CLAUDE.md's "no analytics" rule, docs/02's Analytics and Privacy rows change with the release that builds §2.
-- The first build is §1 alone (no privacy change; open item I49); §2–§5 follow as their own release (open item I50).
+- The first build is §1 alone (built in 1.10.50: `packages/core/src/progress/lessonTime.ts`; a gap over 60 seconds between two steps counts as 60 seconds, and only the first play of a lesson enters the average); §2–§5 follow as their own release (open item I50). For a signed-in learner the lesson's active seconds travel with its progress event in the sync, like its accuracy; a guest's stay on the device.
 - The opt-in learning statistics of ADR 0018 §6 are still not built and still need their own consent.

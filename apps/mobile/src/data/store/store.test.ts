@@ -334,6 +334,47 @@ const seedCards = async (ids: readonly string[], at: Date, grade: 'good' | 'easy
   useAppStore.setState((s) => ({ introduced: new Set([...s.introduced, ...ids]) }));
 };
 
+describe('recordLessonResult: the measured lesson time (ADR 0029 §1)', () => {
+  const timed = (index: number, activeSeconds: number | undefined, now = day1) =>
+    store().recordLessonResult({
+      lessonId: lessonAt(index),
+      stepIndex: index,
+      result: lessonSummary(lessonAt(index)),
+      now,
+      ...(activeSeconds !== undefined ? { activeSeconds } : {}),
+    });
+
+  it('keeps the time of a first play, in the event and in the stored times, and loads it again', async () => {
+    await store().init();
+    await timed(0, 400);
+    await timed(1, 500);
+
+    expect(store().lessonSeconds).toEqual([400, 500]);
+    expect(JSON.parse((await repo().getKv('lesson_seconds'))!)).toEqual([400, 500]);
+
+    await store().init();
+    expect(store().lessonSeconds).toEqual([400, 500]);
+  });
+
+  it('a replay and an unmeasured lesson add no time', async () => {
+    await store().init();
+    await timed(0, 400);
+    await timed(0, 90); // a replay is faster and would pull the average down
+    await timed(1, undefined); // resumed from a snapshot: not measured
+
+    expect(store().lessonSeconds).toEqual([400]);
+  });
+
+  it('resetProgress clears the times', async () => {
+    await store().init();
+    await timed(0, 400);
+    await store().resetProgress();
+
+    expect(store().lessonSeconds).toEqual([]);
+    expect(await repo().getKv('lesson_seconds')).toBeNull();
+  });
+});
+
 describe('recordLessonResult: what the learner earned', () => {
   it('returns XP v2, the items strengthened, the new cards and the (unchanged) challenge levels', async () => {
     await store().init();

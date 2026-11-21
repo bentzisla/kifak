@@ -77,6 +77,18 @@ describe('buildSessionEvent', () => {
     expect(result.success, JSON.stringify(result.error?.issues)).toBe(true);
   });
 
+  it('carries the active time (ADR 0029 §1) as whole seconds within the wire bound, and leaves the key out when unmeasured', () => {
+    const timed = buildSessionEvent(input({ activeSeconds: 312.4 }));
+    expect(timed.activeSeconds).toBe(312);
+    expect(SyncEvent.safeParse(timed).success).toBe(true);
+    const long = buildSessionEvent(input({ activeSeconds: 999_999 }));
+    expect(long.activeSeconds).toBe(4 * 60 * 60);
+    expect(SyncEvent.safeParse(long).success).toBe(true);
+    expect(Object.keys(buildSessionEvent(input()))).not.toContain('activeSeconds');
+    expect(Object.keys(buildSessionEvent(input({ activeSeconds: Number.NaN })))).not.toContain('activeSeconds');
+    expect(Object.keys(buildSessionEvent(input({ activeSeconds: -3 })))).not.toContain('activeSeconds');
+  });
+
   it('leaves out stepId for a review and newItems when there are none (the keys are absent, not undefined)', () => {
     const review = buildSessionEvent(input({ sessionKind: 'review', stepId: undefined, newItems: [] }));
     expect(Object.keys(review)).not.toContain('stepId');

@@ -50,6 +50,8 @@ export type SessionEvent = {
   accuracy: number;
   reviews: ReviewEntry[];
   newItems?: string[];
+  /** ADR 0029 §1: how long the session took, pauses cut (`activeSecondsOf`); absent when it was not measured. */
+  activeSeconds?: number;
 };
 
 /** Snapshot of everything a device knew before it started syncing (written once by the migration). */
