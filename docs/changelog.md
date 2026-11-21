@@ -5,7 +5,7 @@ ships this log (open item D9, closed in 1.10.36): learners see only `whatsNew` i
 `apps/mobile/src/data/changelog.ts`, one sentence for each change a learner feels. Add an entry here with every
 version bump (`docs/release.md` §1).
 
-## 1.10.54 (2026-11-22)
+## 1.10.55 (2026-11-22)
 
 - סבב חוויית שימוש (דיווחים פתוחים וסריקה של האפליקציה בטלפון רגיל וקטן, בדסקטופ, בבהיר ובכהה):
   - בתרגילי בחירה ה-✓ וה-✕ יושבים בקצה הכרטיס ולא על הטקסט (באתר הם כיסו את האות הראשונה). אותו תיקון לתג בתרגיל ההתאמה, לפס ההתקדמות בשיעור, לאווטרים החופפים בסיפור ובחברים ולריווח בשורות החברים
