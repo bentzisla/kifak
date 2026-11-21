@@ -45,11 +45,10 @@ describe.each([
     expect(state.correctRun).toBe(1);
   });
 
-  it('a hinted correct answer grades hard, is no first-try success and holds the run; accuracy stays', () => {
+  it('a hinted correct answer grades nothing (decision D10), is no first-try success and holds the run; accuracy stays', () => {
     const { result, summary, state } = play(exercise, right, true);
     expect(result.verdict).toBe('correct');
-    expect(gradeOf(summary, id)).toBe('hard');
-    expect(passOf(summary, id)).toBe('hard'); // a hard that stays hard, whatever the card's state
+    expect(gradeOf(summary, id)).toBeUndefined(); // no evidence either way: the card is not touched
     expect(state.firstTry[0]).toBe('correct');
     expect(state.firstTryInfo[0]!.hinted).toBe(true);
     expect(state.correctRun).toBe(0);
@@ -88,20 +87,18 @@ describe('production hints cost the items they showed (ADR 0020 §5)', () => {
     return { ...r, summary: finishSession(advance(r.state), lesson) };
   }
 
-  it('the revealed item is hard, the item produced unaided keeps good', () => {
+  it('the revealed item grades nothing (decision D10), the item produced unaided keeps good', () => {
     const { summary, state } = run(['w.ahwe']);
-    expect(gradeOf(summary, 'w.ahwe')).toBe('hard');
+    expect(gradeOf(summary, 'w.ahwe')).toBeUndefined();
     expect(gradeOf(summary, 'w.bidd')).toBe('good');
     expect(state.firstTryInfo[0]!.hinted).toBe(true);
     expect(state.correctRun).toBe(0);
     expect(summary.hinted).toBe(true);
   });
 
-  it('revealing everything is copying: every item hard, none with recall', () => {
+  it('revealing everything is copying: no item is graded', () => {
     const { summary } = run(['w.ahwe', 'w.bidd']);
-    expect(gradeOf(summary, 'w.ahwe')).toBe('hard');
-    expect(gradeOf(summary, 'w.bidd')).toBe('hard');
-    expect(summary.itemGrades.every((g) => !g.recognitionOnly)).toBe(true);
+    expect(summary.itemGrades).toEqual([]);
   });
 
   it('a hint costs the +5 for 100%, and the production +1; accuracy stays 1', () => {

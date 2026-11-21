@@ -245,9 +245,9 @@ items:
   - ייתכן
   pos: particle
   audio: []
-  introducedIn: u23.l3
+  introducedIn: u02.l8
   tags:
-  - u23
+  - u02
   reviewStatus: draft
 - id: f.mumkin_X
   kind: frame

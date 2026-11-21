@@ -166,6 +166,7 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
       target: { kind: 'review', ...(refreshOf ? { sectionRefreshOf: refreshOf } : {}) },
       result,
       now,
+      dayOf: today,
       day,
       eventId: newId(),
       streak,

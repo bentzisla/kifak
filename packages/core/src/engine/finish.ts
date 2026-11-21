@@ -18,8 +18,9 @@ export interface ItemGrade {
   mistake?: Mistake;
   contrast?: ItemId;
   /**
-   * ADR 0019 §3: the `hard` comes only from recognition (no recall in the session). Whoever applies the grade turns it into
-   * `good` for a card FSRS is still learning (`settleRecognitionGrade`): `hard` would keep it in its learning steps for ever.
+   * ADR 0019 §3 as amended by decision D10: the `hard` comes only from recognition (no recall in the session). Whoever applies
+   * the grade turns it into `good` for a card that does not exist or was never reviewed (`settleRecognitionGrade`) and
+   * otherwise passes it to `review`, which moves the card only when it is due and never changes its difficulty.
    */
   recognitionOnly?: true;
 }
@@ -34,11 +35,14 @@ export interface SessionSummary {
   newItemsLearned: ItemId[];
   /**
    * One FSRS grade per item the lesson graded (a whole-text match, or an item inside a sentence) or introduced
-   * (`lesson.newItems`): wrong at least once -> again, else almost, weak or slow (latency) at least once -> hard,
+   * (`lesson.newItems`): wrong at least once -> again, else almost or slow (latency) at least once -> hard,
    * else easy (a fast first-try correct production answer) when flagged, else good.
    * A new item with no in-lesson evidence is good: its intro card was its first exposure.
-   * ADR 0019 §3: an item answered right only by recognition kinds (never by a recall kind) is hard, unless it is new in this
-   * lesson; a clean pass of a repetition kind (`speak`, `type_translit`) credits nothing (`EVIDENCE_OF_KIND`).
+   * ADR 0019 §3: an item answered right only by recognition kinds (never by a recall kind) is hard with `recognitionOnly`,
+   * unless it is new in this lesson; a clean pass of a repetition kind (`speak`, `type_translit`) credits nothing (`EVIDENCE_OF_KIND`).
+   * Decision D10 (audit SRS-01): an item whose only evidence is weak (in a missed sentence the diff did not blame it for), a
+   * hint (`hinted`) or a clean pass of a re-queued exercise gets no grade at all, so it is not in this list unless it is new
+   * in this lesson.
    * `mistake` (ADR 0018 §2) is on an `again` grade whose wrong first try could be classified; `contrast` (ADR 0018 §3)
    * on any other grade when a first-try correct choice held the item's confusion partner.
    */
@@ -194,24 +198,29 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
   // ADR 0019 §3: an item only recognised (never recalled) in the session is `hard`, except a new item of this lesson,
   // whose first exposure is its intro card (ADR 0008 §1).
   const newHere = new Set(lesson.newItems);
-  const itemGrades = Object.entries(state.itemOutcomes).map(([itemId, o]): ItemGrade => {
-    const grade: Grade = o.wrong
+  const itemGrades = Object.entries(state.itemOutcomes).flatMap(([itemId, o]): ItemGrade[] => {
+    // Decision D10: an innocent constituent of a missed sentence, an item a hint gave away or one only passed on a retry is
+    // no evidence either way (no grade); a new item of this lesson still gets its first card.
+    const grade: Grade | undefined = o.wrong
       ? 'again'
-      : o.almost || o.weak || o.slow
+      : o.almost || o.slow
         ? 'hard'
         : o.easy
           ? 'easy'
-          : o.recall || !o.recognized || newHere.has(itemId)
+          : o.recall || newHere.has(itemId)
             ? 'good'
-            : 'hard';
-    const recognitionOnly = grade === 'hard' && !o.almost && !o.weak && !o.slow;
-    return {
+            : o.recognized
+              ? 'hard'
+              : undefined;
+    if (grade === undefined) return [];
+    const recognitionOnly = grade === 'hard' && !o.almost && !o.slow;
+    return [{
       itemId,
       grade,
       ...(recognitionOnly ? { recognitionOnly: true as const } : {}),
       ...(grade === 'again' && o.mistake ? { mistake: o.mistake } : {}),
       ...(grade !== 'again' && o.contrast ? { contrast: o.contrast } : {}),
-    };
+    }];
   });
   const hasGrade = new Set(itemGrades.map((g) => g.itemId));
   for (const itemId of lesson.newItems) {

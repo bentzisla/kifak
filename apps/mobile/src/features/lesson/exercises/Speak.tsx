@@ -1,7 +1,8 @@
-import { otherGenderArabic, resolveGender } from '@app/core';
+import { otherGenderArabic, resolveGender, sayCandidates, spokenCandidates } from '@app/core';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { lexicon } from '@/data';
 import { voiceStore } from '@/data/voice';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
 import { AppText, Button, mk, mockBg2, space, useTheme } from '@/ui';
@@ -17,7 +18,7 @@ import { lexiconMeaning } from '../text';
 import type { ExerciseProps } from '../types';
 
 /** speak: read the target aloud (device speech check, record & compare fallback). */
-export function Speak({ exercise, gender, showTranslit, onAnswerChange, disabled, onCantSpeak }: ExerciseProps<'speak'>) {
+export function Speak({ exercise, gender, showTranslit, onAnswerChange, disabled, onCantSpeak, scrollToEnd }: ExerciseProps<'speak'>) {
   const target = resolveGender(exercise.target, gender);
   const meaning = lexiconMeaning(target.ar);
   useAutoPlayOnce(exercise.target);
@@ -36,9 +37,11 @@ export function Speak({ exercise, gender, showTranslit, onAnswerChange, disabled
       <SpeakFlow
         nativeAudio={exercise.target}
         expected={[target.ar]}
+        score={spokenCandidates([target.ar], lexicon)}
         rivals={otherGenderArabic([exercise.target], gender)}
         disabled={disabled}
         onCantSpeak={onCantSpeak}
+        onGrow={scrollToEnd}
         onSelfOk={(priorMisses) => onAnswerChange(selfOkAnswer(priorMisses))}
         onStt={(transcript, priorMisses) => onAnswerChange(sttAnswer(transcript, priorMisses))}
       />
@@ -52,7 +55,7 @@ export function Speak({ exercise, gender, showTranslit, onAnswerChange, disabled
  * תשובה", "לא יודע/ת") reveals the Arabic card; `RecallFlow` plays the model clip once and owns the rest of the flow.
  * A word of the Hebrew prompt opens its Arabic only as a hint that costs that item (ADR 0020 §5).
  */
-export function SayHeToAr({ exercise, gender, showTranslit, onAnswerChange, disabled, onCantSpeak }: ExerciseProps<'say_he_to_ar'>) {
+export function SayHeToAr({ exercise, gender, showTranslit, onAnswerChange, disabled, onCantSpeak, scrollToEnd }: ExerciseProps<'say_he_to_ar'>) {
   const [revealed, setRevealed] = useState(false);
   const target = resolveGender(exercise.target, gender);
   const expected = [target.ar, ...(exercise.alsoAccept ?? []).map((t) => resolveGender(t, gender).ar)];
@@ -68,11 +71,13 @@ export function SayHeToAr({ exercise, gender, showTranslit, onAnswerChange, disa
         }
         nativeAudio={exercise.target}
         expected={expected}
+        score={sayCandidates(expected, { lexicon, addressGender: gender })}
         rivals={otherGenderArabic([exercise.target, ...(exercise.alsoAccept ?? [])], gender)}
         disabled={disabled}
         revealed={revealed}
         onReveal={() => setRevealed(true)}
         onCantSpeak={onCantSpeak}
+        onGrow={scrollToEnd}
         onStt={(transcript) => onAnswerChange({ kind: 'stt', transcript })}
         onSelf={(ok) => onAnswerChange({ kind: 'self', ok })}
         onDontKnow={() => {
@@ -90,7 +95,7 @@ export function SayHeToAr({ exercise, gender, showTranslit, onAnswerChange, disa
  * ("הצגת תשובה"), so they have to produce it themselves. The native clip of the answer is hidden with it.
  * Showing it before the check is a hint (I10, ADR 0020 §3): the answer then grades `hard` and is no first-try success.
  */
-export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, disabled, onCantSpeak, voiceUnitId }: ExerciseProps<'speak_respond'>) {
+export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, disabled, onCantSpeak, voiceUnitId, scrollToEnd }: ExerciseProps<'speak_respond'>) {
   const { play, playing, enabled } = useArabicAudio();
   useAutoPlayOnce(exercise.questionAudio);
   const [revealed, setRevealed] = useState(false);
@@ -143,9 +148,11 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
         nativeAudio={expected}
         hideNative={!revealed}
         expected={exercise.expected.map((e) => resolveGender(e, gender).ar)}
+        score={spokenCandidates(exercise.expected.map((e) => resolveGender(e, gender).ar), lexicon)}
         rivals={otherGenderArabic(exercise.expected, gender)}
         disabled={disabled}
         onCantSpeak={onCantSpeak}
+        onGrow={scrollToEnd}
         onSelfOk={(priorMisses) => onAnswerChange(selfOkAnswer(priorMisses))}
         onStt={(transcript, priorMisses) => onAnswerChange(sttAnswer(transcript, priorMisses))}
         // The unit's final speak_respond: the device keeps the learner's recording (ADR 0016 §4).

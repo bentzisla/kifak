@@ -398,7 +398,8 @@ items:
   introducedIn: u20.l4
   tags:
   - u20
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.inshallah
   kind: chunk
   importance: 1

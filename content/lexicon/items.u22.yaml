@@ -350,7 +350,8 @@ items:
   introducedIn: u22.l3
   tags:
   - u22
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: f.zamaan_kaan_X
   kind: frame
   importance: 3
@@ -463,7 +464,8 @@ items:
   introducedIn: u22.l4
   tags:
   - u22
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.keef_kaan
   kind: chunk
   importance: 3

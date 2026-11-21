@@ -56,7 +56,8 @@ items:
   introducedIn: u31.l1
   tags:
   - u31
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.kullna_hon
   kind: chunk
   text:

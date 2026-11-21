@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { CHECKPOINT_MINUTES, LESSON_MINUTES, REVIEW_MINUTES, heroDetail, heroMinutes, heroSubtitle, heroTitle, ringState, waitingLine } from './continueHero';
+import { CHECKPOINT_MINUTES, LESSON_MINUTES, REVIEW_MINUTES, catchUpLine, heroDetail, heroMinutes, heroSubtitle, heroTitle, ringState, waitingLine } from './continueHero';
 
 describe('heroMinutes', () => {
   it('estimates 5 for a lesson, 3 for a refresh, 8 for a checkpoint', () => {
@@ -60,8 +60,16 @@ describe('waitingLine (ADR 0016 §3)', () => {
 
 describe('heroDetail', () => {
   it('joins the step, the unit and the minutes with dots', () => {
-    expect(heroDetail('lesson', { unitLabel: 'יחידה 3' })).toBe(`השיעור הבא · יחידה 3 · ${LESSON_MINUTES} דק׳`);
-    expect(heroDetail('refresh', { refreshCount: 12 })).toBe(`12 מילים לרענון · ${REVIEW_MINUTES} דק׳`);
-    expect(heroDetail('checkpoint', {})).toBe(`סוף היחידה · ${CHECKPOINT_MINUTES} דק׳`);
+    expect(heroDetail('lesson', { unitLabel: 'יחידה 3' })).toBe(`השיעור הבא · יחידה 3 · ${LESSON_MINUTES}\u00A0דק׳`);
+    expect(heroDetail('refresh', { refreshCount: 12 })).toBe(`12 מילים לרענון · ${REVIEW_MINUTES}\u00A0דק׳`);
+    expect(heroDetail('checkpoint', {})).toBe(`סוף היחידה · ${CHECKPOINT_MINUTES}\u00A0דק׳`);
+  });
+});
+
+describe('catchUpLine (ADR 0023 §3 as amended 2026-11-15)', () => {
+  it('says how many catch-up lessons are left and where the path goes on', () => {
+    expect(catchUpLine(10, 'יחידה 31')).toBe('נשארו 10 שיעורי השלמה, ואז ממשיכים ביחידה 31');
+    expect(catchUpLine(1, 'יחידה 31')).toBe('זה שיעור ההשלמה האחרון, ואז ממשיכים ביחידה 31');
+    expect(catchUpLine(2, undefined)).toBe('נשארו 2 שיעורי השלמה');
   });
 });

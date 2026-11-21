@@ -164,20 +164,20 @@ describe('item outcomes and the lesson summary', () => {
     ]);
   });
 
-  it('a wrong transcript: again for the whole item and the missed words, hard for the rest', () => {
+  it('a wrong transcript: again for the whole item and the missed words, no grade for the rest (D10)', () => {
     const { summary } = play(stt('شكرا'));
     expect(gradeOf(summary, 'c.shukran_katir')).toBe('again');
     expect(gradeOf(summary, 'w.katir')).toBe('again');
-    expect(gradeOf(summary, 'w.shukran')).toBe('hard');
+    expect(gradeOf(summary, 'w.shukran')).toBeUndefined();
   });
 
   it.each([
     ['self wrong', self(false)],
     ['dont_know', { kind: 'dont_know' } as SimpleAnswer],
-  ])('%s: again for the whole item, hard for its words', (_, answer) => {
+  ])('%s: again for the whole item, no grade for its words', (_, answer) => {
     const { summary } = play(answer);
     expect(gradeOf(summary, 'c.shukran_katir')).toBe('again');
-    expect(gradeOf(summary, 'w.katir')).toBe('hard');
+    expect(gradeOf(summary, 'w.katir')).toBeUndefined();
   });
 
   it('a wrong say line does not re-queue the dialogue (ADR 0021 §3, amended 2026-10-23); the lapse stays graded', () => {
@@ -200,11 +200,11 @@ describe('item outcomes and the lesson summary', () => {
     expect(wrong.state.queue).toEqual([{ slot: 0, attempt: 0 }]);
   });
 
-  it('a hint taken on the hintHe grades the items it showed hard (ADR 0020 §5)', () => {
+  it('a hint taken on the hintHe grades nothing for the items it showed (ADR 0020 §5, decision D10)', () => {
     const lesson = lessonOf([dialogue(sayLine())]);
     const s = advance(submit(createSession(lesson, open, {}), { kind: 'dialogue', lines: [stt('شكرا كتير')] }, ctx, undefined, { hintedItems: ['w.katir'] }).state);
     const summary = finishSession(s, lesson);
-    expect(gradeOf(summary, 'w.katir')).toBe('hard');
+    expect(gradeOf(summary, 'w.katir')).toBeUndefined();
     expect(gradeOf(summary, 'w.shukran')).toBe('good');
   });
 

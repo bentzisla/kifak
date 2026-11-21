@@ -4,7 +4,6 @@ titleHe: "לא שומעים טוב"
 newItems:
 - c.ma_bisma3ak
 - c.ma_btisma3ni
-- c.ihki_shway_shway
 - w.dawsha
 - w.3unwaan
 - c.bib3at
@@ -16,13 +15,12 @@ reviewItems:
 - c.bisma3
 - f.bahki_X
 - w.aah
+- c.ihki_shway_shway
 exercises:
 - kind: intro_card
   item: c.ma_bisma3ak
 - kind: intro_card
   item: c.ma_btisma3ni
-- kind: intro_card
-  item: c.ihki_shway_shway
 - kind: grammar_tip
 - kind: tip_card
   titleHe: ך בסוף הפועל פירושה "אותך"

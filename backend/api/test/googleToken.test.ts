@@ -1,6 +1,7 @@
 import { ApiError } from "@app/sync-protocol";
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
+import { azpAllowed, projectNumberOf } from "../src/auth/google";
 import { sha256Hex } from "../src/lib/crypto";
 import { CLIENT_ID, client, clock, googleToken, OTHER_CLIENT_ID, T0 } from "./helpers";
 
@@ -128,5 +129,31 @@ describe("azp", () => {
       expect(code(res), JSON.stringify(azp)).toBe(expected);
     }
     expect(await rows()).toHaveLength(before);
+  });
+});
+
+// 2026-11-14: Google Play signs the store build with its own key, which needs its own Android client. Any client of the
+// configured ids' Cloud project is accepted, so adding that client in the Console is enough (no Worker deploy).
+describe("azpAllowed", () => {
+  const WEB = "787077342280-pq9es8d66dh57e4bpr6vp076jv3h9qqk.apps.googleusercontent.com";
+  const PLAY = "787077342280-newplaykey0123456789abcdefghij.apps.googleusercontent.com";
+
+  it("reads the project number of a client id", () => {
+    expect(projectNumberOf(WEB)).toBe("787077342280");
+    expect(projectNumberOf("test-web.apps.googleusercontent.com")).toBeNull();
+    expect(projectNumberOf("787077342280-x.apps.googleusercontent.com.evil.com")).toBeNull();
+  });
+
+  it("accepts a listed id and any other client of a listed id's project", () => {
+    expect(azpAllowed(WEB, [WEB])).toBe(true);
+    expect(azpAllowed(PLAY, [WEB])).toBe(true);
+  });
+
+  it("refuses a client of another project, a malformed id, and anything when nothing listed has a project number", () => {
+    expect(azpAllowed("111111111111-abc.apps.googleusercontent.com", [WEB])).toBe(false);
+    expect(azpAllowed("787077342280-abc.apps.googleusercontent.com.evil", [WEB])).toBe(false);
+    expect(azpAllowed("787077342280", [WEB])).toBe(false);
+    expect(azpAllowed("", [WEB])).toBe(false);
+    expect(azpAllowed(PLAY, ["test-web.apps.googleusercontent.com"])).toBe(false);
   });
 });

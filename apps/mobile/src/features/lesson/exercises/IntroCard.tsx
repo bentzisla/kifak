@@ -42,6 +42,10 @@ export function IntroCard({ exercise, gender, showTranslit, lessonId }: Exercise
   const lessonExercises = lessonId ? getLesson(lessonId)?.exercises : undefined;
   const example = useMemo(() => (item && lessonExercises ? introExample(lessonExercises, item, gender) : undefined), [item, lessonExercises, gender]);
   const fade = useTranslitFade(item?.text ?? { ar: '', heTranslit: '' }, gender, showTranslit);
+  // A card the learner already saw (a review re-teaching a word they keep missing, a replayed lesson) is a reminder, not
+  // a new word (Ben's report on مرحبا in a review, 2026-11-08). So is one already practised without its card: a catch-up
+  // lesson introducing a word a later unit used (مسلسل in u12.l12 after u33, Ben's report 2026-11-10).
+  const seen = useAppStore((s) => s.introduced.has(exercise.item) || s.cards[exercise.item] !== undefined);
   if (!item) return <AppText>{`חסר פריט: ${exercise.item}`}</AppText>;
 
   const resolved = resolveGender(item.text, gender);
@@ -62,7 +66,7 @@ export function IntroCard({ exercise, gender, showTranslit, lessonId }: Exercise
         <View style={[styles.tag, { alignSelf: alignStart }]}>
           <View style={[styles.tagDot, { backgroundColor: c.mark }]} />
           <AppText variant="heCaption" color="textSecondary" style={styles.tagText}>
-            {grammarHe ? 'כלל חדש' : 'מילה חדשה'}
+            {seen ? 'תזכורת' : grammarHe ? 'כלל חדש' : 'מילה חדשה'}
           </AppText>
         </View>
         {examples ? null : grammarHe ? (

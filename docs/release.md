@@ -8,9 +8,14 @@ steps in this order. Commands run from the repo root unless a step says otherwis
 1. **Version.** Raise `expo.version` in `apps/mobile/app.json` by one patch (`1.9.86` → `1.9.87`). The Android
    versionCode is derived from it (`major*10000 + minor*100 + patch`, so the patch must stay below 100: after `x.y.99`
    comes `x.(y+1).0`). Two branches that bump at the same time collide: the second to merge takes the next number.
-2. **What's new.** Add an entry at the top of `changelog` in `apps/mobile/src/data/changelog.ts`: the version, the date,
-   and short learner-facing Hebrew lines (Arabic as `{ar:…}`, gendered Hebrew as `{m|f}`). One line per change a learner
-   can notice; nothing about code.
+2. **What's new.** Two places (open item D9, closed in 1.10.36):
+   - **Every version** gets an entry at the top of [changelog.md](changelog.md): the version, the date, and what
+     changed, in Hebrew. This is the developer log; the app does not ship it.
+   - **Only a change a learner feels** (a new unit, a new feature, a new lesson track) also gets an entry at the top
+     of `whatsNew` in `apps/mobile/src/data/changelog.ts`: one short learner-language Hebrew sentence per change (Arabic
+     as `{ar:…}`, gendered Hebrew as `{m|f}`), nothing about code, fixes or polish. A version with no such change gets
+     no entry, and no sheet opens after the update. The sheet gathers every entry since the version the learner last
+     saw; Settings lists the last five, collapsed.
 3. **Audio.** No new Azure clip, ever (ADR 0015 §5b). A new or changed line (text, `heTranslit`, `speaker`, voice) needs
    an ElevenLabs take Ben picked (`tools/tts-eleven/README.md`). Until then the line is silent and
    `node --test tools/tts-eleven` fails: the release waits for Ben's ear, or the line goes out of the release.

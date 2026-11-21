@@ -30,7 +30,8 @@ items:
   introducedIn: u01.l1
   tags:
   - u01
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.ahlen
   kind: chunk
   importance: 1
@@ -91,18 +92,11 @@ items:
   kind: chunk
   importance: 2
   text:
-    ar: أهلا فيك / فيكِ
-    arVocalized: أَهْلا فيكَ / فيكِ
-    heTranslit: אַהְלַן פִיכּ / פִיכִּי
-    byGender:
-      m:
-        ar: أهلا فيك
-        heTranslit: אַהְלַן פִיכּ
-      f:
-        ar: أهلا فيكِ
-        heTranslit: אַהְלַן פִיכִּי
+    ar: أهلا فيك / أهلا فيكِ
+    arVocalized: أَهْلا فيكَ / أَهْلا فيكِ
+    heTranslit: אַהְלַן פִיכּ / אַהְלַן פִיכִּי
   he:
-  - אהלן גם לך
+  - אהלן גם לך (לגבר) / אהלן גם לך (לאישה)
   pos: phrase
   audio:
   - voiceId: samira
@@ -214,17 +208,10 @@ items:
   kind: chunk
   importance: 1
   text:
-    ar: كيفك؟
+    ar: كيفَك؟ / كيفِك؟
     heTranslit: כִּיפַכּ / כִּיפִכּ
-    byGender:
-      m:
-        ar: كيفَك؟
-        heTranslit: כִּיפַכּ
-      f:
-        ar: كيفِك؟
-        heTranslit: כִּיפִכּ
   he:
-  - מה שלומך?
+  - מה שלומך? (לגבר) / מה שלומך? (לאישה)
   - מה נשמע?
   pos: phrase
   hearAlso:
@@ -247,7 +234,8 @@ items:
   introducedIn: u01.l2
   tags:
   - u01
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.mneeh
   kind: word
   importance: 1
@@ -701,23 +689,18 @@ items:
   introducedIn: u01.l5
   tags:
   - u01
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.allah_ysalmak
   kind: chunk
   importance: 1
   text:
-    ar: الله يسلمك
-    arVocalized: الله يِسْلَمَك / يِسْلَمِك
-    heTranslit: אַלְלַה יְסַלְמַכּ / יְסַלְמִכּ
-    byGender:
-      m:
-        ar: الله يسلمَك
-        heTranslit: אַלְלַה יְסַלְמַכּ
-      f:
-        ar: الله يسلمِك
-        heTranslit: אַלְלַה יְסַלְמִכּ
+    ar: الله يسلمَك / الله يسلمِك
+    arVocalized: الله يِسْلَمَك / الله يِسْلَمِك
+    heTranslit: אַלְלַה יְסַלְמַכּ / אַלְלַה יְסַלְמִכּ
   he:
-  - תשובה ל״יסלמו״ / פרידה
+  - תשובה ל״יסלמו״ (לגבר) / תשובה ל״יסלמו״ (לאישה)
+  - פרידה
   pos: phrase
   audio:
   - voiceId: samira
@@ -787,7 +770,8 @@ items:
   introducedIn: u01.l7
   tags:
   - u01
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): ADR 0023 catch-up (u01.l7). شو الوضع؟ between friends; is it as common as كيفك؟
 - id: c.shu_elwad3
   kind: chunk
@@ -802,29 +786,24 @@ items:
   introducedIn: u01.l7
   tags:
   - u01
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): ADR 0023 catch-up (u01.l7). كيف أمورك؟ (umurak / umurik): the everyday form?
 - id: c.keef_umoorak
   kind: chunk
   importance: 2
   text:
-    ar: كيف أمورك؟
+    ar: كيف أمورَك؟ / كيف أمورِك؟
     heTranslit: כִּיף אֻמוּרַכּ / כִּיף אֻמוּרִכּ
-    byGender:
-      m:
-        ar: كيف أمورَك؟
-        heTranslit: כִּיף אֻמוּרַכּ
-      f:
-        ar: كيف أمورِك؟
-        heTranslit: כִּיף אֻמוּרִכּ
   he:
-  - מה העניינים?
+  - מה העניינים? (לגבר) / מה העניינים? (לאישה)
   pos: phrase
   audio: []
   introducedIn: u01.l7
   tags:
   - u01
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.heek_heek
   kind: chunk
   importance: 2
@@ -836,6 +815,38 @@ items:
   pos: phrase
   audio: []
   introducedIn: u01.l7
+  tags:
+  - u01
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
+# ADR 0028 §6 (u01.l8): whole sentences taught as chunks in the first unit, so a new learner can tell an Arabic
+# speaker they are learning. The same sentences as u12.l7 and u12.l2 (their clips are reused); بتعلّم and بحكي are
+# explained there. TODO(native): natural as an opener without أنا?
+- id: c.bat3allam_3arabi
+  kind: chunk
+  importance: 1
+  text:
+    ar: بتعلّم عربيّ
+    heTranslit: בִּתְעַלַּם עַרַבִּי
+  he:
+  - אני {לומד|לומדת} ערבית
+  pos: phrase
+  audio: []
+  introducedIn: u01.l8
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.bahki_3arabi_shway
+  kind: chunk
+  importance: 1
+  text:
+    ar: بحكي عربيّ شوي
+    heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
+  he:
+  - אני {מדבר|מדברת} קצת ערבית
+  pos: phrase
+  audio: []
+  introducedIn: u01.l8
   tags:
   - u01
   reviewStatus: draft

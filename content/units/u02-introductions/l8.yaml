@@ -1,0 +1,192 @@
+# ADR 0028 §6, second lesson (Ben, 2026-11-16: u01.l8 alone "is not enough to talk to people"): a whole first
+# conversation with an Arabic speaker. The learner opens, asks to speak Arabic, and uses the two questions that turn
+# any speaker into a teacher. ممكن (u23), كيف بقولو ___ بالعربي؟ and شو يعني ___؟ (u08) are taught here as chunks and
+# stay review in their old lessons; بدّي أحكي عربيّ is new, built from taught parts (بدّي u03, أحكي u23).
+# TODO(native): بدّي أحكي عربيّ. ممكن؟ as a polite request to a stranger: natural? Would a speaker rather say
+# ممكن نحكي عربي؟ (native backlog N8).
+id: u02.l8
+type: intro
+titleHe: "אפשר לדבר איתך ערבית?"
+newItems:
+- c.biddi_ahki_3arabi
+- w.mumkin
+- c.keef_btool
+- c.shu_yaani
+reviewItems:
+- c.bat3allam_3arabi
+- c.bahki_3arabi_shway
+- c.ihki_shway_shway
+- c.kaman_marra
+- c.ma_fhimt
+- c.marhaba
+- c.ahlen
+- c.shu_ismak
+- w.ismi
+- c.tsharrafna
+- c.elsharaf_ilna
+- c.tamam
+exercises:
+- kind: intro_card
+  item: c.biddi_ahki_3arabi
+- kind: intro_card
+  item: w.mumkin
+- kind: tip_card
+  titleHe: "שיחה ראשונה, צעד אחר צעד"
+  bodyHe: "כבר יש לך כל מה שצריך לשיחה אמיתית. {b:1.} {פתח|פתחי} ב{ar:مرحبا} ו{ar:بتعلّم عربيّ}. {b:2.} {בקש|בקשי}: {ar:بدّي أحكي عربيّ. ممكن؟} (אני רוצה לדבר ערבית. אפשר?). {b:3.} {שאל|שאלי} את מה ש{אתה כבר יודע|את כבר יודעת}: {ar:شو اسمَك؟}, {ar:من وين إنتَ؟}. {b:4.} כשעוברים איתך לעברית, {חזור|חזרי} בחיוך על {ar:بدّي أحكي عربيّ}. איפה? בבית המרקחת, בשוק, במונית, בעבודה: בכל מקום שיש בו דוברי ערבית ודקה פנויה."
+  examples:
+  - ar: بدّي أحكي عربيّ. ممكن؟
+    heTranslit: בִּדִּי אַחְכִּי עַרַבִּי. מֻמְכִּן?
+- kind: listen_select
+  prompt: c.biddi_ahki_3arabi
+  options:
+  - אני {לומד|לומדת} ערבית
+  - אני רוצה לדבר ערבית
+  - אני {מדבר|מדברת} קצת ערבית
+  - '{דבר|דברי} לאט'
+  answer: 1
+- kind: say_he_to_ar
+  promptHe: אני רוצה לדבר ערבית. אפשר?
+  target:
+    ar: بدّي أحكي عربيّ. ممكن؟
+    heTranslit: בִּדִּי אַחְכִּי עַרַבִּי. מֻמְכִּן?
+- kind: intro_card
+  item: c.keef_btool
+- kind: intro_card
+  item: c.shu_yaani
+- kind: tip_card
+  titleHe: "שתי שאלות שהופכות כל אדם למורה"
+  bodyHe: "{ar:كيف بقولو ___ بالعربي؟} (איך אומרים ___ בערבית?): במקום הקו {אמור|אמרי} את המילה בעברית, או {הצבע|הצביעי} על הדבר. {ar:شو يعني ___؟} (מה זה אומר ___?): {חזור|חזרי} על המילה ששמעת ולא הבנת. עם שתי השאלות האלה כל שיחה היא גם שיעור, ומי שמולך ישמח ללמד."
+  examples:
+  - ar: شو يعني تمام؟
+    heTranslit: שוּ יַעְנִי תַמַאם?
+  - ar: أهلين. شو يعني؟
+    heTranslit: אַהְלֵין. שוּ יַעְנִי?
+- kind: listen_select
+  prompt: c.keef_btool
+  options:
+  - 'מה זה אומר ___?'
+  - 'איך אומרים ___ בערבית?'
+  - 'מה שמך?'
+  - 'אפשר?'
+  answer: 1
+- kind: what_would_you_say
+  situationHe: שמעת מילה ש{אתה לא מכיר|את לא מכירה}. מה {תשאל|תשאלי}?
+  options:
+  - ar: كيف بقولو ___ بالعربي؟
+    heTranslit: כִּיף בִּאוּלוּ ___ בִּלְעַרַבִּי?
+  - ar: شو يعني ___؟
+    heTranslit: שוּ יַעְנִי ___?
+  - ar: بتعلّم عربيّ
+    heTranslit: בִּתְעַלַּם עַרַבִּי
+  - ar: تشرّفنا
+    heTranslit: תְשַׁרַּפְנַא
+  answer: 1
+  explainHe: "{ar:شو يعني ___؟} שואלת על מילה ששמעת. {ar:كيف بقولو ___ بالعربي؟} שואלת על מילה שחסרה לך."
+- kind: tile_build
+  promptHe: מה זה אומר "תמאם"?
+  answer:
+    ar: شو يعني تمام؟
+    heTranslit: שוּ יַעְנִי תַמַאם?
+  distractors:
+  - ممكن
+  - كيف
+  - مرحبا
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بدّي أحكي عربيّ
+      heTranslit: בִּדִּי אַחְכִּי עַרַבִּי
+    he: אני רוצה לדבר ערבית
+  - ar:
+      ar: ممكن
+      heTranslit: מֻמְכִּן
+    he: אפשר
+  - ar:
+      ar: بتعلّم عربيّ
+      heTranslit: בִּתְעַלַּם עַרַבִּי
+    he: אני {לומד|לומדת} ערבית
+  - ar:
+      ar: ما فهمت
+      heTranslit: מַא פְהִמְת
+    he: לא הבנתי
+  - ar:
+      ar: كمان مرّة
+      heTranslit: כַּמַאן מַרַּה
+    he: עוד פעם
+- kind: say_he_to_ar
+  promptHe: לא הבנתי. מה זה אומר?
+  target:
+    ar: ما فهمت. شو يعني؟
+    heTranslit: מַא פְהִמְת. שוּ יַעְנִי?
+- kind: speak
+  target:
+    ar: بدّي أحكي عربيّ. ممكن؟
+    heTranslit: בִּדִּי אַחְכִּי עַרַבִּי. מֻמְכִּן?
+  promptHe: "עברו איתך לעברית. {אמור|אמרי} בקול ובחיוך: אני רוצה לדבר ערבית. אפשר?"
+- kind: say_he_to_ar
+  promptHe: שלום! אני {לומד|לומדת} ערבית.
+  target:
+    ar: مرحبا! بتعلّم عربيّ.
+    heTranslit: מַרְחַבַּא! בִּתְעַלַּם עַרַבִּי.
+- kind: dialogue
+  lines:
+  - speaker: user
+    text:
+      ar: مرحبا! بتعلّم عربيّ.
+      heTranslit: מַרְחַבַּא! בִּתְעַלַּם עַרַבִּי.
+    userTask: say
+    hintHe: 'שלום! אני {לומד|לומדת} ערבית.'
+  - speaker: samira
+    text:
+      ar: أهلين!
+      heTranslit: אַהְלֵין!
+  - speaker: user
+    text:
+      ar: أهلين. شو يعني؟
+      heTranslit: אַהְלֵין. שוּ יַעְנִי?
+    userTask: speak
+    hintHe: 'לא הבנת את המילה. {שאל|שאלי} מה זה אומר'
+  - speaker: samira
+    text:
+      ar: أهلين يعني مرحبا.
+      heTranslit: אַהְלֵין יַעְנִי מַרְחַבַּא.
+  - speaker: user
+    text:
+      ar: بدّي أحكي عربيّ. ممكن؟
+      heTranslit: בִּדִּי אַחְכִּי עַרַבִּי. מֻמְכִּן?
+    userTask: say
+    hintHe: 'אני רוצה לדבר ערבית. אפשר?'
+  - speaker: samira
+    text:
+      ar: تمام! شو اسمَك؟ / تمام! شو اسمِك؟
+      heTranslit: תַמַאם! שוּ אִסְמַכּ? / תַמַאם! שוּ אִסְמִכּ?
+      byGender:
+        m:
+          ar: تمام! شو اسمَك؟
+          heTranslit: תַמַאם! שוּ אִסְמַכּ?
+        f:
+          ar: تمام! شو اسمِك؟
+          heTranslit: תַמַאם! שוּ אִסְמִכּ?
+  - speaker: user
+    text:
+      ar: أنا اسمي دانيال / أنا اسمي دانيالا
+      heTranslit: אַנַא אִסְמִי דַּנְיַאל / אַנַא אִסְמִי דַּנְיַאלַה
+      byGender:
+        m:
+          ar: أنا اسمي دانيال
+          heTranslit: אַנַא אִסְמִי דַּנְיַאל
+        f:
+          ar: أنا اسمي دانيالا
+          heTranslit: אַנַא אִסְמִי דַּנְיַאלַה
+    userTask: speak
+    hintHe: '{אמור|אמרי} לה שקוראים לך {דניאל|דניאלה}'
+  - speaker: samira
+    text:
+      ar: تشرّفنا!
+      heTranslit: תְשַרַּפְנַא!
+  - speaker: user
+    text:
+      ar: الشرف إلنا!
+      heTranslit: אִשַּׁרַף אִלְנַא!
+    userTask: speak
+    hintHe: '{ענה|עני} לה בנימוס'

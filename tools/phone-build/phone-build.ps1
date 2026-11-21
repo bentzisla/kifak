@@ -6,7 +6,12 @@ one the current android/ folder was generated from; otherwise Gradle rebuilds in
 Usage (PowerShell, from anywhere):
   powershell -File tools\phone-build\phone-build.ps1 [-Ref origin/main] [-Worktree C:\dev\ArabicLearning-build]
                  [-ForcePrebuild] [-NoInstall] [-KeepDaemon] [-SkipChecks] [-NoPublish] [-Arch arm64-v8a]
-                 [-Bundle section1|full]
+                 [-Bundle section1|full] [-Store]
+
+-Store builds the Google Play release instead: an Android App Bundle (bundleRelease, every ABI; Play splits it) at
+android\app\build\outputs\bundle\release\app-release.aab, with KIFAK_STORE=1 so the app has no "new version" prompt
+(Play forbids updating outside Play; apps/mobile/app.config.js). It implies -NoInstall and -NoPublish: upload the .aab in
+the Play Console (docs/store/google-play.md). Same signing key as the phone builds.
 
 After Gradle, r8-check.mjs stops the build when R8 removed a class the app loads by name (Google sign-in).
 Before Gradle it runs the release gate on the commit it builds (CI is blocked, so nothing else does, audit OPS-01/AUD-07):
@@ -39,12 +44,14 @@ param(
   [switch]$KeepDaemon,
   [switch]$SkipChecks,
   [switch]$NoPublish,
-  [ValidateSet('', 'section1', 'full')][string]$Bundle = ''
+  [ValidateSet('', 'section1', 'full')][string]$Bundle = '',
+  [switch]$Store
 )
 $ErrorActionPreference = 'Continue'   # native tools write progress to stderr; Run and throw check every failure
-# Renamed 2026-10-25 (the app under the old package id stays installed as a separate app). Release builds are signed
+# Renamed 2026-10-25 and again 2026-11-11 (com.bentzisla.kifak -> app.kifak, before the first Play upload): the app under
+# an old package id stays installed as a separate app. Release builds are signed
 # with the Kifak release key when ~/.gradle/gradle.properties has KIFAK_UPLOAD_* (apps/mobile/AUTH-SETUP.md 1a).
-$package = 'com.bentzisla.kifak'
+$package = 'app.kifak'
 $bucket = 'kifak-releases'
 $apiOrigin = 'https://arabic-api.arabic-v1.workers.dev'
 $clock = [Diagnostics.Stopwatch]::StartNew()
@@ -61,6 +68,7 @@ function Run([string]$exe, [string[]]$argv) {
 }
 
 $env:JAVA_HOME = $JavaHome
+if ($Store) { $NoInstall = [switch]$true; $NoPublish = [switch]$true }
 if (-not $Bundle) { $Bundle = if ($Ref -eq 'origin/main') { 'section1' } else { 'full' } }
 # The global pnpm cannot switch to the repo's pinned version here. pnpm-workspace.yaml sets managePackageManagerVersions: false
 # (which also reaches nested pnpm calls); the variable covers building an older ref that predates that setting.
@@ -181,14 +189,20 @@ Step 'gradle' {
   }
   Push-Location $android
   try {
-    Run '.\gradlew.bat' @('assembleRelease', "-PreactNativeArchitectures=$Arch")
+    if ($Store) {
+      # Read by app.config.js while Gradle embeds the app config: extra.storeBuild turns the update prompt off.
+      $env:KIFAK_STORE = '1'
+      try { Run '.\gradlew.bat' @('bundleRelease') } finally { Remove-Item Env:KIFAK_STORE -ErrorAction SilentlyContinue }
+    } else {
+      Run '.\gradlew.bat' @('assembleRelease', "-PreactNativeArchitectures=$Arch")
+    }
     # A daemon started by this run holds this script's output pipe open (Windows handle inheritance): a caller that
     # reads the output, such as an agent, would wait for hours. Stopping it also frees ~3 GB of RAM; the build cache
     # in ~/.gradle keeps the next build fast.
     if (-not $KeepDaemon) { & '.\gradlew.bat' --stop | Out-Null }
   } finally { Pop-Location }
 }
-$apk = Join-Path $android 'app\build\outputs\apk\release\app-release.apk'
+$apk = if ($Store) { Join-Path $android 'app\build\outputs\bundle\release\app-release.aab' } else { Join-Path $android 'app\build\outputs\apk\release\app-release.apk' }
 
 # R8 cannot see classes loaded by name (Google sign-in's Credential Manager provider): no test runs the release APK, so
 # this is the one place that notices R8 removed one, before the APK reaches the phone or the update channel.

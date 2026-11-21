@@ -437,7 +437,8 @@ items:
   introducedIn: u05.l7
   tags:
   - u05
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): ADR 0023 catch-up (u05.l7). مركز المدينة for "the city centre" in speech, or البلد / وسط البلد?
 - id: w.markaz
   kind: word
@@ -452,4 +453,5 @@ items:
   introducedIn: u05.l7
   tags:
   - u05
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee

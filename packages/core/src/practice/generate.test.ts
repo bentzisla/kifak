@@ -47,6 +47,12 @@ const REFERENT = [
   'w.malyaan', 'w.waati', 'w.raa2e3', // catch-up adjectives (ADR 0023)
   // the Arabic ending is the listener's, while the Hebrew verb was the speaker's (CD-07, CC-2002)
   'c.boo3dak', 'c.ma_bisma3ak', 'c.ana_ma3ak', 'c.elbaqiyye_b7ayatak',
+  // formulas the learner says to someone: the ending follows the listener, so "A / B" with "(לגבר) / (לאישה)" (D12)
+  'c.ahlan_feek', 'c.keefak', 'c.allah_ysalmak', 'c.keef_umoorak', 'c.salamtak', 'c.ya3teek_el3afye', 'c.allah_y3afeek',
+  'c.3ala_albak', 'c.tislam_iidak', 'c.tikram', 'c.allah_yishfeek', 'c.allah_yin3im_3aleek', 'c.tisbah_3ala_kheer',
+  'c.w_inta_min_ahlo', 'c.keef_sahhtak', 'c.allah_ykhalleek', 'c.elbeit_beitak', 'c.nawwart', 'c.wala_yhimmak', 'c.sharraftna',
+  'c.w_inta_bkheer', 'c.allah_ybaarik_feek', 'c.3u2baal_3indak', 'c.7ayaatak_elbaaqye', 'c.brafo_3aleek', 'c.allah_y3eenak',
+  'c.allah_ma3ak', 'c.3ala_keefak',
   // u33: participles (the speaker, the listener or a third person)
   'w.qaa3ed', 'w.waaqef', 'w.naayem', 'w.saa7i', 'c.lissa_naayem', 'w.faahem', 'w.3aaref', 'c.faahem_3alayy', 'w.shaayef', 'w.saame3',
   'w.mistanni', 'w.taale3', 'w.raaje3', 'w.msaafer',
@@ -286,7 +292,7 @@ describe('items written as two forms "A / B" (open item N5)', () => {
   const items = wordsAndChunks.filter((i) => twoForms(i) && !CLASHING.has(i.id));
   const stt = (ex: Exercise, transcript: string) => checkAnswer(ex, { kind: 'stt', transcript }, { addressGender: 'm', lexicon }).verdict;
 
-  it('are the chunks of u08, u14, u16-u18, the m/f words of u30 and u33, and the catch-up items of u14-u26 (ADR 0023)', () => {
+  it('are the chunks of u08, u14, u16-u18, the m/f words of u30 and u33, the formulas said to a listener (D12), and the catch-up items of u14-u26 (ADR 0023)', () => {
     expect(wordsAndChunks.filter(twoForms).map((i) => i.id).sort()).toEqual(
       [
         'c.3aleeh', 'c.3ind_doktor', 'c.darast', 'c.fataht', 'c.fiha', 'c.haka', 'c.ilo', 'c.li3ibt', 'c.ma_booja3ni', 'c.meen_hada', 'c.nimt', 'c.sabht', 'c.shribt', 'c.shu_hada', 'c.smi3t', 'c.surt', 'c.bijannin', 'w.mumtaaz', 'w.miskeen', 'w.saahbi', 'w.majnoon',
@@ -340,6 +346,7 @@ describe('items written as two forms "A / B" (open item N5)', () => {
       'c.ma_booja3ni',
       'c.meen_hada',
       'c.shu_hada',
+      'c.w_inta_bkheer', // its acceptedVariants already held the feminine reply (D12)
     ]);
     const surt = gen('c.surt', { stability: 30 })!;
     expect(surt).toMatchObject({ promptHe: 'נהייתי', target: { ar: 'صرت', heTranslit: 'צִרְת' } });

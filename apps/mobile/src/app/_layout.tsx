@@ -15,7 +15,7 @@ import { e2ePlain } from '@/features/lesson/e2e';
 import { cancelReminder, scheduleDailyReminder } from '@/features/reminder/reminder';
 import { reminderSync, studiedToday } from '@/features/reminder/reminderLogic';
 import { ReportHost } from '@/features/reports/ReportHost';
-import { ThemeProvider, useAppFonts } from '@/ui';
+import { AppFrame, ThemeProvider, useAppFonts } from '@/ui';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -218,6 +218,7 @@ export default function RootLayout() {
   return (
     <ThemeProvider scheme={themePref === 'system' ? undefined : themePref}>
       <ReportHost>
+        <AppFrame>
         <Stack screenOptions={{ headerShown: false }}>
           {/* The one-time "save your progress" offer after the first lesson is a sheet over the screen below it (the mockup's `.ccard`). */}
           <Stack.Screen
@@ -227,6 +228,7 @@ export default function RootLayout() {
             }
           />
         </Stack>
+        </AppFrame>
       </ReportHost>
       {launching && <LaunchSplash onDone={launchDone} />}
     </ThemeProvider>

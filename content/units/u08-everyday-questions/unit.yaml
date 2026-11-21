@@ -41,18 +41,20 @@ newItems:
 - c.maa_meen
 - w.yaani
 - g.question_order
-- c.shu_yaani
-- c.ma_fhimt
-- c.keef_btool
 - w.kilme
 - w.jumle
-- c.kaman_marra
 - w.ayy
 - c.ishrahli
 - w.su2al
 - c.biddi_as2alak
 - w.jawab
 - w.7ada
+- c.bahawel_ahki_3arabi
+- c.ma3_ennas
+- c.3ashan_ahki_ahsan
+- c.biddi_akun_mirtah
+- c.biddi_a2dar_ahki_3arabi
+- c.illi_hawalayy
 grammarTip:
   titleHe: מילת השאלה פותחת
   bodyHe: |-
@@ -83,6 +85,7 @@ lessons:
 - l6
 - l7
 - l8
+- l9
 checkpoint:
   promptHe: 'פגשת את סמירה בבית קפה. {ברך|ברכי} אותה ו{שאל|שאלי} מה נשמע, {ספר|ספרי} מאיפה {אתה|את}, ו{שאל|שאלי} אותה שאלה אחת מכל מילת שאלה: מה, מי, איך, מתי, למה.'
   turns:
@@ -115,7 +118,8 @@ checkpoint:
           ar: منيحة، الحمد لله. أنا من حيفا. من وين إنتِ يا سميرة؟
           heTranslit: מְנִיחַה, אִלְחַמְדִלְלַה. אַנַא מִן חֵיפַא. מִן וֵין אִנְתִ יַא סַמִירַה?
     userTask: speak
-    hintHe: '{ענה|עני} ש{אתה|את} בסדר, ברוך השם, {אמור|אמרי} ש{אתה|את} מחיפה, ו{שאל|שאלי} אותה מאיפה היא'
+    hintHe: '{ספר|ספרי} לה במילים שלך מה שלומך ומאיפה {אתה|את}, ו{שאל|שאלי} אותה מאיפה היא'
+    open: true
   - speaker: samira
     text:
       ar: أنا من الناصرة. بدّي قهوة.

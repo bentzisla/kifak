@@ -1,0 +1,173 @@
+# ADR 0028 §6: phrases for talking to Arabic speakers, in the first unit. Every line here is a line a later unit
+# already had a clip for (u08, u12, u15), so no new take was needed; the two whole-sentence chunks are taught here
+# as chunks and their verbs (بتعلّم, بحكي) are still explained in u12.
+# TODO(native): بتعلّم عربيّ and بحكي عربيّ شوي as an opener to a stranger: natural, or is أنا needed first?
+id: u01.l8
+type: intro
+titleHe: "אני {לומד|לומדת} ערבית"
+newItems:
+- c.bat3allam_3arabi
+- c.bahki_3arabi_shway
+- c.ihki_shway_shway
+- c.kaman_marra
+- c.ma_fhimt
+reviewItems:
+- c.marhaba
+- c.sabah_elkheer
+- c.sabah_ennoor
+- c.ahlan_wa_sahlan
+- c.tamam
+- c.kullo_tamam
+- c.maa_issalame
+exercises:
+- kind: intro_card
+  item: c.bat3allam_3arabi
+- kind: intro_card
+  item: c.bahki_3arabi_shway
+- kind: tip_card
+  titleHe: "המשפטים שפותחים שיחה"
+  bodyHe: "הדרך המהירה ביותר ללמוד היא לדבר עם דוברי ערבית, כבר מהשבוע הראשון. אחרי {ar:مرحبا} {אמור|אמרי} {ar:بتعلّم عربيّ} (אני {לומד|לומדת} ערבית) ו{ar:بحكي عربيّ شوي} (אני {מדבר|מדברת} קצת ערבית). רוב האנשים ישמחו לעזור. אין לחץ: כבר עכשיו אפשר להגיד אותם בלב, ו{כשתרגיש|כשתרגישי} {מוכן|מוכנה}, גם לדובר או לדוברת ערבית."
+  examples:
+  - ar: بتعلّم عربيّ
+    heTranslit: בִּתְעַלַּם עַרַבִּי
+  - ar: بحكي عربيّ شوي
+    heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
+- kind: listen_select
+  prompt: c.bat3allam_3arabi
+  options:
+  - אני {מדבר|מדברת} קצת ערבית
+  - אני {לומד|לומדת} ערבית
+  - בוקר טוב
+  - מה שלומך?
+  answer: 1
+- kind: speak
+  target:
+    ar: بتعلّم عربيّ
+    heTranslit: בִּתְעַלַּם עַרַבִּי
+  promptHe: "{אמור|אמרי} בקול: אני {לומד|לומדת} ערבית"
+- kind: say_he_to_ar
+  promptHe: אני {מדבר|מדברת} קצת ערבית
+  target:
+    ar: بحكي عربيّ شوي
+    heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
+- kind: intro_card
+  item: c.ihki_shway_shway
+- kind: intro_card
+  item: c.kaman_marra
+- kind: intro_card
+  item: c.ma_fhimt
+- kind: tip_card
+  titleHe: "כשעונים לך מהר"
+  bodyHe: "ברגע ש{תפתח|תפתחי} בערבית, יענו לך בערבית, ומהר. שלושה משפטים מחזירים את השיחה לקצב שלך: {ar:احكي شوي شوي} ({דבר|דברי} לאט, אותה צורה לגבר ולאישה), {ar:كمان مرّة} (עוד פעם) ו{ar:ما فهمت} (לא הבנתי). לא צריך להתבייש בהם: כך לומדים."
+  examples:
+  - ar: احكي شوي شوي.
+    heTranslit: אִחְכִּי שְוַיּ שְוַיּ.
+  - ar: ما فهمت. كمان مرّة
+    heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بتعلّم عربيّ
+      heTranslit: בִּתְעַלַּם עַרַבִּי
+    he: אני {לומד|לומדת} ערבית
+  - ar:
+      ar: بحكي عربيّ شوي
+      heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
+    he: אני {מדבר|מדברת} קצת ערבית
+  - ar:
+      ar: احكي شوي شوي
+      heTranslit: אִחְכִּי שְוַיּ שְוַיּ
+    he: דבר לאט
+  - ar:
+      ar: كمان مرّة
+      heTranslit: כַּמַאן מַרַּה
+    he: עוד פעם
+  - ar:
+      ar: ما فهمت
+      heTranslit: מַא פְהִמְת
+    he: לא הבנתי
+- kind: tile_build
+  promptHe: אני {מדבר|מדברת} קצת ערבית
+  answer:
+    ar: بحكي عربيّ شوي
+    heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
+  distractors:
+  - تمام
+  - مرحبا
+  - كمان
+- kind: what_would_you_say
+  situationHe: מישהו עונה לך בערבית מהירה מדי. מה {תבקש|תבקשי}?
+  options:
+  - ar: بتعلّم عربيّ
+    heTranslit: בִּתְעַלַּם עַרַבִּי
+  - ar: احكي شوي شوي
+    heTranslit: אִחְכִּי שְוַיּ שְוַיּ
+  - ar: مع السلامة
+    arVocalized: مَعَ السَّلامَة
+    heTranslit: מַע אִסַּלַאמֶה
+  - ar: أهلا وسهلا
+    arVocalized: أَهْلا وَسَهْلا
+    heTranslit: אַהְלַן וּסַהְלַן
+  answer: 1
+  explainHe: "{ar:احكي شوي شوي} = {דבר|דברי} לאט."
+- kind: say_he_to_ar
+  promptHe: לא הבנתי. עוד פעם
+  target:
+    ar: ما فهمت. كمان مرّة
+    heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה
+- kind: type_ar
+  promptHe: "{כתוב|כתבי}: עוד פעם"
+  answers:
+  - كمان مرّة
+  - كمان مرة
+  answersTranslit:
+  - כַּמַאן מַרַּה
+  - כמאן מרה
+- kind: speak
+  target:
+    ar: احكي شوي شوي.
+    heTranslit: אִחְכִּי שְוַיּ שְוַיּ.
+  promptHe: "{אמור|אמרי} בקול: דבר לאט"
+- kind: say_he_to_ar
+  promptHe: אני {לומד|לומדת} ערבית
+  target:
+    ar: بتعلّم عربيّ
+    heTranslit: בִּתְעַלַּם עַרַבִּי
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: صباح الخير!
+      heTranslit: צַבַּאח אִלְח'ֵיר!
+  - speaker: user
+    text:
+      ar: صباح النور!
+      heTranslit: צַבַּאח אִנּוּר!
+    userTask: speak
+    hintHe: '{ענה|עני} לאבו סמיר: בוקר אור'
+  - speaker: user
+    text:
+      ar: بتعلّم عربيّ
+      heTranslit: בִּתְעַלַּם עַרַבִּי
+    userTask: say
+    hintHe: 'אני {לומד|לומדת} ערבית'
+  - speaker: abu_samir
+    text:
+      ar: أهلا وسهلا!
+      heTranslit: אַהְלַן וּסַהְלַן!
+  - speaker: user
+    text:
+      ar: بحكي عربيّ شوي
+      heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
+    userTask: say
+    hintHe: 'אני {מדבר|מדברת} קצת ערבית'
+  - speaker: abu_samir
+    text:
+      ar: تمام، كلّه تمام.
+      heTranslit: תַמַאם, כֻּלּוֹ תַמַאם.
+  - speaker: user
+    text:
+      ar: احكي شوي شوي.
+      heTranslit: אִחְכִּי שְוַיּ שְוַיּ.
+    userTask: speak
+    hintHe: '{בקש|בקשי} מאבו סמיר לדבר לאט'

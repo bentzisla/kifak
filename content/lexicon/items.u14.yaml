@@ -456,7 +456,8 @@ items:
   introducedIn: u14.l4
   tags:
   - u14
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: f.endi_ijtimaa3_X
   kind: frame
   importance: 2

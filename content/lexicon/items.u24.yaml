@@ -469,7 +469,8 @@ items:
   introducedIn: u24.l5
   tags:
   - u24
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.rje3t
   kind: chunk
   importance: 2
