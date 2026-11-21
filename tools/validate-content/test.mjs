@@ -75,7 +75,7 @@ check('duplicate ids across lexicon files are errors', hasErr(dupe, /Duplicate i
 const unknownFrame = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.frames = ['f.nope']; }));
 check('unknown frame is an error', hasErr(unknownFrame, /unknown frame: f\.nope/));
 const cvEarly = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.characterVoices = true; }));
-check('characterVoices before u25 is an error (ADR 0015 §1a)', hasErr(cvEarly, /characterVoices is only for units from u25/));
+check('characterVoices before u27 is accepted (ADR 0015 §1c)', !hasErr(cvEarly, /characterVoices/), JSON.stringify(cvEarly.json?.errors));
 const cvNotBool = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.characterVoices = 'yes'; }));
 check('characterVoices must be a boolean', hasErr(cvNotBool, /characterVoices must be true or false/));
 const cvMissing = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.id = 'u27'; }));

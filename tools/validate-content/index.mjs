@@ -488,14 +488,11 @@ function validateUnit(ctx, file, unit) {
       if (typeof l !== 'string' || [...l].length !== 1 || !isReadingLetter(l)) report.error(file, `newLetters[${i}]`, `not a letter the reading track teaches: ${JSON.stringify(l)}`);
     });
   }
-  // ADR 0015 §1a: per-character voices are ElevenLabs only (char:<id> keys), so only a unit from u25 on (§5a) may opt in,
-  // and every unit from u27 on (the first new units after Ben's request) must. Section 0 (u00, all ElevenLabs, a third voice
-  // for its minimal pairs) may too.
+  // ADR 0015 §1a: per-character voices (char:<id> keys, ElevenLabs only): every unit from u27 on must have them. An
+  // earlier unit may opt in (§1c, 2026-11-21), in the PR that brings the takes Ben picked for its character lines.
   const unitNo = Number(/^u(\d+)$/.exec(String(unit.id))?.[1]);
   if (unit.characterVoices !== undefined && typeof unit.characterVoices !== 'boolean') {
     report.error(file, 'characterVoices', 'Unit.characterVoices must be true or false');
-  } else if (unit.characterVoices && !(unitNo >= 25) && unit.section !== 0) {
-    report.error(file, 'characterVoices', 'characterVoices is only for units from u25 on (ADR 0015 §1a, §5a: their audio is ElevenLabs only)');
   } else if (!unit.characterVoices && unitNo >= 27) {
     report.error(file, 'characterVoices', 'a unit from u27 on sets characterVoices: true (ADR 0015 §1a: each character has its own voice)');
   }
