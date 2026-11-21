@@ -12,6 +12,7 @@ import { AccentProvider, Icon, accentForUnit, mk, useTheme } from '@/ui';
 
 import { useHeroZoom } from './HeroZoom';
 import { catchUpLine, heroDetail, heroSubtitle, heroTitle, waitingLine } from './continueHero';
+import type { ResumeOffer } from './ResumeCard';
 import { useUnitHost } from './useUnitHost';
 
 export function unitIdOf(action: ContinueAction): string | undefined {
@@ -84,13 +85,18 @@ export function useReviewFirst(): { kind: 'refresh'; count: number } | { kind: '
  * line that says what is waiting (`waitingLine`), and one full-width Continue button underneath. `testID="continue-path"` stays on the button the e2e presses.
  */
 /** The Continue hero, in the colour of the unit it continues (one accent per unit). */
-export function ContinuePath(props: { onContinue: () => void }) {
+export function ContinuePath(props: { onContinue: () => void; resume?: ResumeOffer }) {
   const unitId = unitIdOf(useContinueAction());
   return (
     <AccentProvider accent={accentForUnit(unitId)}>
       <ContinueHero {...props} />
     </AccentProvider>
   );
+}
+
+/** "עצרת אחרי 6 מתוך 14 תרגילים": how far into the lesson the learner got before it stopped. */
+function stoppedLine({ completedGraded, totalGraded }: { completedGraded: number; totalGraded: number }): string {
+  return totalGraded > 0 && completedGraded > 0 ? `עצרת אחרי ${completedGraded} מתוך ${totalGraded} תרגילים` : 'השיעור נעצר באמצע';
 }
 
 /** The phrase the hero promises ("אחרי השיעור תדע להגיד …"): the lesson's first new phrase of two words or more, else its first new item. */
@@ -104,7 +110,7 @@ function promiseItem(newItems: readonly string[] | undefined): string | undefine
  * takes, the name of the lesson, and what the learner will be able to say after it, with its audio. The unit's host
  * character looks in from the far side; the button says "יאללה, מתחילים". `continue-path` stays on the button.
  */
-function ContinueHero({ onContinue }: { onContinue: () => void }) {
+function ContinueHero({ onContinue, resume }: { onContinue: () => void; resume?: ResumeOffer }) {
   const { theme } = useTheme();
   const c = theme.colors;
   const gender = useAppStore((s) => s.prefs.addressGender);
@@ -115,6 +121,8 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
   const action = useContinueAction();
   const unitId = unitIdOf(action);
   const lesson = action.kind === 'lesson' || action.kind === 'catchUp' ? getLesson(action.lessonId) : undefined;
+  // The lesson this hero starts was left midway (I56): the hero picks it up where it stopped, with "להתחיל מחדש" under it.
+  const stopped = resume?.snapshot && lesson && resume.snapshot.lessonId === lesson.id ? resume.snapshot : undefined;
   const steps = useAppStore((s) => s.steps);
   const path = useAppStore((s) => s.path);
   const host = useUnitHost(unitId);
@@ -194,6 +202,11 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
             <Text style={[styles.trw, { color: white, opacity: 0.9 }]}>{[showTranslit ? say.heTranslit : undefined, meaning].filter(Boolean).join(' · ')}</Text>
           </View>
         ) : null}
+        {stopped ? (
+          <Text testID="continue-resume-line" style={[styles.say, { color: white }]}>
+            {stoppedLine(stopped.state)}
+          </Text>
+        ) : null}
         {/* What is waiting, in words (ADR 0016 §3): the due reviews, then the step Continue starts. */}
         {waiting ? (
           <Text testID="continue-waiting" style={[styles.say, muted]}>
@@ -206,11 +219,25 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
         testID="continue-path"
         accessibilityRole="button"
         accessibilityLabel={`המשך, ${title}${unitLabel !== undefined ? `, ${unitLabel}` : ''}, ${subtitle}`}
-        onPress={() => (action.kind === 'lesson' || action.kind === 'catchUp' ? zoom.start(onContinue) : onContinue())}
+        onPress={() => (stopped && resume ? zoom.start(resume.resume) : action.kind === 'lesson' || action.kind === 'catchUp' ? zoom.start(onContinue) : onContinue())}
         style={({ pressed }) => ({ height: mk(44), borderRadius: mk(22), backgroundColor: c.onPrimaryFill, alignItems: 'center', justifyContent: 'center', [endMargin]: art ? mk(84) : 0, transform: [{ scale: pressed ? 0.97 : 1 }] })}
       >
-        <Text style={[styles.go, { color: c.primaryFill }]}>{action.kind === 'lesson' || action.kind === 'catchUp' ? 'יאללה, מתחילים' : 'המשך'}</Text>
+        <Text style={[styles.go, { color: c.primaryFill }]}>
+          {stopped ? 'להמשיך' : action.kind === 'lesson' || action.kind === 'catchUp' ? 'יאללה, מתחילים' : 'המשך'}
+        </Text>
       </Pressable>
+      {stopped && resume ? (
+        <Pressable
+          testID="continue-restart"
+          accessibilityRole="button"
+          accessibilityLabel={`להתחיל את ${title} מחדש`}
+          onPress={resume.drop}
+          hitSlop={6}
+          style={({ pressed }) => ({ minHeight: 36, alignItems: 'center', justifyContent: 'center', [endMargin]: art ? mk(84) : 0, opacity: pressed ? 0.7 : 1 })}
+        >
+          <Text style={[styles.restart, { color: white }]}>להתחיל מחדש</Text>
+        </Pressable>
+      ) : null}
       {zoom.overlay}
     </View>
   );
@@ -224,4 +251,5 @@ const styles = StyleSheet.create({
   arLong: { fontSize: mk(22), lineHeight: mk(36), marginTop: mk(2) },
   trw: { fontFamily: 'Heebo_500Medium', fontSize: mk(12), lineHeight: mk(17), textAlign: 'auto', writingDirection: 'rtl' },
   go: { fontFamily: 'Heebo_900Black', fontSize: mk(15) },
+  restart: { fontFamily: 'Heebo_700Bold', fontSize: mk(13), textDecorationLine: 'underline' },
 });

@@ -21,7 +21,7 @@ import { canDoShort } from './canDo';
 import { coverWord } from './coverWord';
 import { LESSON_MINUTES } from './continueHero';
 import { unitPose, useUnitHost } from './useUnitHost';
-import { ResumeCard } from './ResumeCard';
+import { ResumeCard, useResumeOffer } from './ResumeCard';
 import { DeepCard } from '@/features/deep/DeepCard';
 import { ContinuePath, unitIdOf, unitLabelHe, useContinueAction, useReviewFirst } from './ContinuePath';
 import { WeekStrip } from './WeekRow';
@@ -709,6 +709,9 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
   const includeSection0 = useAppStore((s) => s.prefs.includeSection0);
   const continueNow = useContinueAction();
   const continueKind = continueNow.kind;
+  // A lesson left midway: the hero picks it up when it is the lesson the hero starts, else the resume card offers it (I56).
+  const resumeOffer = useResumeOffer();
+  const heroLessonId = continueNow.kind === 'lesson' || continueNow.kind === 'catchUp' ? continueNow.lessonId : undefined;
   const first = useReviewFirst();
   const finishedSection = finishedSectionId(steps, nextIndex);
   const scrollRef = useRef<ScrollView>(null);
@@ -953,8 +956,8 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
             </View>
             <AccountNotice />
             <NudgeCard onGo={onContinue} />
-            <ResumeCard />
-            <ContinuePath onContinue={onContinue} />
+            <ResumeCard offer={resumeOffer} heroLessonId={heroLessonId} />
+            <ContinuePath onContinue={onContinue} resume={resumeOffer} />
             <DeepCard />
 
             {continueKind === 'finished' && (

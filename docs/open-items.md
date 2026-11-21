@@ -44,7 +44,6 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | u30.l6 story (1.10.25, other) | ماشي in the story's clip sounds like a question. | Needs an ElevenLabs retake Ben picks (`tools/tts-eleven/README.md`). |
 | u30.l3 warm-up w5, w7 (1.10.24, stuck) and a review (1.10.1, stuck) | Silent audio for مقتنع, اتّفقنا (u28 items) and أحسن in a warm-up or review; the clips are in the manifest. Probably a unit pack whose audio is not on the phone. | Needs repro on the phone: does u28's own lesson play? |
 | u02.l7 say_he_to_ar #7 (1.10.25, other) | "أصلك was not taught before it was asked." The lesson's third card introduces من وين أصلَك؟, four exercises before. | Ask Ben whether that card was shown. |
-| u29.l3 say_he_to_ar #14 (1.10.7, display) | A woman's picture with a masculine Hebrew sentence ("סליחה, אני מצטער"). | Owner decision: should the prompt follow the pictured character's gender? |
 | u28.l3 translate_select (1.9.92, other) | Tapping an Arabic option should play it at once. | Proposal; owner decision. |
 | u13.l6 story and its questions (1.10.44, ×2), a review match_pairs (1.10.40) | Robotic, MSA-sounding clips: the story's last line (استنّى، في إشارة قدّام الدوّار) and other lines, and إنجليزيّ. They are Azure clips. | ElevenLabs takes Ben picks (`tools/tts-eleven/README.md`); A3. |
 | u12.l12 intro_card (1.10.27, display) | مسلسل sounds like "baul". | ElevenLabs retake Ben picks. |
