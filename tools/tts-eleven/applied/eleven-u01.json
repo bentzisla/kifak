@@ -247,18 +247,18 @@
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t1",
   "ar": "مسا الخير",
-  "sent": "مسا الخير"
+  "sent": "مَسَاءْ الخير"
  },
  {
   "key": "15723215afafd768",
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t1",
   "ar": "مسا النور",
-  "sent": "مسا النور"
+  "sent": "مَسَاءْ النور"
  },
  {
   "key": "e9ec428eee0a2e4d",
@@ -553,18 +553,18 @@
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t1",
   "ar": "مسا الخير!",
-  "sent": "مسا الخير!"
+  "sent": "مَسَاءْ الخير!"
  },
  {
   "key": "20e263d987cad10b",
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t1",
   "ar": "مسا النور!",
-  "sent": "مسا النور!"
+  "sent": "مَسَاءْ النور!"
  },
  {
   "key": "9774bc94a111cff6",

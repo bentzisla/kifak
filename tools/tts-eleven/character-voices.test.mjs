@@ -11,10 +11,10 @@ import { buildLines } from './lines.mjs';
 const skip = !existsSync(coursePath) && 'run pnpm build-content first';
 const load = () => JSON.parse(readFileSync(coursePath, 'utf8'));
 
-test('u27 and later opt in, u01-u26 do not (Section 0 may: its minimal pairs have a third voice)', { skip }, () => {
+test('u27 and later opt in (an earlier unit may too, ADR 0015 §1c)', { skip }, () => {
   const course = load();
-  const on = course.units.filter((u) => u.characterVoices && u.section !== 0).map((u) => u.id);
-  assert.deepEqual(on, ['u27', 'u28', 'u29', 'u30', 'u31', 'u32', 'u33'].filter((id) => course.units.some((u) => u.id === id)));
+  const off = course.units.filter((u) => !u.characterVoices && Number(/^u(\d+)$/.exec(u.id)?.[1]) >= 27).map((u) => u.id);
+  assert.deepEqual(off, []);
 });
 
 test('the flag changes no key of a unit without it (the same keys as with every flag removed)', { skip }, () => {

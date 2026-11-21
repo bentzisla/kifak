@@ -60,7 +60,7 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 **Audio** (ADR 0015, docs/02 §1 "Audio"):
 - **No new Azure clip, ever** (§5b): every new or changed clip key (a line's text, `heTranslit`, `speaker` or voice) gets an ElevenLabs take Ben picked (`tools/tts-eleven/README.md`). The remaining Azure clips are frozen in `tools/tts-azure/azure-legacy.json`, which may only shrink. Until Ben picks a take the line is silent and the audio gate fails. ADR 0031 lets part of a unit's new clips ship unheard (a random half of the low-risk ones, Gemini-sorted), but only once its tooling exists (open item I54); until then every clip is heard.
 - **No device-voice fallback**: a missing clip is silent (the phone's Arabic voice reads script as MSA).
-- From u27 each character has its own voice (`characterVoices: true`, `char:<id>` keys, `tools/tts-eleven/voices.json`).
+- From u27 each character has its own voice (`characterVoices: true`, `char:<id>` keys, `tools/tts-eleven/voices.json`); an earlier unit opts in with its picked takes (ADR 0015 §1c).
 - One shared `expo-audio` player (a player per clip leaks native AudioTracks).
 
 **Code:**
