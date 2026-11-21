@@ -1,0 +1,195 @@
+# ADR 0028 §6, third lesson (Ben, 2026-11-16: u02.l8 "is not enough"; he expects sentences like "I am trying to speak
+# with Arabic speakers to improve my Arabic, to feel comfortable with Arabic" and "I want to be able to speak Arabic
+# with the Arabic speakers around me"). The learner says why they are learning. Six whole chunks, each said as a block;
+# the words inside them (مع, اللي, أحسن, ناس, بقدر, عشان) are taught on their own much later.
+# Ben 2026-11-19: too heavy for unit 2, moved to the end of u08 (Section 1's last unit), after ليش and لأنّو (u08.l2).
+# Samira's ليش عربي؟ is built from taught words (ليش u08, عربيّ u01).
+# TODO(native): ليش عربي؟ as a friendly "why Arabic?": natural? (native backlog N8)
+# TODO(native): every sentence here is composed by a model, none comes from the teacher (native backlog N8).
+id: u08.l9
+type: intro
+titleHe: "למה דווקא ערבית?"
+newItems:
+- c.bahawel_ahki_3arabi
+- c.ma3_ennas
+- c.3ashan_ahki_ahsan
+- c.biddi_akun_mirtah
+- c.biddi_a2dar_ahki_3arabi
+- c.illi_hawalayy
+reviewItems:
+- w.leesh
+- c.biddi_ahki_3arabi
+- c.bat3allam_3arabi
+- c.bahki_3arabi_shway
+- w.mumkin
+- c.marhaba
+- c.ahlen
+- c.tamam
+- c.shu_ismak
+- w.ismi
+exercises:
+- kind: intro_card
+  item: c.bahawel_ahki_3arabi
+- kind: intro_card
+  item: c.ma3_ennas
+- kind: tip_card
+  titleHe: "לספר למה, במשפט אחד"
+  bodyHe: "מי ששומע אותך מנסה ערבית ישאל {ar:ليش عربيّ؟} (למה ערבית?). התשובה בנויה מחלקים שנאמרים כמו מילה אחת, ואפשר לחבר אותם: {ar:بحاول أحكي عربيّ} (אני מנסה לדבר ערבית) + {ar:مع الناس} (עם האנשים) + {ar:عشان أحكي أحسن} (כדי לדבר טוב יותר). אין צורך להבין עכשיו כל מילה בנפרד: {למד|למדי} כל חלק כגוש אחד, והמילים עצמן יחזרו בהמשך הקורס."
+  examples:
+  - ar: بحاول أحكي عربيّ مع الناس
+    heTranslit: בַּחַאוֵל אַחְכִּי עַרַבִּי מַע אִנַּאס
+- kind: listen_select
+  prompt: c.bahawel_ahki_3arabi
+  options:
+  - אני רוצה לדבר ערבית
+  - אני {לומד|לומדת} ערבית
+  - אני מנסה לדבר ערבית
+  - אני {מדבר|מדברת} קצת ערבית
+  answer: 2
+- kind: say_he_to_ar
+  promptHe: אני מנסה לדבר ערבית עם האנשים.
+  target:
+    ar: بحاول أحكي عربيّ مع الناس
+    heTranslit: בַּחַאוֵל אַחְכִּי עַרַבִּי מַע אִנַּאס
+- kind: intro_card
+  item: c.3ashan_ahki_ahsan
+- kind: tile_build
+  promptHe: אני מנסה לדבר ערבית כדי לדבר טוב יותר.
+  answer:
+    ar: بحاول أحكي عربيّ عشان أحكي أحسن
+    heTranslit: בַּחַאוֵל אַחְכִּי עַרַבִּי עַשַּׁאן אַחְכִּי אַחְסַן
+  distractors:
+  - ممكن
+  - مرحبا
+  - بتعلّم
+- kind: intro_card
+  item: c.biddi_akun_mirtah
+- kind: intro_card
+  item: c.biddi_a2dar_ahki_3arabi
+- kind: intro_card
+  item: c.illi_hawalayy
+- kind: listen_select
+  prompt: c.biddi_a2dar_ahki_3arabi
+  options:
+  - אני רוצה שאוכל לדבר ערבית
+  - אני מנסה לדבר ערבית
+  - אני רוצה להרגיש בנוח בערבית
+  - כדי לדבר טוב יותר
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: '{אמור|אמרי} על עצמך: אני רוצה להרגיש בנוח בערבית.'
+  target:
+    ar: بدّي أكون مرتاح بالعربي / بدّي أكون مرتاحة بالعربي
+    heTranslit: בִּדִּי אַכּוּן מִרְתַאח בִּלְעַרַבִּי / בִּדִּי אַכּוּן מִרְתַאחַה בִּלְעַרַבִּי
+    byGender:
+      m:
+        ar: بدّي أكون مرتاح بالعربي
+        heTranslit: בִּדִּי אַכּוּן מִרְתַאח בִּלְעַרַבִּי
+      f:
+        ar: بدّي أكون مرتاحة بالعربي
+        heTranslit: בִּדִּי אַכּוּן מִרְתַאחַה בִּלְעַרַבִּי
+- kind: tile_build
+  promptHe: אני רוצה שאוכל לדבר ערבית עם האנשים שסביבי.
+  answer:
+    ar: بدّي أقدر أحكي عربيّ مع الناس اللي حواليّ
+    heTranslit: בִּדִּי אַאְדַר אַחְכִּי עַרַבִּי מַע אִנַּאס אִלִּי חַוַאלַיּ
+  distractors:
+  - عشان
+  - بحاول
+  - أحسن
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بحاول أحكي عربيّ
+      heTranslit: בַּחַאוֵל אַחְכִּי עַרַבִּי
+    he: אני מנסה לדבר ערבית
+  - ar:
+      ar: مع الناس
+      heTranslit: מַע אִנַּאס
+    he: עם האנשים
+  - ar:
+      ar: عشان أحكي أحسن
+      heTranslit: עַשַּׁאן אַחְכִּי אַחְסַן
+    he: כדי לדבר טוב יותר
+  - ar:
+      ar: اللي حواليّ
+      heTranslit: אִלִּי חַוַאלַיּ
+    he: שסביבי
+  - ar:
+      ar: بدّي أحكي عربيّ
+      heTranslit: בִּדִּי אַחְכִּי עַרַבִּי
+    he: אני רוצה לדבר ערבית
+- kind: speak
+  target:
+    ar: بحاول أحكي عربيّ مع الناس عشان أحكي أحسن
+    heTranslit: בַּחַאוֵל אַחְכִּי עַרַבִּי מַע אִנַּאס עַשַּׁאן אַחְכִּי אַחְסַן
+  promptHe: "שאלו אותך למה {אתה מדבר|את מדברת} ערבית. {אמור|אמרי} בקול: אני מנסה לדבר ערבית עם האנשים כדי לדבר טוב יותר."
+- kind: dialogue
+  lines:
+  - speaker: user
+    text:
+      ar: مرحبا! بتعلّم عربيّ.
+      heTranslit: מַרְחַבַּא! בִּתְעַלַּם עַרַבִּי.
+    userTask: say
+    hintHe: 'שלום! אני {לומד|לומדת} ערבית.'
+  - speaker: samira
+    text:
+      ar: أهلين! ليش عربيّ؟
+      heTranslit: אַהְלֵין! לֵיש עַרַבִּי?
+  - speaker: user
+    text:
+      ar: بحاول أحكي عربيّ مع الناس عشان أحكي أحسن
+      heTranslit: בַּחַאוֵל אַחְכִּי עַרַבִּי מַע אִנַּאס עַשַּׁאן אַחְכִּי אַחְסַן
+    userTask: speak
+    hintHe: 'היא שואלת למה ערבית. {ספר|ספרי} לה: אני מנסה לדבר ערבית עם האנשים כדי לדבר טוב יותר'
+  - speaker: samira
+    text:
+      ar: تمام!
+      heTranslit: תַמַאם!
+  - speaker: user
+    text:
+      ar: بدّي أكون مرتاح بالعربي / بدّي أكون مرتاحة بالعربي
+      heTranslit: בִּדִּי אַכּוּן מִרְתַאח בִּלְעַרַבִּי / בִּדִּי אַכּוּן מִרְתַאחַה בִּלְעַרַבִּי
+      byGender:
+        m:
+          ar: بدّي أكون مرتاح بالعربي
+          heTranslit: בִּדִּי אַכּוּן מִרְתַאח בִּלְעַרַבִּי
+        f:
+          ar: بدّي أكون مرتاحة بالعربي
+          heTranslit: בִּדִּי אַכּוּן מִרְתַאחַה בִּלְעַרַבִּי
+    userTask: say
+    hintHe: '{אמור|אמרי} על עצמך: אני רוצה להרגיש בנוח בערבית'
+  - speaker: samira
+    text:
+      ar: أهلين!
+      heTranslit: אַהְלֵין!
+  - speaker: user
+    text:
+      ar: بدّي أقدر أحكي عربيّ مع الناس اللي حواليّ
+      heTranslit: בִּדִּי אַאְדַר אַחְכִּי עַרַבִּי מַע אִנַּאס אִלִּי חַוַאלַיּ
+    userTask: speak
+    hintHe: '{אמור|אמרי} לה: אני רוצה שאוכל לדבר ערבית עם האנשים שסביבי'
+  - speaker: samira
+    text:
+      ar: تمام! شو اسمَك؟ / تمام! شو اسمِك؟
+      heTranslit: תַמַאם! שוּ אִסְמַכּ? / תַמַאם! שוּ אִסְמִכּ?
+      byGender:
+        m:
+          ar: تمام! شو اسمَك؟
+          heTranslit: תַמַאם! שוּ אִסְמַכּ?
+        f:
+          ar: تمام! شو اسمِك؟
+          heTranslit: תַמַאם! שוּ אִסְמִכּ?
+  - speaker: user
+    text:
+      ar: أنا اسمي دانيال / أنا اسمي دانيالا
+      heTranslit: אַנַא אִסְמִי דַּנְיַאל / אַנַא אִסְמִי דַּנְיַאלַה
+      byGender:
+        m:
+          ar: أنا اسمي دانيال
+          heTranslit: אַנַא אִסְמִי דַּנְיַאל
+        f:
+          ar: أنا اسمي دانيالا
+          heTranslit: אַנַא אִסְמִי דַּנְיַאלַה
+    userTask: speak
+    hintHe: '{אמור|אמרי} לה שקוראים לך {דניאל|דניאלה}'
