@@ -1,0 +1,200 @@
+[
+ {
+  "key": "4144bbeda6c3b5c1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فاضي",
+  "sent": "فاضي"
+ },
+ {
+  "key": "c122bcc82ccd0cf7",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فاضية",
+  "sent": "فاضيِهْ"
+ },
+ {
+  "key": "1f95e0f74c25d04a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عن",
+  "sent": "عن"
+ },
+ {
+  "key": "beafe7c5c95803c0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عن شو بتحكي؟",
+  "sent": "عن شو بتحكي؟"
+ },
+ {
+  "key": "35b43236b96c34d2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المفتاح على الطاولة.",
+  "sent": "إلْمِفْتاحْ على إطّاوْلِهْ."
+ },
+ {
+  "key": "76eb14696b61e31c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t5",
+  "ar": "في مكان فاضي؟",
+  "sent": "فِي مَكان فاضي؟"
+ },
+ {
+  "key": "c843c05a14d5f043",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t8",
+  "ar": "في مكان قريب؟",
+  "sent": "فِي مَكان أَرِيب؟"
+ },
+ {
+  "key": "7470f85b22569b7f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t6",
+  "ar": "إنتَ فاضي هلّق؟",
+  "sent": "إنْتَهْ فاضي هلّأ؟"
+ },
+ {
+  "key": "912481500acbd087",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t5",
+  "ar": "إنتِ فاضية هلّق؟",
+  "sent": "إنتِ فاضْيِهْ هلّأ؟"
+ },
+ {
+  "key": "1b78b3ab61879ac8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المفتاح على الطاولة",
+  "sent": "إلْمِفْتاحْ على إطّاوْلِهْ"
+ },
+ {
+  "key": "69bb04aff5fa623b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بحكي عن الشغل",
+  "sent": "بحكي عن الشغل"
+ },
+ {
+  "key": "07f05f5f37c7caf1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ألو؟",
+  "sent": "ألو؟"
+ },
+ {
+  "key": "49ca568682e8dbc6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ألو، كريم؟ إنتَ فاضي هلّق؟",
+  "sent": "ألو، كريم؟ إنْتِهْ فاضي هلّأ؟"
+ },
+ {
+  "key": "1ce6106d3a3c4eb8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، مش فاضي. عندي اجتماع.",
+  "sent": "لأ، مش فاضي. عندي اجتماع."
+ },
+ {
+  "key": "f34129b401d7d7c1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الاجتماع عن شو؟",
+  "sent": "الاجتماع عن شو؟"
+ },
+ {
+  "key": "af3374233c6f6d7d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عن البرنامج. بحكيك بعدين.",
+  "sent": "عن البرنامج. بحكيك بعدين."
+ },
+ {
+  "key": "9fff3a830d442bdc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عن البرنامج. بحكيكِ بعدين.",
+  "sent": "عن البرنامج. بحكيكِ بعدين."
+ },
+ {
+  "key": "bec284151f2207fb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. ابعتلي على الواتساب.",
+  "sent": "تمام. ابعتلي على الواتساب."
+ },
+ {
+  "key": "1ed8215baf0ff93c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة بتحكي عن جودي.",
+  "sent": "سميرة بتحكي عن جودي."
+ },
+ {
+  "key": "a5f502b0d0bd2bd0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الخطّ مشغول. كريم مش فاضي.",
+  "sent": "الخطّ مشغول. كريم مش فاضي."
+ },
+ {
+  "key": "a4b76507950d88c7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مش فاضي هلّق.",
+  "sent": "أنا مش فاضي هلّأ."
+ },
+ {
+  "key": "390471c04d9ef3fd",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "أنا مش فاضية هلّق.",
+  "sent": "أنا مش فَاضْيِه هلّأ."
+ }
+]

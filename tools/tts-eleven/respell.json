@@ -347,7 +347,7 @@
   "ar": "إنتَ",
   "heTranslit": "אִנְתֶה",
   "send": "إنْتِهْ",
-  "note": "you (m), said inte (Ben 2026-10-23). Plain إنتَ is read inta, إنتِ inti; the final ِهْ is the -e of the imala rule. Ben accepted it in 27 of 28 u01-u25 lines; in Salma's من وين إنتَ؟ it was heard as inti and إنتِه (no sukun) was picked."
+  "note": "you (m), said inte (Ben 2026-10-23). Plain إنتَ is read inta, إنتِ inti; the final ِهْ is the -e of the imala rule. Ben accepted it in 27 of 28 u01-u25 lines; in Salma's من وين إنتَ؟ it was heard as inti and إنتِه (no sukun) was picked. A gap after it in questions (u14, u15 catch-up, 2026-11-19/21): Ben picked v3 إنْتَه جاهِز؟ (9d9047cbbe2d1290 t23) and v3 إنْتَهْ فاضي هلّأ؟ (7470f85b22569b7f t6); the fatha keeps it from inti."
  },
  {
   "ar": "عقبال",
@@ -883,7 +883,7 @@
   "ar": "قريب",
   "heTranslit": "אַרִיבּ",
   "send": "أَرِيب",
-  "note": "near; marked (u05, Ben 2026-11-05). Ben approved the retake. In المطار قريب. (u13 catch-up, 2026-11-10) أَرِيب was still marked; Ben picked v3 ئَرِيب (d17cab12ba70ef6f t5) over v4 أَرِيبْ and أريبْ."
+  "note": "near; marked (u05, Ben 2026-11-05). Ben approved the retake. In المطار قريب. (u13 catch-up, 2026-11-10) أَرِيب was still marked; Ben picked v3 ئَرِيب (d17cab12ba70ef6f t5) over v4 أَرِيبْ and أريبْ. In the question في مكان قريب؟ (u15 catch-up, 2026-11-21) Ben picked v3 فِي مَكان أَرِيب؟ (c843c05a14d5f043 t8); on v3 Gemini heard مكان with an MSA ending (makaanan) in most takes, and إرِيبْ as ireeb."
  },
  {
   "ar": "هناك",
@@ -1434,5 +1434,11 @@
   "heTranslit": "אִלְע'ֻרְפֶה",
   "send": "إلْغُرْفِهْ",
   "note": "the room. Ben marked رتّبي الغرفة! and picked v3 رَتّْبي إلْغُرْفِهْ! (594ee30750d0f266 t4; Ben, u14 catch-up, 2026-11-15/19)."
+ },
+ {
+  "ar": "فاضية",
+  "heTranslit": "פַאצְ'יֶה",
+  "send": "فَاضْيِه",
+  "note": "free (f), faaḍye with the long first syllable stressed. The --imala form فاضيِهْ was heard with the weight on ض (Ben, u15 catch-up, 2026-11-21). He picked v4 فَاضْيِه in أنا مش فاضية هلّق. (390471c04d9ef3fd t3) and v3 فاضْيِهْ in the question إنتِ فاضية هلّق؟ (912481500acbd087 t5); فااضْيِه and فاضْيِة lost, and Gemini heard faddiyye in a v3 فاضْيِة take."
  }
 ]
