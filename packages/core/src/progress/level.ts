@@ -17,6 +17,7 @@ export type LevelPosition = number;
 /**
  * Minutes one path lesson takes, for the time estimate: the daily goal counts 2 XP a minute (`XP_PER_GOAL_MINUTE`) and a
  * lesson pays 10 XP (`LESSON_XP`), so 5 minutes. ADR 0027 §4: time comes from the lessons left, not from guided hours.
+ * This is the default; a learner with enough measured lessons gets their own average (`measuredLessonMinutes`, ADR 0029 §1).
  */
 export const LESSON_MINUTES = LESSON_XP / XP_PER_GOAL_MINUTE;
 
@@ -85,9 +86,18 @@ export type StudyPace = {
  * `recentXpByDay` is one entry per lookback day (zeros for idle days). Converts XP → minutes with
  * `XP_PER_GOAL_MINUTE`. Needs ≥ `PACE_MIN_ACTIVE_DAYS` active days; otherwise falls back to the daily goal.
  */
+function lessonMinutesOf(measured: number | undefined): number {
+  return measured !== undefined && Number.isFinite(measured) && measured > 0 ? measured : LESSON_MINUTES;
+}
+
 export function studyPace(input: {
   recentXpByDay: readonly number[];
   dailyGoalMinutes: number;
+  /**
+   * The learner's measured minutes per lesson (`measuredLessonMinutes`). XP counts lessons, not minutes, so a pace
+   * from history is the lessons played per day times this length; the daily goal is already in real minutes.
+   */
+  lessonMinutes?: number;
 }): StudyPace {
   const goal = Math.max(1, input.dailyGoalMinutes);
   const days = input.recentXpByDay;
@@ -97,7 +107,7 @@ export function studyPace(input: {
     return { minutesPerDay: goal, fromHistory: false, activeDays };
   }
   const totalXp = days.reduce((a, b) => a + b, 0);
-  const minutes = totalXp / days.length / XP_PER_GOAL_MINUTE;
+  const minutes = (totalXp / days.length / XP_PER_GOAL_MINUTE) * (lessonMinutesOf(input.lessonMinutes) / LESSON_MINUTES);
   return {
     minutesPerDay: Math.max(1, Math.min(120, minutes)),
     fromHistory: true,
@@ -146,7 +156,7 @@ export type LevelEstimate = {
   paceSource: 'history' | 'goal';
   /** Active days in the pace lookback (0 when unknown / goal fallback with no history). */
   paceActiveDays: number;
-  /** Months (30 days) of lessons at the pace, `LESSON_MINUTES` each, to the next level and to B2. */
+  /** Months (30 days) of lessons at the pace, each as long as the learner's measured lesson (default `LESSON_MINUTES`), to the next level and to B2. */
   monthsToTarget: number;
   monthsToNext: number;
 };
@@ -163,6 +173,8 @@ export function levelEstimate(input: {
   /** Defaults to `'history'` when `paceMinutesPerDay` is set, otherwise `'goal'`. */
   paceSource?: 'history' | 'goal';
   paceActiveDays?: number;
+  /** The learner's measured minutes per lesson (ADR 0029 §1); default `LESSON_MINUTES`. */
+  lessonMinutes?: number;
 }): LevelEstimate {
   const completedLessons = Math.max(0, input.completedLessons);
   const plannedLessons = input.sections.reduce(
@@ -178,7 +190,8 @@ export function levelEstimate(input: {
   const lessonsToNext = nextLevel ? Math.max(0, lessonsToReach(input.sections, idx + 1) - completedLessons) : 0;
   const paceMinutesPerDay = Math.max(1, input.paceMinutesPerDay ?? input.dailyGoalMinutes);
   const paceSource = input.paceSource ?? (input.paceMinutesPerDay != null ? 'history' : 'goal');
-  const months = (lessons: number) => (lessons * LESSON_MINUTES) / paceMinutesPerDay / 30;
+  const lessonMinutes = lessonMinutesOf(input.lessonMinutes);
+  const months = (lessons: number) => (lessons * lessonMinutes) / paceMinutesPerDay / 30;
   return {
     position,
     level,

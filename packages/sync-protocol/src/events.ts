@@ -52,6 +52,8 @@ export const SessionEvent = z.object({
   accuracy: z.number().min(0).max(1),
   reviews: z.array(ReviewEntry).max(MAX_REVIEWS_PER_SESSION),
   newItems: z.array(ItemId).max(100).optional(),
+  /** ADR 0029 §1: active seconds of the session, pauses cut. Optional and new: an older Worker strips it. */
+  activeSeconds: z.int().min(0).max(4 * 60 * 60).optional(),
 });
 export type SessionEvent = z.infer<typeof SessionEvent>;
 

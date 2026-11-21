@@ -3,6 +3,7 @@ import {
   catchUpLessons,
   catchUpLevelCap,
   levelEstimate,
+  measuredLessonMinutes,
   provenLevel,
   studyPace,
   type LevelEstimate,
@@ -39,9 +40,12 @@ export function useLevel(paceOverrideMinutes?: number): LearnerLevel {
     [steps, path, open],
   );
   const sections = useMemo(plannedSections, []);
+  const lessonSeconds = useAppStore((s) => s.lessonSeconds);
+  // ADR 0029 §1: the learner's own minutes per lesson once enough lessons were measured; until then the default 5.
+  const lessonMinutes = useMemo(() => measuredLessonMinutes(lessonSeconds), [lessonSeconds]);
   const pace = useMemo(
-    () => studyPace({ recentXpByDay: recentXpDays, dailyGoalMinutes: minutes }),
-    [recentXpDays, minutes],
+    () => studyPace({ recentXpByDay: recentXpDays, dailyGoalMinutes: minutes, ...(lessonMinutes !== undefined ? { lessonMinutes } : {}) }),
+    [recentXpDays, minutes, lessonMinutes],
   );
   const proven = useMemo(() => provenLevel(levelVocab, provenItems), [provenItems]);
   return useMemo(() => {
@@ -54,10 +58,11 @@ export function useLevel(paceOverrideMinutes?: number): LearnerLevel {
         paceMinutesPerDay: paceOverrideMinutes ?? pace.minutesPerDay,
         paceSource: pace.fromHistory ? 'history' : 'goal',
         paceActiveDays: pace.activeDays,
+        ...(lessonMinutes !== undefined ? { lessonMinutes } : {}),
       }),
       completedLessons,
       openCatchUp: teaching.length,
       proven,
     };
-  }, [sections, completedLessons, teaching, minutes, pace, paceOverrideMinutes, proven]);
+  }, [sections, completedLessons, teaching, minutes, pace, paceOverrideMinutes, proven, lessonMinutes]);
 }

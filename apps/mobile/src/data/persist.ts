@@ -13,6 +13,7 @@ import {
   derivePath,
   deriveCompletedSteps,
   deriveSectionRefreshes,
+  LESSON_TIMES_KEPT,
   lessonXpV2,
   lessonRunOf,
   newCard,
@@ -162,6 +163,32 @@ async function appendLessonRun(r: ProgressRepo, run: LessonRun): Promise<LessonR
   return next;
 }
 
+/** `kv` key of the learner's last measured lesson times in seconds, oldest first (ADR 0029 §1). Device-local, per store. */
+export const LESSON_SECONDS_KEY = 'lesson_seconds';
+
+/** The stored lesson times; a missing, corrupt or hand-edited value never throws, bad entries are dropped. */
+export function parseLessonSeconds(raw: string | null): number[] {
+  if (raw === null) return [];
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(parsed)) return [];
+  return parsed.filter((x): x is number => typeof x === 'number' && Number.isFinite(x) && x >= 0).slice(-LESSON_TIMES_KEPT);
+}
+
+export async function loadLessonSeconds(r: ProgressRepo): Promise<number[]> {
+  return parseLessonSeconds(await r.getKv(LESSON_SECONDS_KEY));
+}
+
+async function appendLessonSeconds(r: ProgressRepo, seconds: number): Promise<number[]> {
+  const next = [...(await loadLessonSeconds(r)), seconds].slice(-LESSON_TIMES_KEPT);
+  await r.setKv(LESSON_SECONDS_KEY, JSON.stringify(next));
+  return next;
+}
+
 /**
  * What a finished session was: a path lesson, a unit checkpoint, or a review (not on the path). A review that is the
  * section refresh (ADR 0009 §3) names the step that ends its section in `sectionRefreshOf`: the event then carries it
@@ -233,6 +260,12 @@ export type SessionWrite = {
    * a deep-lesson chapter that was not passed (ADR 0026 §4). Default true.
    */
   completes?: boolean;
+  /**
+   * ADR 0029 §1: the session's active time in seconds, pauses cut (`activeSecondsOf`). Written into the event; the
+   * first play of a path lesson also appends it to the stored lesson times the level estimate averages (a replay is
+   * faster and would pull the average down). Leave out when the session was not measured from its start.
+   */
+  activeSeconds?: number;
 };
 
 export type SessionWritten = {
@@ -255,6 +288,8 @@ export type SessionWritten = {
   latencyHistory?: LatencySample[];
   /** Lessons only: the last lesson plays (this one included, oldest first) that the test-out offer reads. */
   lessonRuns?: LessonRun[];
+  /** Only when this session added a lesson time: the stored times after appending it (ADR 0029 §1). */
+  lessonSeconds?: number[];
 };
 
 /**
@@ -289,6 +324,7 @@ export async function writeSession(r: ProgressRepo, w: SessionWrite): Promise<Se
     const frontier = derivePath(completed, w.steps).nextIndex;
     const index = step === undefined ? -1 : w.steps.findIndex((s) => stepIdOf(s) === stepId);
     const completedStep = index >= 0 && index <= frontier && (checkpoint ? checkpoint.passed : true) && w.completes !== false;
+    const firstPlay = completedStep && stepId !== undefined && !completed.has(stepId);
 
     // Decided before this session's own event exists, so it can never match itself (nor a refresh anchored to the step).
     const replayOfRecentPerfect =
@@ -339,8 +375,11 @@ export async function writeSession(r: ProgressRepo, w: SessionWrite): Promise<Se
       accuracy: result.accuracy,
       applied,
       newItems: result.newItemsLearned,
+      activeSeconds: w.activeSeconds,
     });
     await r.appendEvent(event);
+    const lessonSeconds =
+      target.kind === 'lesson' && firstPlay && event.activeSeconds !== undefined ? await appendLessonSeconds(r, event.activeSeconds) : undefined;
 
     if (completedStep && stepId !== undefined) {
       await r.upsertCompletedStep(stepId, event.createdAt, event.accuracy);
@@ -359,6 +398,7 @@ export async function writeSession(r: ProgressRepo, w: SessionWrite): Promise<Se
       ...(challenge ? { challenge } : {}),
       ...(latencyHistory ? { latencyHistory } : {}),
       ...(lessonRuns ? { lessonRuns } : {}),
+      ...(lessonSeconds ? { lessonSeconds } : {}),
     };
   });
 }

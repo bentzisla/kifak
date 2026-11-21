@@ -13,8 +13,11 @@ import {
   heG,
   introducedByLesson,
   introducedIdsAt,
+  activeSecondsOf,
   skipListeningFromHere,
   skipSpeakingFromHere,
+  startActiveClock,
+  tickActiveClock,
   createSession,
   current,
   finishSession,
@@ -253,6 +256,14 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep, resume }: Props)
   useEffect(() => {
     shownAt.current = Date.now();
   }, [showing]);
+
+  // ADR 0029 §1: the lesson's active time. Ticked on every step the learner takes (a new slot, a step inside an
+  // exercise, a draft answer, the feedback sheet); a gap over a minute counts as a minute. A lesson resumed from a
+  // snapshot was not timed from its start, so it is not measured at all.
+  const activeClock = useRef(resume ? undefined : startActiveClock(Date.now()));
+  useEffect(() => {
+    if (activeClock.current) activeClock.current = tickActiveClock(activeClock.current, Date.now());
+  }, [showing, intra, answer, session.phase]);
 
   const introducedIds = useMemo(
     () =>
@@ -512,8 +523,14 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep, resume }: Props)
       }
       // A failed save is said on Lesson Complete, with a retry (PLY-10).
       const now = new Date();
+      // The e2e harness answers in milliseconds: its times would only pollute the stored average.
+      const clock = activeClock.current && !e2ePlain ? tickActiveClock(activeClock.current, now.getTime()) : undefined;
+      const activeSeconds = clock ? activeSecondsOf(clock) : undefined;
       await recordAndHandOff(
-        () => useAppStore.getState().recordLessonResult({ lessonId: lesson.id, stepIndex, result: summary, now }),
+        () =>
+          useAppStore
+            .getState()
+            .recordLessonResult({ lessonId: lesson.id, stepIndex, result: summary, now, ...(activeSeconds !== undefined ? { activeSeconds } : {}) }),
         (outcome) => ({ lessonId: lesson.id, summary, stepIndex, outcome }),
         'lesson',
       );
