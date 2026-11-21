@@ -22,6 +22,7 @@ import { downloadArabicModel, getSpeechStatus, resolveEngine, type SpeechStatus 
 import { lightHaptic } from '@/features/lesson/haptics';
 import { showToast, ToastHost } from '@/features/friends/toast';
 import { copy as reportCopy } from '@/features/reports/copy';
+import { GoalPaceNote } from '@/features/learn/GoalPaceNote';
 import { openSettingsScreenReport } from '@/features/reports/store';
 import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
 
@@ -269,6 +270,7 @@ export function SettingsScreen() {
                 onChange={(v) => void updatePrefs({ dailyGoalMinutes: v as DailyGoalMinutes })}
                 options={GOALS.map((n) => ({ value: n, label: String(n), testID: `settings-goal-${n}` }))}
               />
+              <GoalPaceNote testID="settings-goal-pace" minutes={prefs.dailyGoalMinutes} />
               <AppText testID="settings-goal-today" variant="heSmall" color="textSecondary">
                 {`היעד מתעדכן לפי הקצב שלך בימים האחרונים. היום: ${goalXp} XP`}
               </AppText>
