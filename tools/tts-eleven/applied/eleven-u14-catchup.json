@@ -1,0 +1,1091 @@
+[
+ {
+  "key": "d6c978fe69326534",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t11",
+  "ar": "أوضة نوم",
+  "sent": "أوضِت نوم"
+ },
+ {
+  "key": "e0cddecb0cd80120",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ثلّاجة",
+  "sent": "تَلّاجِهْ"
+ },
+ {
+  "key": "bdc6989c03199923",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تلفزيون",
+  "sent": "تلفزيون"
+ },
+ {
+  "key": "e872f61ab5ffd6fa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ضو",
+  "sent": "ضو"
+ },
+ {
+  "key": "8c9e5306456b7d41",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طفّي",
+  "sent": "طفّي"
+ },
+ {
+  "key": "be7f30fa37237d3e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تحت",
+  "sent": "تحت"
+ },
+ {
+  "key": "a2b4007c8d343738",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أوضة النوم",
+  "sent": "أوضة النوم"
+ },
+ {
+  "key": "c12d3d4a2a4a2997",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الحليب في الثلّاجة.",
+  "sent": "الحليب في إتّلّاجِهْ."
+ },
+ {
+  "key": "648b896e6f7db618",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طفّي الضو",
+  "sent": "طفّي الضو"
+ },
+ {
+  "key": "70b725368f95700c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "المفتاح تحت الطاولة",
+  "sent": "اِلْمِفْتاح تحت الطّاوْلِه"
+ },
+ {
+  "key": "1ca45db5faed89c6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t14",
+  "ar": "المفتاح تحت الطاولة.",
+  "sent": "اِلْمِفْتاح تحت إطّاوْلِهْ."
+ },
+ {
+  "key": "e4b6b222a2bba753",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التلفزيون في الصالون.",
+  "sent": "التلفزيون في الصالون."
+ },
+ {
+  "key": "b81efaf865cf2c69",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الدفتر على الأرض.",
+  "sent": "الدفتر على الأرض."
+ },
+ {
+  "key": "d51cbeaa5064e24b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مسا الخير! وين جودي؟",
+  "sent": "مَسَاءْ الخير! وين جودي؟"
+ },
+ {
+  "key": "f017931c66dbdb6c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مسا النور! جودي في أوضة النوم.",
+  "sent": "مَسَاءْ النور! جودي في أوضة النوم."
+ },
+ {
+  "key": "49496e534eb75291",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "والتلفزيون في الصالون... طفّي التلفزيون، لو سمحت.",
+  "sent": "والتلفزيون في الصالون... طفّي التلفزيون، لو سمحت."
+ },
+ {
+  "key": "740b5fc3e91689c3",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "والتلفزيون في الصالون... طفّي التلفزيون، لو سمحتِ.",
+  "sent": "والتلفزيون في الصالون... طفّي التلفزيون، لو سمحتِ."
+ },
+ {
+  "key": "fce34e0e31854c62",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "تمام. والضو كمان؟",
+  "sent": "تمام. والضّو كمان؟"
+ },
+ {
+  "key": "0e12f79bf81b12db",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، طفّي الضو كمان. يسلمو!",
+  "sent": "آه، طفّي الضو كمان. يسلمو!"
+ },
+ {
+  "key": "0e88bb2004dfc1dd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طفّي الضو، لو سمحت.",
+  "sent": "طفّي الضو، لو سمحت."
+ },
+ {
+  "key": "1b9b76e8f638bcea",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طفّي الضو، لو سمحتِ.",
+  "sent": "طفّي الضو، لو سمحتِ."
+ },
+ {
+  "key": "28daeba07105b8bb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "المفتاح تحت التخت.",
+  "sent": "إلْمِفْتاحْ تحت التَّخْتْ."
+ },
+ {
+  "key": "6b532f89c031772c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "كتاب",
+  "sent": "كْتابْ"
+ },
+ {
+  "key": "c5500bd817977e8d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ورقة",
+  "sent": "ورأة"
+ },
+ {
+  "key": "813da548adc2f25b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قلم",
+  "sent": "ألم"
+ },
+ {
+  "key": "12d2af3bcc1b62ba",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "غرض",
+  "sent": "غرض"
+ },
+ {
+  "key": "f42c03e1d4e06845",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حطّ",
+  "sent": "حطّ"
+ },
+ {
+  "key": "6e638f760ff505f6",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حطّي",
+  "sent": "حطّي"
+ },
+ {
+  "key": "2cce499d5b703a4c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لقيت",
+  "sent": "لأيت"
+ },
+ {
+  "key": "25cf1ddebb85017d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي ورقة وقلم.",
+  "sent": "بدّي ورأة وألم."
+ },
+ {
+  "key": "0991e2777ed52974",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الكتاب على الطاولة",
+  "sent": "الكتاب على الطّاوْلِه"
+ },
+ {
+  "key": "411a87236fa349c8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الكتاب تحت الطاولة",
+  "sent": "الكتاب تحت الطّاوْلِه"
+ },
+ {
+  "key": "4202cda2fce747af",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "القلم على الطاولة",
+  "sent": "الألم على الطّاوْلِه"
+ },
+ {
+  "key": "b3d088d03d103c26",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t15",
+  "ar": "الورقة في الخزانة",
+  "sent": "، اِلْوَرَءَة في الخَزانِهْ"
+ },
+ {
+  "key": "f86c8e9578a59860",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لقيت المفتاح!",
+  "sent": "لَأَيْتْ إلْمِفْتاحْ!"
+ },
+ {
+  "key": "f1b1624dda11544a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما لقيت القلم.",
+  "sent": "ما لأيت الألم."
+ },
+ {
+  "key": "3ece8f0bc0f2ffb8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حطّ الكتاب على الطاولة.",
+  "sent": "حطّ الكتاب على الطّاوْلِه."
+ },
+ {
+  "key": "a4dd78a7b192c9d3",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حطّي الكتاب على الطاولة.",
+  "sent": "حطّي الكتاب على الطّاوْلِه."
+ },
+ {
+  "key": "a623ca64e6876f88",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي قلم.",
+  "sent": "عندي ألم."
+ },
+ {
+  "key": "b8127b08d76c43c9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح الخير! عندك قلم؟",
+  "sent": "صباح الخير! عِنْدَكْ ألم؟"
+ },
+ {
+  "key": "f5c82ab60c17dc5f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح الخير! عندِك قلم؟",
+  "sent": "صباح الخير! عندِكْ ألم؟"
+ },
+ {
+  "key": "46213735ad1a3d93",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، معي قلم. تفضّل.",
+  "sent": "آه، معي ألم. تفضّل."
+ },
+ {
+  "key": "87280ea130fccd69",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t5",
+  "ar": "يسلمو. وفي ورقة؟",
+  "sent": "يسلمو. وفي وَرَءَة؟"
+ },
+ {
+  "key": "c191a7c195d0eee5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الورقة على الطاولة، جنب الكتاب.",
+  "sent": "الورأة على الطّاوْلِه، جنب الكتاب."
+ },
+ {
+  "key": "2a6312bb856cb234",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "لقيت الورقة! وهاد الغرض إلك؟",
+  "sent": "لَأَيْتْ إلْوَرَأَة! وهاد الغرض إلك؟"
+ },
+ {
+  "key": "b94f0b623972a442",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t5",
+  "ar": "لقيت الورقة! وهاد الغرض إلكِ؟",
+  "sent": "لَئِيتْ اِلْوَرَءَة! وهاد الغرض إلِك؟"
+ },
+ {
+  "key": "f0931377bbfc46cf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، مش إلي.",
+  "sent": "لأ، مش إلي."
+ },
+ {
+  "key": "7e640f2f381a4add",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "حطّ المفتاح في الخزانة.",
+  "sent": "حُطْ المِفْتاحْ في الخَزانِهْ."
+ },
+ {
+  "key": "85b2aec18b4ff72e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "حطّي المفتاح في الخزانة.",
+  "sent": "حُطّي إلْمِفْتاحْ في إلْخَزَانِهْ."
+ },
+ {
+  "key": "e0df22036ecd30ec",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي كتاب وقلم.",
+  "sent": "بدّي كتاب وألم."
+ },
+ {
+  "key": "73308dc2578c4b39",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نضيف",
+  "sent": "نضيف"
+ },
+ {
+  "key": "43cbfeeb176565ef",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وسخ",
+  "sent": "وسخ"
+ },
+ {
+  "key": "63030d4be2f9663e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صابون",
+  "sent": "صابون"
+ },
+ {
+  "key": "986b403d1b8406b7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اغسل",
+  "sent": "اغسل"
+ },
+ {
+  "key": "97e21a589c16c730",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اغسلي",
+  "sent": "اغسلي"
+ },
+ {
+  "key": "198a4b91457ffd0f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بنضّف",
+  "sent": "بنضّف"
+ },
+ {
+  "key": "38b68c5b00e4b6f7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المطبخ وسخ",
+  "sent": "المطبخ وسخ"
+ },
+ {
+  "key": "23335afc72486cbd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الطاولة نضيفة",
+  "sent": "الطّاوْلِه نضيفِهْ"
+ },
+ {
+  "key": "42e757a284a2b2bb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المطبخ وسخ.",
+  "sent": "المطبخ وسخ."
+ },
+ {
+  "key": "626f95c869495dd6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اغسل الطاولة بالمي والصابون.",
+  "sent": "اغسل الطّاوْلِه بالمي والصابون."
+ },
+ {
+  "key": "6ba6c253ad047d29",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اغسلي الطاولة بالمي والصابون.",
+  "sent": "اغسلي الطّاوْلِه بالمي والصابون."
+ },
+ {
+  "key": "18b02df631107dc9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "الطاولة نضيفة.",
+  "sent": "إطّاوْلِهْ نْضِيفِهْ."
+ },
+ {
+  "key": "e8842bfb7bb5a074",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بنضّف البيت كلّ يوم",
+  "sent": "بنضّف البيت كول يوم"
+ },
+ {
+  "key": "6e9c96511b9de56c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "خلّصت الشغل",
+  "sent": "خَلَّصْتْ الشغل"
+ },
+ {
+  "key": "102489e1564d8f0c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بنضّف المطبخ كلّ يوم.",
+  "sent": "بنضّف المطبخ كول يوم."
+ },
+ {
+  "key": "93ef8209cbc3ff84",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! المطبخ وسخ كتير.",
+  "sent": "أهلين! المطبخ وسخ كتير."
+ },
+ {
+  "key": "83d4edf22efdc91f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بنضّف المطبخ هلّق.",
+  "sent": "بنضّف المطبخ هلّأ."
+ },
+ {
+  "key": "9bfe93615d8061fa",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو! في صابون جنب الشباك.",
+  "sent": "يسلمو! في صابون جنب الشباك."
+ },
+ {
+  "key": "018b68626538c643",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خلّصت! المطبخ نضيف.",
+  "sent": "خلّصت! المطبخ نضيف."
+ },
+ {
+  "key": "dc936ae8c55f1963",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلو! شكرا كتير.",
+  "sent": "حلو! شكرا كتير."
+ },
+ {
+  "key": "91f8add1ed4c8f26",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "خلّصت الشغل.",
+  "sent": "خَلَّصْتْ الشغل."
+ },
+ {
+  "key": "ba6837eb1ac3a33a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اغسل السيّارة.",
+  "sent": "اغسل السيّارة."
+ },
+ {
+  "key": "ffd9be0a3e8fae31",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اغسلي السيّارة.",
+  "sent": "اغسلي السيّارة."
+ },
+ {
+  "key": "db0ed6280d33cebc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ما في صابون.",
+  "sent": "ما في صابونْ."
+ },
+ {
+  "key": "10c7936b98321c6b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جنينة",
+  "sent": "جنينِهْ"
+ },
+ {
+  "key": "b48d76c6f6f8cbe1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برّا",
+  "sent": "برّا"
+ },
+ {
+  "key": "7577b5178b74bdea",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بسّة",
+  "sent": "بِسِّهْ"
+ },
+ {
+  "key": "10de4715724202d1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مفتوح",
+  "sent": "مفتوح"
+ },
+ {
+  "key": "cc9d4c32438ce11c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مسكّر",
+  "sent": "مسكّر"
+ },
+ {
+  "key": "9d2522bd0cc50616",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "البسّة برّا",
+  "sent": "إلْبِسِّهْ برّا"
+ },
+ {
+  "key": "ca80fa1df272500e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الكلب في الجنينة",
+  "sent": "إلْكَلْبْ في إلْجْنِينِهْ"
+ },
+ {
+  "key": "5b182cfded7fcd96",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "البسّة برّا، في الجنينة.",
+  "sent": "إلْبِسِّهْ برّا، في إلْجْنِينِهْ."
+ },
+ {
+  "key": "8b7920e2f83e2660",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الكلب في الجنينة.",
+  "sent": "إلْكَلْبْ في إلْجْنِينِهْ."
+ },
+ {
+  "key": "9435aa0f5c51f3f5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الباب مفتوح",
+  "sent": "الباب مفتوح"
+ },
+ {
+  "key": "a4404205f582bcb3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الصيدلية مسكّرة",
+  "sent": "الصيدليِهْ مسكّرة"
+ },
+ {
+  "key": "07730837c4ec88ad",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "البنك مسكّر اليوم.",
+  "sent": "اِلْبَنْك مسكّر اليوم."
+ },
+ {
+  "key": "cb203f3cb2c99128",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "البسّة برّا.",
+  "sent": "إلْبِسِّهْ برّا."
+ },
+ {
+  "key": "2f52c7a07d03ebbc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الباب مفتوح! سكّر الباب.",
+  "sent": "الباب مفتوح! سكّر الباب."
+ },
+ {
+  "key": "55e4a7257106cc73",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الباب مفتوح! سكّري الباب.",
+  "sent": "الباب مفتوح! سكّري الباب."
+ },
+ {
+  "key": "482313d9c2e2e523",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "يلّا! إنتَ جاهز؟",
+  "sent": "يلّا! إنْتِهْ جاهِزْ؟"
+ },
+ {
+  "key": "de3ed247cb137780",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا! إنتِ جاهزة؟",
+  "sent": "يلّا! إنتِ جاهْزِهْ؟"
+ },
+ {
+  "key": "89453f73cddbe073",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، أنا جاهز.",
+  "sent": "آه، أنا جاهز."
+ },
+ {
+  "key": "785c76c7b1a1f2ad",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، أنا جاهزة.",
+  "sent": "آه، أنا جاهْزِهْ."
+ },
+ {
+  "key": "2c0dccc63c90051e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "وين البسّة؟",
+  "sent": "وين إلْبِسِّهْ؟"
+ },
+ {
+  "key": "57add9c919379e71",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "البسّة تحت التخت.",
+  "sent": "إلْبِسِّهْ تحت التَّخْتْ."
+ },
+ {
+  "key": "beba8e7490ce80f4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الكلب في المطبخ.",
+  "sent": "إلْكَلْبْ في المطبخ."
+ },
+ {
+  "key": "318c6d2187b3f6d2",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "والباب؟ الباب مفتوح!",
+  "sent": "والباب؟ الباب مفتوح!"
+ },
+ {
+  "key": "e3e62cc28296c1d9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، الباب مسكّر هلّق.",
+  "sent": "تمام، الباب مسكّر هلّأ."
+ },
+ {
+  "key": "90a709462678393f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا نروح!",
+  "sent": "يلّا نروح!"
+ },
+ {
+  "key": "9d9047cbbe2d1290",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t23",
+  "ar": "إنتَ جاهز؟",
+  "sent": "إنْتَه جاهِز؟"
+ },
+ {
+  "key": "b5f63687fe4f33c0",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إنتِ جاهزة؟",
+  "sent": "إنتِ جاهْزِهْ؟"
+ },
+ {
+  "key": "4b08e5fbbccdb365",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الصيدلية مسكّرة اليوم.",
+  "sent": "الصيدليِهْ مسكّرة اليوم."
+ },
+ {
+  "key": "c45b4f6fe6cee930",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جوّا",
+  "sent": "جوّا"
+ },
+ {
+  "key": "d3bfc7bb6e6f44fc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رتّب",
+  "sent": "رتّب"
+ },
+ {
+  "key": "a331f64d4d61d126",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رتّبي",
+  "sent": "رتّبي"
+ },
+ {
+  "key": "bef33651fdb32eb7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "فرشاية",
+  "sent": "فُرْشايِه"
+ },
+ {
+  "key": "4e8bf5cb4d0e979d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شريك",
+  "sent": "شريك"
+ },
+ {
+  "key": "3a6fa5130e291df5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "المفتاح جوّا",
+  "sent": "اِلْمِفْتاح جُوّى"
+ },
+ {
+  "key": "f08fd0d36880203d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الولاد برّا",
+  "sent": "الولاد برّا"
+ },
+ {
+  "key": "74d35a610fddbb21",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "المفتاح جوّا.",
+  "sent": "اِلْمِفْتاح جُوّى."
+ },
+ {
+  "key": "ea49b6176d579d58",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رتّب الغرفة!",
+  "sent": "رتّب الغرفِهْ!"
+ },
+ {
+  "key": "594ee30750d0f266",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "رتّبي الغرفة!",
+  "sent": "رَتّْبي إلْغُرْفِهْ!"
+ },
+ {
+  "key": "1242fbfe15159c13",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الفرشاية جوّا الخزانة.",
+  "sent": "الفرشايِهْ جوّا الخزانِهْ."
+ },
+ {
+  "key": "8388fa2246500bc9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد شريكي بالشغل.",
+  "sent": "هاد شريكي بالشغل."
+ },
+ {
+  "key": "2a07906ac7c7d4fa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا جوّا!",
+  "sent": "أنا جوّا!"
+ },
+ {
+  "key": "bf6d22ef6692fee4",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين إنتَ؟",
+  "sent": "وين إنْتِهْ؟"
+ },
+ {
+  "key": "2d340171688ada58",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين إنتِ؟",
+  "sent": "وين إنتِ؟"
+ },
+ {
+  "key": "93ac4a204df814a2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا جوّا، بالمطبخ.",
+  "sent": "أنا جوّا، بالمطبخ."
+ },
+ {
+  "key": "01e847048773b1c7",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رتّب المطبخ، لو سمحت!",
+  "sent": "رتّب المطبخ، لو سمحت!"
+ },
+ {
+  "key": "0281628099815416",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رتّبي المطبخ، لو سمحتِ!",
+  "sent": "رتّبي المطبخ، لو سمحتِ!"
+ },
+ {
+  "key": "7c6ee065dc8640b3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، بس وين الفرشاية؟",
+  "sent": "تمام، بس وين الفرشايِهْ؟"
+ }
+]
