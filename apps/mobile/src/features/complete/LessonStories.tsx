@@ -316,10 +316,12 @@ function WeekCard(p: Props) {
   const longestRun = p.summary.longestCorrectRun ?? 0;
   return (
     <View style={{ position: 'relative' }}>
+      {/* The lesson's verdict is the heading; "השבוע שלך" under it names the week's dots. Under a "השבוע שלך" heading, "מושלם!"
+          after the first day read as a verdict on the week (UX audit 2026-11-21). */}
       <Text style={[s.h5, { marginTop: mk(22) }]} accessibilityRole="header">
-        השבוע שלך
+        {p.title}
       </Text>
-      <Text style={[s.q, { textAlign: 'center', marginTop: mk(2) }]}>{p.title}</Text>
+      <Text style={[s.q, { textAlign: 'center', marginTop: mk(2) }]}>השבוע שלך</Text>
       <View style={{ flexDirection: rowFromRight, gap: mk(8), marginTop: mk(14), marginBottom: mk(8) }}>
         <View onLayout={(e) => setXpBox(e.nativeEvent.layout)} style={s.big}>
           {/* LRM keeps the plus sign on the left of the digits in RTL ("+15", not "15+"). */}
@@ -386,7 +388,7 @@ function NextCard(p: Props & { nextLesson: ReturnType<typeof getLesson> }) {
       <UnitMilestoneOnPaper lessonId={p.lessonId} stepIndex={p.stepIndex} showTranslit={p.showTranslit} />
       {p.words.length > 3 ? (
         <Paper>
-          <Text style={[s.paperB, ink]} accessibilityRole="header">{`מילים חדשות (${p.words.length})`}</Text>
+          <Text style={[s.paperB, ink]} accessibilityRole="header">{`המילים שלמדת עכשיו (${p.words.length})`}</Text>
           {p.words.map((w) => (
             <WordPairRow key={w.id} he={w.he.join(' / ')} item={w} tier="T3" gender={gender} />
           ))}

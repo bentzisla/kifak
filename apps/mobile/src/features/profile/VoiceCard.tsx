@@ -1,5 +1,5 @@
 import type { ArText } from '@app/content-schema';
-import { voiceCaptureOf, voiceOverview, type VoiceRecording } from '@app/core';
+import { heG, voiceCaptureOf, voiceOverview, type VoiceRecording } from '@app/core';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
@@ -50,6 +50,7 @@ function modelOf(unitId: string): ArText | undefined {
 export function VoiceCard() {
   const { theme } = useTheme();
   const micOn = useAppStore((s) => s.prefs.micOn);
+  const gender = useAppStore((s) => s.prefs.addressGender);
   const { play, stop: stopModel } = useArabicAudio();
   const [list, setList] = useState<VoiceRecording[]>([]);
   const [open, setOpen] = useState(false);
@@ -85,7 +86,18 @@ export function VoiceCard() {
   const order = useMemo(() => [...numbers.keys()], [numbers]);
   const overview = useMemo(() => voiceOverview(list, order), [list, order]);
 
-  if (!micOn || !voiceStore.available() || overview.units.length === 0) return null;
+  if (!micOn || !voiceStore.available()) return null;
+  // The screen opens from Me before anything was recorded: say what will be here instead of an empty page (UX audit 2026-11-21).
+  if (overview.units.length === 0) {
+    return (
+      <Card variant="soft" testID="voice-empty">
+        <AppText variant="heBody">עוד אין כאן הקלטות.</AppText>
+        <AppText variant="heSmall" color="textSecondary" style={{ marginTop: theme.space.s2 }}>
+          {heG('בתרגילי הדיבור נשמר מה שאמרת. כאן {תוכל|תוכלי} לשמוע את עצמך לצד ההקלטה המקורית, יחידה אחרי יחידה.', gender)}
+        </AppText>
+      </Card>
+    );
+  }
 
   const titleOf = (unitId: string) => unitLine(numbers.get(unitId), getUnit(unitId)?.titleHe ?? unitId);
   const shortOf = (unitId: string) => {
