@@ -2,6 +2,7 @@
 
 - Status: **accepted**, amended 2026-10-20 (§5a), 2026-10-23 (§1a, character voices; §5b, no new Azure clip in any unit, written down 2026-10-26) and 2026-10-24 (§1b, the speaker of a text) (Ben, 2026-10-15: "מאשר, תמזג את ה-ADR". Proposed 2026-10-14: "תכתוב את ה-ADR עכשיו", after the u15.l5 pilot; same day: "תתחיל כרגע מסקשן 3 והלאה בלבד, אחרי זה נחזור אחורה אם יהיה צורך"; the model and spelling follow his blind listening test on u17, §1.)
 - Amends: [docs/02-architecture.md](../02-architecture.md) (the Audio row: Azure neural TTS) and [tools/tts-azure/README.md](../../tools/tts-azure/README.md) (Azure as the only source of clips). **Not** amended: clips are pre-generated, committed and bundled or packed (ADR 0002, ADR 0007 §4); a missing clip stays silent, the device voice is never used; vendor keys never go in the app; the clip key and the app's clip map.
+- Amended by: [ADR 0031](0031-audio-review-at-scale.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
 
 ## Context
 

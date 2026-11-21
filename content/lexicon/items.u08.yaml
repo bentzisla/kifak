@@ -337,9 +337,9 @@ items:
     ar: ماذا يعني؟
     note: נשמע כמו תרגום
   audio: []
-  introducedIn: u08.l4
+  introducedIn: u02.l8
   tags:
-    - u08
+    - u02
   reviewStatus: draft
 # TODO(native): ما فهمت — same form for male/female speaker about themselves; frozen past, no ما…ش (spec §11 q5).
 - id: c.ma_fhimt
@@ -355,9 +355,9 @@ items:
     ar: لم أفهم
     note: "{ar:لم} + פועל הוא ספרותי; בדיבור {ar:ما فهمت}"
   audio: []
-  introducedIn: u08.l4
+  introducedIn: u01.l8
   tags:
-    - u08
+    - u01
   reviewStatus: draft
 # Native 2026-10-23 (Ben's teacher): "how do you say" is the impersonal كيف بقولو ___ بالعربي؟, one form for everyone (spec §11 q6).
 - id: c.keef_btool
@@ -377,10 +377,11 @@ items:
       heTranslit: כִּיף בְּנְאוּל ___ בִּלְעַרַבִּי?
       region: "איך אנחנו אומרים"
   audio: []
-  introducedIn: u08.l5
+  introducedIn: u02.l8
   tags:
-    - u08
-  reviewStatus: draft
+    - u02
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # Catch-up lessons (ADR 0023): u08.l6 (words, sentences, "again", "explain") and u08.l7 (questions, answers, "someone").
 - id: w.kilme
   kind: word
@@ -395,7 +396,8 @@ items:
   introducedIn: u08.l6
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.jumle
   kind: word
   importance: 3
@@ -409,7 +411,8 @@ items:
   introducedIn: u08.l6
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): أيّ (ayy) for "which" before a noun; ياتو / أنو are heard too. Confirm أيّ as the taught form.
 - id: w.ayy
   kind: word
@@ -440,10 +443,11 @@ items:
     ar: مرّة أخرى
     note: "{ar:مرّة أخرى} ספרותי; בדיבור: {ar:كمان مرّة}"
   audio: []
-  introducedIn: u08.l6
+  introducedIn: u01.l8
   tags:
-    - u08
-  reviewStatus: draft
+    - u01
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): اشرحلي / اشرحيلي (imperative + لي) as the everyday "explain to me".
 - id: c.ishrahli
   kind: chunk
@@ -479,7 +483,8 @@ items:
   introducedIn: u08.l7
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): بدّي أسألَك / أسألِك (as'alak): the spoken form of "ask" here.
 - id: c.biddi_as2alak
   kind: chunk
@@ -518,7 +523,8 @@ items:
   introducedIn: u08.l7
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.7ada
   kind: word
   importance: 2
@@ -535,4 +541,201 @@ items:
   introducedIn: u08.l7
   tags:
     - u08
+  reviewStatus: draft
+# TODO(native): ADR 0023 catch-up (u08.l8). فاهم / فاهمة "I understand (now)", and مش فاهم for "I don't understand": the default beside ما فهمت?
+- id: w.faahem
+  kind: word
+  importance: 2
+  text:
+    ar: فاهم / فاهمة
+    heTranslit: פַאהֵם / פַאהְמֶה
+  he:
+  - מבין / מבינה (עכשיו)
+  pos: adj
+  audio: []
+  introducedIn: u08.l8
+  tags:
+  - u08
+  reviewStatus: draft
+- id: c.mafhoom
+  kind: chunk
+  importance: 3
+  text:
+    ar: مفهوم
+    heTranslit: מַפְהוּם
+  he:
+    - מובן
+  pos: phrase
+  audio: []
+  introducedIn: u08.l8
+  tags:
+    - u08
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
+- id: w.waadeh
+  kind: word
+  importance: 3
+  text:
+    ar: واضح
+    heTranslit: וַאצֶ'ח
+  he:
+    - ברור
+  pos: adj
+  audio: []
+  introducedIn: u08.l8
+  tags:
+    - u08
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
+# TODO(native): شو معنى ___؟ beside شو يعني ___؟ (u08.l4): both everyday?
+- id: f.shu_ma3na_X
+  kind: frame
+  importance: 3
+  text:
+    ar: شو معنى ___؟
+    heTranslit: שוּ מַעְנַא ___?
+  he:
+    - מה הפירוש של ___?
+  pos: phrase
+  audio: []
+  introducedIn: u08.l8
+  tags:
+    - u08
+  reviewStatus: draft
+# TODO(native): ترجملي / ترجميلي (תַרְגִ'מְלִי) "translate for me": stress and the ج.
+- id: c.tarjimli
+  kind: chunk
+  importance: 3
+  text:
+    ar: ترجملي / ترجميلي
+    heTranslit: תַרְגִ'מְלִי / תַרְגִ'מִילִי
+    byGender:
+      m:
+        ar: ترجملي
+        heTranslit: תַרְגִ'מְלִי
+      f:
+        ar: ترجميلي
+        heTranslit: תַרְגִ'מִילִי
+  he:
+    - "{תתרגם|תתרגמי} לי"
+  pos: phrase
+  audio: []
+  introducedIn: u08.l8
+  tags:
+    - u08
+  reviewStatus: draft
+- id: w.tamreen
+  kind: word
+  importance: 3
+  text:
+    ar: تمرين
+    heTranslit: תַמְרִין
+  he:
+    - תרגיל
+  pos: noun
+  audio: []
+  introducedIn: u08.l8
+  tags:
+    - u08
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
+# ADR 0028 §6, third lesson (u08.l9; Ben 2026-11-16 asked for "I am trying to speak with Arabic speakers to improve my
+# Arabic, to feel comfortable with Arabic, I want to be able to speak Arabic with the Arabic speakers around me").
+# Ben 2026-11-19: too heavy for unit 2, so it closes Section 1 in u08, after ليش and لأنّو (u08.l2) and بدّي (u03).
+# Whole chunks; their words are taught on their own later (مع u09, اللي u14, أحسن u21, ناس u22, بقدر u23, عشان u24).
+# بحاول, مرتاح and حواليّ are not taught anywhere else yet.
+# TODO(native): all six are composed by a model (ADR 0024), none is from the teacher's notes (native backlog N8).
+- id: c.bahawel_ahki_3arabi
+  kind: chunk
+  importance: 2
+  text:
+    ar: بحاول أحكي عربيّ
+    heTranslit: בַּחַאוֵל אַחְכִּי עַרַבִּי
+  he:
+  - אני מנסה לדבר ערבית
+  pos: phrase
+  audio: []
+  introducedIn: u08.l9
+  tags:
+  - u08
+  reviewStatus: draft
+- id: c.ma3_ennas
+  kind: chunk
+  importance: 2
+  text:
+    ar: مع الناس
+    heTranslit: מַע אִנַּאס
+  he:
+  - עם האנשים
+  - עם אנשים
+  pos: phrase
+  audio: []
+  introducedIn: u08.l9
+  tags:
+  - u08
+  reviewStatus: draft
+- id: c.3ashan_ahki_ahsan
+  kind: chunk
+  importance: 2
+  text:
+    ar: عشان أحكي أحسن
+    heTranslit: עַשַּׁאן אַחְכִּי אַחְסַן
+  he:
+  - כדי לדבר טוב יותר
+  pos: phrase
+  audio: []
+  introducedIn: u08.l9
+  tags:
+  - u08
+  reviewStatus: draft
+# TODO(native): بدّي أكون مرتاح بالعربي for "I want to feel comfortable in Arabic": said like this, or rather
+# بدّي أرتاح بالعربي / بدّي أحسّ براحة؟ (native backlog N8).
+- id: c.biddi_akun_mirtah
+  kind: chunk
+  importance: 2
+  text:
+    ar: بدّي أكون مرتاح بالعربي / بدّي أكون مرتاحة بالعربي
+    heTranslit: בִּדִּי אַכּוּן מִרְתַאח בִּלְעַרַבִּי / בִּדִּי אַכּוּן מִרְתַאחַה בִּלְעַרַבִּי
+    byGender:
+      m:
+        ar: بدّي أكون مرتاح بالعربي
+        heTranslit: בִּדִּי אַכּוּן מִרְתַאח בִּלְעַרַבִּי
+      f:
+        ar: بدّي أكون مرتاحة بالعربي
+        heTranslit: בִּדִּי אַכּוּן מִרְתַאחַה בִּלְעַרַבִּי
+  he:
+  - אני רוצה להרגיש בנוח בערבית
+  pos: phrase
+  audio: []
+  introducedIn: u08.l9
+  tags:
+  - u08
+  reviewStatus: draft
+- id: c.biddi_a2dar_ahki_3arabi
+  kind: chunk
+  importance: 2
+  text:
+    ar: بدّي أقدر أحكي عربيّ
+    heTranslit: בִּדִּי אַאְדַר אַחְכִּי עַרַבִּי
+  he:
+  - אני רוצה שאוכל לדבר ערבית
+  pos: phrase
+  audio: []
+  introducedIn: u08.l9
+  tags:
+  - u08
+  reviewStatus: draft
+- id: c.illi_hawalayy
+  kind: chunk
+  importance: 2
+  text:
+    ar: اللي حواليّ
+    heTranslit: אִלִּי חַוַאלַיּ
+  he:
+  - שסביבי
+  pos: phrase
+  audio: []
+  introducedIn: u08.l9
+  tags:
+  - u08
   reviewStatus: draft

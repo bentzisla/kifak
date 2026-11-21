@@ -16,12 +16,13 @@ export function ProgressSummary() {
   const todayXp = useAppStore((s) => s.todayXp);
   const goalXp = useAppStore((s) => s.goalXp);
   const goal = dailyGoalProgress(todayXp, goalXp);
+  const streakText = streak === 1 ? 'יום אחד ברצף' : `${streak} ימים ברצף`;
   return (
     <Card variant="flat" style={{ gap: theme.space.s3 }} testID="profile-progress">
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', columnGap: theme.space.s4, rowGap: theme.space.s2 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2 }}>
           <Icon name="flame" size={20} color="streak" />
-          <AppText variant="heBodyStrong" color="streakText" testID="streak-value" accessibilityLabel={`${streak} ימים ברצף`}>{`${streak} ימים ברצף`}</AppText>
+          <AppText variant="heBodyStrong" color="streakText" testID="streak-value" accessibilityLabel={streakText}>{streakText}</AppText>
         </View>
         <AppText variant="heBodyStrong" color="xpText" testID="xp-value" style={{ flexShrink: 1 }}>
           {`${todayXp} XP היום`}

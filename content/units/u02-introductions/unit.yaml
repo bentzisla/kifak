@@ -15,6 +15,9 @@ frames:
 - f.ana_ismi_X
 - f.ana_min_X
 newItems:
+- w.asl
+- f.asli_min_X
+- c.min_ween_aslak
 - w.ismi
 - c.shu_ismak
 - w.min
@@ -38,6 +41,10 @@ newItems:
 - w.madine
 - w.blaad
 - f.t3arraft_3ala_X
+- c.biddi_ahki_3arabi
+- w.mumkin
+- c.keef_btool
+- c.shu_yaani
 grammarTip:
   titleHe: אין "להיות"
   bodyHe: 'בעברית בהווה אין "להיות" ("אני סטודנט"), ובערבית זה אותו דבר: מניחים כינוי או שם, ואחריו שם עצם או תואר — בלי פועל ובלי מילת קישור.'
@@ -60,6 +67,8 @@ lessons:
 - l4
 - l5
 - l6
+- l7
+- l8
 checkpoint:
   promptHe: '{אתה יושב|את יושבת} בבית הקפה של אבו סמיר. אדם זר (סמירה) שואל איך קוראים לך ומאיפה {אתה|את}. {ענה|עני}, {שאל|שאלי} אותה בחזרה, ו{הגב|הגיבי} ל"תשרפנא".'
   turns:

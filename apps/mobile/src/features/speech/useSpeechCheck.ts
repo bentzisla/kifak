@@ -67,7 +67,19 @@ function continuousSupported(): boolean {
   return Platform.OS === 'android' && typeof Platform.Version === 'number' && Platform.Version >= 33;
 }
 
-export type SpeechStartOptions = { hints?: boolean; keepAudio?: boolean; rivals?: readonly string[] };
+/**
+ * `score`: what the answer is scored against, when it is more than the expected sentences (core's `spokenCandidates` /
+ * `sayCandidates`: alternatives, optional words, numbers in digits), so the screen agrees with the grade. Phrase hints stay
+ * the expected sentences.
+ */
+export type SpeechStartOptions = {
+  hints?: boolean;
+  keepAudio?: boolean;
+  rivals?: readonly string[];
+  score?: readonly string[];
+  /** Scores a transcript instead of comparing it with `score` (an unscripted checkpoint turn, core `scoreOpenTurn`). */
+  scorer?: (transcript: string) => SpeechResult;
+};
 
 /**
  * Why the last run ended in 'error': the recognizer permission was refused (`blocked`: and Android will not ask again, so
@@ -125,7 +137,9 @@ export function useSpeechCheck(): SpeechCheck {
 
   const stateRef = useRef<SpeechState>('idle');
   const expectedRef = useRef<string[]>([]);
+  const scoreRef = useRef<string[]>([]);
   const rivalsRef = useRef<readonly string[]>([]);
+  const scorerRef = useRef<((transcript: string) => SpeechResult) | undefined>(undefined);
   const doneTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const timers = useRef<{
     tick?: ReturnType<typeof setInterval>;
@@ -233,7 +247,7 @@ export function useSpeechCheck(): SpeechCheck {
     }
     nothingRuns.current = 0;
     // Best of the alternatives (the recognizer's first guess is not always the closest to the sentence).
-    const score = (t: string) => scoreSpeech(t, expectedRef.current, { rivals: rivalsRef.current });
+    const score = (t: string) => scorerRef.current?.(t) ?? scoreSpeech(t, scoreRef.current, { rivals: rivalsRef.current });
     const rank = (r: SpeechResult) => (r.verdict === 'correct' ? 2 : 0) + r.score;
     let best = { text: texts[0]!, scored: score(texts[0]!) };
     for (const t of texts.slice(1)) {
@@ -437,7 +451,9 @@ export function useSpeechCheck(): SpeechCheck {
       const e = engine;
       if (!e || !enabled || (stateRef.current !== 'idle' && stateRef.current !== 'result' && stateRef.current !== 'error')) return;
       expectedRef.current = expected;
+      scoreRef.current = opts?.score && opts.score.length > 0 ? [...opts.score] : expected;
       rivalsRef.current = opts?.rivals ?? [];
+      scorerRef.current = opts?.scorer;
       runOpts.current = { hints: opts?.hints !== false, keep: false };
       setTranscript('');
       setResult(undefined);

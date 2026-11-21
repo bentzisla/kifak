@@ -12,7 +12,8 @@ items:
   introducedIn: u11.l1
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.addesh_issa3a
   kind: chunk
   importance: 2
@@ -190,7 +191,8 @@ items:
   introducedIn: u11.l2
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.elmasa
   kind: word
   importance: 1
@@ -208,7 +210,8 @@ items:
   introducedIn: u11.l2
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.elduhr
   kind: word
   importance: 2
@@ -222,7 +225,8 @@ items:
   introducedIn: u11.l2
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.leel
   kind: word
   importance: 2
@@ -243,7 +247,8 @@ items:
   introducedIn: u11.l2
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.yom
   kind: word
   importance: 1
@@ -331,7 +336,8 @@ items:
   introducedIn: u11.l3
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.elarba3
   kind: word
   importance: 2
@@ -357,7 +363,8 @@ items:
   introducedIn: u11.l3
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.elkhamis
   kind: word
   importance: 1
@@ -385,7 +392,8 @@ items:
   introducedIn: u11.l4
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.elsabt
   kind: word
   importance: 1
@@ -413,7 +421,8 @@ items:
   introducedIn: u11.l4
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.sa3teen
   kind: word
   importance: 3
@@ -637,7 +646,8 @@ items:
   introducedIn: u11.l8
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): the Levantine month names are taught, and شهر خمسة (month five = May) only in a tip card. Is that the right balance for Arabs in Israel, or is the number the everyday form?
 - id: g.months
   kind: grammar
@@ -728,7 +738,8 @@ items:
   introducedIn: u11.l9
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.shahreen
   kind: word
   importance: 2
@@ -742,7 +753,8 @@ items:
   introducedIn: u11.l9
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.sinteen
   kind: word
   importance: 2
@@ -756,7 +768,8 @@ items:
   introducedIn: u11.l9
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.asabee3
   kind: word
   importance: 3
@@ -770,7 +783,8 @@ items:
   introducedIn: u11.l9
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.ashhur
   kind: word
   importance: 3
@@ -784,7 +798,8 @@ items:
   introducedIn: u11.l9
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.nuss_elleil
   kind: word
   importance: 3
@@ -799,7 +814,8 @@ items:
   introducedIn: u11.l9
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): the teacher gives مسا and مغرب for evening (كل يوم المغرب); taught as "at sunset, in the evening".
 - id: w.elmaghrib
   kind: word

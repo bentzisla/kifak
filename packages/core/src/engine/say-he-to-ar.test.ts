@@ -159,22 +159,22 @@ describe('item outcomes and the lesson summary', () => {
     expect(summary.skillOutcomes).toEqual([{ skill: 'speaking', firstTryCorrect: true, weight: SELF_GRADED_WEIGHT, production: true }]);
   });
 
-  it('a wrong transcript: again for the whole item, again for the words the missed tokens blame, hard for the rest', () => {
+  it('a wrong transcript: again for the whole item, again for the words the missed tokens blame, no grade for the rest', () => {
     const { summary } = play(stt('شكرا'));
     expect(gradeOf(summary, 'c.shukran_katir')).toBe('again');
     expect(gradeOf(summary, 'w.katir')).toBe('again');
-    expect(gradeOf(summary, 'w.shukran')).toBe('hard');
+    expect(gradeOf(summary, 'w.shukran')).toBeUndefined(); // said right: an innocent word of a miss is no evidence (D10)
     expect(summary.accuracy).toBe(0);
   });
 
   it.each([
     ['self wrong', self(false)],
     ['dont_know', { kind: 'dont_know' } as Answer],
-  ])('%s (no transcript): again for the whole item, hard for its words', (_, answer) => {
+  ])('%s (no transcript): again for the whole item, no grade for its words', (_, answer) => {
     const { summary } = play(answer);
     expect(gradeOf(summary, 'c.shukran_katir')).toBe('again');
-    expect(gradeOf(summary, 'w.katir')).toBe('hard');
-    expect(gradeOf(summary, 'w.shukran')).toBe('hard');
+    expect(gradeOf(summary, 'w.katir')).toBeUndefined();
+    expect(gradeOf(summary, 'w.shukran')).toBeUndefined();
   });
 
   it('a wrong verdict re-queues the exercise at the end; the retry is the same exercise, again from memory, and the lapse stays graded', () => {

@@ -1,0 +1,139 @@
+# Catch-up lesson (ADR 0023): طيّب, ممتاز, حبيبي (moved here from u30.l1-l2 so the A1 words are taught in an A1 unit). Uses only u01-u03.
+# TODO(native): تفضّل حبيبي / تفضّلي حبيبتي from a café owner to a customer: natural?
+id: u03.l6
+type: intro
+titleHe: "טוב, מצוין, חביבי"
+newItems:
+- w.tayyeb_ok
+- w.mumtaaz
+- c.habibi
+reviewItems:
+- f.biddi_X
+- w.ahwe
+- w.shay
+- w.shukran
+- w.bas
+- c.law_samaht
+- c.tfaddal
+- c.shu_biddak
+exercises:
+- kind: intro_card
+  item: w.tayyeb_ok
+- kind: intro_card
+  item: w.mumtaaz
+- kind: listen_select
+  prompt: w.mumtaaz
+  options:
+  - מצוין / מצוינת
+  - בסדר
+  - תודה
+  - הרבה
+  answer: 0
+- kind: tip_card
+  titleHe: "טוב, מצוין"
+  bodyHe: "{ar:طيّب} = טוב, בסדר, אז... ו{ar:ممتاز} = מצוין. {ar:حبيبي} (לאישה {ar:حبيبتي}) = חביבי, פנייה חמה גם לאנשים זרים בבית קפה."
+  examples:
+  - ar: طيّب، بدّي قهوة
+    heTranslit: טַיֵּבּ, בִּדִּי אַהְוֶה
+  - ar: شكرا حبيبي!
+    heTranslit: שֻכְּרַן חַבִּיבִּי!
+- kind: tile_build
+  promptHe: טוב, אני רוצה קפה.
+  answer:
+    ar: طيّب، بدّي قهوة.
+    heTranslit: טַיֵּבּ, בִּדִּי אַהְוֶה.
+  distractors:
+  - شاي
+  - ممتاز
+  - شكرا
+- kind: intro_card
+  item: c.habibi
+- kind: listen_select
+  prompt: w.tayyeb_ok
+  options:
+  - תודה
+  - טוב, בסדר
+  - מצוין
+  - בבקשה
+  answer: 1
+- kind: say_he_to_ar
+  promptHe: מצוין, תודה!
+  target:
+    ar: ممتاز، شكرا!
+    heTranslit: מֻמְתַאז, שֻכְּרַן!
+- kind: fill_gap
+  meaningHe: טוב, רק תה.
+  sentence:
+    ar: طيّب، شاي بس.
+    heTranslit: טַיֵּבּ, שַאי בַּס.
+  gapIndex: 0
+  options:
+  - طيّب
+  - ممتاز
+  - كتير
+  answer: 0
+  explainHe: "{ar:طيّب} = טוב, בסדר."
+- kind: say_he_to_ar
+  promptHe: "(לחבר) תודה, חביבי!"
+  target:
+    ar: شكرا حبيبي!
+    heTranslit: שֻכְּרַן חַבִּיבִּי!
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: طيّب
+      heTranslit: טַיֵּבּ
+    he: טוב, בסדר
+  - ar:
+      ar: ممتاز
+      heTranslit: מֻמְתַאז
+    he: מצוין
+  - ar:
+      ar: حبيبي
+      heTranslit: חַבִּיבִּי
+    he: חביבי
+  - ar:
+      ar: شكرا
+      heTranslit: שֻכְּרַן
+    he: תודה
+- kind: speak
+  target:
+    ar: ممتاز!
+    heTranslit: מֻמְתַאז!
+  promptHe: "{אמור|אמרי} בקול: מצוין!"
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: شو بدّك؟ / شو بدِّك؟
+      heTranslit: שוּ בִּדַּכּ? / שוּ בִּדִּכּ?
+      byGender:
+        m:
+          ar: شو بدّك؟
+          heTranslit: שוּ בִּדַּכּ?
+        f:
+          ar: شو بدِّك؟
+          heTranslit: שוּ בִּדִּכּ?
+  - speaker: user
+    text:
+      ar: قهوة، لو سمحت.
+      heTranslit: אַהְוֶה, לַו סַמַחְתּ.
+    userTask: say
+    hintHe: 'קפה, בבקשה.'
+  - speaker: abu_samir
+    text:
+      ar: تفضّل حبيبي! / تفضّلي حبيبتي!
+      heTranslit: תְפַצַּ'ל חַבִּיבִּי! / תְפַצַּ'לִי חַבִּיבְּתִי!
+      byGender:
+        m:
+          ar: تفضّل حبيبي!
+          heTranslit: תְפַצַּ'ל חַבִּיבִּי!
+        f:
+          ar: تفضّلي حبيبتي!
+          heTranslit: תְפַצַּ'לִי חַבִּיבְּתִי!
+  - speaker: user
+    text:
+      ar: ممتاز، شكرا!
+      heTranslit: מֻמְתַאז, שֻכְּרַן!
+    userTask: speak
+    hintHe: 'מצוין, תודה!'

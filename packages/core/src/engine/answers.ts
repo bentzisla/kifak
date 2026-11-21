@@ -21,7 +21,9 @@ import {
   type InputMode,
   type WordDiff,
   type Verdict,
+  withOptionalWords,
   withOptionalYom,
+  openTurnPasses,
 } from '../answer-match';
 import { isCheckpointLessonId, CHECKPOINT_LESSON_PREFIX } from './checkpoint';
 import { answerTextOf } from './answer-text';
@@ -460,10 +462,12 @@ export function isSayLine(l: Pick<Line, 'speaker' | 'userTask'>): boolean {
 }
 
 export function testedItemsOfDialogueLine(
-  line: Pick<Line, 'text'>,
+  line: Pick<Line, 'text' | 'open'>,
   lexicon: Record<string, LexiconItem>,
   opts?: TestedItemsOptions,
 ): ItemId[] {
+  // An unscripted turn (I44) tests no item: its `text` is only a model answer.
+  if (line.open) return [];
   return itemsForArabic(allForms(line.text).map((f) => f.ar), lexicon, opts);
 }
 
@@ -495,7 +499,7 @@ function need<T extends Answer['kind']>(a: Answer, ...kinds: T[]): Extract<Answe
  * for display, and its clip is keyed with the gender form, AUD-01). With `alternatives` (`speak_respond`, ENG-02), a
  * passing transcript also names the expected text it matched best (`matched`), which is then the answer shown.
  */
-function speech(a: Answer, expected: ArText[], g: Gender, alternatives = false): CheckResult {
+function speech(a: Answer, expected: ArText[], g: Gender, lexicon: Record<string, LexiconItem>, alternatives = false): CheckResult {
   const texts = expected.map((e) => resolveGender(e, g));
   const correctAnswer = expected[0]!;
   const s = need(a, 'stt', 'self', 'dont_know', 'skipped');
@@ -511,16 +515,16 @@ function speech(a: Answer, expected: ArText[], g: Gender, alternatives = false):
   if (s.kind === 'self') return s.ok ? passed() : wrong(correctAnswer);
   // No "almost" in speech (lesson-player.md §3): below the pass score it is wrong, and the
   // learner can still accept with "I said it right" (a 'self' answer).
-  const { verdict } = scoreSpeech(s.transcript, withOptionalYom(texts.map((t) => t.ar), 'ar'), { rivals: otherGenderArabic(expected, g) });
+  const { verdict } = scoreSpeech(s.transcript, spokenCandidates(texts.map((t) => t.ar), lexicon), { rivals: otherGenderArabic(expected, g) });
   if (verdict !== 'correct') return wrong(correctAnswer);
-  return passed(alternatives && texts.length > 1 ? bestSpokenAlternative(s.transcript, texts) : undefined);
+  return passed(alternatives && texts.length > 1 ? bestSpokenAlternative(s.transcript, texts, lexicon) : undefined);
 }
 
 /** The expected text a passing transcript matches best (highest score; the first of equals), ENG-02. */
-function bestSpokenAlternative(transcript: string, texts: readonly ArText[]): number | undefined {
+function bestSpokenAlternative(transcript: string, texts: readonly ArText[], lexicon: Record<string, LexiconItem>): number | undefined {
   let best: { i: number; score: number } | undefined;
   texts.forEach((t, i) => {
-    const r = scoreSpeech(transcript, withOptionalYom([t.ar], 'ar'));
+    const r = scoreSpeech(transcript, spokenCandidates([t.ar], lexicon));
     if (r.verdict === 'correct' && (!best || r.score > best.score)) best = { i, score: r.score };
   });
   return best?.i;
@@ -583,8 +587,7 @@ function sayHeToAr(exercise: Extract<Exercise, { kind: 'say_he_to_ar' }>, a: Ans
   if (s.kind === 'dont_know') return wrong(correctAnswer);
   if (s.kind === 'skipped') return { verdict: 'correct', correctAnswer, skipped: true };
   if (s.kind === 'self') return { verdict: s.ok ? 'correct' : 'wrong', correctAnswer };
-  const base = withOptionalYom(withAlternatives([...texts.map((t) => t.ar), ...arabicAndTranslit(texts.map((t) => t.ar), ctx).variants]), 'ar');
-  const candidates = [...base, ...subjectDropped(base)];
+  const candidates = sayCandidates(texts.map((t) => t.ar), ctx);
   const r = scoreSpeech(s.transcript, candidates, { rivals: otherGenderArabic([exercise.target, ...(exercise.alsoAccept ?? [])], ctx.addressGender) });
   if (r.verdict === 'correct') return { verdict: 'correct', correctAnswer };
   return {
@@ -696,6 +699,75 @@ export function translitAnswerable(exercise: Exercise, ctx: AnswerContext): bool
 }
 
 /** Translation answers written as "A / B" (`slashAlternatives`) also accept A or B alone. */
+/**
+ * What a spoken answer is scored against (`speak`, `speak_respond`, a dialogue `speak` line), given its gender-resolved
+ * texts: each text, without its vocative and with يوم moved (`withOptionalWords`), and with its numbers in digits
+ * (`withDigitNumbers`). The app's live check uses the same list, so the screen and the grade never disagree (Ben's
+ * report on u08.l8, 2026-11-09: the engine accepted إلو for إلو / إلها while the screen said "לא בדיוק").
+ */
+export function spokenCandidates(texts: readonly string[], lexicon: Record<string, LexiconItem>): string[] {
+  return withDigitNumbers(withOptionalWords([...texts], 'ar'), lexicon);
+}
+
+/**
+ * What a `say_he_to_ar` (or a dialogue `say` line) is scored against, spoken: its target and `alsoAccept` texts
+ * (gender-resolved) with the `acceptedVariants` of the lexicon items they are, either half of an "A / B" text, the optional
+ * words, the subject-dropped forms and the numbers in digits. The engine and the app's live check share it.
+ */
+export function sayCandidates(texts: readonly string[], ctx: Pick<AnswerContext, 'lexicon' | 'addressGender'>): string[] {
+  const base = withOptionalWords(withAlternatives([...texts, ...arabicAndTranslit([...texts], ctx as AnswerContext).variants]), 'ar');
+  return withDigitNumbers([...base, ...subjectDropped(base)], ctx.lexicon);
+}
+
+const lexiconNumerals = new WeakMap<object, ReadonlyMap<string, string>>();
+/** Normalized Arabic of every lexicon number whose Hebrew names its value ("שש מאות (600)") -> the value's digits. */
+function numeralsOf(lexicon: Record<string, LexiconItem>): ReadonlyMap<string, string> {
+  let map = lexiconNumerals.get(lexicon);
+  if (map) return map;
+  const out = new Map<string, string>();
+  for (const item of Object.values(lexicon)) {
+    const digits = /\((\d+)\)/.exec(item.he[0] ?? '')?.[1];
+    if (!digits || item.text.byGender) continue;
+    for (const ar of [item.text.ar, ...slashAlternatives(item.text.ar), ...(item.acceptedVariants ?? [])]) {
+      const key = normalizeArabic(ar.replace(/[،,.!؟?]/g, '')).trim();
+      if (key !== '' && !out.has(key)) out.set(key, digits);
+    }
+  }
+  map = out;
+  lexiconNumerals.set(lexicon, map);
+  return map;
+}
+
+const ARABIC_INDIC = '٠١٢٣٤٥٦٧٨٩';
+/**
+ * `candidates` plus, for each one that says a number the lexicon gives a value ("שש מאות (600)"), the same text with that
+ * number in Western and in Arabic-Indic digits: the phone's recognizer writes ستّمية as "600" (Ben's report on u05.l7,
+ * 2026-11-09). A whole candidate that is one number, and each single word that is one, are replaced.
+ */
+export function withDigitNumbers(candidates: readonly string[], lexicon: Record<string, LexiconItem>): string[] {
+  const numerals = numeralsOf(lexicon);
+  const out = [...candidates];
+  if (numerals.size === 0) return out;
+  const add = (v: string) => {
+    for (const form of [v, v.replace(/\d/g, (d) => ARABIC_INDIC[Number(d)]!)]) if (!out.includes(form)) out.push(form);
+  };
+  for (const c of candidates) {
+    const whole = numerals.get(normalizeArabic(c.replace(/[،,.!؟?]/g, '')).trim());
+    if (whole) {
+      add(whole);
+      continue;
+    }
+    let changed = false;
+    const words = c.split(/\s+/).map((w) => {
+      const d = numerals.get(normalizeArabic(w.replace(/[،,.!؟?]/g, '')));
+      if (d) changed = true;
+      return d ?? w;
+    });
+    if (changed) add(words.join(' '));
+  }
+  return out;
+}
+
 function withAlternatives(candidates: string[]): string[] {
   const parts = candidates.flatMap(slashAlternatives).filter((p) => !candidates.includes(p));
   return [...candidates, ...new Set(parts)];
@@ -775,7 +847,7 @@ function checkTyping(
   const answers = exercise.kind === 'type_ar' ? (exercise.answersByGender?.[ctx.addressGender] ?? exercise.answers) : exercise.answers;
   const lex = arabicAndTranslit(answers, ctx);
   const translation = exercise.kind === 'type_ar';
-  const arCandidates = withOptionalYom(translation ? withAlternatives([...answers, ...lex.variants]) : [...answers, ...lex.variants], 'ar');
+  const arCandidates = translation ? withOptionalWords(withAlternatives([...answers, ...lex.variants]), 'ar') : withOptionalYom([...answers, ...lex.variants], 'ar');
   const translitCandidates = withOptionalYom(translation ? withAlternatives(typingTranslits(exercise, ctx)) : typingTranslits(exercise, ctx), 'translit');
   const first = answers[0] ?? '';
   const shown: ArText | string = typingAnswerText(exercise, first, ctx) ?? first;
@@ -825,6 +897,7 @@ function checkDialogueLine(line: Line, a: SimpleAnswer, ctx: AnswerContext): Che
       return { verdict: matchTiles(placed, text.ar), correctAnswer: text };
     }
     case 'say': {
+      if (line.open) return openTurn(line, a, ctx);
       // ADR 0021 §3: graded as a `say_he_to_ar` with `hintHe` and `text`; typed (speaking off) as its `type_ar`.
       const say = sayLineExercise(line);
       if (a.kind !== 'typed') return sayHeToAr(say, a, ctx);
@@ -835,8 +908,23 @@ function checkDialogueLine(line: Line, a: SimpleAnswer, ctx: AnswerContext): Che
     default:
       // A `speak` line's `alsoAccept`: other ways to say it that answer its hint too (Ben's report 2026-10-26, u10.l9: شكرا
       // for يسلمو). The line's own text stays the answer shown.
-      return speech(a, [line.text, ...(line.alsoAccept ?? [])], g);
+      return speech(a, [line.text, ...(line.alsoAccept ?? [])], g, ctx.lexicon);
   }
+}
+
+/**
+ * An unscripted checkpoint turn (`open`, I44): no sentence to match, so any answer of a few course words passes
+ * (`openTurnPasses`), spoken or typed in either script. `text` is the model answer the sheet shows.
+ */
+function openTurn(line: Line, a: SimpleAnswer, ctx: AnswerContext): CheckResult {
+  const correctAnswer = resolveGender(line.text, ctx.addressGender);
+  if (a.kind === 'dont_know') return wrong(correctAnswer);
+  if (a.kind === 'skipped') return { verdict: 'correct', correctAnswer, skipped: true };
+  if (a.kind === 'self') return { verdict: a.ok ? 'correct' : 'wrong', correctAnswer };
+  const t = need(a, 'stt', 'typed');
+  const ok = t.kind === 'stt' ? openTurnPasses(t.transcript, knownWordsOf(ctx)) : openTurnPasses(t.text, knownWordsOf(ctx), t.mode);
+  const retried = t.kind === 'stt' && (t.priorMisses ?? 0) > 0;
+  return ok ? { verdict: 'correct', correctAnswer, ...(retried ? { retried: true as const } : {}) } : wrong(correctAnswer);
 }
 
 /** One check of a story: the same rules as the exercise of that shape (`choice`, `tile_build`), never `almost`. */
@@ -936,11 +1024,11 @@ function checkAnswerLoose(exercise: Exercise, answer: Answer, ctx: AnswerContext
       return { verdict: a.kind === 'pairs' && a.mistakes === 0 ? 'correct' : 'wrong', correctAnswer: correct };
     }
     case 'speak':
-      return speech(answer, [exercise.target], g);
+      return speech(answer, [exercise.target], g, ctx.lexicon);
     case 'say_he_to_ar':
       return sayHeToAr(exercise, answer, ctx);
     case 'speak_respond':
-      return speech(answer, exercise.expected, g, true);
+      return speech(answer, exercise.expected, g, ctx.lexicon, true);
     case 'story': {
       const s = need(answer, 'story');
       const lines = s.checks.map((c) => {

@@ -1,0 +1,154 @@
+# Catch-up lesson (ADR 0023): بقول, متقاعد, لغتي الأم, مسلسل, دراسة, ضغط, بيانو. Uses only u01-u12.
+# TODO(native): جدّي متقاعد, لغتي الأم عبراني, بالعربي بقول شكرا, بتعلّم بيانو (for "I am learning piano"): natural?
+id: u12.l12
+type: intro
+titleHe: "גמלאי, סדרה ופסנתר"
+newItems:
+- c.ba2ool
+- w.musalsal
+- w.piano
+- w.mit2aa3ed
+- c.lughti_il2umm
+- w.diraase
+- w.daghet
+reviewItems:
+- w.jiddi
+- w.sitti
+- w.ibri
+- w.arabi
+- w.shughol
+- c.bit3allam
+- f.bahibb_X
+- w.museeqa
+- c.shu_bta3mal
+- w.kteer
+- w.hada
+- w.shukran
+exercises:
+- kind: intro_card
+  item: c.ba2ool
+- kind: intro_card
+  item: w.musalsal
+- kind: listen_select
+  prompt: w.musalsal
+  options:
+  - סדרה (בטלוויזיה)
+  - שיר
+  - מוזיקה
+  - משחק
+  answer: 0
+- kind: intro_card
+  item: w.piano
+- kind: intro_card
+  item: w.mit2aa3ed
+- kind: tile_build
+  promptHe: סבא שלי גמלאי.
+  answer:
+    ar: جدّي متقاعد.
+    heTranslit: ג'ִדִּי מִתְאַאעֶד.
+  distractors:
+  - ستّي
+  - مسلسل
+  - بيانو
+- kind: intro_card
+  item: c.lughti_il2umm
+- kind: intro_card
+  item: w.diraase
+- kind: intro_card
+  item: w.daghet
+- kind: tip_card
+  titleHe: "בעבודה ובלימודים"
+  bodyHe: "{ar:شغل} = עבודה, {ar:دراسة} = לימודים. {ar:عندي ضغط} = יש לי לחץ, הרבה על הראש. ו{ar:بقول} = אני {אומר|אומרת}: {ar:بالعربي بقول شكرا}."
+  examples:
+  - ar: عندي ضغط كتير بالشغل
+    heTranslit: עִנְדִי צַ'ע'ֶט כְּתִיר בִּשֻּׁע'וֹל
+  - ar: لغتي الأم عبراني
+    heTranslit: לֻע'ְתִי אִלְאֻם עִבְּרַאנִי
+- kind: say_he_to_ar
+  promptHe: שפת האם שלי עברית.
+  target:
+    ar: لغتي الأم عبراني.
+    heTranslit: לֻע'ְתִי אִלְאֻם עִבְּרַאנִי.
+- kind: say_he_to_ar
+  promptHe: "בערבית אני {אומר|אומרת}: תודה."
+  target:
+    ar: بالعربي بقول شكرا.
+    heTranslit: בִּלְעַרַבִּי בַּאוּל שֻכְּרַן.
+- kind: fill_gap
+  meaningHe: יש לי הרבה לחץ בעבודה.
+  sentence:
+    ar: عندي ضغط كتير بالشغل.
+    heTranslit: עִנְדִי צַ'ע'ֶט כְּתִיר בִּשֻּׁע'וֹל.
+  gapIndex: 1
+  options:
+  - ضغط
+  - مسلسل
+  - بيانو
+  answer: 0
+  explainHe: "{ar:ضغط} = לחץ."
+- kind: type_ar
+  promptHe: "{כתוב|כתבי}: פסנתר"
+  answers:
+  - بيانو
+  answersTranslit:
+  - בְּיַאנוֹ
+  - ביאנו
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مسلسل
+      heTranslit: מֻסַלְסַל
+    he: סדרה
+  - ar:
+      ar: دراسة
+      heTranslit: דִּרַאסֶה
+    he: לימודים
+  - ar:
+      ar: ضغط
+      heTranslit: צַ'ע'ֶט
+    he: לחץ
+  - ar:
+      ar: بيانو
+      heTranslit: בְּיַאנוֹ
+    he: פסנתר
+- kind: speak
+  target:
+    ar: بحبّ هاد المسلسل.
+    heTranslit: בַּחִבּ הַאד אִלְמֻסַלְסַל.
+  promptHe: "{אמור|אמרי} בקול: אני {אוהב|אוהבת} את הסדרה הזאת."
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: شو بتعمل؟ / شو بتعملي؟
+      heTranslit: שוּ בְּתִעְמַל? / שוּ בְּתִעְמְלִי?
+      byGender:
+        m:
+          ar: شو بتعمل؟
+          heTranslit: שוּ בְּתִעְמַל?
+        f:
+          ar: شو بتعملي؟
+          heTranslit: שוּ בְּתִעְמְלִי?
+  - speaker: user
+    text:
+      ar: أنا متقاعد. بتعلّم بيانو. / أنا متقاعدة. بتعلّم بيانو.
+      heTranslit: אַנַא מִתְאַאעֶד. בִּתְעַלַּם בְּיַאנוֹ. / אַנַא מִתְאַאעְדֶה. בִּתְעַלַּם בְּיַאנוֹ.
+      byGender:
+        m:
+          ar: أنا متقاعد. بتعلّم بيانو.
+          heTranslit: אַנַא מִתְאַאעֶד. בִּתְעַלַּם בְּיַאנוֹ.
+        f:
+          ar: أنا متقاعدة. بتعلّم بيانو.
+          heTranslit: אַנַא מִתְאַאעְדֶה. בִּתְעַלַּם בְּיַאנוֹ.
+    userTask: say
+    hintHe: 'אני {גמלאי|גמלאית}. אני {לומד|לומדת} פסנתר.'
+  - speaker: karim
+    text:
+      ar: حلو كتير!
+      heTranslit: חִלוּ כְּתִיר!
+  - speaker: user
+    text:
+      ar: بحبّ الموسيقى كتير.
+      heTranslit: בַּחִבּ אִלְמוּסִיאַא כְּתִיר.
+    userTask: speak
+    hintHe: 'אני {אוהב|אוהבת} מוזיקה מאוד.'

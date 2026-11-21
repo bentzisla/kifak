@@ -6,6 +6,7 @@ import type { CourseBundle } from "@app/content-schema";
 import { ttsClipFor, type TtsGender } from "../../../packages/core/src/tts/ttsKey";
 import {
   APP_COURSE_FILE,
+  WEB_COURSE_FILE,
   APP_TTS_ASSETS_FILE,
   appBundleSummary,
   appClipKeys,
@@ -22,7 +23,7 @@ import type { TtsManifestRow } from "./packs";
 const bundle = buildBundle(resolve(__dirname, "../../../content"));
 const realRows = JSON.parse(readFileSync(resolve(__dirname, "../../tts-azure/manifest.json"), "utf8")) as TtsManifestRow[];
 
-const SECTION1_UNITS = ["u00", "r01", "r02", "r03", "r04", "r05", "u01", "u02", "u03", "u04", "u05", "u06", "u07", "u08"];
+const SECTION1_UNITS = ["u00", "r01", "r02", "r03", "r04", "r05", "r06", "u01", "u02", "u03", "u04", "u05", "u06", "u07", "u08"];
 const unitIdsOf = (b: CourseBundle) => b.units.map((u) => u.id);
 
 describe("parseBundleScope", () => {
@@ -104,7 +105,11 @@ function keysNeededBy(unitIds: Set<string>): Set<string> {
   const walk = (node: unknown): void => {
     if (Array.isArray(node)) return node.forEach(walk);
     if (!node || typeof node !== "object") return;
-    if (isArText(node)) return add(node);
+    // An ArText may carry its own speaker (speak_respond's questionAudio), whose voice is in the key.
+    if (isArText(node)) {
+      const speaker = (node as { speaker?: unknown }).speaker;
+      return add(node, typeof speaker === "string" ? genderOf.get(speaker) : undefined);
+    }
     const o = node as Record<string, unknown>;
     if (typeof o.speaker === "string" && isArText(o.text)) {
       add(o.text, genderOf.get(o.speaker));
@@ -226,6 +231,17 @@ describe("writeAppBundle", () => {
     expect(appBundleSummary(summary)).toBe(
       `app bundle (APP_BUNDLE=full): ${ids.length} units (${ids[0]}-${ids[ids.length - 1]}), ${present.length} clips`,
     );
+  });
+
+  it("web-course.json holds Section 0/1 only, whatever the scope (the web app fetches the rest from the packs)", () => {
+    for (const scope of ["full", "section1"] as const) {
+      const { outDir } = run(scope);
+      const web = JSON.parse(readFileSync(join(outDir, WEB_COURSE_FILE), "utf8")) as CourseBundle;
+      expect(unitIdsOf(web)).toEqual(SECTION1_UNITS);
+      expect(web.lexicon).toEqual(bundle.lexicon);
+      expect(web.course).toEqual(bundle.course);
+      expect(web.levelVocab).toEqual(bundle.levelVocab);
+    }
   });
 
   it("section1: app-course.json holds only Section 0/1 units, and the asset map only their clips, with a require path that resolves from the file", () => {

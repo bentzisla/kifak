@@ -79,11 +79,17 @@ export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndex
                   <GlossOnLongPress onTap={locked ? undefined : () => choose(i)}>{item.node}</GlossOnLongPress>
                 </View>
                 {/* The option's own audio, a quiet speaker inside the card at its end (the mockup's cards have no disc beside them). */}
+                {/* With a speaker at the end, the ✓ / ✕ sits beside it in the row, not over it (Ben's report on u31.l2, 2026-11-12). */}
+                {mark && item.audio !== undefined && !grid ? (
+                  <View pointerEvents="none">
+                    <Icon name={mark} size={18} color={isCorrect ? 'success' : 'error'} strokeWidth={3} />
+                  </View>
+                ) : null}
                 {item.audio !== undefined && (
                   <AudioButton size="sm" muted={!enabled} onPress={() => play(item.audio!)} testID={`option-audio-${i}`} />
                 )}
               </View>
-              {mark ? (
+              {mark && !(item.audio !== undefined && !grid) ? (
                 <View style={grid ? styles.gridMark : styles.mark} pointerEvents="none">
                   <Icon name={mark} size={18} color={isCorrect ? 'success' : 'error'} strokeWidth={3} />
                 </View>

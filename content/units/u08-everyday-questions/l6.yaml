@@ -7,7 +7,6 @@ titleHe: "מילה, משפט ועוד פעם"
 newItems:
 - w.kilme
 - w.jumle
-- c.kaman_marra
 - w.ayy
 - c.ishrahli
 reviewItems:
@@ -24,13 +23,12 @@ reviewItems:
 - c.ahlen
 - c.marhaba
 - g.al_article
+- c.kaman_marra
 exercises:
 - kind: intro_card
   item: w.kilme
 - kind: intro_card
   item: w.jumle
-- kind: intro_card
-  item: c.kaman_marra
 - kind: tip_card
   titleHe: "מַרַּה ומַרַה"
   bodyHe: "{ar:مرّة} עם שדה ({ar:ّ}) היא {b:פעם}: {ar:كمان مرّة} = עוד פעם. {ar:مرة} בלי שדה היא {b:אישה}, מיחידת המשפחה. כשלא שמעת טוב אומרים {ar:ما فهمت. كمان مرّة}."

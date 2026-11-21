@@ -1,9 +1,9 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Platform, Pressable, View } from 'react-native';
+import { Linking, Platform, Pressable, View } from 'react-native';
 
 import { heG } from '@app/core';
-import { appVersion, changelog, contentDownloadsEnabled, useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
+import { appVersion, contentDownloadsEnabled, whatsNew, WHATS_NEW_SETTINGS_VERSIONS, useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
 import type { AudioSpeed } from '@/data/deviceState';
 import { voiceStore } from '@/data/voice';
 import { AppText, Button, Icon, Screen, SegmentedControl, mk, useTheme } from '@/ui';
@@ -11,6 +11,7 @@ import { AppText, Button, Icon, Screen, SegmentedControl, mk, useTheme } from '@
 import { AccountCard } from '@/features/account/AccountCard';
 
 import { useAccountStore } from '@/features/account';
+import { privacyPolicyUrl, termsUrl } from '@/features/account/runtime';
 import { CollapseControl } from '@/features/whatsNew/CollapseControl';
 import { useSessionOpen } from '@/features/whatsNew/sessionOpen';
 
@@ -80,7 +81,7 @@ function DeleteRecordingsRow() {
 }
 
 function ChangelogEntry({ version, date, items }: { version: string; date: string; items: string[] }) {
-  const [open, toggle] = useSessionOpen(`whats-new-${version}`, true);
+  const [open, toggle] = useSessionOpen(`whats-new-${version}`, false);
   const gender = useAppStore((s) => s.prefs.addressGender);
   return (
     <View style={{ gap: 8 }} testID={`whats-new-entry-${version}`}>
@@ -115,13 +116,13 @@ function ChangelogEntry({ version, date, items }: { version: string; date: strin
   );
 }
 
-/** "מה חדש" as a row of the "עוד" group, the version beside it; the entries open under it. */
+/** "מה חדש" as a row of the "עוד" group, the version beside it; the last five learner-facing entries open under it, collapsed (D9). */
 function WhatsNewRow() {
   const [open, toggle] = useSessionOpen('whats-new-list', false);
   return (
     <DisclosureRow testID="whats-new-list-toggle" title="מה חדש" value={appVersion.split('.').slice(0, 2).join('.')} open={open} onPress={toggle}>
       <View style={{ gap: 16, paddingTop: 4 }} testID="whats-new-list">
-        {changelog.map((entry) => (
+        {whatsNew.slice(0, WHATS_NEW_SETTINGS_VERSIONS).map((entry) => (
           <ChangelogEntry key={entry.version} version={entry.version} date={entry.date} items={entry.items} />
         ))}
       </View>
@@ -402,6 +403,18 @@ export function SettingsScreen() {
                 ? 'ההתקדמות נשמרת במכשיר ומגובה בחשבון שלך. לא נאספים נתוני שימוש.'
                 : 'ההתקדמות נשמרת רק במכשיר הזה. החשבון אופציונלי, ולא נאספים נתוני שימוש.'}
             </AppText>
+            {privacyPolicyUrl ? (
+              <>
+                <Divider />
+                <DisclosureRow testID="settings-privacy" title="מדיניות פרטיות" onPress={() => void Linking.openURL(privacyPolicyUrl)} />
+              </>
+            ) : null}
+            {termsUrl ? (
+              <>
+                <Divider />
+                <DisclosureRow testID="settings-terms" title="תנאי שימוש" onPress={() => void Linking.openURL(termsUrl)} />
+              </>
+            ) : null}
           </Group>
 
           <ResetProgress />

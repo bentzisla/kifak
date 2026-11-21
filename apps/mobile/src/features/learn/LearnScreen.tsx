@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { course, finishedSectionId, getLesson, getUnit, lexicon, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled, wordCatchUpLessons } from '@/data';
+import { course, finishedSectionId, getLesson, getUnit, lexicon, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled, openCatchUpLessons } from '@/data';
 import { AccentProvider, AppText, Card, Icon, Screen, accentForUnit, accents, elevation, fonts, surfaceShadow, mk, useNow, useTheme } from '@/ui';
 import { endEdge, endPadding, rowFromRight, startEdge, textAlignStart } from '@/features/lesson/components/layout';
 import { getQueuedReasonShort } from '@/features/storage/labels';
@@ -18,9 +18,10 @@ import { TipBody } from '@/features/lesson/components/TipBody';
 import { UpdatePrompt } from '@/features/update/UpdatePrompt';
 import { characterImages } from '@/features/characters/art';
 import { canDoShort } from './canDo';
+import { coverWord } from './coverWord';
 import { LESSON_MINUTES } from './continueHero';
 import { unitPose, useUnitHost } from './useUnitHost';
-import { CatchUpCard } from './CatchUpCard';
+import { ResumeCard } from './ResumeCard';
 import { DeepCard } from '@/features/deep/DeepCard';
 import { ContinuePath, unitIdOf, unitLabelHe, useContinueAction, useReviewFirst } from './ContinuePath';
 import { WeekStrip } from './WeekRow';
@@ -137,15 +138,18 @@ function TodayHeader() {
   );
 }
 
-/** A floating button that scrolls to a row out of view, its arrow pointing to where the row is (Ben, 2026-10-24). */
-function JumpPill({ label, direction, onPress, testID }: { label: string; direction: 'up' | 'down'; onPress: () => void; testID: string }) {
+/**
+ * A floating button that scrolls to a row out of view, its arrow pointing to where the row is (Ben, 2026-10-24). With no
+ * direction it leads back from another part of the course, and shows a target instead of an arrow (Ben, 2026-11-07).
+ */
+function JumpPill({ label, direction, onPress, testID }: { label: string; direction?: 'up' | 'down'; onPress: () => void; testID: string }) {
   const { theme, colorScheme } = useTheme();
   return (
     <Pressable
       testID={testID}
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${label}, ${direction === 'up' ? 'למעלה' : 'למטה'}`}
+      accessibilityLabel={direction ? `${label}, ${direction === 'up' ? 'למעלה' : 'למטה'}` : label}
       style={({ pressed }) => ({
         flexDirection: 'row',
         alignItems: 'center',
@@ -158,9 +162,13 @@ function JumpPill({ label, direction, onPress, testID }: { label: string; direct
         ...surfaceShadow(elevation.shadowMd, colorScheme),
       })}
     >
-      <View style={{ transform: [{ rotate: direction === 'up' ? '180deg' : '0deg' }] }}>
-        <Icon name="chevronDown" size={18} color="onPrimaryFill" />
-      </View>
+      {direction ? (
+        <View style={{ transform: [{ rotate: direction === 'up' ? '180deg' : '0deg' }] }}>
+          <Icon name="chevronDown" size={18} color="onPrimaryFill" />
+        </View>
+      ) : (
+        <Icon name="target" size={18} color="onPrimaryFill" />
+      )}
       <AppText variant="heBodyStrong" color="onPrimaryFill" maxFontSizeMultiplier={1.4}>
         {label}
       </AppText>
@@ -389,7 +397,7 @@ function SectionRefreshRow({ state, count, onOpen }: { state: 'locked' | 'curren
       <View style={{ flex: 1 }}>
         <AppText variant="heBodyStrong" color={state === 'locked' ? 'textSecondary' : 'text'}>רענון סוף החלק</AppText>
         <AppText variant="heSmall" color="textSecondary">
-          {current ? `${count} מילים לרענון` : state === 'done' ? 'הושלם' : 'נפתח בסוף החלק'}
+          {current ? (count === 1 ? 'מילה אחת לרענון' : `${count} מילים לרענון`) : state === 'done' ? 'הושלם' : 'נפתח בסוף החלק'}
         </AppText>
       </View>
     </Pressable>
@@ -414,10 +422,10 @@ function UnitCover({ unitId, label, title, state, big }: { unitId: string; label
   const gender = useAppStore((s) => s.prefs.addressGender);
   const host = useUnitHost(big ? unitId : undefined);
   const art = host ? characterImages(host, unitPose(unitId)) : undefined;
-  const keyId = (getUnit(unitId)?.newItems ?? []).find((id) => !id.startsWith('g.') && lexicon[id]);
+  const itemWords = (getUnit(unitId)?.newItems ?? []).filter((id) => !id.startsWith('g.') && lexicon[id]).map((id) => resolveGender(lexicon[id]!.text, gender).ar);
   // A reading unit has no words of its own: its cover shows the letters it teaches, apart (the mockup's "ا ب ت").
   const letters = getUnit(unitId)?.newLetters;
-  const keyWord = keyId ? resolveGender(lexicon[keyId]!.text, gender).ar : letters?.length ? letters.slice(0, 3).join(' ') : undefined;
+  const keyWord = coverWord(itemWords) ?? (letters?.length ? letters.slice(0, 3).join(' ') : undefined);
   const fade = state === 'locked' ? 0.55 : 1;
   const arStyle = { fontFamily: fonts.fontAr[500], color: c.onPrimaryFill, writingDirection: 'rtl' as const };
   if (!big) {
@@ -708,8 +716,8 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
   const nextRowRef = useRef<View>(null);
   const viewportH = useRef(0);
   const path = useAppStore((s) => s.path);
-  // ADR 0023: the catch-up lessons that teach words; the first one is the "לשיעור ההשלמה" button's target.
-  const catchUp = useMemo(() => wordCatchUpLessons(steps, path), [steps, path]);
+  // ADR 0023: the catch-up lessons (words or not); the first one is the "לשיעור ההשלמה" button's target.
+  const catchUp = useMemo(() => openCatchUpLessons(steps, path), [steps, path]);
   const catchUpRowRef = useRef<View>(null);
   const scrollY = useRef(0);
   const lastMeasure = useRef(0);
@@ -878,12 +886,35 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const shown = sections.find((sec) => sec.id === (shownId ?? currentSectionId));
   const nextSection = shown ? sections[sections.indexOf(shown) + 1] : undefined;
+  // Looking at another part of the course than the learner's own: a button leads back to their place (Ben, 2026-11-07).
+  const elsewhere = shown !== undefined && shown.id !== currentSectionId;
+  const returning = useRef(false);
+  const backToMyPlace = useCallback(() => {
+    returning.current = true;
+    setPickerOpen(false);
+    setShownId(undefined);
+  }, []);
+  useEffect(() => {
+    // Once the learner's part is on screen again, its next row is mounted: scroll to it.
+    if (!returning.current || elsewhere) return;
+    returning.current = false;
+    const t = setTimeout(() => jumpTo(nextRowRef, true), 50);
+    return () => clearTimeout(t);
+  }, [elsewhere, jumpTo]);
+  // Another part shows other rows: say again which targets are out of view.
+  useEffect(() => {
+    const t = setTimeout(measureAway, 300);
+    return () => clearTimeout(t);
+  }, [measureAway, shown?.id]);
   const currentReadingUnit = shown?.id === 0 ? shown.units.find((u) => u.items.some((i) => i.index === nextIndex))?.id : undefined;
 
   const statusOf = (items: Item[]): UnitState => {
     if (!items.length) return 'soon';
     if (items.every((i) => isDone(i.index))) return 'done';
     if (items.some((i) => i.index === nextIndex)) return 'current';
+    // A finished unit that gained a lesson later (a catch-up lesson, ADR 0023): every step is behind the frontier and
+    // the unplayed ones are new, so the unit is open, not locked.
+    if (items.every((i) => i.index < nextIndex)) return 'current';
     return 'locked';
   };
 
@@ -922,7 +953,7 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
             </View>
             <AccountNotice />
             <NudgeCard onGo={onContinue} />
-            <CatchUpCard onOpen={openStep} />
+            <ResumeCard />
             <ContinuePath onContinue={onContinue} />
             <DeepCard />
 
@@ -1063,13 +1094,16 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
         </>
       ) : null}
     </Screen>
-    {variant === 'path' && !lockedNote && (away.next || (catchUp.length > 0 && away.catchUp)) ? (
+    {variant === 'path' && !lockedNote && (elsewhere || away.next || (catchUp.length > 0 && away.catchUp)) ? (
       <View
         testID="jump-buttons"
         pointerEvents="box-none"
         style={{ position: 'absolute', start: theme.space.gutter, end: theme.space.gutter, bottom: theme.space.s5, flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: theme.space.s2 }}
       >
-        {away.next ? (
+        {elsewhere ? (
+          <JumpPill testID="jump-my-place" label="חזרה למקום שלי" onPress={backToMyPlace} />
+        ) : null}
+        {!elsewhere && away.next ? (
           <JumpPill testID="jump-next" label="לשיעור הבא" direction={away.next} onPress={() => jumpTo(nextRowRef, true)} />
         ) : null}
         {catchUp.length > 0 && away.catchUp ? (

@@ -7,6 +7,7 @@ import { accountRoutes } from "./routes/account";
 import { appReleaseRoutes, downloadRoutes } from "./routes/appRelease";
 import { clientErrorRoutes } from "./routes/clientErrors";
 import { invitePageRoutes } from "./routes/invitePage";
+import { legalRoutes } from "./routes/legal";
 import { createV1 } from "./routes/v1";
 
 /**
@@ -28,9 +29,11 @@ export function createApp(overrides: Partial<AppDeps> = {}) {
   app.route("/v1", createV1(deps));
   app.route("/account", accountRoutes());
   app.route("/i", invitePageRoutes(deps));
+  // The privacy policy and terms of use (/privacy, /terms): Play and the Google consent screen link them.
+  app.route("/", legalRoutes());
 
   // Not the API: the web app, content packs and placeholder page. With `run_worker_first` in wrangler.jsonc
-  // only /v1, /i, /account and /download reach this Worker, so this serves the asset layer for those that are not code yet.
+  // only /v1, /i, /account, /download, /privacy and /terms reach this Worker, so this serves the asset layer for those that are not code yet.
   app.all("*", (c) => c.env.ASSETS.fetch(c.req.raw));
 
   app.onError(onError);

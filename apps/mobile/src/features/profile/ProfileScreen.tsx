@@ -2,11 +2,13 @@ import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
-import { heG } from '@app/core';
-import { course, getUnit, useAppStore } from '@/data';
+import { heG, SCALE_LEVELS } from '@app/core';
+import { useAppStore } from '@/data';
 import { AccentProvider, AppText, ArchFrame, Icon, Screen, accentForUnit, useTheme } from '@/ui';
 import { endEdge } from '@/features/lesson/components/layout';
 import { unitIdOf, useContinueAction } from '@/features/learn/ContinuePath';
+import { iso, LADDER_NAME } from '@/features/learn/levelFormat';
+import { useLevel } from '@/features/learn/useLevel';
 
 
 import { PracticeCalendar } from './PracticeCalendar';
@@ -110,21 +112,21 @@ function sinceOf(xpHistory: Readonly<Record<string, number>>): string | undefine
   return `${MONTHS[Number(m) - 1]} ${y}`;
 }
 
-/** The mockup's level line: the part of the course being learned ("A1 · השיחה הראשונה"), its share done, as a bar. */
+/**
+ * The mockup's level line: the learner's level on the scale and its short name ("A2 · מסתדר בחיי היום-יום"), with how far
+ * the material is toward the next level, as a bar. The same estimate as the level map it opens (`useLevel`), so the two
+ * never disagree (Ben's report, 2026-11-09: Me showed A2+ from the section being learned while the map showed Pre-A1).
+ */
 function LevelBar() {
   const { theme } = useTheme();
   const router = useRouter();
   const unitId = unitIdOf(useContinueAction()) ?? 'u01';
-  const done = useAppStore((s) => s.lessonProgress);
-  const section = course.course.sections.find((sec) => sec.units.some((u) => u.id === unitId));
-  if (!section) return null;
-  // A unit lists its lessons by local id (`l1`); progress is keyed by the full id (`u01.l1`).
-  const lessons = section.units.flatMap((u) => (getUnit(u.id)?.lessons ?? []).map((l) => (l.includes('.') ? l : `${u.id}.${l}`)));
-  if (lessons.length === 0) return null;
-  const ratio = lessons.filter((id) => id in done).length / lessons.length;
-  // "Pre-A1 → A1": the level this part leads to.
-  const level = section.cefr?.split('→').pop()?.trim();
-  const name = level ? `${level} · ${section.titleHe}` : section.titleHe;
+  const est = useLevel();
+  const top = SCALE_LEVELS.length - 1;
+  const position = Math.max(0, Math.min(top, est.position));
+  // Past the last level the bar is full; otherwise the share of the way to the next level.
+  const ratio = position >= top ? 1 : position - Math.floor(position);
+  const name = `${iso(est.level)} · ${LADDER_NAME[est.level] ?? ''}`;
   return (
     <AccentProvider accent={accentForUnit(unitId)}>
       <Pressable
@@ -132,10 +134,10 @@ function LevelBar() {
         onPress={() => router.push('/level' as never)}
         style={({ pressed }) => ({ gap: theme.space.s2, opacity: pressed ? 0.7 : 1 })}
         accessibilityRole="button"
-        accessibilityLabel={`${name}, ${Math.round(ratio * 100)}%. מפת הרמות`}
+        accessibilityLabel={`${est.level}, ${Math.round(ratio * 100)}%. מפת הרמות`}
       >
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-          <AppText variant="heSmall" style={{ fontFamily: 'Heebo_800ExtraBold' }}>{name}</AppText>
+          <AppText variant="heSmall" style={{ fontFamily: 'Heebo_800ExtraBold' }} testID="profile-level-name">{name}</AppText>
           <AppText variant="heSmall" style={{ fontFamily: 'Heebo_800ExtraBold', fontVariant: ['tabular-nums'] }}>{`${Math.round(ratio * 100)}%`}</AppText>
         </View>
         <LevelTrack ratio={ratio} />
@@ -186,9 +188,9 @@ function Kpis() {
   );
   return (
     <View style={{ flexDirection: 'row', gap: theme.space.s3 }} testID="profile-kpis">
-      {tile(words, 'מילים', 'kpi-words')}
-      {tile(lessons, 'שיעורים', 'kpi-lessons')}
-      {tile(streak, 'ימים ברצף', 'kpi-streak')}
+      {tile(words, words === 1 ? 'מילה' : 'מילים', 'kpi-words')}
+      {tile(lessons, lessons === 1 ? 'שיעור' : 'שיעורים', 'kpi-lessons')}
+      {tile(streak, streak === 1 ? 'יום ברצף' : 'ימים ברצף', 'kpi-streak')}
     </View>
   );
 }

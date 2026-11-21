@@ -137,17 +137,10 @@ exercises:
     heTranslit: וּאִנְתִ?
   promptHe: '{שאל|שאלי} את ג''ודי: ואת?'
 - kind: say_he_to_ar
-  promptHe: מה {שְׁלוֹמְךָ|שְׁלוֹמֵךְ}?
+  promptHe: '{שאל|שאלי} את כרים: מה שלומך?'
   target:
-    ar: كيفك؟
-    heTranslit: כִּיפַכּ / כִּיפִכּ
-    byGender:
-      m:
-        ar: كيفَك؟
-        heTranslit: כִּיפַכּ
-      f:
-        ar: كيفِك؟
-        heTranslit: כִּיפִכּ
+    ar: كيفَك؟
+    heTranslit: כִּיפַכּ
 - kind: speak
   target:
     ar: كلّه تمام

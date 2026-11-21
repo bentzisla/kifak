@@ -1,0 +1,295 @@
+items:
+- id: g.3am_vs_b
+  kind: grammar
+  text:
+    ar: بشرب قهوة كلّ يوم · هلّق عم بشرب قهوة
+    heTranslit: בַּשְרַבּ אַהְוֶה כֻּלּ יוֹם · הַלַּא עַם בַּשְרַבּ אַהְוֶה
+  he:
+  - בדרך כלל או עכשיו? {ar:عم} לפני הפועל = עכשיו, באמצע
+  importance: 2
+  heExamples:
+  - אני שותה קפה כל יום
+  - עכשיו אני שותה קפה
+  audio: []
+  introducedIn: u33.l1
+  tags:
+  - u33
+  reviewStatus: draft
+- id: c.shu_3am_bta3mal
+  kind: chunk
+  text:
+    ar: شو عم بتعمل؟ / شو عم بتعملي؟
+    heTranslit: שוּ עַם בְּתִעְמַל? / שוּ עַם בְּתִעְמְלִי?
+    byGender:
+      m:
+        ar: شو عم بتعمل؟
+        heTranslit: שוּ עַם בְּתִעְמַל?
+      f:
+        ar: شو عم بتعملي؟
+        heTranslit: שוּ עַם בְּתִעְמְלִי?
+  he:
+  - "{מה אתה עושה עכשיו?|מה את עושה עכשיו?}"
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u33.l1
+  tags:
+  - u33
+  reviewStatus: draft
+- id: c.bahadder
+  kind: chunk
+  text:
+    ar: بحضّر
+    heTranslit: בְּחַצֵּ'ר
+  he:
+  - אני {מכין|מכינה}
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u33.l1
+  tags:
+  - u33
+  reviewStatus: draft
+- id: f.batfarraj_3ala_X
+  kind: frame
+  text:
+    ar: بتفرّج على ___
+    heTranslit: בַּתְפַרַּג' עַלַא ___
+  he:
+  - אני צופה ב___
+  importance: 3
+  audio: []
+  introducedIn: u33.l1
+  tags:
+  - u33
+  reviewStatus: draft
+- id: w.qaa3ed
+  kind: word
+  text:
+    ar: قاعد / قاعدة
+    heTranslit: אַאעֵד / אַאעְדֶה
+  he:
+  - יושב / יושבת
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u33.l2
+  tags:
+  - u33
+  reviewStatus: draft
+- id: w.waaqef
+  kind: word
+  text:
+    ar: واقف / واقفة
+    heTranslit: וַאאֵף / וַאאְפֶה
+  he:
+  - עומד / עומדת
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u33.l2
+  tags:
+  - u33
+  reviewStatus: draft
+- id: w.naayem
+  kind: word
+  text:
+    ar: نايم / نايمة
+    heTranslit: נַאיֵם / נַאיְמֶה
+  he:
+  - ישן / ישנה (עכשיו)
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u33.l2
+  tags:
+  - u33
+  reviewStatus: draft
+- id: w.saa7i
+  kind: word
+  text:
+    ar: صاحي / صاحية
+    heTranslit: צַאחִי / צַאחְיֶה
+  he:
+  - ער / ערה
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u33.l2
+  tags:
+  - u33
+  reviewStatus: draft
+- id: c.lissa_naayem
+  kind: chunk
+  text:
+    ar: لسّا نايم / لسّا نايمة
+    heTranslit: לִסַּא נַאיֵם / לִסַּא נַאיְמֶה
+  he:
+  - עדיין ישן / עדיין ישנה
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u33.l2
+  tags:
+  - u33
+  reviewStatus: draft
+- id: w.3aaref
+  kind: word
+  text:
+    ar: عارف / عارفة
+    heTranslit: עַארֵף / עַארְפֶה
+  he:
+  - יודע / יודעת
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u33.l3
+  tags:
+  - u33
+  reviewStatus: draft
+- id: c.faahem_3alayy
+  kind: chunk
+  text:
+    ar: فاهم عليّ؟ / فاهمة عليّ؟
+    heTranslit: פַאהֵם עַלַיּ? / פַאהְמֶה עַלַיּ?
+  he:
+  - אתה מבין אותי? / את מבינה אותי?
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u33.l3
+  tags:
+  - u33
+  reviewStatus: draft
+- id: w.shaayef
+  kind: word
+  text:
+    ar: شايف / شايفة
+    heTranslit: שַאיֵף / שַאיְפֶה
+  he:
+  - רואה (גבר) / רואה (אישה)
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u33.l3
+  tags:
+  - u33
+  reviewStatus: draft
+- id: w.saame3
+  kind: word
+  text:
+    ar: سامع / سامعة
+    heTranslit: סַאמֵע / סַאמְעַה
+  he:
+  - שומע / שומעת (עכשיו)
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u33.l3
+  tags:
+  - u33
+  reviewStatus: draft
+- id: w.mistanni
+  kind: word
+  text:
+    ar: مستنّي / مستنّية
+    heTranslit: מִסְתַנִּי / מִסְתַנְּיֶה
+  he:
+  - מחכה (גבר) / מחכה (אישה)
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u33.l3
+  tags:
+  - u33
+  reviewStatus: draft
+- id: g.participle
+  kind: grammar
+  text:
+    ar: قاعد · قاعدة · قاعدين · ساكن · ساكنة · ساكنين
+    heTranslit: אַאעֵד · אַאעְדֶה · אַאעְדִין · סַאכֶּן · סַאכְּנֶה · סַאכְּנִין
+  he:
+  - "בינוני: זכר, נקבה, רבים, כמו בעברית"
+  importance: 2
+  heExamples:
+  - יושב
+  - יושבת
+  - יושבים
+  - גר
+  - גרה
+  - גרים
+  audio: []
+  introducedIn: u33.l4
+  tags:
+  - u33
+  reviewStatus: draft
+- id: w.taale3
+  kind: word
+  text:
+    ar: طالع / طالعة
+    heTranslit: טַאלֵע / טַאלְעַה
+  he:
+  - יוצא / יוצאת (מהבית, עכשיו)
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u33.l4
+  tags:
+  - u33
+  reviewStatus: draft
+- id: w.raaje3
+  kind: word
+  text:
+    ar: راجع / راجعة
+    heTranslit: רַאגֵ'ע / רַאגְ'עַה
+  he:
+  - חוזר / חוזרת (בדרך חזרה)
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u33.l4
+  tags:
+  - u33
+  reviewStatus: draft
+- id: w.msaafer
+  kind: word
+  text:
+    ar: مسافر / مسافرة
+    heTranslit: מְסַאפֵר / מְסַאפְרַה
+  he:
+  - נוסע / נוסעת (לחו"ל או לעיר אחרת)
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u33.l4
+  tags:
+  - u33
+  reviewStatus: draft
+- id: c.shu_3am_bisir
+  kind: chunk
+  text:
+    ar: شو عم بصير؟
+    heTranslit: שוּ עַם בְּצִיר?
+  he:
+  - מה קורה (עכשיו)?
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u33.l5
+  tags:
+  - u33
+  reviewStatus: draft
+- id: c.ba3d_khams_daqayeq
+  kind: chunk
+  text:
+    ar: بعد خمس دقايق
+    heTranslit: בַּעְד ח'ַמְס דַאאַיֶא
+  he:
+  - בעוד חמש דקות
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u33.l5
+  tags:
+  - u33
+  reviewStatus: draft

@@ -367,7 +367,7 @@ describe('testOutOffer on the real course', () => {
   it('offers the checkpoint of u01 and a unit test for u12 (no checkpoint)', () => {
     const u01 = testOutOffer({ bundle, steps: realSteps, completed: done(lessonStep('u01.l1'), lessonStep('u01.l2')), runs: [run('u01.l1'), run('u01.l2')] });
     expect(u01?.target).toEqual({ kind: 'checkpoint', unitId: 'u01' });
-    expect(lessonIds(u01!.skips)).toEqual(['u01.l3', 'u01.l4', 'u01.l5', 'u01.l6']); // l6: the catch-up lesson (ADR 0023)
+    expect(lessonIds(u01!.skips)).toEqual(['u01.l3', 'u01.l4', 'u01.l5', 'u01.l6', 'u01.l7', 'u01.l8']); // l6-l8: the catch-up lessons (ADR 0023)
     const u12 = testOutOffer({ bundle, steps: realSteps, completed: done(lessonStep('u12.l1'), lessonStep('u12.l2')), runs: [run('u12.l1'), run('u12.l2')] });
     expect(u12?.target).toEqual({ kind: 'unittest', unitId: 'u12' });
     expect(lessonIds(u12!.skips)).toEqual(bundle.units.find((u) => u.id === 'u12')!.lessonsData.map((l) => l.id).slice(2)); // catch-up lessons included (ADR 0023)

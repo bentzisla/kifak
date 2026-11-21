@@ -328,7 +328,7 @@ function WeekCard(p: Props) {
         </View>
         <View style={s.big}>
           <Text testID="complete-streak" style={s.bigB}>{String(p.streak)}</Text>
-          <Text style={s.bigL}>ימים ברצף</Text>
+          <Text style={s.bigL}>{p.streak === 1 ? 'יום ברצף' : 'ימים ברצף'}</Text>
         </View>
       </View>
       <View style={{ marginTop: mk(6) }}>

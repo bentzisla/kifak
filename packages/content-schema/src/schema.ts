@@ -82,6 +82,10 @@ export const DialogueLine = z.strictObject({
   options: z.array(ArText).optional(),
   answer: z.number().int().optional(),
   distractors: z.array(z.string()).optional(),
+  // An unscripted checkpoint turn (I44, schema 8): a learner `speak` line with a `hintHe` that asks an open question. The
+  // learner answers in their own words; `text` is only a model answer, and any answer of a few course words passes
+  // (core `openTurnPasses`). Only in a unit's checkpoint.
+  open: z.literal(true).optional(),
 });
 export type DialogueLine = z.infer<typeof DialogueLine>;
 

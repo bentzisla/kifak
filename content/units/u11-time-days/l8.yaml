@@ -98,6 +98,27 @@ exercises:
   - מרץ
   - יוני
   answer: 0
+- kind: listen_select
+  prompt:
+    ar: الساعة ثلاثة و نص
+    heTranslit: אִסַּאעַה תַלַאתֶה וּנֻצּ
+  options:
+  - '3:15'
+  - '3:30'
+  - '13:00'
+  - '2:30'
+  answer: 1
+  explainHe: "{ar:و نص} = וחצי."
+- kind: listen_select
+  prompt:
+    ar: الساعة عشرة
+    heTranslit: אִסַּאעַה עַשְׁרַה
+  options:
+  - '10:00'
+  - '2:00'
+  - '10:30'
+  - '12:00'
+  answer: 0
 - kind: match_pairs
   pairs:
   - ar:

@@ -1,6 +1,6 @@
 # כיפכ (Kifak)
 
-**כיפכ** (from كيفك, "how are you?") is a short-lesson app (iOS + Android + web) for learning **spoken Israeli/Palestinian Levantine Arabic** as a Hebrew speaker, as fast as possible. Android package and iOS bundle id: `com.bentzisla.kifak`; URL scheme `kifak://`.
+**כיפכ** (from كيفك, "how are you?") is a short-lesson app (iOS + Android + web) for learning **spoken Israeli/Palestinian Levantine Arabic** as a Hebrew speaker, as fast as possible. Android package and iOS bundle id: `app.kifak`; URL scheme `kifak://`.
 
 ## Goals
 - Focus on the spoken dialect, not Modern Standard Arabic
@@ -28,7 +28,7 @@ Accounts, the Worker and Google sign-in need setup: `apps/mobile/AUTH-SETUP.md`,
 
 - How the code is laid out and the rules for working in it: `CLAUDE.md`
 - Vision and principles: `docs/00-vision.md`; product: `docs/01-product-spec.md`; architecture: `docs/02-architecture.md`
-- Curriculum constitution (dialect, MSA guard, Hebrew transliteration): `docs/04-curriculum.md`; syllabus to C2: `docs/07-syllabus.md`
+- Curriculum constitution (dialect, MSA guard, Hebrew transliteration): `docs/04-curriculum.md`; syllabus to B2 and deepening: `docs/07-syllabus.md`
 - Content schema and validator rules: `docs/05-content-schema.md`; unit specs `docs/curriculum/`, lesson YAML `content/units/`
 - Decisions: `docs/adr/README.md`; what is open: `docs/open-items.md`, `docs/native-review-backlog.md`
 - The current fix plan: `docs/audit/2026-10-25-full-scan/README.md`; releasing: `docs/release.md`

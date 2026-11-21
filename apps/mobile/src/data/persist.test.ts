@@ -111,7 +111,7 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
   ) {
     const day = dayOf(now);
     streak = recordActivity(streak, day);
-    return writeSession(on, { target, result, now, day, eventId: idN(++counter), streak, steps: path, includeSection0: true, ...extra });
+    return writeSession(on, { target, result, now, day, dayOf, eventId: idN(++counter), streak, steps: path, includeSection0: true, ...extra });
   }
 
   const lesson = (lessonId: string): SessionTarget => ({ kind: 'lesson', lessonId });
@@ -816,6 +816,25 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
       expect(summaryOfLog.streak).toEqual(await repo.getStreak());
 
       expect(deriveLessonBest(events)).toEqual(Object.fromEntries((await repo.getLessonProgress()).map((p) => [p.lessonId, { bestAccuracy: p.bestAccuracy, completedAt: p.completedAt }])));
+    });
+
+    it('holds for same-day grades and recognition-only grades (decision D10)', async () => {
+      await play(lesson('u01.l1'), summary({ grades: [['w.a', 'good'], ['w.b', 'good']] }), at(5, 8));
+      const first = await repo.getCards(['w.a', 'w.b']);
+      // Later the same day: nothing moves but an `again`, which only brings the due date to a day from now.
+      await play(lesson('u01.l2'), summary({ grades: [['w.a', 'hard'], ['w.b', 'again']] }), at(5, 10));
+      const sameDay = await repo.getCards(['w.a', 'w.b']);
+      expect(sameDay['w.a']).toEqual(first['w.a']);
+      expect(sameDay['w.b']!.reps).toBe(first['w.b']!.reps);
+      expect(sameDay['w.b']!.due).toBe(new Date(at(6, 10)).toISOString());
+      // A recognition-only `hard` the next day, before the card is due, changes nothing but is logged as such.
+      await play({ kind: 'review' }, summary({ itemGrades: [{ itemId: 'w.a', grade: 'hard', recognitionOnly: true }] }), at(6, 8));
+      expect((await repo.getCards(['w.a']))['w.a']).toEqual(first['w.a']);
+      const events = await repo.listEvents();
+      const last = events[events.length - 1]!;
+      expect(last.type === 'session' && last.reviews).toEqual([{ itemId: 'w.a', grade: 'hard', at: at(6, 8).toISOString(), recognitionOnly: true }]);
+      for (const e of events) expect(SyncEvent.safeParse(e).success).toBe(true);
+      expect(deriveCards(events)).toEqual(await repo.getCards());
     });
 
     it('holds for a fresh install too (no baseline at all)', async () => {

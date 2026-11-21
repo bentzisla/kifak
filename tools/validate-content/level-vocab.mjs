@@ -58,6 +58,11 @@ export function checkLevelVocab(contentDir, lexicon, unitIds, report) {
       delete levels[lv];
     }
   }
+  // ADR 0027 §2: the levels whose list is complete enough for the app to prove a learner against.
+  if (data.verifiable !== undefined) {
+    if (!Array.isArray(data.verifiable)) report.error(file, 'verifiable', 'verifiable must be a list of levels, e.g. [A1, A2]');
+    else for (const lv of data.verifiable) if (!(lv in levels)) report.error(file, 'verifiable', `verifiable: "${lv}" is not one of ${Object.keys(levels).join(', ')}`);
+  }
   const words = Array.isArray(data.words) ? data.words : [];
   if (!Array.isArray(data.words)) report.error(file, 'words', 'words must be a list');
 

@@ -1,0 +1,140 @@
+id: u32.l1
+type: intro
+titleHe: "בקבלה במרפאה"
+newItems:
+- w.3iyade
+- w.istiqbal
+- w.hawiyye
+- c.ija_dorak
+- c.awwal_marra
+- w.tawari
+reviewItems:
+- w.mustashfa
+- w.doktor
+- w.maw3ed
+- f.endi_X
+- c.3ind_doktor
+- c.biddi_a3mal_maw3ed
+- c.law_samaht
+- w.ween
+- c.marhaba
+- w.hon
+- c.istanna
+- c.tfaddal
+- w.mumarrid
+exercises:
+- kind: intro_card
+  item: w.3iyade
+- kind: intro_card
+  item: w.istiqbal
+- kind: intro_card
+  item: w.hawiyye
+- kind: tip_card
+  titleHe: בקבלה של המרפאה
+  bodyHe: |-
+    במרפאה ({ar:العيادة}) ניגשים קודם לקבלה ({ar:الاستقبال}).
+    אומרים למה באתם: {ar:عندي موعد عند الدكتورة نادية}.
+    בקבלה מבקשים את תעודת הזהות: {ar:الهويّة، لو سمحت}.
+  examples:
+  - ar: عندي موعد عند الدكتورة نادية.
+    heTranslit: עִנְדִי מַוְעֵד עִנְד אִדֹּכְּתוֹרַה נַאדְיֶה.
+  - ar: الهويّة، لو سمحت.
+    heTranslit: אִלְהַוִיֶּה, לַו סַמַחְתּ.
+- kind: listen_select
+  prompt: w.istiqbal
+  options:
+  - קבלה (הדלפק בכניסה)
+  - מרפאה
+  - בית מרקחת
+  - בית חולים
+  answer: 0
+- kind: what_would_you_say
+  situationHe: "{אתה מגיע|את מגיעה} לקבלה של המרפאה. יש לך תור אצל ד״ר נאדיה. מה {תגיד|תגידי}?"
+  options:
+  - ar: بدّي أعمل موعد عند الدكتور.
+    heTranslit: בִּדִּי אַעְמַל מַוְעֵד עִנְד אִדֹּכְּתוֹר.
+  - ar: عندي موعد عند الدكتورة نادية.
+    heTranslit: עִנְדִי מַוְעֵד עִנְד אִדֹּכְּתוֹרַה נַאדְיֶה.
+  - ar: وين الصيدلية؟
+    heTranslit: וֵין אִצֵּידַלִיֶּה?
+  answer: 1
+  explainHe: התור כבר קבוע, ולכן אומרים {ar:عندي موعد} ("יש לי תור"), ולא {ar:بدّي أعمل موعد} ("אני רוצה לקבוע תור").
+- kind: translate_select
+  promptHe: את תעודת הזהות, בבקשה (מדברים עם גבר)
+  options:
+  - ar: الهويّة، لو سمحت.
+    heTranslit: אִלְהַוִיֶּה, לַו סַמַחְתּ.
+  - ar: العيادة، لو سمحت.
+    heTranslit: אִלְעִיַאדֶה, לַו סַמַחְתּ.
+  - ar: الحساب، لو سمحت.
+    heTranslit: אִלְחִסַאבּ, לַו סַמַחְתּ.
+  - ar: التذكرة، لو سمحت.
+    heTranslit: אִתַּזְכַּרַה, לַו סַמַחְתּ.
+  answer: 0
+- kind: intro_card
+  item: c.ija_dorak
+- kind: intro_card
+  item: c.awwal_marra
+- kind: listen_select
+  prompt: c.ija_dorak
+  options:
+  - הגיע התור שלך
+  - הרופאה הגיעה
+  - חכה עוד קצת
+  - יש לך תור מחר
+  answer: 0
+- kind: intro_card
+  item: w.tawari
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: عيادة
+      heTranslit: עִיַאדֶה
+    he: מרפאה
+  - ar:
+      ar: استقبال
+      heTranslit: אִסְתִאְבַּאל
+    he: קבלה
+  - ar:
+      ar: هويّة
+      heTranslit: הַוִיֶּה
+    he: תעודת זהות
+  - ar:
+      ar: طوارئ
+      heTranslit: טַוַארִא
+    he: חדר מיון
+  - ar:
+      ar: أوّل مرّة
+      heTranslit: אַוַּל מַרַּה
+    he: פעם ראשונה
+- kind: tile_build
+  promptHe: שלום, יש לי תור אצל הרופאה. זו הפעם הראשונה.
+  answer:
+    ar: مرحبا، عندي موعد عند الدكتورة. هاي أوّل مرّة.
+    heTranslit: מַרְחַבַּא, עִנְדִי מַוְעֵד עִנְד אִדֹּכְּתוֹרַה. הַאי אַוַּל מַרַּה.
+  distractors:
+  - مبارح
+  - رحت
+  - مش
+- kind: tile_build
+  promptHe: איפה המיון, בבקשה? (שואלים גבר)
+  answer:
+    ar: وين الطوارئ، لو سمحت؟
+    heTranslit: וֵין אִטַּוַארִא, לַו סַמַחְתּ?
+  alsoAccept:
+  - ar: لو سمحت، وين الطوارئ؟
+    heTranslit: לַו סַמַחְתּ, וֵין אִטַּוַארִא?
+  distractors:
+  - هون
+  - بكرا
+  - شو
+- kind: say_he_to_ar
+  promptHe: אני רוצה לקבוע תור אצל הרופא
+  target:
+    ar: بدّي أعمل موعد عند الدكتور.
+    heTranslit: בִּדִּי אַעְמַל מַוְעֵד עִנְד אִדֹּכְּתוֹר.
+- kind: speak
+  target:
+    ar: مرحبا، عندي موعد عند الدكتورة نادية.
+    heTranslit: מַרְחַבַּא, עִנְדִי מַוְעֵד עִנְד אִדֹּכְּתוֹרַה נַאדְיֶה.
+  promptHe: "אמרו בקול לפקידת הקבלה: שלום, יש לי תור אצל ד״ר נאדיה."

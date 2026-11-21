@@ -1,32 +1,30 @@
 /**
  * "Where am I on the scale of spoken Arabic?" (CEFR-style levels) and a rough time-to-goal estimate.
  *
- * Pure, no clock, no I/O. The numbers below are ROUGH ESTIMATES for a Hebrew speaker learning spoken
- * Levantine only (no MSA, little reading), not a measurement; the UI must say so.
+ * Pure, no clock, no I/O. This is the MATERIAL the learner finished, placed on the CEFR scale (ADR 0027 §1), not a
+ * measurement; what the app can vouch for is `provenLevel` (./proven.ts). The UI must say so.
  */
 
-import { XP_PER_GOAL_MINUTE } from './xp';
+import { LESSON_XP, XP_PER_GOAL_MINUTE } from './xp';
 
-export const LEVELS = ['Pre-A1', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
+/** The scale stops at B2 (ADR 0027 §6): the app never claims C1 or C2. */
+export const LEVELS = ['Pre-A1', 'A1', 'A2', 'B1', 'B2'] as const;
 export type Level = (typeof LEVELS)[number];
 
-/** Scale coordinate: Pre-A1 = 0, A1 = 1, A2 = 2, B1 = 3, B2 = 4, C1 = 5, C2 = 6; fractions are progress toward the next level. */
+/** Scale coordinate: Pre-A1 = 0, A1 = 1, A2 = 2, B1 = 3, B2 = 4; fractions are progress toward the next level. */
 export type LevelPosition = number;
 
 /**
- * ROUGH ESTIMATE of cumulative guided-study hours needed to reach each level, for a Hebrew speaker learning
- * spoken Levantine only (Hebrew and Arabic share a lot of roots and sounds, which helps). Pre-A1 = 0h.
- * B2 in particular also needs lots of real conversation beyond any app. C1 and C2 (sections 8 and 9 of the syllabus,
- * ADR 0006) are even rougher guesses: they only keep the position and the level label moving past B2.
+ * Minutes one path lesson takes, for the time estimate: the daily goal counts 2 XP a minute (`XP_PER_GOAL_MINUTE`) and a
+ * lesson pays 10 XP (`LESSON_XP`), so 5 minutes. ADR 0027 §4: time comes from the lessons left, not from guided hours.
  */
-export const CUMULATIVE_HOURS: Record<Level, number> = { 'Pre-A1': 0, A1: 60, A2: 150, B1: 300, B2: 500, C1: 800, C2: 1200 };
+export const LESSON_MINUTES = LESSON_XP / XP_PER_GOAL_MINUTE;
 
 /** Target level of the estimate. */
 export const TARGET_LEVEL: Level = 'B2';
 
 /**
- * The levels the app draws as its scale: Pre-A1 up to the target. C1 and C2 exist in `LEVELS` (the position and the
- * level label keep counting) but the learner's map stops at the goal, where the position clamps.
+ * The levels the app draws as its scale: Pre-A1 up to the target, which is the top of `LEVELS` (ADR 0027 §6).
  */
 export const SCALE_LEVELS: readonly Level[] = LEVELS.slice(0, LEVELS.indexOf(TARGET_LEVEL) + 1);
 
@@ -39,36 +37,24 @@ export const PACE_LOOKBACK_DAYS = 14;
 export const PACE_MIN_ACTIVE_DAYS = 2;
 
 /**
- * Where each course section (docs/04 §5, content/course.yaml `cefr`) starts and ends on the scale.
- * 1 = Pre-A1 -> A1, 2 = A1 -> A2, 3 = A2, 4 = A2 -> B1, 5 = B1, 6 = B1+, 7 = B2, 8 = C1, 9 = C2 (ADR 0006).
- * Single-level bands are given a width so progress keeps moving: A2 (section 3) covers 2 -> 2.5, then section 4
- * covers 2.5 -> 3, B1 (section 5) 3 -> 3.5 and B1+ (section 6) 3.5 -> 4, which is B2 reached. The B2 section then
- * covers B2 -> C1 (4 -> 5), the C1 section 5 -> 5.5 and the C2 section 5.5 -> 6.
- * Section 0 (sounds) is pre-level and not mapped.
+ * Where each course section (docs/07 §5, content/course.yaml `cefr`) starts and ends on the scale. ADR 0027 §1: a level is
+ * reached at the end of the section that completes its word list (ADR 0022 §2): A1 at U16 (end of Section 2), A2 at U24
+ * (Section 3), B1 at U42 (Section 5), B2 at U62 (Section 7). Section 1
+ * (survival Arabic) covers the first half of A1 and Section 4 (a bridge, ADR 0022 §2) the first half of B1; Section 6
+ * (B1+) the first half of B2. `LEVEL_LAST_UNIT` (./catchUp.ts) names the same boundaries for the catch-up cap.
+ * Section 0 (sounds, reading) is pre-level and Sections 8-9 (deepening, past B2, ADR 0027 §6) post-level: neither is mapped.
  */
 export const SECTION_BANDS: Record<number, readonly [number, number]> = {
-  1: [0, 1],
-  2: [1, 2],
-  3: [2, 2.5],
-  4: [2.5, 3],
-  5: [3, 3.5],
-  6: [3.5, 4],
-  7: [4, 5],
-  8: [5, 5.5],
-  9: [5.5, 6],
+  1: [0, 0.5],
+  2: [0.5, 1],
+  3: [1, 2],
+  4: [2, 2.5],
+  5: [2.5, 3],
+  6: [3, 3.5],
+  7: [3.5, 4],
 };
 
 export type LevelSection = { id: number; plannedLessons: number };
-
-/** Hours at a scale coordinate, linear between the level anchors (clamped to 0..C2). */
-export function hoursAt(position: LevelPosition): number {
-  const p = Math.max(0, Math.min(LEVELS.length - 1, position));
-  const lo = Math.floor(p);
-  const hi = Math.min(lo + 1, LEVELS.length - 1);
-  const a = CUMULATIVE_HOURS[LEVELS[lo]!];
-  const b = CUMULATIVE_HOURS[LEVELS[hi]!];
-  return a + (b - a) * (p - lo);
-}
 
 /** Scale coordinate after `completedLessons` lessons, walking `sections` (course order) through their CEFR bands. */
 export function levelPosition(sections: readonly LevelSection[], completedLessons: number): LevelPosition {
@@ -119,31 +105,48 @@ export function studyPace(input: {
   };
 }
 
+/**
+ * Lessons on the path needed to reach `position` on the scale (the inverse of `levelPosition`, rounded up): 0 at the start,
+ * every planned lesson when `position` is past the last band.
+ */
+export function lessonsToReach(sections: readonly LevelSection[], position: LevelPosition): number {
+  let used = 0;
+  for (const s of sections) {
+    const band = SECTION_BANDS[s.id];
+    if (!band || s.plannedLessons <= 0) continue;
+    if (position <= band[0]) return used;
+    if (position <= band[1]) return used + Math.ceil((s.plannedLessons * (position - band[0])) / (band[1] - band[0]) - 1e-9);
+    used += s.plannedLessons;
+  }
+  return used;
+}
+
 export type LevelEstimate = {
   position: LevelPosition;
-  /** The level reached so far (floor of the position). */
+  /** The level the finished material reaches (floor of the position). */
   level: Level;
-  /** The next level on the scale, or undefined at C2. */
+  /** The next level on the scale, or undefined at B2 (the top, ADR 0027 §6). */
   nextLevel?: Level;
   /** 0..1 progress from `level` to `nextLevel`. */
   fractionToNext: number;
   /** Lessons finished on the guided path (inputs echoed for UI). */
   completedLessons: number;
-  /** Planned lessons across mapped sections (to C2; B2 and beyond also need outside practice). */
+  /** Planned lessons across mapped sections (Sections 8-9 are past the scale, ADR 0027 §6; B2 also needs outside practice). */
   plannedLessons: number;
-  /** 0..1 of cumulative study hours toward B2. */
+  /** Lessons on the path up to the end of the B2 material. */
+  lessonsAtTarget: number;
+  /** 0..1 of the lessons up to the end of the B2 material. */
   fractionToTarget: number;
-  hoursDone: number;
-  hoursToTarget: number;
-  hoursToNext: number;
-  /** Study hours per month at the pace used for the estimate (30 days). */
-  hoursPerMonth: number;
+  /** Lessons left to the next level's boundary and to B2 (0 when there). */
+  lessonsToNext: number;
+  lessonsToTarget: number;
   /** Minutes/day used for months-to-* (history pace or daily goal). */
   paceMinutesPerDay: number;
   /** Whether the estimate used recent XP history or the daily goal fallback. */
   paceSource: 'history' | 'goal';
   /** Active days in the pace lookback (0 when unknown / goal fallback with no history). */
   paceActiveDays: number;
+  /** Months (30 days) of lessons at the pace, `LESSON_MINUTES` each, to the next level and to B2. */
   monthsToTarget: number;
   monthsToNext: number;
 };
@@ -170,13 +173,12 @@ export function levelEstimate(input: {
   const idx = Math.min(Math.floor(position), LEVELS.length - 1);
   const level = LEVELS[idx]!;
   const nextLevel = LEVELS[idx + 1];
-  const hoursDone = hoursAt(position);
-  const targetHours = CUMULATIVE_HOURS[TARGET_LEVEL];
-  const hoursToTarget = Math.max(0, targetHours - hoursDone);
-  const hoursToNext = nextLevel ? Math.max(0, CUMULATIVE_HOURS[nextLevel] - hoursDone) : 0;
+  const lessonsAtTarget = lessonsToReach(input.sections, LEVELS.indexOf(TARGET_LEVEL));
+  const lessonsToTarget = Math.max(0, lessonsAtTarget - completedLessons);
+  const lessonsToNext = nextLevel ? Math.max(0, lessonsToReach(input.sections, idx + 1) - completedLessons) : 0;
   const paceMinutesPerDay = Math.max(1, input.paceMinutesPerDay ?? input.dailyGoalMinutes);
   const paceSource = input.paceSource ?? (input.paceMinutesPerDay != null ? 'history' : 'goal');
-  const hoursPerMonth = (paceMinutesPerDay / 60) * 30;
+  const months = (lessons: number) => (lessons * LESSON_MINUTES) / paceMinutesPerDay / 30;
   return {
     position,
     level,
@@ -184,15 +186,14 @@ export function levelEstimate(input: {
     fractionToNext: nextLevel ? position - idx : 1,
     completedLessons,
     plannedLessons,
-    fractionToTarget: targetHours > 0 ? Math.min(1, hoursDone / targetHours) : 1,
-    hoursDone,
-    hoursToTarget,
-    hoursToNext,
-    hoursPerMonth,
+    lessonsAtTarget,
+    fractionToTarget: lessonsAtTarget > 0 ? Math.min(1, completedLessons / lessonsAtTarget) : 1,
+    lessonsToNext,
+    lessonsToTarget,
     paceMinutesPerDay,
     paceSource,
     paceActiveDays: input.paceActiveDays ?? 0,
-    monthsToTarget: hoursToTarget / hoursPerMonth,
-    monthsToNext: hoursToNext / hoursPerMonth,
+    monthsToTarget: months(lessonsToTarget),
+    monthsToNext: months(lessonsToNext),
   };
 }

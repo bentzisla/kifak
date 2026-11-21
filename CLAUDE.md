@@ -5,11 +5,11 @@ rules and pointers; the detail lives in the docs it links (audit DOC-17: keep it
 
 ## What this is
 
-**כיפכ** (Kifak; bundle id `com.bentzisla.kifak`, scheme `kifak://`), a short-lesson app (iOS, Android, web) teaching
+**כיפכ** (Kifak; package and bundle id `app.kifak`, scheme `kifak://`), a short-lesson app (iOS, Android, web) teaching
 **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, built to get learners speaking everyday sentences as
 fast as possible. The spec phase is closed: scope changes go through a new ADR (`docs/adr/README.md` is the index). The
-app plays Units 1–29 (u30–u32 wait on the `section4` branch for Ben's listening); the syllabus runs to C2 (docs/07).
-Nothing in the lexicon is native-approved, and no native reviewer is available for now (ADR 0024).
+app plays Units 1–33 (u34 onward are titles only in `content/course.yaml`); the syllabus runs to U82 (docs/07): B2 at U62, then deepening with no C1/C2 claim (ADR 0027 §6).
+No native reviewer is available for now (ADR 0024); the only native-approved items are the forms recorded from Ben's teacher (ADR 0030, `docs/curriculum/native-approved.md`).
 
 ## Commands
 
@@ -48,7 +48,7 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 2. Default pronunciation: ق = glottal stop (transliterated א), ث = t, ذ = d, ج = ž (ג'). Variants only in `hearAlso` / `acceptedVariants`.
 3. Every Arabic string carries `heTranslit` per docs/04 §4 (Hebrew letters + partial niqqud). Addressee-gendered text uses `byGender: {m, f}`.
 4. ≤ 7 new items per lesson; 12–16 exercises (`real_life` 8–16; `story`: [`tip_card`] + `story` + 1 comprehension + 1 `speak_respond`, ADR 0014); ≥ 50% production exercises from lesson 2 on (not in `story`).
-5. Never set `reviewStatus: native_approved`: only a human native reviewer does. Write `draft`, put doubts in `# TODO(native): …`. While ADR 0024 is in force: no taught form is replaced on a model's opinion (an attested alternative may be accepted), fixes reuse taught Arabic, and every native question goes to `docs/native-review-backlog.md`.
+5. Never set `reviewStatus: native_approved` on your own judgment: only a human native reviewer does. The one exception is ADR 0030: an item whose `text.ar` is a form recorded in the teacher's notes (`docs/curriculum/audit/native-teacher-*.md`) is `native_approved`, `reviewedBy: teacher-galilee`, and listed in `docs/curriculum/native-approved.md`; editing its Arabic returns it to `draft`. Otherwise write `draft`, put doubts in `# TODO(native): …`. While ADR 0024 is in force: no taught form is replaced on a model's opinion (an attested alternative may be accepted), fixes reuse taught Arabic, and every native question goes to `docs/native-review-backlog.md`.
 
 **Content:**
 - Content is data: YAML in `content/` → validator → JSON bundled in the app and hashed per-unit packs the Worker serves.
@@ -58,14 +58,14 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 - Hebrew copy marks Arabic as `{ar:يا}` and emphasis as `{b:שם}` (rendered by `AppText`); never « » (the validator rejects them).
 
 **Audio** (ADR 0015, docs/02 §1 "Audio"):
-- **No new Azure clip, ever** (§5b): every new or changed clip key (a line's text, `heTranslit`, `speaker` or voice) gets an ElevenLabs take Ben picked (`tools/tts-eleven/README.md`). The remaining Azure clips are frozen in `tools/tts-azure/azure-legacy.json`, which may only shrink. Until Ben picks a take the line is silent and the audio gate fails.
+- **No new Azure clip, ever** (§5b): every new or changed clip key (a line's text, `heTranslit`, `speaker` or voice) gets an ElevenLabs take Ben picked (`tools/tts-eleven/README.md`). The remaining Azure clips are frozen in `tools/tts-azure/azure-legacy.json`, which may only shrink. Until Ben picks a take the line is silent and the audio gate fails. ADR 0031 lets part of a unit's new clips ship unheard (a random half of the low-risk ones, Gemini-sorted), but only once its tooling exists (open item I54); until then every clip is heard.
 - **No device-voice fallback**: a missing clip is silent (the phone's Arabic voice reads script as MSA).
 - From u27 each character has its own voice (`characterVoices: true`, `char:<id>` keys, `tools/tts-eleven/voices.json`).
 - One shared `expo-audio` player (a player per clip leaks native AudioTracks).
 
 **Code:**
 - All learning logic lives in pure-TS `packages/core` (engine, answer matching, FSRS, XP/streak, the lesson's gloss and hint policy); the Expo app is a rendering shell. Time is always passed in: never `Date.now()` inside core.
-- Offline-first, accounts optional (ADR 0007): the device store is the source of truth; progress is immutable events, everything else is derived. Guests never touch the network for progress. No payments, hearts, usage limits or analytics (ADR 0001). Vendor keys never go in the app.
+- Offline-first, accounts optional (ADR 0007): the device store is the source of truth; progress is immutable events, everything else is derived. Guests never touch the network for progress. No payments, hearts or usage limits (ADR 0001), and no analytics SDK or third party: usage measurement is ADR 0029 only (lesson time on the device, an anonymous daily batch to our own Worker; neither is built yet, open items I49 and I50). Vendor keys never go in the app.
 - `src/data` never imports `src/features/account` (the transport is injected in `_layout.tsx`).
 - Relative imports are extensionless (Metro bundles the packages from source).
 - Don't build anything ADR 0002 still lists as cut, or change a 🔒 decision of docs/02, without a new ADR.
@@ -88,7 +88,7 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 | `docs/adr/` | Scope decisions that override older text anywhere. **Index and what each decides today: `docs/adr/README.md`.** |
 | `docs/04-curriculum.md` | **Linguistic constitution**: reference dialect (§2), MSA Guard (§3), Hebrew transliteration (§4), scope & sequence U01–U32 (§5), QA (§7). |
 | `docs/curriculum/sources.md`, `docs/curriculum/decisions.md` | Who decides an Arabic form and on which source; the log of dialect decisions. The "three native reviewers" files count as unverified (audit D3): a decision resting only on them is `proposed`. |
-| `docs/07-syllabus.md` | Full scope & sequence Pre-A1 → C2 (U00–U82), Hebrew bridge, spiral. Authority for U33+ (ADR 0006). |
+| `docs/07-syllabus.md` | Full scope & sequence Pre-A1 → B2, then deepening (U00–U82), Hebrew bridge, spiral. Authority for U33+ (ADR 0006). |
 | `docs/05-content-schema.md` | Content types, the 19 exercise kinds, answer matching, validator rules. The Zod schema and the validator mirror it. |
 | `docs/02-architecture.md` | Stack and 🔒 decisions, the code layout (§2), Continue's order (§3), audio. |
 | `docs/01-product-spec.md`, `docs/03-design-system.md`, `docs/screens/` | Features, gamification rules, UI. |

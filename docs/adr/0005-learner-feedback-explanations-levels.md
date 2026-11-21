@@ -1,7 +1,7 @@
 # ADR 0005 · Explanations, gendered Hebrew, level map and release notes (first-user feedback)
 
 - Status: **accepted** (Ben, 2026-10-01)
-- Amended by: [ADR 0020](0020-contextual-glosses-and-hints.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
+- Amended by: [ADR 0020](0020-contextual-glosses-and-hints.md), [ADR 0027](0027-cefr-levels-two-markers.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
 - Context: Ben's first full play-through of Units 1–4. None of this adds a business feature (ADR 0001) or brings back anything ADR 0002 cut.
 
 ## Content schema additions (mirrored in `packages/content-schema` and `tools/validate-content`)

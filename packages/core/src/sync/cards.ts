@@ -1,9 +1,13 @@
-import { newCard, review as fsrsReview, type CardJson, type Grade } from '../srs/fsrs';
+import type { LocalDay } from '../progress/localDay';
+import { newCard, review as fsrsReview, type CardJson, type Grade, type GradeContext } from '../srs/fsrs';
 import { compareIso, compareText, timeOf, uniqueEvents } from './order';
 import type { ReviewEntry, SyncEvent } from './types';
 
 /** Applies one grade to a card. Injectable because importance-weighted schedulers (ADR 0008) replace plain FSRS later. */
-export type ReviewFn = (card: CardJson, grade: Grade, now: Date) => CardJson;
+export type ReviewFn = (card: CardJson, grade: Grade, now: Date, ctx?: GradeContext) => CardJson;
+
+/** A review to replay: the wire entry plus the local day of the session that wrote it (`SessionEvent.localDay`). */
+export type DatedReview = ReviewEntry & { day?: LocalDay };
 
 /** Worst grade first: when two reviews share an instant, any fixed order works as long as every device uses it. */
 const GRADE_ORDER: Record<Grade, number> = { again: 0, hard: 1, good: 2, easy: 3 };
@@ -19,12 +23,15 @@ function cmpNum(a: number, b: number): number {
  * - Only reviews strictly AFTER `baseline.at` apply: the baseline already contains everything up to then.
  * - Reviews are sorted by (`at`, grade order, latency), so the result does not depend on the order of `reviews`.
  * - Entries with an unparseable `at` or an unknown grade are skipped, so one bad remote event cannot break the replay.
+ * - Decision D10 (audit SRS-04): a review on the same local `day` as the last review that changed the card is `sameDay`, so
+ *   only the first grade of a day counts. The day of a baseline's own last review is not known, so the first review after
+ *   a baseline always counts. A `recognitionOnly` entry is passed on (ADR 0019 §3 as amended).
  *
  * Returns `undefined` when there is neither a baseline nor a usable review.
  */
 export function replayCard(input: {
   baseline?: { card: CardJson; at: string };
-  reviews: readonly ReviewEntry[];
+  reviews: readonly DatedReview[];
   review?: ReviewFn;
 }): CardJson | undefined {
   const apply = input.review ?? fsrsReview;
@@ -34,12 +41,22 @@ export function replayCard(input: {
     .filter((x) => Number.isFinite(x.t) && x.t > after && Object.hasOwn(GRADE_ORDER, x.r.grade))
     .sort(
       (x, y) =>
-        cmpNum(x.t, y.t) || cmpNum(GRADE_ORDER[x.r.grade], GRADE_ORDER[y.r.grade]) || cmpNum(x.latency, y.latency),
+        cmpNum(x.t, y.t) ||
+        cmpNum(GRADE_ORDER[x.r.grade], GRADE_ORDER[y.r.grade]) ||
+        cmpNum(x.latency, y.latency) ||
+        cmpNum(x.r.recognitionOnly ? 1 : 0, y.r.recognitionOnly ? 1 : 0),
     );
   let card = input.baseline?.card;
+  let lastDay: LocalDay | undefined;
   for (const { r, t } of ordered) {
     const now = new Date(t);
-    card = apply(card ?? newCard(now), r.grade, now);
+    const before = card ?? newCard(now);
+    const ctx: GradeContext = {
+      ...(r.recognitionOnly ? { recognitionOnly: true } : {}),
+      ...(r.day !== undefined && r.day === lastDay ? { sameDay: true } : {}),
+    };
+    card = apply(before, r.grade, now, ctx);
+    if (card.last_review !== before.last_review) lastDay = r.day;
   }
   return card;
 }
@@ -79,7 +96,7 @@ export function deriveCards(
   const { itemIds } = opts;
   const wanted = (itemId: string): boolean => !itemIds || itemIds.has(itemId);
   const baselines = new Map<string, { at: string; id: string; card: CardJson }>();
-  const reviews = new Map<string, ReviewEntry[]>();
+  const reviews = new Map<string, DatedReview[]>();
 
   for (const e of uniqueEvents(events)) {
     if (e.type === 'baseline') {
@@ -92,8 +109,9 @@ export function deriveCards(
         }
       }
     } else if (e.type === 'session') {
-      for (const r of e.reviews) {
-        if (!wanted(r.itemId)) continue;
+      for (const entry of e.reviews) {
+        if (!wanted(entry.itemId)) continue;
+        const r: DatedReview = { ...entry, day: e.localDay };
         const list = reviews.get(r.itemId);
         if (list) list.push(r);
         else reviews.set(r.itemId, [r]);

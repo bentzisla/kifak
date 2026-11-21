@@ -19,6 +19,7 @@
 # TODO(native): T1 אישר: דמות חדשה {ar:مجد} (majd, מתוכננת ב-07 §4.1) נוספת ל-characters.yaml. כתבתי שהוא בן הדוד של סמירה, בן 17 מנצרת. לאשר את הקשר המשפחתי.
 # TODO(native): T1 אישר: {ar:صاحبي / صاحبتي} נלמד כמילה עם שתי צורות (זכר / נקבה של החבר), כמו {ar:طالب / طالبة}. "סחבק" מוסבר רק בכרטיס.
 # TODO(native): T1 אישר: הגשר §2.5 כולל גם {ar:مسكين} ("מסכן"), שהיא מילה שמית משותפת ולא שאולה. הכרטיס אומר "בדיוק כמו בעברית" ולא טוען שהעברית לקחה אותה מערבית.
+# Ben 2026-11-07: השם {ar:جلعاد} (גלעד, `gilad`, ב-L3) נהגה ב-g כמו בעברית: גִלְעַאד, לא גִ'לְעַאד. זה שם עברי, ולכן החריג לכלל ج = ž. ב-ElevenLabs צריך כתיב שנשמע g.
 id: u30
 section: 4
 characterVoices: true  # ADR 0015 §1a: every character (and the story narrator) has its own voice
@@ -33,13 +34,10 @@ canDoHe:
 frames: []
 newItems:
 - w.wallah
-- w.tayyeb_ok
 - w.maashi
 - c.ya_zalame
-- c.habibi
 - c.ya_salaam
 - c.bijannin
-- w.mumtaaz
 - c.brafo_3aleek
 - c.ya_reet
 - c.mish_mushkile

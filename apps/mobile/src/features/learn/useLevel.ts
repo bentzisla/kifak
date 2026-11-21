@@ -1,15 +1,28 @@
-import { cappedCompletedLessons, catchUpLessons, catchUpLevelCap, levelEstimate, studyPace, type LevelEstimate } from '@app/core';
+import {
+  cappedCompletedLessons,
+  catchUpLessons,
+  catchUpLevelCap,
+  levelEstimate,
+  provenLevel,
+  studyPace,
+  type LevelEstimate,
+  type ProvenLevel,
+} from '@app/core';
 import { useMemo } from 'react';
 
-import { plannedSections, useAppStore, wordCatchUpLessons } from '@/data';
+import { levelVocab, plannedSections, useAppStore, wordCatchUpLessons } from '@/data';
 
 /** The level estimate, and how many catch-up lessons that teach words (ADR 0023) are still unplayed. */
-export type LearnerLevel = LevelEstimate & { openCatchUp: number };
+export type LearnerLevel = LevelEstimate & {
+  openCatchUp: number;
+  /** ADR 0027 §2: what the app can vouch for, from the learner's own first-try answers. */
+  proven: ProvenLevel;
+};
 
 /**
- * The learner's level position and time-to-B2 estimate. While catch-up lessons are unplayed, the level stays below the
- * first level they belong to (ADR 0023 §5); `completedLessons` stays the real count.
- * Pace comes from recent XP history when available; otherwise the daily goal.
+ * The learner's level on the scale (the material finished, ADR 0027 §1), the proven level (§2) and the time estimate.
+ * While catch-up lessons are unplayed, the material's level stays below the first level they belong to (ADR 0023 §5);
+ * `completedLessons` stays the real count. Pace comes from recent XP history when available; otherwise the daily goal.
  * `paceOverrideMinutes` is a what-if (e.g. double pace) that keeps the same progress snapshot.
  */
 export function useLevel(paceOverrideMinutes?: number): LearnerLevel {
@@ -17,6 +30,7 @@ export function useLevel(paceOverrideMinutes?: number): LearnerLevel {
   const path = useAppStore((s) => s.path);
   const minutes = useAppStore((s) => s.prefs.dailyGoalMinutes);
   const recentXpDays = useAppStore((s) => s.recentXpDays);
+  const provenItems = useAppStore((s) => s.proven);
   // Every catch-up lesson is left out of the completed count; only those that teach words hold the level back.
   const open = useMemo(() => catchUpLessons(steps, path.newBefore), [steps, path]);
   const teaching = useMemo(() => wordCatchUpLessons(steps, path), [steps, path]);
@@ -29,11 +43,13 @@ export function useLevel(paceOverrideMinutes?: number): LearnerLevel {
     () => studyPace({ recentXpByDay: recentXpDays, dailyGoalMinutes: minutes }),
     [recentXpDays, minutes],
   );
-  return useMemo(
-    () => ({
+  const proven = useMemo(() => provenLevel(levelVocab, provenItems), [provenItems]);
+  return useMemo(() => {
+    const capped = cappedCompletedLessons(sections, completedLessons, catchUpLevelCap(teaching));
+    return {
       ...levelEstimate({
         sections,
-        completedLessons: cappedCompletedLessons(sections, completedLessons, catchUpLevelCap(teaching)),
+        completedLessons: capped,
         dailyGoalMinutes: minutes,
         paceMinutesPerDay: paceOverrideMinutes ?? pace.minutesPerDay,
         paceSource: pace.fromHistory ? 'history' : 'goal',
@@ -41,7 +57,7 @@ export function useLevel(paceOverrideMinutes?: number): LearnerLevel {
       }),
       completedLessons,
       openCatchUp: teaching.length,
-    }),
-    [sections, completedLessons, teaching, minutes, pace, paceOverrideMinutes],
-  );
+      proven,
+    };
+  }, [sections, completedLessons, teaching, minutes, pace, paceOverrideMinutes, proven]);
 }

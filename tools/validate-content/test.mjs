@@ -5,7 +5,9 @@ import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { parse, stringify } from 'yaml';
-import { validate, EXERCISE_KINDS as ALL_KINDS } from './index.mjs';
+import { validate, EXERCISE_KINDS as ALL_KINDS, MSA_CONTRAST_CUE } from './index.mjs';
+import { checkTranslitTree } from './translit-check.mjs';
+import { tokenKnown } from './tokens.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const indexPath = path.join(here, 'index.mjs');
@@ -1030,6 +1032,11 @@ const lvLemma = levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', items: 
 check('lemma: true lets a dictionary form stand for the forms its items teach', lvErrors(lvLemma).length === 0, JSON.stringify(lvErrors(lvLemma)));
 check('lemma on a planned word is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01', lemma: true }]), /lemma is for a taught word/));
 check('a level whose section exists with no words is an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }], 'u17'), /units of A2's section \(u17-u24\) exist but no A2 words/));
+const lvVerifiable = (verifiable) => mutated((edit, tmp) => {
+  fs.mkdirSync(path.join(tmp, 'reference'));
+  writeY(tmp, 'reference/level-vocab.yaml', { levels: LEVELS, verifiable, words: [{ level: 'A1', ar: 'السلام', he: 'שלום', items: ['w.salam'] }] });
+});
+check('verifiable lists levels of the file (ADR 0027)', lvErrors(lvVerifiable(['A1', 'A2'])).length === 0 && hasErr(lvVerifiable(['B7']), /verifiable: "B7" is not one of/) && hasErr(lvVerifiable('A1'), /verifiable must be a list/));
 
 console.log('audit 2026-10-25: MSA in checkpoint tiles and select options; new items never graded (CX-05)');
 const cpTileMsa = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => {
@@ -1209,6 +1216,36 @@ const full = formTip('{ar:ـي} ו-{ar:ـو}', [mine, his]);
 check('a form card that shows every form with its meaning passes clean', full.code === 0 && !hasWarn(full, /tip_card/), JSON.stringify(full.json?.warnings));
 check('a card that explains no form needs no examples', !hasWarn(mutated((edit) => edit(L1, (d) => { d.exercises.push({ kind: 'tip_card', titleHe: 'טיפ', bodyHe: 'אומרים {ar:مرحبا}' }); })), /tip_card/));
 check('an empty meaningHe is an error', hasErr(formTip('{ar:ـي} ו-{ar:ـو}', [mine, { ...his, meaningHe: ' ' }]), /meaningHe must be a non-empty string/));
+
+console.log('E4: spoken spellings the transliteration check accepts, and slips it still catches');
+const translitWarns = (ar, heTranslit, extra = {}) => {
+  let warned = false;
+  checkTranslitTree({ ar, heTranslit, ...extra }, '', () => { warned = true; });
+  return warned;
+};
+for (const [ar, he, why] of [
+  ['لو سمحتِ', 'לוֹ סַמַחְתִי', 'the feminine -i of a final kasra'],
+  ['غرفة النوم', 'ע׳ֻרְפֶת אִנּוֹם', 'ة read t in a construct'],
+  ['منوّر بأهله.', 'מְנַוַּר בְּאַהְלוֹ', 'a pronoun ـه read -o'],
+  ['راحوا', 'רַאחוּ', 'the silent alif of ـوا'],
+  ['طبعا', 'טַבְּעַן', 'a final alif read -an'],
+  ['إذا بدّك', 'אִזַא בִּדַּכּ', 'ذ read z'],
+  ['بالآخر', 'בִּלְאַאכִר', 'آ as אא'],
+  ['رح أجي، إن شاء الله.', 'רַח אַגִ׳י, אִנְשַאללַה', 'spacing in a set phrase'],
+  ['والله ما بعرف.', 'וַלְלַה מַא בַּעְרַף', 'a word said otherwise than spelled'],
+  ['ع الوقت', 'עַ לְוַאאְת', 'the article after a vowel'],
+  ['كيفك؟', 'כִּיפַכּ / כִּיפִכּ', 'both address forms for one spelling'],
+  ['الله يسلمك!', 'אַלְלַה יְסַלְמַכּ / יְסַלְמִכּ!', 'a later form giving only the changed word'],
+  ['كيفِك؟', 'כִּיפִכּ? (לאישה)', 'a note in brackets'],
+]) check(`heTranslit: ${why} is accepted`, !translitWarns(ar, he));
+check('heTranslit: a variant list (hearAlso) is not compared', !translitWarns('قهوة', 'אַהְוֶה', { hearAlso: [{ ar: 'قهوة', heTranslit: 'גַהְוֶה' }] }));
+check('heTranslit: a wrong letter still warns', translitWarns('مرحبا', 'מַרְחַבַּת'));
+check('heTranslit: a missing word still warns', translitWarns('أنا من حيفا', 'אַנַא חֵיפַא'));
+check('heTranslit: ת for a ة that is not there still warns', translitWarns('بيت', 'בֵּית בֵּית'));
+check('MSA in Hebrew copy that names it as book Arabic is a declared contrast', MSA_CONTRAST_CUE.test('בספרים כותבים {ar:هذا}, אבל בדיבור לא אומרים אותו.'));
+check('MSA in Hebrew copy with no such words is not', !MSA_CONTRAST_CUE.test('אומרים {ar:أريد} קפה.'));
+check('a possessive on a word listed with "my" is the same word', tokenKnown('أختها', new Set(['اختي'])) && tokenKnown('بدّك', new Set(['بدي'])));
+check('the feminine of a listed adjective is the same word', tokenKnown('قريبة', new Set(['قريب'])));
 
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

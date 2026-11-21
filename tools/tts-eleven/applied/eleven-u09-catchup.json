@@ -430,5 +430,158 @@
   "take": "t1",
   "ar": "في شوكة وسكّينة؟",
   "sent": "في شوكِهْ وسِكّينِهْ؟"
+ },
+ {
+  "key": "f1811beffc9aaaa4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بارد",
+  "sent": "بارد"
+ },
+ {
+  "key": "37a752573515014b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "شوربة",
+  "sent": "شورْبة"
+ },
+ {
+  "key": "68f66487f071223a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عسل",
+  "sent": "عسل"
+ },
+ {
+  "key": "88faad23e29368dc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "نبيذ",
+  "sent": "نْبيد"
+ },
+ {
+  "key": "b0054da33e190659",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "وجبة",
+  "sent": "وَجْبِهْ"
+ },
+ {
+  "key": "3e0ab2f0ce732c44",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أكلة",
+  "sent": "أكْلِهْ"
+ },
+ {
+  "key": "3d7e765ecefbeb55",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشاي بارد.",
+  "sent": "الشاي بارد."
+ },
+ {
+  "key": "4b9320e724142a04",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الأكل بارد",
+  "sent": "الأكل بارد"
+ },
+ {
+  "key": "4740eba5f36e3507",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الفلافل أكلة زاكية",
+  "sent": "الفلافل أكلِهْ زاكيِهْ"
+ },
+ {
+  "key": "72ec60ebfaeb329d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بدّي شوربة.",
+  "sent": "بدّي شورْبة."
+ },
+ {
+  "key": "324c489b67a05ad7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي شاي مع عسل.",
+  "sent": "بدّي شاي مع عسل."
+ },
+ {
+  "key": "818593fca44454ab",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الفلافل أكلة زاكية.",
+  "sent": "الفلافل أكلِهْ زاكيِهْ."
+ },
+ {
+  "key": "7f2b0dc24e439cdf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الأكل بارد!",
+  "sent": "الأكل بارد!"
+ },
+ {
+  "key": "6c8bf91a01d2d0d3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t5",
+  "ar": "بدِّك تشربي؟",
+  "sent": "بِدِّك تِشْرَبي؟"
+ },
+ {
+  "key": "fd44e5ef381821ef",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t15",
+  "ar": "آه، بدّي شاي مع عسل.",
+  "sent": "أه. بدّي شاي مع عسل."
+ },
+ {
+  "key": "90e920d0c6aa71fb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "بدِّك تاكلي؟",
+  "sent": "بِدِّك تاكْلِي؟"
+ },
+ {
+  "key": "9b1106cab40afb25",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t16",
+  "ar": "آه، بدّي شوربة.",
+  "sent": "أه. بدّي شورْبة."
  }
 ]

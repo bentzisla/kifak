@@ -209,6 +209,11 @@ function lineAttempt(line: DialogueLine, answer: SimpleAnswer, g: Gender): Attem
     case 'tile_build':
       return tilesAttempt(answer, line.text, g);
     case 'say':
+      // An unscripted turn (I44) has no target: only an MSA form in the answer is a mistake.
+      if (line.open) {
+        if (answer.kind === 'typed') return answer.mode === 'ar' ? { ar: answer.text, msa: true } : { translit: answer.text, msa: true };
+        return answer.kind === 'stt' ? { ar: answer.transcript, spoken: true, msa: true } : undefined;
+      }
       // ADR 0021 §3: as `say_he_to_ar`, spoken or (speaking off) typed like its `type_ar`.
       if (answer.kind === 'typed') return answer.mode === 'ar' ? { ar: answer.text, target: line.text, msa: true } : { translit: answer.text, target: line.text, msa: true };
       return speechAttempt(answer, line.text);

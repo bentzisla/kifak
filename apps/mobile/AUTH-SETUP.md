@@ -15,8 +15,8 @@ What you need: the backend deployed (`backend/api/README.md`, "One-time setup") 
 | Client | Settings | Where its id goes |
 |---|---|---|
 | **Web application** | Authorized JavaScript origins: the Worker origin, e.g. `https://arabic-api.<account>.workers.dev` (add your custom domain too, and `http://localhost:8787` for `wrangler dev`). Authorized redirect URIs: `<origin>/v1/auth/google/web-callback` for each of those origins. | `extra.googleWebClientId` in `app.json` (Android and web both use it) and `GOOGLE_CLIENT_IDS` in `backend/api/wrangler.jsonc` |
-| **Android** | Package name `com.bentzisla.kifak`, and the SHA-1 of every key that signs the app, one Android client per key: the **release key** (section 1a) for the phone builds, the debug keystore for dev builds, and the **Play App Signing** key (Play Console > Setup > App signing) for store builds. | Not in the app, but **required in `GOOGLE_CLIENT_IDS`**: Google checks package and SHA-1 against the client, and the ID token an Android app gets names that Android client as its `azp`, which the Worker checks against `GOOGLE_CLIENT_IDS` (the `aud` stays the Web client id). Redeploy the Worker after adding it. |
-| **iOS** (when there is an iOS build) | Bundle ID `com.bentzisla.kifak`. | `extra.googleIosClientId` in `app.json`, and `GOOGLE_CLIENT_IDS` |
+| **Android** | Package name `app.kifak` (since 2026-11-11; `com.bentzisla.kifak` before), and the SHA-1 of every key that signs the app, one Android client per key: the **release key** (section 1a) for the phone builds, the debug keystore for dev builds, and the **Play App Signing** key (Play Console > Setup > App signing) for store builds. | Not in the app, but **required in `GOOGLE_CLIENT_IDS`**: Google checks package and SHA-1 against the client, and the ID token an Android app gets names that Android client as its `azp`, which the Worker checks against `GOOGLE_CLIENT_IDS` (the `aud` stays the Web client id). Since 1.10.41 any client of the same Cloud project passes that check without being listed (§1c). |
+| **iOS** (when there is an iOS build) | Bundle ID `app.kifak`. | `extra.googleIosClientId` in `app.json`, and `GOOGLE_CLIENT_IDS` |
 
 The redirect URI matters: the web app signs in by redirect (a popup is unreliable in an iPhone home-screen web app),
 so Google posts the sign-in result to `/v1/auth/google/web-callback` and refuses any URI that is not listed.
@@ -61,6 +61,44 @@ Signing with this key as the upload key, add one more Android client with the Pl
 
 **On the phone:** a new package is a new app. The old "ערבית מדוברת" app stays installed with its data; guest progress
 does not move. Sign in on the old app first (so it syncs), then sign in on כיפכ to get the progress back.
+
+## 1b. Second rename: `app.kifak` (2026-11-11, 1.10.29)
+
+Before the first Google Play upload the package and bundle id became `app.kifak` (Ben: no personal name in the id; Play
+shows it in the app's URL and it can never change after the first upload). Same key, same SHA-1, same scheme `kifak`.
+
+**Google Cloud, once, before Google sign-in works in 1.10.29** (until then the new app gets `DEVELOPER_ERROR`):
+
+1. Credentials > Create credentials > OAuth client ID > **Android**. Name `Kifak Android app.kifak (release key)`,
+   package `app.kifak`, SHA-1 `22:C8:B8:75:BE:31:66:45:05:EC:A6:E3:C7:4B:E5:68:50:59:8A:54` (section 1a). Create.
+2. Add the new client id to `GOOGLE_CLIENT_IDS` in `backend/api/wrangler.jsonc`; the merge to `main` redeploys the Worker. Done 2026-11-11: `787077342280-svf10h72…`.
+3. When no phone runs `com.bentzisla.kifak` any more, delete its two Android clients (`a4iltdmk…`, `cji50tocc…`, open
+   item E6) in the Console and drop them from `GOOGLE_CLIENT_IDS`.
+
+**On phones:** `app.kifak` installs next to the old app. The old app's update prompt offers the new APK, which installs
+as the second app. Progress moves through the account only: sign in on the old app (it syncs), then sign in on the new
+one. Guest progress stays in the old app. Uninstall the old app afterwards.
+
+## 1c. Google Play (2026-11-14: closed-test testers could not sign in)
+
+Play App Signing re-signs every install from Google Play with **Play's app signing key**, unless the key Play holds is
+our own release key. An install from Play is therefore signed with a key whose SHA-1 no Android client may list yet, and
+Credential Manager then refuses it, often not as `DEVELOPER_ERROR` but as a plain "cancelled" right after the learner
+picks an account (the library's troubleshooting notes this): nothing happens on screen and nothing is reported.
+
+1. Play Console > the app > Test and release > App integrity > Play app signing > **App signing key certificate**: copy
+   its SHA-1. If it equals the release key's SHA-1 (§1a), the key is ours and nothing is needed here; otherwise go on.
+2. Cloud Console > APIs and services > Credentials > Create credentials > OAuth client ID > **Android**. Name
+   `Kifak Android app.kifak (Play app signing)`, package `app.kifak`, the SHA-1 from step 1. Create.
+3. Nothing else: since 1.10.41 the Worker accepts as `azp` any OAuth client of the same Cloud project as a client in
+   `GOOGLE_CLIENT_IDS` (`azpAllowed` in `backend/api/src/auth/google.ts`; Google issues a token for our Web client id only
+   to clients of that project), so a new signing key's client needs no Worker deploy. Listing it in `GOOGLE_CLIENT_IDS`
+   anyway is harmless.
+4. OAuth consent screen (Google Auth Platform > Audience): while the publishing status is **Testing**, only the accounts
+   listed as test users can sign in. Either press **Publish app** (openid, email and profile need no Google review), or
+   add every tester's Google account as a test user.
+
+Google may take a few minutes (rarely hours) to apply a new client; the tester then retries, no reinstall needed.
 
 ## 2. `apps/mobile/app.json`
 
@@ -113,7 +151,9 @@ Accounts switch on per platform when their settings are present:
   deployed and `extra.apiBaseUrl` is set: the build refuses to run with an empty `apiBaseUrl`, since a slim app without a
   backend would lose those units. Run `pnpm build-content` with the same value right before `expo export` or Gradle (it
   writes the app's inputs, `generated/content/app-course.json` and `app-tts-assets.ts`; `course.json` and the packs stay
-  complete), and `pnpm --filter build-packs size` prints what each scope bundles against the 80 MB target.
+  complete), and `pnpm --filter build-packs size` prints what each scope bundles against the 80 MB target. The web app
+  ignores `APP_BUNDLE`: it always imports `web-course.json` (Section 0/1) and fetches the later units from `/content/` of
+  its own deploy.
 
 ## 5. How it signs in (for reference)
 
@@ -145,6 +185,7 @@ Accounts switch on per platform when their settings are present:
 | Symptom | Cause |
 |---|---|
 | Android: `DEVELOPER_ERROR` or the sheet closes at once | Wrong package name or SHA-1 on the Android client (check the key that signed this build), or the Android client id was used where the **Web** client id belongs. |
+| Android, installed from Google Play: the account sheet closes after picking an account, no message | The Play app signing key's SHA-1 has no Android client, or the consent screen is in Testing and the account is not a test user (§1c). |
 | Android: "unavailable" | The native module is not in this build (Expo Go, or a build from before it was added), or Play Services is missing. |
 | Web: Google says "origin is not allowed" | The page's origin is not in the Web client's Authorized JavaScript origins. |
 | Web: `redirect_uri_mismatch` | `<origin>/v1/auth/google/web-callback` is not in Authorized redirect URIs. |

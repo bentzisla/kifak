@@ -88,5 +88,113 @@
   "take": "t0",
   "ar": "منيح، الحمد لله. وإنتِ؟",
   "sent": "منيح، الحمد لله. وإنتِ؟"
+ },
+ {
+  "key": "7308149fca47dbf1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو الوضع؟",
+  "sent": "شو الوضع؟"
+ },
+ {
+  "key": "0a74424c27599219",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t6",
+  "ar": "كيف أمورَك؟",
+  "sent": "كيفْ أُمورَك؟"
+ },
+ {
+  "key": "89b05ad2547d8674",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كيف أمورِك؟",
+  "sent": "كِيفْ أمورِك؟"
+ },
+ {
+  "key": "fa4638a94b986933",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t9",
+  "ar": "هيك هيك",
+  "sent": "هِيكْهِيكْ (t4 sped up 1.25x with ffmpeg atempo)"
+ },
+ {
+  "key": "b5029a275f69a254",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "باي",
+  "sent": "باي"
+ },
+ {
+  "key": "80f130b4673ed5f5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو الوضع؟ كلّه تمام؟",
+  "sent": "شو الوضع؟ كلّه تمام؟"
+ },
+ {
+  "key": "f759967eb37aa6fa",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو الوضع؟",
+  "sent": "شو الوضع؟"
+ },
+ {
+  "key": "dc2bd1ffaaeeb387",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كيف أمورَك يا أبو سمير؟",
+  "sent": "كِيفْ أمورَك يا أبو سمير؟"
+ },
+ {
+  "key": "2717d983c70f3ebd",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا! شو الوضع؟",
+  "sent": "أهلا! شو الوضع؟"
+ },
+ {
+  "key": "fb991e94da51422e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هيك هيك. وإنتِ؟ كيف أمورِك؟",
+  "sent": "هيك هيك. وإنْتي؟ كِيفْ أمورِك؟"
+ },
+ {
+  "key": "828d7ff0c193cc54",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كلّه تمام، الحمد لله.",
+  "sent": "كلّه تمام، الحمد لله."
+ },
+ {
+  "key": "583d425f01a164fe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منيح. باي!",
+  "sent": "منيح. باي!"
  }
 ]

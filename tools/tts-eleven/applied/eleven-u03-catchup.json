@@ -1,0 +1,83 @@
+[
+ {
+  "key": "c8fb80ed1c0f1e22",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طيّب، بدّي قهوة",
+  "sent": "طيّب، بدّي أَهْوِهْ"
+ },
+ {
+  "key": "c29137895f89127a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شكرا حبيبي!",
+  "sent": "شكرا حبيبي!"
+ },
+ {
+  "key": "927a1ee6adb00e64",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طيّب، بدّي قهوة.",
+  "sent": "طيّب، بدّي أَهْوِهْ."
+ },
+ {
+  "key": "c0667f83315db28f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممتاز، شكرا!",
+  "sent": "ممتاز، شكرا!"
+ },
+ {
+  "key": "59a94ed130ca9140",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طيّب، شاي بس.",
+  "sent": "طيّب، شاي بس."
+ },
+ {
+  "key": "17de724c1fdddcb7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممتاز!",
+  "sent": "ممتاز!"
+ },
+ {
+  "key": "925c257f0ce955b1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قهوة، لو سمحت.",
+  "sent": "أَهْوِهْ، لو سمحت."
+ },
+ {
+  "key": "87fa66afad88a44a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t6",
+  "ar": "تفضّل حبيبي!",
+  "sent": "تفَضَّلْ حبيبي!"
+ },
+ {
+  "key": "96e553984e718b87",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t5",
+  "ar": "تفضّلي حبيبتي!",
+  "sent": "تْفَضَّلِي حَبيبْتِي!"
+ }
+]

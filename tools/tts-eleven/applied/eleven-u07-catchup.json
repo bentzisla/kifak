@@ -538,5 +538,104 @@
   "take": "t1",
   "ar": "ما شاء الله! البيبي زغير كتير.",
   "sent": "ما شاء الله! البيبي زْغيرْ كتير."
+ },
+ {
+  "key": "c5bf166178c12fb1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "صاحبتي",
+  "sent": "صاحْبْتي"
+ },
+ {
+  "key": "4c7d1ff265f12efd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد صاحبي",
+  "sent": "هاد صاحبي"
+ },
+ {
+  "key": "2d22e4f20d493940",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي صاحبتي",
+  "sent": "هاي صاحبتي"
+ },
+ {
+  "key": "20dd9c7b5c6361ec",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي صاحبتي جودي.",
+  "sent": "هاي صاحبتي جودي."
+ },
+ {
+  "key": "c265e1e211aab6c6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد صاحبي، وهاي صاحبتي.",
+  "sent": "هاد صاحبي، وهاي صاحبتي."
+ },
+ {
+  "key": "fb84754c936c95ea",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "هاي صاحبتي.",
+  "sent": "هاي صاحْبْتي"
+ },
+ {
+  "key": "2bf5c1e1523b82ee",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صاحبتي من حيفا.",
+  "sent": "صاحبتي من حيفا."
+ },
+ {
+  "key": "e104786282e32cfd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صاحبي وصاحبتي من حيفا.",
+  "sent": "صاحبي وصاحبتي من حيفا."
+ },
+ {
+  "key": "eb2592b1abc346c4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا وسهلا!",
+  "sent": "أهلا وسهلا!"
+ },
+ {
+  "key": "c00260ea10e0b090",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "أهلا فيك. هاي صاحبتي جودي.",
+  "sent": "أهلا فيك، هاي صاحْبْتي جودي."
+ },
+ {
+  "key": "87ac6969e7be2466",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تشرّفنا! من وين إنتِ؟",
+  "sent": "تشرّفنا! من وين إنتِ؟"
  }
 ]

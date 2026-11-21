@@ -3,11 +3,11 @@ type: intro
 titleHe: "וואלה, טוב, חביבי"
 newItems:
 - w.wallah
-- w.tayyeb_ok
 - w.maashi
 - c.ya_zalame
-- c.habibi
 reviewItems:
+- w.tayyeb_ok
+- c.habibi
 - c.3an_jadd
 - w.yaani
 - c.yalla
@@ -45,8 +45,6 @@ exercises:
   - אני לא יודע. אולי מחר.
   - בסדר. סגור, נתראה.
   answer: 0
-- kind: intro_card
-  item: w.tayyeb_ok
 - kind: intro_card
   item: w.maashi
 - kind: tip_card
@@ -87,8 +85,6 @@ exercises:
     he: זהו, נגמר
 - kind: intro_card
   item: c.ya_zalame
-- kind: intro_card
-  item: c.habibi
 - kind: what_would_you_say
   situationHe: כרים אומר שהוא הולך לים מחר בבוקר, ושואל אם {אתה בא|את באה} איתו. {אתה רוצה|את רוצה} לבוא. מה {תענה|תעני}?
   options:

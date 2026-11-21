@@ -1,0 +1,144 @@
+# ADR 0023 catch-up lesson: أصل (where one is from originally), using only u01-u02 items.
+# TODO(native): أنا من حيفا، وأصلي من عكّا: natural for "I'm from Haifa, and originally from Acre"?
+id: u02.l7
+type: intro
+titleHe: "מאיפה במקור?"
+newItems:
+- w.asl
+- f.asli_min_X
+- c.min_ween_aslak
+reviewItems:
+- w.haifa
+- w.akka
+- w.nasra
+- w.uds
+- w.yafa
+- w.tel_abib
+- c.min_ween_inta
+- f.ana_min_X
+- w.madine
+- w.kaman
+- c.tsharrafna
+- w.ana
+exercises:
+- kind: intro_card
+  item: w.asl
+- kind: intro_card
+  item: f.asli_min_X
+- kind: intro_card
+  item: c.min_ween_aslak
+- kind: tip_card
+  titleHe: "גר כאן, במקור משם"
+  bodyHe: "{ar:أنا من حيفا} = אני מחיפה. {ar:أصلي من عكّا} = במקור אני מעכו, גם אם {אתה גר|את גרה} היום במקום אחר."
+  examples:
+  - ar: أنا من حيفا، وأصلي من عكّا.
+    heTranslit: אַנַא מִן חֵיפַא, וּאַצְלִי מִן עַכַּא.
+  - ar: من وين أصلَك؟
+    heTranslit: מִן וֵין אַצְלַכּ?
+- kind: listen_select
+  prompt: f.asli_min_X
+  options:
+  - במקור אני מ___
+  - אני גר ב___
+  - הכרתי את ___
+  - מאיפה אתה?
+  answer: 0
+- kind: tile_build
+  promptHe: במקור אני מנצרת
+  answer:
+    ar: أصلي من الناصرة
+    heTranslit: אַצְלִי מִן אִנַּאצְרַה
+  distractors:
+  - ساكن
+  - وين
+  - كمان
+- kind: fill_gap
+  meaningHe: אני מיפו, ובמקור אני מירושלים.
+  sentence:
+    ar: أنا من يافا. أصلي من القدس.
+    heTranslit: אַנַא מִן יַאפַא. אַצְלִי מִן אִלְאֻדְס.
+  gapIndex: 3
+  options:
+  - أصلي
+  - كمان
+  - وين
+  answer: 0
+  explainHe: "{ar:أصلي من} = במקור אני מ-."
+- kind: say_he_to_ar
+  promptHe: "{שאל|שאלי} את כרים: מאיפה אתה במקור?"
+  target:
+    ar: من وين أصلَك؟
+    heTranslit: מִן וֵין אַצְלַכּ?
+- kind: type_ar
+  promptHe: "{כתוב|כתבי}: במקור אני מעכו"
+  answers:
+  - أصلي من عكّا
+  - أصلي من عكا
+  answersTranslit:
+  - אַצְלִי מִן עַכַּא
+  - אצלי מן עכא
+- kind: speak
+  target:
+    ar: أصلي من حيفا
+    heTranslit: אַצְלִי מִן חֵיפַא
+  promptHe: "{אמור|אמרי} בקול: במקור אני מחיפה"
+- kind: speak_respond
+  explainHe: "{ar:أصلي من ___} = במקור אני מ___. אפשר לענות עם כל עיר."
+  questionAudio:
+    ar: من وين أصلَك؟
+    heTranslit: מִן וֵין אַצְלַכּ?
+    speaker: abu_samir
+  expected:
+  - ar: أصلي من حيفا
+    heTranslit: אַצְלִי מִן חֵיפַא
+  - ar: أصلي من عكّا
+    heTranslit: אַצְלִי מִן עַכַּא
+  - ar: أصلي من الناصرة
+    heTranslit: אַצְלִי מִן אִנַּאצְרַה
+  - ar: أصلي من القدس
+    heTranslit: אַצְלִי מִן אִלְאֻדְס
+  - ar: أصلي من يافا
+    heTranslit: אַצְלִי מִן יַאפַא
+  - ar: أصلي من تل أبيب
+    heTranslit: אַצְלִי מִן תֵּל אַבִּיבּ
+  promptHe: אבו סמיר שואל מאיפה {אתה|את} במקור. {ענה|עני} עם עיר.
+- kind: say_he_to_ar
+  promptHe: אני מתל אביב, ובמקור אני מיפו.
+  target:
+    ar: أنا من تل أبيب، وأصلي من يافا.
+    heTranslit: אַנַא מִן תֵּל אַבִּיבּ, וּאַצְלִי מִן יַאפַא.
+  alsoAccept:
+  - ar: من تل أبيب، وأصلي من يافا.
+    heTranslit: מִן תֵּל אַבִּיבּ, וּאַצְלִי מִן יַאפַא.
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: من وين إنتَ؟ / من وين إنتِ؟
+      heTranslit: מִן וֵין אִנְתֶה? / מִן וֵין אִנְתִ?
+      byGender:
+        m:
+          ar: من وين إنتَ؟
+          heTranslit: מִן וֵין אִנְתֶה?
+        f:
+          ar: من وين إنتِ؟
+          heTranslit: מִן וֵין אִנְתִ?
+  - speaker: user
+    text:
+      ar: أنا من حيفا. ومن وين أصلَك؟
+      heTranslit: אַנַא מִן חֵיפַא. וּמִן וֵין אַצְלַכּ?
+    userTask: say
+    hintHe: 'אני מחיפה. ומאיפה אתה במקור?'
+    alsoAccept:
+    - ar: أنا من حيفا. من وين أصلَك؟
+      heTranslit: אַנַא מִן חֵיפַא. מִן וֵין אַצְלַכּ?
+  - speaker: abu_samir
+    text:
+      ar: أنا من الناصرة، وأصلي من عكّا.
+      heTranslit: אַנַא מִן אִנַּאצְרַה, וּאַצְלִי מִן עַכַּא.
+  - speaker: user
+    text:
+      ar: تشرّفنا!
+      heTranslit: תְשַרַּפְנַא!
+    userTask: speak
+    hintHe: '{אמור|אמרי} נעים מאוד'

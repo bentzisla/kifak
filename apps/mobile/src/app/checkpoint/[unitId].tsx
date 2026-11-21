@@ -4,11 +4,12 @@ import { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 
 import { gateBeforeStep, getUnit, useAppStore, type SessionOutcome } from '@/data';
+import { NotFound } from '@/features/errors/NotFound';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
 import { rubricWithoutArabic } from '@/features/checkpoint/rubric';
 import { recordAndHandOff } from '@/features/lesson/result';
 import { SessionIntro } from '@/features/lesson/components/SessionIntro';
-import { AppText, Button, Screen, fonts, useTheme } from '@/ui';
+import { AppText, fonts, useTheme } from '@/ui';
 
 /**
  * `/checkpoint/<unitId>`: intro (prompt + rubric), then the unit's speaking challenge as a synthetic dialogue lesson.
@@ -63,14 +64,7 @@ export default function CheckpointRoute() {
   );
 
   if (!unit || !lesson || !unit.checkpoint) {
-    return (
-      <Screen>
-        <AppText variant="heH2" style={{ textAlign: 'center', marginTop: 80 }}>
-          נקודת הביקורת לא נמצאה
-        </AppText>
-        <Button title="אחורה" onPress={() => (router.canGoBack() ? router.back() : router.replace('/learn'))} />
-      </Screen>
-    );
+    return <NotFound title="נקודת הביקורת לא נמצאה" testID="checkpoint-not-found" />;
   }
 
   if (refreshFirst) return <Redirect href="/learn" />;
