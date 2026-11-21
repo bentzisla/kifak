@@ -246,6 +246,15 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep, resume }: Props)
   );
   const cur = current(session);
   const feedback = session.phase === 'feedback' ? session.lastResult : undefined;
+  // The feedback sheet takes the bottom of the screen: bring the end of the exercise (its options, the answer line) above it,
+  // or on a short phone the picked option and the right one were hidden under the sheet (UX audit 2026-11-21, 360×640).
+  const sheetUp = !!feedback;
+  useEffect(() => {
+    if (!sheetUp) return;
+    const t = setTimeout(scrollToEnd, 60);
+    return () => clearTimeout(t);
+  }, [sheetUp, scrollToEnd]);
+
   const exerciseIndex = cur?.authoredIndex ?? -1;
 
   // When the current slot was put on screen: the latency of an answer is `answeredAt - shownAt` (ADR 0008 §5). A new

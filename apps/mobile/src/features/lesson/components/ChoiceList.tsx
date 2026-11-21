@@ -6,7 +6,7 @@ import { useArabicAudio } from '@/features/audio';
 import { FocusPressable, Icon, mk, useTheme } from '@/ui';
 
 import { AudioButton } from './AudioButton';
-import { alignStart, rowFromRight } from './layout';
+import { alignStart, endEdge, rowFromRight } from './layout';
 import { GlossOnLongPress } from './WordGloss';
 
 export interface ChoiceItem {
@@ -27,13 +27,15 @@ interface Props {
   wrongIndexes?: readonly number[];
   /** The mockup's `.ropts`: short options side by side in one row, centred (a reading drill's three readings). */
   grid?: boolean;
+  /** Plays an option's `audio` when it is picked (a choice that is checked later; a dialogue line plays its own clip). */
+  playOnPick?: boolean;
 }
 
 /**
  * Column of selectable OptionCards (radio semantics). testIDs `option-<index>`. A tap anywhere on a card selects it;
  * glossable words inside open their gloss on long-press only (GlossOnLongPress).
  */
-export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndexes, grid = false }: Props) {
+export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndexes, grid = false, playOnPick = false }: Props) {
   const { theme } = useTheme();
   const c = theme.colors;
   const [selected, setSelected] = useState<number | undefined>();
@@ -41,6 +43,9 @@ export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndex
   const choose = (i: number) => {
     setSelected(i);
     onChange(i);
+    // An Arabic option is heard as it is picked, as its speaker button would play it (Ben's report on u28.l3, 2026-11-10).
+    const audio = items[i]?.audio;
+    if (playOnPick && audio !== undefined && i !== selected) play(audio);
   };
 
   return (
@@ -123,7 +128,8 @@ const styles = StyleSheet.create({
   cell: { flex: 1, minWidth: 0 },
   gridCard: { paddingHorizontal: mk(4), minHeight: mk(48) },
   gridContent: { alignItems: 'center' },
-  gridMark: { position: 'absolute', end: mk(6), top: mk(4) },
+  // `endEdge`, not `end`: the web draws `end` at the right, over the option's text (seen in the UX audit, 2026-11-21).
+  gridMark: { position: 'absolute', [endEdge]: mk(6), top: mk(4) },
   // At the end (left) edge.
-  mark: { position: 'absolute', end: mk(14), top: 0, bottom: 0, justifyContent: 'center' },
+  mark: { position: 'absolute', [endEdge]: mk(14), top: 0, bottom: 0, justifyContent: 'center' },
 });

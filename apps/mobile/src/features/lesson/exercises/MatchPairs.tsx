@@ -5,7 +5,7 @@ import { Platform, StyleSheet, Text, View } from 'react-native';
 import { useArabicAudio } from '@/features/audio';
 import { AppText, FocusPressable, Icon, fonts, mk, useTheme } from '@/ui';
 
-import { rowFromRight } from '../components/layout';
+import { endEdge, rowFromRight } from '../components/layout';
 import { Prompt } from '../components/Prompt';
 import { correctHaptic, wrongHaptic } from '../haptics';
 import { seededShuffle } from '../text';
@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
   card: { flex: 1, minHeight: CARD_MIN_HEIGHT, borderWidth: 1.5, borderBottomWidth: 3.5, borderRadius: mk(14), paddingHorizontal: mk(8), paddingVertical: mk(4), alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   marked: { borderWidth: 2, borderBottomWidth: 2 },
   content: { alignSelf: 'stretch', alignItems: 'center' },
-  badge: { position: 'absolute', top: 4, end: 6 },
+  badge: { position: 'absolute', top: 4, [endEdge]: 6 },
   ar: { fontFamily: 'NotoNaskhArabic_500Medium', fontSize: mk(20), lineHeight: mk(30), textAlign: 'center', writingDirection: 'rtl' },
   tr: { fontFamily: fonts.fontUi[500], fontSize: mk(11), lineHeight: mk(14), textAlign: 'center' },
 });
