@@ -5,6 +5,7 @@ export * from './path';
 export * from './catchUp';
 export * from './sectionRefresh';
 export * from './reviewStep';
+export * from './lessonTime';
 export * from './level';
 export * from './proven';
 export * from './keep';

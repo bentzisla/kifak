@@ -65,7 +65,7 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 
 **Code:**
 - All learning logic lives in pure-TS `packages/core` (engine, answer matching, FSRS, XP/streak, the lesson's gloss and hint policy); the Expo app is a rendering shell. Time is always passed in: never `Date.now()` inside core.
-- Offline-first, accounts optional (ADR 0007): the device store is the source of truth; progress is immutable events, everything else is derived. Guests never touch the network for progress. No payments, hearts or usage limits (ADR 0001), and no analytics SDK or third party: usage measurement is ADR 0029 only (lesson time on the device, an anonymous daily batch to our own Worker; neither is built yet, open items I49 and I50). Vendor keys never go in the app.
+- Offline-first, accounts optional (ADR 0007): the device store is the source of truth; progress is immutable events, everything else is derived. Guests never touch the network for progress. No payments, hearts or usage limits (ADR 0001), and no analytics SDK or third party: usage measurement is ADR 0029 only (lesson time measured on the device, built; an anonymous daily batch to our own Worker, not built yet, open item I50). Vendor keys never go in the app.
 - `src/data` never imports `src/features/account` (the transport is injected in `_layout.tsx`).
 - Relative imports are extensionless (Metro bundles the packages from source).
 - Don't build anything ADR 0002 still lists as cut, or change a 🔒 decision of docs/02, without a new ADR.

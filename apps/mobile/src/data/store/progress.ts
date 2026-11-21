@@ -51,6 +51,8 @@ export type RecordLessonInput = {
   now: Date;
   /** `false`: a deep-lesson chapter that was not passed grades and earns XP but completes no step (ADR 0026 §4). */
   completes?: boolean;
+  /** ADR 0029 §1: the lesson's active time in seconds, when the player measured it from the start. */
+  activeSeconds?: number;
 };
 
 /** Path, streak, XP and lesson progress: what the learner has done and the numbers derived from it. */
@@ -74,6 +76,8 @@ export type ProgressSlice = {
    * Idle days are 0. Used for pace-based time-to-B2.
    */
   recentXpDays: number[];
+  /** The learner's last measured lesson times in seconds, oldest first (ADR 0029 §1): the level estimate averages them. */
+  lessonSeconds: number[];
   /** Sparse XP per local day for the last `XP_HISTORY_DAYS` (idle days omitted). */
   xpHistory: Record<string, number>;
   /** Number of items whose card is due. */
@@ -152,6 +156,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
   goalXp: dailyGoalXp(defaultPrefs.dailyGoalMinutes),
   totalXp: 0,
   recentXpDays: Array.from({ length: PACE_LOOKBACK_DAYS }, () => 0),
+  lessonSeconds: [],
   xpHistory: {},
   dueCount: 0,
   reviewPressure: 0,
@@ -179,7 +184,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     }
   },
 
-  async recordLessonResult({ lessonId, result, now, completes }) {
+  async recordLessonResult({ lessonId, result, now, completes, activeSeconds }) {
     const r = getRepo();
     const day = today(now);
     const streak = recordActivity(get().streak, day);
@@ -196,6 +201,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       includeSection0: get().prefs.includeSection0,
       challengeMode: get().prefs.challenge,
       ...(completes === false ? { completes } : {}),
+      ...(activeSeconds !== undefined ? { activeSeconds } : {}),
     });
     // Saved: from here on nothing rejects (see `afterSaved`).
     const outcome = outcomeOf(written, get());
@@ -206,6 +212,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       ...(written.challenge ? { challengeState: written.challenge.after } : {}),
       ...(written.latencyHistory ? { latencyHistory: written.latencyHistory } : {}),
       ...(written.lessonRuns ? { recentLessonRuns: written.lessonRuns } : {}),
+      ...(written.lessonSeconds ? { lessonSeconds: written.lessonSeconds } : {}),
     }));
     await afterSaved('lesson', async () => {
       const [numbers, progress] = await Promise.all([loadNumbers(r, now, get().prefs.dailyGoalMinutes), r.getLessonProgress()]);
@@ -303,6 +310,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
         goalXp: dailyGoalXp(defaultPrefs.dailyGoalMinutes),
         totalXp: 0,
         recentXpDays: Array.from({ length: PACE_LOOKBACK_DAYS }, () => 0),
+        lessonSeconds: [],
         xpHistory: {},
         dueCount: 0,
         reviewPressure: 0,
