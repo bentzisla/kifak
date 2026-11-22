@@ -118,11 +118,14 @@ Overall: the app collects data (yes); all of it is encrypted in transit (yes, HT
 | Photos and videos > Photos | yes | yes | App functionality | screenshot attached to a problem report, only when the learner sends one |
 | App activity > App interactions | yes | yes | App functionality | lesson and review results synced to the account |
 | App activity > Other user-generated content | yes | yes | App functionality | report notes, friend requests and nudges |
+| App activity > App interactions (second purpose) | yes | yes (a switch in Settings, on by default; guests too) | **Analytics** | the anonymous daily usage batch to `/v1/usage` (ADR 0029): lessons played, time, where a lesson was left, first-try share, per exercise kind; not linked to the account. In the form: add the purpose "Analytics" to App interactions beside "App functionality" |
 | App info and performance > Crash logs | yes | **no** (guests too) | App functionality | anonymous error reports to `/v1/client-errors` |
 | App info and performance > Diagnostics | yes | no | App functionality | app version and error kind in the same reports |
-| Device or other IDs | yes | yes | App functionality | a random per-install id used by sync |
+| Device or other IDs | yes | yes | App functionality, Analytics | a random per-install id used by sync; a second, unrelated random id on the usage batch (it changes on reset or when the switch is turned off and on). Add the purpose "Analytics" |
 | Audio > Voice or sound recordings | no | | | recordings stay on the device; speech recognition is the phone's own service (Google's when the phone has no Arabic model), not sent by the app to us. If a reviewer asks, declare it as collected, processed ephemerally, optional, App functionality. |
 | Location, contacts, messages, files, calendar, health, financial, web history | no | | | |
+
+**Changed with 1.10.65 (ADR 0029 §4):** the two "Analytics" purposes above are new. Ben updates the Data safety form in the Play Console when the first build that sends usage data (1.10.65 or later) is uploaded: App content > Data safety > App activity > App interactions and Device or other IDs, tick "Analytics"; "Is this data processed ephemerally?" no; "Can users choose whether it is collected?" yes for the usage data. Deletion: the usage rows are not tied to an account and are deleted after 90 days (say so if the form asks).
 
 Keep these in step with `/privacy` (`backend/api/src/routes/legal.ts`): a new synced field or report field changes both.
 

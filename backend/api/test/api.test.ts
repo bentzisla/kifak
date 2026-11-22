@@ -83,6 +83,16 @@ describe("the deployed wiring", () => {
     }
   });
 
+  it("the privacy policy says what the anonymous usage data is, how long it is kept and how to turn it off (ADR 0029 §4)", async () => {
+    const html = await (await get("/privacy")).text();
+    for (const text of ["נתוני שימוש אנונימיים", "שיפור הקורס: שליחת נתוני שימוש אנונימיים", "90 יום", "Anonymous usage data", "90 days", "not linked to your account"]) {
+      expect(html, text).toContain(text);
+    }
+    // The old promise is gone: it would be false now.
+    expect(html).not.toContain("אין מעקב.");
+    expect(html).not.toContain("or track you");
+  });
+
   // The app's own screens live under /account too (/account and /account/remove). The Worker runs first for /account/*,
   // so a reload of one of them must be handed to the web app, and only /account/delete is the Worker's own page: the app's
   // deletion screen is /account/remove for that reason (security review F17).

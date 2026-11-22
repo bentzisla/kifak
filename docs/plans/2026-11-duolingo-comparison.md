@@ -20,7 +20,7 @@ Each row is its own PR. A row that adds audio waits for Ben's ear, so the rows t
 | 8 | Sentence-length listening prompts in Sections 1–4, from lines that have a clip | 10 | None at first | First pass done (1.10.64): 20 lessons; the rest needs new sentences and clips | I47 |
 | 9 | The 184 A2 catch-up words (ADR 0022) and the B1 word list | 4, 8 | Yes | Running (earlier plan) | I44 |
 | 10 | The long-input kind (ADR, schema, player) and docs/07 for Sections 5–7 unit by unit | 1, 2 | Yes | Not started; before U34 | I45 |
-| 11 | The usage batch to the Worker, with the privacy policy and the Play Data safety form | 7 | None | Not started; after 4 | I50 |
+| 11 | The usage batch to the Worker, with the privacy policy and the Play Data safety form | 7 | None | Done (1.10.65): `POST /v1/usage`, the Settings switch, the onboarding sentence, `/privacy`, the report `pnpm --filter @app/api usage`. Ben updates the Play Data safety form ([store/google-play.md](../store/google-play.md) §4) | |
 | 12 | A speaking part for the proven marker | 4 | None | Not started; after 9 | I52 |
 
 ## What limits the pace

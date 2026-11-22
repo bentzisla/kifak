@@ -7,8 +7,8 @@ import type { AppEnv } from "../env";
  * text; `docs/privacy-policy.md` points here. Fixed strings with no request data, so nothing to escape.
  * A change of substance updates UPDATED_HE / UPDATED_EN and says so in the app's What's new (policy §8).
  */
-const UPDATED_HE = "11 בנובמבר 2026";
-const UPDATED_EN = "11 November 2026";
+const UPDATED_HE = "22 בנובמבר 2026";
+const UPDATED_EN = "22 November 2026";
 const CONTACT = "kifak.app@gmail.com";
 
 function page(title: string, body: string): string {
@@ -52,6 +52,7 @@ export const PRIVACY_PAGE = page(
   <li><b>הקלטות</b>: בתרגילי דיבור האפליקציה שומרת את ההקלטה הראשונה והאחרונה של כל יחידה, כדי שאפשר יהיה לשמוע את ההתקדמות. ההקלטות נשמרות <b>רק במכשיר הזה</b>, לא נשלחות לשום מקום, ואפשר למחוק אותן בהגדרות (מחיקת ההקלטות שלי) או באיפוס ההתקדמות.</li>
   <li><b>זיהוי דיבור</b>: בדיקת הדיבור האוטומטית משתמשת בזיהוי הדיבור של הטלפון. כשאין בטלפון זיהוי ערבית מובנה, הדיבור נשלח לזיהוי בשירות של Google (באנדרואיד), או בשירות הדיבור של הדפדפן באתר (בכרום: Google). את התוצאה רק האפליקציה קוראת, והיא לא נשמרת אצלנו. אפשר לכבות את בדיקת הדיבור האוטומטית בהגדרות ולבדוק לבד.</li>
   <li><b>דיווחי תקלות</b>: כשהאפליקציה נתקלת בשגיאה היא שולחת לשרת שלנו דיווח קצר בלי שום פרט מזהה (בלי שם, אימייל, מזהה משתמש או מכשיר, ובלי מה שהקלדת). הדיווח נשמר ביומני השרת כמה ימים ונמחק.</li>
+  <li><b>נתוני שימוש אנונימיים</b> (אפשר לכבות): כדי לשפר את הקורס, האפליקציה שולחת לשרת שלנו, פעם ביום לכל היותר, סיכום קצר של ימי הלימוד: באילו שיעורים למדת, כמה זמן לקח כל אחד, אם הושלם או באיזה תרגיל נעצר, שיעור התשובות הנכונות בניסיון ראשון, זמן תשובה חציוני לכל סוג תרגיל, כמה תרגילי דיבור והאזנה דולגו, כמה חזרות נעשו ואם היעד היומי הושג; ואיתו גרסת האפליקציה והפלטפורמה (android, ios או web). הסיכום מזוהה רק במספר אקראי שנוצר במכשיר. המספר לא קשור לחשבון, לשם או למכשיר, ומתחלף באיפוס ההתקדמות או כשמכבים ומדליקים את המתג. לא נשלחים התשובות עצמן, הקלטות, טקסט שהקלדת, שם או אימייל, ואיננו שומרים את כתובת ה-IP. כך גם כשמחוברים לחשבון: הסיכום לא מקושר לחשבון. כל שורה נמחקת 90 יום אחרי היום שהיא מתארת; אחר כך נשארים רק סיכומים חודשיים לכל שיעור, בלי המספר האקראי. מכבים בהגדרות, במתג "שיפור הקורס: שליחת נתוני שימוש אנונימיים". כשהמתג כבוי שום דבר לא נשלח ושום דבר לא נשמר לשליחה.</li>
   <li><b>תוכן</b>: האפליקציה מורידה חבילות תוכן (שיעורים וקטעי שמע) מהשרת שלנו. ההורדה לא מזהה אותך.</li>
 </ul>
 
@@ -73,7 +74,7 @@ export const PRIVACY_PAGE = page(
   <li><b>כל משתמש מחובר</b>: יכול לחפש אותך לפי שם משתמש (אם יש לך ובחרת שיהיה אפשר למצוא אותך), ולראות שם ושם משתמש.</li>
   <li><b>מי שאישרת שיעקוב אחריך</b>: תמונה, רצף, היום האחרון שלמדת, ימי הלימוד השבוע, כמה מילים התחזקו השבוע, היחידה והרמה; בפרופיל גם הרצף הארוך, XP כולל וגרף של ימים.</li>
   <li><b>אף אחד</b> לא רואה את האימייל או את המזהה ב-Google. אין דירוג לפי XP.</li>
-  <li><b>אנחנו</b>: קוראים דיווחי בעיות כדי לתקן את הקורס. לא מוכרים מידע, אין פרסומות ואין מעקב.</li>
+  <li><b>אנחנו</b>: קוראים דיווחי בעיות, ואת נתוני השימוש האנונימיים (סעיף 1), כדי לתקן את הקורס. לא מוכרים מידע, אין פרסומות, ואין כלי מעקב או ניתוח של צד שלישי.</li>
 </ul>
 
 <h2>4. צדדים שלישיים</h2>
@@ -87,6 +88,7 @@ export const PRIVACY_PAGE = page(
 <ul>
   <li><b>במכשיר</b>: עד שמוחקים (איפוס ההתקדמות, מחיקת ההקלטות, או הסרת האפליקציה). בהתנתקות אפשר לבחור להשאיר את ההתקדמות במכשיר או להסיר אותה; הסרה קורית רק אחרי שכל ההתקדמות הגיעה לחשבון.</li>
   <li><b>בשרת</b>: עד שמוחקים את החשבון. מחיקת חשבון (באפליקציה: פרופיל, חשבון, מחיקת חשבון; או לפי <a href="/account/delete">דף המחיקה</a>) מוחקת מיד את כל הנתונים שלך ממסד הנתונים: פרטים, התקדמות, חברים, הזמנות, דיווחים וצילומי מסך. גיבויים אוטומטיים של מסד הנתונים פגים תוך 30 יום לכל היותר, ויומני השרת תוך כמה ימים.</li>
+  <li><b>נתוני השימוש האנונימיים</b> (סעיף 1) לא מקושרים לחשבון, ולכן מחיקת חשבון לא מוחקת אותם. הם נמחקים מעצמם אחרי 90 יום, ואיפוס ההתקדמות במכשיר מחליף את המספר האקראי.</li>
   <li>ההרשאה שנתת ל-Google נשארת עד שמבטלים אותה בחשבון Google.</li>
 </ul>
 
@@ -115,6 +117,7 @@ export const PRIVACY_PAGE = page(
   <li><b>Recordings</b>: in speaking exercises the app keeps the first and the latest recording of each unit, so you can hear your progress. They are kept <b>on this device only</b>, never sent anywhere, and you can delete them in Settings ("delete my recordings") or by resetting your progress.</li>
   <li><b>Speech recognition</b>: the automatic speech check uses the phone's speech recognizer. When the phone has no built-in Arabic recognition, your speech is sent to Google's recognition service (Android), or to the browser's speech service on the web (Google in Chrome). Only the app reads the result; we do not store it. You can turn the automatic check off in Settings and check yourself.</li>
   <li><b>Error reports</b>: when the app hits an error it sends our server a short report with nothing that identifies you (no name, email, user or device id, nothing you typed). It is kept in the server logs for a few days.</li>
+  <li><b>Anonymous usage data</b> (you can turn it off): to improve the course, the app sends our server, at most once a day, a short summary of your study days: which lessons you played, how long each took, whether it was finished or at which exercise it was left, the share of answers right on the first try, the median answer time per exercise kind, how many speaking and listening exercises were skipped, how many reviews were done and whether the daily goal was met; with it the app version and the platform (android, ios or web). The summary is identified only by a random number made on the device. The number is not tied to an account, a name or the device, and it changes when you reset your progress or turn the switch off and on. Your answers, recordings, anything you typed, your name and your email are not sent, and we do not store the IP address. The same holds when you are signed in: the summary is not linked to your account. Each row is deleted 90 days after the day it describes; after that only monthly totals per lesson remain, without the random number. Turn it off in Settings, with the switch "שיפור הקורס: שליחת נתוני שימוש אנונימיים" (improving the course: sending anonymous usage data). While it is off nothing is sent and nothing is kept for sending.</li>
   <li><b>Content</b>: the app downloads content packs (lessons and audio) from our server. The download does not identify you.</li>
 </ul>
 
@@ -136,7 +139,7 @@ export const PRIVACY_PAGE = page(
   <li><b>Any signed-in user</b>: can find you by handle (if you have one and chose to be findable) and see your name and handle.</li>
   <li><b>People you approved as followers</b>: your photo, streak, last active day, active days this week, words strengthened this week, current unit and level; on your profile also your longest streak, total XP and a day chart.</li>
   <li><b>Nobody</b> sees your email or Google id. Nothing ranks people by XP.</li>
-  <li><b>We</b> read problem reports to fix the course. We do not sell data, show ads or track you.</li>
+  <li><b>We</b> read problem reports, and the anonymous usage data (section 1), to fix the course. We do not sell data or show ads, and there is no third-party tracking or analytics tool.</li>
 </ul>
 
 <h2>4. Third parties</h2>
@@ -150,6 +153,7 @@ export const PRIVACY_PAGE = page(
 <ul>
   <li><b>On the device</b>: until you delete it (reset progress, delete recordings, or uninstall). When you sign out you choose whether to keep your progress on the device or remove it; removal happens only after all of it has reached your account.</li>
   <li><b>On the server</b>: until you delete your account. Deleting it (in the app: Profile, Account, Delete account; or see the <a href="/account/delete">deletion page</a>) immediately deletes all your data from the database: details, progress, friends, invites, reports and screenshots. Automatic database backups expire within at most 30 days, server logs within a few days.</li>
+  <li><b>The anonymous usage data</b> (section 1) is not linked to an account, so deleting an account does not delete it. It is deleted by itself after 90 days, and resetting your progress on the device changes the random number.</li>
   <li>The permission you gave Google stays until you revoke it in your Google account.</li>
 </ul>
 

@@ -65,7 +65,7 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 
 **Code:**
 - All learning logic lives in pure-TS `packages/core` (engine, answer matching, FSRS, XP/streak, the lesson's gloss and hint policy); the Expo app is a rendering shell. Time is always passed in: never `Date.now()` inside core.
-- Offline-first, accounts optional (ADR 0007): the device store is the source of truth; progress is immutable events, everything else is derived. Guests never touch the network for progress. No payments, hearts or usage limits (ADR 0001), and no analytics SDK or third party: usage measurement is ADR 0029 only (lesson time measured on the device, built; an anonymous daily batch to our own Worker, not built yet, open item I50). Vendor keys never go in the app.
+- Offline-first, accounts optional (ADR 0007): the device store is the source of truth; progress is immutable events, everything else is derived. Guests never touch the network for progress. No payments, hearts or usage limits (ADR 0001), and no analytics SDK or third party: usage measurement is ADR 0029 only: lesson time measured on the device, and an anonymous daily batch to our own Worker (`POST /v1/usage`, a random id, no account, a Settings switch; `packages/core/src/usage`, `apps/mobile/src/data/usage.ts`). A new field in that batch changes `/privacy` and the Play Data safety answers in the same PR. Vendor keys never go in the app.
 - `src/data` never imports `src/features/account` (the transport is injected in `_layout.tsx`).
 - Relative imports are extensionless (Metro bundles the packages from source).
 - Don't build anything ADR 0002 still lists as cut, or change a 🔒 decision of docs/02, without a new ADR.
@@ -73,7 +73,7 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 ## Where things are
 
 - `packages/content-schema`: Zod mirror of docs/05 §2, the compiled `CourseBundle`, `lessonOrder()`.
-- `packages/core`: `engine/` (lesson session, kind traits, checkpoint, story), `lesson/` (glosses and hints), `answer-match/`, `progress/` (XP, streak, guided path and Continue, test-out, refresh, level), `srs/`, `practice/`, `challenge/`, `sync/`, `signals/` (ADR 0018), `text/`, `tts/` (clip keys).
+- `packages/core`: `engine/` (lesson session, kind traits, checkpoint, story), `lesson/` (glosses and hints), `answer-match/`, `progress/` (XP, streak, guided path and Continue, test-out, refresh, level), `srs/`, `practice/`, `challenge/`, `sync/`, `signals/` (ADR 0018), `usage/` (ADR 0029's usage log), `text/`, `tts/` (clip keys).
 - `packages/sync-protocol`: the wire format shared by the app and the Worker.
 - `backend/api`: the Cloudflare Worker (Hono + Drizzle on D1): auth, sync, friends, reports, content packs, the web app. Hand-written migrations. Its README has setup, deploy, limits and costs.
 - `apps/mobile`: the Expo Router app: `src/ui` (design tokens, primitives), `src/data` (content access, `ProgressRepo`, zustand store, sync, packs, `changelog.ts`), `src/features/*` (one folder per screen or concern; the lesson player is `features/lesson`).

@@ -16,6 +16,8 @@
 //       B  fresh device, opens the app, syncs             -> u01.l1 done, Continue = u01.l2, same XP / streak / lessons / words as A
 //       B  plays u01.l2; A "Sync now"                     -> A shows l1 and l2 done, same numbers as B
 //       A  offline plays u01.l3 (waiting for sync), B syncs meanwhile (no l3 yet), A back online and syncs -> B shows l3 done
+//       A  the anonymous usage log (ADR 0029) holds the two lessons A played; made yesterday's, it is sent with no token on the
+//          next start and stored by the Worker; the Settings switch turns it off and deletes the analytics id
 // Exit 0 on success; on any failure a message, screenshots of both devices in e2e-shots/ (sync-FAIL-*.png) and exit 1.
 import { chromium } from 'playwright';
 import { spawn, spawnSync } from 'node:child_process';
@@ -267,6 +269,59 @@ async function main() {
   log('after l3: A', JSON.stringify(statsA3), 'B', JSON.stringify(statsB3));
   check(statsA3.lessons === 3 && JSON.stringify(statsA3) === JSON.stringify(statsB3), `numbers differ after l3: A ${JSON.stringify(statsA3)} vs B ${JSON.stringify(statsB3)}`);
   check(statsA3.xp > statsA2.xp, `l3 did not add XP: ${statsA2.xp} -> ${statsA3.xp}`);
+
+  // ---- anonymous usage data (ADR 0029 §2-§4): noted on the device, sent once the day is over, off with the switch ------------
+  // The store's key/value rows live in IndexedDB (`kifak` / `kv`, key `arabic.kv.<key>`, JSON text).
+  const kvOf = (d, key) => d.page.evaluate((full) => new Promise((resolve) => {
+    const open = indexedDB.open('kifak', 1);
+    open.onerror = () => resolve(null);
+    open.onsuccess = () => {
+      const get = open.result.transaction('kv', 'readonly').objectStore('kv').get(full);
+      get.onerror = () => resolve(null);
+      get.onsuccess = () => { let v = get.result ?? null; try { while (typeof v === 'string') v = JSON.parse(v); } catch { /* a plain string */ } resolve(v); };
+    };
+  }), 'arabic.kv.' + key);
+  log('device A: the usage log');
+  const usageLog = await kvOf(A, 'usage_log');
+  const usageDays = Object.keys(usageLog ?? {});
+  check(usageDays.length === 1, `device A should have noted one day of usage, has ${JSON.stringify(usageDays)}`);
+  const todayLog = usageLog[usageDays[0]];
+  check(todayLog.lessonsDone === 2 && todayLog.lessons.map((l) => l.lessonId).join() === [lessons[0].id, lessons[2].id].join() && todayLog.lessons.every((l) => l.completed && l.activeSeconds >= 0 && l.firstTryShare >= 0),
+    `device A's usage log should hold u01.l1 and u01.l3, played to the end: ${JSON.stringify(todayLog.lessons)}`);
+  check(Object.keys(todayLog.kinds).length > 0, 'device A noted no answer times per exercise kind');
+  check(!JSON.stringify(usageLog).includes('Sync Test') && !/[֐-ۿ]/.test(JSON.stringify(usageLog)), 'the usage log holds a name or Hebrew/Arabic text');
+  const usageRows = () => JSON.parse(run(process.execPath, [wranglerJs, 'd1', 'execute', 'arabic', '--local', '--persist-to', state, '--json', '--command', 'SELECT analytics_id, day, platform, lessons_done, lessons FROM usage_days'], { cwd: apiDir, env: wranglerEnv }))[0].results;
+  check(usageRows().length === 0, 'a usage day reached the Worker before the day was over');
+  // The day is over: the same log under yesterday's date. The next start of the app sends it, with no token.
+  const yesterday = new Date(new Date(usageDays[0] + 'T12:00:00Z').getTime() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  await A.page.evaluate(([full, value]) => new Promise((resolve, reject) => {
+    const open = indexedDB.open('kifak', 1);
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => { const tx = open.result.transaction('kv', 'readwrite'); tx.objectStore('kv').put(value, full); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); };
+  }), ['arabic.kv.usage_log', JSON.stringify(JSON.stringify({ [yesterday]: todayLog }))]);
+  const usageRequest = A.page.waitForRequest((r) => r.url().endsWith('/v1/usage') && r.method() === 'POST', { timeout: 30000 });
+  const usageResponse = A.page.waitForResponse((r) => r.url().endsWith('/v1/usage'), { timeout: 30000 });
+  await A.page.goto(base);
+  const sentUsage = await usageRequest;
+  check((await usageResponse).status() === 204, `POST /v1/usage answered ${(await usageResponse).status()}`);
+  check(!('authorization' in sentUsage.headers()) && !('cookie' in sentUsage.headers()), 'the usage batch carried a token or a cookie');
+  const batch = sentUsage.postDataJSON();
+  check(/^[0-9a-f]{32}$/.test(batch.analyticsId) && batch.platform === 'web' && batch.days.length === 1 && batch.days[0].day === yesterday, `odd usage batch: ${JSON.stringify(batch).slice(0, 400)}`);
+  check(!JSON.stringify(batch).includes(seeded.userId) && !JSON.stringify(batch).includes('Sync Test'), 'the usage batch names the account');
+  await A.h.pause(1500);
+  const stored = usageRows();
+  check(stored.length === 1 && stored[0].analytics_id === batch.analyticsId && stored[0].day === yesterday && stored[0].platform === 'web' && stored[0].lessons_done === 2,
+    `the Worker should hold exactly that usage day: ${JSON.stringify(stored).slice(0, 400)}`);
+  check(Object.keys((await kvOf(A, 'usage_log')) ?? {}).length === 0, 'the delivered day is still in the device log');
+  // The switch (Settings > עוד): off deletes the analytics id at once.
+  check((await kvOf(A, 'analytics_id')) === batch.analyticsId, 'the device does not hold the analytics id it sent');
+  await toProfile(A); await A.h.click('profile-settings'); await A.h.pause(800);
+  await A.page.locator(sel('settings-usage')).first().scrollIntoViewIfNeeded();
+  await A.page.screenshot({ path: `${shotsDir}/sync-A-usage-switch.png` });
+  await A.h.click('settings-usage'); await A.h.pause(1200);
+  check((await kvOf(A, 'usage_consent')) === 0 || (await kvOf(A, 'usage_consent')) === '0', `the switch did not save "off": ${JSON.stringify(await kvOf(A, 'usage_consent'))}`);
+  check(!(await kvOf(A, 'analytics_id')), 'turning the switch off left the analytics id on the device');
+  log('usage: noted, sent once the day was over, stored by the Worker, and off with the switch');
 
   for (const d of [A, B]) check(d.pageErrors.length === 0, `device ${d.name} had page errors: ${JSON.stringify(d.pageErrors.slice(0, 4))}`);
   for (const d of [A, B]) if (d.h.problems.length) throw new Check(`device ${d.name}: ${d.h.problems.length} lesson problem(s): ${d.h.problems.slice(0, 3).join(' | ')}`);

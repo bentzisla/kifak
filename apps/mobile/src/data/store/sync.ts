@@ -4,6 +4,7 @@ import type { StateCreator } from 'zustand';
 
 import { claimStore, getAccountOwner, releaseStore } from '../accountOwner';
 import { clearReports } from '../reports/runtime';
+import { resetKeepingUsageConsent } from '../usage';
 import { clearVoiceRecordings } from '../voice';
 import { activateStore, activeStoreId, getRepo, PRIMARY_STORE, repoOfStore, storeIdOf, type StoreId } from '../stores';
 import { publishStatus, resetContentSync } from './contentSync';
@@ -138,7 +139,7 @@ export const createSyncSlice: StateCreator<AppState, [], [], SyncSlice> = (set, 
 
   /** Deletes the active store's data (it starts over with a new device id) and shows the store the device falls back to: a fresh guest store. */
   async function resetActiveStore(): Promise<void> {
-    await getRepo().resetAll();
+    await resetKeepingUsageConsent(getRepo());
     await clearVoiceRecordings(activeStoreId());
     if (activeStoreId() !== PRIMARY_STORE) {
       try {
