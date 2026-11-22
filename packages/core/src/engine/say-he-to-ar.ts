@@ -81,7 +81,7 @@ const GENDERED = /\{([^{}|]*)\|([^{}|]*)\}/g;
 export function voicedByAsker(exercise: SayHeToAr): SayHeToAr {
   if (exercise.promptHe.includes('על עצמך')) return exercise;
   const g: Gender = sayAskerOf(exercise.promptHe).gender;
-  const promptHe = exercise.promptHe.replace(GENDERED, (whole, m: string, f: string) => (IMPERATIVES.has(m.trim().split(/\s+/)[0] ?? '') ? whole : heG(whole, g)));
+  const promptHe = exercise.promptHe.replace(GENDERED, (whole, m: string) => (IMPERATIVES.has(m.trim().split(/\s+/)[0] ?? '') ? whole : heG(whole, g)));
   return {
     ...exercise,
     promptHe,
