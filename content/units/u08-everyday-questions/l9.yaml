@@ -3,8 +3,9 @@
 # with the Arabic speakers around me"). The learner says why they are learning. Six whole chunks, each said as a block;
 # the words inside them (مع, اللي, أحسن, ناس, بقدر, عشان) are taught on their own much later.
 # Ben 2026-11-19: too heavy for unit 2, moved to the end of u08 (Section 1's last unit), after ليش and لأنّو (u08.l2).
-# Samira's ليش عربي؟ is built from taught words (ليش u08, عربيّ u01).
-# TODO(native): ليش عربي؟ as a friendly "why Arabic?": natural? (native backlog N8)
+# Samira asks ليش بتحكي معي عربيّ؟ (Ben 2026-11-22: not "why Arabic?" but "why do you speak Arabic with me?"); بتحكي (u12)
+# and معي (u14) are heard here before they are taught, as comprehension only.
+# TODO(native): ليش بتحكي معي عربيّ؟ as a friendly "why are you speaking Arabic with me?": natural? (native backlog N8)
 # TODO(native): every sentence here is composed by a model, none comes from the teacher (native backlog N8).
 id: u08.l9
 type: intro
@@ -44,7 +45,7 @@ exercises:
   item: c.3ashan_ahki_ahsan
 - kind: tip_card
   titleHe: "לספר למה, במשפט אחד"
-  bodyHe: "מי ששומע אותך מנסה ערבית ירצה לדעת למה {אתה מדבר|את מדברת} איתו בערבית. בקצרה הוא ישאל {ar:ليش عربيّ؟} (למה ערבית?). עכשיו יש לך את כל התשובה, משלושה חלקים: {ar:بحاول أحكي عربيّ} (אני מנסה לדבר ערבית) + {ar:مع الناس} (עם האנשים) + {ar:عشان أحكي أحسن} (כדי לדבר טוב יותר). החלק שעונה על {b:למה} הוא {ar:عشان أحكي أحسن}: {ar:عشان} פירושו \"כדי\". {למד|למדי} כל חלק כגוש אחד, והמילים עצמן יחזרו בהמשך הקורס."
+  bodyHe: "מי ששומע אותך מנסה ערבית ישאל {ar:ليش بتحكي معي عربيّ؟} (למה {אתה מדבר|את מדברת} איתי בערבית?). עכשיו יש לך את כל התשובה, משלושה חלקים: {ar:بحاول أحكي عربيّ} (אני מנסה לדבר ערבית) + {ar:مع الناس} (עם האנשים) + {ar:عشان أحكي أحسن} (כדי לדבר טוב יותר). החלק שעונה על {b:למה} הוא {ar:عشان أحكي أحسن}: {ar:عشان} פירושו \"כדי\". {למד|למדי} כל חלק כגוש אחד, והמילים עצמן יחזרו בהמשך הקורס."
   examples:
   - ar: بحاول أحكي عربيّ مع الناس عشان أحكي أحسن
     heTranslit: בַּחַאוֵל אַחְכִּי עַרַבִּי מַע אִנַּאס עַשַּׁאן אַחְכִּי אַחְסַן
@@ -134,8 +135,8 @@ exercises:
     hintHe: 'שלום! אני {לומד|לומדת} ערבית.'
   - speaker: samira
     text:
-      ar: أهلين! ليش عربيّ؟
-      heTranslit: אַהְלֵין! לֵיש עַרַבִּי?
+      ar: أهلين! ليش بتحكي معي عربيّ؟
+      heTranslit: אַהְלֵין! לֵיש בְּתִחְכִּי מַעִי עַרַבִּי?
   - speaker: user
     text:
       ar: بحاول أحكي عربيّ مع الناس عشان أحكي أحسن

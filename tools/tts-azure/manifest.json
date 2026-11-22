@@ -12937,6 +12937,15 @@
     ]
   },
   {
+    "key": "50ad223dead34b12",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "أَهْلِين! لِيش بِتِحْكِي مَعِي عَرَبِي؟",
+    "heTranslit": "אַהְלֵין! לֵיש בְּתִחְכִּי מַעִי עַרַבִּי?",
+    "sources": [
+      "u08.l9#15:dialogue"
+    ]
+  },
+  {
     "key": "50cecb7083c3ef75",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَنَا مَا بَشْتِغِل إِلْيُوم",
@@ -26451,15 +26460,6 @@
     ]
   },
   {
-    "key": "a4a1cfb2fd086f62",
-    "voice": "ar-LB-LaylaNeural",
-    "ttsText": "أَهْلِين! لِيش عَرَبِي؟",
-    "heTranslit": "אַהְלֵין! לֵיש עַרַבִּי?",
-    "sources": [
-      "u08.l9#15:dialogue"
-    ]
-  },
-  {
     "key": "a4d6d8cd1e1181d8",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "وَرُبْع",
@@ -30147,8 +30147,7 @@
     "ttsText": "بَحَاوِل أَحْكِي عَرَبِي مَع إِنَّاس",
     "heTranslit": "בַּחַאוֵל אַחְכִּי עַרַבִּי מַע אִנַּאס",
     "sources": [
-      "u08.l9#2:tip_card",
-      "u08.l9#4:say_he_to_ar"
+      "u08.l9#5:say_he_to_ar"
     ]
   },
   {
@@ -38956,7 +38955,8 @@
     "heTranslit": "בַּחַאוֵל אַחְכִּי עַרַבִּי מַע אִנַּאס עַשַּׁאן אַחְכִּי אַחְסַן",
     "sources": [
       "u08.l9#14:speak",
-      "u08.l9#15:dialogue"
+      "u08.l9#15:dialogue",
+      "u08.l9#4:tip_card"
     ]
   },
   {
