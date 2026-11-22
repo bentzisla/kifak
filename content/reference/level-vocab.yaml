@@ -426,7 +426,7 @@ words:
   - { level: A1, ar: أخد, he: לקחת, items: [c.baakhud], lemma: true }
   - { level: A1, ar: عطى, he: לתת, items: [f.aateeni_X, c.aateeni], lemma: true }
   - { level: A2, ar: جاب, he: להביא, items: [c.jeeb], lemma: true }
-  - { level: A2, ar: حطّ, he: לשים, catchUp: u14 }
+  - { level: A2, ar: حطّ, he: לשים, items: [c.hutt] }
   - { level: A2, ar: فتح, he: לפתוח, items: [c.iftah], lemma: true }
   - { level: A2, ar: سكّر, he: לסגור, items: [c.sakker] }
   - { level: A2, ar: لبس, he: ללבוש, catchUp: u21 }
@@ -464,7 +464,7 @@ words:
   - { level: A2, ar: عمل, he: לעשות, items: [c.3milt, c.3mil] }
   - { level: A2, ar: وصل, he: להגיע, items: [c.byoosal], lemma: true }
   - { level: A2, ar: ترك, he: לעזוב, catchUp: u18 }
-  - { level: A2, ar: خاف, he: לפחד, catchUp: u16 }
+  - { level: A2, ar: خاف, he: לפחד, items: [c.ma_tkhaaf], lemma: true }
   - { level: A2, ar: تجوّز, he: להתחתן, items: [c.itjawwaz], lemma: true }
   - { level: A2, ar: جرّب, he: לנסות, catchUp: u23 }
   - { level: A2, ar: محتاج, he: "להזדקק, צריך", catchUp: u23 }
@@ -497,7 +497,7 @@ words:
   - { level: A1, ar: باي, he: ביי, items: [c.bye] }
   - { level: A1, ar: حبيبي, he: "חביבי, יקירי (פנייה)", items: [c.habibi] }
   - { level: A2, ar: جوّا, he: בפנים, catchUp: u14 }
-  - { level: A2, ar: خلّيني, he: תן לי (ל...), catchUp: u23 }
+  - { level: A2, ar: خلّيني, he: תן לי (ל...), items: [c.khalleeni_ashoof, f.khalleeni_X], lemma: true }
   - { level: A2, ar: بلد, he: "עיר, כפר (המקום שלי)", catchUp: u24 }
   # Found 2026-10-24 by an independent blind list (689 words written without seeing this list), missing from both
   - { level: A2, ar: بالنصّ, he: באמצע, items: [c.bin_nuss] }
@@ -556,7 +556,7 @@ words:
   - { level: A2, ar: فلافل, he: פלאפל, items: [w.falafel] }
   - { level: A2, ar: كعكة, he: עוגה, items: [w.ka3ke] }
   - { level: A2, ar: بنطلون, he: מכנסיים, catchUp: u21 }
-  - { level: A2, ar: فستان, he: שמלה, catchUp: u21 }
+  - { level: A2, ar: فستان, he: שמלה, items: [w.fustaan] }
   - { level: A2, ar: جاكيت, he: מעיל, catchUp: u21 }
   - { level: A2, ar: كنزة, he: סוודר, catchUp: u21 }
   - { level: A2, ar: جرابات, he: גרביים, catchUp: u21 }
@@ -624,7 +624,7 @@ words:
   - { level: A2, ar: ما صار إشي, he: לא קרה כלום, catchUp: u25 }
   - { level: A2, ar: منحكي, he: נדבר (בפרידה), catchUp: u25 }
   - { level: A2, ar: منلتقي, he: ניפגש, catchUp: u25 }
-  - { level: A2, ar: دير بالك, he: שמור על עצמך, catchUp: u25 }
+  - { level: A2, ar: دير بالك, he: שמור על עצמך, items: [c.deer_baalak] }
   - { level: A2, ar: بتعمل معروف, he: תעשה טובה (בבקשה), catchUp: u25 }
   - { level: B1, ar: أغلبك, he: להטריח (בבקשה), catchUp: u25 }
   - { level: A2, ar: نشكر الله, he: תודה לאל, catchUp: u25 }
@@ -687,3 +687,17 @@ words:
   - { level: B1, ar: جودة, he: איכות, catchUp: u28 }
   - { level: B1, ar: مدّة, he: משך זמן, catchUp: u22 }
   - { level: A2, ar: حاول, he: ניסה, catchUp: u24 }
+  # Taught by u34-u35 (the full B1 list, open item I44, is still to write)
+  - { level: B1, ar: مقلوبة, he: מקלובה, items: [w.maqloobe] }
+  - { level: B1, ar: بيتنجان, he: חציל, items: [w.beitinjan] }
+  - { level: B1, ar: زهرة, he: כרובית, items: [w.zahra] }
+  - { level: B1, ar: طنجرة, he: סיר, items: [w.tanjara] }
+  - { level: B1, ar: نار, he: אש, items: [w.naar] }
+  - { level: B1, ar: صينيّة, he: מגש, items: [w.siniyye] }
+  - { level: B1, ar: غسل, he: לשטוף, items: [c.ighsil], lemma: true }
+  - { level: B1, ar: قطّع, he: לחתוך, items: [c.qatte3] }
+  - { level: B1, ar: زاد, he: להוסיף, items: [c.zeed], lemma: true }
+  - { level: B1, ar: قلّب, he: לערבב, items: [c.qalleb] }
+  - { level: B1, ar: قلب, he: להפוך, items: [c.iqlib], lemma: true }
+  - { level: B1, ar: مفاجأة, he: הפתעה, items: [w.mfaaja2a] }
+  - { level: B1, ar: ياه, he: אותו (אחרי "לי"), items: [g.yaah, c.aateeni_yaah], lemma: true }
