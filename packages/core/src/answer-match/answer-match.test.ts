@@ -200,6 +200,16 @@ describe('bas order', () => {
 });
 
 describe('scoreSpeech', () => {
+  it('joins a ل + pronoun word the recognizer split off (اشرح لي for اشرحلي)', () => {
+    expect(scoreSpeech('اشرح لي', ['اشرحلي']).verdict).toBe('correct');
+    expect(scoreSpeech('ممكن تشرح لي', ['ممكن تشرحلي']).verdict).toBe('correct');
+    // A text written with the separate word still matches as heard.
+    expect(scoreSpeech('اشرح لي', ['اشرح لي']).verdict).toBe('correct');
+    expect(scoreSpeech('بس لكن', ['بسلكن']).verdict).not.toBe('correct');
+  });
+  it('hears an emphatic as its plain letter (بالعسل for بالأصل)', () => {
+    expect(scoreSpeech('من وين انت بالعسل', ['من وين إنتَ بالأصل؟']).verdict).toBe('correct');
+  });
   it('full match is correct', () => {
     const r = scoreSpeech('كيف حالك', ['كيف حالك']);
     expect(r).toEqual({ score: 1, verdict: 'correct', missedTokens: [], expectedText: 'كيف حالك', missedIndices: [] });

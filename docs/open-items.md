@@ -40,14 +40,12 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | u17.l5 dialogue | "More than two speakers in the story." | Not reproduced in current content; watch. |
 | u02.l2 speak (web) | Note about the dagesh in الناصرة (אִנַּאצְרַה). | The transliteration is right; unclear what was wrong; watch. |
 | u23.l1 warm-up listen_select (1.9.18, audio) | ناوي أروح sounds MSA. | Not triaged yet; with A2 (أروح). |
-| u22.l5 type_ar #11 (1.9.16, marked_wrong) | The learner's word order for "פעם היו כאן הרבה אנשים". | Native check N4. |
+| u22.l5 type_ar #11 (1.9.16, marked_wrong) | The learner's word order for "פעם היו כאן הרבה אנשים" (also typed نس for ناس). | Native check N4. |
+| u32.l4 type_ar #15 (1.10.48, marked_wrong) | لازم تجي نص الساعة قبل الموعد for "צריך לבוא חצי שעה לפני התור". | Native check N10. |
 | u30.l6 story (1.10.25, other) | ماشي in the story's clip sounds like a question. | Needs an ElevenLabs retake Ben picks (`tools/tts-eleven/README.md`). |
 | u30.l3 warm-up w5, w7 (1.10.24, stuck) and a review (1.10.1, stuck) | Silent audio for مقتنع, اتّفقنا (u28 items) and أحسن in a warm-up or review; the clips are in the manifest. Probably a unit pack whose audio is not on the phone. | Since 1.10.51 a listen exercise with no clip on the device shows its text and says why, so it can be answered. The cause still needs a repro on the phone: does u28's own lesson play? |
-| u02.l7 say_he_to_ar #7 (1.10.25, other) | "أصلك was not taught before it was asked." The lesson's third card introduces من وين أصلَك؟, four exercises before. | Ask Ben whether that card was shown. |
 | u13.l6 story and its questions (1.10.44, ×2), a review match_pairs (1.10.40) | Robotic, MSA-sounding clips: the story's last line (استنّى، في إشارة قدّام الدوّار) and other lines, and إنجليزيّ. They are Azure clips. | ElevenLabs takes Ben picks (`tools/tts-eleven/README.md`); A3. |
 | u12.l12 intro_card (1.10.27, display) | مسلسل sounds like "baul". | ElevenLabs retake Ben picks. |
-| A review (1.10.27, stuck) | "Many words I already know come back as intro cards." A review re-teaches a word missed again and again with its card (since 1.10.26 tagged תזכורת). | Watch: if it repeats, cap the re-teach cards per review. |
-| u12.l12 warm-up match_pairs (1.10.27, other) | The same five u12 verbs come back in every warm-up. | Check the warm-up pick (tier weights, ADR 0019) on Ben's events. |
 | u09.l9 listen_type #1 (1.10.44, other) | "The explanation could be better." The card has a link to the previous explanation; unclear which text is meant. | Ask Ben which explanation. |
 | u29.l3 dialogue #12 (1.10.7, display, ×2) | "The window does not fit" and "why is there an ✕ on the right answer?" (no screenshot). | Not reproduced on 1.10.51 (the choice marks moved off the text then); watch. |
 | u32.l4 type_ar #12, #15 (1.10.48) | The hint did not lead to من in عندي حساسية من الحليب; a word order the learner tried for #15. | Content: the hint and the accepted orders (native check for the order). |

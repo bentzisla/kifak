@@ -340,6 +340,8 @@ const PHONETIC_CLASSES: Record<string, string> = {
   'ء': 'ك', // ء -> ك
   'ث': 'ت', // ث -> ت
   'س': 'ت', // س -> ت
+  'ص': 'ت', // ص -> ت (an emphatic heard as its plain letter: عسل for أصل, report u02.l7)
+  'ط': 'ت', // ط -> ت
   'ذ': 'د', // ذ -> د
   'ز': 'د', // ز -> د
   'ظ': 'د', // ظ -> د
@@ -435,7 +437,32 @@ interface Fit {
   missed: number[];
 }
 
+/** The attached pronouns of ل (لي لك له لها لنا لكم لكو لهم لهن), normalized. لكن ("but") is not one of them. */
+const LAM_PRONOUNS = new Set(['لي', 'لك', 'له', 'لها', 'لنا', 'لكم', 'لكو', 'لهم', 'لهن']);
+
+/**
+ * The transcript with every ل + pronoun word joined to the word before it: speech recognition writes اشرحلي as
+ * اشرح لي and قلّي as قل لي (report u33.l2, 2026-11-21). Undefined when there is nothing to join.
+ */
+export function joinLamPronouns(transcript: string): string | undefined {
+  const words = normalizeArabic(transcript).split(' ').filter(Boolean);
+  const out: string[] = [];
+  for (const w of words) {
+    if (out.length > 0 && LAM_PRONOUNS.has(w)) out[out.length - 1] += w;
+    else out.push(w);
+  }
+  return out.length === words.length ? undefined : out.join(' ');
+}
+
 function fitOf(transcript: string, text: string): Fit | undefined {
+  const joined = joinLamPronouns(transcript);
+  const plain = fitOfHeard(transcript, text);
+  if (joined === undefined || !plain) return plain;
+  const other = fitOfHeard(joined, text);
+  return other && better(other, plain) ? other : plain;
+}
+
+function fitOfHeard(transcript: string, text: string): Fit | undefined {
   let best: Fit | undefined;
   for (const fold of SPEECH_FOLDS) {
     const exp = tokensOf(fold(text));
