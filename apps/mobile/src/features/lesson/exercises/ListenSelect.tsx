@@ -1,6 +1,6 @@
 import { resolveGender } from '@app/core';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, PixelRatio, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { lexicon } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
@@ -15,15 +15,20 @@ import { ListenControls } from '../components/ListenControls';
 import { Prompt } from '../components/Prompt';
 import type { ExerciseProps } from '../types';
 import { textAlignStart } from '../components/layout';
+import { apartEms, fitSize, joinedEms } from './readingFit';
 
 /** listen_select (audio -> Hebrew option) and read_select (Arabic text -> Hebrew option). */
 export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, disabled, result, onCantListen, hideSlowAudio }: ExerciseProps<'listen_select'>) {
-  const { play, playing, enabled } = useArabicAudio();
+  const { play, playing, enabled, hasClip } = useArabicAudio();
   useAutoPlayOnce(exercise.prompt);
   const promptText = typeof exercise.prompt === 'string' ? lexicon[exercise.prompt]?.text : exercise.prompt;
+  // No clip on this device for what is said (a unit whose audio has not been downloaded, a line still waiting for its take):
+  // the play button did nothing and the question could not be answered (Ben's reports on review and u30.l3, 1.10.1 and
+  // 1.10.24). The text is then shown from the start, with a line that says why.
+  const silent = !!promptText && !hasClip(exercise.prompt);
   // ADR 0020 §2: the text of what was said is a hint before the answer (its words can then be tapped); after it, it is shown.
   const gloss = useGloss();
-  const textShown = !!promptText && (!!result || !!gloss?.hinted);
+  const textShown = !!promptText && (!!result || !!gloss?.hinted || silent);
   return (
     <View style={styles.wrap}>
       <Prompt>מה שמעת?</Prompt>
@@ -49,7 +54,12 @@ export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, d
             </AppText>
           </Pressable>
         ) : null}
-        {gloss?.hinted && !result ? (
+        {silent && !result ? (
+          <AppText variant="heCaption" color="textSecondary" style={{ textAlign: 'center' }} testID="listen-no-clip">
+            ההקלטה של המשפט הזה עוד לא במכשיר, אז הוא מוצג כתוב.
+          </AppText>
+        ) : null}
+        {gloss?.hinted && !result && !silent ? (
           <AppText variant="heCaption" color="textSecondary" style={{ textAlign: 'center' }}>
             {HINT_COST_HE}
           </AppText>
@@ -143,22 +153,33 @@ function ReadingSelect({ exercise, gender, onAnswerChange, disabled, result }: E
 function SplitWord({ word, split, color }: { word: string; split: boolean; color: string }) {
   const reduceMotion = useReduceMotion();
   const t = useRef(new Animated.Value(0)).current;
+  const [width, setWidth] = useState(0);
   useEffect(() => {
     if (reduceMotion) t.setValue(split ? 1 : 0);
     else Animated.timing(t, { toValue: split ? 1 : 0, duration: 450, easing: Easing.bezier(0.2, 0.8, 0.2, 1), useNativeDriver: true }).start();
   }, [split, t, reduceMotion]);
-  const apart = letterClusters(word).join('\u2002');
+  const letters = letterClusters(word);
+  const apart = letters.join('\u2002');
+  // Both forms stay on ONE line inside the fixed box: a long word pulled apart wrapped to a second line that was drawn over
+  // the question above and the buttons below (Ben's report on r03.l2, 2026-11-20). The size comes down to what fits.
+  // The system font size multiplies what is set here: it is divided out, so the word keeps to its box at any setting.
+  const scale = PixelRatio.getFontScale() || 1;
+  const joinedSize = fitSize(RWORD_SIZE / scale, width / scale, joinedEms(letters.length));
+  const apartSize = fitSize(RWORD_SIZE / scale, width / scale, apartEms(letters.length));
+  const line = (size: number) => ({ fontSize: size, lineHeight: Math.round(size * 1.5) });
   return (
-    <View style={styles.rword} testID="read-word">
+    <View style={styles.rword} testID="read-word" onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
       <Animated.Text
-        style={[styles.rwordAr, { color, opacity: t.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [1, 0.96] }) }] }]}
+        numberOfLines={1}
+        style={[styles.rwordAr, line(joinedSize), { color, opacity: t.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [1, 0.96] }) }] }]}
       >
         {word}
       </Animated.Text>
       <Animated.Text
+        numberOfLines={1}
         accessibilityElementsHidden={!split}
         importantForAccessibility={split ? 'auto' : 'no-hide-descendants'}
-        style={[styles.rwordAr, { color, opacity: t, transform: [{ scaleX: t.interpolate({ inputRange: [0, 1], outputRange: [0.8, 1] }) }] }]}
+        style={[styles.rwordAr, line(apartSize), { color, opacity: t, transform: [{ scaleX: t.interpolate({ inputRange: [0, 1], outputRange: [0.8, 1] }) }] }]}
       >
         {apart}
       </Animated.Text>
@@ -166,6 +187,7 @@ function SplitWord({ word, split, color }: { word: string; split: boolean; color
   );
 }
 
+const RWORD_SIZE = mk(72);
 /** The letters of a word with their marks (harakat, shadda, sukun), tatweel dropped. */
 export function letterClusters(word: string): string[] {
   const out: string[] = [];
@@ -183,7 +205,7 @@ const styles = StyleSheet.create({
   hint: { paddingVertical: space.s2, paddingHorizontal: space.s3 },
   readQ: { fontFamily: fonts.fontUi[800], fontSize: mk(16), lineHeight: Math.round(mk(16) * 1.35), textAlign: 'center', paddingTop: mk(8) },
   rword: { height: mk(120), marginTop: mk(16), justifyContent: 'center' },
-  rwordAr: { position: 'absolute', left: 0, right: 0, textAlign: 'center', fontFamily: fonts.fontAr[500], fontSize: mk(72), lineHeight: mk(108), writingDirection: 'rtl' },
+  rwordAr: { position: 'absolute', left: 0, right: 0, textAlign: 'center', fontFamily: fonts.fontAr[500], writingDirection: 'rtl' },
   hideTr: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: mk(6) },
   hideBar: { width: mk(46), height: mk(9), borderRadius: mk(5) },
   hideTxt: { fontFamily: fonts.fontUi[400], fontSize: mk(11.5), lineHeight: mk(16) },

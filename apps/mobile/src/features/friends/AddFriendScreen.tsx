@@ -3,6 +3,8 @@ import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
+import { startPadding } from '@/features/lesson/components/layout';
+
 import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
 
 import { useAccountStore } from '../account';
@@ -203,7 +205,7 @@ function AddFriend({ userId, onBack }: { userId: string; onBack: () => void }) {
                 borderWidth: 2,
                 borderColor: theme.colors.border,
                 backgroundColor: theme.colors.surface,
-                paddingStart: theme.space.s5,
+                [startPadding]: theme.space.s5,
               }}
             >
               <FriendsIcon name="search" size={20} color="textTertiary" />

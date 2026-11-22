@@ -231,14 +231,19 @@ function Heard({ transcript, marked }: { transcript: string; marked: { word: str
           {transcript}
         </AppText>
       </View>
-      <View style={styles.words}>
+      {/* One Text with the words as spans: the line breaks are the text's own. A row of separate word views wrapped, but Android
+          measured it as one line, so the second line was drawn over the answer under it (Ben's reports 2026-11-13, 2026-11-15
+          and on u08.l9, 2026-11-20). */}
+      <Text style={styles.words} testID="speech-marks">
         {marked.map((w, i) => (
-          <View key={i} style={styles.wordRow}>
-            <Icon name={w.ok ? 'check' : 'close'} size={16} color={w.ok ? 'success' : 'error'} strokeWidth={3} />
-            <Text style={[styles.word, { color: w.ok ? c.success : c.error, textDecorationLine: w.ok ? 'none' : 'underline' }]}>{w.word}</Text>
-          </View>
+          <Text key={i}>
+            {i > 0 ? '\u2003' : ''}
+            <Text style={[styles.mark, { color: w.ok ? c.success : c.error }]}>{w.ok ? '\u2713' : '\u2715'}</Text>
+            {'\u2009'}
+            <Text style={{ color: w.ok ? c.success : c.error, textDecorationLine: w.ok ? 'none' : 'underline' }}>{w.word}</Text>
+          </Text>
         ))}
-      </View>
+      </Text>
     </View>
   );
 }
@@ -955,16 +960,15 @@ const styles = StyleSheet.create({
   micRing: { position: 'absolute', width: mk(66), height: mk(66), borderRadius: mk(33), borderWidth: 4 },
   // The mockup's `.mic`: a 66 pt disc in the unit colour inside an 8 pt halo of it.
   mic: { width: mk(66), height: mk(66), borderRadius: mk(33), alignItems: 'center', justifyContent: 'center' },
-  wordRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   stopSquare: { width: 22, height: 22, borderRadius: 4 },
   heard: { alignItems: 'center', gap: space.s2, alignSelf: 'stretch' },
   heardLine: { flexDirection: rowFromRight, flexWrap: 'wrap', justifyContent: 'center', alignItems: 'baseline', columnGap: space.s2 },
   // Full width: centred by `heard` (alignItems center) the row was measured as one line, so when the marks wrapped the
   // second line was drawn over "לא בדיוק" below it (Ben's reports 2026-11-13 and 2026-11-15, u32.l2 and deep.u31.d5).
-  words: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s3, alignSelf: 'stretch' },
   // The Arabic font with a line height of its own: with the system font Android measured the line too short, and the
   // "try again" line under it was drawn over the marked words (Ben's report 2026-10-26, u10.l9).
-  word: { fontFamily: fonts.fontAr[700], fontSize: 20, lineHeight: 34 },
+  words: { alignSelf: 'stretch', textAlign: 'center', writingDirection: 'rtl', fontFamily: fonts.fontAr[700], fontSize: 20, lineHeight: 34 },
+  mark: { fontFamily: fonts.fontUi[800], fontSize: 16 },
   offLine: { flexDirection: rowFromRight, flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: space.s3 },
   offer: { borderWidth: 1, borderRadius: 16, padding: space.s4, gap: space.s3, alignItems: 'center', alignSelf: 'stretch' },
   barButtons: { gap: space.s3 },
