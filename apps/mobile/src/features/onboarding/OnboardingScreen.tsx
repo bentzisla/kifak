@@ -1,3 +1,4 @@
+import { rowFromRight } from '@/features/lesson/components/layout';
 import { heG } from "@app/core";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
@@ -328,7 +329,8 @@ function StepSegments({ step, count }: { step: number; count: number }) {
 const styles = StyleSheet.create({
   top: { flexDirection: "row-reverse", alignItems: "center", gap: mk(10), paddingTop: mk(8), minHeight: mk(28) },
   back: { paddingVertical: 4 },
-  segs: { flex: 1, flexDirection: "row-reverse", gap: mk(3) },
+  // The first step at the start (right), as the lesson's progress bar fills.
+  segs: { flex: 1, flexDirection: rowFromRight, gap: mk(3) },
   seg: { flex: 1, height: mk(4), borderRadius: mk(2) },
   h: { fontFamily: fonts.fontUi[900], fontSize: mk(19), lineHeight: Math.round(mk(19) * 1.3), textAlign: "auto" },
   sub: { fontFamily: fonts.fontUi[400], fontSize: mk(12.5), lineHeight: Math.round(mk(12.5) * 1.5), textAlign: "auto" },

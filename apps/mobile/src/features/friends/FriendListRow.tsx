@@ -2,7 +2,7 @@ import type { FriendRow } from '@app/sync-protocol';
 import { Pressable, Text, View } from 'react-native';
 
 import { fonts, mk, space, useTheme } from '@/ui';
-import { rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
+import { endPadding, rowFromRight, startPadding, textAlignStart } from '@/features/lesson/components/layout';
 
 import { ltr } from '../account/format';
 import { PersonAvatar } from '../account/PersonAvatar';
@@ -70,7 +70,7 @@ export function FriendListRow({
         accessibilityRole="button"
         accessibilityLabel={label}
         onPress={onPress}
-        style={({ pressed }) => ({ flex: 1, flexDirection: rowFromRight, alignItems: 'center', gap: mk(10), paddingVertical: mk(8), paddingStart: space.gutter, opacity: pressed ? 0.7 : 1 })}
+        style={({ pressed }) => ({ flex: 1, flexDirection: rowFromRight, alignItems: 'center', gap: mk(10), paddingVertical: mk(8), [startPadding]: space.gutter, opacity: pressed ? 0.7 : 1 })}
       >
         <PersonAvatar name={personInitialSource(row)} userId={row.id} size="md" photoUrl={row.avatarUrl} showPhoto />
         <View style={{ flex: 1, minWidth: 0 }}>
@@ -88,7 +88,7 @@ export function FriendListRow({
         {canNudge ? null : <WeekDots week={week} decorative testID={`friend-week-${row.id}`} />}
       </Pressable>
       {canNudge ? (
-        <View style={{ paddingEnd: space.gutter, paddingStart: mk(8) }}>
+        <View style={{ [endPadding]: space.gutter, [startPadding]: mk(8) }}>
           <NudgeButton userId={row.id} state={nudge!.state} name={name} onPress={nudge!.onPress} />
         </View>
       ) : (
