@@ -27,7 +27,7 @@ import { isCheckpointLessonId } from './checkpoint';
 import { normalizeHeMeaning } from '../text/hebrew';
 import { isUngradedNarration, storyAskedChecks } from './story';
 import { promptKey, separateRepeats } from './repeats';
-import { sayHeToArAsTypeAr } from './say-he-to-ar';
+import { sayHeToArAsTypeAr, voicedByAsker } from './say-he-to-ar';
 import {
   constituentCredit,
   constituentTextOfDialogueLine,
@@ -349,8 +349,13 @@ function transformsAllowed(lesson: Lesson, lessonType: Lesson['type']): boolean 
 }
 
 /** With speaking off a `say_he_to_ar` is typed instead (ADR 0017); everything else is as authored. */
+/**
+ * How an exercise is played under the prefs: a `say_he_to_ar` is typed when speaking is off, else said in the gender of
+ * the character pictured asking it (`voicedByAsker`).
+ */
 function playedWith(e: Exercise, prefs: SessionPrefs): Exercise {
-  return prefs.skipSpeaking && e.kind === 'say_he_to_ar' ? sayHeToArAsTypeAr(e) : e;
+  if (e.kind !== 'say_he_to_ar') return e;
+  return prefs.skipSpeaking ? sayHeToArAsTypeAr(e) : voicedByAsker(e);
 }
 
 export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: SessionOptions): SessionState {

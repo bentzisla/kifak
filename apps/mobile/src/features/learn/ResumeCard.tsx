@@ -16,20 +16,13 @@ export function resumeLine(snapshot: Pick<SessionSnapshot, 'lessonId' | 'state'>
   return totalGraded > 0 ? `${where} · ${completedGraded} מתוך ${totalGraded} תרגילים` : where;
 }
 
-/** The lesson Today can pick up (open item I36), read again every time Today comes into view, and what to do with it. */
-export interface ResumeOffer {
-  snapshot: SessionSnapshot | undefined;
-  /** Opens the lesson where it stopped. */
-  resume: () => void;
-  /** Drops it: the lesson then starts afresh. */
-  drop: () => void;
-}
-
 /**
- * The lesson the app lost midway (closed or crashed during a lesson in the last day). Today holds one offer and hands
- * it to both the resume card and the Continue hero, so dropping it in one place clears it in the other.
+ * Today's offer to pick up a lesson the app lost midway (open item I36): the app was closed or crashed during a lesson
+ * in the last day. "להמשיך" opens it where it stopped; "להתחיל מחדש" drops it (Continue then starts lessons afresh).
+ * Read again every time Today comes into view, so a lesson just finished or left is never offered.
  */
-export function useResumeOffer(): ResumeOffer {
+export function ResumeCard() {
+  const { theme } = useTheme();
   const router = useRouter();
   const [snapshot, setSnapshot] = useState<SessionSnapshot | undefined>(undefined);
 
@@ -43,31 +36,17 @@ export function useResumeOffer(): ResumeOffer {
     }, []),
   );
 
-  const resume = useCallback(() => {
-    if (!snapshot) return;
+  if (!snapshot) return null;
+
+  const resume = () => {
     chooseLessonSnapshot(snapshot);
     setSnapshot(undefined);
     router.push({ pathname: '/lesson/[id]', params: { id: snapshot.lessonId, step: String(snapshot.stepIndex), resume: '1' } });
-  }, [router, snapshot]);
-  const drop = useCallback(() => {
-    if (!snapshot) return;
+  };
+  const drop = () => {
     setSnapshot(undefined);
     void clearLessonSnapshot(snapshot.lessonId);
-  }, [snapshot]);
-
-  return { snapshot, resume, drop };
-}
-
-/**
- * Today's offer to pick up a lesson the app lost midway (open item I36). "להמשיך" opens it where it stopped;
- * "להתחיל מחדש" drops it (Continue then starts lessons afresh). When the lesson is the one the Continue hero starts, the
- * hero makes the offer itself and this card stays away (I56: two buttons for one lesson), so `heroLessonId` hides it.
- */
-export function ResumeCard({ offer, heroLessonId }: { offer: ResumeOffer; heroLessonId?: string }) {
-  const { theme } = useTheme();
-  const { snapshot, resume, drop } = offer;
-
-  if (!snapshot || snapshot.lessonId === heroLessonId) return null;
+  };
 
   return (
     <Card variant="soft" testID="resume-card" style={{ gap: theme.space.s4 }}>

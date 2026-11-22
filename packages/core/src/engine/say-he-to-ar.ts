@@ -1,5 +1,6 @@
-import type { ArText, Exercise } from '@app/content-schema';
-import { allForms } from './answers';
+import type { ArText, Exercise, Gender } from '@app/content-schema';
+import { heG } from '../text/gendered';
+import { allForms, resolveGender } from './answers';
 import { withAnswerText } from './answer-text';
 
 type SayHeToAr = Extract<Exercise, { kind: 'say_he_to_ar' }>;
@@ -46,4 +47,45 @@ export function sayHeToArAsTypeAr(exercise: SayHeToAr): TypeAr {
     },
     exercise.target,
   );
+}
+
+/** The character pictured asking a `say_he_to_ar` ("איך אומרים בערבית?"), and that character's gender. */
+export interface SayAsker {
+  character: 'samira' | 'abu_samir';
+  gender: Gender;
+}
+
+/**
+ * Samira asks; a sentence that speaks to her by name comes from Abu Samir instead, so she never asks herself how she is.
+ */
+export function sayAskerOf(promptHe: string): SayAsker {
+  return promptHe.includes('סמירה') ? { character: 'abu_samir', gender: 'm' } : { character: 'samira', gender: 'f' };
+}
+
+/**
+ * The masculine forms of the imperatives a prompt opens with to tell the learner what to do ("{שאל|שאלי} את כרים: …",
+ * "{תן|תני} לי קילו עגבניות"): they speak to the learner or to the one addressed, not as the asker, so they keep the
+ * learner's gender. A new imperative in a `say_he_to_ar` prompt belongs here.
+ */
+const IMPERATIVES = new Set(['שאל', 'ענה', 'אמור', 'בקש', 'תן', 'תגיד', 'ספר', 'כתוב', 'הצג', 'קח']);
+
+const GENDERED = /\{([^{}|]*)\|([^{}|]*)\}/g;
+
+/**
+ * A `say_he_to_ar` in the pictured character's gender, not the learner's (Ben's decision 2026-11-22, on his report of
+ * u29.l3: Samira's face beside "אני מצטער"): the sentence sits in her speech bubble, so it is said as she would say it.
+ * The prompt's first-person `{m|f}` and every gendered Arabic text are resolved for the asker, so the prompt, the
+ * grading, the answer shown and its clip agree whatever the learner's own gender. An imperative (`IMPERATIVES`) keeps its
+ * `{m|f}` for the learner, and a prompt about the learner ("על עצמך") stays the learner's.
+ */
+export function voicedByAsker(exercise: SayHeToAr): SayHeToAr {
+  if (exercise.promptHe.includes('על עצמך')) return exercise;
+  const g: Gender = sayAskerOf(exercise.promptHe).gender;
+  const promptHe = exercise.promptHe.replace(GENDERED, (whole, m: string, f: string) => (IMPERATIVES.has(m.trim().split(/\s+/)[0] ?? '') ? whole : heG(whole, g)));
+  return {
+    ...exercise,
+    promptHe,
+    target: resolveGender(exercise.target, g),
+    ...(exercise.alsoAccept ? { alsoAccept: exercise.alsoAccept.map((t) => resolveGender(t, g)) } : {}),
+  };
 }

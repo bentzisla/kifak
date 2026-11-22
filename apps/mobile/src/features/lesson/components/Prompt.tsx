@@ -1,3 +1,4 @@
+import { sayAskerOf } from '@app/core';
 import { Image, View } from 'react-native';
 
 import { characterImages } from '@/features/characters/art';
@@ -42,14 +43,11 @@ export function PromptWithSentence({ instruction, sentence }: { instruction: str
 }
 
 /**
- * The mockup's sentence-builder heading (`.ask` + `.instr`): the guide's round face beside a speech bubble. Ben approved
- * the bubble so a build exercise "feels like a conversation, not a test". Samira is the guide; a sentence that speaks to
- * her by name comes from Abu Samir instead, so she never asks herself how she is.
- *
- * With an `instruction` ("איך אומרים בערבית?", "תרגם לערבית") the guide asks it in the bubble, and the authored sentence
- * stands under it in a card of its own: it is the learner's line, in the learner's gender, so it must not read as said by
- * the pictured character (Ben's report on u29.l3: Samira's face beside "אני מצטער"). Without one the bubble holds the
- * sentence (the speak exercise's request). The sentence keeps its tap-a-word gloss either way.
+ * The mockup's sentence-builder heading (`.ask` + `.instr`): the guide's round face beside a speech bubble that holds the
+ * authored Hebrew sentence (it keeps its tap-a-word gloss), and the instruction under it in heavy type. Ben approved the
+ * bubble so a build exercise "feels like a conversation, not a test". Samira is the guide; a sentence that speaks to her
+ * by name comes from Abu Samir instead, so she never asks herself how she is (core's `sayAskerOf`). A `say_he_to_ar`
+ * reaches here already in the asker's gender (core's `voicedByAsker`, Ben's decision 2026-11-22).
  */
 export function AskBubble({
   instruction,
@@ -66,19 +64,18 @@ export function AskBubble({
   testID?: string;
 }) {
   const { theme, colorScheme } = useTheme();
-  const face = characterImages(sentence.includes('סמירה') ? 'abu_samir' : 'samira', 'idle')?.head;
+  const face = characterImages(sayAskerOf(sentence).character, 'idle')?.head;
   const faceSize = small ? mk(40) : mk(46);
-  const bubbleText = instruction ?? sentence;
   return (
     <View style={{ alignSelf: 'stretch', gap: mk(12) }}>
-      <View style={{ flexDirection: rowFromRight, alignItems: instruction ? 'center' : 'flex-start', gap: mk(10), alignSelf: 'stretch' }}>
+      <View style={{ flexDirection: rowFromRight, alignItems: 'flex-start', gap: mk(10), alignSelf: 'stretch' }}>
         {face ? (
           <View style={{ width: faceSize, height: faceSize, borderRadius: faceSize / 2, overflow: 'hidden', backgroundColor: '#EBDCC0' }}>
             <Image source={face} style={{ width: '100%', height: '100%' }} accessibilityIgnoresInvertColors />
           </View>
         ) : null}
         <View
-          testID={instruction ? `${testID}-ask` : testID}
+          testID={testID}
           style={{
             flexShrink: 1,
             backgroundColor: mockBg2(theme.colors, colorScheme),
@@ -89,34 +86,26 @@ export function AskBubble({
           }}
         >
           <GlossableHebrew
-            text={bubbleText}
+            text={sentence}
             variant="hePrompt"
-            glossable={instruction ? false : glossable}
-            accessibilityRole="header"
+            glossable={glossable}
+            accessibilityRole={instruction ? undefined : 'header'}
             style={
               small
                 ? { textAlign: 'auto', fontFamily: fonts.fontUi[400], fontSize: mk(13.5), lineHeight: Math.round(mk(13.5) * 1.45) }
-                : instruction
-                  ? { textAlign: 'auto', fontFamily: fonts.fontUi[700], fontSize: mk(15), lineHeight: mk(21) }
-                  : { textAlign: 'auto', fontFamily: fonts.fontUi[700], fontSize: mk(17), lineHeight: mk(24) }
+                : { textAlign: 'auto', fontFamily: fonts.fontUi[700], fontSize: mk(17), lineHeight: mk(24) }
             }
           />
         </View>
       </View>
       {instruction ? (
-        <View
-          testID={testID}
-          style={{
-            alignSelf: 'stretch',
-            borderWidth: 1.5,
-            borderColor: theme.colors.border,
-            borderRadius: mk(18),
-            paddingVertical: mk(12),
-            paddingHorizontal: mk(14),
-          }}
-        >
-          <GlossableHebrew text={sentence} variant="hePrompt" glossable={glossable} style={[INSTR, { fontSize: mk(18), lineHeight: mk(26) }]} />
-        </View>
+        <GlossableHebrew
+          text={instruction}
+          variant="hePrompt"
+          accessibilityRole="header"
+          glossable={false}
+          style={[INSTR, { alignSelf: 'stretch' }]}
+        />
       ) : null}
     </View>
   );
