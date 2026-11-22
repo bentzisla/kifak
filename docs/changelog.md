@@ -5,6 +5,10 @@ ships this log (open item D9, closed in 1.10.36): learners see only `whatsNew` i
 `apps/mobile/src/data/changelog.ts`, one sentence for each change a learner feels. Add an entry here with every
 version bump (`docs/release.md` §1).
 
+## 1.10.63 (2026-11-22)
+
+- תיקון ל-1.10.56: בתרגיל "איך אומרים" בלשון הדמות, צורת הנקבה ({ar:منيحة، الحمد لله}, {ar:أنا فاهمة.}, {ar:أنا جوعانة. بدّي آكل!} ועוד) הייתה שקטה, כי האפליקציה חיפשה לה הקלטה בקול גבר. עכשיו היא מתנגנת בקול שהוקלט לה, לכל לומד ולומדת (נמצא בבדיקת e2e באתר על u01, u02, u08, u09)
+
 ## 1.10.62 (2026-11-22)
 
 - Google Play דחה את 1.10.61: המניפסט חייב מסך לאורך ({b:android.hardware.screen.portrait}, נגזר מ-screenOrientation) ו-Wi-Fi ({b:android.hardware.wifi}, נגזר מההרשאה ACCESS_WIFI_STATE), ולכן חסם טאבלטים, מחשבים ו-XR. התוסף `apps/mobile/plugins/withOptionalFeatures.js` מצהיר על שתיהן כאופציונליות
