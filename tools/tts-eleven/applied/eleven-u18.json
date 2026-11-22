@@ -1051,5 +1051,275 @@
   "take": "t0",
   "ar": "رحنا على السوق.",
   "sent": "رحنا على السّوءْ."
+ },
+ {
+  "key": "c35a98133a4a6430",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! وين رحت مبارح؟",
+  "sent": "أهلين! وين رُحْت مبارح؟"
+ },
+ {
+  "key": "38df211ef7e4e646",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! وين رحتي مبارح؟",
+  "sent": "أهلين! وين رحتي مبارح؟"
+ },
+ {
+  "key": "0cd34523fe7b138d",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مين إجا معك؟",
+  "sent": "مين إجا معك؟"
+ },
+ {
+  "key": "caa3fad8151d0cd7",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مين إجا معكِ؟",
+  "sent": "مين إجا معِك؟"
+ },
+ {
+  "key": "602ca6cfcee2072f",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو شفت؟",
+  "sent": "شو شفت؟"
+ },
+ {
+  "key": "a2d174486ee2151e",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو صار؟",
+  "sent": "شو صار؟"
+ },
+ {
+  "key": "b54cbd00e2892d08",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإنتَ شو قلت؟",
+  "sent": "وإنْتِهْ شو أُلْت؟"
+ },
+ {
+  "key": "c30d0dad44687bde",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإنتِ شو قلتي؟",
+  "sent": "وإنتِ شو أُلْتي؟"
+ },
+ {
+  "key": "8577781e7c50c0ab",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين يا جودي! وين رحتي؟",
+  "sent": "أهلين يا جودي! وين رحتي؟"
+ },
+ {
+  "key": "3f28c755247f0b11",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شفت الباص.",
+  "sent": "شفت الباص."
+ },
+ {
+  "key": "51af6bda4efa3d78",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو شفتي؟ ابعتيلي صورة!",
+  "sent": "شو شفتي؟ ابعتيلي صورة!"
+ },
+ {
+  "key": "e36e173f9646e615",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قال: أنا شفت حيفا!",
+  "sent": "آل: أنا شفت حيفا!"
+ },
+ {
+  "key": "e3528c233353687c",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإنتِ؟",
+  "sent": "وإنْتي؟"
+ },
+ {
+  "key": "1df433ff5640c241",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم نام، وإنتِ شفتي حيفا!",
+  "sent": "كريم نام، وإنْتي شفتي حيفا!"
+ },
+ {
+  "key": "c361a51ce1c59a5c",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "شو قال كريم؟",
+  "sent": "شُو آل كريم؟"
+ },
+ {
+  "key": "b1053351baa85175",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "شو شفتي؟",
+  "sent": "شُو شفتي؟"
+ },
+ {
+  "key": "78866e73d51e0cf6",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "المسا. جودي إجت من حيفا.",
+  "sent": "المَسَااءْ. جودي إجت من حيفا."
+ },
+ {
+  "key": "4998a42fb9f777b8",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "أنا قلت: إنتَ نمت!",
+  "sent": "أنا أُلْتْ: إنْتِهْ نمت!"
+ },
+ {
+  "key": "fcb3fcbb4e8dd20f",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t8",
+  "ar": "أنا نمت في البيت.",
+  "sent": "أنا نِمْت فِلْبيت."
+ },
+ {
+  "key": "fa2b1464f1b79bc3",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سلامتك! وأنا كمان: إجري بتوجعني، وضهري بوجعني من الباص!",
+  "sent": "سلامتك! وأنا كمان: إژْري بتوجعني، وضهري بوجعني من الباص!"
+ },
+ {
+  "key": "e2f8f92a6720cc11",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سلامتكِ! وأنا كمان: إجري بتوجعني، وضهري بوجعني من الباص!",
+  "sent": "سلامتِك! وأنا كمان: إژْري بتوجعني، وضهري بوجعني من الباص!"
+ },
+ {
+  "key": "c8c7d8fa9821ce07",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا، بدّي أروّح. عيلتنا في البيت. شو نمرتك؟ بحكيك بعدين!",
+  "sent": "يلّا، بدّي أَرَوّْحْ. عيلتنا في البيت. شو نمرتك؟ بحكيك بعدين!"
+ },
+ {
+  "key": "fe1de9b4caae51f0",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا، بدّي أروّح. عيلتنا في البيت. شو نمرتكِ؟ بحكيكِ بعدين!",
+  "sent": "يلّا، بدّي أَرَوّْحْ. عيلتنا في البيت. شو نمرتِك؟ بحكيكِ بعدين!"
+ },
+ {
+  "key": "29b2c2a868f45216",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش هلّق، ما في شبكة. بعدين ببعت الصورة. شفنا السوق، وكريم نام في الباص!",
+  "sent": "مش هلّأ، ما في شَبَكِه. بعدين ببعت الصورة. شفنا إسُّوءْ، وكريم نام في الباص!"
+ },
+ {
+  "key": "c53eb956f3561caf",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم نام؟ هو مريض؟ شو عمل؟ شو قال؟",
+  "sent": "كريم نام؟ هُوِّهْ مريض؟ شو عِمِل؟ شو آل؟"
+ },
+ {
+  "key": "b08c971d8cd556f9",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وفي الباص كتبنا رسالة لإمّي، والولاد كتبوا كمان!",
+  "sent": "وفي الباص كتبنا رِسالِهْ لإمّي، والولاد كتبوا كمان!"
+ },
+ {
+  "key": "fab20b0f67b754d3",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "رحت على حيفا مع كريم. رحنا بالباص على بيتهن، وأكلنا فلافل.",
+  "sent": "رُحْت على حيفا مع كريم. رحنا بالباص على بيتهن، وأكلنا فلافل."
  }
 ]

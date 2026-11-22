@@ -12,6 +12,11 @@ export type WhatsNewEntry = { version: string; date: string; items: string[] };
  */
 export const whatsNew: WhatsNewEntry[] = [
   {
+    version: '1.10.59',
+    date: '2026-11-22',
+    items: ['ביחידה 18 לכל דמות יש קול משלה: סמירה וג׳ודי כבר לא נשמעות אותו דבר'],
+  },
+  {
     version: '1.10.57',
     date: '2026-11-22',
     items: ['בתרגילי הדיבור האפליקציה מבינה אותך טוב יותר, גם במבטא עברי'],
