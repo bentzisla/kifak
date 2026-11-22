@@ -65,14 +65,16 @@ exercises:
 - kind: intro_card
   item: w.yaani
 - kind: listen_select
-  prompt: c.maa_meen
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt c.maa_meen
+  prompt:
+    ar: مع مين يا سميرة؟
+    heTranslit: מַע מִין יַא סַמִירַה?
   options:
-  - 'עם מי?'
-  - 'מי זה?'
-  - 'מה זה?'
-  - 'מתי?'
-  answer: 0
-  explainHe: '{ar:مع} = "עם", ומין = "מי", ולכן {ar:مع مين}? = "עם מי?". המילה {ar:مع} כבר פגשת ב-{ar:مع السلامة}.'
+  - מה העניינים?
+  - כי אני רוצה קפה
+  - אין לי זמן
+  - עם מי, סמירה?
+  answer: 3
 - kind: match_pairs
   pairs:
   - ar:

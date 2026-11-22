@@ -62,13 +62,16 @@ exercises:
   - ar: الفلافل أكلة زاكية
     heTranslit: אִלְפַלַאפֶל אַכְּלֶה זַאכְיֶה
 - kind: listen_select
-  prompt: w.shorba
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.shorba
+  prompt:
+    ar: آه، بدّي شوربة.
+    heTranslit: אַהּ, בִּדִּי שוֹרְבַּה.
   options:
-  - דבש
-  - מרק
-  - יין
-  - ארוחה
-  answer: 1
+  - כן, אני רוצה מרק.
+  - כן, אני רוצה קצת.
+  - אני רוצה לאכול דג
+  - אני לא רוצה סוכר
+  answer: 0
 - kind: say_he_to_ar
   promptHe: אני רוצה מרק.
   target:

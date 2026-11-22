@@ -1866,6 +1866,7 @@
     "ttsText": "أَعْطِينِي كِيلُو بُرْتِأَان، لَوْ سَمَحْت.",
     "heTranslit": "אַעְטִינִי כִּילוֹ בֻּרְתְאַאן, לַו סַמַחְתּ.",
     "sources": [
+      "u10.l7#10:listen_select",
       "u10.l7#12:dialogue"
     ]
   },
@@ -2720,6 +2721,7 @@
     "heTranslit": "מִש בַּטַּאל, אִלְחַמְדִלְלַה",
     "sources": [
       "u01.l5#12:speak_respond",
+      "u01.l5#4:listen_select",
       "u01.l5#7:tile_build",
       "u01.l5#8:what_would_you_say",
       "u02.l3#15:say_he_to_ar"
@@ -4002,7 +4004,8 @@
     "ttsText": "إِلْبَطِّيخ غَالِي. فِي أَرْخَص؟",
     "heTranslit": "אִלְבַּטִּיח' ע'ַאלִי. פִי אַרְחַ'צ?",
     "sources": [
-      "u10.l5#4:tile_build"
+      "u10.l5#4:tile_build",
+      "u10.l5#8:listen_select"
     ]
   },
   {
@@ -11294,7 +11297,8 @@
     "heTranslit": "מַא פְהִמְת. שוּ יַעְנִי?",
     "sources": [
       "u02.l8#12:say_he_to_ar",
-      "u08.l4#3:tile_build"
+      "u08.l4#3:tile_build",
+      "u08.l5#1:listen_select"
     ]
   },
   {
@@ -11624,6 +11628,7 @@
     "heTranslit": "הַאד צַאחְבִּי כַּרִים",
     "sources": [
       "u07.l7#14:say_he_to_ar",
+      "u07.l9#3:listen_select",
       "u22.l3#17:say_he_to_ar"
     ]
   },
@@ -11922,7 +11927,8 @@
     "heTranslit": "מַע מִין יַא סַמִירַה?",
     "sources": [
       "u08.l3#10:tile_build",
-      "u08.l3#13:say_he_to_ar"
+      "u08.l3#13:say_he_to_ar",
+      "u08.l3#8:listen_select"
     ]
   },
   {
@@ -12482,7 +12488,8 @@
     "ttsText": "فِي شُوكِه وَسِكِينِه؟",
     "heTranslit": "פִי שוֹכֶּה וּסִכִּינֶה?",
     "sources": [
-      "u09.l7#12:tile_build"
+      "u09.l7#12:tile_build",
+      "u09.l7#9:listen_select"
     ]
   },
   {
@@ -12852,7 +12859,8 @@
     "ttsText": "إِحْنَا جِينَا مِن إِشُّغُول",
     "heTranslit": "אִחְנַא גִ'ינַא מִן אִשֻּׁע'וֹל",
     "sources": [
-      "u18.l2#10:tile_build"
+      "u18.l2#10:tile_build",
+      "u18.l2#16:listen_select"
     ]
   },
   {
@@ -20443,7 +20451,6 @@
     "ttsText": "نِيسَان",
     "heTranslit": "נִיסַאן",
     "sources": [
-      "u11.l8#10:listen_select",
       "u11.l8#3:tip_card"
     ]
   },
@@ -23558,7 +23565,8 @@
     "ttsText": "طَيِّب، بِدِّي أَهْوِه.",
     "heTranslit": "טַיֵּבּ, בִּדִּי אַהְוֶה.",
     "sources": [
-      "u03.l6#4:tile_build"
+      "u03.l6#4:tile_build",
+      "u03.l6#6:listen_select"
     ]
   },
   {
@@ -23595,6 +23603,7 @@
     "ttsText": "إِلْيُوم عِشْرِين نِيسَان",
     "heTranslit": "אִלְיוֹם עִשְׁרִין נִיסַאן",
     "sources": [
+      "u11.l8#10:listen_select",
       "u11.l8#15:speak"
     ]
   },
@@ -23948,6 +23957,7 @@
     "sources": [
       "u02.l3#14:tile_build",
       "u02.l3#3:tip_card",
+      "u02.l3#9:listen_select",
       "u02.l5#10:say_he_to_ar",
       "u07.l3#13:say_he_to_ar"
     ]
@@ -24870,7 +24880,8 @@
     "ttsText": "أَه، بِدِّي شُورْبَه.",
     "heTranslit": "אַהּ, בִּדִּי שוֹרְבַּה.",
     "sources": [
-      "u09.l10#16:dialogue"
+      "u09.l10#16:dialogue",
+      "u09.l10#9:listen_select"
     ]
   },
   {
@@ -25872,7 +25883,8 @@
     "heTranslit": "ג'וּדִי בִּדְּהַא עַצִיר",
     "sources": [
       "deep.u03.d4#8:fill_gap",
-      "u03.l4#5:fill_gap"
+      "u03.l4#5:fill_gap",
+      "u03.l5#1:listen_select"
     ]
   },
   {
@@ -29613,6 +29625,7 @@
     "ttsText": "إِسَّلَامُو عَلِيكُم يَا أَبُو سَمِير",
     "heTranslit": "אִסַּלַאמוּ עַלֵיכֻּם יַא אַבּוּ סַמִיר",
     "sources": [
+      "u01.l6#3:listen_select",
       "u01.l6#6:tile_build"
     ]
   },
@@ -29728,6 +29741,7 @@
     "ttsText": "أَنَا مِن إِنَّاصْرَه",
     "heTranslit": "אַנַא מִן אִנַּאצְרַה",
     "sources": [
+      "u02.l2#11:listen_select",
       "u02.l2#14:speak",
       "u02.l2#9:translate_select",
       "u02.l3#13:say_he_to_ar"
@@ -31895,7 +31909,8 @@
     "ttsText": "مَا فِهِمْت، مِش وَاضِح.",
     "heTranslit": "מַא פְהִמְת, מִש וַאצֶ'ח.",
     "sources": [
-      "u08.l8#11:fill_gap"
+      "u08.l8#11:fill_gap",
+      "u08.l8#9:listen_select"
     ]
   },
   {
@@ -32989,6 +33004,7 @@
     "ttsText": "بِدِّي أَاكُول سَلَطَه وَحُمُّص",
     "heTranslit": "בִּדִּי אַאכוֹל סַלַטַה וּחֻמֻּצ",
     "sources": [
+      "u09.l2#10:listen_select",
       "u09.l2#7:tile_build",
       "u10.l2#15:say_he_to_ar"
     ]
@@ -36164,6 +36180,7 @@
     "ttsText": "وِين إِلْبَنْك؟ مِش بَعِيد",
     "heTranslit": "וֵין אִלְבַּנְכּ? מִש בַּעִיד",
     "sources": [
+      "u05.l4#11:listen_select",
       "u05.l4#8:tile_build"
     ]
   },
@@ -39290,6 +39307,7 @@
     "ttsText": "إِلْمَطْعَم مِش بَعِيد",
     "heTranslit": "אִלְמַטְעַם מִש בַּעִיד",
     "sources": [
+      "u05.l5#1:listen_select",
       "u05.l5#7:tile_build",
       "u07.l5#11:say_he_to_ar"
     ]
@@ -41420,6 +41438,7 @@
     "ttsText": "إِلْبَنْك فِي مَرْكَز إِلْمَدِينِه.",
     "heTranslit": "אִלְבַּנְכּ פִי מַרְכַּז אִלְמַדִינֶה.",
     "sources": [
+      "u05.l7#4:listen_select",
       "u05.l7#7:say_he_to_ar"
     ]
   },

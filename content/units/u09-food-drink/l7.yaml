@@ -72,13 +72,16 @@ exercises:
 - kind: intro_card
   item: w.hami
 - kind: listen_select
-  prompt: w.shoke
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.shoke
+  prompt:
+    ar: في شوكة وسكّينة؟
+    heTranslit: פִי שוֹכֶּה וּסִכִּינֶה?
   options:
-  - כף
-  - מזלג
-  - סכין
-  - צלחת
-  answer: 1
+  - בבקשה, יש שולחן?
+  - אני לא רוצה סוכר
+  - אני רוצה כוס מים
+  - יש מזלג וסכין?
+  answer: 3
 - kind: match_pairs
   pairs:
   - ar:

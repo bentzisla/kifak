@@ -42,13 +42,16 @@ exercises:
   - 'מה {אתה|את} רוצה?'
   answer: 0
 - kind: listen_select
-  prompt: w.biddha
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.biddha
+  prompt:
+    ar: جودي بدّها عصير
+    heTranslit: ג'וּדִי בִּדְּהַא עַצִיר
   options:
-  - היא רוצה
-  - הוא רוצה
-  - אני רוצה
-  - הרבה
-  answer: 0
+  - סמירה רוצה חלב
+  - אני רוצה רק קפה
+  - ג'ודי רוצה מיץ
+  - כרים רוצה קפה
+  answer: 2
 - kind: what_would_you_say
   situationHe: 'אבו סמיר שואל "{ar:شو بدّك؟}" ו{אתה|את} רוצה קפה.'
   options:

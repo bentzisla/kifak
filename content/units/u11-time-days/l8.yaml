@@ -89,15 +89,16 @@ exercises:
   - شهر
   - بالليل
 - kind: listen_select
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt نيسان
   prompt:
-    ar: نيسان
-    heTranslit: נִיסַאן
+    ar: اليوم عشرين نيسان
+    heTranslit: אִלְיוֹם עִשְׁרִין נִיסַאן
   options:
-  - אפריל
-  - אוגוסט
-  - מרץ
-  - יוני
-  answer: 0
+  - מחר אחד־עשר במאי.
+  - היום עשרים באפריל
+  - שעתיים? לא, בשלוש
+  - אני אבוא בעוד חודש
+  answer: 1
 - kind: listen_select
   prompt:
     ar: الساعة ثلاثة و نص

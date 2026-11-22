@@ -197,13 +197,16 @@ exercises:
     ar: خلص. يسلمو.
     heTranslit: חַ'לַצ. יִסְלַמוּ.
 - kind: listen_select
-  prompt: w.battikh
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.battikh
+  prompt:
+    ar: البطّيخ غالي. في أرخص؟
+    heTranslit: אִלְבַּטִּיח' ע'ַאלִי. פִי אַרְחַ'צ?
   options:
-  - תפוחים
-  - בננות
-  - אבטיח
-  - גזר
-  answer: 2
+  - האבטיח יקר. יש יותר זול?
+  - אני רוצה לאכול סלט וחומוס
+  - זה יקר. יש יותר זול?
+  - חצי קילו מלפפונים. כמה הקילו?
+  answer: 0
 - kind: listen_select
   prompt:
     ar: القهوة ثلطعش شيكل

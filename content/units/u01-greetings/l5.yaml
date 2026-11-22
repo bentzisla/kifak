@@ -38,13 +38,16 @@ exercises:
   - ar: الله يسلمك
     heTranslit: אַלְלַה יְסַלְמַכּ
 - kind: listen_select
-  prompt: c.mish_battal
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt c.mish_battal
+  prompt:
+    ar: مش بطّال، الحمد لله
+    heTranslit: מִש בַּטַּאל, אִלְחַמְדִלְלַה
   options:
-  - לא רע
-  - בוקר טוב
-  - תודה
-  - להתראות
-  answer: 0
+  - מצוין, ברוך השם
+  - מה שלומך, סמירה?
+  - תודה. להתראות!
+  - לא רע, ברוך השם
+  answer: 3
 - kind: tile_build
   explainHe: "{ar:يسلمو} = תודה, {ar:مع السلامة} = להתראות. שתי ברכות שונות, ושתיהן נאמרות כאן ברצף."
   promptHe: תודה. להתראות!
