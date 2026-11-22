@@ -5,9 +5,13 @@ ships this log (open item D9, closed in 1.10.36): learners see only `whatsNew` i
 `apps/mobile/src/data/changelog.ts`, one sentence for each change a learner feels. Add an entry here with every
 version bump (`docs/release.md` §1).
 
-## 1.10.62 (2026-11-22)
+## 1.10.63 (2026-11-22)
 
 - תרגילי שמיעה של משפט שלם (ADR 0028 §2, פריט I47, סבב ראשון): ב-20 שיעורים ביחידות 1 עד 18 תרגיל `listen_select` אחד שהשמיע מילה או צירוף קצר משמיע עכשיו משפט שלם שכבר נלמד ומכיל את המילה (למשל {ar:جودي بدّها عصير} במקום {ar:بدّها}), והאפשרויות הן תרגומים של משפטים מאותה יחידה. המשפטים נלקחו כלשונם מתרגילי בנייה, אמירה ודיאלוג קיימים, כך שלכולם יש קליפ ואין הקלטות חדשות. נשארו 151 תרגילי שמיעה קצרים: להם אין משפט קיים שמכיל את המילה
+
+## 1.10.62 (2026-11-22)
+
+- Google Play דחה את 1.10.61: המניפסט חייב מסך לאורך ({b:android.hardware.screen.portrait}, נגזר מ-screenOrientation) ו-Wi-Fi ({b:android.hardware.wifi}, נגזר מההרשאה ACCESS_WIFI_STATE), ולכן חסם טאבלטים, מחשבים ו-XR. התוסף `apps/mobile/plugins/withOptionalFeatures.js` מצהיר על שתיהן כאופציונליות
 
 ## 1.10.61 (2026-11-22)
 
