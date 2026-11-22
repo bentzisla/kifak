@@ -56,6 +56,24 @@ describe('contextual glosses on the real course (ADR 0020)', () => {
     expect(hebrewTapGloss(args)).toMatchObject({ hint: true, words: [{ ar: 'ببعت' }] });
   });
 
+  it('u32.l4 (report 2026-11-20): "לחלב" in "יש לי אלרגיה לחלב" opens من الحليب, not الحليب alone', () => {
+    const lesson = lessonById('u32.l4');
+    const at = lesson.exercises.findIndex((e) => e.kind === 'tile_build' && e.promptHe === 'יש לי אלרגיה לחלב');
+    const ex = lesson.exercises[at]!;
+    const g = hebrewTapGloss({
+      words: words('יש לי אלרגיה לחלב'), index: 3, lexicon, introducedIds: introducedIn('u32.l4', at),
+      answerArabic: hebrewPromptArabic(ex, 'm'), hintMode: glossHintMode(ex.kind, false),
+    });
+    expect(g?.words[0]?.ar).toBe('من الحليب');
+    expect(g?.hint).toBe(true);
+    // A word without a preposition letter keeps its own gloss.
+    const a = hebrewTapGloss({
+      words: words('יש לי אלרגיה לחלב'), index: 2, lexicon, introducedIds: introducedIn('u32.l4', at),
+      answerArabic: hebrewPromptArabic(ex, 'm'), hintMode: glossHintMode(ex.kind, false),
+    });
+    expect(a?.words[0]?.ar).toBe('حساسية');
+  });
+
   it('"הולך" never opens ماشي الحال when the sentence is about going', () => {
     const ex = { kind: 'tile_build', promptHe: 'אני הולך', answer: { ar: 'أنا رايح', heTranslit: 'אַנַא רַאיֵח' }, distractors: [] } as unknown as Exercise;
     const g = hebrewTapGloss({ words: ['אני', 'הולך'], index: 1, lexicon, introducedIds: introducedIn('u13.l3', 0), answerArabic: hebrewPromptArabic(ex, 'm') });
