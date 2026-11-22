@@ -5,6 +5,9 @@ ships this log (open item D9, closed in 1.10.36): learners see only `whatsNew` i
 `apps/mobile/src/data/changelog.ts`, one sentence for each change a learner feels. Add an entry here with every
 version bump (`docs/release.md` §1).
 
+## 1.10.62 (2026-11-22)
+
+- Google Play דחה את 1.10.61: המניפסט חייב מסך לאורך ({b:android.hardware.screen.portrait}, נגזר מ-screenOrientation) ו-Wi-Fi ({b:android.hardware.wifi}, נגזר מההרשאה ACCESS_WIFI_STATE), ולכן חסם טאבלטים, מחשבים ו-XR. התוסף `apps/mobile/plugins/withOptionalFeatures.js` מצהיר על שתיהן כאופציונליות
 ## 1.10.61 (2026-11-22)
 
 - מפת הרמות: הזמן עד סוף החומר של B2 הוא עכשיו לפי התכנית (docs/00 §1: שנתיים ב-15 דקות ביום, כולל חזרות ותרגול) ולא לפי ספירת שיעורים בלבד, שנתנה בערך חצי שנה והבטיחה יותר מדי (פריט I48; בן, 2026-11-22). המספר יורד לפי החלק שכבר נלמד ולפי הקצב בפועל: 30 דקות ביום נותנות בערך שנה, 60 דקות בערך חצי שנה. הזמן עד הרמה הבאה נשאר לפי השיעורים שנכתבו
