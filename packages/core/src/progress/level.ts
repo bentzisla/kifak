@@ -139,6 +139,13 @@ export function lessonsToReach(sections: readonly LevelSection[], position: Leve
   return used;
 }
 
+/**
+ * The plan's time to the end of the B2 material (docs/00 §1, ADR 0028 §4): two years at 15 minutes a day. It is more than
+ * the lessons alone take, because it counts review, practice and repeats.
+ */
+export const PLAN_MONTHS_TO_TARGET = 24;
+export const PLAN_MINUTES_PER_DAY = 15;
+
 export type LevelEstimate = {
   position: LevelPosition;
   /** The level the finished material reaches (floor of the position). */
@@ -167,6 +174,12 @@ export type LevelEstimate = {
   /** Months (30 days) of lessons at the pace, each as long as the learner's measured lesson (default `LESSON_MINUTES`), to the next level and to B2. */
   monthsToTarget: number;
   monthsToNext: number;
+  /**
+   * Months to the end of the B2 material by the plan (`PLAN_MONTHS_TO_TARGET` at `PLAN_MINUTES_PER_DAY`), for the share of
+   * the lessons still ahead and scaled by the learner's pace: twice the minutes a day, half the time. Never under
+   * `monthsToNext`. What the level map shows (Ben, 2026-11-22), since lessons alone promise B2 far too early.
+   */
+  planMonthsToTarget: number;
 };
 
 export function levelEstimate(input: {
@@ -216,5 +229,9 @@ export function levelEstimate(input: {
     paceActiveDays: input.paceActiveDays ?? 0,
     monthsToTarget: months(lessonsToTarget),
     monthsToNext: months(lessonsToNext),
+    planMonthsToTarget:
+      lessonsAtTarget > 0 && lessonsToTarget > 0
+        ? Math.max(months(lessonsToNext), PLAN_MONTHS_TO_TARGET * (lessonsToTarget / lessonsAtTarget) * (PLAN_MINUTES_PER_DAY / paceMinutesPerDay))
+        : 0,
   };
 }
