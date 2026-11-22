@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { phoneticArabicFromTranslit } from './translitToArabic';
-import { TTS_VOICE_FEMALE, TTS_VOICE_MALE, TTS_VOICE_MALE_JIIM, chooseVoice, dialogueClips, dialogueJiimSpeakers, fnv1a64Hex, lineVoices, storyClips, storyTextClip, storyVoiceGender, textVoice, lineClip, ttsClipFor, ttsInputText, ttsKey, type TtsText } from './ttsKey';
+import { TTS_VOICE_FEMALE, TTS_VOICE_MALE, TTS_VOICE_MALE_JIIM, chooseVoice, dialogueClips, dialogueJiimSpeakers, fnv1a64Hex, lineVoices, storyClips, storyTextClip, storyVoiceGender, textVoice,
+  textVoices, lineClip, ttsClipFor, ttsInputText, ttsKey, type TtsText } from './ttsKey';
 
 describe('chooseVoice', () => {
   it('uses the speaker for dialogue lines', () => {
@@ -222,5 +223,21 @@ describe('textVoice (ADR 0015 §1b): who says a text outside a dialogue', () => 
   it('in a characterVoices unit a character speaks with its own voice; m / f keep the gender voice', () => {
     expect(clip({ ...hello, speaker: 'judy' }, 'm', true).voice).toBe('char:judy');
     expect(clip({ ...hello, speaker: 'f' }, 'm', true).voice).toBe(TTS_VOICE_FEMALE);
+  });
+});
+
+describe('textVoices: a line played outside its own unit (warm-up, review) still finds its clip', () => {
+  const genderOf = (s: string) => ({ judy: 'f', karim: 'm' })[s] as 'm' | 'f' | undefined;
+  const hello: TtsText = { ar: 'السلام عليكم', heTranslit: 'אִסַּלַאמוּ עַלֵיכֻּם' };
+  const keys = (t: TtsText, cv: boolean) => textVoices(t, genderOf, { characterVoices: cv }).map((v) => lineClip(t, 'm', v).voice);
+
+  it('a character: the voice of the lesson on screen first, then the other mode', () => {
+    expect(keys({ ...hello, speaker: 'judy' }, true)).toEqual(['char:judy', TTS_VOICE_FEMALE]);
+    expect(keys({ ...hello, speaker: 'karim' }, false)).toEqual([TTS_VOICE_MALE, 'char:karim']);
+  });
+  it('no speaker, m / f or an unknown id: one voice, the same in both modes', () => {
+    expect(keys(hello, true)).toEqual([TTS_VOICE_MALE]);
+    expect(keys({ ...hello, speaker: 'f' }, true)).toEqual([TTS_VOICE_FEMALE]);
+    expect(keys({ ...hello, speaker: 'nobody' }, false)).toEqual([TTS_VOICE_MALE]);
   });
 });
