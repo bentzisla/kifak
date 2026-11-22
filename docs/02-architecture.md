@@ -99,14 +99,14 @@ Content is read from the bundled JSON and downloaded packs, not SQLite. Web keep
 
 ## 5. Speaking pipeline
 
-**v1 (ADR 0003 §2, replaced by [ADR 0004](adr/0004-on-device-speech-recognition.md)):** the pipeline below runs when Settings → "Automatic speech check" is on (default) and the device has a recognizer with an Arabic locale. There is **no backend and no `stt-proxy`** (nothing is uploaded). On any failure (no recognizer, no Arabic model, permission denied, error, 3 s without a final result) it falls back silently to record & compare, and "I said it right" always accepts. Code: `apps/mobile/src/features/speech` (device probe and locale choice `engine.ts`/`locale.ts`, the hook `useSpeechCheck.ts`) and `scoreSpeech` in `packages/core/src/answer-match/match.ts`.
+**v1 (ADR 0003 §2, replaced by [ADR 0004](adr/0004-on-device-speech-recognition.md)):** the pipeline below runs when Settings → "Automatic speech check" is on (default) and the device has a recognizer with an Arabic locale. There is **no backend and no `stt-proxy`** (nothing is uploaded). On any failure (no recognizer, no Arabic model, permission denied, error, nothing heard twice in a row) it falls back silently to record & compare; after listening stops, a text that already passes is scored at once, and otherwise the recognizer's last result is awaited for 1.5 s before the interim text is scored, and "I said it right" always accepts. Code: `apps/mobile/src/features/speech` (device probe and locale choice `engine.ts`/`locale.ts`, the hook `useSpeechCheck.ts`) and `scoreSpeech` in `packages/core/src/answer-match/match.ts`.
 
 ```
 device recognizer (expo-speech-recognition; locale ar-PS, then ar-JO, ar-LB, ar-SY, ar-IL, ar; on-device when the device offers it;
                    phrase hints = expected sentence + accepted variants; listening ends on the recognizer's end-of-speech or the
                    learner's tap, hard stop after 8 s)
  → best of the recognizer's alternatives → scoreSpeech(transcript, expected[]):
-     normalize both (05 §answer-match) + phonetic fold: ق/ء→ك, ث/س→ت, ذ/ز/ظ/ض→د, ح→ه
+     normalize both (05 §answer-match) + phonetic fold: ق/ء→ك, ث/س→ت, ذ/ز/ظ/ض→د, ح→ه (also a glottal and a Hebrew-accent fold; word boundaries ignored)
      → order-preserving token alignment (a token matches within 1 edit per 4 characters)
      → score = matched tokens / expected tokens, best over the accepted answers
  → engine/answers.ts: score ≥ 0.8 is correct, anything lower is wrong (no "almost" in speech); the learner can still accept with "I said it right"
