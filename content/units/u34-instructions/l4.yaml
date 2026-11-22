@@ -1,0 +1,122 @@
+id: u34.l4
+type: intro
+titleHe: מקלובה של אום סמיר
+newItems:
+- w.maqloobe
+- w.beitinjan
+- w.zahra
+- w.tanjara
+- w.naar
+- c.ighsil
+- c.qatte3
+reviewItems:
+- w.ruzz
+- w.jaaj
+- w.basal
+- w.milh
+- w.zeit
+- w.matbakh
+- c.law_samaht
+exercises:
+- kind: intro_card
+  item: w.maqloobe
+- kind: intro_card
+  item: w.beitinjan
+- kind: intro_card
+  item: w.zahra
+- kind: tip_card
+  titleHe: מקלובה = הפוכה
+  bodyHe: |-
+    {ar:مقلوبة} פירושה "הפוכה".
+    מבשלים בסיר אחד: עוף, חצילים או כרובית, ומעל אורז.
+    בסוף הופכים את הסיר על מגש גדול, וכולם מחכים לראות אם יצא יפה.
+  examples:
+  - ar: اليوم في مقلوبة!
+    heTranslit: אִלְיוֹם פִי מַאְלוּבֶּה!
+    meaningHe: היום יש מקלובה!
+    speaker: umm_samir
+- kind: read_select
+  prompt:
+    ar: مقلوبة مع بيتنجان وجاج
+    heTranslit: מַאְלוּבֶּה מַע בֵּיתִנְגַ'אן וּגַ'אג'
+  options:
+  - מקלובה עם חצילים ועוף
+  - מקלובה עם כרובית ובשר
+  - מרק עם חצילים ועוף
+  - אורז עם עוף ובצל
+  answer: 0
+- kind: intro_card
+  item: w.tanjara
+- kind: intro_card
+  item: w.naar
+- kind: listen_select
+  prompt:
+    ar: حطّي الطنجرة على النار.
+    heTranslit: חֻטִּי אִטַּנְגַ'רַה עַלַא אִנַּאר.
+    speaker: umm_samir
+  options:
+  - שימי את הסיר על האש.
+  - שימי את הצלחת על השולחן.
+  - שטפי את הסיר.
+  - שימי את האורז בסיר.
+  answer: 0
+- kind: intro_card
+  item: c.ighsil
+- kind: intro_card
+  item: c.qatte3
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مقلوبة
+      heTranslit: מַאְלוּבֶּה
+    he: מקלובה
+  - ar:
+      ar: طنجرة
+      heTranslit: טַנְגַ'רַה
+    he: סיר
+  - ar:
+      ar: بيتنجان
+      heTranslit: בֵּיתִנְגַ'אן
+    he: חציל
+  - ar:
+      ar: زهرة
+      heTranslit: זַהְרַה
+    he: כרובית
+  - ar:
+      ar: نار
+      heTranslit: נַאר
+    he: אש
+- kind: tile_build
+  promptHe: שטפי את החציל, וחתכי את הכרובית
+  answer:
+    ar: اغسلي البيتنجان، وقطّعي الزهرة.
+    heTranslit: אִע'ְסְלִי אִלְבֵּיתִנְגַ'אן, וּאַטְּעִי אִזַּהְרַה.
+  distractors:
+  - النار
+  - الرز
+- kind: fill_gap
+  sentence:
+    ar: قطّع البصل، لو سمحت.
+    heTranslit: אַטֵּע אִלְבַּצַל, לַו סַמַחְת.
+    speaker: umm_samir
+  gapIndex: 0
+  options:
+  - قطّع
+  - اغسل
+  - حطّ
+  answer: 0
+  meaningHe: (אום סמיר לאבו סמיר) חתוך את הבצל, בבקשה.
+- kind: type_ar
+  promptHe: סיר
+  answers:
+  - طنجرة
+- kind: say_he_to_ar
+  promptHe: שטפי את הכרובית (אומרים לשיר)
+  target:
+    ar: اغسلي الزهرة.
+    heTranslit: אִע'ְסְלִי אִזַּהְרַה.
+- kind: say_he_to_ar
+  promptHe: אני {רוצה|רוצה} אורז עם עוף
+  target:
+    ar: بدّي رز مع جاج.
+    heTranslit: בִּדִּי רֻזּ מַע גַ'אג'.

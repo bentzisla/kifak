@@ -184,6 +184,7 @@ sections:
     dir: u33-right-now
   - id: u34
     titleHe: הוראות ואיסורים
+    dir: u34-instructions
   - id: u35
     titleHe: אותו, לו, לי
   - id: u36

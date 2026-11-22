@@ -1,0 +1,146 @@
+id: u34.l3
+type: frame
+titleHe: תן לי לראות
+newItems:
+- c.khalleeni_ashoof
+- f.khalleeni_X
+- f.khalleena_X
+- c.saa3idni
+- c.hutt
+reviewItems:
+- c.lahza
+- c.khallik_shway
+- c.yalla_nshoof
+- w.sahn
+- w.tawle
+- c.law_samaht
+- w.shay
+exercises:
+- kind: intro_card
+  item: c.khalleeni_ashoof
+- kind: tip_card
+  titleHe: תן לי, בוא נ...
+  bodyHe: |-
+    כבר מכירים {ar:خلّيك شوي} = תישאר עוד קצת.
+    {ar:خلّيني} = תן לי, ואחריו מה אני רוצה לעשות:
+    - {ar:خلّيني أشوف} = תן לי לראות
+    - {ar:خلّيني أحكي} = תן לי לדבר
+    {ar:خلّينا} = בוא נ...: {ar:خلّينا نروح} = בוא נלך.
+  examples:
+  - ar: لحظة، خلّيني أشوف.
+    heTranslit: לַחְטַ'ה, ח'ַלִּינִי אַשׁוּף.
+    meaningHe: רגע, תן לי לראות.
+    speaker: karim
+  - ar: يلّا، خلّينا نروح.
+    heTranslit: יַלַּא, ח'ַלִּינַא נְרוּח.
+    meaningHe: יאללה, בוא נלך.
+    speaker: samira
+- kind: intro_card
+  item: f.khalleeni_X
+- kind: listen_select
+  prompt:
+    ar: لحظة، خلّيني أشوف.
+    heTranslit: לַחְטַ'ה, ח'ַלִּינִי אַשׁוּף.
+    speaker: karim
+  options:
+  - רגע, תן לי לראות.
+  - רגע, בוא נלך.
+  - רגע, אני רואה.
+  - רגע, אל תסתכל.
+  answer: 0
+- kind: intro_card
+  item: f.khalleena_X
+- kind: tile_build
+  promptHe: בואו נלך הביתה
+  answer:
+    ar: خلّينا نروح على البيت.
+    heTranslit: ח'ַלִּינַא נְרוּח עַלַא אִלְבֵּית.
+  distractors:
+  - خلّيني
+  - أروح
+- kind: intro_card
+  item: c.saa3idni
+- kind: intro_card
+  item: c.hutt
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: خلّيني أشوف
+      heTranslit: ח'ַלִּינִי אַשׁוּף
+    he: תן לי לראות
+  - ar:
+      ar: خلّينا نروح
+      heTranslit: ח'ַלִּינַא נְרוּח
+    he: בוא נלך
+  - ar:
+      ar: ساعدني
+      heTranslit: סַאעִדְנִי
+    he: עזור לי
+  - ar:
+      ar: حطّ
+      heTranslit: חֻטּ
+    he: שים
+  - ar:
+      ar: خلّيك شوي
+      heTranslit: ח'ַלִּיכּ שְוַיּ
+    he: תישאר עוד קצת
+- kind: say_he_to_ar
+  promptHe: בואו נראה
+  target:
+    ar: خلّينا نشوف.
+    heTranslit: ח'ַלִּינַא נְשׁוּף.
+  alsoAccept:
+  - ar: يلّا نشوف.
+    heTranslit: יַלַּא נְשׁוּף.
+- kind: fill_gap
+  sentence:
+    ar: حطّي الصحن على الطاولة.
+    heTranslit: חֻטִּי אִצַּחְן עַלַא אִטַּאוְלֶה.
+    speaker: umm_samir
+  gapIndex: 0
+  options:
+  - حطّ
+  - حطّي
+  - روحي
+  answer: 1
+  meaningHe: (אום סמיר לסמירה) שימי את הצלחת על השולחן.
+  explainHe: אום סמיר מדברת לסמירה, ולכן {ar:حطّي}, ו-{ar:روحي} פירושה "לכי".
+- kind: type_ar
+  promptHe: עזרי לי (אומרים לאישה)
+  answers:
+  - ساعديني
+  answersTranslit:
+  - סאעדיני
+- kind: say_he_to_ar
+  promptHe: שים את הטלפון על השולחן (אומרים לכרים)
+  target:
+    ar: حطّ التلفون على الطاولة.
+    heTranslit: חֻטּ אִתִּלִפוֹן עַלַא אִטַּאוְלֶה.
+- kind: say_he_to_ar
+  promptHe: תן לי לדבר (אומרים לכרים)
+  target:
+    ar: خلّيني أحكي.
+    heTranslit: ח'ַלִּינִי אַחְכִּי.
+- kind: speak
+  target:
+    ar: ساعدني، لو سمحت.
+    heTranslit: סַאעִדְנִי, לַו סַמַחְת.
+  promptHe: 'אמרו בקול לאבו סמיר: עזור לי, בבקשה.'
+- kind: speak_respond
+  questionAudio:
+    ar: وين بدّك الشاي؟ / وين بدِّك الشاي؟
+    heTranslit: וֵין בִּדַּכּ אִשַּאי? / וֵין בִּדִּכּ אִשַּאי?
+    speaker: umm_samir
+    byGender:
+      m:
+        ar: وين بدّك الشاي؟
+        heTranslit: וֵין בִּדַּכּ אִשַּאי?
+      f:
+        ar: وين بدِّك الشاي؟
+        heTranslit: וֵין בִּדִּכּ אִשַּאי?
+  expected:
+  - ar: حطّي الشاي على الطاولة، لو سمحتِ.
+    heTranslit: חֻטִּי אִשַּאי עַלַא אִטַּאוְלֶה, לַו סַמַחְתִי.
+  - ar: على الطاولة.
+    heTranslit: עַלַא אִטַּאוְלֶה.
+  promptHe: אום סמיר שואלת איפה לשים את התה. {ענה|עני} לה בבקשה, שתשים אותו על השולחן.
