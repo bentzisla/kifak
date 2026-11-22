@@ -217,6 +217,23 @@ export function textVoice(
   return { speakerGender: g, dialogueJiimVoice: false, ...(opts.characterVoices ? { characterId: sp } : {}) };
 }
 
+/**
+ * The voices to try for a text outside a dialogue or story, best first: `textVoice` in the voice mode of the lesson on
+ * screen, then (only when the speaker is a character, whose clip differs between the two modes) the other mode. A warm-up
+ * or review plays exercises of other units: a u21 sentence a character says, played in a u30 warm-up (`characterVoices`),
+ * has only its gender-voice clip, and a u28 one played in a review (no unit, no `characterVoices`) has only its `char:<id>`
+ * clip, so the first voice alone found nothing and the line was silent.
+ */
+export function textVoices(
+  text: TtsText,
+  genderOf: (speaker: string) => TtsGender | undefined,
+  opts: { characterVoices?: boolean } = {},
+): TtsLineVoice[] {
+  const first = textVoice(text, genderOf, opts);
+  const other = textVoice(text, genderOf, { characterVoices: !opts.characterVoices });
+  return first.characterId === other.characterId ? [first] : [first, other];
+}
+
 /** `ttsClipFor` of `text` in a voice `lineVoices` gave. */
 export function lineClip(text: TtsText, learnerGender: TtsGender, voice: TtsLineVoice): TtsClip {
   return ttsClipFor(text, learnerGender, voice.speakerGender, voice.dialogueJiimVoice, voice.characterId);
