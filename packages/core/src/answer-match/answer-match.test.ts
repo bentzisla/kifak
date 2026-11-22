@@ -408,3 +408,39 @@ describe('speech hears the glottal ق spelled with alef (audit ENG-08)', () => {
     expect(scoreSpeech('بال', ['قال']).verdict).toBe('wrong');
   });
 });
+
+describe('speech ignores where the recognizer puts word boundaries', () => {
+  it('accepts words written together or apart', () => {
+    expect(scoreSpeech('شواسمك', ['شو اسمك']).verdict).toBe('correct');
+    expect(scoreSpeech('مابعرف', ['ما بعرف']).verdict).toBe('correct');
+    expect(scoreSpeech('انشالله', ['إن شاء الله']).verdict).toBe('correct');
+    expect(scoreSpeech('منيح الحمدلله', ['منيح الحمد لله']).verdict).toBe('correct');
+    expect(scoreSpeech('الحمد لله', ['الحمدلله']).verdict).toBe('correct');
+  });
+  it('never lets a joined word swallow a missing one', () => {
+    expect(scoreSpeech('بوجعني', ['ما بوجعني']).verdict).not.toBe('correct');
+    expect(scoreSpeech('راسي بوجعني', ['ما بوجعني']).verdict).not.toBe('correct');
+    expect(scoreSpeech('بعرف', ['ما بعرف']).verdict).not.toBe('correct');
+  });
+  it('keeps the word order', () => {
+    expect(scoreSpeech('اسمكشو', ['شو اسمك']).verdict).not.toBe('correct');
+  });
+});
+
+describe('speech hears a Hebrew speaker\'s accent', () => {
+  it('accepts ع as alef, ط as ت, ص as س, غ for ر, خ for ح', () => {
+    expect(scoreSpeech('اندي سؤال', ['عندي سؤال']).verdict).toBe('correct');
+    expect(scoreSpeech('تيب', ['طيب']).verdict).toBe('correct');
+    expect(scoreSpeech('سار', ['صار']).verdict).toBe('correct');
+    expect(scoreSpeech('مغحبا', ['مرحبا']).verdict).toBe('correct');
+    expect(scoreSpeech('خبيبي', ['حبيبي']).verdict).toBe('correct');
+  });
+  it('accepts the pronoun ending -o spelled ـو or ـه', () => {
+    expect(scoreSpeech('قديش حقو', ['قديش حقّه']).verdict).toBe('correct');
+    expect(scoreSpeech('اسمه', ['اسمو']).verdict).toBe('correct');
+  });
+  it('keeps the other gender and the negation apart', () => {
+    expect(scoreSpeech('تعال', ['تعالي'], { rivals: ['تعال'] }).verdict).not.toBe('correct');
+    expect(scoreSpeech('بعرف', ['ما بعرف']).verdict).not.toBe('correct');
+  });
+});
