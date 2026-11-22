@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Exercise, Lesson } from '@app/content-schema';
 import { createSession, current } from './session';
 import { sayAskerOf, voicedByAsker } from './say-he-to-ar';
+import { textVoice, lineClip, ttsClipFor } from '../tts/ttsKey';
 
 type Say = Extract<Exercise, { kind: 'say_he_to_ar' }>;
 
@@ -25,7 +26,18 @@ describe('say_he_to_ar in the asker\'s gender', () => {
   it('resolves the prompt and the Arabic for the asker', () => {
     const e = voicedByAsker(sorry);
     expect(e.promptHe).toBe('סליחה, אני מצטערת, לא התכוונתי');
-    expect(e.target).toEqual({ ar: 'آسفة، مش قصدي.', heTranslit: 'אַסְפֶה, מִש אַצְדִי.' });
+    expect(e.target).toEqual({ ar: 'آسفة، مش قصدي.', heTranslit: 'אַסְפֶה, מִש אַצְדִי.', speaker: 'f' });
+  });
+
+  it('plays the clip a female learner hears, whatever the learner\'s gender (the 1.10.56 e2e regression)', () => {
+    const recorded = ttsClipFor(sorry.target, 'f').key;
+    const target = voicedByAsker(sorry).target;
+    for (const learner of ['m', 'f'] as const) expect(lineClip(target, learner, textVoice(target, () => undefined)).key).toBe(recorded);
+  });
+
+  it('a text with no gender forms keeps its clip key', () => {
+    const plain: Say = { kind: 'say_he_to_ar', promptHe: 'אני {לומד|לומדת} ערבית', target: { ar: 'بتعلّم عربي', heTranslit: 'בַּתְעַלַּם עַרַבִּי' } };
+    expect(voicedByAsker(plain).target).toBe(plain.target);
   });
 
   it('an imperative to the learner keeps its {m|f}; a prompt about the learner is left alone', () => {

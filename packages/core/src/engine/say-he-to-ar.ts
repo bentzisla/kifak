@@ -85,7 +85,18 @@ export function voicedByAsker(exercise: SayHeToAr): SayHeToAr {
   return {
     ...exercise,
     promptHe,
-    target: resolveGender(exercise.target, g),
-    ...(exercise.alsoAccept ? { alsoAccept: exercise.alsoAccept.map((t) => resolveGender(t, g)) } : {}),
+    target: inAskersVoice(exercise.target, g),
+    ...(exercise.alsoAccept ? { alsoAccept: exercise.alsoAccept.map((t) => inAskersVoice(t, g)) } : {}),
   };
+}
+
+/**
+ * A text's form for the asker. A gendered text also takes the asker's gender as its `speaker`: its clips are voiced by
+ * the learner's gender (core `ttsClipFor`: the feminine form in the female voice), so without it the feminine form a
+ * male learner now hears would look for a male-voice clip that does not exist (the 1.10.56 web e2e on u01, u02, u08,
+ * u09). An authored `speaker` is kept, and a text with no gender forms is left as it was, so its clip key is unchanged.
+ */
+function inAskersVoice(text: ArText, g: Gender): ArText {
+  if (!text.byGender) return text;
+  return { ...resolveGender(text, g), speaker: text.speaker ?? g };
 }
