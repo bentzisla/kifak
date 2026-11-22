@@ -2,7 +2,7 @@
   "expo": {
     "name": "כיפכ",
     "slug": "kifak",
-    "version": "1.10.61",
+    "version": "1.10.62",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "kifak",
@@ -38,6 +38,7 @@
     "plugins": [
       "expo-router",
       "./plugins/withReleaseSigning",
+      "./plugins/withOptionalFeatures",
       [
         "expo-build-properties",
         {
