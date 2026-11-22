@@ -127,13 +127,14 @@ function ChooseLength({
   const unit = getUnit(unitId);
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: c.bg }]} testID="deep-choose">
-      <View style={styles.chooseHead}>
+      {/* The back mark first, at the right edge pointing right, as on every screen (I56). */}
+      <View style={[styles.chooseHead, { justifyContent: 'flex-start', gap: mk(8) }]}>
+        <Pressable testID="intro-back" accessibilityRole="button" accessibilityLabel="חזרה" onPress={() => router.back()} hitSlop={10}>
+          <Icon name="back" size={22} color="textSecondary" />
+        </Pressable>
         <Text style={[styles.h1, { color: c.text }]} accessibilityRole="header">
           שיעור מעמיק
         </Text>
-        <Pressable testID="intro-back" accessibilityRole="button" accessibilityLabel="חזרה" onPress={() => router.back()} hitSlop={10}>
-          <Icon name="chevron" size={22} color="textSecondary" />
-        </Pressable>
       </View>
       <ScrollView contentContainerStyle={styles.scroll}>
         <TutorSays

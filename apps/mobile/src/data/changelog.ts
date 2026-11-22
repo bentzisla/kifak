@@ -12,7 +12,7 @@ export type WhatsNewEntry = { version: string; date: string; items: string[] };
  */
 export const whatsNew: WhatsNewEntry[] = [
   {
-    version: '1.10.56',
+    version: '1.10.57',
     date: '2026-11-22',
     items: ['במפת הרמות, הזמן עד סוף החומר של B2 כולל עכשיו גם חזרות ותרגול, ומתקצר ככל שלומדים יותר דקות ביום'],
   },
