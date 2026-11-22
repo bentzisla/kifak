@@ -1,0 +1,167 @@
+id: u35.l9
+type: story
+titleHe: המתנה של מג'ד
+newItems: []
+reviewItems:
+- c.aateeni_yaah
+- c.ba3teek_yaah
+- c.jeebli
+- w.mfaaja2a
+- w.li3be
+- c.ihkeeli
+- c.bahibbha
+- c.ultillo
+- w.hafle
+- c.yislamo
+exercises:
+- kind: tip_card
+  titleHe: אותו ואותה
+  bodyHe: |-
+    בסיפור ג'ודי ומג'ד מדברים על מתנה שעוד לא נפתחה.
+    שימו לב:
+    - {ar:أعطيني ياه} = תן לי אותו
+    - {ar:بعطيكِ ياه} = אני אתן לך אותו
+- kind: story
+  titleHe: המתנה של מג'ד
+  sceneHe: במסיבת יום ההולדת של ג'ודי. מג'ד, בן הדוד של סמירה, מגיע מאוחר עם קופסה ביד.
+  lines:
+  - speaker: narrator
+    text:
+      ar: مجد جاي على الحفلة، ومعو هديّة.
+      heTranslit: מַג'ְד גַ'אי עַלַא אִלְחַפְלֶה, וּמַעוֹ הַדִיֶּה.
+    phrases:
+    - ar: مجد جاي على الحفلة،
+      he: מג'ד בא למסיבה,
+    - ar: ومعو هديّة.
+      he: ויש איתו מתנה.
+  - speaker: judy
+    text:
+      ar: مجد! شو هاد؟ إلي؟
+      heTranslit: מַג'ְד! שוּ הַאד? אִלִי?
+    phrases:
+    - ar: مجد! شو هاد؟
+      he: מג'ד! מה זה?
+    - ar: إلي؟
+      he: בשבילי?
+  - speaker: majd
+    text:
+      ar: آه، إلك. كلّ عام وإنتِ بخير!
+      heTranslit: אַהּ, אִלִכּ. כֻּלּ עַאם וּאִנְתִ בִּח'ֵיר!
+    phrases:
+    - ar: آه، إلك.
+      he: כן, בשבילך.
+    - ar: كلّ عام وإنتِ بخير!
+      he: מזל טוב!
+  - speaker: judy
+    text:
+      ar: يسلمو! أعطيني ياه هلّق!
+      heTranslit: יִסְלַמוּ! אַעְטִינִי יַאה הַלַּא!
+    phrases:
+    - ar: يسلمو!
+      he: תודה!
+    - ar: أعطيني ياه هلّق!
+      he: תן לי אותו עכשיו!
+    check:
+      kind: build
+      distractors:
+      - ياها
+      - جيبلي
+  - speaker: majd
+    text:
+      ar: لا لا، بعد الكعكة. بعطيكِ ياه بعد الكعكة.
+      heTranslit: לַא לַא, בַּעְד אִלְכַּעְכֶּה. בַּעְטִיכִּ יַאה בַּעְד אִלְכַּעְכֶּה.
+    phrases:
+    - ar: لا لا، بعد الكعكة.
+      he: לא לא, אחרי העוגה.
+    - ar: بعطيكِ ياه بعد الكعكة.
+      he: אני אתן לך אותו אחרי העוגה.
+    check:
+      kind: meaning
+      promptHe: מתי מג'ד ייתן לג'ודי את המתנה?
+      optionsHe:
+      - אחרי העוגה
+      - עכשיו
+      - מחר
+      - בבית
+      answer: 0
+  - speaker: judy
+    text:
+      ar: 'طيّب، بس احكيلي: شو فيه؟'
+      heTranslit: 'טַיֶּבּ, בַּס אִחְכִּילִי: שוּ פִיה?'
+    phrases:
+    - ar: 'طيّب، بس احكيلي:'
+      he: 'טוב, אבל תספר לי:'
+    - ar: شو فيه؟
+      he: מה יש בו?
+  - speaker: majd
+    text:
+      ar: مفاجأة! بعدين.
+      heTranslit: מְפַאגַ'אַה! בַּעְדֵין.
+    phrases:
+    - ar: مفاجأة! بعدين.
+      he: הפתעה! אחר כך.
+    check:
+      kind: reply
+      distractors:
+      - ar: بشوفك بكرا!
+        heTranslit: בְּשׁוּפַכּ בֻּכְּרַא!
+      - ar: نسيتو بالبيت.
+        heTranslit: נְסִיתוֹ בִּלְבֵּית.
+  - speaker: judy
+    text:
+      ar: يلّا مجد! قلّي! لعبة؟
+      heTranslit: יַלַּא מַג'ְד! אֻלִּי! לִעְבֶּה?
+    phrases:
+    - ar: يلّا مجد! قلّي!
+      he: נו, מג'ד! תגיד לי!
+    - ar: لعبة؟
+      he: משחק?
+  - speaker: narrator
+    text:
+      ar: بعد الكعكة، جودي بتفتح الهديّة.
+      heTranslit: בַּעְד אִלְכַּעְכֶּה, ג'וּדִי בְּתִפְתַח אִלְהַדִיֶּה.
+    phrases:
+    - ar: بعد الكعكة،
+      he: אחרי העוגה,
+    - ar: جودي بتفتح الهديّة.
+      he: ג'ודי פותחת את המתנה.
+  - speaker: judy
+    text:
+      ar: واو! لعبة! بحبّها كتير!
+      heTranslit: וַאוּ! לִעְבֶּה! בַּחִבְּהַא כְּתִיר!
+    phrases:
+    - ar: واو! لعبة!
+      he: וואו! משחק!
+    - ar: بحبّها كتير!
+      he: אני אוהבת אותו מאוד!
+    check:
+      kind: meaning
+      promptHe: מה היה במתנה של מג'ד?
+      optionsHe:
+      - משחק
+      - שמלה
+      - ספר
+      - תיק
+      answer: 0
+- kind: listen_select
+  prompt:
+    ar: جودي فتحت الهديّة بعد الكعكة، وكانت مبسوطة كتير.
+    heTranslit: ג'וּדִי פַתְחַת אִלְהַדִיֶּה בַּעְד אִלְכַּעְכֶּה, וּכַּאנַת מַבְּסוּטַה כְּתִיר.
+    speaker: majd
+  options:
+  - ג'ודי פתחה את המתנה אחרי העוגה, והייתה מאוד מרוצה.
+  - ג'ודי פתחה את המתנה לפני העוגה.
+  - ג'ודי לא פתחה את המתנה.
+  - מג'ד פתח את המתנה של ג'ודי.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: شو كان بالهديّة؟
+    heTranslit: שוּ כַּאן בִּלְהַדִיֶּה?
+    speaker: samira
+  expected:
+  - ar: لعبة حلوة.
+    heTranslit: לִעְבֶּה חִלְוֶה.
+  - ar: لعبة.
+    heTranslit: לִעְבֶּה.
+  promptHe: '{ענה|עני} במשפט קצר: מה היה במתנה של מג''ד? (משחק)'

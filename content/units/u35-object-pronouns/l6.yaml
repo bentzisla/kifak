@@ -1,0 +1,163 @@
+id: u35.l6
+type: story
+titleHe: מתנה לג'ודי
+newItems: []
+reviewItems:
+- w.fustaan
+- w.mfaaja2a
+- c.shu_ajeeblha
+- c.aateeni_yaah
+- c.ba3teek_yaah
+- c.ishtareet
+- c.3ajabha
+- c.jibtillak
+- c.khalleeni_ashoof
+- c.kull_3aam_w_intu_bkheer
+- w.miyye
+- w.shekel
+exercises:
+- kind: story
+  titleHe: מתנה לג'ודי
+  sceneHe: מחר יום ההולדת של ג'ודי. סמירה וכרים מסתובבים בשוק בנצרת ומחפשים לה מתנה.
+  lines:
+  - speaker: narrator
+    text:
+      ar: سميرة وكريم بالسوق. بكرا عيد ميلاد جودي.
+      heTranslit: סַמִירַה וּכַּרִים בִּסּוּא. בֻּכְּרַא עִיד מִילַאד ג'וּדִי.
+    phrases:
+    - ar: سميرة وكريم بالسوق.
+      he: סמירה וכרים בשוק.
+    - ar: بكرا عيد ميلاد جودي.
+      he: מחר יום ההולדת של ג'ודי.
+  - speaker: karim
+    text:
+      ar: شو أجيبلها؟ أنا ما بعرف.
+      heTranslit: שוּ אַג'ִיבְּלְהַא? אַנַא מַא בַּעְרֵף.
+    phrases:
+    - ar: شو أجيبلها؟
+      he: מה להביא לה?
+    - ar: أنا ما بعرف.
+      he: אני לא יודע.
+  - speaker: samira
+    text:
+      ar: مبارح شفت فستان حلو كتير هون.
+      heTranslit: מְבַּארֵח שֻפְת פֻסְתַאן חִלוּ כְּתִיר הוֹן.
+    phrases:
+    - ar: مبارح شفت فستان
+      he: אתמול ראיתי שמלה
+    - ar: حلو كتير هون.
+      he: יפה מאוד כאן.
+    check:
+      kind: meaning
+      promptHe: מה סמירה ראתה אתמול בשוק?
+      optionsHe:
+      - שמלה יפה מאוד
+      - משחק חדש
+      - עוגה גדולה
+      - תיק יפה
+      answer: 0
+  - speaker: karim
+    text:
+      ar: وينو؟ أعطيني ياه، خلّيني أشوف.
+      heTranslit: וֵינוֹ? אַעְטִינִי יַאה, ח'ַלִּינִי אַשׁוּף.
+    phrases:
+    - ar: وينو؟
+      he: איפה היא?
+    - ar: أعطيني ياه، خلّيني أشوف.
+      he: תני לי אותה, תני לי לראות.
+    check:
+      kind: build
+      distractors:
+      - جيبلي
+      - ياها
+  - speaker: samira
+    text:
+      ar: هاد هو! بجنّن، صح؟
+      heTranslit: הַאד הֻוֶּה! בִּג'ַנֵּן, צַח?
+    phrases:
+    - ar: هاد هو!
+      he: הנה היא!
+    - ar: بجنّن، صح؟
+      he: מהממת, נכון?
+  - speaker: karim
+    text:
+      ar: حلو كتير! بس قدّيش؟
+      heTranslit: חִלוּ כְּתִיר! בַּס אַדֵּיש?
+    phrases:
+    - ar: حلو كتير!
+      he: יפה מאוד!
+    - ar: بس قدّيش؟
+      he: אבל כמה?
+  - speaker: samira
+    text:
+      ar: مية شيكل. ما تخاف، بعطيك النصّ.
+      heTranslit: מִיֶּה שֵׁיכֶּל. מַא תְח'ַאף, בַּעְטִיכּ אִנֻּצּ.
+    phrases:
+    - ar: مية شيكل.
+      he: מאה שקל.
+    - ar: ما تخاف، بعطيك النصّ.
+      he: אל תדאג, אני אתן לך חצי.
+    check:
+      kind: meaning
+      promptHe: כמה סמירה משלמת?
+      optionsHe:
+      - חצי
+      - הכול
+      - כלום
+      - עשרה שקלים
+      answer: 0
+  - speaker: karim
+    text:
+      ar: تمام! يلّا، اشتريتو.
+      heTranslit: תַמַאם! יַלַּא, אִשְתַרֵיתוֹ.
+    phrases:
+    - ar: تمام! يلّا، اشتريتو.
+      he: בסדר! יאללה, קניתי אותה.
+  - speaker: narrator
+    text:
+      ar: ثاني يوم، بالحفلة.
+      heTranslit: תַאנִי יוֹם, בִּלְחַפְלֶה.
+    phrases:
+    - ar: ثاني يوم، بالحفلة.
+      he: למחרת, במסיבה.
+  - speaker: karim
+    text:
+      ar: كلّ عام وإنتِ بخير يا جودي! جبتلِّك مفاجأة.
+      heTranslit: כֻּלּ עַאם וּאִנְתִ בִּח'ֵיר יַא ג'וּדִי! ג'ִבְּתִלִּכּ מְפַאגַ'אַה.
+    phrases:
+    - ar: كلّ عام وإنتِ بخير يا جودي!
+      he: מזל טוב, ג'ודי!
+    - ar: جبتلِّك مفاجأة.
+      he: הבאתי לך הפתעה.
+  - speaker: samira
+    text:
+      ar: شوف! عجبها كتير.
+      heTranslit: שוּף! עַג'ַבְּהַא כְּתִיר.
+    phrases:
+    - ar: شوف!
+      he: תראה!
+    - ar: عجبها كتير.
+      he: היא אהבה אותה מאוד.
+- kind: translate_select
+  promptHe: מה כרים אומר לג'ודי במסיבה?
+  options:
+  - ar: جبتلِّك مفاجأة.
+    heTranslit: ג'ִבְּתִלִּכּ מְפַאגַ'אַה.
+  - ar: جيبيلي مفاجأة.
+    heTranslit: ג'ִיבִּילִי מְפַאגַ'אַה.
+  - ar: بعطيكِ ياه بكرا.
+    heTranslit: בַּעְטִיכִּ יַאה בֻּכְּרַא.
+  - ar: شو أجيبلها؟
+    heTranslit: שוּ אַג'ִיבְּלְהַא?
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: شو اشترى كريم لجودي؟
+    heTranslit: שוּ אִשְתַרַא כַּרִים לְג'וּדִי?
+    speaker: samira
+  expected:
+  - ar: فستان حلو كتير.
+    heTranslit: פֻסְתַאן חִלוּ כְּתִיר.
+  - ar: فستان.
+    heTranslit: פֻסְתַאן.
+  promptHe: '{ענה|עני} במשפט קצר: מה כרים קנה לג''ודי? (שמלה)'

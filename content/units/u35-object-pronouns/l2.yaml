@@ -1,0 +1,143 @@
+id: u35.l2
+type: frame
+titleHe: ראיתי אותו אתמול
+newItems:
+- g.past_object
+- c.shufto
+- c.jibt
+- c.jibto
+- c.nseeto
+reviewItems:
+- c.shuft
+- w.mbareh
+- c.nseet
+- w.miftaah
+- w.shante
+- c.jeeb
+- w.telefon
+- c.lissa
+exercises:
+- kind: intro_card
+  item: g.past_object
+- kind: tip_card
+  titleHe: גם בעבר
+  bodyHe: |-
+    {ar:شفت} = ראיתי. מוסיפים את אותה סיומת:
+    - {ar:شفتو} = ראיתי אותו
+    - {ar:شفتها} = ראיתי אותה
+    - {ar:شفتهم} = ראיתי אותם
+    ככה גם {ar:نسيت} = שכחתי, {ar:نسيتو} = שכחתי אותו.
+  examples:
+  - ar: شفتو مبارح.
+    heTranslit: שֻפְתוֹ מְבַּארֵח.
+    meaningHe: ראיתי אותו אתמול.
+    speaker: karim
+  - ar: شفتها بالسوق.
+    heTranslit: שֻפְתְהַא בִּסּוּא.
+    meaningHe: ראיתי אותה בשוק.
+    speaker: samira
+- kind: intro_card
+  item: c.shufto
+- kind: listen_select
+  prompt:
+    ar: مجد؟ شفتو مبارح بالبحر.
+    heTranslit: מַג'ְד? שֻפְתוֹ מְבַּארֵח בִּלְבַּחְר.
+    speaker: samira
+  options:
+  - מג'ד? ראיתי אותו אתמול בים.
+  - מג'ד? ראיתי אותה אתמול בים.
+  - מג'ד? אני אראה אותו מחר בים.
+  - מג'ד? הוא ראה אותי אתמול בים.
+  answer: 0
+- kind: intro_card
+  item: c.jibt
+- kind: intro_card
+  item: c.jibto
+- kind: intro_card
+  item: c.nseeto
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: شفتو
+      heTranslit: שֻפְתוֹ
+    he: ראיתי אותו
+  - ar:
+      ar: شفتها
+      heTranslit: שֻפְתְהַא
+    he: ראיתי אותה
+  - ar:
+      ar: جبت
+      heTranslit: ג'ִבְּת
+    he: הבאתי
+  - ar:
+      ar: جبتو
+      heTranslit: ג'ִבְּתוֹ
+    he: הבאתי אותו
+  - ar:
+      ar: نسيتو
+      heTranslit: נְסִיתוֹ
+    he: שכחתי אותו
+- kind: tile_build
+  promptHe: ראיתי אותה בשוק
+  answer:
+    ar: شفتها بالسوق.
+    heTranslit: שֻפְתְהַא בִּסּוּא.
+  distractors:
+  - شفتو
+  - البيت
+- kind: listen_type
+  audio:
+    ar: نسيتو بالبيت.
+    heTranslit: נְסִיתוֹ בִּלְבֵּית.
+    speaker: karim
+  answers:
+  - نسيتو بالبيت
+  meaningHe: שכחתי אותו בבית.
+- kind: type_ar
+  promptHe: הבאתי אותו
+  answers:
+  - جبتو
+  answersTranslit:
+  - גבתו
+- kind: tile_build_he
+  prompt:
+    ar: المفتاح؟ جبتو، هون بالشنطة.
+    heTranslit: אִלְמִפְתַאח? ג'ִבְּתוֹ, הוֹן בִּשַּנְטַה.
+    speaker: samira
+  answerHe: המפתח? הבאתי אותו, כאן בתיק
+  distractorsHe:
+  - שכחתי
+  - בבית
+- kind: say_he_to_ar
+  promptHe: ראיתי אותו אתמול
+  target:
+    ar: شفتو مبارح.
+    heTranslit: שֻפְתוֹ מְבַּארֵח.
+- kind: say_he_to_ar
+  promptHe: עוד לא ראיתי את הסרט
+  target:
+    ar: لسّا ما شفت الفيلم.
+    heTranslit: לִסַּא מַא שֻפְת אִלְפִילְם.
+- kind: speak
+  target:
+    ar: التلفون؟ نسيتو بالبيت.
+    heTranslit: אִתִּלִפוֹן? נְסִיתוֹ בִּלְבֵּית.
+  promptHe: 'אמרו בקול: הטלפון? שכחתי אותו בבית.'
+- kind: speak_respond
+  questionAudio:
+    ar: وين المفتاح؟ معك؟ / وين المفتاح؟ معِك؟
+    heTranslit: וֵין אִלְמִפְתַאח? מַעַכּ? / וֵין אִלְמִפְתַאח? מַעִכּ?
+    speaker: karim
+    byGender:
+      m:
+        ar: وين المفتاح؟ معك؟
+        heTranslit: וֵין אִלְמִפְתַאח? מַעַכּ?
+      f:
+        ar: وين المفتاح؟ معِك؟
+        heTranslit: וֵין אִלְמִפְתַאח? מַעִכּ?
+  expected:
+  - ar: آه، جبتو.
+    heTranslit: אַהּ, ג'ִבְּתוֹ.
+  - ar: لا، نسيتو بالبيت.
+    heTranslit: לַא, נְסִיתוֹ בִּלְבֵּית.
+  promptHe: 'כרים שואל איפה המפתח ואם הוא אצלך. {ענה|עני}: כן, הבאתי אותו, או: לא, שכחתי אותו בבית.'

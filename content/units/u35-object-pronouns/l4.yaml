@@ -1,0 +1,124 @@
+id: u35.l4
+type: intro
+titleHe: תן לי אותו
+newItems:
+- g.yaah
+- c.aateeni_yaah
+- c.jeebli
+- w.fustaan
+- w.mfaaja2a
+reviewItems:
+- c.aateeni
+- f.aateeni_X
+- c.jeeb
+- w.hdiyye
+- w.li3be
+- w.ka3ke
+- w.amees
+- w.hafle
+- c.3eed_milad
+exercises:
+- kind: intro_card
+  item: g.yaah
+- kind: tip_card
+  titleHe: תן לי אותו
+  bodyHe: |-
+    אחרי "לי" אי אפשר להדביק עוד סיומת, אז "אותו" עומד לבד:
+    - {ar:ياه} = אותו
+    - {ar:ياها} = אותה
+    {ar:أعطيني ياه} = תן לי אותו. כמו "תן לי אותו" בעברית, בשתי מילים.
+  examples:
+  - ar: أعطيني ياه، خلّيني أشوف.
+    heTranslit: אַעְטִינִי יַאה, ח'ַלִּינִי אַשׁוּף.
+    meaningHe: תן לי אותו, תן לי לראות.
+    speaker: karim
+  - ar: هاي لعبتي! أعطيني ياها!
+    heTranslit: הַאי לִעְבְּתִי! אַעְטִינִי יַאהַא!
+    meaningHe: זה המשחק שלי! תן לי אותו!
+    speaker: judy
+- kind: intro_card
+  item: c.aateeni_yaah
+- kind: listen_select
+  prompt:
+    ar: الكعكة إلي! أعطيني ياها!
+    heTranslit: אִלְכַּעְכֶּה אִלִי! אַעְטִינִי יַאהַא!
+    speaker: judy
+  options:
+  - העוגה שלי! תן לי אותה!
+  - העוגה שלך! קח אותה!
+  - העוגה שלי! אני אתן לך אותה!
+  - איפה העוגה? תביא לי אותה!
+  answer: 0
+- kind: intro_card
+  item: c.jeebli
+- kind: intro_card
+  item: w.fustaan
+- kind: intro_card
+  item: w.mfaaja2a
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: أعطيني ياه
+      heTranslit: אַעְטִינִי יַאה
+    he: תן לי אותו
+  - ar:
+      ar: أعطيني ياها
+      heTranslit: אַעְטִינִי יַאהַא
+    he: תן לי אותה
+  - ar:
+      ar: جيبلي
+      heTranslit: ג'ִיבְּלִי
+    he: תביא לי
+  - ar:
+      ar: فستان
+      heTranslit: פֻסְתַאן
+    he: שמלה
+  - ar:
+      ar: مفاجأة
+      heTranslit: מְפַאגַ'אַה
+    he: הפתעה
+- kind: read_select
+  prompt:
+    ar: جيبلي الكعكة، لو سمحت.
+    heTranslit: ג'ִיבְּלִי אִלְכַּעְכֶּה, לַו סַמַחְת.
+  options:
+  - תביא לי את העוגה, בבקשה.
+  - הבאתי לך את העוגה.
+  - תן לו את העוגה, בבקשה.
+  - תביאי לי את השמלה, בבקשה.
+  answer: 0
+- kind: tile_build
+  promptHe: הפתעה! הבאתי לך שמלה
+  answer:
+    ar: مفاجأة! جبتلِّك فستان.
+    heTranslit: מְפַאגַ'אַה! ג'ִבְּתִלִּכּ פֻסְתַאן.
+  distractors:
+  - قميص
+  - جيبلي
+- kind: type_ar
+  promptHe: שמלה
+  answers:
+  - فستان
+- kind: say_he_to_ar
+  promptHe: תן לי אותו, בבקשה (מדברים עם כרים)
+  target:
+    ar: أعطيني ياه، لو سمحت.
+    heTranslit: אַעְטִינִי יַאה, לַו סַמַחְת.
+- kind: say_he_to_ar
+  promptHe: תביא לי את המשחק (מדברים עם מג'ד)
+  target:
+    ar: جيبلي اللعبة.
+    heTranslit: ג'ִיבְּלִי אִלִּעְבֶּה.
+- kind: listen_type
+  audio:
+    ar: جيبيلي الفستان.
+    heTranslit: ג'ִיבִּילִי אִלְפֻסְתַאן.
+    speaker: samira
+  answers:
+  - جيبيلي الفستان
+  meaningHe: תביאי לי את השמלה.
+- kind: speak
+  target:
+    ar: مفاجأة! جبتلّك هديّة.
+    heTranslit: מְפַאגַ'אַה! ג'ִבְּתִלַּכּ הַדִיֶּה.
+  promptHe: 'אמרו בקול לכרים: הפתעה! הבאתי לך מתנה.'

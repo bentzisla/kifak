@@ -1,0 +1,138 @@
+id: u35.l3
+type: frame
+titleHe: אמרתי לו
+newItems:
+- g.l_suffix
+- c.ultillo
+- c.ulli
+- c.ihkeeli
+- c.jibtillak
+- c.ba3atatli
+reviewItems:
+- c.ult
+- c.hakeet
+- c.ba3attlak
+- w.risale
+- w.sura
+- w.watsab
+- w.hdiyye
+- c.3eed_milad
+- w.bukra
+exercises:
+- kind: intro_card
+  item: g.l_suffix
+- kind: tip_card
+  titleHe: לו, לה, לך
+  bodyHe: |-
+    כבר מכירים {ar:بعتّلك} = שלחתי לך.
+    "לו", "לה", "לך" נדבקים לפועל עם {ar:ل}:
+    - {ar:قلتلّو} = אמרתי לו
+    - {ar:قلتلها} = אמרתי לה
+    - {ar:جبتلّك} = הבאתי לך
+    ובציווי: {ar:احكيلي} = ספר לי.
+  examples:
+  - ar: قلتلّو بكرا.
+    heTranslit: אֻלְתִלּוֹ בֻּכְּרַא.
+    meaningHe: אמרתי לו מחר.
+    speaker: samira
+  - ar: جبتلّك هديّة!
+    heTranslit: ג'ִבְּתִלַּכּ הַדִיֶּה!
+    meaningHe: הבאתי לך מתנה!
+    speaker: karim
+- kind: intro_card
+  item: c.ultillo
+- kind: listen_select
+  prompt:
+    ar: قلتلّو الحفلة يوم السبت.
+    heTranslit: אֻלְתִלּוֹ אִלְחַפְלֶה יוֹם אִסַּבְּת.
+    speaker: samira
+  options:
+  - אמרתי לו שהמסיבה ביום שבת.
+  - אמרתי לה שהמסיבה ביום שבת.
+  - הוא אמר לי שהמסיבה ביום שבת.
+  - תגיד לו שהמסיבה ביום שבת.
+  answer: 0
+- kind: intro_card
+  item: c.ulli
+- kind: intro_card
+  item: c.ihkeeli
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: قلتلّو
+      heTranslit: אֻלְתִלּוֹ
+    he: אמרתי לו
+  - ar:
+      ar: قلتلها
+      heTranslit: אֻלְתִלְהַא
+    he: אמרתי לה
+  - ar:
+      ar: قلّي
+      heTranslit: אֻלִּי
+    he: תגיד לי
+  - ar:
+      ar: احكيلي
+      heTranslit: אִחְכִּילִי
+    he: ספר לי
+  - ar:
+      ar: بعتّلك
+      heTranslit: בַּעַתְּלַכּ
+    he: שלחתי לך
+- kind: intro_card
+  item: c.jibtillak
+- kind: intro_card
+  item: c.ba3atatli
+- kind: tile_build
+  promptHe: אמרתי לה מחר
+  answer:
+    ar: قلتلها بكرا.
+    heTranslit: אֻלְתִלְהַא בֻּכְּרַא.
+  distractors:
+  - قلتلّو
+  - هلّق
+- kind: say_he_to_ar
+  promptHe: '{ספר לי|ספרי לי}, מה קרה?'
+  target:
+    ar: احكيلي، شو صار؟
+    heTranslit: אִחְכִּילִי, שוּ צַאר?
+- kind: fill_gap
+  sentence:
+    ar: سميرة بعتتلي صورة على الواتساب.
+    heTranslit: סַמִירַה בַּעַתַתְלִי צוּרַה עַלַא אִלְוַאתְסַאפּ.
+    speaker: judy
+  gapIndex: 1
+  options:
+  - بعتّلك
+  - بعتتلي
+  - قلتلّو
+  answer: 1
+  meaningHe: סמירה שלחה לי תמונה בוואטסאפ.
+  explainHe: '{ar:بعتتلي} = היא שלחה לי. {ar:بعتّلك} = שלחתי לך.'
+- kind: say_he_to_ar
+  promptHe: אמרתי לו את זה אתמול
+  target:
+    ar: قلتلّو مبارح.
+    heTranslit: אֻלְתִלּוֹ מְבַּארֵח.
+- kind: type_ar
+  promptHe: אמרתי לו
+  answers:
+  - قلتلّو
+  - قلتلو
+  answersTranslit:
+  - אלתלו
+- kind: speak
+  target:
+    ar: جبتلّك هديّة!
+    heTranslit: ג'ִבְּתִלַּכּ הַדִיֶּה!
+  promptHe: 'אמרו בקול לכרים: הבאתי לך מתנה!'
+- kind: speak_respond
+  questionAudio:
+    ar: شو قلتلّو لمجد؟
+    heTranslit: שוּ אֻלְתִלּוֹ לְמַג'ְד?
+    speaker: karim
+  expected:
+  - ar: قلتلّو الحفلة يوم السبت.
+    heTranslit: אֻלְתִלּוֹ אִלְחַפְלֶה יוֹם אִסַּבְּת.
+  - ar: قلتلّو بكرا.
+    heTranslit: אֻלְתִלּוֹ בֻּכְּרַא.
+  promptHe: 'כרים שואל מה אמרת למג''ד. {ענה|עני}: אמרתי לו שהמסיבה ביום שבת.'

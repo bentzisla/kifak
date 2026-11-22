@@ -1,0 +1,225 @@
+id: u35.l7
+type: listening
+titleHe: הודעות קוליות
+newItems: []
+reviewItems:
+- c.bshoofak
+- c.bastannaak
+- c.ultillo
+- c.ba3atatli
+- c.jibtillak
+- c.nseeto
+- c.jibto
+- w.hafle
+- c.ma3lesh
+- c.alo
+- w.watsab
+exercises:
+- kind: tip_card
+  titleHe: מקשיבים לסיומת
+  bodyHe: |-
+    בהודעה קולית הכול מהר. הסיומת הקטנה בסוף הפועל אומרת על מי מדברים:
+    - {ar:شفتو} = ראיתי אותו
+    - {ar:شفتها} = ראיתי אותה
+    - {ar:قلتلّو} = אמרתי לו
+    - {ar:قلتلها} = אמרתי לה
+    הקשיבו לסוף המילה.
+  examples:
+  - ar: شفتو مبارح.
+    heTranslit: שֻפְתוֹ מְבַּארֵח.
+    meaningHe: ראיתי אותו אתמול.
+    speaker: shir
+  - ar: قلتلها بكرا.
+    heTranslit: אֻלְתִלְהַא בֻּכְּרַא.
+    meaningHe: אמרתי לה מחר.
+    speaker: shir
+- kind: listen_select
+  prompt:
+    ar: شفتها مبارح بالحفلة.
+    heTranslit: שֻפְתְהַא מְבַּארֵח בִּלְחַפְלֶה.
+    speaker: shir
+  options:
+  - ראיתי אותה אתמול במסיבה.
+  - ראיתי אותו אתמול במסיבה.
+  - ראיתי אותם אתמול במסיבה.
+  - אראה אותה מחר במסיבה.
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: قلتلّو مبارح، بس هو مش فاهم.
+    heTranslit: אֻלְתִלּוֹ מְבַּארֵח, בַּס הֻוֶּה מִש פַאהֵם.
+    speaker: karim
+  options:
+  - אמרתי לו אתמול, אבל הוא לא מבין.
+  - אמרתי לה אתמול, אבל היא לא מבינה.
+  - הוא אמר לי אתמול, אבל אני לא מבין.
+  - לא אמרתי לו, כי הוא לא מבין.
+  answer: 0
+- kind: listen_type
+  audio:
+    ar: بستنّاك بالبيت. / بستنّاكِ بالبيت.
+    heTranslit: בַּסְתַנַּאכּ בִּלְבֵּית. / בַּסְתַנַּאכִּ בִּלְבֵּית.
+    speaker: shir
+    byGender:
+      m:
+        ar: بستنّاك بالبيت.
+        heTranslit: בַּסְתַנַּאכּ בִּלְבֵּית.
+      f:
+        ar: بستنّاكِ بالبيت.
+        heTranslit: בַּסְתַנַּאכִּ בִּלְבֵּית.
+  answers:
+  - بستنّاك بالبيت
+  meaningHe: אני מחכה לך בבית.
+- kind: dialogue
+  lines:
+  - speaker: shir
+    text:
+      ar: ألو! وينك؟ بستنّاك من ساعة! / ألو! وينِك؟ بستنّاكِ من ساعة!
+      heTranslit: אַלוֹ! וֵינַכּ? בַּסְתַנַּאכּ מִן סַאעַה! / אַלוֹ! וֵינִכּ? בַּסְתַנַּאכִּ מִן סַאעַה!
+      byGender:
+        m:
+          ar: ألو! وينك؟ بستنّاك من ساعة!
+          heTranslit: אַלוֹ! וֵינַכּ? בַּסְתַנַּאכּ מִן סַאעַה!
+        f:
+          ar: ألو! وينِك؟ بستنّاكِ من ساعة!
+          heTranslit: אַלוֹ! וֵינִכּ? בַּסְתַנַּאכִּ מִן סַאעַה!
+  - speaker: user
+    text:
+      ar: معلش! أنا جاي هلّق. / معلش! أنا جاية هلّق.
+      heTranslit: מַעְלֵש! אַנַא גַ'אי הַלַּא. / מַעְלֵש! אַנַא גַ'איֶּה הַלַּא.
+      byGender:
+        m:
+          ar: معلش! أنا جاي هلّق.
+          heTranslit: מַעְלֵש! אַנַא גַ'אי הַלַּא.
+        f:
+          ar: معلش! أنا جاية هلّق.
+          heTranslit: מַעְלֵש! אַנַא גַ'איֶּה הַלַּא.
+    userTask: say
+    hintHe: סליחה! אני {בא|באה} עכשיו.
+  - speaker: shir
+    text:
+      ar: جبت الكعكة؟ / جبتي الكعكة؟
+      heTranslit: ג'ִבְּת אִלְכַּעְכֶּה? / ג'ִבְּתִי אִלְכַּעְכֶּה?
+      byGender:
+        m:
+          ar: جبت الكعكة؟
+          heTranslit: ג'ִבְּת אִלְכַּעְכֶּה?
+        f:
+          ar: جبتي الكعكة؟
+          heTranslit: ג'ִבְּתִי אִלְכַּעְכֶּה?
+  - speaker: user
+    text:
+      ar: آه، جبتها. وجبتلِّك كمان هديّة زغيرة.
+      heTranslit: אַהּ, ג'ִבְּתְהַא. וּג'ִבְּתִלִּכּ כַּמַאן הַדִיֶּה זְע'ִירֶה.
+    userTask: tile_build
+    distractors:
+    - نسيتو
+    - قلتلّو
+    hintHe: כן, הבאתי אותה. והבאתי לך גם מתנה קטנה.
+  - speaker: shir
+    text:
+      ar: يسلمو! وسميرة جاية كمان؟
+      heTranslit: יִסְלַמוּ! וּסַמִירַה גַ'איֶּה כַּמַאן?
+  - speaker: user
+    text:
+      ar: آه، قلتلها مبارح.
+      heTranslit: אַהּ, אֻלְתִלְהַא מְבַּארֵח.
+    userTask: speak
+    hintHe: '{אמור|אמרי}: כן, אמרתי לה אתמול.'
+  - speaker: shir
+    text:
+      ar: منيح. يلّا، بشوفك بعد شوي! / منيح. يلّا، بشوفِك بعد شوي!
+      heTranslit: מְנִיח. יַלַּא, בְּשׁוּפַכּ בַּעְד שְוַיּ! / מְנִיח. יַלַּא, בְּשׁוּפִכּ בַּעְד שְוַיּ!
+      byGender:
+        m:
+          ar: منيح. يلّا، بشوفك بعد شوي!
+          heTranslit: מְנִיח. יַלַּא, בְּשׁוּפַכּ בַּעְד שְוַיּ!
+        f:
+          ar: منيح. يلّا، بشوفِك بعد شوي!
+          heTranslit: מְנִיח. יַלַּא, בְּשׁוּפִכּ בַּעְד שְוַיּ!
+  - speaker: user
+    text:
+      ar: يلّا، باي!
+      heTranslit: יַלַּא, בַּאי!
+    userTask: select
+    options:
+    - ar: يلّا، باي!
+      heTranslit: יַלַּא, בַּאי!
+    - ar: أعطيني ياه!
+      heTranslit: אַעְטִינִי יַאה!
+    - ar: نسيتو بالبيت.
+      heTranslit: נְסִיתוֹ בִּלְבֵּית.
+    answer: 0
+    hintHe: '{היפרד|היפרדי} ממנה.'
+- kind: listen_select
+  prompt:
+    ar: سميرة بعتتلي صورة حلوة!
+    heTranslit: סַמִירַה בַּעַתַתְלִי צוּרַה חִלְוֶה!
+    speaker: judy
+  options:
+  - סמירה שלחה לי תמונה יפה!
+  - שלחתי לסמירה תמונה יפה!
+  - סמירה, תשלחי לי תמונה יפה!
+  - סמירה צילמה תמונה יפה!
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: نسيتو بالسيّارة، بجيبو بكرا.
+    heTranslit: נְסִיתוֹ בִּסַּיַּארַה, בַּג'ִיבּוֹ בֻּכְּרַא.
+  options:
+  - שכחתי אותו באוטו, אביא אותו מחר.
+  - שכחתי אותה באוטו, אביא אותה מחר.
+  - הבאתי אותו באוטו אתמול.
+  - הוא שכח אותי באוטו.
+  answer: 0
+- kind: listen_type
+  audio:
+    ar: جبتلّك الشنطة. / جبتلِّك الشنطة.
+    heTranslit: ג'ִבְּתִלַּכּ אִשַּנְטַה. / ג'ִבְּתִלִּכּ אִשַּנְטַה.
+    speaker: karim
+    byGender:
+      m:
+        ar: جبتلّك الشنطة.
+        heTranslit: ג'ִבְּתִלַּכּ אִשַּנְטַה.
+      f:
+        ar: جبتلِّك الشنطة.
+        heTranslit: ג'ִבְּתִלִּכּ אִשַּנְטַה.
+  answers:
+  - جبتلك الشنطة
+  meaningHe: הבאתי לך את התיק.
+- kind: tile_build_he
+  prompt:
+    ar: بعتتلي صورة من الحفلة.
+    heTranslit: בַּעַתַתְלִי צוּרַה מִן אִלְחַפְלֶה.
+    speaker: majd
+  answerHe: היא שלחה לי תמונה מהמסיבה
+  distractorsHe:
+  - שלחתי
+  - לך
+- kind: type_ar
+  promptHe: אמרתי לה
+  answers:
+  - قلتلها
+  answersTranslit:
+  - אלתלהא
+- kind: say_he_to_ar
+  promptHe: כן, קיבלתי. אסתכל עליו עכשיו
+  target:
+    ar: آه، وصلني. بشوفو هلّق.
+    heTranslit: אַהּ, וִצִלְנִי. בְּשׁוּפוֹ הַלַּא.
+- kind: say_he_to_ar
+  promptHe: נתראה מחר! (אומרים לשיר)
+  target:
+    ar: بشوفِك بكرا!
+    heTranslit: בְּשׁוּפִכּ בֻּכְּרַא!
+- kind: speak_respond
+  questionAudio:
+    ar: وين التلفون؟ شفتو؟
+    heTranslit: וֵין אִתִּלִפוֹן? שֻפְתוֹ?
+    speaker: shir
+  expected:
+  - ar: آه، شفتو على الطاولة.
+    heTranslit: אַהּ, שֻפְתוֹ עַלַא אִטַּאוְלֶה.
+  - ar: لا، ما شفتو.
+    heTranslit: לַא, מַא שֻפְתוֹ.
+  promptHe: 'שיר מחפשת את הטלפון שלה. {ענה|עני}: כן, ראיתי אותו על השולחן.'

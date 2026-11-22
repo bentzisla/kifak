@@ -1,0 +1,148 @@
+id: u35.l1
+type: frame
+titleHe: נתראה מחר
+newItems:
+- g.object_suffix
+- c.bshoofak
+- c.bahibbha
+- c.ba3rfo
+- c.bta3rifni
+- c.bastannaak
+- c.bshoofhum
+reviewItems:
+- c.bashoof
+- c.bshoofo
+- f.bahibb_X
+- f.ba3ref_X
+- w.bukra
+- w.kteer
+- w.sahbi
+- w.sahbti
+- c.istanna
+exercises:
+- kind: intro_card
+  item: g.object_suffix
+- kind: tip_card
+  titleHe: אותך, אותו, אותה
+  bodyHe: |-
+    כבר מכירים {ar:بشوف} = אני רואה.
+    "אותו" או "אותה" נדבקים לסוף:
+    - {ar:بشوفك} = אני רואה אותך
+    - {ar:بشوفو} = אני רואה אותו
+    - {ar:بشوفها} = אני רואה אותה
+    - {ar:بشوفهم} = אני רואה אותם
+    כמו בעברית הספרותית: "אראך", "ראיתיו".
+  examples:
+  - ar: بشوفك بكرا!
+    heTranslit: בְּשׁוּפַכּ בֻּכְּרַא!
+    meaningHe: נתראה מחר!
+    speaker: karim
+  - ar: بشوفها كل يوم.
+    heTranslit: בְּשׁוּפְהַא כֻּל יוֹם.
+    meaningHe: אני רואה אותה כל יום.
+    speaker: samira
+- kind: intro_card
+  item: c.bshoofak
+- kind: listen_select
+  prompt:
+    ar: يلّا، بشوفك بكرا!
+    heTranslit: יַלַּא, בְּשׁוּפַכּ בֻּכְּרַא!
+    speaker: karim
+  options:
+  - יאללה, נתראה מחר!
+  - יאללה, נתראה היום!
+  - יאללה, תראה אותו מחר!
+  - יאללה, בוא מחר!
+  answer: 0
+- kind: intro_card
+  item: c.bahibbha
+- kind: intro_card
+  item: c.ba3rfo
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بشوفك
+      heTranslit: בְּשׁוּפַכּ
+    he: אני רואה אותך
+  - ar:
+      ar: بشوفو
+      heTranslit: בְּשׁוּפוֹ
+    he: אני רואה אותו
+  - ar:
+      ar: بشوفها
+      heTranslit: בְּשׁוּפְהַא
+    he: אני רואה אותה
+  - ar:
+      ar: بحبّها
+      heTranslit: בַּחִבְּהַא
+    he: אני אוהב אותה
+  - ar:
+      ar: بعرفو
+      heTranslit: בַּעְרְפוֹ
+    he: אני מכיר אותו
+- kind: fill_gap
+  sentence:
+    ar: جودي؟ بحبّها كتير!
+    heTranslit: ג'וּדִי? בַּחִבְּהַא כְּתִיר!
+    speaker: samira
+  gapIndex: 1
+  options:
+  - بحبّو
+  - بحبّها
+  - بحبّك
+  answer: 1
+  meaningHe: ג'ודי? אני אוהבת אותה מאוד!
+  explainHe: 'ג''ודי היא בת, ולכן {ar:ها}: {ar:بحبّها} = אני אוהבת אותה.'
+- kind: intro_card
+  item: c.bta3rifni
+- kind: intro_card
+  item: c.bastannaak
+- kind: listen_select
+  prompt:
+    ar: أنا بستنّاك بالبيت.
+    heTranslit: אַנַא בַּסְתַנַּאכּ בִּלְבֵּית.
+    speaker: majd
+  options:
+  - אני מחכה לך בבית.
+  - אני רואה אותך בבית.
+  - חכה לי בבית.
+  - אני מכיר אותו מהבית.
+  answer: 0
+- kind: intro_card
+  item: c.bshoofhum
+- kind: translate_select
+  promptHe: אתה מכיר אותי? (שואלים את מג'ד)
+  options:
+  - ar: بتعرفني؟
+    heTranslit: בְּתַעְרְפְנִי?
+  - ar: بعرفو.
+    heTranslit: בַּעְרְפוֹ.
+  - ar: بشوفك.
+    heTranslit: בְּשׁוּפַכּ.
+  - ar: بتعرفيني؟
+    heTranslit: בְּתַעְרְפִינִי?
+  answer: 0
+- kind: tile_build
+  promptHe: אני רואה אותם כל יום
+  answer:
+    ar: بشوفهم كل يوم.
+    heTranslit: בְּשׁוּפְהֻם כֻּל יוֹם.
+  distractors:
+  - بشوفها
+  - بكرا
+- kind: speak
+  target:
+    ar: يلّا، بشوفك بكرا!
+    heTranslit: יַלַּא, בְּשׁוּפַכּ בֻּכְּרַא!
+  promptHe: 'אמרו בקול לכרים: יאללה, נתראה מחר!'
+- kind: speak_respond
+  questionAudio:
+    ar: مين هاد؟
+    heTranslit: מִין הַאד?
+    speaker: samira
+  expected:
+  - ar: هاد كريم، بعرفو!
+    heTranslit: הַאד כַּרִים, בַּעְרְפוֹ!
+  - ar: كريم، بعرفو منيح.
+    heTranslit: כַּרִים, בַּעְרְפוֹ מְנִיח.
+  promptHe: 'סמירה מצביעה על כרים ושואלת מי זה. {ענה|עני}: זה כרים, אני {מכיר|מכירה} אותו!'

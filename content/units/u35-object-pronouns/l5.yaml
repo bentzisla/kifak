@@ -1,0 +1,166 @@
+id: u35.l5
+type: real_life
+titleHe: מה נקנה לג'ודי?
+newItems:
+- c.ishtareet
+- c.shu_ajeeblha
+- c.bfarjeek
+- c.ba3teek_yaah
+- c.ishtareetilha
+- c.3ajabha
+reviewItems:
+- c.3eed_milad
+- w.hdiyye
+- w.li3be
+- w.fikra
+- c.shu_ra2yak
+- w.hafle
+- c.ajabni
+- w.kteer
+- c.yalla
+exercises:
+- kind: intro_card
+  item: c.ishtareet
+- kind: intro_card
+  item: c.shu_ajeeblha
+- kind: intro_card
+  item: c.bfarjeek
+- kind: listen_select
+  prompt:
+    ar: عيد ميلاد جودي يوم السبت. شو أجيبلها؟
+    heTranslit: עִיד מִילַאד ג'וּדִי יוֹם אִסַּבְּת. שוּ אַג'ִיבְּלְהַא?
+    speaker: samira
+  options:
+  - יום ההולדת של ג'ודי ביום שבת. מה להביא לה?
+  - יום ההולדת של ג'ודי היום. מה הבאת לה?
+  - המסיבה של ג'ודי ביום שבת. מי בא?
+  - יום ההולדת של ג'ודי ביום שבת. קניתי לה מתנה.
+  answer: 0
+- kind: intro_card
+  item: c.ba3teek_yaah
+- kind: intro_card
+  item: c.3ajabha
+- kind: intro_card
+  item: c.ishtareetilha
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: مرحبا! عيد ميلاد جودي يوم السبت، وأنا ما بعرف شو أجيبلها.
+      heTranslit: מַרְחַבַּא! עִיד מִילַאד ג'וּדִי יוֹם אִסַּבְּת, וּאַנַא מַא בַּעְרֵף שוּ אַג'ִיבְּלְהַא.
+  - speaker: user
+    text:
+      ar: شو بدّها جودي؟ لعبة؟
+      heTranslit: שוּ בִּדְּהַא ג'וּדִי? לִעְבֶּה?
+    userTask: select
+    options:
+    - ar: شو بدّها جودي؟ لعبة؟
+      heTranslit: שוּ בִּדְּהַא ג'וּדִי? לִעְבֶּה?
+    - ar: وين جودي؟
+      heTranslit: וֵין ג'וּדִי?
+    - ar: أعطيني ياه!
+      heTranslit: אַעְטִינִי יַאה!
+    answer: 0
+    hintHe: '{שאל|שאלי}: מה ג''ודי רוצה? משחק?'
+  - speaker: samira
+    text:
+      ar: لعبة؟ لا، عندها كتير.
+      heTranslit: לִעְבֶּה? לַא, עִנְדְהַא כְּתִיר.
+  - speaker: user
+    text:
+      ar: شو رأيك بفستان؟
+      heTranslit: שוּ רַאְיִכּ בִּפֻסְתַאן?
+    userTask: speak
+    hintHe: '{הצע|הציעי}: מה דעתך על שמלה?'
+  - speaker: samira
+    text:
+      ar: فكرة حلوة! شفت فستان حلو كتير بالسوق.
+      heTranslit: פִכְּרַה חִלְוֶה! שֻפְת פֻסְתַאן חִלוּ כְּתִיר בִּסּוּא.
+  - speaker: user
+    text:
+      ar: وين؟ خلّيني أشوف!
+      heTranslit: וֵין? ח'ַלִּינִי אַשׁוּף!
+    userTask: tile_build
+    distractors:
+    - جيبلي
+    - قلتلّو
+    hintHe: איפה? תני לי לראות!
+  - speaker: samira
+    text:
+      ar: هاي الصورة. بعتّلك ياها هلّق على الواتساب. / هاي الصورة. بعتّلِك ياها هلّق على الواتساب.
+      heTranslit: הַאי אִצּוּרַה. בַּעַתְּלַכּ יַאהַא הַלַּא עַלַא אִלְוַאתְסַאפּ. / הַאי אִצּוּרַה. בַּעַתְּלִכּ יַאהַא הַלַּא עַלַא אִלְוַאתְסַאפּ.
+      byGender:
+        m:
+          ar: هاي الصورة. بعتّلك ياها هلّق على الواتساب.
+          heTranslit: הַאי אִצּוּרַה. בַּעַתְּלַכּ יַאהַא הַלַּא עַלַא אִלְוַאתְסַאפּ.
+        f:
+          ar: هاي الصورة. بعتّلِك ياها هلّق على الواتساب.
+          heTranslit: הַאי אִצּוּרַה. בַּעַתְּלִכּ יַאהַא הַלַּא עַלַא אִלְוַאתְסַאפּ.
+  - speaker: user
+    text:
+      ar: بجنّن! بحبّو كتير.
+      heTranslit: בִּג'ַנֵּן! בַּחִבּוֹ כְּתִיר.
+    userTask: say
+    hintHe: מהמם! אני {אוהב|אוהבת} אותו מאוד.
+  - speaker: samira
+    text:
+      ar: بس غالي شوي...
+      heTranslit: בַּס ע'ַאלִי שְוַיּ...
+  - speaker: user
+    text:
+      ar: ما في مشكلة، بعطيكِ النصّ.
+      heTranslit: מַא פִי מֻשְכְּלֶה, בַּעְטִיכִּ אִנֻּצּ.
+    userTask: speak
+    hintHe: '{אמור|אמרי}: אין בעיה, אני אתן לך חצי.'
+  - speaker: samira
+    text:
+      ar: يسلمو! بكرا بجيبو، وبفرجيك ياه. / يسلمو! بكرا بجيبو، وبفرجيكِ ياه.
+      heTranslit: יִסְלַמוּ! בֻּכְּרַא בַּג'ִיבּוֹ, וּבְּפַרְג'ִיכּ יַאה. / יִסְלַמוּ! בֻּכְּרַא בַּג'ִיבּוֹ, וּבְּפַרְג'ִיכִּ יַאה.
+      byGender:
+        m:
+          ar: يسلمو! بكرا بجيبو، وبفرجيك ياه.
+          heTranslit: יִסְלַמוּ! בֻּכְּרַא בַּג'ִיבּוֹ, וּבְּפַרְג'ִיכּ יַאה.
+        f:
+          ar: يسلمو! بكرا بجيبو، وبفرجيكِ ياه.
+          heTranslit: יִסְלַמוּ! בֻּכְּרַא בַּג'ִיבּוֹ, וּבְּפַרְג'ִיכִּ יַאה.
+- kind: translate_select
+  promptHe: קניתי לה משחק
+  options:
+  - ar: اشتريتلها لعبة.
+    heTranslit: אִשְתַרֵיתִלְהַא לִעְבֶּה.
+  - ar: اشتريت لعبة.
+    heTranslit: אִשְתַרֵית לִעְבֶּה.
+  - ar: جيبلي لعبة.
+    heTranslit: ג'ִיבְּלִי לִעְבֶּה.
+  - ar: بعطيك ياه.
+    heTranslit: בַּעְטִיכּ יַאה.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: מה להביא לה?
+  target:
+    ar: شو أجيبلها؟
+    heTranslit: שוּ אַג'ִיבְּלְהַא?
+- kind: tile_build
+  promptHe: קניתי לה שמלה, והיא אהבה אותה מאוד
+  answer:
+    ar: اشتريتلها فستان، وعجبها كتير.
+    heTranslit: אִשְתַרֵיתִלְהַא פֻסְתַאן, וּעַג'ַבְּהַא כְּתִיר.
+  distractors:
+  - جبتلّك
+  - بعطيك
+- kind: say_he_to_ar
+  promptHe: קניתי מתנה ליום ההולדת
+  target:
+    ar: اشتريت هديّة لعيد الميلاد.
+    heTranslit: אִשְתַרֵית הַדִיֶּה לְעִיד אִלְמִילַאד.
+- kind: speak_respond
+  questionAudio:
+    ar: عجبها الفستان؟
+    heTranslit: עַג'ַבְּהַא אִלְפֻסְתַאן?
+    speaker: samira
+  expected:
+  - ar: آه، عجبها كتير!
+    heTranslit: אַהּ, עַג'ַבְּהַא כְּתִיר!
+  - ar: عجبها كتير.
+    heTranslit: עַג'ַבְּהַא כְּתִיר.
+  promptHe: 'סמירה שואלת אם השמלה מצאה חן בעיני ג''ודי. {ענה|עני}: כן, היא אהבה אותה מאוד!'
