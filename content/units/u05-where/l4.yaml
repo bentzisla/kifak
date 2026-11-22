@@ -99,12 +99,15 @@ exercises:
     ar: أنا من حيفا
     heTranslit: אַנַא מִן חֵיפַא
 - kind: listen_select
-  prompt: c.mish_baeed
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt c.mish_baeed
+  prompt:
+    ar: وين البنك؟ مش بعيد
+    heTranslit: וֵין אִלְבַּנְכּ? מִש בַּעִיד
   options:
-  - 'לא רחוק'
-  - 'רחוק'
-  - 'כאן'
-  - 'לא קרוב'
+  - איפה הבנק? הוא לא רחוק
+  - ישר, ואחר כך ימינה
+  - הבית קרוב לשוק
+  - הבית שם, משמאל
   answer: 0
 - kind: listen_select
   prompt: c.areeb_min
