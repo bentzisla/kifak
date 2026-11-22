@@ -45,3 +45,7 @@ export const endPadding: 'paddingLeft' | 'paddingEnd' = endEdge === 'left' ? 'pa
 export const endMargin: 'marginLeft' | 'marginEnd' = endEdge === 'left' ? 'marginLeft' : 'marginEnd';
 /** The opposite of `endEdge`: the right side in Hebrew, where a row starts. */
 export const startEdge: 'right' | 'start' = endEdge === 'left' ? 'right' : 'start';
+/** The margin on the start (right) side, as `endMargin`. */
+export const startMargin: 'marginRight' | 'marginStart' = endEdge === 'left' ? 'marginRight' : 'marginStart';
+/** The padding on the start (right) side, as `endPadding`. */
+export const startPadding: 'paddingRight' | 'paddingStart' = endEdge === 'left' ? 'paddingRight' : 'paddingStart';

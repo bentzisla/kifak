@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText, FocusPressable, Icon, elevation, fonts, mk, mockBg2, radius, space, surfaceShadow, useTheme } from '@/ui';
 
-import { alignStart, bottomCorner, rowFromRight, textAlignStart } from '../../components/layout';
+import { alignStart, bottomCorner, rowFromRight, startMargin, textAlignStart } from '../../components/layout';
 import { AudioButton } from '../../components/AudioButton';
 import { Avatar } from '../dialogue/parts';
 import { StoryText } from './StoryText';
@@ -70,7 +70,7 @@ export function StoryChatHeader({ titleHe, sceneHe, cast }: { titleHe: string; s
       <View style={{ flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, paddingBottom: space.s3, borderBottomWidth: 1, borderBottomColor: c.border }}>
         <View style={{ flexDirection: rowFromRight }}>
           {cast.map((ch, i) => (
-            <View key={ch.id} style={i > 0 ? { marginStart: -8 } : undefined}>
+            <View key={ch.id} style={i > 0 ? { [startMargin]: -8 } : undefined}>
               <Avatar id={ch.id} label={ch.nameHe} size={34} tint={ch.tint} />
             </View>
           ))}

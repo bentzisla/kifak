@@ -4,7 +4,7 @@ import { AppState, Pressable, RefreshControl, Text, View } from 'react-native';
 
 import { useAppStore } from '@/data';
 import { AppText, Button, Card, Screen, fonts, mk, useTheme } from '@/ui';
-import { rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
+import { rowFromRight, startMargin, textAlignStart } from '@/features/lesson/components/layout';
 
 import { PersonAvatar } from '../account/PersonAvatar';
 
@@ -203,7 +203,7 @@ function SignedInFriends({ userId }: { userId: string }) {
             >
               <View style={{ flexDirection: rowFromRight }}>
                 {requests.slice(0, 3).map((r, i) => (
-                  <View key={r.id} style={{ marginStart: i === 0 ? 0 : -mk(8), borderRadius: mk(16), borderWidth: 2, borderColor: c.bg }}>
+                  <View key={r.id} style={{ [startMargin]: i === 0 ? 0 : -mk(8), borderRadius: mk(16), borderWidth: 2, borderColor: c.bg }}>
                     <PersonAvatar name={personInitialSource(r)} userId={r.id} size="xs" />
                   </View>
                 ))}

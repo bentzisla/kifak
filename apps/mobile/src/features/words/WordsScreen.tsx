@@ -147,7 +147,9 @@ export function WordsScreen() {
   // and the two display toggles. Each chip says what it does (Ben's report 2026-10-21); the order chips hide under
   // "קשות לך", which is not grouped. The toggles are switches to screen readers.
   const controls = (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: theme.space.s3 }} contentContainerStyle={{ gap: theme.space.s2, paddingVertical: 2 }} testID="words-filters">
+    // Wrapped, never scrolled sideways: in a row that scrolled, the chips past the edge were hidden and the learner had to
+    // find them by dragging (Ben's report on 1.10.49, 2026-11-20, with a large system font).
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: theme.space.s2, paddingVertical: 2, marginBottom: theme.space.s3 }} testID="words-filters">
       <Chip label="הכול" on={view === 'all'} onPress={() => setView('all')} testID="words-view-all" />
       <Chip label="כדאי לחזק" on={view === 'hard'} onPress={() => setView('hard')} testID="words-view-hard" />
       {view === 'all' ? (
@@ -160,7 +162,7 @@ export function WordsScreen() {
       <ChipGap />
       <Chip label="תרגול עצמי" toggle on={selfTest} onPress={() => onSelfTest(!selfTest)} testID="words-selftest" />
       <Chip label="ערבית למעלה" toggle on={arabicFirst} onPress={() => setArabicFirst(!arabicFirst)} testID="words-direction" />
-    </ScrollView>
+    </View>
   );
   const selfTestNote = selfTest ? (
     <AppText variant="heSmall" color="textSecondary" style={{ marginBottom: theme.space.s2 }}>
