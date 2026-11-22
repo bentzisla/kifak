@@ -29,8 +29,12 @@ import { addResult, candidates, emptyHeard, heardAnything, saidItAll, type Heard
  */
 export type SpeechState = 'idle' | 'starting' | 'listening' | 'processing' | 'result' | 'error';
 
-/** After the app stops the recognizer: wait this long for its last result, then score what was heard so far. */
-const RESULT_TIMEOUT_MS = 3000;
+/**
+ * After the app stops the recognizer: wait this long for its last result, then score what was heard so far (the interim
+ * text counts). 1.5 s, not 3: an online recognizer's final result rarely changes the interim one, and the wait was felt as
+ * slowness (Ben, 2026-11-22). A run whose text already passes does not wait at all (`stop`).
+ */
+const RESULT_TIMEOUT_MS = 1500;
 /** The recognizer reports the open microphone ('start') well within this; without it the listen window opens anyway. */
 const START_TIMEOUT_MS = 2500;
 /** Runs in a row that heard nothing before the exercise falls back to record & compare. */
@@ -227,6 +231,10 @@ export function useSpeechCheck(): SpeechCheck {
     [abort, clearTimers, closeMic, set],
   );
 
+  /** Scores one whole-run transcript the way the run's result is scored (refs only, so it is stable). */
+  const scoreText = (t: string): SpeechResult =>
+    scorerRef.current?.(t) ?? scoreSpeech(t, scoreRef.current, { rivals: rivalsRef.current });
+
   /** The run is over: score the best whole-run transcript, or report that nothing was heard. */
   const finish = useCallback(() => {
     clearTimers();
@@ -247,7 +255,7 @@ export function useSpeechCheck(): SpeechCheck {
     }
     nothingRuns.current = 0;
     // Best of the alternatives (the recognizer's first guess is not always the closest to the sentence).
-    const score = (t: string) => scorerRef.current?.(t) ?? scoreSpeech(t, scoreRef.current, { rivals: rivalsRef.current });
+    const score = scoreText;
     const rank = (r: SpeechResult) => (r.verdict === 'correct' ? 2 : 0) + r.score;
     let best = { text: texts[0]!, scored: score(texts[0]!) };
     for (const t of texts.slice(1)) {
@@ -272,6 +280,13 @@ export function useSpeechCheck(): SpeechCheck {
     if (s !== 'listening') return;
     clearInterval(timers.current.tick);
     set('processing');
+    // What was heard already passes: score it now instead of waiting for the recognizer's last result. Not while the run
+    // keeps its audio (the file is written only when the recognizer ends on its own).
+    if (!keeping.current && candidates(heard.current).some((t) => scoreText(t).verdict === 'correct')) {
+      abort();
+      finish();
+      return;
+    }
     try {
       engine?.module.stop();
     } catch {

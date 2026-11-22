@@ -12,6 +12,11 @@ export type WhatsNewEntry = { version: string; date: string; items: string[] };
  */
 export const whatsNew: WhatsNewEntry[] = [
   {
+    version: '1.10.57',
+    date: '2026-11-22',
+    items: ['בתרגילי הדיבור האפליקציה מבינה אותך טוב יותר, גם במבטא עברי'],
+  },
+  {
     version: '1.10.51',
     date: '2026-11-21',
     items: ['ליד בחירת היעד היומי מוסבר כמה זמן ייקח להגיע לסוף הרמה הבאה, עם המלצה על 15 דקות ביום'],

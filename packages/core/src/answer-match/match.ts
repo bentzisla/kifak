@@ -340,8 +340,6 @@ const PHONETIC_CLASSES: Record<string, string> = {
   'ء': 'ك', // ء -> ك
   'ث': 'ت', // ث -> ت
   'س': 'ت', // س -> ت
-  'ص': 'ت', // ص -> ت (an emphatic heard as its plain letter: عسل for أصل, report u02.l7)
-  'ط': 'ت', // ط -> ت
   'ذ': 'د', // ذ -> د
   'ز': 'د', // ز -> د
   'ظ': 'د', // ظ -> د
@@ -368,7 +366,18 @@ export function glottalFold(s: string): string {
     .join('');
 }
 
-const SPEECH_FOLDS = [phoneticFold, glottalFold] as const;
+/**
+ * Sounds a Hebrew speaker merges, so the recognizer writes the plain letter for them: ع as א (ا), ط as ת, ص as ס (then
+ * ت like س), غ as the Hebrew ר, خ as the Hebrew ח (then ه like ح); and the pronoun ending -o, which transcripts spell
+ * either ـه or ـو (اسمه / اسمو, حقه / حقو). Applied on top of `glottalFold`, as a third fold: a looser fold only adds
+ * passes, and negation words and person or gender affixes are not touched.
+ */
+export function accentFold(s: string): string {
+  const accent = s.replace(/ع/g, 'ا').replace(/ط/g, 'ت').replace(/ص/g, 'س').replace(/غ/g, 'ر').replace(/خ/g, 'ح');
+  return glottalFold(accent).replace(/(\S{2,})ه(?=\s|$)/g, '$1و');
+}
+
+const SPEECH_FOLDS = [phoneticFold, glottalFold, accentFold] as const;
 
 function tokensOf(folded: string): string[] {
   return folded === '' ? [] : folded.split(' ');
@@ -384,33 +393,66 @@ interface Alignment {
   missed: number[];
 }
 
-/** Order-preserving alignment (fuzzy LCS) of expected tokens against heard tokens. */
+/** Longest run of tokens on one side that may be heard as one token on the other (شو اسمك as شواسمك). */
+const MAX_JOIN = 3;
+
+/**
+ * Tokens written together match a token of the other side with at most one edit, a doubled letter counting once
+ * (انشالله for إن شاء الله): never the longer allowance of the joined length, which would let a short word go missing
+ * (بوجعني for ما بوجعني).
+ */
+function joinMatch(a: string, b: string): boolean {
+  const squeeze = (w: string) => w.replace(/(.)\1+/gu, '$1');
+  const sb = squeeze(b);
+  return levenshtein(squeeze(a), sb) <= Math.min(1, Math.floor(Array.from(sb).length / 4));
+}
+
+/**
+ * Order-preserving alignment (fuzzy LCS) of expected tokens against heard tokens. Recognizers often put the word
+ * boundaries elsewhere (مابعرف for ما بعرف, الحمدلله for الحمد لله, انشالله for إن شاء الله, or one word split in two), so
+ * a heard token may also match 2–3 expected tokens written together, and 2–3 heard tokens written together may match one
+ * expected token. Every expected token matched that way counts as heard.
+ */
 function align(expected: string[], heard: string[]): Alignment {
-  const t = Array.from({ length: expected.length + 1 }, () =>
-    new Array<number>(heard.length + 1).fill(0),
-  );
-  for (let i = expected.length - 1; i >= 0; i--) {
-    for (let j = heard.length - 1; j >= 0; j--) {
-      t[i]![j] = tokensMatch(heard[j]!, expected[i]!)
-        ? t[i + 1]![j + 1]! + 1
-        : Math.max(t[i + 1]![j]!, t[i]![j + 1]!);
+  const n = expected.length;
+  const m = heard.length;
+  const joined = (toks: string[], from: number, k: number) => (from + k <= toks.length ? toks.slice(from, from + k).join('') : undefined);
+  /** Moves from (i, j): [expected used, heard used], matching moves first (the backtrack prefers them). */
+  const moves = (i: number, j: number): [number, number][] => {
+    const out: [number, number][] = [];
+    if (i < n && j < m && tokensMatch(heard[j]!, expected[i]!)) out.push([1, 1]);
+    for (let k = 2; k <= MAX_JOIN; k++) {
+      const e = joined(expected, i, k);
+      if (e !== undefined && j < m && joinMatch(heard[j]!, e)) out.push([k, 1]);
+      const h = joined(heard, j, k);
+      if (h !== undefined && i < n && joinMatch(h, expected[i]!)) out.push([1, k]);
+    }
+    return out;
+  };
+  const t = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m; j >= 0; j--) {
+      let best = Math.max(t[i + 1]![j]!, j < m ? t[i]![j + 1]! : 0);
+      for (const [di, dj] of moves(i, j)) best = Math.max(best, di + t[i + di]![j + dj]!);
+      t[i]![j] = best;
     }
   }
   const missed: number[] = [];
   let i = 0;
   let j = 0;
-  while (i < expected.length) {
-    if (j < heard.length && tokensMatch(heard[j]!, expected[i]!) && t[i]![j] === t[i + 1]![j + 1]! + 1) {
-      i++;
-      j++;
-    } else if (j < heard.length && t[i]![j] === t[i]![j + 1]) {
+  while (i < n) {
+    const move = moves(i, j).find(([di, dj]) => t[i]![j] === di + t[i + di]![j + dj]!);
+    if (move) {
+      i += move[0];
+      j += move[1];
+    } else if (j < m && t[i]![j] === t[i]![j + 1]) {
       j++;
     } else {
       missed.push(i);
       i++;
     }
   }
-  return { matched: expected.length - missed.length, missed };
+  return { matched: n - missed.length, missed };
 }
 
 export interface SpeechResult {
@@ -437,32 +479,7 @@ interface Fit {
   missed: number[];
 }
 
-/** The attached pronouns of ل (لي لك له لها لنا لكم لكو لهم لهن), normalized. لكن ("but") is not one of them. */
-const LAM_PRONOUNS = new Set(['لي', 'لك', 'له', 'لها', 'لنا', 'لكم', 'لكو', 'لهم', 'لهن']);
-
-/**
- * The transcript with every ل + pronoun word joined to the word before it: speech recognition writes اشرحلي as
- * اشرح لي and قلّي as قل لي (report u33.l2, 2026-11-21). Undefined when there is nothing to join.
- */
-export function joinLamPronouns(transcript: string): string | undefined {
-  const words = normalizeArabic(transcript).split(' ').filter(Boolean);
-  const out: string[] = [];
-  for (const w of words) {
-    if (out.length > 0 && LAM_PRONOUNS.has(w)) out[out.length - 1] += w;
-    else out.push(w);
-  }
-  return out.length === words.length ? undefined : out.join(' ');
-}
-
 function fitOf(transcript: string, text: string): Fit | undefined {
-  const joined = joinLamPronouns(transcript);
-  const plain = fitOfHeard(transcript, text);
-  if (joined === undefined || !plain) return plain;
-  const other = fitOfHeard(joined, text);
-  return other && better(other, plain) ? other : plain;
-}
-
-function fitOfHeard(transcript: string, text: string): Fit | undefined {
   let best: Fit | undefined;
   for (const fold of SPEECH_FOLDS) {
     const exp = tokensOf(fold(text));
