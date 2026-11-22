@@ -62,8 +62,9 @@ describe('content source', () => {
     expect(characterVoicesOf(`${firstId}.l1`)).toBe(true);
     expect(characterVoicesOf(`checkpoint.${firstId}`)).toBe(true);
     expect(characterVoicesOf(`unittest.${firstId}`)).toBe(true);
-    const flagged = course.units.filter((u) => u.characterVoices).map((u) => u.id);
-    expect(flagged.every((id) => id === firstId || id === 'u00' || Number(id.slice(1)) >= 27)).toBe(true);
+    // Every unit from u27 on has the flag; an earlier one may too (ADR 0015 §1c: u18 since 1.10.59).
+    const unflagged = course.units.filter((u) => !u.characterVoices && /^u\d+$/.test(u.id) && Number(u.id.slice(1)) >= 27).map((u) => u.id);
+    expect(unflagged).toEqual([]);
   });
 
   it('serves a downloaded unit through getUnit, getLesson, course and buildPath, and tells the listeners', () => {
