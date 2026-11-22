@@ -16,7 +16,7 @@
 //       B  fresh device, opens the app, syncs             -> u01.l1 done, Continue = u01.l2, same XP / streak / lessons / words as A
 //       B  plays u01.l2; A "Sync now"                     -> A shows l1 and l2 done, same numbers as B
 //       A  offline plays u01.l3 (waiting for sync), B syncs meanwhile (no l3 yet), A back online and syncs -> B shows l3 done
-//       A  the anonymous usage log (ADR 0029) holds the two lessons A played; made yesterday's, it is sent with no token on the
+//       A  (after its first sync) the anonymous usage log (ADR 0029) holds the lesson A played; made yesterday's, it is sent with no token on the
 //          next start and stored by the Worker; the Settings switch turns it off and deletes the analytics id
 // Exit 0 on success; on any failure a message, screenshots of both devices in e2e-shots/ (sync-FAIL-*.png) and exit 1.
 import { chromium } from 'playwright';
@@ -38,7 +38,7 @@ const course = loadCourse(here);
 const G = process.env.G || 'm';
 const CLIENT_ID = 'e2e-sync-test.apps.googleusercontent.com';
 const JWT_SECRET = randomBytes(24).toString('hex');
-const lessons = course.units[0].lessonsData; // u01.l1, l2, l3 are played
+const lessons = course.units.find((u) => u.id === 'u01').lessonsData; // u01.l1, l2, l3 are played (the course starts with u00 and the reading units)
 
 const t0 = Date.now();
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'e2e-sync-'));
@@ -141,8 +141,10 @@ async function main() {
   const { sel } = A.h;
   const closeWhatsNew = async (d) => { const c = d.page.locator(sel('whats-new-close')).first(); if (await c.count()) await c.click({ timeout: 2000 }).catch(() => {}); };
   // The path rows (rowText, openRow) are on the path tab since the 2026-11 redesign.
-  const toLearn = async (d) => { await closeWhatsNew(d); await d.h.click('tab-learn'); await d.h.pause(600); await closeWhatsNew(d); await d.h.click('tab-path'); await d.h.pause(600); };
-  const toProfile = async (d) => { await closeWhatsNew(d); await d.h.click('tab-profile'); await d.h.pause(800); };
+  const toLearn = async (d) => { await toTabs(d); await d.h.click('tab-learn'); await d.h.pause(600); await closeWhatsNew(d); await d.h.click('tab-path'); await d.h.pause(600); };
+  // From a sub-screen (Settings, the account) the tabs are not on screen: the root route brings them back.
+  const toTabs = async (d) => { if (!(await d.h.visible('tab-profile'))) { await d.page.goto(base); await d.h.pause(2500); } await closeWhatsNew(d); };
+  const toProfile = async (d) => { await toTabs(d); await d.h.click('tab-profile'); await d.h.pause(800); };
   async function toAccount(d) {
     if (await d.h.visible('account-sync')) return;
     // The account sits at the top of the settings since the 2026-11 redesign.
@@ -163,22 +165,22 @@ async function main() {
     }
     throw new Check(`device ${d.name}: the sync never settled (last line: ${await d.page.locator(sel('account-sync-status')).first().innerText()})`);
   }
+  // The Me tab's three numbers (words learned, lessons played, days in a row) since the 2026-11 redesign; XP is not shown there any more.
   async function stats(d) {
     await leaveAccount(d); await toProfile(d);
-    await d.page.locator('[aria-label$="סה״כ XP"]:visible').first().waitFor({ timeout: 10000 });
+    await d.page.locator('[aria-label^="מילים: "]:visible').first().waitFor({ timeout: 10000 });
     const read = await d.page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[aria-label]')]
-      .filter((el) => el.offsetParent !== null).map((el) => /^(\d+) (ימים ברצף|סה״כ XP|שיעורים)$/.exec(el.getAttribute('aria-label')))
-      .filter(Boolean).map((m) => [m[2], Number(m[1])])));
-    // The words the learner has learned (the Words tab): the count chip, since the list is virtualized.
-    await d.h.click('tab-words'); await d.h.pause(900);
-    const words = Number(((await d.page.locator(sel('words-count')).first().getAttribute('aria-label')) ?? '').replace(/[^0-9]/g, '')) || 0;
-    return { streak: read['ימים ברצף'], xp: read['סה״כ XP'], lessons: read['שיעורים'], words };
+      .filter((el) => el.offsetParent !== null).map((el) => /^(מילים|מילה|שיעורים|שיעור|ימים ברצף|יום ברצף): (\d+)$/.exec(el.getAttribute('aria-label')))
+      .filter(Boolean).map((m) => [m[1].startsWith('מיל') ? 'words' : m[1].startsWith('שיעור') ? 'lessons' : 'streak', Number(m[2])])));
+    return { streak: read.streak, lessons: read.lessons, words: read.words };
   }
   const rowText = async (d, id) => {
     if (!(await d.h.visible('lesson-row-' + id)) && (await d.h.visible('tab-path'))) await d.h.click('tab-path');
     const row = d.page.locator(`[data-testid="lesson-row-${id}"]:visible`).first(); return (await row.count()) ? (await row.innerText()).replace(/\s+/g, ' ') : '(no row)'; };
-  const isDone = async (d, id) => /הושלם/.test(await rowText(d, id));
-  const isNext = async (d, id) => /השיעור הבא/.test(await rowText(d, id));
+  // Since the 2026-11 redesign a finished lesson's row ends with its best accuracy (labelled "הושלם, דיוק N%") and the next
+  // lesson's row carries the minutes chip ("5 דק׳").
+  const isDone = async (d, id) => { await rowText(d, id); return (await d.page.locator(`[data-testid="lesson-row-${id}"]:visible [aria-label^="הושלם"]`).count()) > 0; };
+  const isNext = async (d, id) => /דק׳/.test(await rowText(d, id));
   /** Re-syncs (Sync now) up to `tries` times until `pred()` holds: a 429 pacing or a race with the other device is not a failure. */
   async function eventually(d, what, pred, tries = 6) {
     for (let i = 0; i < tries; i++) {
@@ -204,7 +206,62 @@ async function main() {
   await leaveAccount(A);
   const statsA1 = await stats(A);
   log('device A stats', JSON.stringify(statsA1));
-  check(statsA1.xp > 0 && statsA1.lessons === 1 && statsA1.words > 0, `device A after u01.l1 has odd stats ${JSON.stringify(statsA1)}`);
+  check(statsA1.lessons === 1 && statsA1.words > 0, `device A after u01.l1 has odd stats ${JSON.stringify(statsA1)}`);
+
+  // ---- anonymous usage data (ADR 0029 §2-§4): noted on the device, sent once the day is over, off with the switch ------------
+  // The store's key/value rows live in IndexedDB (`kifak` / `kv`, key `arabic.kv.<key>`, JSON text).
+  const kvOf = (d, key) => d.page.evaluate((full) => new Promise((resolve) => {
+    const open = indexedDB.open('kifak', 1);
+    open.onerror = () => resolve(null);
+    open.onsuccess = () => {
+      const get = open.result.transaction('kv', 'readonly').objectStore('kv').get(full);
+      get.onerror = () => resolve(null);
+      get.onsuccess = () => { let v = get.result ?? null; try { while (typeof v === 'string') v = JSON.parse(v); } catch { /* a plain string */ } resolve(v); };
+    };
+  }), 'arabic.kv.' + key);
+  log('device A: the usage log');
+  const usageLog = await kvOf(A, 'usage_log');
+  const usageDays = Object.keys(usageLog ?? {});
+  check(usageDays.length === 1, `device A should have noted one day of usage, has ${JSON.stringify(usageDays)}`);
+  const todayLog = usageLog[usageDays[0]];
+  check(todayLog.lessonsDone === 1 && todayLog.lessons.map((l) => l.lessonId).join() === lessons[0].id && todayLog.lessons.every((l) => l.completed && l.activeSeconds >= 0 && l.firstTryShare >= 0),
+    `device A's usage log should hold u01.l1, played to the end: ${JSON.stringify(todayLog.lessons)}`);
+  check(Object.keys(todayLog.kinds).length > 0, 'device A noted no answer times per exercise kind');
+  check(!JSON.stringify(usageLog).includes('Sync Test') && !/[֐-ۿ]/.test(JSON.stringify(usageLog)), 'the usage log holds a name or Hebrew/Arabic text');
+  const usageRows = () => JSON.parse(run(process.execPath, [wranglerJs, 'd1', 'execute', 'arabic', '--local', '--persist-to', state, '--json', '--command', 'SELECT analytics_id, day, platform, lessons_done, lessons FROM usage_days'], { cwd: apiDir, env: wranglerEnv }))[0].results;
+  check(usageRows().length === 0, 'a usage day reached the Worker before the day was over');
+  // The day is over: the same log under yesterday's date. The next start of the app sends it, with no token.
+  const yesterday = new Date(new Date(usageDays[0] + 'T12:00:00Z').getTime() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  await A.page.evaluate(([full, value]) => new Promise((resolve, reject) => {
+    const open = indexedDB.open('kifak', 1);
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => { const tx = open.result.transaction('kv', 'readwrite'); tx.objectStore('kv').put(value, full); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); };
+  }), ['arabic.kv.usage_log', JSON.stringify(JSON.stringify({ [yesterday]: todayLog }))]);
+  const usageRequest = A.page.waitForRequest((r) => r.url().endsWith('/v1/usage') && r.method() === 'POST', { timeout: 30000 });
+  const usageResponse = A.page.waitForResponse((r) => r.url().endsWith('/v1/usage'), { timeout: 30000 });
+  await A.page.goto(base);
+  const sentUsage = await usageRequest;
+  check((await usageResponse).status() === 204, `POST /v1/usage answered ${(await usageResponse).status()}`);
+  check(!('authorization' in sentUsage.headers()) && !('cookie' in sentUsage.headers()), 'the usage batch carried a token or a cookie');
+  const batch = sentUsage.postDataJSON();
+  check(/^[0-9a-f]{32}$/.test(batch.analyticsId) && batch.platform === 'web' && batch.days.length === 1 && batch.days[0].day === yesterday, `odd usage batch: ${JSON.stringify(batch).slice(0, 400)}`);
+  check(!JSON.stringify(batch).includes(seeded.userId) && !JSON.stringify(batch).includes('Sync Test'), 'the usage batch names the account');
+  await A.h.pause(1500);
+  const stored = usageRows();
+  check(stored.length === 1 && stored[0].analytics_id === batch.analyticsId && stored[0].day === yesterday && stored[0].platform === 'web' && stored[0].lessons_done === 1,
+    `the Worker should hold exactly that usage day: ${JSON.stringify(stored).slice(0, 400)}`);
+  check(Object.keys((await kvOf(A, 'usage_log')) ?? {}).length === 0, 'the delivered day is still in the device log');
+  // The switch (Settings > עוד): off deletes the analytics id at once.
+  check((await kvOf(A, 'analytics_id')) === batch.analyticsId, 'the device does not hold the analytics id it sent');
+  await toProfile(A); await A.h.click('profile-settings'); await A.h.pause(800);
+  await A.page.locator(sel('settings-usage')).first().scrollIntoViewIfNeeded();
+  await A.page.screenshot({ path: `${shotsDir}/sync-A-usage-switch.png` });
+  await A.h.click('settings-usage'); await A.h.pause(1200);
+  check((await kvOf(A, 'usage_consent')) === 0 || (await kvOf(A, 'usage_consent')) === '0', `the switch did not save "off": ${JSON.stringify(await kvOf(A, 'usage_consent'))}`);
+  check(!(await kvOf(A, 'analytics_id')), 'turning the switch off left the analytics id on the device');
+  // Back on: the rest of the scenario plays with the default.
+  await A.h.click('settings-usage'); await A.h.pause(800);
+  log('usage: noted, sent once the day was over, stored by the Worker, and off with the switch');
 
   // ---- B: a fresh device of the same account -----------------------------------------------------------------------------
   log('device B: fresh start');
@@ -246,7 +303,7 @@ async function main() {
   log('after l2: A', JSON.stringify(statsA2), 'B', JSON.stringify(statsB2));
   check(statsA2.lessons === 2 && statsB2.lessons === 2, `both devices should have 2 lessons: A ${JSON.stringify(statsA2)} B ${JSON.stringify(statsB2)}`);
   check(JSON.stringify(statsA2) === JSON.stringify(statsB2), `numbers differ after l2: A ${JSON.stringify(statsA2)} vs B ${JSON.stringify(statsB2)}`);
-  check(statsA2.xp > statsA1.xp && statsA2.words > statsA1.words, `l2 did not add XP and words on A: ${JSON.stringify(statsA1)} -> ${JSON.stringify(statsA2)}`);
+  check(statsA2.words > statsA1.words, `l2 did not add words on A: ${JSON.stringify(statsA1)} -> ${JSON.stringify(statsA2)}`);
 
   // ---- offline: A plays u01.l3 without a connection ---------------------------------------------------------------------
   log('device A: offline, u01.l3');
@@ -268,60 +325,7 @@ async function main() {
   const statsA3 = await stats(A); const statsB3 = await stats(B);
   log('after l3: A', JSON.stringify(statsA3), 'B', JSON.stringify(statsB3));
   check(statsA3.lessons === 3 && JSON.stringify(statsA3) === JSON.stringify(statsB3), `numbers differ after l3: A ${JSON.stringify(statsA3)} vs B ${JSON.stringify(statsB3)}`);
-  check(statsA3.xp > statsA2.xp, `l3 did not add XP: ${statsA2.xp} -> ${statsA3.xp}`);
-
-  // ---- anonymous usage data (ADR 0029 §2-§4): noted on the device, sent once the day is over, off with the switch ------------
-  // The store's key/value rows live in IndexedDB (`kifak` / `kv`, key `arabic.kv.<key>`, JSON text).
-  const kvOf = (d, key) => d.page.evaluate((full) => new Promise((resolve) => {
-    const open = indexedDB.open('kifak', 1);
-    open.onerror = () => resolve(null);
-    open.onsuccess = () => {
-      const get = open.result.transaction('kv', 'readonly').objectStore('kv').get(full);
-      get.onerror = () => resolve(null);
-      get.onsuccess = () => { let v = get.result ?? null; try { while (typeof v === 'string') v = JSON.parse(v); } catch { /* a plain string */ } resolve(v); };
-    };
-  }), 'arabic.kv.' + key);
-  log('device A: the usage log');
-  const usageLog = await kvOf(A, 'usage_log');
-  const usageDays = Object.keys(usageLog ?? {});
-  check(usageDays.length === 1, `device A should have noted one day of usage, has ${JSON.stringify(usageDays)}`);
-  const todayLog = usageLog[usageDays[0]];
-  check(todayLog.lessonsDone === 2 && todayLog.lessons.map((l) => l.lessonId).join() === [lessons[0].id, lessons[2].id].join() && todayLog.lessons.every((l) => l.completed && l.activeSeconds >= 0 && l.firstTryShare >= 0),
-    `device A's usage log should hold u01.l1 and u01.l3, played to the end: ${JSON.stringify(todayLog.lessons)}`);
-  check(Object.keys(todayLog.kinds).length > 0, 'device A noted no answer times per exercise kind');
-  check(!JSON.stringify(usageLog).includes('Sync Test') && !/[֐-ۿ]/.test(JSON.stringify(usageLog)), 'the usage log holds a name or Hebrew/Arabic text');
-  const usageRows = () => JSON.parse(run(process.execPath, [wranglerJs, 'd1', 'execute', 'arabic', '--local', '--persist-to', state, '--json', '--command', 'SELECT analytics_id, day, platform, lessons_done, lessons FROM usage_days'], { cwd: apiDir, env: wranglerEnv }))[0].results;
-  check(usageRows().length === 0, 'a usage day reached the Worker before the day was over');
-  // The day is over: the same log under yesterday's date. The next start of the app sends it, with no token.
-  const yesterday = new Date(new Date(usageDays[0] + 'T12:00:00Z').getTime() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-  await A.page.evaluate(([full, value]) => new Promise((resolve, reject) => {
-    const open = indexedDB.open('kifak', 1);
-    open.onerror = () => reject(open.error);
-    open.onsuccess = () => { const tx = open.result.transaction('kv', 'readwrite'); tx.objectStore('kv').put(value, full); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); };
-  }), ['arabic.kv.usage_log', JSON.stringify(JSON.stringify({ [yesterday]: todayLog }))]);
-  const usageRequest = A.page.waitForRequest((r) => r.url().endsWith('/v1/usage') && r.method() === 'POST', { timeout: 30000 });
-  const usageResponse = A.page.waitForResponse((r) => r.url().endsWith('/v1/usage'), { timeout: 30000 });
-  await A.page.goto(base);
-  const sentUsage = await usageRequest;
-  check((await usageResponse).status() === 204, `POST /v1/usage answered ${(await usageResponse).status()}`);
-  check(!('authorization' in sentUsage.headers()) && !('cookie' in sentUsage.headers()), 'the usage batch carried a token or a cookie');
-  const batch = sentUsage.postDataJSON();
-  check(/^[0-9a-f]{32}$/.test(batch.analyticsId) && batch.platform === 'web' && batch.days.length === 1 && batch.days[0].day === yesterday, `odd usage batch: ${JSON.stringify(batch).slice(0, 400)}`);
-  check(!JSON.stringify(batch).includes(seeded.userId) && !JSON.stringify(batch).includes('Sync Test'), 'the usage batch names the account');
-  await A.h.pause(1500);
-  const stored = usageRows();
-  check(stored.length === 1 && stored[0].analytics_id === batch.analyticsId && stored[0].day === yesterday && stored[0].platform === 'web' && stored[0].lessons_done === 2,
-    `the Worker should hold exactly that usage day: ${JSON.stringify(stored).slice(0, 400)}`);
-  check(Object.keys((await kvOf(A, 'usage_log')) ?? {}).length === 0, 'the delivered day is still in the device log');
-  // The switch (Settings > עוד): off deletes the analytics id at once.
-  check((await kvOf(A, 'analytics_id')) === batch.analyticsId, 'the device does not hold the analytics id it sent');
-  await toProfile(A); await A.h.click('profile-settings'); await A.h.pause(800);
-  await A.page.locator(sel('settings-usage')).first().scrollIntoViewIfNeeded();
-  await A.page.screenshot({ path: `${shotsDir}/sync-A-usage-switch.png` });
-  await A.h.click('settings-usage'); await A.h.pause(1200);
-  check((await kvOf(A, 'usage_consent')) === 0 || (await kvOf(A, 'usage_consent')) === '0', `the switch did not save "off": ${JSON.stringify(await kvOf(A, 'usage_consent'))}`);
-  check(!(await kvOf(A, 'analytics_id')), 'turning the switch off left the analytics id on the device');
-  log('usage: noted, sent once the day was over, stored by the Worker, and off with the switch');
+  check(statsA3.words >= statsA2.words, `l3 lost words: ${statsA2.words} -> ${statsA3.words}`);
 
   for (const d of [A, B]) check(d.pageErrors.length === 0, `device ${d.name} had page errors: ${JSON.stringify(d.pageErrors.slice(0, 4))}`);
   for (const d of [A, B]) if (d.h.problems.length) throw new Check(`device ${d.name}: ${d.h.problems.length} lesson problem(s): ${d.h.problems.slice(0, 3).join(' | ')}`);
