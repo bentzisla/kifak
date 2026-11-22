@@ -1,5 +1,5 @@
-import type { CourseBundle, Gender, Lesson, LexiconItem } from '@app/content-schema';
-import { heG, knownWordTokens, isReadingUnitId, unitIdOfLessonId, type PathStep } from '@app/core';
+import type { CourseBundle, Exercise, Gender, Lesson, LexiconItem } from '@app/content-schema';
+import { heG, knownWordTokens, voicedByAsker, isReadingUnitId, unitIdOfLessonId, type PathStep } from '@app/core';
 
 import msaFormsJson from '../../../../generated/content/app-msa-forms.json';
 
@@ -29,16 +29,25 @@ export const bundledUnitIds: readonly string[] = bundled.units.map((u) => u.id);
 /** The bundled course, or (after `applyPacks`) the bundled course with downloaded packs on top. Not yet resolved for gender. */
 let rawCourse: CourseBundle = bundled;
 
-/** Every string with `{masc|fem}` Hebrew resolved for the learner (ADR 0004). */
+/**
+ * Every string with `{masc|fem}` Hebrew resolved for the learner (ADR 0004). A `say_he_to_ar` is first put in the gender
+ * of the character pictured asking it (core's `voicedByAsker`, Ben's decision 2026-11-22); what it leaves (an imperative
+ * to the learner) is then resolved for the learner like the rest.
+ */
 function resolveDeep<T>(node: T, g: Gender): T {
   if (typeof node === 'string') return (node.includes('{') ? heG(node, g) : node) as T;
   if (Array.isArray(node)) return node.map((v) => resolveDeep(v, g)) as T;
   if (node && typeof node === 'object') {
+    const src = isSayHeToAr(node) ? voicedByAsker(node) : node;
     const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(node)) out[k] = resolveDeep(v, g);
+    for (const [k, v] of Object.entries(src)) out[k] = resolveDeep(v, g);
     return out as T;
   }
   return node;
+}
+
+function isSayHeToAr(node: object): node is Extract<Exercise, { kind: 'say_he_to_ar' }> {
+  return (node as { kind?: unknown }).kind === 'say_he_to_ar' && typeof (node as { promptHe?: unknown }).promptHe === 'string';
 }
 
 /**
