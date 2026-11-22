@@ -1,0 +1,236 @@
+[
+ {
+  "key": "8c4c1f1a89e1fb51",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "رح أروح",
+  "sent": "رح أروح"
+ },
+ {
+  "key": "6ab6ea9d7ac53775",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "رح آكل",
+  "sent": "رح آكل"
+ },
+ {
+  "key": "9bb2ec4f74b2b772",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "رح أسبح",
+  "sent": "رح أسبح"
+ },
+ {
+  "key": "45674743831886a0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "رح أروح · رح تروح · رح تروحي · رح يروح · رح نروح · مش رح أروح",
+  "sent": "رح أروح · رح تروح · رح تروحي · رح يروح · رح نروح · مش رح أروح"
+ },
+ {
+  "key": "b7e61384440b5f62",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ناوي أروح",
+  "sent": "ناوي أروح"
+ },
+ {
+  "key": "04baf11b43824f74",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بدّي أروح",
+  "sent": "بدّي أروح"
+ },
+ {
+  "key": "203efc05b5cd0a6a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "على المحطّة. الباص بيوصل هلّق.",
+  "sent": "على المحطّة. الباص بيوصل هلّأ."
+ },
+ {
+  "key": "0f0084fd913d6f4b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "على حيفا. التكسي غالي.",
+  "sent": "على حيفا. التكسي غالي."
+ },
+ {
+  "key": "5cfde63fff63f1a5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "على البيت. هو جوعان.",
+  "sent": "على البيت. هُوِّهْ جوعان."
+ },
+ {
+  "key": "e5d5f1dae36e7106",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "على البنك. الباص رايح.",
+  "sent": "على اِلْبَنْك. الباص رايح."
+ },
+ {
+  "key": "179831c43166fa80",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أهلين! بدّك قهوة؟",
+  "sent": "أهلين! بِدَّك أَهْوِهْ؟"
+ },
+ {
+  "key": "fe86f736653de954",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قدّيش الكيلو؟ في أرخص؟",
+  "sent": "أَدِّيش الكيلو؟ في أرخص؟"
+ },
+ {
+  "key": "79865f3ba40a19b3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بس هاد تكسي، يا كريم. مش باص!",
+  "sent": "بس هاد تكسي، يا كريم. مش باص!"
+ },
+ {
+  "key": "6328d7bd55e1aec0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "وين رايح كريم؟",
+  "sent": "وين رايح كريم؟"
+ },
+ {
+  "key": "bad98edc6042d2fb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كريم رايح على المحطّة.",
+  "sent": "كريم رايح على المحطّة."
+ },
+ {
+  "key": "356d2838342cc7e9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "هو رايح على المحطّة.",
+  "sent": "هُوِّهْ رايح على المحطّة."
+ },
+ {
+  "key": "0c369a66cded34fb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كريم رايح على المحطّة بالتكسي.",
+  "sent": "كريم رايح على المحطّة بالتكسي."
+ },
+ {
+  "key": "b3d84056daa21802",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "إنجليزيّ",
+  "sent": "إنجليزيّ"
+ },
+ {
+  "key": "83f08ef03d55dc99",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بتحكي إنجليزيّ؟",
+  "sent": "بتحكي إنجليزيّ؟"
+ },
+ {
+  "key": "0bd41b20ef6b0920",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أوّل شي",
+  "sent": "أوّل شي"
+ },
+ {
+  "key": "1caf778068fd9884",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "وبعدين",
+  "sent": "وبعدين"
+ },
+ {
+  "key": "402fe259a6d5a5a1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بالآخر",
+  "sent": "بالآخر"
+ },
+ {
+  "key": "8f74e9e86016afbf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قبل ما",
+  "sent": "أَبْل ما"
+ },
+ {
+  "key": "51679d174905a769",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بعد ما",
+  "sent": "بَعْدْ ما"
+ },
+ {
+  "key": "100ab8c0b11af1e2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قريب من",
+  "sent": "أَرِيب من"
+ },
+ {
+  "key": "53f6ffe672d818d4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مسلسل",
+  "sent": "مسلسل"
+ }
+]
