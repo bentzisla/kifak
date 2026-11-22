@@ -16,7 +16,7 @@ import {
 } from '../engine';
 import { testedItemsOfEveryAnswer } from '../engine/constituents';
 import { isMastered, newCard } from '../srs';
-import { REVIEW_MAX_EXERCISES, buildReviewLesson, isReviewLessonId, pickExtraPracticeItems } from './index';
+import { REVIEW_MAX_EXERCISES, REVIEW_MAX_INTRO_CARDS, buildReviewLesson, isReviewLessonId, pickExtraPracticeItems } from './index';
 
 const bundle = course as unknown as CourseBundle;
 const lessons: Lesson[] = bundle.units.flatMap((u) => u.lessonsData);
@@ -378,10 +378,18 @@ describe('buildReviewLesson with leeches', () => {
 
   it('shows each leech intro card right before its first exercise, which is a recognition one', () => {
     for (let s = 0; s < 40; s++) {
-      const lesson = buildReviewLesson({ ...base, seedOrNow: `leech${s}`, generate, leeches: leechSet });
+      const lesson = buildReviewLesson({ ...base, seedOrNow: `leech${s}`, generate, leeches: leechSet, maxIntroCards: Infinity });
       expectLeechesReTaught(lesson, leechSet, items);
       expect(lesson.reviewItems).toEqual(items);
     }
+  });
+
+  it('re-teaches at most REVIEW_MAX_INTRO_CARDS leeches, the most urgent first (report 2026-11-12)', () => {
+    const lesson = buildReviewLesson({ ...base, seedOrNow: 'leech0', generate, leeches: leechSet });
+    const intros = lesson.exercises.filter(isIntro).map(introItem);
+    const urgent = items.filter((id) => leechSet.has(id)).slice(0, REVIEW_MAX_INTRO_CARDS);
+    expect(intros.length).toBeLessThanOrEqual(REVIEW_MAX_INTRO_CARDS);
+    for (const id of intros) expect(urgent).toContain(id);
   });
 
   it('changes the exercises for leeches (swap or move) without changing how many there are', () => {
@@ -564,7 +572,7 @@ describe('buildReviewLesson with never-introduced items (more of them than a rev
   const items = [...notIntroduced].slice(0, 15);
   const skipped: Lesson = { id: 'x.l3', type: 'frame', newItems: [...testedOf(pairs)], reviewItems: [], exercises: [pairs] };
   const run = (extra: Partial<ReviewInput>, seed = 'n') =>
-    buildReviewLesson({ items, lessons: [skipped], lexicon, seedOrNow: seed, learned: allIds, lessonOrder: order, generate: generateAll(), ...extra });
+    buildReviewLesson({ items, lessons: [skipped], lexicon, seedOrNow: seed, learned: allIds, lessonOrder: order, generate: generateAll(), maxIntroCards: Infinity, ...extra });
 
   it('has the setup: more than 15 never-introduced items, and the match_pairs partners are not picked', () => {
     expect(notIntroduced.size).toBeGreaterThan(15);
@@ -607,6 +615,16 @@ describe('buildReviewLesson with never-introduced items (more of them than a rev
     });
   }
 
+  it('re-teaches at most REVIEW_MAX_INTRO_CARDS of them; the rest are not tested (report 2026-11-12)', () => {
+    const lesson = buildReviewLesson({ items, lessons: [skipped], lexicon, seedOrNow: 'n', learned: allIds, lessonOrder: order, generate: generateAll(), notIntroduced });
+    const intros = lesson.exercises.filter(isIntro).map(introItem);
+    expect([...intros].sort()).toEqual(items.slice(0, REVIEW_MAX_INTRO_CARDS).filter((id) => intros.includes(id)).sort());
+    expect(intros.length).toBeLessThanOrEqual(REVIEW_MAX_INTRO_CARDS);
+    for (const e of lesson.exercises) {
+      if (!isIntro(e)) for (const id of testedOf(e)) if (notIntroduced.has(id)) expect(intros).toContain(id);
+    }
+  });
+
   it('with intro cards disabled, none of them is tested', () => {
     const enabledKinds = bundle.course.enabledExerciseKinds.filter((k) => k !== 'intro_card');
     const lesson = run({ notIntroduced, enabledKinds });
@@ -614,7 +632,7 @@ describe('buildReviewLesson with never-introduced items (more of them than a rev
   });
 
   it('the match_pairs is usable again when all of its items are picked: each one is introduced before it', () => {
-    const lesson = buildReviewLesson({ items: testedOf(pairs), lessons: [skipped], lexicon, seedOrNow: 'p', learned: allIds, lessonOrder: order, notIntroduced });
+    const lesson = buildReviewLesson({ items: testedOf(pairs), lessons: [skipped], lexicon, seedOrNow: 'p', learned: allIds, lessonOrder: order, notIntroduced, maxIntroCards: Infinity });
     const k = lesson.exercises.findIndex((e) => JSON.stringify(e) === JSON.stringify(pairs));
     expect(k).toBeGreaterThan(0);
     const before = new Set(lesson.exercises.slice(0, k).filter(isIntro).map(introItem));
