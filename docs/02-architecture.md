@@ -106,7 +106,7 @@ device recognizer (expo-speech-recognition; locale ar-PS, then ar-JO, ar-LB, ar-
                    phrase hints = expected sentence + accepted variants; listening ends on the recognizer's end-of-speech or the
                    learner's tap, hard stop after 8 s)
  → best of the recognizer's alternatives → scoreSpeech(transcript, expected[]):
-     normalize both (05 §answer-match) + phonetic fold: ق/ء→ك, ث/س→ت, ذ/ز/ظ/ض→د, ح→ه
+     normalize both (05 §answer-match) + phonetic fold: ق/ء→ك, ث/س→ت, ذ/ز/ظ/ض→د, ح→ه (also a glottal and a Hebrew-accent fold; word boundaries ignored)
      → order-preserving token alignment (a token matches within 1 edit per 4 characters)
      → score = matched tokens / expected tokens, best over the accepted answers
  → engine/answers.ts: score ≥ 0.8 is correct, anything lower is wrong (no "almost" in speech); the learner can still accept with "I said it right"
