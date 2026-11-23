@@ -1,0 +1,163 @@
+# Catch-up lesson (ADR 0023): wearing, colours and the clothes shop from level-vocab.yaml (catchUp: u21).
+# TODO(native): هو لابس كنزة صفرا ("הוא לובש סוודר צהוב"): لابس כבינוני להווה, כמו رايح. נכון?
+id: u21.l8
+type: frame
+titleHe: בחנות בגדים
+newItems:
+- w.labes
+- w.asfar
+- w.zahri
+- w.burtuani
+- c.farjeeni
+- c.ikhtar
+- w.mureeh
+reviewItems:
+- w.kanze
+- w.fustan
+- w.jakeet
+- w.bantalon
+- w.lawn
+- w.huwwe
+- w.hiyye
+- w.ahla
+- w.kteer
+- c.shu_biddak
+- f.biddi_X
+- c.tfaddal
+- w.kaman
+- w.shukran
+- w.addesh
+exercises:
+- kind: intro_card
+  item: w.labes
+- kind: intro_card
+  item: w.asfar
+- kind: intro_card
+  item: w.zahri
+- kind: intro_card
+  item: w.burtuani
+- kind: tip_card
+  titleHe: לובש, לובשת
+  bodyHe: |-
+    {ar:هو لابس} פירושו "הוא לובש", ו-{ar:هي لابسة} פירושו "היא לובשת", כמו {ar:رايح} ו-{ar:رايحة}.
+    גם הצבע מתאים לבגד: {ar:كنزة صفرا}, {ar:فستان زهري}, {ar:كنزة زهرية}.
+  examples:
+  - ar: هو لابس كنزة صفرا.
+    heTranslit: הֻוֶּה לַאבֵּס כַּנְזֶה צַפְרַא.
+  - ar: هي لابسة فستان زهري.
+    heTranslit: הִיֶּה לַאבְּסֶה פֻסְתַאן זַהְרִי.
+- kind: read_select
+  prompt:
+    ar: هي لابسة فستان زهري.
+    heTranslit: הִיֶּה לַאבְּסֶה פֻסְתַאן זַהְרִי.
+  options:
+  - היא לובשת שמלה ורודה
+  - היא לובשת שמלה צהובה
+  - הוא לובש מכנסיים ורודים
+  answer: 0
+- kind: tile_build
+  promptHe: הוא לובש סוודר צהוב
+  answer:
+    ar: هو لابس كنزة صفرا.
+    heTranslit: הֻוֶּה לַאבֵּס כַּנְזֶה צַפְרַא.
+  distractors:
+  - فستان
+  - برتقانية
+- kind: intro_card
+  item: c.farjeeni
+- kind: intro_card
+  item: c.ikhtar
+- kind: intro_card
+  item: w.mureeh
+- kind: say_he_to_ar
+  promptHe: היא לובשת שמלה ורודה
+  target:
+    ar: هي لابسة فستان زهري.
+    heTranslit: הִיֶּה לַאבְּסֶה פֻסְתַאן זַהְרִי.
+- kind: listen_select
+  prompt:
+    ar: الجاكيت مريح.
+    heTranslit: אִלְגַ'אכֵּית מֻרִיח.
+  options:
+  - המעיל נוח
+  - המעיל חדש
+  - המעיל צהוב
+  answer: 0
+- kind: tile_build
+  promptHe: תראה לי את הסוודר הכתום
+  answer:
+    ar: فرجيني الكنزة البرتقانية.
+    heTranslit: פַרְגִ'ינִי אִלְכַּנְזֶה אִלְבֻּרְתֻאַאנִיֶּה.
+  alsoAccept:
+  - ar: فرجيني الكنزة البرتقاني.
+    heTranslit: פַרְגִ'ינִי אִלְכַּנְזֶה אִלְבֻּרְתֻאַאנִי.
+  distractors:
+  - الفستان
+  - صفرا
+- kind: say_he_to_ar
+  promptHe: המכנסיים לא נוחים
+  target:
+    ar: البنطلون مش مريح.
+    heTranslit: אִלְבַּנְטַלוֹן מִש מֻרִיח.
+- kind: what_would_you_say
+  situationHe: "{אתה רוצה|את רוצה} שכרים יבחר צבע. מה אומרים לו?"
+  options:
+  - ar: اختار لون!
+    heTranslit: אִח'ְתַאר לוֹן!
+  - ar: شو لونو؟
+    heTranslit: שוּ לוֹנוֹ?
+  - ar: الجاكيت مريح.
+    heTranslit: אִלְגַ'אכֵּית מֻרִיח.
+  answer: 0
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: أهلين! شو بدّك؟ / أهلين! شو بدِّك؟
+      heTranslit: אַהְלֵין! שוּ בִּדַּכּ? / אַהְלֵין! שוּ בִּדִּכּ?
+      byGender:
+        m:
+          ar: أهلين! شو بدّك؟
+          heTranslit: אַהְלֵין! שוּ בִּדַּכּ?
+        f:
+          ar: أهلين! شو بدِّك؟
+          heTranslit: אַהְלֵין! שוּ בִּדִּכּ?
+  - speaker: user
+    text:
+      ar: بدّي كنزة. فرجيني الكنزة الزهرية.
+      heTranslit: בִּדִּי כַּנְזֶה. פַרְגִ'ינִי אִלְכַּנְזֶה אִזַּהְרִיֶּה.
+    userTask: say
+    hintHe: אני רוצה סוודר. תראה לי את הסוודר הוורוד.
+    alsoAccept:
+    - ar: بدّي كنزة. فرجيني الكنزة الزهري.
+      heTranslit: בִּדִּי כַּנְזֶה. פַרְגִ'ינִי אִלְכַּנְזֶה אִזַּהְרִי.
+  - speaker: karim
+    text:
+      ar: تفضّل. في كمان صفرا وبرتقانية. اختار! / تفضّلي. في كمان صفرا وبرتقانية. اختاري!
+      heTranslit: תְפַצַּ'ל. פִי כַּמַאן צַפְרַא וּבֻּרְתֻאַאנִיֶּה. אִח'ְתַאר! / תְפַצַּ'לִי. פִי כַּמַאן צַפְרַא וּבֻּרְתֻאַאנִיֶּה. אִח'ְתַארִי!
+      byGender:
+        m:
+          ar: تفضّل. في كمان صفرا وبرتقانية. اختار!
+          heTranslit: תְפַצַּ'ל. פִי כַּמַאן צַפְרַא וּבֻּרְתֻאַאנִיֶּה. אִח'ְתַאר!
+        f:
+          ar: تفضّلي. في كمان صفرا وبرتقانية. اختاري!
+          heTranslit: תְפַצַּ'לִי. פִי כַּמַאן צַפְרַא וּבֻּרְתֻאַאנִיֶּה. אִח'ְתַארִי!
+  - speaker: user
+    text:
+      ar: الزهرية أحلى، وهي مريحة كتير.
+      heTranslit: אִזַּהְרִיֶּה אַחְלַא, וְהִי מֻרִיחַה כְּתִיר.
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} שהוורוד יפה יותר, ושהוא נוח מאוד"
+    distractors:
+    - صفرا
+    - قديمة
+  - speaker: karim
+    text:
+      ar: حلوة كتير!
+      heTranslit: חִלְוֶה כְּתִיר!
+  - speaker: user
+    text:
+      ar: شكرا! قدّيش؟
+      heTranslit: שֻכְּרַן! אַדֵּיש?
+    userTask: speak
+    hintHe: "{אמור|אמרי} תודה, ו{שאל|שאלי} כמה זה עולה"

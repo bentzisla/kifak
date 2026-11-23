@@ -1,0 +1,767 @@
+[
+ {
+  "key": "ceef0f6cf39a0210",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معصّب",
+  "sent": "معصّب"
+ },
+ {
+  "key": "923ba2e902b5fa4b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "معصّبة",
+  "sent": "مْعَصّْبِه"
+ },
+ {
+  "key": "52f01c107d7d3324",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مشتاق",
+  "sent": "مشتاأ"
+ },
+ {
+  "key": "b58744a304683a62",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مشتاقة",
+  "sent": "مشتاأة"
+ },
+ {
+  "key": "9152358b4c63736e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فرحان",
+  "sent": "فرحان"
+ },
+ {
+  "key": "8f339d1bfeb157c6",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فرحانة",
+  "sent": "فرحانِهْ"
+ },
+ {
+  "key": "6711273043edafad",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرتاح",
+  "sent": "مرتاح"
+ },
+ {
+  "key": "750e4c2e8ea54aa7",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرتاحة",
+  "sent": "مرتاحة"
+ },
+ {
+  "key": "7bdb6e0a0ffc0675",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أنا مشتاق لإمّي.",
+  "sent": "أنا مِشْتاءْ لإمّي."
+ },
+ {
+  "key": "471dfc5a3b78b3cf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "جودي مشتاقة لسميرة.",
+  "sent": "جودي مِشْتاأَه لسميرة."
+ },
+ {
+  "key": "0ba0b3a814cbec38",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم معصّب اليوم.",
+  "sent": "كريم معصّب اليوم."
+ },
+ {
+  "key": "89c3038dc1655e6e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم مبسوط اليوم.",
+  "sent": "كريم مبسوط اليوم."
+ },
+ {
+  "key": "c930b894e026da8d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم تعبان اليوم.",
+  "sent": "كريم تعبان اليوم."
+ },
+ {
+  "key": "326bee9e238b8d19",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم خايف اليوم.",
+  "sent": "كريم خايف اليوم."
+ },
+ {
+  "key": "55d218f34ca24859",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "أنا مشتاقة لإمّي.",
+  "sent": "أنا مِشْتاأَه لإمّي."
+ },
+ {
+  "key": "58fb705cbb9ae3e8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة مرتاحة هون",
+  "sent": "سميرة مرتاحة هون"
+ },
+ {
+  "key": "44eb2a1cfa7be2e1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة فرحانة اليوم.",
+  "sent": "سميرة فرحانِهْ اليوم."
+ },
+ {
+  "key": "2074d266ff0e9a1c",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كيفك اليوم؟",
+  "sent": "كيفك اليوم؟"
+ },
+ {
+  "key": "591aa492cd5e8406",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كيفك اليوم؟",
+  "sent": "كيفِك اليوم؟"
+ },
+ {
+  "key": "507250464b7fe80b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مرتاح، الحمد لله.",
+  "sent": "أنا مرتاح، الحمد لله."
+ },
+ {
+  "key": "b46aa00334e7aa3f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مرتاحة، الحمد لله.",
+  "sent": "أنا مرتاحة، الحمد لله."
+ },
+ {
+  "key": "05d45d55e7a59d20",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "وكريم؟ ليش هو معصّب؟",
+  "sent": "وكريم؟ ليش هُوِّه مْعَصَّبْ؟"
+ },
+ {
+  "key": "55f8e6dc53ee7041",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأنّو الشغل كتير.",
+  "sent": "لأنّو الشغل كتير."
+ },
+ {
+  "key": "51413e1fc1cbe526",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأنّو هو فرحان.",
+  "sent": "لأنّو هُوِّهْ فرحان."
+ },
+ {
+  "key": "a2329507e497fa6b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأنّو هو مرتاح.",
+  "sent": "لأنّو هُوِّهْ مرتاح."
+ },
+ {
+  "key": "e61260015621aa59",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وجودي؟",
+  "sent": "وجودي؟"
+ },
+ {
+  "key": "ec716dbd333f1d34",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي فرحانة. هي هون.",
+  "sent": "جودي فرحانِهْ. هِيِّهْ هون."
+ },
+ {
+  "key": "47dcb3df61ef1b0f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بحسّ حالي",
+  "sent": "بحسّ حالي"
+ },
+ {
+  "key": "a45fec8e282a5554",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بخاف",
+  "sent": "بخاف"
+ },
+ {
+  "key": "531f1af836d9c5f5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بضحك",
+  "sent": "بضحك"
+ },
+ {
+  "key": "7b9b238afde7b253",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ببكي",
+  "sent": "بَبْكي"
+ },
+ {
+  "key": "584cb5307cf9815c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بخاف من الدكتور.",
+  "sent": "بخاف من الدكتور."
+ },
+ {
+  "key": "6eff9e0ecd3f9a4b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي بتخاف من الدكتور.",
+  "sent": "جودي بتخاف من الدكتور."
+ },
+ {
+  "key": "630ca16af6d5f255",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ليش بتبكي يا جودي؟",
+  "sent": "ليش بتبكي يا جودي؟"
+ },
+ {
+  "key": "715bed4b588bf58b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بحسّ حالي تعبان اليوم.",
+  "sent": "بحسّ حالي تعبان اليوم."
+ },
+ {
+  "key": "5b597e46689142f7",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بحسّ حالي تعبانة اليوم.",
+  "sent": "بحسّ حالي تعبانِهْ اليوم."
+ },
+ {
+  "key": "dd0a067a73e1fc0c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي بتضحك كتير",
+  "sent": "جودي بتضحك كتير"
+ },
+ {
+  "key": "53d9ceb23f74fc2d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إيدي بتوجعني!",
+  "sent": "إيدي بتوجعني!"
+ },
+ {
+  "key": "2109b36972dad7f7",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأنّو بخاف من الدكتور.",
+  "sent": "لأنّو بخاف من الدكتور."
+ },
+ {
+  "key": "2a7fb5bb3c43a7bc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "سلامتكِ. أنا كمان بخاف من الدكتور.",
+  "sent": "سَلامِتِك. أنا كمان بخاف من الدكتور."
+ },
+ {
+  "key": "b51ede62686d1d5e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هلّق بحسّ حالي منيحة.",
+  "sent": "هلّأ بحسّ حالي منيحة."
+ },
+ {
+  "key": "613dd74e5b8aa406",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منيح! يلّا نروح عند الدكتور.",
+  "sent": "منيح! يلّا نروح عند الدكتور."
+ },
+ {
+  "key": "f3eadea8785087d0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ليش بتضحك؟",
+  "sent": "ليش بتضحك؟"
+ },
+ {
+  "key": "7a052412e8ff6dc6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي بتضحك كتير.",
+  "sent": "جودي بتضحك كتير."
+ },
+ {
+  "key": "8d01127c874bb152",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بحسّ حالي منيح اليوم.",
+  "sent": "بحسّ حالي منيح اليوم."
+ },
+ {
+  "key": "40aef8a3fa720444",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بحسّ حالي منيحة اليوم.",
+  "sent": "بحسّ حالي منيحة اليوم."
+ },
+ {
+  "key": "6ce5c4b8200a3167",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وجّ",
+  "sent": "وجّ"
+ },
+ {
+  "key": "2dfb506383acef06",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مناخير",
+  "sent": "مناخير"
+ },
+ {
+  "key": "2fa6da7f4c63d647",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إصبع",
+  "sent": "إصبع"
+ },
+ {
+  "key": "167a72730ccd2d4c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جسم",
+  "sent": "جسم"
+ },
+ {
+  "key": "f1bbfe1e0f515c0d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رشح",
+  "sent": "رشح"
+ },
+ {
+  "key": "1a6a5d21bf23bb66",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إسعاف",
+  "sent": "إسعاف"
+ },
+ {
+  "key": "8bed5d700723dc64",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "عندي رشح",
+  "sent": "عِنْدي رَشَحْ"
+ },
+ {
+  "key": "9b637d7ad7c92cb4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي قحّة",
+  "sent": "عندي أحّة"
+ },
+ {
+  "key": "2d301b747eba1b53",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "جسمي كلّه بوجعني",
+  "sent": "جسمي كُلّو بُوجَعْني"
+ },
+ {
+  "key": "c38ce5173ce0e71c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "عندي رشح وقحّة.",
+  "sent": "عِنْدي رَشَحْ وأَحَّه."
+ },
+ {
+  "key": "c90c5ef49286b7e1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "عندي رشح ومناخيري بتوجعني",
+  "sent": "عِنْدي رَشَحْ ومَناخيري بْتوجَعْني"
+ },
+ {
+  "key": "976b59f8efcd7497",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو مالك؟ وجّك تعبان.",
+  "sent": "شو مالك؟ وجّك تعبان."
+ },
+ {
+  "key": "35a19f3ce8849c87",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو مالكِ؟ وجّكِ تعبان.",
+  "sent": "شو مالِك؟ وجّكِ تعبان."
+ },
+ {
+  "key": "c8fd3ddb2976d1ef",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "سلامتك! عندك سخونة؟",
+  "sent": "سَلَامِتَك! عِنْدَكْ سُخُونِهْ؟"
+ },
+ {
+  "key": "026c13524229bfa7",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "سلامتكِ! عندكِ سخونة؟",
+  "sent": "سَلَامِتِك! عِنْدِكْ سُخُونِهْ؟"
+ },
+ {
+  "key": "ab11af08ad02067b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "لأ، بس جسمي كلّه بوجعني.",
+  "sent": "لأ، بس جِسْمي كُلّو بوجَعْني."
+ },
+ {
+  "key": "a291fa61065b36ad",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، أنا مبسوط.",
+  "sent": "آه، أنا مبسوط."
+ },
+ {
+  "key": "04a63cdeff133f60",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، كلّه تمام.",
+  "sent": "لأ، كلّه تمام."
+ },
+ {
+  "key": "a0a6238619aaf6a0",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "روح عند الدكتور.",
+  "sent": "روح عند الدكتور."
+ },
+ {
+  "key": "e003a5767e6a38a6",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "روحي عند الدكتور.",
+  "sent": "روحي عند الدكتور."
+ },
+ {
+  "key": "8135b9e4d6df54bb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رنّ على الإسعاف!",
+  "sent": "رنّ على الإسعاف!"
+ },
+ {
+  "key": "5c96419bc6f60c68",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رنّ عليّ!",
+  "sent": "رنّ عليّ!"
+ },
+ {
+  "key": "80b5520b74039c0f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "روح عند الدكتور.",
+  "sent": "روح عند الدكتور."
+ },
+ {
+  "key": "20c91a5ff6c6b24b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الإسعاف جاي هلّق.",
+  "sent": "الإسعاف جاي هلّأ."
+ },
+ {
+  "key": "4c847bce581abc75",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حاسس حالي",
+  "sent": "حاسس حالي"
+ },
+ {
+  "key": "0e60898880bd51cf",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حاسّة حالي",
+  "sent": "حاسِّهْ حالي"
+ },
+ {
+  "key": "89ae16578858a68f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتمرّن",
+  "sent": "بتمرّن"
+ },
+ {
+  "key": "67ef3cd1d12c216b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حاسس حالي تعبان",
+  "sent": "حاسس حالي تعبان"
+ },
+ {
+  "key": "386880b94f1747b5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حاسّة حالي تعبانة",
+  "sent": "حاسِّهْ حالي تعبانِهْ"
+ },
+ {
+  "key": "6a61624c0b51d574",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتمرّن كلّ يوم.",
+  "sent": "بتمرّن كول يوم."
+ },
+ {
+  "key": "cc188d57103cea73",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حاسس حالي تعبان هلّق.",
+  "sent": "حاسس حالي تعبان هلّأ."
+ },
+ {
+  "key": "58b4a11e60c4a120",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حاسّة حالي تعبانة هلّق.",
+  "sent": "حاسِّهْ حالي تعبانِهْ هلّأ."
+ },
+ {
+  "key": "14f90901d5c57603",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتمرّن كتير.",
+  "sent": "بتمرّن كتير."
+ },
+ {
+  "key": "aa92920de5ee2fe2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حاسس حالي منيح هلّق.",
+  "sent": "حاسس حالي منيح هلّأ."
+ },
+ {
+  "key": "0f9a0ff496fd4c6f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حاسّة حالي منيحة هلّق.",
+  "sent": "حاسِّهْ حالي منيحة هلّأ."
+ },
+ {
+  "key": "2dda71d6a65c36c0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتمرّن، بحبّ الرياضة.",
+  "sent": "بتمرّن، بحبّ الرياضة."
+ },
+ {
+  "key": "a6eb45c58c2d7ae8",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو مالك؟",
+  "sent": "شو مالك؟"
+ },
+ {
+  "key": "c7a59d866dfc883f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حاسس حالي تعبان.",
+  "sent": "حاسس حالي تعبان."
+ },
+ {
+  "key": "f3225ed6047122ce",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حاسّة حالي تعبانة.",
+  "sent": "حاسِّهْ حالي تعبانِهْ."
+ }
+]

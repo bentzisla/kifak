@@ -3,13 +3,13 @@ type: frame
 titleHe: "הוראות בעבודה"
 newItems:
 - c.iktob
-- c.khallis
-- c.khallast
-- w.jahez
-- w.bisur3a
 - c.hadir
 - w.milaff
 reviewItems:
+- c.khallis
+- w.jahez
+- c.khallast
+- w.bisur3a
 - c.ib3atli
 - f.ib3atli_X
 - w.imeel
@@ -27,8 +27,6 @@ reviewItems:
 exercises:
 - kind: intro_card
   item: c.iktob
-- kind: intro_card
-  item: c.khallis
 - kind: tip_card
   titleHe: "הוראות בעבודה: לגבר ולאישה"
   bodyHe: |-
@@ -42,10 +40,6 @@ exercises:
     heTranslit: אֻכְּתֹבּ אִתַּאְרִיר, לַו סַמַחְתּ.
   - ar: خلّصي الشغل، لو سمحتِ.
     heTranslit: ח'ַלְּצִי אִשֻּׁע'וֹל, לַו סַמַחְתִּי.
-- kind: intro_card
-  item: c.khallast
-- kind: intro_card
-  item: w.jahez
 - kind: fill_gap
   sentence:
     ar: لسّا ما خلّصت التقرير.
@@ -58,8 +52,6 @@ exercises:
   answer: 1
   meaningHe: עוד לא סיימתי את הדוח.
   explainHe: '{ar:خلّصت} פירושו "סיימתי", ועם {ar:لسّا ما} זה "עוד לא סיימתי".'
-- kind: intro_card
-  item: w.bisur3a
 - kind: intro_card
   item: c.hadir
 - kind: intro_card

@@ -2,14 +2,14 @@ id: u30.l3
 type: listening
 titleHe: "לא נורא ומסכן"
 newItems:
-- c.mish_mushkile
-- w.3aadi
 - c.baseeta
 - c.ya_haram
 - w.miskeen
 - c.shu_biddna_na3mal
 - c.hek_iddinye
 reviewItems:
+- c.mish_mushkile
+- w.3aadi
 - c.mish_ma3ool
 - c.saarli_sa3a_bastanna
 - c.ma_zabat
@@ -30,10 +30,6 @@ reviewItems:
 - c.ya_reet
 - c.3an_jadd
 exercises:
-- kind: intro_card
-  item: c.mish_mushkile
-- kind: intro_card
-  item: w.3aadi
 - kind: intro_card
   item: c.baseeta
 - kind: tip_card

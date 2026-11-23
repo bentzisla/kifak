@@ -42,6 +42,13 @@ frames:
 - f.biddi_arawweh_X
 - f.endi_ijtimaa3_X
 newItems:
+- c.khallis
+- w.juwwa
+- c.rattib
+- w.furshaaye
+- w.shareek
+- w.jahez
+- c.khallast
 - w.matbakh
 - w.ghurfe
 - w.nom
@@ -70,6 +77,30 @@ newItems:
 - c.fiha
 - c.3aleeh
 - c.ilo
+- c.odet_nom
+- w.tallaaje
+- w.talfizyon
+- w.daw
+- c.taffi
+- w.ard
+- w.taht
+- w.ktaab
+- w.wara2a
+- w.alam
+- w.gharad
+- c.hutt
+- c.la2eet
+- w.ndeef
+- w.wisekh
+- w.saboon
+- c.ighsil
+- c.bnaddif
+- w.jneene
+- w.barra
+- w.bisse
+- w.kalb
+- w.maftooh
+- w.msakkar
 grammarTip:
   titleHe: איתי, שלי, עליי
   bodyHe: |-
@@ -118,3 +149,8 @@ lessons:
 - l5
 - l6
 - l7
+- l8
+- l9
+- l10
+- l11
+- l12

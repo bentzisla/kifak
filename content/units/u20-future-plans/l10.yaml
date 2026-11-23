@@ -1,0 +1,165 @@
+# Catch-up lesson (ADR 0023): decisions and time words from level-vocab.yaml (catchUp: u20).
+# TODO(native): يا ريت أروح على البحر ("הלוואי שאלך לים"): يا ريت + צורת הבקשה, בלי ب. טבעי?
+id: u20.l10
+type: frame
+titleHe: החלטתי
+newItems:
+- c.awwal_mbareh
+- c.arrart
+- c.ya_reet
+- w.3atool
+reviewItems:
+- w.mbareh
+- c.ruht
+- c.rah_arooh
+- c.rah_aji
+- c.mish_rah
+- c.ba3d_bukra
+- c.usbu3_eljay
+- c.yalla_nshoof
+- f.biddak_X
+- c.ma3i
+- c.ma3ak
+- c.tamam
+- c.maa_issalame
+- w.jabal
+- w.ba7r
+- w.shughol
+- w.akka
+- w.haifa
+exercises:
+- kind: intro_card
+  item: c.awwal_mbareh
+- kind: intro_card
+  item: c.arrart
+- kind: tip_card
+  titleHe: החלטתי ללכת
+  bodyHe: |-
+    {ar:قرّرت أروح} פירושו "החלטתי ללכת".
+    אחרי {ar:قرّرت} בא הפועל בלי {ar:ب}, כמו אחרי {ar:بدّي} ואחרי {ar:ناوي}.
+    {ar:أوّل مبارح} פירושו "שלשום": היום שלפני {ar:مبارح}.
+  examples:
+  - ar: قرّرت أروح على حيفا.
+    heTranslit: אַרַּרְת אַרוּח עַלַא חֵיפַא.
+  - ar: أوّل مبارح رحت على البحر.
+    heTranslit: אַוַּל מְבַּארֵח רֻחְת עַלַא אִלְבַּחְר.
+- kind: read_select
+  prompt:
+    ar: أوّل مبارح رحت على البحر.
+    heTranslit: אַוַּל מְבַּארֵח רֻחְת עַלַא אִלְבַּחְר.
+  options:
+  - שלשום הלכתי לים
+  - אתמול הלכתי לים
+  - מחרתיים אלך לים
+  answer: 0
+- kind: tile_build
+  promptHe: החלטתי ללכת לחיפה
+  answer:
+    ar: قرّرت أروح على حيفا.
+    heTranslit: אַרַּרְת אַרוּח עַלַא חֵיפַא.
+  distractors:
+  - رح
+  - رحت
+- kind: intro_card
+  item: c.ya_reet
+- kind: intro_card
+  item: w.3atool
+- kind: say_he_to_ar
+  promptHe: שלשום הלכתי לעבודה
+  target:
+    ar: أوّل مبارح رحت على الشغل.
+    heTranslit: אַוַּל מְבַּארֵח רֻחְת עַלַא אִשֻּׁע'וֹל.
+  alsoAccept:
+  - ar: رحت على الشغل أوّل مبارح.
+    heTranslit: רֻחְת עַלַא אִשֻּׁע'וֹל אַוַּל מְבַּארֵח.
+- kind: listen_type
+  audio:
+    ar: رح أجي علطول.
+    heTranslit: רַח אַגִ'י עַלַטּוּל.
+  answers:
+  - رح أجي علطول
+  meaningHe: אני אבוא מיד.
+- kind: what_would_you_say
+  situationHe: 'סמירה אומרת: "מחר יהיה שמש". {אתה רוצה|את רוצה} מאוד שזה יקרה.'
+  options:
+  - ar: يا ريت!
+    heTranslit: יַא רֵית!
+  - ar: ما في شمس.
+    heTranslit: מַא פִי שַמְס.
+  - ar: أوّل مبارح.
+    heTranslit: אַוַּל מְבַּארֵח.
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: قرّرت أروح على حيفا علطول
+    heTranslit: אַרַּרְת אַרוּח עַלַא חֵיפַא עַלַטּוּל
+  gapIndex: 4
+  options:
+  - علطول
+  - مبارح
+  - بعدين
+  answer: 0
+  meaningHe: החלטתי ללכת לחיפה מיד
+  explainHe: '"מיד" הוא {ar:علطول}. {ar:بعدين} פירושו "אחר כך".'
+- kind: say_he_to_ar
+  promptHe: אני אבוא מיד
+  target:
+    ar: رح أجي علطول.
+    heTranslit: רַח אַגִ'י עַלַטּוּל.
+  alsoAccept:
+  - ar: علطول رح أجي.
+    heTranslit: עַלַטּוּל רַח אַגִ'י.
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: הלוואי שאלך לים!"
+  target:
+    ar: يا ريت أروح على البحر!
+    heTranslit: יַא רֵית אַרוּח עַלַא אִלְבַּחְר!
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: مبارح رحت على عكّا.
+      heTranslit: מְבַּארֵח רֻחְת עַלַא עַכַּא.
+  - speaker: user
+    text:
+      ar: أنا رحت على عكّا أوّل مبارح!
+      heTranslit: אַנַא רֻחְת עַלַא עַכַּא אַוַּל מְבַּארֵח!
+    userTask: say
+    hintHe: אני הלכתי לעכו שלשום!
+    alsoAccept:
+    - ar: أوّل مبارح رحت على عكّا!
+      heTranslit: אַוַּל מְבַּארֵח רֻחְת עַלַא עַכַּא!
+  - speaker: samira
+    text:
+      ar: بعد بكرا رح أروح على الجبل. بدّك تروح معي؟ / بعد بكرا رح أروح على الجبل. بدِّك تروحي معي؟
+      heTranslit: בַּעְד בֻּכְּרַא רַח אַרוּח עַלַא אִלְגַ'בַּל. בִּדַּכּ תְרוּח מַעִי? / בַּעְד בֻּכְּרַא רַח אַרוּח עַלַא אִלְגַ'בַּל. בִּדִּכּ תְרוּחִי מַעִי?
+      byGender:
+        m:
+          ar: بعد بكرا رح أروح على الجبل. بدّك تروح معي؟
+          heTranslit: בַּעְד בֻּכְּרַא רַח אַרוּח עַלַא אִלְגַ'בַּל. בִּדַּכּ תְרוּח מַעִי?
+        f:
+          ar: بعد بكرا رح أروح على الجبل. بدِّك تروحي معي؟
+          heTranslit: בַּעְד בֻּכְּרַא רַח אַרוּח עַלַא אִלְגַ'בַּל. בִּדִּכּ תְרוּחִי מַעִי?
+  - speaker: user
+    text:
+      ar: يا ريت! بس مش رح أروح، عندي شغل.
+      heTranslit: יַא רֵית! בַּס מִש רַח אַרוּח, עִנְדִי שֻׁע'וֹל.
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} שהלוואי, אבל לא {תלך|תלכי}: יש לך עבודה"
+    distractors:
+    - علطول
+    - مبارح
+  - speaker: samira
+    text:
+      ar: يلّا نشوف. الأسبوع الجاي؟
+      heTranslit: יַלַּא נְשׁוּף. אִלְאֻסְבּוּע אִלְגַ'אי?
+  - speaker: user
+    text:
+      ar: تمام! قرّرت أروح معكِ الأسبوع الجاي.
+      heTranslit: תַמַאם! אַרַּרְת אַרוּח מַעִכּ אִלְאֻסְבּוּע אִלְגַ'אי.
+    userTask: speak
+    hintHe: "{אמור|אמרי} בסדר, ושהחלטת ללכת איתה בשבוע הבא"
+  - speaker: samira
+    text:
+      ar: حلو! يلّا، مع السلامة.
+      heTranslit: חִלוּ! יַלַּא, מַע אִסַּלַאמֶה.

@@ -4,10 +4,10 @@ titleHe: "וואו, מטורף, הלוואי"
 newItems:
 - c.ya_salaam
 - c.bijannin
-- c.brafo_3aleek
-- c.ya_reet
 reviewItems:
 - w.mumtaaz
+- c.brafo_3aleek
+- c.ya_reet
 - w.fikra
 - w.helw
 - w.kteer
@@ -41,6 +41,14 @@ exercises:
   - ar: القهوة بتجنّن!
     heTranslit: אִלְאַהְוֶה בִּתְגַ'נִּן!
 - kind: listen_select
+  prompt: c.brafo_3aleek
+  options:
+  - כל הכבוד!
+  - מצוין
+  - הלוואי
+  - מטורף
+  answer: 0
+- kind: listen_select
   prompt:
     ar: يا سلام! الأكل بجنّن!
     heTranslit: יַא סַלַאם! אִלְאַכֶל בִּגַ'נִּן!
@@ -50,10 +58,6 @@ exercises:
   - שלום! יש אוכל?
   - האוכל יקר מאוד.
   answer: 0
-- kind: intro_card
-  item: c.brafo_3aleek
-- kind: intro_card
-  item: c.ya_reet
 - kind: tip_card
   titleHe: הלוואי! = {ar:يا ريت}
   bodyHe: |-
