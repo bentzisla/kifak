@@ -52,7 +52,6 @@ frames:
 - f.mumkin_X
 - f.mamnoo3_X
 newItems:
-- c.khalleeni
 - g.modal_verb
 - w.laazem
 - c.laazem_arooh
@@ -81,13 +80,6 @@ newItems:
 - c.laazem_ta3mal_maw3ed
 - c.abl_elmaw3ed_bnuss_sa3a
 - c.shu_laazem_a3mal
-- w.sahl
-- w.sa3b
-- w.muhimm
-- c.laazem_tjarrib
-- c.mumkin_asta3mil
-- w.mi7taaj
-- w.mafrood
 grammarTip:
   titleHe: צריך = {ar:لازم}
   bodyHe: |-
@@ -120,5 +112,3 @@ lessons:
 - l5
 
 - l6
-- l7
-- l8

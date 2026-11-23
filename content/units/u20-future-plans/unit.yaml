@@ -40,11 +40,6 @@ frames:
 - f.ba3d_bukra_X
 - f.X_inshallah
 newItems:
-- c.ishahr_eljay
-- c.issane_eljaye
-- c.barra_lblaad
-- c.rah_atkharraj
-- c.ya_reet
 - c.rah_arooh
 - c.rah_akol
 - c.rah_ashrab
@@ -69,20 +64,6 @@ newItems:
 - w.akeed
 - c.mish_akeed
 - c.yalla_nshoof
-- w.ittaas
-- w.shams
-- w.gheem
-- w.hawa
-- w.shita
-- c.rah_tshatti
-- w.talj
-- w.rabee3
-- w.khareef
-- w.jabal
-- w.funduq
-- c.awwal_mbareh
-- w.3atool
-- c.arrart
 grammarTip:
   titleHe: מילה אחת לפני הפועל אומרת "אני אעשה"
   bodyHe: |-
@@ -120,7 +101,3 @@ lessons:
 - l7
 
 - l6
-- l8
-- l9
-- l10
-- l11

@@ -38,9 +38,6 @@ frames:
 - f.btfakker_innu_X
 - f.shaklo_X
 newItems:
-- c.3ala_fikra
-- c.bizzabt
-- w.raa2e3
 - c.shu_ra2yak
 - c.bra2yi
 - w.fikra
@@ -68,9 +65,6 @@ newItems:
 - c.3ala_kull_hal
 - c.kull_wahad_ilo_ra2yo
 - c.ittafa2na
-- w.mazboot
-- w.mathalan
-- c.saddi2ni
 grammarTip:
   titleHe: ש- = {ar:إنّو}
   bodyHe: |-
@@ -101,5 +95,3 @@ lessons:
 - l4
 - l5
 - l6
-- l7
-- l8

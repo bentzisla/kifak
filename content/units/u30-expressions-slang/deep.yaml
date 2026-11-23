@@ -253,6 +253,14 @@ chapters:
     bodyHe: '{ar:سلام} היא "שלום", ו-{ar:يا} פותחת קריאה. ביחד, {ar:يا سلام!} היא "וואו!". אותה מילה שאומרים בברכה משמשת כאן להתפעלות.'
   - kind: exercise
     exercise:
+      kind: intro_card
+      item: c.brafo_3aleek
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.ya_reet
+  - kind: exercise
+    exercise:
       kind: tip_card
       titleHe: הלוואי! = {ar:يا ريت}
       bodyHe: '{ar:يا ريت!} פירושו "הלוואי!", או "הייתי שמח!".
@@ -399,6 +407,14 @@ chapters:
     - איזו בושה!
     answer: 0
     revealHe: 'כן. {ar:يا حرام!} היא השתתפות בצער: "מסכן!". זה אותו שורש של "חרם" בעברית.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.mish_mushkile
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.3aadi
   - kind: exercise
     exercise:
       kind: intro_card

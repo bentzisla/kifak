@@ -61,9 +61,6 @@ newItems:
 - c.khallik_shway
 - c.sharraftna
 - c.mnshoofkum
-- w.dayf
-- c.3azamt
-- c.dall
 grammarTip:
   titleHe: עצמך = {ar:حالك}
   bodyHe: |-
@@ -97,4 +94,3 @@ lessons:
 - l4
 - l5
 - l6
-- l7

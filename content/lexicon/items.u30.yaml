@@ -140,7 +140,7 @@ items:
   importance: 2
   pos: phrase
   audio: []
-  introducedIn: u25.l7
+  introducedIn: u30.l2
   tags:
   - u30
   reviewStatus: draft
@@ -155,7 +155,7 @@ items:
   importance: 2
   pos: phrase
   audio: []
-  introducedIn: u20.l10
+  introducedIn: u30.l2
   tags:
   - u30
   reviewStatus: draft
@@ -177,7 +177,7 @@ items:
     heTranslit: מִש מִשְכְּלֶה
     region: הגייה נפוצה גם כך
   audio: []
-  introducedIn: u29.l7
+  introducedIn: u30.l3
   tags:
   - u30
   reviewStatus: native_approved
@@ -193,7 +193,7 @@ items:
   importance: 1
   pos: adj
   audio: []
-  introducedIn: u21.l9
+  introducedIn: u30.l3
   tags:
   - u30
   reviewStatus: draft

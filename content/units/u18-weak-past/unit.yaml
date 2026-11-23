@@ -70,7 +70,6 @@ newItems:
 - c.surt
 - c.saaret
 - c.shu_saar
-- c.tarakt
 grammarTip:
   titleHe: 'ההברה מתקצרת באני: {ar:راح} ← {ar:رحت}'
   bodyHe: |-
@@ -110,4 +109,3 @@ lessons:
 - l7
 
 - l6
-- l8
