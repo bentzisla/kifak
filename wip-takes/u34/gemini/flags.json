@@ -1,0 +1,282 @@
+[
+ {
+  "key": "eb7be9da6f7cc8c1",
+  "ar": "اقعدوا",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "اقعدوا",
+    "heard": "a'iddu",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "d7548c5a1b5e4195",
+  "ar": "اقعدوا يا ولاد، الأكل جاهز.",
+  "problems": [
+   0.85,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "اقعدوا",
+    "heard": "i'iddu",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "اقعدوا",
+    "heard": "a'iddu",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a0573e2b710954a0",
+  "ar": "اقعدوا!",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "اقعدوا",
+    "heard": "i'iddu",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "اقعدوا",
+    "heard": "a'iddu",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "7486a07c715b4799",
+  "ar": "تعالوا، اقعدوا وكولوا!",
+  "problems": [
+   0.85,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "اقعدوا",
+    "heard": "a'idu",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "6c57e40168495221",
+  "ar": "اقلب",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "اقلب",
+    "heard": "alb",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "957a14348369d0ea",
+  "ar": "أكيد! شو بدِّك أعمل؟",
+  "problems": [
+   0.85,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "بدِّك",
+    "heard": "biddak",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "510cf344f1fb71fc",
+  "ar": "برافو! زيد شوي ملح، وقلّب.",
+  "problems": [
+   0.6,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "وقلّب",
+    "heard": "w-allab",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "وقلّب",
+    "heard": "u-'allab",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "bf2cfc10ff8184f5",
+  "ar": "بعد ساعة اقلب الطنجرة على الصينية. ما تخاف!",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "baʿda",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "اقلب",
+    "heard": "allib",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الطنجرة",
+    "heard": "eṭ-ṭanžarata",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "اقلب",
+    "heard": "'allibi",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الطنجرة",
+    "heard": "et-tanjarata",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4b2cd30e0067726d",
+  "ar": "بعد ساعة اقلبي الطنجرة على الصينية. ما تخافي!",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "baʿda",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "ccdc58bcd8ebe7b5",
+  "ar": "بعد ساعة، المقلوبة جاهزة.",
+  "problems": [
+   0.8,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "58a00a39836c693c",
+  "ar": "هلّق اقلبي الطنجرة على الصينية. ما تخافي!",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "اقلبي",
+    "heard": "elabbi",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "اقلبي",
+    "heard": "labbi",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "8e70b3431610639a",
+  "ar": "تعالوا، اقعدوا!",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "اقعدوا",
+    "heard": "a'du",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "اقعدوا",
+    "heard": "a'idu",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "9ce2902bc5bc6d0d",
+  "ar": "بعد ساعة، جودي نايمة.",
+  "problems": [
+   0.8,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "f5055caec36caf7d",
+  "ar": "أم سمير، في مشكلة كبيرة! أنا خايف.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "مشكلة",
+    "heard": "mushkilihi",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ }
+]
