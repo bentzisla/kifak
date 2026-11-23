@@ -1,0 +1,208 @@
+# Catch-up lesson (ADR 0023): words of level-vocab.yaml (catchUp: u13). Uses only u01-u13.
+# TODO(native): بالقطار בִּלְאִטַאר ו-بالطيّارة בִּטַּיַּארַה (ط שמשית) נכונים?
+# TODO(native): القطار بيوصل بسرعة: بيوصل בלי יעד, במובן "מגיע מהר", טבעי?
+id: u13.l7
+type: intro
+titleHe: "רכבת ומטוס"
+newItems:
+- w.itaar
+- w.tayyaara
+- w.mataar
+- w.biskleet
+- c.barkab
+- w.bisur3a
+- w.laween
+reviewItems:
+- f.bil_X
+- w.raayeh
+- w.3ala
+- w.tel_abib
+- w.haifa
+- w.baas
+- w.taksi
+- w.mahatta
+- c.kull_yom
+- c.byoosal
+- w.jaay
+- c.yalla
+- c.ween_raayeh
+- w.baaeed
+- c.biddi_arooh
+- f.keef_bawsal_la_X
+- w.sa3a
+- w.khamse
+- c.yislamo
+- c.maa_issalame
+exercises:
+- kind: intro_card
+  item: w.itaar
+- kind: intro_card
+  item: w.tayyaara
+- kind: listen_select
+  prompt: w.tayyaara
+  options:
+  - מטוס
+  - רכבת
+  - אופניים
+  - שדה תעופה
+  answer: 0
+- kind: intro_card
+  item: w.mataar
+- kind: intro_card
+  item: w.biskleet
+- kind: tip_card
+  titleHe: ברכבת, במטוס
+  bodyHe: |-
+    כמו {ar:بالباص}, גם {ar:بالقطار} (בִּלְאִטַאר, ברכבת) ו-{ar:بالطيّارة} (בִּטַּיַּארַה, במטוס).
+    ב-{ar:قطار} ה-{ar:ق} נשמעת א, כמו תמיד: אִטַאר.
+  examples:
+  - ar: بالقطار
+    heTranslit: בִּלְאִטַאר
+  - ar: بالطيّارة
+    heTranslit: בִּטַּיַּארַה
+- kind: tile_build
+  promptHe: הרכבת נוסעת לתל אביב.
+  answer:
+    ar: القطار رايح على تل أبيب.
+    heTranslit: אִלְאִטַאר רַאיֵח עַלַא תֵּל אַבִּיבּ.
+  distractors:
+  - طيّارة
+  - مطار
+  - جاي
+- kind: translate_select
+  promptHe: המטוס בשדה התעופה
+  options:
+  - ar: الطيّارة في المطار
+    heTranslit: אִטַּיַּארַה פִי אִלְמַטַאר
+  - ar: القطار في المحطّة
+    heTranslit: אִלְאִטַאר פִי אִלְמַחַטַּה
+  - ar: الباص في المحطّة
+    heTranslit: אִלְבַּאס פִי אִלְמַחַטַּה
+  - ar: التكسي في المطار
+    heTranslit: אִתַּכְּסִי פִי אִלְמַטַאר
+  answer: 0
+- kind: intro_card
+  item: c.barkab
+- kind: intro_card
+  item: w.bisur3a
+- kind: intro_card
+  item: w.laween
+- kind: tip_card
+  titleHe: לאן? ומה רוכבים
+  bodyHe: |-
+    {ar:لوين رايح؟} (לְוֵין רַאיֵח?) = לאן {אתה הולך|את הולכת}? גם {ar:وين رايح؟} שלמדת נכון.
+    {ar:بركب بسكليت} = אני {רוכב|רוכבת} על אופניים.
+    לאוטובוס עדיין אומרים {ar:اطلع على الباص}.
+  examples:
+  - ar: لوين رايح؟ / لوين رايحة؟
+    heTranslit: לְוֵין רַאיֵח? / לְוֵין רַאיְחַה?
+  - ar: بركب بسكليت
+    heTranslit: בַּרְכַּבּ בִּסְכְּלֵית
+- kind: tile_build
+  promptHe: אני {רוכב|רוכבת} על אופניים כל יום.
+  answer:
+    ar: بركب بسكليت كلّ يوم.
+    heTranslit: בַּרְכַּבּ בִּסְכְּלֵית כֻּלּ יוֹם.
+  distractors:
+  - بروح
+  - قطار
+  - مطار
+- kind: say_he_to_ar
+  promptHe: המטוס בשדה התעופה
+  target:
+    ar: الطيّارة في المطار.
+    heTranslit: אִטַּיַּארַה פִי אִלְמַטַאר.
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: أهلين! لوين رايح؟ / أهلين! لوين رايحة؟
+      heTranslit: אַהְלֵין! לְוֵין רַאיֵח? / אַהְלֵין! לְוֵין רַאיְחַה?
+      byGender:
+        m:
+          ar: أهلين! لوين رايح؟
+          heTranslit: אַהְלֵין! לְוֵין רַאיֵח?
+        f:
+          ar: أهلين! لوين رايحة؟
+          heTranslit: אַהְלֵין! לְוֵין רַאיְחַה?
+  - speaker: user
+    text:
+      ar: رايح على المطار. / رايحة على المطار.
+      heTranslit: רַאיֵח עַלַא אִלְמַטַאר. / רַאיְחַה עַלַא אִלְמַטַאר.
+      byGender:
+        m:
+          ar: رايح على المطار.
+          heTranslit: רַאיֵח עַלַא אִלְמַטַאר.
+        f:
+          ar: رايحة على المطار.
+          heTranslit: רַאיְחַה עַלַא אִלְמַטַאר.
+    userTask: say
+    hintHe: '{אני נוסע|אני נוסעת} לשדה התעופה.'
+    alsoAccept:
+    - ar: أنا رايح على المطار. / أنا رايحة على المطار.
+      heTranslit: אַנַא רַאיֵח עַלַא אִלְמַטַאר. / אַנַא רַאיְחַה עַלַא אִלְמַטַאר.
+      byGender:
+        m:
+          ar: أنا رايح على المطار.
+          heTranslit: אַנַא רַאיֵח עַלַא אִלְמַטַאר.
+        f:
+          ar: أنا رايحة على المطار.
+          heTranslit: אַנַא רַאיְחַה עַלַא אִלְמַטַאר.
+  - speaker: karim
+    text:
+      ar: بالباص؟ المطار بعيد.
+      heTranslit: בִּלְבַּאס? אִלְמַטַאר בַּעִיד.
+  - speaker: user
+    text:
+      ar: لأ، بالقطار. القطار بيوصل بسرعة.
+      heTranslit: לַאא, בִּלְאִטַאר. אִלְאִטַאר בִּיוּצַל בְּסֻרְעַה.
+    userTask: select
+    hintHe: "{אמור|אמרי} ש{אתה נוסע|את נוסעת} ברכבת, כי היא מגיעה מהר"
+    options:
+    - ar: لأ، بالقطار. القطار بيوصل بسرعة.
+      heTranslit: לַאא, בִּלְאִטַאר. אִלְאִטַאר בִּיוּצַל בְּסֻרְעַה.
+    - ar: لأ، بالطيّارة. المطار قريب.
+      heTranslit: לַאא, בִּטַּיַּארַה. אִלְמַטַאר אַרִיבּ.
+    - ar: بركب بسكليت كلّ يوم.
+      heTranslit: בַּרְכַּבּ בִּסְכְּלֵית כֻּלּ יוֹם.
+    answer: 0
+  - speaker: karim
+    text:
+      ar: يلّا بسرعة! القطار الساعة خمسة.
+      heTranslit: יַלַּא בְּסֻרְעַה! אִלְאִטַאר אִסַּאעַה ח'ַמְסֶה.
+  - speaker: user
+    text:
+      ar: يسلمو! مع السلامة.
+      heTranslit: יִסְלַמוּ! מַע אִסַּלַאמֶה.
+    userTask: speak
+    hintHe: "{הודה|הודי} ו{היפרד|היפרדי}"
+- kind: say_he_to_ar
+  promptHe: "{לאן אתה נוסע|לאן את נוסעת}?"
+  target:
+    ar: لوين رايح؟ / لوين رايحة؟
+    heTranslit: לְוֵין רַאיֵח? / לְוֵין רַאיְחַה?
+    byGender:
+      m:
+        ar: لوين رايح؟
+        heTranslit: לְוֵין רַאיֵח?
+      f:
+        ar: لوين رايحة؟
+        heTranslit: לְוֵין רַאיְחַה?
+  alsoAccept:
+  - ar: وين رايح؟ / وين رايحة؟
+    heTranslit: וֵין רַאיֵח? / וֵין רַאיְחַה?
+    byGender:
+      m:
+        ar: وين رايح؟
+        heTranslit: וֵין רַאיֵח?
+      f:
+        ar: وين رايحة؟
+        heTranslit: וֵין רַאיְחַה?
+- kind: listen_type
+  audio:
+    ar: يلّا بسرعة! الباص جاي.
+    heTranslit: יַלַּא בְּסֻרְעַה! אִלְבַּאס גַ'אי.
+  answers:
+  - يلّا بسرعة! الباص جاي.
+  explainHe: "{ar:بسرعة} = מהר. {ar:الباص جاي} = האוטובוס בא."
+  meaningHe: יאללה מהר! האוטובוס מגיע.

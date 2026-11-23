@@ -211,10 +211,6 @@ chapters:
       item: c.iktob
   - kind: exercise
     exercise:
-      kind: intro_card
-      item: c.khallis
-  - kind: exercise
-    exercise:
       kind: tip_card
       titleHe: 'הוראות בעבודה: לגבר ולאישה'
       bodyHe: 'בעבודה נותנים הרבה הוראות קצרות.
@@ -231,18 +227,10 @@ chapters:
         heTranslit: אֻכְּתֹבּ אִתַּאְרִיר, לַו סַמַחְתּ.
       - ar: خلّصي الشغل، لو سمحتِ.
         heTranslit: ח'ַלְּצִי אִשֻּׁע'וֹל, לַו סַמַחְתִּי.
-  - kind: exercise
-    exercise:
-      kind: intro_card
-      item: c.khallast
   - kind: insight
     move: anchor
     titleHe: חלאס
     bodyHe: '{ar:خلّص} ו"חלאס" של העברית באות מאותו שורש: ח׳-ל-צ. {ar:خلّص} היא "{סיים|סיימי}", ו-{ar:خلّصت} היא "סיימתי". מה שנגמר, הוא חלאס.'
-  - kind: exercise
-    exercise:
-      kind: intro_card
-      item: w.jahez
   - kind: exercise
     exercise:
       kind: fill_gap
@@ -263,10 +251,6 @@ chapters:
     bodyHe: '{ar:جاهز} ו"ג׳האז" של הסלנג העברי באות מאותו שורש, "להכין". ג׳האז הוא מכשיר, דבר שהוכן. {ar:جاهز} הוא מי או מה שמוכן: {ar:التقرير جاهز}.'
     items:
     - w.jahez
-  - kind: exercise
-    exercise:
-      kind: intro_card
-      item: w.bisur3a
   - kind: exercise
     exercise:
       kind: intro_card
@@ -612,10 +596,6 @@ chapters:
     exercise:
       kind: intro_card
       item: c.maw3ed_eltasleem
-  - kind: exercise
-    exercise:
-      kind: intro_card
-      item: w.la7add
   - kind: exercise
     exercise:
       kind: intro_card

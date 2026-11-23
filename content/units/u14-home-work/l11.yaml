@@ -1,0 +1,222 @@
+# Catch-up lesson (ADR 0023): words of level-vocab.yaml (catchUp: u14). Uses only u01-u14.
+# TODO(native): البسّة برّا، في الجنينة טבעי? ו-الصيدلية مسكّرة اليوم (ة=a אחרי ر)?
+id: u14.l11
+type: frame
+titleHe: "בגינה"
+newItems:
+- w.jneene
+- w.barra
+- w.bisse
+- w.kalb
+- w.maftooh
+- w.msakkar
+- w.jahez
+reviewItems:
+- w.fi
+- w.bayt
+- w.bab
+- w.shubbak
+- c.sakker
+- w.bank
+- w.saydaliyye
+- w.elyom
+- w.inta
+- w.ana
+- w.aah
+- c.yalla_nrooh
+- w.ween
+- w.takht
+- w.taht
+- w.matbakh
+- c.tamam
+- w.hallaq
+exercises:
+- kind: intro_card
+  item: w.jneene
+- kind: intro_card
+  item: w.barra
+- kind: intro_card
+  item: w.bisse
+- kind: intro_card
+  item: w.kalb
+- kind: tip_card
+  titleHe: בחוץ, בגינה
+  bodyHe: |-
+    {ar:برّا} (בַּרַּא) = בחוץ, ההפך של {ar:في البيت}.
+    {ar:بسّة} (בִּסֶּה) היא חתולה, וכך קוראים לכל חתול. {ar:كلب} (כַּלְבּ) הוא כלב.
+  examples:
+  - ar: البسّة برّا
+    heTranslit: אִלְבִּסֶּה בַּרַּא
+  - ar: الكلب في الجنينة
+    heTranslit: אִלְכַּלְבּ פִי אִלְג'ְנֵינֶה
+- kind: listen_select
+  prompt:
+    ar: البسّة برّا، في الجنينة.
+    heTranslit: אִלְבִּסֶּה בַּרַּא, פִי אִלְג'ְנֵינֶה.
+  options:
+  - החתולה בחוץ, בגינה.
+  - הכלב בחוץ, בגינה.
+  - החתולה במטבח, ליד הדלת.
+  - הכלב מתחת למיטה, בבית.
+  answer: 0
+- kind: tile_build
+  promptHe: הכלב בגינה.
+  answer:
+    ar: الكلب في الجنينة.
+    heTranslit: אִלְכַּלְבּ פִי אִלְג'ְנֵינֶה.
+  distractors:
+  - بسّة
+  - برّا
+  - تحت
+- kind: intro_card
+  item: w.maftooh
+- kind: intro_card
+  item: w.msakkar
+- kind: intro_card
+  item: w.jahez
+- kind: tip_card
+  titleHe: פתוח, סגור, מוכן
+  bodyHe: |-
+    {ar:مسكّر} (מְסַכַּר, סגור) בא מ-{ar:سكّر} (סגור!). ההפך: {ar:مفتوح} (מַפְתוּח).
+    על נקבה מוסיפים ة: {ar:الباب مسكّر}, {ar:الصيدلية مسكّرة}.
+    {ar:جاهز} (ג'ַאהֶז) = מוכן, {ar:جاهزة} = מוכנה.
+  examples:
+  - ar: الباب مفتوح
+    heTranslit: אִלְבַּאבּ מַפְתוּח
+  - ar: الصيدلية مسكّرة
+    heTranslit: אִצַּיְדַלִיֶּה מְסַכְּרַה
+- kind: fill_gap
+  meaningHe: הבנק סגור היום
+  sentence:
+    ar: البنك مسكّر اليوم.
+    heTranslit: אִלְבַּנְכּ מְסַכַּר אִלְיוֹם.
+  gapIndex: 1
+  options:
+  - مسكّر
+  - مفتوح
+  - جاهز
+  answer: 0
+  explainHe: "{ar:مسكّر} = סגור. {ar:مفتوح} = פתוח."
+- kind: say_he_to_ar
+  promptHe: החתולה בחוץ
+  target:
+    ar: البسّة برّا.
+    heTranslit: אִלְבִּסֶּה בַּרַּא.
+- kind: tile_build
+  promptHe: "הדלת פתוחה! {סגור|סגרי} את הדלת."
+  answer:
+    ar: الباب مفتوح! سكّر الباب.
+    heTranslit: אִלְבַּאבּ מַפְתוּח! סַכֵּר אִלְבַּאבּ.
+    byGender:
+      m:
+        ar: الباب مفتوح! سكّر الباب.
+        heTranslit: אִלְבַּאבּ מַפְתוּח! סַכֵּר אִלְבַּאבּ.
+      f:
+        ar: الباب مفتوح! سكّري الباب.
+        heTranslit: אִלְבַּאבּ מַפְתוּח! סַכְּרִי אִלְבַּאבּ.
+  distractors:
+  - مسكّر
+  - شباك
+  - جنينة
+- kind: dialogue
+  lines:
+  - speaker: judy
+    text:
+      ar: يلّا! إنتَ جاهز؟ / يلّا! إنتِ جاهزة؟
+      heTranslit: יַלַּא! אִנְתֶה ג'ַאהֶז? / יַלַּא! אִנְתִ ג'ַאהְזֶה?
+      byGender:
+        m:
+          ar: يلّا! إنتَ جاهز؟
+          heTranslit: יַלַּא! אִנְתֶה ג'ַאהֶז?
+        f:
+          ar: يلّا! إنتِ جاهزة؟
+          heTranslit: יַלַּא! אִנְתִ ג'ַאהְזֶה?
+  - speaker: user
+    text:
+      ar: آه، أنا جاهز. / آه، أنا جاهزة.
+      heTranslit: אַהּ, אַנַא ג'ַאהֶז. / אַהּ, אַנַא ג'ַאהְזֶה.
+      byGender:
+        m:
+          ar: آه، أنا جاهز.
+          heTranslit: אַהּ, אַנַא ג'ַאהֶז.
+        f:
+          ar: آه، أنا جاهزة.
+          heTranslit: אַהּ, אַנַא ג'ַאהְזֶה.
+    userTask: say
+    hintHe: 'כן, אני {מוכן|מוכנה}.'
+    alsoAccept:
+    - ar: آه، جاهز. / آه، جاهزة.
+      heTranslit: אַהּ, ג'ַאהֶז. / אַהּ, ג'ַאהְזֶה.
+      byGender:
+        m:
+          ar: آه، جاهز.
+          heTranslit: אַהּ, ג'ַאהֶז.
+        f:
+          ar: آه، جاهزة.
+          heTranslit: אַהּ, ג'ַאהְזֶה.
+  - speaker: judy
+    text:
+      ar: وين البسّة؟
+      heTranslit: וֵין אִלְבִּסֶּה?
+  - speaker: user
+    text:
+      ar: البسّة برّا، في الجنينة.
+      heTranslit: אִלְבִּסֶּה בַּרַּא, פִי אִלְג'ְנֵינֶה.
+    userTask: select
+    hintHe: "{אמור|אמרי} שהחתולה בחוץ, בגינה"
+    options:
+    - ar: البسّة برّا، في الجنينة.
+      heTranslit: אִלְבִּסֶּה בַּרַּא, פִי אִלְג'ְנֵינֶה.
+    - ar: البسّة تحت التخت.
+      heTranslit: אִלְבִּסֶּה תַחְת אִתַּחְ'תּ.
+    - ar: الكلب في المطبخ.
+      heTranslit: אִלְכַּלְבּ פִי אִלְמַטְבַּח'.
+    answer: 0
+  - speaker: judy
+    text:
+      ar: والباب؟ الباب مفتوح!
+      heTranslit: וּאִלְבַּאבּ? אִלְבַּאבּ מַפְתוּח!
+  - speaker: user
+    text:
+      ar: تمام، الباب مسكّر هلّق.
+      heTranslit: תַמַאם, אִלְבַּאבּ מְסַכַּר הַלַּא.
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} שהדלת סגורה עכשיו"
+    distractors:
+    - مفتوح
+    - جنينة
+    - كلب
+  - speaker: judy
+    text:
+      ar: يلّا نروح!
+      heTranslit: יַלַּא נְרוּח!
+- kind: say_he_to_ar
+  promptHe: "{אתה מוכן|את מוכנה}?"
+  target:
+    ar: إنتَ جاهز؟ / إنتِ جاهزة؟
+    heTranslit: אִנְתֶה ג'ַאהֶז? / אִנְתִ ג'ַאהְזֶה?
+    byGender:
+      m:
+        ar: إنتَ جاهز؟
+        heTranslit: אִנְתֶה ג'ַאהֶז?
+      f:
+        ar: إنتِ جاهزة؟
+        heTranslit: אִנְתִ ג'ַאהְזֶה?
+  alsoAccept:
+  - ar: جاهز؟ / جاهزة؟
+    heTranslit: ג'ַאהֶז? / ג'ַאהְזֶה?
+    byGender:
+      m:
+        ar: جاهز؟
+        heTranslit: ג'ַאהֶז?
+      f:
+        ar: جاهزة؟
+        heTranslit: ג'ַאהְזֶה?
+- kind: listen_type
+  audio:
+    ar: الصيدلية مسكّرة اليوم.
+    heTranslit: אִצַּיְדַלִיֶּה מְסַכְּרַה אִלְיוֹם.
+  answers:
+  - الصيدلية مسكّرة اليوم.
+  explainHe: "{ar:مسكّرة} = סגורה. {ar:الصيدلية} נקבה."
+  meaningHe: בית המרקחת סגור היום.
