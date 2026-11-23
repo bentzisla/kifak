@@ -1,0 +1,50 @@
+[
+ {
+  "key": "490c7dac33377507",
+  "take": 3,
+  "file": "490c7dac33377507.t3.mp3",
+  "text": "وين اِلْبَنْك؟ بعيد؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ {
+  "key": "490c7dac33377507",
+  "take": 4,
+  "file": "490c7dac33377507.t4.mp3",
+  "text": "وين اِلْبَنْك؟ بعيد؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ {
+  "key": "43a3c6afb452052f",
+  "take": 3,
+  "file": "43a3c6afb452052f.t3.mp3",
+  "text": "طيّب. خلّيني أشوف مسلسل؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ {
+  "key": "43a3c6afb452052f",
+  "take": 4,
+  "file": "43a3c6afb452052f.t4.mp3",
+  "text": "طيّب. خلّيني أشوف مسلسل؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ {
+  "key": "e2207fbe777f6cda",
+  "take": 3,
+  "file": "e2207fbe777f6cda.t3.mp3",
+  "text": "أريبِهْ؟ خمس دْأايِءْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "e2207fbe777f6cda",
+  "take": 4,
+  "file": "e2207fbe777f6cda.t4.mp3",
+  "text": "أريبِهْ؟ خمس دْأايِءْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+]
