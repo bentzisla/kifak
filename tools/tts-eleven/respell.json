@@ -1440,5 +1440,83 @@
   "heTranslit": "פַאצְ'יֶה",
   "send": "فَاضْيِه",
   "note": "free (f), faaḍye with the long first syllable stressed. The --imala form فاضيِهْ was heard with the weight on ض (Ben, u15 catch-up, 2026-11-21). He picked v4 فَاضْيِه in أنا مش فاضية هلّق. (390471c04d9ef3fd t3) and v3 فاضْيِهْ in the question إنتِ فاضية هلّق؟ (912481500acbd087 t5); فااضْيِه and فاضْيِة lost, and Gemini heard faddiyye in a v3 فاضْيِة take."
+ },
+ {
+  "ar": "مشتاق",
+  "heTranslit": "מִשְתַּאא",
+  "send": "مِشْتاءْ",
+  "note": "missing (m). Gemini heard tanwin (mishtaa'un); Ben, u16 catch-up, 2026-11-23: he picked v4 مِشْتاءْ (7bdb6e0a0ffc0675 t1)."
+ },
+ {
+  "ar": "مشتاقة",
+  "heTranslit": "מִשְתַּאאַה",
+  "send": "مِشْتاأَه",
+  "note": "missing (f). Gemini heard mishtaa'atan; Ben, u16 catch-up, 2026-11-23: he picked v4 مِشْتاأَه in both lines (471dfc5a3b78b3cf t2, 55d218f34ca24859 t2)."
+ },
+ {
+  "ar": "معصّبة",
+  "heTranslit": "מְעַצְּבֶּה",
+  "send": "مْعَصّْبِه",
+  "note": "angry (f). Ben, u16 catch-up, 2026-11-23: he marked the --imala take and picked v3 مْعَصّْبِه (923ba2e902b5fa4b t4)."
+ },
+ {
+  "ar": "معصّب",
+  "heTranslit": "מְעַצַּבּ",
+  "send": "مْعَصَّبْ",
+  "note": "angry (m). Ben, u16 catch-up, 2026-11-23: he marked ليش هوّه معصّب؟ and picked v4 مْعَصَّبْ (05d45d55e7a59d20 t1)."
+ },
+ {
+  "ar": "ببكي",
+  "heTranslit": "בַּבְּכִּי",
+  "send": "بَبْكي",
+  "note": "I cry (babki). Ben, u16 catch-up, 2026-11-23: he picked v4 بَبْكي (7b9b238afde7b253 t1)."
+ },
+ {
+  "ar": "سلامتكِ",
+  "heTranslit": "סַלַאמִתִכּ",
+  "send": "سَلامِتِك",
+  "note": "get well (to f), salaamitik. Gemini heard salamtak; Ben, u16 catch-up, 2026-11-23: he picked v4 سَلامِتِك (2a7fb5bb3c43a7bc t1) and سَلَامِتِك (026c13524229bfa7 t3)."
+ },
+ {
+  "ar": "سلامتك",
+  "heTranslit": "סַלַאמִתַכּ",
+  "send": "سَلَامِتَك",
+  "note": "get well (to m), salaamitak. Gemini heard salaamatuk; Ben, u16 catch-up, 2026-11-23: he picked v4 سَلَامِتَك (c8fd3ddb2976d1ef t3)."
+ },
+ {
+  "ar": "رشح",
+  "heTranslit": "רַשַח",
+  "send": "رَشَحْ",
+  "note": "a cold (rashaḥ). Ben, u16 catch-up, 2026-11-23: he picked v4 رَشَحْ in three lines (8bed5d700723dc64, c38ce5173ce0e71c, c90c5ef49286b7e1 t1)."
+ },
+ {
+  "ar": "كلّه",
+  "heTranslit": "כֻּלּוֹ",
+  "send": "كُلّو",
+  "note": "all of it (kullo). Ben, u16 catch-up, 2026-11-23: he picked كُلّو in جسمي كلّه بوجعني on v4 (2d301b747eba1b53 t2) and v3 (ab11af08ad02067b t4)."
+ },
+ {
+  "ar": "بوجعني",
+  "heTranslit": "בּוֹגַ'עְנִי",
+  "send": "بُوجَعْني",
+  "note": "hurts me (bojaʿni). Ben, u16 catch-up, 2026-11-23: he picked v4 بُوجَعْني (2d301b747eba1b53 t2) and v3 بوجَعْني (ab11af08ad02067b t4)."
+ },
+ {
+  "ar": "وقحّة",
+  "heTranslit": "וּאַחַּה",
+  "send": "وأَحَّه",
+  "note": "and a cough (aḥḥa). Ben, u16 catch-up, 2026-11-23: he picked v4 وأَحَّه (c38ce5173ce0e71c t1)."
+ },
+ {
+  "ar": "ومناخيري",
+  "heTranslit": "וּמַנַאח'ִירִי",
+  "send": "ومَناخيري",
+  "note": "and my nose. Ben, u16 catch-up, 2026-11-23: he picked v4 ومَناخيري (c90c5ef49286b7e1 t1)."
+ },
+ {
+  "ar": "بتوجعني",
+  "heTranslit": "בְּתוּגַ'עְנִי",
+  "send": "بْتوجَعْني",
+  "note": "hurts me (f subject). Ben, u16 catch-up, 2026-11-23: he picked v4 بْتوجَعْني (c90c5ef49286b7e1 t1)."
  }
 ]
