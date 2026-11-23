@@ -153,11 +153,11 @@ describe("sweepUsage", () => {
       .run();
   };
 
-  it("folds days older than 90 days into the monthly totals, deletes them, and keeps the rest", async () => {
+  it("folds days older than 180 days into the monthly totals, deletes them, and keeps the rest", async () => {
     // Its own far-away months, and a table without the rows of the tests above (they are older than this cut-off too).
     await env.DB.prepare("DELETE FROM usage_days").run();
-    const now = Date.parse("2031-06-15T03:17:00.000Z");
-    expect(USAGE_KEEP_DAYS).toBe(90);
+    const now = Date.parse("2031-09-13T03:17:00.000Z");
+    expect(USAGE_KEEP_DAYS).toBe(180);
     const cutoff = dayOf(now - USAGE_KEEP_DAYS * DAY_MS); // 2031-03-17
     expect(cutoff).toBe("2031-03-17");
     const a = newId();
@@ -166,10 +166,10 @@ describe("sweepUsage", () => {
     await insert(b, "2031-02-10", { goalMet: false, lessons: [{ lessonId: "u03.l2", completed: true, firstTryShare: 1 }], lessonsDone: 1, reviews: 0 });
     await insert(a, "2031-03-16");
     await insert(a, cutoff); // exactly at the limit: kept
-    await insert(a, "2031-06-14");
+    await insert(a, "2031-09-12");
 
     expect(await sweepUsage(env, new Date(now))).toBe(3);
-    expect((await rowsOf(a)).map((r) => r.day)).toEqual([cutoff, "2031-06-14"]);
+    expect((await rowsOf(a)).map((r) => r.day)).toEqual([cutoff, "2031-09-12"]);
     expect(await rowsOf(b)).toHaveLength(0);
 
     const lessons = (await env.DB.prepare("SELECT * FROM usage_lesson_months WHERE month LIKE '2031-%' ORDER BY month, lesson_id").all()).results;

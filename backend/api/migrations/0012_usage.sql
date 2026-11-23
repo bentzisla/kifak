@@ -5,9 +5,9 @@
 --   usage_days           one row per (analytics_id, local day), written once by POST /v1/usage (a second batch for the
 --                        same day is ignored). `lessons` and `kinds` are the day's JSON arrays as the strict wire schema
 --                        validated them (UsageLesson[], UsageKindStat[]): ids of the course, kind names and numbers only.
---                        `received_on` is the server's UTC date, not a timestamp. Deleted 90 days after `day` by the
+--                        `received_on` is the server's UTC date, not a timestamp. Deleted 180 days after `day` by the
 --                        daily sweep, which first folds the row into the two tables below.
---   usage_lesson_months  what stays beyond 90 days, per calendar month and lesson, with no analytics id: plays, how many
+--   usage_lesson_months  what stays beyond 180 days, per calendar month and lesson, with no analytics id: plays, how many
 --                        were played to the end, and the active seconds of the timed ones among those.
 --   usage_months         the same per month for the day totals: days with activity, lessons done, reviews, days the goal was met.
 CREATE TABLE usage_days (

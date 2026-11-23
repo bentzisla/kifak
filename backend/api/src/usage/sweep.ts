@@ -3,7 +3,7 @@ import type { Env } from "../env";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** A usage day is deleted this many days after the day it describes (ADR 0029 §3). */
-export const USAGE_KEEP_DAYS = 90;
+export const USAGE_KEEP_DAYS = 180;
 
 /**
  * Folds the usage days older than USAGE_KEEP_DAYS into the monthly totals (which have no analytics id) and deletes

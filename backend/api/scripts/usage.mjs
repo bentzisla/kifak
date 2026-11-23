@@ -6,7 +6,7 @@
 //
 //   pnpm --filter @app/api usage [--days N] [--json] [--local]
 //
-// `--days N`: the last N days (1 to 90, default 90: the Worker deletes older rows). `--json`: the numbers as JSON instead
+// `--days N`: the last N days (1 to 180, default 180: the Worker deletes older rows). `--json`: the numbers as JSON instead
 // of Markdown. `--local`: the local D1 of `wrangler dev` / `pnpm db:migrate:local` instead of the remote one. The SQL and
 // the arithmetic are in usageLib.mjs. Exit codes: 0 ok, 1 wrong usage or a failure.
 import { spawnSync } from "node:child_process";
@@ -38,7 +38,7 @@ function rows(sql, local) {
 }
 
 const argv = process.argv.slice(2);
-let days = 90;
+let days = 180;
 let json = false;
 let local = false;
 for (let i = 0; i < argv.length; i++) {

@@ -85,7 +85,7 @@ describe("the deployed wiring", () => {
 
   it("the privacy policy says what the anonymous usage data is, how long it is kept and how to turn it off (ADR 0029 §4)", async () => {
     const html = await (await get("/privacy")).text();
-    for (const text of ["נתוני שימוש אנונימיים", "שיפור הקורס: שליחת נתוני שימוש אנונימיים", "90 יום", "Anonymous usage data", "90 days", "not linked to your account"]) {
+    for (const text of ["נתוני שימוש אנונימיים", "שיפור הקורס: שליחת נתוני שימוש אנונימיים", "180 יום", "Anonymous usage data", "180 days", "not linked to your account"]) {
       expect(html, text).toContain(text);
     }
     // The old promise is gone: it would be false now.

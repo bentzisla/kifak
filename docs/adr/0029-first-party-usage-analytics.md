@@ -28,7 +28,7 @@ Not sent: the account, email or name, the answers themselves, audio, free text, 
 
 ### 3. Identity
 
-A random analytics id, made on the device, unrelated to the account and to the stats id of ADR 0018. Resetting analytics or deleting the account's data makes a new one. The Worker stores rows by that id for 90 days and aggregates beyond that.
+A random analytics id, made on the device, unrelated to the account and to the stats id of ADR 0018. Resetting analytics or deleting the account's data makes a new one. The Worker stores rows by that id for 180 days and aggregates beyond that (180 by Ben, 2026-11-23, before the first release; the proposal said 90).
 
 ### 4. Consent
 
@@ -45,7 +45,7 @@ A script beside `backend/api/scripts/reports.mjs` prints: median active time per
 - §2–§5 as built (1.10.65):
   - Wire format: `UsageBatch` in `packages/sync-protocol/src/usage.ts`, strict, closed patterns and numbers only. The log and the day's entry: `packages/core/src/usage`. Device side (switch, id, log): `apps/mobile/src/data/usage.ts`; sender: `apps/mobile/src/features/usage`. Worker: `POST /v1/usage` (`backend/api/src/routes/usage.ts`, outside the auth gate, so no token is read), tables `usage_days`, `usage_lesson_months`, `usage_months` (migration `0012_usage.sql`), the daily sweep `src/usage/sweep.ts`, the report `pnpm --filter @app/api usage`.
   - "Per lesson" covers path lessons (a checkpoint, a review and a deep chapter are not listed; reviews are counted). A lesson is "left" when the learner leaves through the exit dialog; an app that was killed mid-lesson notes nothing. "Median active seconds" per kind is the median first-try answer time of the kinds the engine times (not dialogues or stories).
-  - Only finished local days are sent, a week back at most; a day leaves the device when it was delivered. The Worker keeps the first batch of an (id, day), stores the UTC date it arrived and nothing else of the request, and after 90 days keeps monthly totals per lesson with no id. The per-kind numbers do not survive the 90 days.
+  - Only finished local days are sent, a week back at most; a day leaves the device when it was delivered. The Worker keeps the first batch of an (id, day), stores the UTC date it arrived and nothing else of the request, and after 180 days keeps monthly totals per lesson with no id. The per-kind numbers do not survive the 180 days.
   - The analytics id is 128 random bits. It lives in the store's key/value table, so "reset progress", removing an account's data from the device, and turning the switch off all delete it. The learner's "off" survives a reset. The switch is per local store, like the other device settings.
   - A dev build, a test, the e2e export and a build without a backend note nothing and show no switch.
   - Learners who onboarded before 1.10.65 never saw the onboarding sentence: they are told by a What's new line in that release, which is the notice the privacy policy (§8 there) promises for a change of substance.

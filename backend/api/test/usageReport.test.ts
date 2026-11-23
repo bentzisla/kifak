@@ -13,9 +13,9 @@ const insert = (id: string, day: string, lessons: unknown[], kinds: unknown[], l
     .run();
 
 describe("usage report", () => {
-  it("sinceDay counts back from now and refuses anything but 1 to 90 whole days", () => {
+  it("sinceDay counts back from now and refuses anything but 1 to 180 whole days", () => {
     expect(sinceDay(new Date("2032-03-31T10:00:00.000Z"), 30)).toBe("2032-03-01");
-    for (const bad of [0, 91, 1.5, Number.NaN]) expect(() => sinceDay(new Date(), bad)).toThrow();
+    for (const bad of [0, 181, 1.5, Number.NaN]) expect(() => sinceDay(new Date(), bad)).toThrow();
     expect(() => lessonRowsSql("2032-03-01' OR 1=1 --")).toThrow();
     expect(() => kindRowsSql("x")).toThrow();
     expect(() => totalsSql("")).toThrow();

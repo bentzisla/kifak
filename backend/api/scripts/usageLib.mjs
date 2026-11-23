@@ -6,7 +6,7 @@ const DAY = /^\d{4}-\d{2}-\d{2}$/;
 /** The UTC date `days` days before `now`: the report reads usage days from it on. */
 export function sinceDay(now, days) {
   if (!(now instanceof Date) || Number.isNaN(now.getTime())) throw new Error("now must be a valid Date");
-  if (!Number.isInteger(days) || days < 1 || days > 90) throw new Error("days must be a whole number from 1 to 90");
+  if (!Number.isInteger(days) || days < 1 || days > 180) throw new Error("days must be a whole number from 1 to 180");
   return new Date(now.getTime() - days * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 

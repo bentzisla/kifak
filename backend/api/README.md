@@ -22,7 +22,7 @@ src/routes/invitePage.ts GET /i/:code, the public landing page of a shared invit
 src/routes/account.ts GET /account/delete (static Hebrew/English page)
 src/routes/clientErrors.ts POST /v1/client-errors (the app's error reports; public, mounted in app.ts before the auth gate, no D1)
 src/routes/usage.ts   POST /v1/usage (the anonymous daily usage batch, ADR 0029; public, mounted before the auth gate, writes usage_days)
-src/usage/            sweep.ts (the daily fold of usage days older than 90 days into monthly totals, then their deletion)
+src/usage/            sweep.ts (the daily fold of usage days older than 180 days into monthly totals, then their deletion)
 src/auth/             gate.ts (the auth middleware), google.ts (ID token check), tokens.ts (access/refresh tokens), sweep.ts (the daily cleanup of dead sessions), view.ts
 src/sync/             screen.ts (per-event checks), plan.ts (duplicates, caps, quota), counting.ts (does a session count for friends), activity.ts + stats.ts (user_stats), limits.ts
 src/friends/          relations.ts (relation + block checks), follow.ts and block.ts (the atomic writes), views.ts (friend rows and their order),
@@ -296,7 +296,7 @@ Migrations are append-only: add `migrations/0002_<name>.sql`, never edit one tha
 
 ## Free tier
 
-Workers: 100,000 requests/day, 5 cron triggers (one is used: the daily sweep of dead sessions, old nudges, stale follow requests, old problem reports and usage days over 90 days old, under "Security notes" and "Problem reports"). D1: 100,000 rows written and 5 million rows read per day, 5 GB. Static assets: unlimited requests. Since 2026-09-01 D1 queries fail once a daily free limit is exceeded; the app is offline-first, so sync simply retries later. One finished session costs one `events` row plus one `user_stats` upsert, which D1 bills as about 6 rows written because index entries count (see the cost table above); Workers Free also allows only 10 ms of CPU per request, and validating a maximal push of 200 sessions with 30 reviews each takes about 10 ms, so a client should send at most a few dozen events per request. `/v1/health` touches no binding. See ADR 0007 section 2 for the budget and the portability rule (Hono and Drizzle run on Node, Bun and Deno; no Cloudflare-only API outside `env.ts` and `db/client.ts`).
+Workers: 100,000 requests/day, 5 cron triggers (one is used: the daily sweep of dead sessions, old nudges, stale follow requests, old problem reports and usage days over 180 days old, under "Security notes" and "Problem reports"). D1: 100,000 rows written and 5 million rows read per day, 5 GB. Static assets: unlimited requests. Since 2026-09-01 D1 queries fail once a daily free limit is exceeded; the app is offline-first, so sync simply retries later. One finished session costs one `events` row plus one `user_stats` upsert, which D1 bills as about 6 rows written because index entries count (see the cost table above); Workers Free also allows only 10 ms of CPU per request, and validating a maximal push of 200 sessions with 30 reviews each takes about 10 ms, so a client should send at most a few dozen events per request. `/v1/health` touches no binding. See ADR 0007 section 2 for the budget and the portability rule (Hono and Drizzle run on Node, Bun and Deno; no Cloudflare-only API outside `env.ts` and `db/client.ts`).
 
 ## Usage data
 
@@ -304,15 +304,15 @@ ADR 0029 §2–§5. The app sends `POST /v1/usage` at most once a day, from gues
 
 What is stored (migration `0012_usage.sql`): one row per (`analytics_id`, `day`) in `usage_days`, with the two lists as JSON, the app version, the platform, the content schema version and `received_on`, the server's UTC date. No IP (it is only an in-memory limiter key), no user agent, no time of day, and no column that links a row to `users`. `analytics_id` is 32 random hex characters made on the device; it changes when the learner resets progress or turns the Settings switch off and on. The first batch of an (id, day) is kept and a later one is ignored; a day in the future or more than 9 days old is dropped. The answer is always 204.
 
-Retention: the daily Cron Trigger (`src/usage/sweep.ts`) folds days older than 90 days into `usage_lesson_months` (month, lesson: plays, completions, timed completions, active seconds) and `usage_months` (month: active days, lessons done, reviews, goal days), neither of which has an analytics id, and deletes the rows, in one D1 batch. The per-kind numbers are not kept beyond the 90 days. Deleting an account does not touch these tables: nothing in them belongs to an account.
+Retention: the daily Cron Trigger (`src/usage/sweep.ts`) folds days older than 180 days into `usage_lesson_months` (month, lesson: plays, completions, timed completions, active seconds) and `usage_months` (month: active days, lessons done, reviews, goal days), neither of which has an analytics id, and deletes the rows, in one D1 batch. The per-kind numbers are not kept beyond the 180 days. Deleting an account does not touch these tables: nothing in them belongs to an account.
 
 Limits, per isolate and in memory like the other limiters: 5 batches a minute per IP, 30 a minute in all, 5,000 per 24 hours in all (7 rows a batch at most, so a flood cannot spend the D1 write quota of the day). A real install sends one request a day.
 
 Reading it: there is no read endpoint.
 
 ```bash
-pnpm --filter @app/api usage                 # the last 90 days as Markdown: totals, a table per lesson, a table per exercise kind
-pnpm --filter @app/api usage --days 30       # a shorter period (1 to 90)
+pnpm --filter @app/api usage                 # the last 180 days as Markdown: totals, a table per lesson, a table per exercise kind
+pnpm --filter @app/api usage --days 30       # a shorter period (1 to 180)
 pnpm --filter @app/api usage --json --local  # as JSON; --local reads the local D1
 ```
 

@@ -292,7 +292,7 @@ export const usageDays = sqliteTable(
   (t) => [primaryKey({ columns: [t.analyticsId, t.day] }), index("idx_usage_days_day").on(t.day)],
 );
 
-/** Usage older than 90 days, per month and lesson, with no analytics id (written by the daily sweep with raw SQL). */
+/** Usage older than 180 days, per month and lesson, with no analytics id (written by the daily sweep with raw SQL). */
 export const usageLessonMonths = sqliteTable(
   "usage_lesson_months",
   {
@@ -306,7 +306,7 @@ export const usageLessonMonths = sqliteTable(
   (t) => [primaryKey({ columns: [t.month, t.lessonId] })],
 );
 
-/** Usage older than 90 days, per month: the day totals (written by the daily sweep with raw SQL). */
+/** Usage older than 180 days, per month: the day totals (written by the daily sweep with raw SQL). */
 export const usageMonths = sqliteTable("usage_months", {
   month: text("month").primaryKey(),
   activeDays: integer("active_days").notNull(),
