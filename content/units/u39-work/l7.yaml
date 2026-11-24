@@ -1,0 +1,177 @@
+id: u39.l7
+type: listening
+titleHe: הודעה מהעבודה
+newItems: []
+reviewItems:
+- c.mnittsel_feek
+- c.3indi_muqaabale
+- c.shift_leil
+- c.dawaam_kaamil
+- c.nuss_dawaam
+- w.ma3aash
+- c.bissaa3a
+- c.alo
+exercises:
+- kind: tip_card
+  titleHe: מקשיבים להודעה
+  bodyHe: |-
+    בהודעה מהעבודה מקשיבים לשלושה דברים:
+    - מתי: {ar:بكرا}, {ar:الساعة تمانية}
+    - כמה: {ar:دوام كامل}, {ar:نصّ دوام}
+    - מה עכשיו: {ar:منتّصل فيك}
+  examples:
+  - ar: بكرا الساعة عشرة عندك مقابلة.
+    heTranslit: בֻּכְּרַא אִסַּאעַה עַשְרַה עִנְדַכּ מֻאַאבְּלֶה.
+    meaningHe: מחר בעשר יש לך ראיון.
+    speaker: rana
+- kind: listen_select
+  prompt:
+    ar: بكرا الساعة عشرة عندك مقابلة.
+    heTranslit: בֻּכְּרַא אִסַּאעַה עַשְרַה עִנְדַכּ מֻאַאבְּלֶה.
+    speaker: rana
+  options:
+  - מחר בעשר יש לך ראיון.
+  - היום בעשר יש לך משמרת.
+  - מחר בשמונה אתה מתחיל לעבוד.
+  - הראיון היה אתמול בעשר.
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: بشتغل دوام كامل، وبالليل بدرس.
+    heTranslit: בַּשְתְע'ֵל דַוַאם כַּאמֵל, וּבִּלֵּיל בַּדְרֻס.
+    speaker: karim
+  options:
+  - אני עובד משרה מלאה, ובלילה אני לומד.
+  - אני עובד חצי משרה, ובלילה אני ישן.
+  - אני לומד ביום ועובד בלילה.
+  - אין לי עבודה, אז אני לומד.
+  answer: 0
+- kind: listen_type
+  audio:
+    ar: منتّصل فيك.
+    heTranslit: מְנִתְּצֵל פִיכּ.
+    speaker: rana
+  answers:
+  - منتصل فيك
+  - منتّصل فيك
+  meaningHe: נתקשר אליך.
+- kind: dialogue
+  lines:
+  - speaker: rana
+    text:
+      ar: ألو، مرحبا. معك رنا من الشركة.
+      heTranslit: אַלוֹ, מַרְחַבַּא. מַעַכּ רַנַא מִן אִשִּרְכֶּה.
+  - speaker: user
+    text:
+      ar: أهلا رنا! كيفك؟
+      heTranslit: אַהְלַן רַנַא! כִּיפִכּ?
+    userTask: say
+    hintHe: שלום רנא! מה שלומך?
+  - speaker: rana
+    text:
+      ar: منيحة. بدّك تيجي على مقابلة بكرا؟
+      heTranslit: מְנִיחַה. בִּדַּכּ תִיגִ'י עַלַא מֻאַאבְּלֶה בֻּכְּרַא?
+  - speaker: user
+    text:
+      ar: آه، أكيد!
+      heTranslit: אַהּ, אַכִּיד!
+    userTask: select
+    options:
+    - ar: آه، أكيد!
+      heTranslit: אַהּ, אַכִּיד!
+    - ar: تركت الشغل.
+      heTranslit: תַרַכְּת אִשֻּׁע'וֹל.
+    - ar: أنا تعبان.
+      heTranslit: אַנַא תַּעְבַּאן.
+    answer: 0
+    hintHe: '{הסכם|הסכימי}: כן, בטח!'
+  - speaker: rana
+    text:
+      ar: الشغل دوام كامل. عندك خبرة؟
+      heTranslit: אִשֻּׁע'וֹל דַוַאם כַּאמֵל. עִנְדַכּ חִ'בְּרַה?
+  - speaker: user
+    text:
+      ar: آه، عندي خبرة، وبتعلّم بسرعة.
+      heTranslit: אַהּ, עִנְדִי חִ'בְּרַה, וּבַּתְעַלַּם בְּסֻרְעַה.
+    userTask: tile_build
+    distractors:
+    - معاش
+    - شيفت
+    hintHe: כן, יש לי ניסיון, ואני לומד מהר.
+  - speaker: rana
+    text:
+      ar: ممتاز. بكرا الساعة عشرة.
+      heTranslit: מֻמְתַאז. בֻּכְּרַא אִסַּאעַה עַשְרַה.
+  - speaker: user
+    text:
+      ar: تمام. يسلمو!
+      heTranslit: תַמַאם. יִסְלַמוּ!
+    userTask: speak
+    hintHe: '{אמור|אמרי}: מצוין. תודה!'
+- kind: read_select
+  prompt:
+    ar: مجد بيشتغل نصّ دوام عند أبو سمير، تلاتين شيكل بالساعة.
+    heTranslit: מַג'ְד בִּישְׁתְעֵ'ל נֻצּ דַוַאם עִנְד אַבּוּ סְמִיר, תְלַאתִין שֵיכֶּל בִּסַּאעַה.
+  options:
+  - מג'ד עובד חצי משרה אצל אבו סמיר, שלושים שקל לשעה.
+  - מג'ד עובד משרה מלאה אצל אבו סמיר.
+  - אבו סמיר משלם למג'ד שלושים שקל ליום.
+  - מג'ד מחפש עבודה אצל אבו סמיר.
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: عندي شيفت ليل بالمستشفى.
+    heTranslit: עִנְדִי שִיפְת לֵיל בִּלְמֻסְתַשְׁפַא.
+    speaker: samira
+  options:
+  - יש לי משמרת לילה בבית החולים.
+  - יש לי ראיון בבית החולים.
+  - אני עובדת בבוקר בבית החולים.
+  - עזבתי את העבודה בבית החולים.
+  answer: 0
+- kind: tile_build_he
+  prompt:
+    ar: لقيت شغل جديد، والمعاش منيح.
+    heTranslit: לַאֵית שֻׁע'וֹל גְ'דִיד, וּאִלְמַעַאש מְנִיח.
+    speaker: gilad
+  answerHe: מצאתי עבודה חדשה, והמשכורת טובה
+  distractorsHe:
+  - עזבתי
+  - קידום
+- kind: type_ar
+  promptHe: ניסיון
+  answers:
+  - خبرة
+- kind: say_he_to_ar
+  promptHe: יש לי ראיון מחר
+  target:
+    ar: عندي مقابلة بكرا.
+    heTranslit: עִנְדִי מֻאַאבְּלֶה בֻּכְּרַא.
+- kind: say_he_to_ar
+  promptHe: הלוואי! אבל אני לא יכול היום.
+  target:
+    ar: يا ريت! بس ما بقدر اليوم.
+    heTranslit: יַא רֵית! בַּס מַא בַּאְדַר אִלְיוֹם.
+- kind: translate_select
+  promptHe: יש לי משמרת לילה בבית החולים
+  options:
+  - ar: عندي شيفت ليل بالمستشفى.
+    heTranslit: עִנְדִי שִיפְת לֵיל בִּלְמֻסְתַשְׁפַא.
+  - ar: عندي مقابلة بالمستشفى.
+    heTranslit: עִנְדִי מֻאַאבְּלֶה בִּלְמֻסְתַשְׁפַא.
+  - ar: بشتغل دوام كامل.
+    heTranslit: בַּשְתְע'ֵל דַוַאם כַּאמֵל.
+  - ar: تركت الشغل.
+    heTranslit: תַרַכְּת אִשֻּׁע'וֹל.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: بدّك دوام كامل ولّا نصّ دوام؟
+    heTranslit: בִּדַּכּ דַוַאם כַּאמֵל וַלַּא נֻצּ דַוַאם?
+    speaker: rana
+  expected:
+  - ar: دوام كامل.
+    heTranslit: דַוַאם כַּאמֵל.
+  - ar: نصّ دوام.
+    heTranslit: נֻצּ דַוַאם.
+  promptHe: רנא שואלת אם {אתה רוצה|את רוצה} משרה מלאה או חצי משרה. {ענה|עני}.

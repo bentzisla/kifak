@@ -1,0 +1,124 @@
+id: u39.l4
+type: intro
+titleHe: בראיון
+newItems:
+- c.ihkeeli_3an_halak
+- c.bat3allam_bsur3a
+- c.emta_bballish
+- c.mnittsel_feek
+- c.kam_saa3a_bil_usbu3
+reviewItems:
+- c.3indi_khibre
+- c.ma_3indi_khibre
+- w.emta
+- w.bisur3a
+- c.bit3allam
+- w.usbu3
+- c.addesh_elma3aash
+exercises:
+- kind: tip_card
+  titleHe: מה שומעים בראיון
+  bodyHe: |-
+    המראיין אומר:
+    - {ar:احكيلي عن حالك} = ספר לי על עצמך
+    - {ar:منتّصل فيك} = נתקשר אליך
+    ואתם שואלים: {ar:إيمتى ببلّش؟} = מתי אני מתחיל?
+  examples:
+  - ar: احكيلي عن حالك.
+    heTranslit: אִחְכִּילִי עַן חַאלַכּ.
+    meaningHe: ספר לי על עצמך.
+    speaker: rana
+- kind: intro_card
+  item: c.ihkeeli_3an_halak
+- kind: intro_card
+  item: c.bat3allam_bsur3a
+- kind: listen_select
+  prompt:
+    ar: ما عندي خبرة، بس بتعلّم بسرعة.
+    heTranslit: מַא עִנְדִי חִ'בְּרַה, בַּס בַּתְעַלַּם בְּסֻרְעַה.
+    speaker: majd
+  options:
+  - אין לי ניסיון, אבל אני לומד מהר.
+  - יש לי ניסיון, ואני עובד מהר.
+  - אין לי זמן ללמוד.
+  - אני לומד, אבל לאט.
+  answer: 0
+- kind: intro_card
+  item: c.emta_bballish
+- kind: intro_card
+  item: c.mnittsel_feek
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: إيمتى ببلّش؟
+      heTranslit: אֵימְתַא בְּבַּלֵּש?
+    he: מתי אני מתחיל?
+  - ar:
+      ar: منتّصل فيك
+      heTranslit: מְנִתְּצֵל פִיכּ
+    he: נתקשר אליך
+  - ar:
+      ar: بتعلّم بسرعة
+      heTranslit: בַּתְעַלַּם בְּסֻרְעַה
+    he: אני לומד מהר
+  - ar:
+      ar: عندي خبرة
+      heTranslit: עִנְדִי חִ'בְּרַה
+    he: יש לי ניסיון
+- kind: intro_card
+  item: c.kam_saa3a_bil_usbu3
+- kind: translate_select
+  promptHe: כמה שעות בשבוע?
+  options:
+  - ar: كم ساعة بالأسبوع؟
+    heTranslit: כַּם סַאעַה בִּלְאֻסְבּוּע?
+  - ar: قدّيش الساعة؟
+    heTranslit: אַדֵּיש אִסַּאעַה?
+  - ar: قدّيش المعاش؟
+    heTranslit: אַדֵּיש אִלְמַעַאש?
+  - ar: إيمتى ببلّش؟
+    heTranslit: אֵימְתַא בְּבַּלֵּש?
+  answer: 0
+- kind: tile_build
+  promptHe: אין לי ניסיון, אבל אני לומד מהר
+  answer:
+    ar: ما عندي خبرة، بس بتعلّم بسرعة.
+    heTranslit: מַא עִנְדִי חִ'בְּרַה, בַּס בַּתְעַלַּם בְּסֻרְעַה.
+  distractors:
+  - مقابلة
+  - معاش
+- kind: say_he_to_ar
+  promptHe: מתי אני מתחיל?
+  target:
+    ar: إيمتى ببلّش؟
+    heTranslit: אֵימְתַא בְּבַּלֵּש?
+- kind: type_ar
+  promptHe: מתי
+  answers:
+  - إيمتى
+  - ايمتى
+  answersTranslit:
+  - אימתא
+- kind: say_he_to_ar
+  promptHe: אני לומד מהר
+  target:
+    ar: بتعلّم بسرعة.
+    heTranslit: בַּתְעַלַּם בְּסֻרְעַה.
+- kind: speak_respond
+  questionAudio:
+    ar: عندك خبرة؟ / عندِك خبرة؟
+    heTranslit: עִנְדַכּ חִ'בְּרַה? / עִנְדִכּ חִ'בְּרַה?
+    speaker: rana
+    byGender:
+      m:
+        ar: عندك خبرة؟
+        heTranslit: עִנְדַכּ חִ'בְּרַה?
+      f:
+        ar: عندِك خبرة؟
+        heTranslit: עִנְדִכּ חִ'בְּרַה?
+  expected:
+  - ar: آه، عندي خبرة.
+    heTranslit: אַהּ, עִנְדִי חִ'בְּרַה.
+  - ar: ما عندي خبرة، بس بتعلّم بسرعة.
+    heTranslit: מַא עִנְדִי חִ'בְּרַה, בַּס בַּתְעַלַּם בְּסֻרְעַה.
+  promptHe: 'רנא שואלת בראיון אם יש לך ניסיון. {ענה|עני}: אין לי, אבל אני לומד מהר.'

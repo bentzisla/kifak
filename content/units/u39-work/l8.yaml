@@ -1,0 +1,122 @@
+id: u39.l8
+type: grammar
+titleHe: בונים משפטים על העבודה
+newItems: []
+reviewItems:
+- c.la2eet_shughol
+- c.akhadt_tarqiye
+- c.tarakt_eshshughol
+- w.ziyaade
+- c.bdawwer_3ala_shughol
+- c.3indi_khibre
+- c.bahibb_shughli
+- w.mut3ib
+exercises:
+- kind: tip_card
+  titleHe: מה קרה בעבודה
+  bodyHe: |-
+    מספרים מה השתנה, בעבר:
+    - {ar:لقيت شغل} = מצאתי עבודה
+    - {ar:أخدت ترقية} = קיבלתי קידום
+    - {ar:تركت الشغل} = עזבתי את העבודה
+    ומחברים עם {ar:بس} ו-{ar:لأنّو}.
+  examples:
+  - ar: تركت الشغل، لأنّو المعاش مش منيح.
+    heTranslit: תַרַכְּת אִשֻּׁע'וֹל, לַאַנּוּ אִלְמַעַאש מִש מְנִיח.
+    meaningHe: עזבתי את העבודה, כי המשכורת לא טובה.
+    speaker: shir
+- kind: listen_select
+  prompt:
+    ar: تركت الشغل، لأنّو المعاش مش منيح.
+    heTranslit: תַרַכְּת אִשֻּׁע'וֹל, לַאַנּוּ אִלְמַעַאש מִש מְנִיח.
+    speaker: shir
+  options:
+  - עזבתי את העבודה, כי המשכורת לא טובה.
+  - מצאתי עבודה, והמשכורת טובה.
+  - קיבלתי קידום, אבל המשכורת לא השתנתה.
+  - אני עובדת, אבל אין משכורת.
+  answer: 0
+- kind: tile_build
+  promptHe: קיבלתי קידום ותוספת
+  answer:
+    ar: أخدت ترقية وزيادة.
+    heTranslit: אַחַ'דְת תַרְאִיֶה וּזְיַאדֶה.
+  distractors:
+  - مقابلة
+  - تركت
+- kind: tile_build
+  promptHe: עזבתי את העבודה, כי המשכורת לא טובה
+  answer:
+    ar: تركت الشغل، لأنّو المعاش مش منيح.
+    heTranslit: תַרַכְּת אִשֻּׁע'וֹל, לַאַנּוּ אִלְמַעַאש מִש מְנִיח.
+  distractors:
+  - لقيت
+  - خبرة
+- kind: fill_gap
+  sentence:
+    ar: لقيت شغل جديد بحيفا.
+    heTranslit: לַאֵית שֻׁע'וֹל גְ'דִיד בְּחֵיפַא.
+    speaker: gilad
+  gapIndex: 0
+  options:
+  - لقيت
+  - تركت
+  - بدوّر
+  answer: 0
+  meaningHe: מצאתי עבודה חדשה בחיפה.
+  explainHe: '{ar:لقيت} = מצאתי. העבודה כבר נמצאה.'
+- kind: say_he_to_ar
+  promptHe: מצאתי עבודה!
+  target:
+    ar: لقيت شغل!
+    heTranslit: לַאֵית שֻׁע'וֹל!
+- kind: say_he_to_ar
+  promptHe: אני מחפש עבודה, אבל אין לי ניסיון
+  target:
+    ar: بدوّر على شغل، بس ما عندي خبرة.
+    heTranslit: בְּדַוֵּר עַלַא שֻׁע'וֹל, בַּס מַא עִנְדִי חִ'בְּרַה.
+- kind: type_ar
+  promptHe: תוספת (במשכורת)
+  answers:
+  - زيادة
+- kind: translate_select
+  promptHe: אני אוהב את העבודה שלי, אבל היא מעייפת
+  options:
+  - ar: بحبّ شغلي، بس متعب.
+    heTranslit: בַּחִבּ שֻׁע'לִי, בַּס מֻתְעֵבּ.
+  - ar: تركت شغلي، لأنّو متعب.
+    heTranslit: תַרַכְּת שֻׁע'לִי, לַאַנּוּ מֻתְעֵבּ.
+  - ar: شغلي منيح كتير.
+    heTranslit: שֻׁע'לִי מְנִיח כְּתִיר.
+  - ar: بدوّر على شغل.
+    heTranslit: בְּדַוֵּר עַלַא שֻׁע'וֹל.
+  answer: 0
+- kind: tile_build
+  promptHe: אני עובד חצי משרה, ובלילה אני לומד
+  answer:
+    ar: بشتغل نصّ دوام، وبالليل بدرس.
+    heTranslit: בַּשְתְע'ֵל נֻצּ דַוַאם, וּבִּלֵּיל בַּדְרֻס.
+  distractors:
+  - شيفت
+  - كامل
+- kind: speak
+  target:
+    ar: لقيت شغل جديد.
+    heTranslit: לַאֵית שֻׁע'וֹל גְ'דִיד.
+  promptHe: 'אמרו בקול: מצאתי עבודה חדשה.'
+- kind: say_he_to_ar
+  promptHe: אני מחכה כבר שעה
+  target:
+    ar: صارلي ساعة بستنّى.
+    heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא.
+- kind: speak_respond
+  questionAudio:
+    ar: شو صار مع الشغل؟
+    heTranslit: שוּ צַאר מַע אִשֻּׁע'וֹל?
+    speaker: shir
+  expected:
+  - ar: لقيت شغل!
+    heTranslit: לַאֵית שֻׁע'וֹל!
+  - ar: أخدت ترقية!
+    heTranslit: אַחַ'דְת תַרְאִיֶה!
+  promptHe: 'שיר שואלת מה קרה עם העבודה. {ספר|ספרי}: מצאתי עבודה!'

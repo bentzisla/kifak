@@ -1,0 +1,81 @@
+# TODO(native): {ar:مقابلة} ("ראיון"): התעתיק מֻאַאבְּלֶה, עם ק = א. נפוץ, או אומרים {ar:إنترفيو}?
+# TODO(native): {ar:معاش} ("משכורת"): נפוץ בגליל, או {ar:راتب}? ({ar:راتب} נשמע ספרותי יותר.)
+# TODO(native): {ar:شيفت} ("משמרת"): מילה שאולה; אצל ערביי ישראל נפוץ יותר מ-{ar:وردية}?
+# TODO(native): {ar:ترقية} ("קידום"): התעתיק תַרְאִיֶה, עם ק = א.
+# TODO(native): {ar:منتّصل فيك} ("נתקשר אליך"): הכתיב עם תּ כפולה, והתעתיק מְנִתְּצֵל.
+# TODO(native): {ar:ببلّش} ("אני מתחיל"): התעתיק בְּבַּלֵּש.
+id: u39
+section: 5
+titleHe: עבודה ופרנסה
+goalHe: אחרי היחידה {תוכל|תוכלי} לחפש עבודה, לעבור ראיון קצר, לשאול על משכורת ומשמרות, ולספר על קידום או על עזיבה.
+canDoHe:
+- 'לחפש עבודה: {ar:بدوّر على شغل} ("אני מחפש עבודה")'
+- 'לדבר בראיון: {ar:عندي خبرة} ("יש לי ניסיון"), {ar:بتعلّم بسرعة} ("אני לומד מהר")'
+- 'לשאול על התנאים: {ar:قدّيش المعاش؟} ("כמה המשכורת?"), {ar:دوام كامل} ("משרה מלאה"), {ar:شيفت ليل} ("משמרת לילה")'
+- 'לספר מה השתנה: {ar:أخدت ترقية} ("קיבלתי קידום"), {ar:تركت الشغل} ("עזבתי את העבודה")'
+frames: []
+newItems:
+- g.job_search
+- c.bdawwer_3ala_shughol
+- w.muqaabale
+- c.3indi_muqaabale
+- w.khibre
+- c.3indi_khibre
+- c.ma_3indi_khibre
+- g.salary_hours
+- w.ma3aash
+- c.addesh_elma3aash
+- c.dawaam_kaamil
+- c.nuss_dawaam
+- w.shift
+- c.shift_leil
+- g.work_change
+- c.la2eet_shughol
+- w.tarqiye
+- c.akhadt_tarqiye
+- w.ziyaade
+- c.tarakt_eshshughol
+- c.bissaa3a
+- c.ihkeeli_3an_halak
+- c.bat3allam_bsur3a
+- c.emta_bballish
+- c.mnittsel_feek
+- c.kam_saa3a_bil_usbu3
+- w.mut3ib
+- c.bahibb_shughli
+grammarTip:
+  titleHe: לפי שעה, בחודש
+  bodyHe: |-
+    מחיר לפי זמן: {ar:بـ} + {ar:الـ}:
+    {ar:بالساعة} = לשעה, {ar:بالشهر} = בחודש, {ar:بالأسبوع} = בשבוע.
+    {ar:تلاتين شيكل بالساعة} = שלושים שקל לשעה.
+  examples:
+  - ar: تلاتين شيكل بالساعة.
+    heTranslit: תְלַאתִין שֵיכֶּל בִּסַּאעַה.
+    speaker: abu_samir
+  - ar: بشتغل دوام كامل.
+    heTranslit: בַּשְתְע'ֵל דַוַאם כַּאמֵל.
+    speaker: karim
+  - ar: بدوّر على شغل بالصيف.
+    heTranslit: בְּדַוֵּר עַלַא שֻׁע'וֹל בִּצֵּיף.
+    speaker: majd
+cultureCards:
+- titleHe: מוצאים עבודה דרך מכרים
+  bodyHe: |-
+    הרבה עבודות נמצאות דרך המשפחה והשכנים: {ar:في شغل عند أبو سمير}.
+    בראיון שואלים גם על המשפחה, ולא רק על הניסיון.
+    ובמקומות עבודה מעורבים שומעים הרבה מילים עבריות: {ar:شيفت}, וגם "משמרת" ו"תלוש".
+lessons:
+- l1
+- l2
+- l3
+- l4
+- l5
+- l6
+- l7
+- l8
+- l9
+- l10
+- l11
+- l12
+characterVoices: true

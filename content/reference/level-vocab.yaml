@@ -436,7 +436,7 @@ words:
   - { level: A1, ar: حبّ, he: לאהוב, items: [f.bahibb_X], lemma: true }
   - { level: A1, ar: بدّي, he: לרצות, items: [f.biddi_X, f.biddak_X] }
   - { level: A1, ar: بقدر, he: יכול, items: [c.baqdar, c.biqdar] }
-  - { level: A2, ar: لقي, he: למצוא, catchUp: u14 }
+  - { level: A2, ar: لقي, he: למצוא, items: [c.la2eet_shughol], lemma: true }
   - { level: A2, ar: دوّر, he: לחפש, items: [c.bdawwer_3ala], lemma: true }
   - { level: A2, ar: نسيت, he: לשכוח, items: [c.nseet] }
   - { level: A2, ar: تذكّر, he: לזכור, catchUp: u19 }
@@ -446,7 +446,7 @@ words:
   - { level: A2, ar: دخل, he: להיכנס, items: [c.udkhul], lemma: true }
   - { level: A2, ar: ضلّ, he: להישאר, items: [c.mndall], lemma: true }
   - { level: A2, ar: خلّص, he: לסיים, items: [c.khallis] }
-  - { level: A2, ar: بلّش, he: להתחיל, catchUp: u24 }
+  - { level: A2, ar: بلّش, he: להתחיל, items: [c.emta_bballish], lemma: true }
   - { level: A2, ar: سافر, he: לנסוע לחו"ל, items: [c.saafart], lemma: true }
   - { level: A2, ar: زار, he: לבקר, items: [c.ta3al_zurna], lemma: true }
   - { level: A2, ar: اتّصل, he: להתקשר, items: [f.bahkiik_X], lemma: true }
@@ -463,7 +463,7 @@ words:
   - { level: A2, ar: نضّف, he: לנקות, catchUp: u14 }
   - { level: A2, ar: عمل, he: לעשות, items: [c.3milt, c.3mil] }
   - { level: A2, ar: وصل, he: להגיע, items: [c.byoosal], lemma: true }
-  - { level: A2, ar: ترك, he: לעזוב, items: [c.batruk], lemma: true }
+  - { level: A2, ar: ترك, he: לעזוב, items: [c.batruk, c.tarakt_eshshughol], lemma: true }
   - { level: A2, ar: خاف, he: לפחד, items: [c.ma_tkhaaf], lemma: true }
   - { level: A2, ar: تجوّز, he: להתחתן, items: [c.itjawwaz], lemma: true }
   - { level: A2, ar: جرّب, he: לנסות, catchUp: u23 }
@@ -724,3 +724,11 @@ words:
   - { level: B1, ar: اشتاق, he: להתגעגע, items: [c.ishta2tillak, c.ishta2tillo, c.ishta2tilha], lemma: true }
   - { level: B1, ar: تخانق, he: לריב, items: [c.tkhaana2na], lemma: true }
   - { level: B1, ar: تصالح, he: להשלים, items: [c.tsaalahna], lemma: true }
+  # Taught by u39
+  - { level: B1, ar: معاش, he: משכורת, items: [w.ma3aash] }
+  - { level: B1, ar: خبرة, he: ניסיון, items: [w.khibre] }
+  - { level: B1, ar: مقابلة, he: ראיון, items: [w.muqaabale] }
+  - { level: B1, ar: ترقية, he: קידום, items: [w.tarqiye] }
+  - { level: B1, ar: زيادة, he: תוספת, items: [w.ziyaade] }
+  - { level: B1, ar: شيفت, he: משמרת, items: [w.shift] }
+  - { level: B1, ar: متعب, he: מעייף, items: [w.mut3ib] }
