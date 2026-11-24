@@ -4,8 +4,9 @@ import { readFileSync } from 'node:fs';
 
 const hePunct = /[.,!?:·]/g;
 const arPunct = /[.,!?:؟،·]/g;
-// heTranslit word ending in e: segol or tsere (docs/04 §4), then any other marks (a dagesh in NFC order), then ה.
-const endsInE = /[ֵֶ][ְ-ׇ]*ה$/;
+// heTranslit word ending in e: segol or tsere (docs/04 §4), then any other marks (a dagesh in NFC order, or the geresh
+// of ג' / צ' / ח': תַלַּאגֶ'ה, which until 2026-11-24 kept ثلّاجة out of --imala and Ben marked it in u14), then ה.
+const endsInE = /[ֵֶ][ְ-ׇ'׳]*ה$/;
 const endsInIk = /ִּ?כּ?$|ִּכּ?$/;
 const harakat = /[ً-ْ]/g;
 
@@ -14,9 +15,29 @@ const harakat = /[ً-ْ]/g;
 const alignedPairs = (arBare, heBare) =>
   arBare.length === heBare.length && arBare.every((w, i) => !w.endsWith('ة') || /[הת]$/.test(heBare[i]));
 
+// --rules: two patterns from Ben's catch-up marks (u09-u17, 2026-11-08 to 2026-11-24), for words no table row covers.
+// (1) A vowel after the final t of a past verb: v4 and v3 say -tu (1sg/2sg قعدت a'adtu, اتّصلت ittaṣaltu, تمشّيت,
+//     رحت, عملت, وصلت, لقيت, خلّصت). A sukun on the ت fixed it in most picks (FIXES.md: كنتْ). It applies when the
+//     heTranslit word ends in ת with no vowel after it and the Arabic word ends in a ت with no mark on it. Only ت:
+//     a sukun on every final consonant would have changed 436 of the 536 u18-u29 catch-up lines, most of them words
+//     Ben passes (شمس, غيم, اليوم); a noun's tanwin (مكان, مشتاق, رشح) gets a table row instead (2026-11-24).
+// (2) The article before a sun letter: v4 reads الطاولة as al-ṭawle when the course says iṭ-ṭawle (u13 الطيّارة,
+//     u14 الطاولة, الثلّاجة, u31 التسليم). When the heTranslit word starts with אִ and a doubled letter (not ל), send
+//     إ + that letter with a shadda (إطّاولة, إتّلّاجة).
+// After the last Hebrew letter, shva, dagesh, shin/sin dot or a geresh say nothing about a vowel; once they are stripped,
+// a word ending in a consonant ends in a letter, and one ending in a vowel ends in a vowel point or א/ה/ו/י.
+const endsInConsonant = (heWord) => {
+  const w = heWord.replace(/[ְּׁׂ'׳]+$/, '');
+  const last = w.at(-1) ?? '';
+  return /[א-ת]/.test(last) && !/[אהוי]/.test(last);
+};
+const sunLetters = 'تثدذرزسشصضطظن';
+// אִ, a letter, its points, and a dagesh among them: the article assimilated (אִטַּ, אִתַּ).
+const startsAssimilated = /^אִ([א-ת])[ְ-ׇֻׁׂ]*ּ/;
+
 // Returns { text, unheard }: unheard lists the respell rows marked "heard": false that the text used, so their clips
 // get a listen first.
-export const makeTextOf = ({ field = 'ar', qaf = false, tha = false, imala = false, respell = [] }) => (line) => {
+export const makeTextOf = ({ field = 'ar', qaf = false, tha = false, imala = false, rules = false, respell = [] }) => (line) => {
   if (field !== 'ar') return { text: line[field], unheard: [] };
   const heBare = line.heTranslit.split(/\s+/).map((w) => w.replace(hePunct, ''));
   // A word may carry the conjunction و (Hebrew ו with its vowel), which the table entries leave out.
@@ -55,6 +76,18 @@ export const makeTextOf = ({ field = 'ar', qaf = false, tha = false, imala = fal
         out = out.replace(/([^\sً-ْ])([ً-ْ]*)كِ?(?=[.,!?:؟،·]*$)/, (m, c, marks) =>
           marks.includes('ِ') ? `${c}${marks}ك` : `${c}${marks.replace(/[َُْ]/g, '')}ِك`);
       }
+      if (rules) {
+        // (2) the article before a sun letter, when the heTranslit shows it assimilated
+        const sun = heWord.match(startsAssimilated);
+        if (sun && sun[1] !== 'ל') {
+          out = out.replace(/^ال([ً-ْ]*)([^\sً-ْ])([ً-ْ]*)/, (m, a, c, marks) =>
+            sunLetters.includes(c) ? `إ${c}ّ${marks.replace('ّ', '')}` : m);
+        }
+        // (1) a sukun on the final ت of a past verb
+        if (endsInConsonant(heWord) && /ת$/.test(heWord.replace(/[ְּ]+$/, ''))) {
+          out = out.replace(/ت(?=[.,!?:؟،·]*$)/, 'تْ');
+        }
+      }
       return out;
     })
     .join('');
@@ -78,11 +111,12 @@ export function respellHits(line, respell = []) {
   return hits;
 }
 
-// The options both scripts take: --text, --qaf, --tha, --imala, --respell <file>.
+// The options both scripts take: --text, --qaf, --tha, --imala, --rules, --respell <file>.
 export const textOptions = (args, opt) => ({
   field: opt('text') ?? 'ar',
   qaf: args.includes('--qaf'),
   tha: args.includes('--tha'),
   imala: args.includes('--imala'),
+  rules: args.includes('--rules'),
   respell: opt('respell') ? JSON.parse(readFileSync(opt('respell'), 'utf8')) : [],
 });

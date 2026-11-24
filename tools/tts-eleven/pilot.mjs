@@ -13,7 +13,9 @@
 // reads ق as a glottal stop, and v4 often says q or g.
 // --imala (with --text ar) writes a final ة as ِهْ (kasra, ه, sukun) when the heTranslit word at the same position ends in
 // e (ֶה or ֵה, a dagesh may sit between): v4 reads every final ة as -a, and the course says -e.
-// --qaf and --imala only touch a line whose words line up (see text.mjs); table rows apply to any line.
+// --rules (with --text ar) adds the general patterns of text.mjs: a sukun on a final consonant, the article assimilated
+// before a sun letter. --question-model <model> sends a line that ends in a question mark to that model (eleven_v3).
+// --qaf, --imala and --rules only touch a line whose words line up (see text.mjs); table rows apply to any line.
 // Needs ELEVENLABS_API_KEY with text-to-speech permission. Existing clips are skipped, so a rerun resumes.
 // A line whose key is already in an applied list (an ElevenLabs clip Ben accepted, in this or another unit: same text
 // and voice) is skipped too, so nobody hears it twice; --include-applied makes it anyway.
@@ -35,6 +37,10 @@ const map = loadVoiceMap(opt('voices'));
 const cli = requireVoices({ m: opt('m') ?? map.defaults.m.id, f: opt('f') ?? map.defaults.f.id });
 const allowPending = args.includes('--allow-pending');
 const model = opt('model') ?? 'eleven_v4';
+// v4 often reads a question flat; Ben picked the v3 take of most question lines he marked (u14-u17 catch-up,
+// 2026-11-15 to 2026-11-24; FIXES.md).
+const questionModel = opt('question-model');
+const modelFor = (text) => (questionModel && /[?؟][\s.!"»]*$/.test(text) ? questionModel : model);
 const textOf = makeTextOf(textOptions(args, opt));
 const key = process.env.ELEVENLABS_API_KEY;
 if (!linesPath || !outDir || linesPath.startsWith('--') || outDir.startsWith('--')) {
@@ -63,13 +69,13 @@ for (const line of lines) {
   let audio;
   let cost;
   try {
-    ({ audio, cost } = await speak({ voice: voice.id, text, model, key }));
+    ({ audio, cost } = await speak({ voice: voice.id, text, model: modelFor(text), key }));
   } catch (e) {
     console.error(`${line.key} ${text}: ${e.message}`);
     process.exit(1);
   }
   writeFileSync(file, audio);
-  sent[line.key] = { text, model, voice: voice.id, ...(voice.pending ? { pending: true } : {}) };
+  sent[line.key] = { text, model: modelFor(text), voice: voice.id, ...(voice.pending ? { pending: true } : {}) };
   writeFileSync(sentPath, JSON.stringify(sent, null, 1) + '\n');
   chars += text.length;
   made += 1;
