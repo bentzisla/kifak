@@ -242,12 +242,12 @@ words:
   - { level: A2, ar: محطّة, he: תחנה, items: [w.mahatta] }
   - { level: A2, ar: مطار, he: שדה תעופה, catchUp: u13 }
   - { level: A2, ar: بحر, he: ים, items: [w.ba7r] }
-  - { level: A2, ar: جبل, he: הר, catchUp: u20 }
+  - { level: A2, ar: جبل, he: הר, items: [w.jabal] }
   - { level: A2, ar: جنينة, he: "גינה, פארק", catchUp: u14 }
   - { level: A2, ar: جامع, he: מסגד, items: [w.jaame3] }
   - { level: A2, ar: كنيسة, he: כנסייה, items: [w.kneese] }
   - { level: A2, ar: صيدلية, he: בית מרקחת, items: [w.saydaliyye] }
-  - { level: A2, ar: فندق, he: מלון, catchUp: u20 }
+  - { level: A2, ar: فندق, he: מלון, items: [w.funduq] }
   - { level: A2, ar: قهوة, he: בית קפה, items: [w.ahwe, f.ahwe_X] }
   - { level: A2, ar: بلاد, he: "ארץ, מדינה", items: [w.blaad] }
   - { level: A2, ar: مكان, he: מקום, items: [w.makaan] }
@@ -557,7 +557,7 @@ words:
   - { level: A2, ar: كعكة, he: עוגה, items: [w.ka3ke] }
   - { level: A2, ar: بنطلون, he: מכנסיים, catchUp: u21 }
   - { level: A2, ar: فستان, he: שמלה, items: [w.fustaan] }
-  - { level: A2, ar: جاكيت, he: מעיל, catchUp: u21 }
+  - { level: A2, ar: جاكيت, he: מעיל, items: [c.khod_jakeit], lemma: true }
   - { level: A2, ar: كنزة, he: סוודר, catchUp: u21 }
   - { level: A2, ar: جرابات, he: גרביים, catchUp: u21 }
   - { level: A2, ar: طاقية, he: כובע, catchUp: u21 }
@@ -570,10 +570,10 @@ words:
   - { level: A2, ar: إسعاف, he: אמבולנס, catchUp: u16 }
   - { level: A2, ar: برتقاني, he: כתום, catchUp: u21 }
   - { level: A2, ar: زهري, he: ורוד, catchUp: u21 }
-  - { level: A2, ar: غيم, he: עננים, catchUp: u20 }
-  - { level: A2, ar: هوا, he: "רוח, אוויר", catchUp: u20 }
-  - { level: A2, ar: تلج, he: שלג, catchUp: u20 }
-  - { level: A2, ar: شتّى, he: ירד גשם, catchUp: u20 }
+  - { level: A2, ar: غيم, he: עננים, items: [w.ghaym] }
+  - { level: A2, ar: هوا, he: "רוח, אוויר", items: [w.hawa] }
+  - { level: A2, ar: تلج, he: שלג, items: [w.talj] }
+  - { level: A2, ar: شتّى, he: ירד גשם, items: [c.3am_bitshatti], lemma: true }
   - { level: A1, ar: حامي, he: חם (למגע), items: [w.hami] }
   - { level: A2, ar: طيّارة, he: מטוס, catchUp: u13 }
   - { level: A2, ar: أزمة, he: פקק, catchUp: u13 }
@@ -752,3 +752,13 @@ words:
   - { level: B1, ar: ضيّع, he: לאבד, items: [c.dayya3t], lemma: true }
   - { level: B1, ar: ناقص, he: חסר, items: [c.naa2esni_wara2a, c.naa2sak, c.naa2so], lemma: true }
   - { level: B1, ar: غلط, he: טעות, items: [c.fi_ghalat], lemma: true }
+  # Taught by u42
+  - { level: B1, ar: ربيع, he: אביב, items: [w.rabee3] }
+  - { level: B1, ar: خريف, he: סתיו, items: [w.khareef] }
+  - { level: B1, ar: جوّ, he: מזג אוויר, items: [c.keef_eljaw, c.eljaw_helu], lemma: true }
+  - { level: B1, ar: حجز, he: הזמין (מקום), items: [c.hajazt, c.hajazt_ghurfe, c.biddi_ahjiz], lemma: true }
+  - { level: B1, ar: ليلة, he: לילה, items: [w.leile] }
+  - { level: B1, ar: رحلة, he: טיול, items: [w.rihle] }
+  - { level: B1, ar: طبيعة, he: טבע, items: [w.tabee3a] }
+  - { level: B1, ar: اتمشّى, he: טייל ברגל, items: [c.mnitmashsha], lemma: true }
+  - { level: B1, ar: شمسيّة, he: מטרייה, items: [w.shamsiyye] }
