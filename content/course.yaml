@@ -224,6 +224,7 @@ sections:
     dir: u44-roots-forms-2
   - id: u45
     titleHe: לנחש מילים מהשורש
+    dir: u45-guess-from-root
   - id: u46
     titleHe: רבים שבורים
   - id: u47

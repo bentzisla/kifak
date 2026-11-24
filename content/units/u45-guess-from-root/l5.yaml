@@ -1,0 +1,137 @@
+id: u45.l5
+type: real_life
+titleHe: מה המילה אומרת?
+newItems:
+- c.shu_ya3ni_hal_kilme
+- w.jidr
+reviewItems:
+- c.ma_fhimt
+- w.kilme
+- w.maktoob
+- w.maksoor
+- w.mashroob
+- c.ta3allamt
+exercises:
+- kind: intro_card
+  item: c.shu_ya3ni_hal_kilme
+- kind: intro_card
+  item: w.jidr
+- kind: listen_select
+  prompt:
+    ar: شو يعني هاي الكلمة؟
+    heTranslit: שוּ יַעְנִי הַאי אִלְכִּלְמֶה?
+    speaker: rana
+  options:
+  - מה פירוש המילה הזאת?
+  - איך כותבים את המילה הזאת?
+  - מי אמר את המילה הזאת?
+  - אני לא מכירה את המילה.
+  answer: 0
+- kind: dialogue
+  lines:
+  - speaker: rana
+    text:
+      ar: 'هون مكتوب: ممنوع الأكل.'
+      heTranslit: 'הוֹן מַכְּתוּבּ: מַמְנוּע אִלְאַכֶל.'
+  - speaker: user
+    text:
+      ar: شو يعني هاي الكلمة؟
+      heTranslit: שוּ יַעְנִי הַאי אִלְכִּלְמֶה?
+    userTask: say
+    hintHe: מה פירוש המילה הזאת?
+  - speaker: rana
+    text:
+      ar: ممنوع يعني مش مسموح.
+      heTranslit: מַמְנוּע יַעְנִי מִש מַסְמוּח.
+  - speaker: user
+    text:
+      ar: آه! يعني ما بقدر آكل هون.
+      heTranslit: אַהּ! יַעְנִי מַא בַּאְדַר אַאכוֹל הוֹן.
+    userTask: select
+    options:
+    - ar: آه! يعني ما بقدر آكل هون.
+      heTranslit: אַהּ! יַעְנִי מַא בַּאְדַר אַאכוֹל הוֹן.
+    - ar: بدّي مشروب.
+      heTranslit: בִּדִּי מַשְרוּבּ.
+    - ar: أنا نصراوي.
+      heTranslit: אַנַא נַצְרַאוִי.
+    answer: 0
+    hintHe: '{אמור|אמרי}: אה! אז אני לא יכול{|ה} לאכול פה.'
+  - speaker: rana
+    text:
+      ar: برافو! عرفت من الجذر. / برافو! عرفتي من الجذر.
+      heTranslit: בְּרַאפוֹ! עְרִפְת מִן אִלְגִ'דְר. / בְּרַאפוֹ! עְרִפְתִי מִן אִלְגִ'דְר.
+      byGender:
+        m:
+          ar: برافو! عرفت من الجذر.
+          heTranslit: בְּרַאפוֹ! עְרִפְת מִן אִלְגִ'דְר.
+        f:
+          ar: برافو! عرفتي من الجذر.
+          heTranslit: בְּרַאפוֹ! עְרִפְתִי מִן אִלְגִ'דְר.
+  - speaker: user
+    text:
+      ar: وين المدخل؟
+      heTranslit: וֵין אִלְמַדְח'ַל?
+    userTask: tile_build
+    distractors:
+    - مخرج
+    - مسبح
+    hintHe: איפה הכניסה?
+  - speaker: rana
+    text:
+      ar: هناك، جنب الموقف.
+      heTranslit: הֻנַאכּ, גַ'נְבּ אִלְמַוְאַף.
+  - speaker: user
+    text:
+      ar: يسلمو كتير.
+      heTranslit: יִסְלַמוּ כְּתִיר.
+    userTask: speak
+    hintHe: '{אמור|אמרי}: תודה רבה.'
+- kind: translate_select
+  promptHe: מה פירוש המילה הזאת?
+  options:
+  - ar: شو يعني هاي الكلمة؟
+    heTranslit: שוּ יַעְנִי הַאי אִלְכִּלְמֶה?
+  - ar: شو مكتوب هون؟
+    heTranslit: שוּ מַכְּתוּבּ הוֹן?
+  - ar: مين كاتب هاي؟
+    heTranslit: מִין כַּאתֵבּ הַאי?
+  - ar: وين المدخل؟
+    heTranslit: וֵין אִלְמַדְח'ַל?
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: מה פירוש המילה הזאת?
+  target:
+    ar: شو يعني هاي الكلمة؟
+    heTranslit: שוּ יַעְנִי הַאי אִלְכִּלְמֶה?
+- kind: tile_build
+  promptHe: החניון ליד הכניסה
+  answer:
+    ar: الموقف جنب المدخل.
+    heTranslit: אִלְמַוְאַף גַ'נְבּ אִלְמַדְח'ַל.
+  distractors:
+  - مخرج
+  - كاتب
+- kind: say_he_to_ar
+  promptHe: מה כתוב פה?
+  target:
+    ar: شو مكتوب هون؟
+    heTranslit: שוּ מַכְּתוּבּ הוֹן?
+- kind: speak_respond
+  questionAudio:
+    ar: فهمت الكلمة؟ / فهمتي الكلمة؟
+    heTranslit: פְהִמְת אִלְכִּלְמֶה? / פְהִמְתִי אִלְכִּלְמֶה?
+    speaker: rana
+    byGender:
+      m:
+        ar: فهمت الكلمة؟
+        heTranslit: פְהִמְת אִלְכִּלְמֶה?
+      f:
+        ar: فهمتي الكلمة؟
+        heTranslit: פְהִמְתִי אִלְכִּלְמֶה?
+  expected:
+  - ar: لأ، شو يعني هاي الكلمة؟
+    heTranslit: לַאא, שוּ יַעְנִי הַאי אִלְכִּלְמֶה?
+  - ar: آه، فهمت من الجذر.
+    heTranslit: אַהּ, פְהִמְת מִן אִלְגִ'דְר.
+  promptHe: 'רנא שואלת אם הבנת את המילה. {ענה|עני}: לא, מה פירוש המילה הזאת?'
