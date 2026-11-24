@@ -1,0 +1,144 @@
+id: u40.l12
+type: story
+titleHe: גלעד נעשה דוד
+newItems: []
+reviewItems:
+- c.jaabat_bint
+- c.mabrook_ma_ijaakum
+- c.yitrabba_b3izzkum
+- c.ishta2tilha
+- c.akher_usbu3
+- c.bashtri
+- w.hdiyye
+- w.beebi
+exercises:
+- kind: story
+  titleHe: גלעד נעשה דוד
+  sceneHe: בוקר במשרד בחיפה. גלעד נכנס עם חיוך ענק ומחזיק את הטלפון.
+  lines:
+  - speaker: gilad
+    text:
+      ar: كريم! أختي جابت بنت!
+      heTranslit: כַּרִים! אֻח'ְתִי גַ'אבַּת בִּנְת!
+    phrases:
+    - ar: كريم!
+      he: כרים!
+    - ar: أختي جابت بنت!
+      he: אחותי ילדה בת!
+    check:
+      kind: meaning
+      promptHe: מה קרה?
+      optionsHe:
+      - אחותו של גלעד ילדה בת
+      - גלעד התחתן
+      - אחותו של גלעד התארסה
+      - גלעד קיבל קידום
+      answer: 0
+  - speaker: karim
+    text:
+      ar: والله؟ مبروك ما إجاكم!
+      heTranslit: וַלְלַה? מַבְּרוּכּ מַא אִגַ'אכֻּם!
+    phrases:
+    - ar: والله؟
+      he: באמת?
+    - ar: مبروك ما إجاكم!
+      he: מזל טוב על התינוקת!
+  - speaker: gilad
+    text:
+      ar: يتربّى بعزّكم.
+      heTranslit: יִתְרַבַּא בְּעִזְּכֻּם.
+    phrases:
+    - ar: يتربّى بعزّكم.
+      he: שתגדל בכבודכם.
+  - speaker: karim
+    text:
+      ar: وكيف أختك؟
+      heTranslit: וּכִּיף אֻח'ְתַכּ?
+    phrases:
+    - ar: وكيف أختك؟
+      he: ואיך אחותך?
+  - speaker: gilad
+    text:
+      ar: منيحة، الحمد لله. هي مبسوطة كتير، وجوزها كمان.
+      heTranslit: מְנִיחַה, אִלְחַמְדִלְלַה. הִיֶּה מַבְּסוּטַה כְּתִיר, וּג'וֹזְהַא כַּמַאן.
+    phrases:
+    - ar: منيحة، الحمد لله.
+      he: בסדר, ברוך השם.
+    - ar: هي مبسوطة كتير، وجوزها كمان.
+      he: היא שמחה מאוד, וגם בעלה.
+  - speaker: karim
+    text:
+      ar: وإنتَ؟ مبسوط؟
+      heTranslit: וּאִנְתֶה? מַבְּסוּט?
+    phrases:
+    - ar: وإنتَ؟ مبسوط؟
+      he: ואתה? שמח?
+  - speaker: gilad
+    text:
+      ar: آه! بس أختي بعيدة، واشتقتلها.
+      heTranslit: אַהּ! בַּס אֻח'ְתִי בְּעִידֶה, וּאִשְתַאְתִלְהַא.
+    phrases:
+    - ar: آه!
+      he: כן!
+    - ar: بس أختي بعيدة، واشتقتلها.
+      he: אבל אחותי רחוקה, והתגעגעתי אליה.
+    check:
+      kind: meaning
+      promptHe: מה מפריע לגלעד?
+      optionsHe:
+      - אחותו רחוקה
+      - הוא עייף
+      - התינוקת חולה
+      - אין לו מתנה
+      answer: 0
+  - speaker: karim
+    text:
+      ar: روح لعندها آخر الأسبوع!
+      heTranslit: רוּח לְעִנְדְהַא אַאח'ִר אִלְאֻסְבּוּע!
+    phrases:
+    - ar: روح لعندها آخر الأسبوع!
+      he: סע אליה בסוף השבוע!
+    check:
+      kind: build
+      distractors:
+      - حماتي
+      - عرس
+  - speaker: gilad
+    text:
+      ar: فكرة حلوة. بشتري هديّة للبيبي.
+      heTranslit: פִכְּרַה חִלְוֶה. בַּשְתְרִי הַדִיֶּה לַלְבֵּיבִּי.
+    phrases:
+    - ar: فكرة حلوة.
+      he: רעיון טוב.
+    - ar: بشتري هديّة للبيبي.
+      he: אני אקנה מתנה לתינוקת.
+  - speaker: karim
+    text:
+      ar: وأنا كمان بشتري إشي.
+      heTranslit: וּאַנַא כַּמַאן בַּשְתְרִי אִשִי.
+    phrases:
+    - ar: وأنا كمان بشتري إشي.
+      he: וגם אני אקנה משהו.
+- kind: translate_select
+  promptHe: מה גלעד יעשה בסוף השבוע?
+  options:
+  - ar: بروح لعند أختي.
+    heTranslit: בְּרוּח לְעִנְד אֻח'ְתִי.
+  - ar: بروح على عرس.
+    heTranslit: בְּרוּח עַלַא עֻרְס.
+  - ar: بشتغل.
+    heTranslit: בַּשְתְע'ֵל.
+  - ar: بنام.
+    heTranslit: בְּנַאם.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: أختي جابت بنت!
+    heTranslit: אֻח'ְתִי גַ'אבַּת בִּנְת!
+    speaker: gilad
+  expected:
+  - ar: مبروك ما إجاكم!
+    heTranslit: מַבְּרוּכּ מַא אִגַ'אכֻּם!
+  - ar: والله؟ مبروك ما إجاكم!
+    heTranslit: וַלְלַה? מַבְּרוּכּ מַא אִגַ'אכֻּם!
+  promptHe: '{ענה|עני} כמו כרים: באמת? מזל טוב על התינוקת!'

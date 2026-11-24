@@ -1,0 +1,190 @@
+id: u40.l7
+type: listening
+titleHe: חדשות מהמשפחה
+newItems: []
+reviewItems:
+- c.itkhatabu
+- c.jaabat_bint
+- c.jaabat_walad
+- w.haamil
+- c.3azamoona
+- w.hamaati
+- c.jooz_ukhti
+- c.alo
+exercises:
+- kind: tip_card
+  titleHe: חדשות בטלפון
+  bodyHe: |-
+    חדשות משפחתיות באות מהר. מקשיבים למי ולמה:
+    - מי: {ar:أختي}, {ar:حماتي}, {ar:جوز أختي}
+    - מה: {ar:اتخطبوا}, {ar:جابت بنت}, {ar:حامل}
+  examples:
+  - ar: ألو؟ مرت أخوي جابت ولد!
+    heTranslit: אַלוֹ? מַרְת אַח'וּי גַ'אבַּת וַלַד!
+    meaningHe: הלו? גיסתי ילדה בן!
+    speaker: umm_samir
+- kind: listen_select
+  prompt:
+    ar: ألو؟ مرت أخوي جابت ولد!
+    heTranslit: אַלוֹ? מַרְת אַח'וּי גַ'אבַּת וַלַד!
+    speaker: umm_samir
+  options:
+  - הלו? גיסתי ילדה בן!
+  - הלו? אחי התחתן!
+  - הלו? גיסתי בהריון!
+  - הלו? אחותי ילדה בת!
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: حماي وحماتي عزمونا على الغدا.
+    heTranslit: חַמַאי וּחַמַאתִי עַזַמוּנַא עַלַא אִלְע'ַדַא.
+    speaker: karim
+  options:
+  - חמי וחמותי הזמינו אותנו לצהריים.
+  - הזמנו את חמי וחמותי לצהריים.
+  - חמותי מבשלת צהריים.
+  - המחותנים באו לחתונה.
+  answer: 0
+- kind: listen_type
+  audio:
+    ar: أختي حامل.
+    heTranslit: אֻח'ְתִי חַאמֵל.
+    speaker: gilad
+  answers:
+  - أختي حامل
+  - اختي حامل
+  meaningHe: אחותי בהריון.
+- kind: dialogue
+  lines:
+  - speaker: shir
+    text:
+      ar: ألو! وين إنتَ؟ / ألو! وين إنتِ؟
+      heTranslit: אַלוֹ! וֵין אִנְתֶה? / אַלוֹ! וֵין אִנְתִ?
+      byGender:
+        m:
+          ar: ألو! وين إنتَ؟
+          heTranslit: אַלוֹ! וֵין אִנְתֶה?
+        f:
+          ar: ألو! وين إنتِ؟
+          heTranslit: אַלוֹ! וֵין אִנְתִ?
+  - speaker: user
+    text:
+      ar: بالبيت. شو صار؟
+      heTranslit: בִּלְבֵּית. שוּ צַאר?
+    userTask: say
+    hintHe: בבית. מה קרה?
+  - speaker: shir
+    text:
+      ar: أختي وواحد من حيفا اتخطبوا!
+      heTranslit: אֻח'ְתִי וּוַאחַד מִן חֵיפַא אִתְח'ַטַבּוּ!
+  - speaker: user
+    text:
+      ar: والله؟ الله يتمّم بخير!
+      heTranslit: וַלְלַה? אַלְלַה יְתַמֵּם בִּח'ֵיר!
+    userTask: select
+    options:
+    - ar: والله؟ الله يتمّم بخير!
+      heTranslit: וַלְלַה? אַלְלַה יְתַמֵּם בִּח'ֵיר!
+    - ar: الله يرحمها.
+      heTranslit: אַלְלַה יִרְחַמְהַא.
+    - ar: مبروك ما إجاكم.
+      heTranslit: מַבְּרוּכּ מַא אִגַ'אכֻּם.
+    answer: 0
+    hintHe: '{ברך|ברכי} על האירוסין.'
+  - speaker: shir
+    text:
+      ar: والعرس بالصيف، وإنتَ معزوم! / والعرس بالصيف، وإنتِ معزومة!
+      heTranslit: וּאִלְעֻרְס בִּצֵּיף, וּאִנְתֶה מַעְזוּם! / וּאִלְעֻרְס בִּצֵּיף, וּאִנְתִ מַעְזוּמֶה!
+      byGender:
+        m:
+          ar: والعرس بالصيف، وإنتَ معزوم!
+          heTranslit: וּאִלְעֻרְס בִּצֵּיף, וּאִנְתֶה מַעְזוּם!
+        f:
+          ar: والعرس بالصيف، وإنتِ معزومة!
+          heTranslit: וּאִלְעֻרְס בִּצֵּיף, וּאִנְתִ מַעְזוּמֶה!
+  - speaker: user
+    text:
+      ar: يسلمو! بس شو ألبس؟
+      heTranslit: יִסְלַמוּ! בַּס שוּ אַלְבַּס?
+    userTask: tile_build
+    distractors:
+    - حامل
+    - عروس
+    hintHe: תודה! אבל מה ללבוש?
+  - speaker: shir
+    text:
+      ar: ما في مشكلة، في وقت!
+      heTranslit: מַא פִי מֻשְכְּלֶה, פִי וַאְת!
+  - speaker: user
+    text:
+      ar: ألف مبروك!
+      heTranslit: אַלְף מַבְּרוּכּ!
+    userTask: speak
+    hintHe: '{אמור|אמרי}: אלף מזל טוב!'
+- kind: read_select
+  prompt:
+    ar: جلعاد مبسوط كتير، لأنّو في بيبي بالعيلة.
+    heTranslit: גִ'לְעַאד מַבְּסוּט כְּתִיר, לַאַנּוּ פִי בֵּיבִּי בִּלְעֵילֶה.
+  options:
+  - גלעד שמח מאוד, כי יש תינוק במשפחה.
+  - גלעד עייף, כי יש תינוק בבית.
+  - גלעד התארס, והמשפחה שמחה.
+  - גלעד מתגעגע למשפחה.
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: جوز أختي بيشتغل بحيفا.
+    heTranslit: ג'וֹז אֻח'ְתִי בִּישְׁתְעֵ'ל בְּחֵיפַא.
+    speaker: samira
+  options:
+  - הגיס שלי עובד בחיפה.
+  - אחותי עובדת בחיפה.
+  - הגיס שלי גר בחיפה.
+  - בעלי עובד בחיפה.
+  answer: 0
+- kind: tile_build_he
+  prompt:
+    ar: النسايب عزمونا على الغدا.
+    heTranslit: אִנְּסַאיֵבּ עַזַמוּנַא עַלַא אִלְע'ַדַא.
+    speaker: umm_samir
+  answerHe: המחותנים הזמינו אותנו לצהריים
+  distractorsHe:
+  - החתן
+  - אתמול
+- kind: type_ar
+  promptHe: כלה
+  answers:
+  - عروس
+- kind: say_he_to_ar
+  promptHe: אחותי בהריון
+  target:
+    ar: أختي حامل.
+    heTranslit: אֻח'ְתִי חַאמֵל.
+- kind: translate_select
+  promptHe: הזמינו אותנו לצהריים
+  options:
+  - ar: عزمونا على الغدا.
+    heTranslit: עַזַמוּנַא עַלַא אִלְע'ַדַא.
+  - ar: أكلنا الغدا.
+    heTranslit: אַכַלְנַא אִלְע'ַדַא.
+  - ar: عزمونا على العرس.
+    heTranslit: עַזַמוּנַא עַלַא אִלְעֻרְס.
+  - ar: ما في غدا.
+    heTranslit: מַא פִי ע'ַדַא.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: הלוואי! אבל אני לא יכול היום.
+  target:
+    ar: يا ريت! بس ما بقدر اليوم.
+    heTranslit: יַא רֵית! בַּס מַא בַּאְדַר אִלְיוֹם.
+- kind: speak_respond
+  questionAudio:
+    ar: أختي وواحد من حيفا اتخطبوا!
+    heTranslit: אֻח'ְתִי וּוַאחַד מִן חֵיפַא אִתְח'ַטַבּוּ!
+    speaker: shir
+  expected:
+  - ar: الله يتمّم بخير!
+    heTranslit: אַלְלַה יְתַמֵּם בִּח'ֵיר!
+  - ar: والله؟ مبروك!
+    heTranslit: וַלְלַה? מַבְּרוּכּ!
+  promptHe: שיר מספרת שאחותה התארסה. {ברך|ברכי}.

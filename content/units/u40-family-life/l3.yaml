@@ -1,0 +1,118 @@
+id: u40.l3
+type: frame
+titleHe: נולדה בת
+newItems:
+- g.birth
+- w.haamil
+- c.jaabat_bint
+- c.jaabat_walad
+- c.mabrook_ma_ijaakum
+- c.yitrabba_b3izzkum
+reviewItems:
+- w.beebi
+- w.bint
+- w.walad
+- c.mabrook
+- w.ukhti
+- w.hafeed
+- w.mustashfa
+exercises:
+- kind: intro_card
+  item: g.birth
+- kind: intro_card
+  item: w.haamil
+- kind: listen_select
+  prompt:
+    ar: مرت أخوي حامل!
+    heTranslit: מַרְת אַח'וּי חַאמֵל!
+    speaker: umm_samir
+  options:
+  - גיסתי בהריון!
+  - גיסתי ילדה!
+  - אחי התחתן!
+  - גיסתי בבית החולים.
+  answer: 0
+- kind: intro_card
+  item: c.jaabat_bint
+- kind: intro_card
+  item: c.jaabat_walad
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: حامل
+      heTranslit: חַאמֵל
+    he: בהריון
+  - ar:
+      ar: جابت بنت
+      heTranslit: גַ'אבַּת בִּנְת
+    he: ילדה בת
+  - ar:
+      ar: جابت ولد
+      heTranslit: גַ'אבַּת וַלַד
+    he: ילדה בן
+  - ar:
+      ar: بيبي
+      heTranslit: בֵּיבִּי
+    he: תינוק
+- kind: intro_card
+  item: c.mabrook_ma_ijaakum
+- kind: intro_card
+  item: c.yitrabba_b3izzkum
+- kind: fill_gap
+  sentence:
+    ar: أختي جابت بنت مبارح.
+    heTranslit: אֻח'ְתִי גַ'אבַּת בִּנְת מְבַּארֵח.
+    speaker: gilad
+  gapIndex: 1
+  options:
+  - جابت
+  - حامل
+  - اتخطبوا
+  answer: 0
+  meaningHe: אחותי ילדה בת אתמול.
+  explainHe: '{ar:جابت} = "הביאה": ילדה.'
+- kind: translate_select
+  promptHe: מה עונים ל"מזל טוב על התינוק"?
+  options:
+  - ar: يتربّى بعزّكم.
+    heTranslit: יִתְרַבַּא בְּעִזְּכֻּם.
+  - ar: الله يرحمو.
+    heTranslit: אַלְלַה יִרְחַמוֹ.
+  - ar: عقبال عندك.
+    heTranslit: עֻאְבַּאל עִנְדַכּ.
+  - ar: الله يتمّم بخير.
+    heTranslit: אַלְלַה יְתַמֵּם בִּח'ֵיר.
+  answer: 0
+- kind: tile_build
+  promptHe: אחותי ילדה בן
+  answer:
+    ar: أختي جابت ولد.
+    heTranslit: אֻח'ְתִי גַ'אבַּת וַלַד.
+  distractors:
+  - حامل
+  - بنت
+- kind: type_ar
+  promptHe: בהריון
+  answers:
+  - حامل
+- kind: say_he_to_ar
+  promptHe: מזל טוב על התינוק!
+  target:
+    ar: مبروك ما إجاكم!
+    heTranslit: מַבְּרוּכּ מַא אִגַ'אכֻּם!
+- kind: say_he_to_ar
+  promptHe: גיסתי בהריון
+  target:
+    ar: مرت أخوي حامل.
+    heTranslit: מַרְת אַח'וּי חַאמֵל.
+- kind: speak_respond
+  questionAudio:
+    ar: أختي جابت بنت!
+    heTranslit: אֻח'ְתִי גַ'אבַּת בִּנְת!
+    speaker: gilad
+  expected:
+  - ar: مبروك ما إجاكم!
+    heTranslit: מַבְּרוּכּ מַא אִגַ'אכֻּם!
+  - ar: والله؟ مبروك ما إجاكم!
+    heTranslit: וַלְלַה? מַבְּרוּכּ מַא אִגַ'אכֻּם!
+  promptHe: גלעד מספר שאחותו ילדה בת. {ברך|ברכי} אותו.

@@ -1,0 +1,156 @@
+id: u40.l9
+type: story
+titleHe: שיר מוזמנת לחתונה
+newItems: []
+reviewItems:
+- w.ma3zoom
+- c.shu_albas
+- w.zaffe
+- c.mnur2us
+- w.mistihi
+- c.ma_tistihi
+- c.3u2baal_3indak
+- w.3arees
+- c.alf_mabrook
+exercises:
+- kind: story
+  titleHe: שיר מוזמנת לחתונה
+  sceneHe: הפסקה בבית הספר לסיעוד. סמירה מגיעה עם חדשות.
+  lines:
+  - speaker: samira
+    text:
+      ar: شير، عندنا عرس بالعيلة!
+      heTranslit: שִׁיר, עִנְדְנַא עֻרְס בִּלְעֵילֶה!
+    phrases:
+    - ar: شير،
+      he: שיר,
+    - ar: عندنا عرس بالعيلة!
+      he: יש לנו חתונה במשפחה!
+  - speaker: shir
+    text:
+      ar: والله؟ ألف مبروك! مين العريس؟
+      heTranslit: וַלְלַה? אַלְף מַבְּרוּכּ! מִין אִלְעַרִיס?
+    phrases:
+    - ar: والله؟ ألف مبروك!
+      he: באמת? אלף מזל טוב!
+    - ar: مين العريس؟
+      he: מי החתן?
+  - speaker: samira
+    text:
+      ar: ابن خالي. وإنتِ معزومة!
+      heTranslit: אִבְּן ח'ַאלִי. וּאִנְתִ מַעְזוּמֶה!
+    phrases:
+    - ar: ابن خالي.
+      he: בן הדוד שלי.
+    - ar: وإنتِ معزومة!
+      he: ואת מוזמנת!
+    check:
+      kind: meaning
+      promptHe: מי מוזמנת לחתונה?
+      optionsHe:
+      - שיר
+      - אמא של שיר
+      - ג'ודי
+      - רנא
+      answer: 0
+  - speaker: shir
+    text:
+      ar: أنا؟ يسلمو! بس شو ألبس؟
+      heTranslit: אַנַא? יִסְלַמוּ! בַּס שוּ אַלְבַּס?
+    phrases:
+    - ar: أنا؟ يسلمو!
+      he: אני? תודה!
+    - ar: بس شو ألبس؟
+      he: אבל מה ללבוש?
+    check:
+      kind: build
+      distractors:
+      - بدلة
+      - عروس
+  - speaker: samira
+    text:
+      ar: فستان حلو، وبس. ما في مشكلة.
+      heTranslit: פֻסְתַאן חִלוּ, וּבַּס. מַא פִי מֻשְכְּלֶה.
+    phrases:
+    - ar: فستان حلو، وبس.
+      he: שמלה יפה, וזהו.
+    - ar: ما في مشكلة.
+      he: אין בעיה.
+  - speaker: shir
+    text:
+      ar: وفي زفّة؟
+      heTranslit: וּפִי זַפֶּה?
+    phrases:
+    - ar: وفي زفّة؟
+      he: ויש תהלוכה?
+  - speaker: samira
+    text:
+      ar: آه، وكلّنا منرقص!
+      heTranslit: אַהּ, וּכֻּלְּנַא מְנֻרְאֻץ!
+    phrases:
+    - ar: آه،
+      he: כן,
+    - ar: وكلّنا منرقص!
+      he: וכולנו רוקדים!
+  - speaker: shir
+    text:
+      ar: بس أنا مستحية شوي...
+      heTranslit: בַּס אַנַא מִסְתַחְיֶה שְוַיּ...
+    phrases:
+    - ar: بس أنا مستحية شوي...
+      he: אבל אני קצת מתביישת...
+    check:
+      kind: reply
+      distractors:
+      - ar: يتربّى بعزّكم.
+        heTranslit: יִתְרַבַּא בְּעִזְּכֻּם.
+      - ar: اتخطبوا!
+        heTranslit: אִתְח'ַטַבּוּ!
+  - speaker: samira
+    text:
+      ar: ما تستحي! أنا معِك.
+      heTranslit: מַא תִסְתְחִי! אַנַא מַעִכּ.
+    phrases:
+    - ar: ما تستحي!
+      he: אל תתביישי!
+    - ar: أنا معِك.
+      he: אני איתך.
+  - speaker: shir
+    text:
+      ar: تمام. وعقبال عندِك!
+      heTranslit: תַמַאם. וּעֻאְבַּאל עִנְדִכּ!
+    phrases:
+    - ar: تمام.
+      he: בסדר.
+    - ar: وعقبال عندِك!
+      he: ובקרוב אצלך!
+- kind: translate_select
+  promptHe: ממה שיר מתביישת?
+  options:
+  - ar: منرقص.
+    heTranslit: מְנֻרְאֻץ.
+  - ar: العروس.
+    heTranslit: אִלְעַרוּס.
+  - ar: الفستان.
+    heTranslit: אִלְפֻסְתַאן.
+  - ar: الغدا.
+    heTranslit: אִלְע'ַדַא.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: إنتَ كمان معزوم على العرس! / إنتِ كمان معزومة على العرس!
+    heTranslit: אִנְתֶה כַּמַאן מַעְזוּם עַלַא אִלְעֻרְס! / אִנְתִ כַּמַאן מַעְזוּמֶה עַלַא אִלְעֻרְס!
+    speaker: samira
+    byGender:
+      m:
+        ar: إنتَ كمان معزوم على العرس!
+        heTranslit: אִנְתֶה כַּמַאן מַעְזוּם עַלַא אִלְעֻרְס!
+      f:
+        ar: إنتِ كمان معزومة على العرس!
+        heTranslit: אִנְתִ כַּמַאן מַעְזוּמֶה עַלַא אִלְעֻרְס!
+  expected:
+  - ar: يسلمو! بس شو ألبس؟
+    heTranslit: יִסְלַמוּ! בַּס שוּ אַלְבַּס?
+  - ar: يسلمو! ألف مبروك!
+    heTranslit: יִסְלַמוּ! אַלְף מַבְּרוּכּ!
+  promptHe: 'סמירה מזמינה גם אותך. {ענה|עני} כמו שיר: תודה! אבל מה ללבוש?'

@@ -1,0 +1,168 @@
+id: u40.l6
+type: story
+titleHe: מתכוננים לחתונה
+newItems: []
+reviewItems:
+- w.3irs
+- c.itkhatabu
+- w.3aroos
+- c.allah_ytammim
+- c.shu_albas
+- w.badle
+- w.zaffe
+- c.mnur2us
+- w.nsaayeb
+- c.3azamoona
+exercises:
+- kind: story
+  titleHe: מתכוננים לחתונה
+  sceneHe: ערב בבית בנצרת. אום סמיר מסדרת בגדים על המיטה, ושבוע לפני החתונה של בן הדוד יש עוד הרבה מה לעשות.
+  lines:
+  - speaker: umm_samir
+    text:
+      ar: سميرة، العرس بعد أسبوع، وفي شغل كتير!
+      heTranslit: סַמִירַה, אִלְעֻרְס בַּעְד אֻסְבּוּע, וּפִי שֻׁע'וֹל כְּתִיר!
+    phrases:
+    - ar: سميرة، العرس بعد أسبوع،
+      he: סמירה, החתונה בעוד שבוע,
+    - ar: وفي شغل كتير!
+      he: ויש הרבה עבודה!
+    check:
+      kind: meaning
+      promptHe: מתי החתונה?
+      optionsHe:
+      - בעוד שבוע
+      - מחר
+      - בעוד חודש
+      - היום
+      answer: 0
+  - speaker: samira
+    text:
+      ar: عرس ابن خالي؟ مين العروس؟
+      heTranslit: עֻרְס אִבְּן ח'ַאלִי? מִין אִלְעַרוּס?
+    phrases:
+    - ar: عرس ابن خالي؟
+      he: החתונה של בן הדוד שלי?
+    - ar: مين العروس؟
+      he: מי הכלה?
+  - speaker: umm_samir
+    text:
+      ar: بنت من حيفا. اتخطبوا من سنة.
+      heTranslit: בִּנְת מִן חֵיפַא. אִתְח'ַטַבּוּ מִן סַנֶה.
+    phrases:
+    - ar: بنت من حيفا.
+      he: בחורה מחיפה.
+    - ar: اتخطبوا من سنة.
+      he: הם התארסו לפני שנה.
+  - speaker: samira
+    text:
+      ar: الله يتمّم بخير! بس شو ألبس؟
+      heTranslit: אַלְלַה יְתַמֵּם בִּח'ֵיר! בַּס שוּ אַלְבַּס?
+    phrases:
+    - ar: الله يتمّم بخير!
+      he: שיושלם בטוב!
+    - ar: بس شو ألبس؟
+      he: אבל מה ללבוש?
+    check:
+      kind: build
+      distractors:
+      - بدلة
+      - حامل
+  - speaker: umm_samir
+    text:
+      ar: فستانك الأزرق حلو كتير.
+      heTranslit: פֻסְתַאנִכּ אִלְאַזְרַא חִלוּ כְּתִיר.
+    phrases:
+    - ar: فستانك الأزرق حلو كتير.
+      he: השמלה הכחולה שלך יפה מאוד.
+  - speaker: samira
+    text:
+      ar: ماشي. وأبوي؟ عندو بدلة؟
+      heTranslit: מַאשִי. וּאַבּוּי? עִנְדוֹ בַּדְלֶה?
+    phrases:
+    - ar: ماشي.
+      he: בסדר.
+    - ar: وأبوي؟ عندو بدلة؟
+      he: ואבא? יש לו חליפה?
+  - speaker: umm_samir
+    text:
+      ar: آه، بدلة جديدة. والزفّة الساعة سبعة.
+      heTranslit: אַהּ, בַּדְלֶה גְ'דִידֶה. וּאִזַּפֶּה אִסַּאעַה סַבְּעַה.
+    phrases:
+    - ar: آه، بدلة جديدة.
+      he: כן, חליפה חדשה.
+    - ar: والزفّة الساعة سبعة.
+      he: והתהלוכה בשבע.
+    check:
+      kind: meaning
+      promptHe: מה יש בשבע?
+      optionsHe:
+      - התהלוכה
+      - האירוסין
+      - ארוחת הצהריים
+      - הקניות
+      answer: 0
+  - speaker: samira
+    text:
+      ar: يا سلام! منرقص كلّ الليل!
+      heTranslit: יַא סַלַאם! מְנֻרְאֻץ כֻּלּ אִלֵּיל!
+    phrases:
+    - ar: يا سلام!
+      he: איזה כיף!
+    - ar: منرقص كلّ الليل!
+      he: נרקוד כל הלילה!
+  - speaker: umm_samir
+    text:
+      ar: وبعد العرس، النسايب عزمونا على الغدا.
+      heTranslit: וּבַּעְד אִלְעֻרְס, אִנְּסַאיֵבּ עַזַמוּנַא עַלַא אִלְע'ַדַא.
+    phrases:
+    - ar: وبعد العرس،
+      he: ואחרי החתונה,
+    - ar: النسايب عزمونا على الغدا.
+      he: המחותנים הזמינו אותנו לצהריים.
+    check:
+      kind: reply
+      distractors:
+      - ar: يتربّى بعزّكم.
+        heTranslit: יִתְרַבַּא בְּעִזְּכֻּם.
+      - ar: الله يرحمو.
+        heTranslit: אַלְלַה יִרְחַמוֹ.
+  - speaker: samira
+    text:
+      ar: يا ريت! ألف مبروك لخالي!
+      heTranslit: יַא רֵית! אַלְף מַבְּרוּכּ לְח'ַאלִי!
+    phrases:
+    - ar: يا ريت!
+      he: הלוואי! (נהדר!)
+    - ar: ألف مبروك لخالي!
+      he: אלף מזל טוב לדוד שלי!
+- kind: translate_select
+  promptHe: מתי בן הדוד התארס?
+  options:
+  - ar: من سنة.
+    heTranslit: מִן סַנֶה.
+  - ar: من أسبوع.
+    heTranslit: מִן אֻסְבּוּע.
+  - ar: مبارح.
+    heTranslit: מְבַּארֵח.
+  - ar: بعد العرس.
+    heTranslit: בַּעְד אִלְעֻרְס.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: عرس ابن خالك بعد أسبوع! / عرس ابن خالِك بعد أسبوع!
+    heTranslit: עֻרְס אִבְּן ח'ַאלַכּ בַּעְד אֻסְבּוּע! / עֻרְס אִבְּן ח'ַאלִכּ בַּעְד אֻסְבּוּע!
+    speaker: umm_samir
+    byGender:
+      m:
+        ar: عرس ابن خالك بعد أسبوع!
+        heTranslit: עֻרְס אִבְּן ח'ַאלַכּ בַּעְד אֻסְבּוּע!
+      f:
+        ar: عرس ابن خالِك بعد أسبوع!
+        heTranslit: עֻרְס אִבְּן ח'ַאלִכּ בַּעְד אֻסְבּוּע!
+  expected:
+  - ar: الله يتمّم بخير!
+    heTranslit: אַלְלַה יְתַמֵּם בִּח'ֵיר!
+  - ar: ألف مبروك!
+    heTranslit: אַלְף מַבְּרוּכּ!
+  promptHe: '{ברך|ברכי} כמו סמירה: שיושלם בטוב!'

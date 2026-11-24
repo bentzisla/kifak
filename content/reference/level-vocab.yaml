@@ -600,7 +600,7 @@ words:
   - { level: A2, ar: كمّل, he: המשיך, catchUp: u24 }
   - { level: A2, ar: انولد, he: נולד, catchUp: u22 }
   - { level: A2, ar: شرح, he: הסביר, items: [c.ishrahli], lemma: true }
-  - { level: A2, ar: عزم, he: הזמין (אורח), catchUp: u26 }
+  - { level: A2, ar: عزم, he: הזמין (אורח), items: [c.3azamoona], lemma: true }
   - { level: A2, ar: انبسط, he: נהנה, catchUp: u17 }
   - { level: A2, ar: قرّر, he: החליט, catchUp: u20 }
   - { level: A2, ar: حضر, he: צפה (בטלוויזיה), items: [c.ba7dar], lemma: true }
@@ -732,3 +732,14 @@ words:
   - { level: B1, ar: زيادة, he: תוספת, items: [w.ziyaade] }
   - { level: B1, ar: شيفت, he: משמרת, items: [w.shift] }
   - { level: B1, ar: متعب, he: מעייף, items: [w.mut3ib] }
+  # Taught by u40
+  - { level: B1, ar: خطوبة, he: אירוסין, items: [w.khutbe] }
+  - { level: B1, ar: عريس, he: חתן, items: [w.3arees] }
+  - { level: B1, ar: عروس, he: כלה, items: [w.3aroos] }
+  - { level: B1, ar: خطيب, he: ארוס, items: [w.khateeb] }
+  - { level: B1, ar: حماي, he: חמי, items: [w.hamaay] }
+  - { level: B1, ar: حماتي, he: חמותי, items: [w.hamaati] }
+  - { level: B1, ar: نسايب, he: מחותנים, items: [w.nsaayeb] }
+  - { level: B1, ar: حامل, he: בהריון, items: [w.haamil] }
+  - { level: B1, ar: بدلة, he: חליפה, items: [w.badle] }
+  - { level: B1, ar: رقص, he: לרקוד, items: [c.mnur2us], lemma: true }

@@ -1,0 +1,108 @@
+id: u40.l2
+type: frame
+titleHe: חמי, חמותי והמחותנים
+newItems:
+- g.in_laws
+- w.hamaay
+- w.hamaati
+- w.nsaayeb
+- c.jooz_ukhti
+- c.mart_akhooy
+reviewItems:
+- w.jozi
+- w.marti
+- w.ukhti
+- w.axuuy
+- w.eele
+exercises:
+- kind: intro_card
+  item: g.in_laws
+- kind: intro_card
+  item: w.hamaay
+- kind: intro_card
+  item: w.hamaati
+- kind: listen_select
+  prompt:
+    ar: حماتي ساكنة بالناصرة.
+    heTranslit: חַמַאתִי סַאכְּנֶה בִּנַּאצְרַה.
+    speaker: samira
+  options:
+  - חמותי גרה בנצרת.
+  - אמא שלי גרה בנצרת.
+  - חמי גר בנצרת.
+  - אחותי גרה בחיפה.
+  answer: 0
+- kind: intro_card
+  item: w.nsaayeb
+- kind: intro_card
+  item: c.jooz_ukhti
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: حماي
+      heTranslit: חַמַאי
+    he: חמי
+  - ar:
+      ar: حماتي
+      heTranslit: חַמַאתִי
+    he: חמותי
+  - ar:
+      ar: نسايب
+      heTranslit: נְסַאיֵבּ
+    he: מחותנים
+  - ar:
+      ar: جوز أختي
+      heTranslit: ג'וֹז אֻח'ְתִי
+    he: גיסי
+- kind: intro_card
+  item: c.mart_akhooy
+- kind: translate_select
+  promptHe: גיסתי (אשתו של אחי)
+  options:
+  - ar: مرت أخوي
+    heTranslit: מַרְת אַח'וּי
+  - ar: جوز أختي
+    heTranslit: ג'וֹז אֻח'ְתִי
+  - ar: حماتي
+    heTranslit: חַמַאתִי
+  - ar: أختي
+    heTranslit: אֻח'ְתִי
+  answer: 0
+- kind: tile_build
+  promptHe: חמותי גרה בנצרת
+  answer:
+    ar: حماتي ساكنة بالناصرة.
+    heTranslit: חַמַאתִי סַאכְּנֶה בִּנַּאצְרַה.
+  distractors:
+  - حماي
+  - نسايب
+- kind: type_ar
+  promptHe: חמי (אבא של בן הזוג)
+  answers:
+  - حماي
+- kind: say_he_to_ar
+  promptHe: הגיס שלי (בעלה של אחותי) מחיפה
+  target:
+    ar: جوز أختي من حيفا.
+    heTranslit: ג'וֹז אֻח'ְתִי מִן חֵיפַא.
+- kind: say_he_to_ar
+  promptHe: באמת שאני לא יודע
+  target:
+    ar: والله ما بعرف.
+    heTranslit: וַלְלַה מַא בַּעְרֵף.
+- kind: say_he_to_ar
+  promptHe: המחותנים מחיפה
+  target:
+    ar: النسايب من حيفا.
+    heTranslit: אִנְּסַאיֵבּ מִן חֵיפַא.
+- kind: speak_respond
+  questionAudio:
+    ar: مين هاد؟
+    heTranslit: מִין הַאד?
+    speaker: umm_samir
+  expected:
+  - ar: هاد جوز أختي.
+    heTranslit: הַאד ג'וֹז אֻח'ְתִי.
+  - ar: هاد حماي.
+    heTranslit: הַאד חַמַאי.
+  promptHe: 'אום סמיר שואלת מי זה בתמונה. {ענה|עני}: זה הגיס שלי (בעלה של אחותי).'

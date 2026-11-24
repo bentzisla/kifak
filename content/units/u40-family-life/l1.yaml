@@ -1,0 +1,135 @@
+id: u40.l1
+type: frame
+titleHe: התארסו
+newItems:
+- g.engagement
+- w.khutbe
+- c.itkhatabu
+- w.khateeb
+- c.allah_ytammim
+- w.3arees
+- w.3aroos
+reviewItems:
+- c.mabrook
+- w.3irs
+- c.itjawwaz
+- c.ibn_3ammi
+- c.ibn_khali
+- c.allah_ybaarik_feek
+- w.hafle
+exercises:
+- kind: intro_card
+  item: g.engagement
+- kind: tip_card
+  titleHe: מאירוסין לחתונה
+  bodyHe: |-
+    קודם {ar:خطوبة} (אירוסין), אחר כך {ar:عرس} (חתונה).
+    - {ar:اتخطبوا} = הם התארסו
+    - {ar:العريس} = החתן, {ar:العروس} = הכלה
+    ולאירוסין מברכים: {ar:الله يتمّم بخير}.
+  examples:
+  - ar: ابن خالي ورنا اتخطبوا!
+    heTranslit: אִבְּן ח'ַאלִי וּרַנַא אִתְח'ַטַבּוּ!
+    meaningHe: בן הדוד שלי ורנא התארסו!
+    speaker: samira
+- kind: intro_card
+  item: c.itkhatabu
+- kind: listen_select
+  prompt:
+    ar: ابن خالي وبنت من حيفا اتخطبوا!
+    heTranslit: אִבְּן ח'ַאלִי וּבִּנְת מִן חֵיפַא אִתְח'ַטַבּוּ!
+    speaker: samira
+  options:
+  - בן הדוד שלי ובחורה מחיפה התארסו!
+  - בן הדוד שלי התחתן!
+  - הדוד שלי בא!
+  - לבן הדוד שלי נולד בן!
+  answer: 0
+- kind: intro_card
+  item: w.khutbe
+- kind: intro_card
+  item: c.allah_ytammim
+- kind: translate_select
+  promptHe: מה מברכים לאירוסין?
+  options:
+  - ar: الله يتمّم بخير.
+    heTranslit: אַלְלַה יְתַמֵּם בִּח'ֵיר.
+  - ar: الله يرحمو.
+    heTranslit: אַלְלַה יִרְחַמוֹ.
+  - ar: رمضان كريم.
+    heTranslit: רַמַצַ'אן כַּרִים.
+  - ar: يعطيك العافية.
+    heTranslit: יַעְטִיכּ אִלְעַאפְיֶה.
+  answer: 0
+- kind: intro_card
+  item: w.3arees
+- kind: intro_card
+  item: w.3aroos
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: عريس
+      heTranslit: עַרִיס
+    he: חתן
+  - ar:
+      ar: عروس
+      heTranslit: עַרוּס
+    he: כלה
+  - ar:
+      ar: خطوبة
+      heTranslit: ח'ְטוּבֶּה
+    he: אירוסין
+  - ar:
+      ar: عرس
+      heTranslit: עֻרְס
+    he: חתונה
+- kind: intro_card
+  item: w.khateeb
+- kind: listen_select
+  prompt:
+    ar: هاد خطيب بنت عمّي.
+    heTranslit: הַאד ח'ַטִיבּ בִּנְת עַמִּי.
+    speaker: samira
+  options:
+  - זה הארוס של בת הדודה שלי.
+  - זה החתן של בת הדודה שלי.
+  - זה בן הדוד שלי.
+  - זה הדוד שלי.
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: العروس حلوة كتير.
+    heTranslit: אִלְעַרוּס חִלְוֶה כְּתִיר.
+    speaker: umm_samir
+  gapIndex: 0
+  options:
+  - العروس
+  - العريس
+  - الخطوبة
+  answer: 0
+  meaningHe: הכלה יפה מאוד.
+  explainHe: '{ar:العروس} = הכלה, ולכן {ar:حلوة}.'
+- kind: tile_build
+  promptHe: הם התארסו!
+  answer:
+    ar: اتخطبوا!
+    heTranslit: אִתְח'ַטַבּוּ!
+  distractors:
+  - عروس
+  - عرس
+- kind: speak
+  target:
+    ar: الله يتمّم بخير!
+    heTranslit: אַלְלַה יְתַמֵּם בִּח'ֵיר!
+  promptHe: 'אמרו בקול את הברכה לאירוסין: שיושלם בטוב!'
+- kind: speak_respond
+  questionAudio:
+    ar: ابن خالي وبنت من حيفا اتخطبوا!
+    heTranslit: אִבְּן ח'ַאלִי וּבִּנְת מִן חֵיפַא אִתְח'ַטַבּוּ!
+    speaker: samira
+  expected:
+  - ar: مبروك! الله يتمّم بخير!
+    heTranslit: מַבְּרוּכּ! אַלְלַה יְתַמֵּם בִּח'ֵיר!
+  - ar: الله يتمّم بخير!
+    heTranslit: אַלְלַה יְתַמֵּם בִּח'ֵיר!
+  promptHe: 'סמירה מספרת שבן הדוד שלה והחברה שלו התארסו. {ברך|ברכי}: מזל טוב! שיושלם בטוב!'

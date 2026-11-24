@@ -59,6 +59,8 @@ const REFERENT = [
   'c.ba3teek_yaah',
   // u38: feelings, said of the speaker, the listener or a third person
   'w.mishtaa2', 'w.mitdaayi2', 'w.ghayraan', 'w.mistihi', 'w.2al2aan', 'w.fakhoor', 'w.zahqaan',
+  // u40: a fiancé(e), and who is invited
+  'w.khateeb', 'w.ma3zoom',
 ];
 const twoForms = (i: LexiconItem) => !i.text.byGender && !hasBlank(i) && parts(i.text.ar).length > 1;
 const askedOf = (i: LexiconItem): { text: ArText; he: string } =>
@@ -295,7 +297,7 @@ describe('items written as two forms "A / B" (open item N5)', () => {
   const items = wordsAndChunks.filter((i) => twoForms(i) && !CLASHING.has(i.id));
   const stt = (ex: Exercise, transcript: string) => checkAnswer(ex, { kind: 'stt', transcript }, { addressGender: 'm', lexicon }).verdict;
 
-  it('are the chunks of u08, u14, u16-u18, the m/f words of u30, u33, u35 and u38, the formulas said to a listener (D12), and the catch-up items of u14-u26 (ADR 0023)', () => {
+  it('are the chunks of u08, u14, u16-u18, the m/f words of u30, u33, u35, u38 and u40, the formulas said to a listener (D12), and the catch-up items of u14-u26 (ADR 0023)', () => {
     expect(wordsAndChunks.filter(twoForms).map((i) => i.id).sort()).toEqual(
       [
         'c.3aleeh', 'c.3ind_doktor', 'c.darast', 'c.fataht', 'c.fiha', 'c.haka', 'c.ilo', 'c.li3ibt', 'c.ma_booja3ni', 'c.meen_hada', 'c.nimt', 'c.sabht', 'c.shribt', 'c.shu_hada', 'c.smi3t', 'c.surt', 'c.bijannin', 'w.mumtaaz', 'w.miskeen', 'w.saahbi', 'w.majnoon',
