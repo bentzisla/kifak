@@ -1,0 +1,413 @@
+items:
+- id: g.illi_resumptive
+  kind: grammar
+  text:
+    ar: الشبّ اللي شفتو · البنت اللي شفتها · الكتاب اللي اشتريتو
+    heTranslit: אִשַּבּ אִלִּי שֻפְתוֹ · אִלְבִּנְת אִלִּי שֻפְתְהַא · אִלְכְּתַאבּ אִלִּי אִשְתַרֵיתוֹ
+  he:
+  - '{ar:اللي} = ש־. אחרי הפועל חוזרת סיומת: {ar:و} אותו, {ar:ها} אותה'
+  importance: 1
+  heExamples:
+  - הבחור שראיתי
+  - הבחורה שראיתי
+  - הספר שקניתי
+  audio: []
+  introducedIn: u37.l1
+  tags:
+  - u37
+  reviewStatus: draft
+- id: w.shabb
+  kind: word
+  text:
+    ar: شبّ
+    heTranslit: שַבּ
+  he:
+  - בחור
+  - צעיר
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u37.l1
+  tags:
+  - u37
+  reviewStatus: draft
+- id: w.sabiyye
+  kind: word
+  text:
+    ar: صبيّة
+    heTranslit: צַבִּיֶּה
+  he:
+  - בחורה
+  - צעירה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u37.l1
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.illi_shufto
+  kind: chunk
+  text:
+    ar: اللي شفتو
+    heTranslit: אִלִּי שֻפְתוֹ
+  he:
+  - שראיתי (אותו)
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u37.l1
+  tags:
+  - u37
+  reviewStatus: draft
+- id: w.ktaab
+  kind: word
+  text:
+    ar: كتاب
+    heTranslit: כְּתַאבּ
+  he:
+  - ספר
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u37.l1
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.illi_saakin_hon
+  kind: chunk
+  text:
+    ar: اللي ساكن هون
+    heTranslit: אִלִּי סַאכֶּן הוֹן
+  he:
+  - שגר כאן
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u37.l1
+  tags:
+  - u37
+  reviewStatus: draft
+- id: g.ma_any
+  kind: grammar
+  text:
+    ar: شو ما بدّك · وين ما بدّك · كلّ ما
+    heTranslit: שוּ מַא בִּדַּכּ · וֵין מַא בִּדַּכּ · כֻּלּ מַא
+  he:
+  - מילת שאלה + {ar:ما} = מה ש־, איפה ש־. {ar:كلّ ما} = כל פעם ש־
+  importance: 1
+  heExamples:
+  - מה שאתה רוצה
+  - איפה שאתה רוצה
+  - כל פעם ש־
+  audio: []
+  introducedIn: u37.l2
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.shu_ma_biddak
+  kind: chunk
+  text:
+    ar: شو ما بدّك / شو ما بدِّك
+    heTranslit: שוּ מַא בִּדַּכּ / שוּ מַא בִּדִּכּ
+    byGender:
+      m:
+        ar: شو ما بدّك
+        heTranslit: שוּ מַא בִּדַּכּ
+      f:
+        ar: شو ما بدِّك
+        heTranslit: שוּ מַא בִּדִּכּ
+  he:
+  - מה {שאתה רוצה|שאת רוצה}
+  - מה שבא לך
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u37.l2
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.ween_ma_biddak
+  kind: chunk
+  text:
+    ar: وين ما بدّك / وين ما بدِّك
+    heTranslit: וֵין מַא בִּדַּכּ / וֵין מַא בִּדִּכּ
+    byGender:
+      m:
+        ar: وين ما بدّك
+        heTranslit: וֵין מַא בִּדַּכּ
+      f:
+        ar: وين ما بدِّك
+        heTranslit: וֵין מַא בִּדִּכּ
+  he:
+  - איפה {שאתה רוצה|שאת רוצה}
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u37.l2
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.kull_ma
+  kind: chunk
+  text:
+    ar: كلّ ما
+    heTranslit: כֻּלּ מַא
+  he:
+  - כל פעם ש־
+  - כל מה ש־
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u37.l2
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.shu_ma_kaan
+  kind: chunk
+  text:
+    ar: شو ما كان
+    heTranslit: שוּ מַא כַּאן
+  he:
+  - מה שלא יהיה
+  - לא משנה מה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u37.l2
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.bakoon
+  kind: chunk
+  text:
+    ar: بكون
+    heTranslit: בַּכּוּן
+  he:
+  - אני (בדרך כלל)
+  - אהיה
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u37.l2
+  tags:
+  - u37
+  reviewStatus: draft
+- id: g.time_ma
+  kind: grammar
+  text:
+    ar: قبل ما · بعد ما · لحدّ ما · طول ما
+    heTranslit: אַבְּל מַא · בַּעְד מַא · לַחַדּ מַא · טוּל מַא
+  he:
+  - 'מילת זמן + {ar:ما} = ש־: לפני ש־, אחרי ש־, עד ש־, כל זמן ש־'
+  importance: 1
+  heExamples:
+  - לפני ש־
+  - אחרי ש־
+  - עד ש־
+  - כל זמן ש־
+  audio: []
+  introducedIn: u37.l3
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.abl_ma
+  kind: chunk
+  text:
+    ar: قبل ما
+    heTranslit: אַבְּל מַא
+  he:
+  - לפני ש־
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u37.l3
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.la7add_ma
+  kind: chunk
+  text:
+    ar: لحدّ ما
+    heTranslit: לַחַדּ מַא
+  he:
+  - עד ש־
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u37.l3
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.tool_ma
+  kind: chunk
+  text:
+    ar: طول ما
+    heTranslit: טוּל מַא
+  he:
+  - כל זמן ש־
+  - כל עוד
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u37.l3
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.abl_ma_arooh
+  kind: chunk
+  text:
+    ar: قبل ما أروح
+    heTranslit: אַבְּל מַא אַרוּח
+  he:
+  - לפני {שאני הולך|שאני הולכת}
+  - לפני שאלך
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u37.l3
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.akhallis
+  kind: chunk
+  text:
+    ar: أخلّص
+    heTranslit: אַחַ'לֵּץ
+  he:
+  - (ש)אגמור
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u37.l3
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.ba3d_ma_khallast
+  kind: chunk
+  text:
+    ar: بعد ما خلّصت
+    heTranslit: בַּעְד מַא חַ'לַּצְת
+  he:
+  - אחרי שגמרתי
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u37.l3
+  tags:
+  - u37
+  reviewStatus: draft
+- id: w.atar
+  kind: word
+  text:
+    ar: قطار
+    heTranslit: אַטַאר
+  he:
+  - רכבת
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u37.l4
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.a3adt
+  kind: chunk
+  text:
+    ar: قعدت
+    heTranslit: אַעַדְת
+  he:
+  - ישבתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u37.l4
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.it3arrafna
+  kind: chunk
+  text:
+    ar: تعرّفنا
+    heTranslit: תְעַרַּפְנַא
+  he:
+  - הכרנו (זה את זה)
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u37.l4
+  tags:
+  - u37
+  reviewStatus: draft
+- id: w.raqam
+  kind: word
+  text:
+    ar: رقم
+    heTranslit: רַאְם
+  he:
+  - מספר
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u37.l4
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.baji
+  kind: chunk
+  text:
+    ar: بجي
+    heTranslit: בַּג'ִי
+  he:
+  - אני {בא|באה}
+  - אבוא
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u37.l4
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.akhadt
+  kind: chunk
+  text:
+    ar: أخدت
+    heTranslit: אַחַ'דְת
+  he:
+  - לקחתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u37.l4
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.illi_kaan_hon
+  kind: chunk
+  text:
+    ar: اللي كان هون
+    heTranslit: אִלִּי כַּאן הוֹן
+  he:
+  - שהיה כאן
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u37.l5
+  tags:
+  - u37
+  reviewStatus: draft
+- id: w.nafs
+  kind: word
+  text:
+    ar: نفس
+    heTranslit: נַפְס
+  he:
+  - אותו (ה)
+  - אותו דבר
+  importance: 2
+  pos: adjective
+  audio: []
+  introducedIn: u37.l5
+  tags:
+  - u37
+  reviewStatus: draft

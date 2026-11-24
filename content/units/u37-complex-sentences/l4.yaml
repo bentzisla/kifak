@@ -1,0 +1,126 @@
+id: u37.l4
+type: intro
+titleHe: ברכבת
+newItems:
+- w.atar
+- c.a3adt
+- c.it3arrafna
+- w.raqam
+- c.baji
+- c.akhadt
+reviewItems:
+- f.t3arraft_3ala_X
+- w.jamb
+- w.telefon
+- w.haifa
+- c.hakeet
+- w.jaam3a
+- c.badrus
+exercises:
+- kind: intro_card
+  item: w.atar
+- kind: tip_card
+  titleHe: מה קרה ברכבת
+  bodyHe: |-
+    מספרים על הכרות בעבר, בגוף "אני" ו"אנחנו":
+    - {ar:قعدت} = ישבתי
+    - {ar:تعرّفنا} = הכרנו
+    - {ar:أخدت رقمو} = לקחתי את המספר שלו
+  examples:
+  - ar: قعدت جنب شبّ بالقطار.
+    heTranslit: אַעַדְת גַ'נְבּ שַבּ בִּלְאַטַאר.
+    meaningHe: ישבתי ליד בחור ברכבת.
+    speaker: samira
+  - ar: تعرّفنا، وأخدت رقمو.
+    heTranslit: תְעַרַּפְנַא, וּאַחַ'דְת רַאְמוֹ.
+    meaningHe: הכרנו, ולקחתי את המספר שלו.
+    speaker: samira
+- kind: intro_card
+  item: c.a3adt
+- kind: listen_select
+  prompt:
+    ar: قعدت بالقطار جنب صبيّة من حيفا.
+    heTranslit: אַעַדְת בִּלְאַטַאר גַ'נְבּ צַבִּיֶּה מִן חֵיפַא.
+    speaker: samira
+  options:
+  - ישבתי ברכבת ליד בחורה מחיפה.
+  - נסעתי ברכבת לחיפה.
+  - ישבתי באוטובוס ליד בחור מחיפה.
+  - בחורה מחיפה ישבה לידי בבית.
+  answer: 0
+- kind: intro_card
+  item: c.it3arrafna
+- kind: intro_card
+  item: w.raqam
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: قطار
+      heTranslit: אַטַאר
+    he: רכבת
+  - ar:
+      ar: قعدت
+      heTranslit: אַעַדְת
+    he: ישבתי
+  - ar:
+      ar: تعرّفنا
+      heTranslit: תְעַרַּפְנַא
+    he: הכרנו
+  - ar:
+      ar: رقم
+      heTranslit: רַאְם
+    he: מספר
+  - ar:
+      ar: جنب
+      heTranslit: גַ'נְבּ
+    he: ליד
+- kind: intro_card
+  item: c.akhadt
+- kind: intro_card
+  item: c.baji
+- kind: read_select
+  prompt:
+    ar: تعرّفنا بالقطار، وأخدت رقمو.
+    heTranslit: תְעַרַּפְנַא בִּלְאַטַאר, וּאַחַ'דְת רַאְמוֹ.
+  options:
+  - הכרנו ברכבת, ולקחתי את המספר שלו.
+  - הכרנו ברכבת, והוא לקח את המספר שלי.
+  - שכחתי את הטלפון ברכבת.
+  - נסענו ברכבת, ודיברנו בטלפון.
+  answer: 0
+- kind: tile_build
+  promptHe: ישבתי ליד בחור ברכבת
+  answer:
+    ar: قعدت جنب شبّ بالقطار.
+    heTranslit: אַעַדְת גַ'נְבּ שַבּ בִּלְאַטַאר.
+  distractors:
+  - صبيّة
+  - أخدت
+- kind: type_ar
+  promptHe: רכבת
+  answers:
+  - قطار
+- kind: listen_type
+  audio:
+    ar: أخدت رقمو.
+    heTranslit: אַחַ'דְת רַאְמוֹ.
+    speaker: samira
+  answers:
+  - أخدت رقمو
+  - اخدت رقمو
+  meaningHe: לקחתי את המספר שלו.
+- kind: say_he_to_ar
+  promptHe: הכרנו ברכבת
+  target:
+    ar: تعرّفنا بالقطار.
+    heTranslit: תְעַרַּפְנַא בִּלְאַטַאר.
+- kind: say_he_to_ar
+  promptHe: ישבתי ליד בחורה מחיפה
+  target:
+    ar: قعدت جنب صبيّة من حيفا.
+    heTranslit: אַעַדְת גַ'נְבּ צַבִּיֶּה מִן חֵיפַא.
+- kind: speak
+  target:
+    ar: تعرّفنا بالقطار، وأخدت رقمو.
+    heTranslit: תְעַרַּפְנַא בִּלְאַטַאר, וּאַחַ'דְת רַאְמוֹ.
+  promptHe: 'אמרו בקול: הכרנו ברכבת, ולקחתי את המספר שלו.'

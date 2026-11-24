@@ -1,0 +1,143 @@
+id: u37.l11
+type: grammar
+titleHe: לפני, אחרי, עד
+newItems: []
+reviewItems:
+- c.abl_ma
+- c.ba3d_ma
+- c.la7add_ma
+- c.tool_ma
+- c.abl_ma_arooh
+- c.ba3d_ma_khallast
+- c.kull_ma
+- c.illi_kaan_hon
+- w.nafs
+- w.abl
+- w.ba3d
+exercises:
+- kind: tip_card
+  titleHe: לפני, או לפני ש־?
+  bodyHe: |-
+    לפני שם: בלי {ar:ما}. לפני פועל: עם {ar:ما}.
+    - {ar:قبل الشغل} = לפני העבודה
+    - {ar:قبل ما أروح على الشغل} = לפני שאני הולך לעבודה
+    אותו דבר עם {ar:بعد} ו-{ar:لحدّ}.
+  examples:
+  - ar: بعد الشغل، بروح على البيت.
+    heTranslit: בַּעְד אִשֻּׁע'וֹל, בְּרוּח עַלַא אִלְבֵּית.
+    meaningHe: אחרי העבודה, אני הולך הביתה.
+    speaker: karim
+  - ar: بعد ما خلّصت الشغل، رحت على البيت.
+    heTranslit: בַּעְד מַא חַ'לַּצְת אִשֻּׁע'וֹל, רֻחְת עַלַא אִלְבֵּית.
+    meaningHe: אחרי שגמרתי את העבודה, הלכתי הביתה.
+    speaker: karim
+- kind: fill_gap
+  sentence:
+    ar: قبل ما أروح، بشرب قهوة.
+    heTranslit: אַבְּל מַא אַרוּח, בַּשְרַבּ אַהְוֶה.
+    speaker: samira
+  gapIndex: 1
+  options:
+  - ما
+  - اللي
+  - لو
+  answer: 0
+  meaningHe: לפני שאני הולכת, אני שותה קפה.
+  explainHe: אחרי {ar:قبل} בא פועל, ולכן {ar:ما}.
+- kind: fill_gap
+  sentence:
+    ar: بعد الشغل، بروح على البيت.
+    heTranslit: בַּעְד אִשֻּׁע'וֹל, בְּרוּח עַלַא אִלְבֵּית.
+    speaker: karim
+  gapIndex: 0
+  options:
+  - بعد
+  - بعد ما
+  - لو
+  answer: 0
+  meaningHe: אחרי העבודה, אני הולך הביתה.
+  explainHe: אחרי {ar:بعد} בא שם ({ar:الشغل}), ולכן בלי {ar:ما}.
+- kind: tile_build
+  promptHe: אחרי שגמרתי את העבודה, {הלכתי|הלכתי} לים
+  answer:
+    ar: بعد ما خلّصت الشغل، رحت على البحر.
+    heTranslit: בַּעְד מַא חַ'לַּצְת אִשֻּׁע'וֹל, רֻחְת עַלַא אִלְבַּחְר.
+  distractors:
+  - قبل
+  - اللي
+- kind: say_he_to_ar
+  promptHe: לפני העבודה, אני {שותה|שותה} קפה
+  target:
+    ar: قبل الشغل، بشرب قهوة.
+    heTranslit: אַבְּל אִשֻּׁע'וֹל, בַּשְרַבּ אַהְוֶה.
+- kind: say_he_to_ar
+  promptHe: לפני שאני {הולך|הולכת} לעבודה, אני {שותה|שותה} קפה
+  target:
+    ar: قبل ما أروح على الشغل، بشرب قهوة.
+    heTranslit: אַבְּל מַא אַרוּח עַלַא אִשֻּׁע'וֹל, בַּשְרַבּ אַהְוֶה.
+- kind: what_would_you_say
+  situationHe: כרים אומר שהוא בא עוד מעט. {אתה רוצה|את רוצה} להגיד שתחכה לו עד שיבוא. מה {תגיד|תגידי}?
+  options:
+  - ar: بستنّاك لحدّ ما تيجي.
+    heTranslit: בַּסְתַנַּאכּ לַחַדּ מַא תִיגִ'י.
+  - ar: قبل ما أروح.
+    heTranslit: אַבְּל מַא אַרוּח.
+  - ar: بعد الشغل.
+    heTranslit: בַּעְד אִשֻּׁע'וֹל.
+  - ar: اللي كان هون.
+    heTranslit: אִלִּי כַּאן הוֹן.
+  answer: 0
+- kind: type_ar
+  promptHe: כל זמן ש־
+  answers:
+  - طول ما
+  answersTranslit:
+  - טול מא
+- kind: tile_build_he
+  prompt:
+    ar: كلّ ما بروح على السوق، بشتري نفس الجبنة.
+    heTranslit: כֻּלּ מַא בְּרוּח עַלַא אִסּוּא, בַּשְתְרִי נַפְס אִלְגִ'בְּנֶה.
+    speaker: samira
+  answerHe: כל פעם שאני הולכת לשוק, אני קונה את אותה גבינה
+  distractorsHe:
+  - לפני
+  - אחרת
+- kind: say_he_to_ar
+  promptHe: אחרי שגמרתי, {הלכתי|הלכתי} הביתה
+  target:
+    ar: بعد ما خلّصت، رحت على البيت.
+    heTranslit: בַּעְד מַא חַ'לַּצְת, רֻחְת עַלַא אִלְבֵּית.
+- kind: listen_select
+  prompt:
+    ar: لحدّ ما تيجي، أنا بستنّاك هون.
+    heTranslit: לַחַדּ מַא תִיגִ'י, אַנַא בַּסְתַנַּאכּ הוֹן.
+    speaker: gilad
+  options:
+  - עד שתבוא, אני מחכה לך כאן.
+  - אחרי שתבוא, נלך.
+  - באתי, אני מחכה לך בבית.
+  - לפני שתבוא, אני הולך.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: עוד לא אכלתי
+  target:
+    ar: أنا لسّا ما أكلت.
+    heTranslit: אַנַא לִסַּא מַא אַכַלְת.
+- kind: speak_respond
+  questionAudio:
+    ar: إيمتى بتروح على البيت؟ / إيمتى بتروحي على البيت؟
+    heTranslit: אֵימְתַא בִּתְרוּח עַלַא אִלְבֵּית? / אֵימְתַא בִּתְרוּחִי עַלַא אִלְבֵּית?
+    speaker: karim
+    byGender:
+      m:
+        ar: إيمتى بتروح على البيت؟
+        heTranslit: אֵימְתַא בִּתְרוּח עַלַא אִלְבֵּית?
+      f:
+        ar: إيمتى بتروحي على البيت؟
+        heTranslit: אֵימְתַא בִּתְרוּחִי עַלַא אִלְבֵּית?
+  expected:
+  - ar: بعد ما أخلّص الشغل.
+    heTranslit: בַּעְד מַא אַחַ'לֵּץ אִשֻּׁע'וֹל.
+  - ar: بعد الشغل.
+    heTranslit: בַּעְד אִשֻּׁע'וֹל.
+  promptHe: 'כרים שואל מתי {אתה הולך|את הולכת} הביתה. {ענה|עני}: אחרי שאגמור את העבודה.'

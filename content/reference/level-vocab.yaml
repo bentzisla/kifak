@@ -122,7 +122,7 @@ words:
   - { level: A2, ar: نص, he: חצי, items: [w.nuss] }
   - { level: A2, ar: ربع, he: רבע, items: [c.u_rub3] }
   - { level: A2, ar: تلت, he: שליש, items: [w.tult] }
-  - { level: A2, ar: نفس, he: אותו, catchUp: u21 }
+  - { level: A2, ar: نفس, he: אותו, items: [w.nafs] }
   - { level: A2, ar: كلّ إشي, he: הכול, catchUp: u19 }
   # Negation
   - { level: A1, ar: ما, he: לא (לפני פועל), items: [f.ma_past_X] }
@@ -214,7 +214,7 @@ words:
   - { level: A2, ar: عمّ, he: "דוד, דודה", items: [w.3ammi, w.khali], lemma: true }
   - { level: A2, ar: جار, he: שכן, items: [w.jiraan, w.jaar] }
   - { level: A2, ar: بيبي, he: תינוק, items: [w.beebi] }
-  - { level: A2, ar: شبّ, he: "בחור, בחורה", catchUp: u21 }
+  - { level: A2, ar: شبّ, he: "בחור, בחורה", items: [w.shabb, w.sabiyye] }
   - { level: A2, ar: ختيار, he: זקן, catchUp: u22 }
   - { level: A2, ar: ضيف, he: אורח, catchUp: u26 }
   - { level: A2, ar: معلّم, he: מורה, items: [w.muallim] }
@@ -265,7 +265,7 @@ words:
   - { level: A2, ar: كمبيوتر, he: מחשב, items: [w.kompyuter] }
   - { level: A2, ar: ضو, he: אור, catchUp: u14 }
   - { level: A1, ar: مي, he: מים, items: [w.mayy, w.miyye] }
-  - { level: A1, ar: كتاب, he: ספר, catchUp: u14 }
+  - { level: A1, ar: كتاب, he: ספר, items: [w.ktaab] }
   - { level: A2, ar: ورقة, he: "נייר, דף", catchUp: u14 }
   - { level: A2, ar: قلم, he: עט, catchUp: u14 }
   - { level: A2, ar: شنطة, he: תיק, items: [w.shante] }
@@ -274,7 +274,7 @@ words:
   - { level: A1, ar: باص, he: אוטובוס, items: [w.baas] }
   - { level: A1, ar: تكسي, he: מונית, items: [w.taksi] }
   - { level: A2, ar: بسكليت, he: אופניים, catchUp: u13 }
-  - { level: A2, ar: قطار, he: רכבת, catchUp: u13 }
+  - { level: A2, ar: قطار, he: רכבת, items: [w.atar] }
   - { level: A2, ar: صورة, he: תמונה, items: [w.sura] }
   - { level: A2, ar: هديّة, he: מתנה, items: [w.hdiyye] }
   - { level: A2, ar: أواعي, he: בגדים, items: [w.awa3i] }
@@ -707,3 +707,9 @@ words:
   - { level: B1, ar: على حسب, he: תלוי, items: [c.3ala_hasab] }
   - { level: B1, ar: تأخّر, he: לאחר, items: [c.mnit2akhkhar, w.mit2akhkher], lemma: true }
   - { level: B1, ar: لوتو, he: לוטו, items: [w.lotto] }
+  # Taught by u37
+  - { level: B1, ar: قبل ما, he: לפני ש־, items: [c.abl_ma] }
+  - { level: B1, ar: طول ما, he: כל זמן ש־, items: [c.tool_ma] }
+  - { level: B1, ar: كلّ ما, he: כל פעם ש־, items: [c.kull_ma] }
+  - { level: B1, ar: رقم, he: מספר, items: [w.raqam] }
+  - { level: B1, ar: تعرّف, he: להכיר, items: [c.it3arrafna, f.t3arraft_3ala_X], lemma: true }

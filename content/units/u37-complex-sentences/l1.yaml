@@ -1,0 +1,142 @@
+id: u37.l1
+type: frame
+titleHe: הבחור שראיתי
+newItems:
+- g.illi_resumptive
+- w.shabb
+- w.sabiyye
+- c.illi_shufto
+- w.ktaab
+- c.illi_saakin_hon
+reviewItems:
+- c.illi
+- c.shufto
+- c.ishtareet
+- w.bint
+- w.saakin
+- c.ba3rfo
+- w.latif
+- w.jamb
+exercises:
+- kind: intro_card
+  item: g.illi_resumptive
+- kind: tip_card
+  titleHe: ש־ עם "אותו"
+  bodyHe: |-
+    כבר מכירים {ar:اللي} = ש־.
+    כשהפועל עושה משהו לשם, מוסיפים לו סיומת, כמו "אותו":
+    - {ar:الشبّ اللي شفتو} = הבחור שראיתי (אותו)
+    - {ar:البنت اللي شفتها} = הבחורה שראיתי (אותה)
+    בעברית אפשר לוותר על "אותו". בערבית אומרים אותו.
+  examples:
+  - ar: الشبّ اللي شفتو لطيف كتير.
+    heTranslit: אִשַּבּ אִלִּי שֻפְתוֹ לַטִיף כְּתִיר.
+    meaningHe: הבחור שראיתי נחמד מאוד.
+    speaker: samira
+  - ar: الكتاب اللي اشتريتو حلو.
+    heTranslit: אִלְכְּתַאבּ אִלִּי אִשְתַרֵיתוֹ חִלוּ.
+    meaningHe: הספר שקניתי יפה.
+    speaker: karim
+- kind: intro_card
+  item: w.shabb
+- kind: intro_card
+  item: c.illi_shufto
+- kind: listen_select
+  prompt:
+    ar: الشبّ اللي شفتو مبارح ساكن بحيفا.
+    heTranslit: אִשַּבּ אִלִּי שֻפְתוֹ מְבַּארֵח סַאכֶּן בְּחֵיפַא.
+    speaker: shir
+  options:
+  - הבחור שראיתי אתמול גר בחיפה.
+  - ראיתי אתמול בחור בחיפה.
+  - הבחורה שראיתי אתמול גרה בחיפה.
+  - הבחור שגר בחיפה ראה אותי אתמול.
+  answer: 0
+- kind: intro_card
+  item: w.sabiyye
+- kind: intro_card
+  item: w.ktaab
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: شبّ
+      heTranslit: שַבּ
+    he: בחור
+  - ar:
+      ar: صبيّة
+      heTranslit: צַבִּיֶּה
+    he: בחורה
+  - ar:
+      ar: كتاب
+      heTranslit: כְּתַאבּ
+    he: ספר
+  - ar:
+      ar: اللي شفتو
+      heTranslit: אִלִּי שֻפְתוֹ
+    he: שראיתי אותו
+  - ar:
+      ar: لطيف
+      heTranslit: לַטִיף
+    he: נחמד
+- kind: fill_gap
+  sentence:
+    ar: الصبيّة اللي شفتها بالسوق صاحبتي.
+    heTranslit: אִצַּבִּיֶּה אִלִּי שֻפְתְהַא בִּסּוּא צַאחְבְּתִי.
+    speaker: samira
+  gapIndex: 2
+  options:
+  - شفتو
+  - شفتها
+  - شفتهم
+  answer: 1
+  meaningHe: הבחורה שראיתי בשוק היא החברה שלי.
+  explainHe: 'הבחורה היא נקבה, ולכן {ar:شفتها}: ראיתי אותה.'
+- kind: intro_card
+  item: c.illi_saakin_hon
+- kind: listen_select
+  prompt:
+    ar: الشبّ اللي ساكن هون مهندس.
+    heTranslit: אִשַּבּ אִלִּי סַאכֶּן הוֹן מֻהַנְדִס.
+    speaker: karim
+  options:
+  - הבחור שגר כאן מהנדס.
+  - המהנדס גר כאן.
+  - הבחור שעובד כאן מהנדס.
+  - גרתי כאן עם מהנדס.
+  answer: 0
+- kind: translate_select
+  promptHe: הספר שקניתי
+  options:
+  - ar: الكتاب اللي اشتريتو
+    heTranslit: אִלְכְּתַאבּ אִלִּי אִשְתַרֵיתוֹ
+  - ar: اشتريت كتاب
+    heTranslit: אִשְתַרֵית כְּתַאבּ
+  - ar: الكتاب اللي شفتو
+    heTranslit: אִלְכְּתַאבּ אִלִּי שֻפְתוֹ
+  - ar: الصبيّة اللي اشتريتلها
+    heTranslit: אִצַּבִּיֶּה אִלִּי אִשְתַרֵיתִלְהַא
+  answer: 0
+- kind: tile_build
+  promptHe: הבחור שראיתי נחמד מאוד
+  answer:
+    ar: الشبّ اللي شفتو لطيف كتير.
+    heTranslit: אִשַּבּ אִלִּי שֻפְתוֹ לַטִיף כְּתִיר.
+  distractors:
+  - شفتها
+  - صبيّة
+- kind: speak
+  target:
+    ar: الكتاب اللي اشتريتو حلو كتير.
+    heTranslit: אִלְכְּתַאבּ אִלִּי אִשְתַרֵיתוֹ חִלוּ כְּתִיר.
+  promptHe: 'אמרו בקול: הספר שקניתי יפה מאוד.'
+- kind: speak_respond
+  questionAudio:
+    ar: مين هاد الشبّ؟
+    heTranslit: מִין הַאד אִשַּבּ?
+    speaker: samira
+  expected:
+  - ar: هاد الشبّ اللي شفتو مبارح.
+    heTranslit: הַאד אִשַּבּ אִלִּי שֻפְתוֹ מְבַּארֵח.
+  - ar: هاد الشبّ اللي ساكن هون.
+    heTranslit: הַאד אִשַּבּ אִלִּי סַאכֶּן הוֹן.
+  promptHe: 'סמירה שואלת מי הבחור. {ענה|עני}: זה הבחור שראיתי אתמול.'

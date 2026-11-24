@@ -1,0 +1,149 @@
+id: u37.l2
+type: frame
+titleHe: מה שאתה רוצה
+newItems:
+- g.ma_any
+- c.shu_ma_biddak
+- c.ween_ma_biddak
+- c.kull_ma
+- c.shu_ma_kaan
+- c.bakoon
+reviewItems:
+- c.iza_biddak
+- c.mnrooh
+- c.shu_mni3mal
+- c.sawa
+- w.ba7r
+exercises:
+- kind: intro_card
+  item: g.ma_any
+- kind: tip_card
+  titleHe: מה ש־, איפה ש־
+  bodyHe: |-
+    מילת שאלה + {ar:ما} = "מה ש־", "איפה ש־":
+    - {ar:شو ما بدّك} = מה שאתה רוצה
+    - {ar:وين ما بدّك} = איפה שאתה רוצה
+    ו-{ar:كلّ ما} = כל פעם ש־:
+    - {ar:كلّ ما بروح} = כל פעם שאני הולך
+  examples:
+  - ar: شو ما بدّك، منعمل.
+    heTranslit: שוּ מַא בִּדַּכּ, מְנִעְמַל.
+    meaningHe: מה שאתה רוצה, נעשה.
+    speaker: karim
+  - ar: كلّ ما بروح على عكا، بشوف أبو سمير.
+    heTranslit: כֻּלּ מַא בְּרוּח עַלַא עַכַּא, בַּשׁוּף אַבּוּ סַמִיר.
+    meaningHe: כל פעם שאני הולכת לעכו, אני רואה את אבו סמיר.
+    speaker: samira
+- kind: intro_card
+  item: c.shu_ma_biddak
+- kind: intro_card
+  item: c.ween_ma_biddak
+- kind: listen_select
+  prompt:
+    ar: وين ما بدّك، منروح.
+    heTranslit: וֵין מַא בִּדַּכּ, מִנְרוּח.
+    speaker: gilad
+  options:
+  - איפה שאתה רוצה, נלך.
+  - לאן אתה רוצה ללכת?
+  - מה שאתה רוצה, נעשה.
+  - אם אתה רוצה, נלך.
+  answer: 0
+- kind: intro_card
+  item: c.kull_ma
+- kind: intro_card
+  item: c.shu_ma_kaan
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: شو ما بدّك
+      heTranslit: שוּ מַא בִּדַּכּ
+    he: מה שאתה רוצה
+  - ar:
+      ar: وين ما بدّك
+      heTranslit: וֵין מַא בִּדַּכּ
+    he: איפה שאתה רוצה
+  - ar:
+      ar: كلّ ما
+      heTranslit: כֻּלּ מַא
+    he: כל פעם ש־
+  - ar:
+      ar: شو ما كان
+      heTranslit: שוּ מַא כַּאן
+    he: מה שלא יהיה
+  - ar:
+      ar: إذا بدّك
+      heTranslit: אִזַא בִּדַּכּ
+    he: אם אתה רוצה
+- kind: tile_build
+  promptHe: מה {שאתה רוצה|שאת רוצה}, נעשה
+  answer:
+    ar: شو ما بدّك، منعمل. / شو ما بدِّك، منعمل.
+    heTranslit: שוּ מַא בִּדַּכּ, מְנִעְמַל. / שוּ מַא בִּדִּכּ, מְנִעְמַל.
+    byGender:
+      m:
+        ar: شو ما بدّك، منعمل.
+        heTranslit: שוּ מַא בִּדַּכּ, מְנִעְמַל.
+      f:
+        ar: شو ما بدِّك، منعمل.
+        heTranslit: שוּ מַא בִּדִּכּ, מְנִעְמַל.
+  distractors:
+  - وين
+  - إذا
+- kind: intro_card
+  item: c.bakoon
+- kind: listen_type
+  audio:
+    ar: كلّ ما بروح على البحر، بكون مبسوطة.
+    heTranslit: כֻּלּ מַא בְּרוּח עַלַא אִלְבַּחְר, בַּכּוּן מַבְּסוּטַה.
+    speaker: samira
+  answers:
+  - كل ما بروح على البحر بكون مبسوطة
+  meaningHe: כל פעם שאני הולכת לים, אני שמחה.
+- kind: type_ar
+  promptHe: כל פעם ש־
+  answers:
+  - كلّ ما
+  - كل ما
+  answersTranslit:
+  - כל מא
+- kind: say_he_to_ar
+  promptHe: איפה {שאתה רוצה|שאת רוצה}, נלך
+  target:
+    ar: وين ما بدّك، منروح. / وين ما بدِّك، منروح.
+    heTranslit: וֵין מַא בִּדַּכּ, מִנְרוּח. / וֵין מַא בִּדִּכּ, מִנְרוּח.
+    byGender:
+      m:
+        ar: وين ما بدّك، منروح.
+        heTranslit: וֵין מַא בִּדַּכּ, מִנְרוּח.
+      f:
+        ar: وين ما بدِّك، منروح.
+        heTranslit: וֵין מַא בִּדִּכּ, מִנְרוּח.
+- kind: say_he_to_ar
+  promptHe: כל פעם שאני {הולך|הולכת} לעכו, אני {רואה|רואה} את אבו סמיר
+  target:
+    ar: كلّ ما بروح على عكا، بشوف أبو سمير.
+    heTranslit: כֻּלּ מַא בְּרוּח עַלַא עַכַּא, בַּשׁוּף אַבּוּ סַמִיר.
+- kind: speak
+  target:
+    ar: شو ما كان، أنا معك.
+    heTranslit: שוּ מַא כַּאן, אַנַא מַעַכּ.
+  promptHe: 'אמרו בקול לכרים: מה שלא יהיה, אני איתך.'
+- kind: speak_respond
+  questionAudio:
+    ar: شو بدّك نعمل اليوم؟ / شو بدِّك نعمل اليوم؟
+    heTranslit: שוּ בִּדַּכּ נַעְמַל אִלְיוֹם? / שוּ בִּדִּכּ נַעְמַל אִלְיוֹם?
+    speaker: karim
+    byGender:
+      m:
+        ar: شو بدّك نعمل اليوم؟
+        heTranslit: שוּ בִּדַּכּ נַעְמַל אִלְיוֹם?
+      f:
+        ar: شو بدِّك نعمل اليوم؟
+        heTranslit: שוּ בִּדִּכּ נַעְמַל אִלְיוֹם?
+  expected:
+  - ar: شو ما بدّك، منعمل.
+    heTranslit: שוּ מַא בִּדַּכּ, מְנִעְמַל.
+  - ar: وين ما بدّك، منروح.
+    heTranslit: וֵין מַא בִּדַּכּ, מִנְרוּח.
+  promptHe: 'כרים שואל מה לעשות היום. {ענה|עני}: מה שאתה רוצה, נעשה.'

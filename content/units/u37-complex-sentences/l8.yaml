@@ -1,0 +1,143 @@
+id: u37.l8
+type: grammar
+titleHe: בונים משפטים מחוברים
+newItems: []
+reviewItems:
+- c.illi_shufto
+- c.shu_ma_biddak
+- c.kull_ma
+- c.abl_ma
+- c.ba3d_ma
+- c.la7add_ma
+- c.tool_ma
+- w.shabb
+- w.ktaab
+- c.ishtareet
+- c.iza_fi_wa2t
+exercises:
+- kind: tip_card
+  titleHe: מחברים שני משפטים
+  bodyHe: |-
+    יש לך שני משפטים? מחברים אותם במילה אחת:
+    - {ar:شفت شبّ} + {ar:هو لطيف} = {ar:الشبّ اللي شفتو لطيف}
+    - {ar:بشرب قهوة} + {ar:بروح} = {ar:قبل ما أروح، بشرب قهوة}
+    - {ar:بروح على البحر} + {ar:بكون مبسوط} = {ar:كلّ ما بروح على البحر، بكون مبسوط}
+  examples:
+  - ar: الشبّ اللي شفتو لطيف.
+    heTranslit: אִשַּבּ אִלִּי שֻפְתוֹ לַטִיף.
+    meaningHe: הבחור שראיתי נחמד.
+    speaker: samira
+  - ar: طول ما إنتَ هون، ما في مشكلة.
+    heTranslit: טוּל מַא אִנְתֶה הוֹן, מַא פִי מֻשְכְּלֶה.
+    meaningHe: כל זמן שאתה כאן, אין בעיה.
+    speaker: karim
+- kind: listen_select
+  prompt:
+    ar: طول ما إنتَ هون، ما في مشكلة.
+    heTranslit: טוּל מַא אִנְתֶה הוֹן, מַא פִי מֻשְכְּלֶה.
+    speaker: karim
+  options:
+  - כל זמן שאתה כאן, אין בעיה.
+  - אם אתה כאן, יש בעיה.
+  - לפני שבאת, הייתה בעיה.
+  - אתה כאן הרבה זמן.
+  answer: 0
+- kind: tile_build
+  promptHe: הספר שקניתי יפה מאוד
+  answer:
+    ar: الكتاب اللي اشتريتو حلو كتير.
+    heTranslit: אִלְכְּתַאבּ אִלִּי אִשְתַרֵיתוֹ חִלוּ כְּתִיר.
+  distractors:
+  - اشتريتها
+  - قبل
+- kind: say_he_to_ar
+  promptHe: כל זמן שאתה כאן, אין בעיה (אומרים לכרים)
+  target:
+    ar: طول ما إنتَ هون، ما في مشكلة.
+    heTranslit: טוּל מַא אִנְתֶה הוֹן, מַא פִי מֻשְכְּלֶה.
+- kind: fill_gap
+  sentence:
+    ar: الكتاب اللي اشتريتو حلو.
+    heTranslit: אִלְכְּתַאבּ אִלִּי אִשְתַרֵיתוֹ חִלוּ.
+    speaker: samira
+  gapIndex: 1
+  options:
+  - اللي
+  - إذا
+  - لو
+  answer: 0
+  meaningHe: הספר שקניתי יפה.
+  explainHe: '{ar:اللي} = ש־, אחרי שם.'
+- kind: say_he_to_ar
+  promptHe: מה {שאתה רוצה|שאת רוצה}, נעשה
+  target:
+    ar: شو ما بدّك، منعمل. / شو ما بدِّك، منعمل.
+    heTranslit: שוּ מַא בִּדַּכּ, מְנִעְמַל. / שוּ מַא בִּדִּכּ, מְנִעְמַל.
+    byGender:
+      m:
+        ar: شو ما بدّك، منعمل.
+        heTranslit: שוּ מַא בִּדַּכּ, מְנִעְמַל.
+      f:
+        ar: شو ما بدِّك، منعمل.
+        heTranslit: שוּ מַא בִּדִּכּ, מְנִעְמַל.
+- kind: type_ar
+  promptHe: עד ש־
+  answers:
+  - لحدّ ما
+  - لحد ما
+  answersTranslit:
+  - לחד מא
+- kind: tile_build_he
+  prompt:
+    ar: بعد ما أخلّص الشغل، بقرا كتاب.
+    heTranslit: בַּעְד מַא אַחַ'לֵּץ אִשֻּׁע'וֹל, בַּאְרַא כְּתַאבּ.
+    speaker: gilad
+  answerHe: אחרי שאני גומר את העבודה, אני קורא ספר
+  distractorsHe:
+  - לפני
+  - עיתון
+- kind: say_he_to_ar
+  promptHe: הבחור שראיתי נחמד
+  target:
+    ar: الشبّ اللي شفتو لطيف.
+    heTranslit: אִשַּבּ אִלִּי שֻפְתוֹ לַטִיף.
+- kind: what_would_you_say
+  situationHe: חבר שואל לאן ללכת הערב, ולך לא משנה. מה {תגיד|תגידי}?
+  options:
+  - ar: وين ما بدّك.
+    heTranslit: וֵין מַא בִּדַּכּ.
+  - ar: بعد ما خلّصت.
+    heTranslit: בַּעְד מַא חַ'לַּצְת.
+  - ar: الشبّ اللي شفتو.
+    heTranslit: אִשַּבּ אִלִּי שֻפְתוֹ.
+  - ar: قبل ما أروح.
+    heTranslit: אַבְּל מַא אַרוּח.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: אני מחכה כבר שעה
+  target:
+    ar: صارلي ساعة بستنّى.
+    heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא.
+- kind: say_he_to_ar
+  promptHe: אני {אחכה|אחכה} לך עד שתבוא (אומרים לכרים)
+  target:
+    ar: بستنّاك لحدّ ما تيجي.
+    heTranslit: בַּסְתַנַּאכּ לַחַדּ מַא תִיגִ'י.
+- kind: speak_respond
+  questionAudio:
+    ar: شو بتعمل قبل ما تروح على الشغل؟ / شو بتعملي قبل ما تروحي على الشغل؟
+    heTranslit: שוּ בְּתִעְמַל אַבְּל מַא תְרוּח עַלַא אִשֻּׁע'וֹל? / שוּ בְּתִעְמְלִי אַבְּל מַא תְרוּחִי עַלַא אִשֻּׁע'וֹל?
+    speaker: karim
+    byGender:
+      m:
+        ar: شو بتعمل قبل ما تروح على الشغل؟
+        heTranslit: שוּ בְּתִעְמַל אַבְּל מַא תְרוּח עַלַא אִשֻּׁע'וֹל?
+      f:
+        ar: شو بتعملي قبل ما تروحي على الشغل؟
+        heTranslit: שוּ בְּתִעְמְלִי אַבְּל מַא תְרוּחִי עַלַא אִשֻּׁע'וֹל?
+  expected:
+  - ar: قبل ما أروح، بشرب قهوة.
+    heTranslit: אַבְּל מַא אַרוּח, בַּשְרַבּ אַהְוֶה.
+  - ar: بشرب قهوة.
+    heTranslit: בַּשְרַבּ אַהְוֶה.
+  promptHe: 'כרים שואל מה {אתה עושה|את עושה} לפני העבודה. {ענה|עני}: לפני שאני {הולך|הולכת}, אני {שותה|שותה} קפה.'

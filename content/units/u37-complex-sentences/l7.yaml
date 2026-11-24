@@ -1,0 +1,211 @@
+id: u37.l7
+type: listening
+titleHe: מי זה ומתי?
+newItems: []
+reviewItems:
+- c.illi_shufto
+- c.illi_saakin_hon
+- c.kull_ma
+- c.abl_ma
+- c.ba3d_ma
+- c.la7add_ma
+- c.shu_ma_biddak
+- c.ween_ma_biddak
+- c.bastannaak
+- c.alo
+- w.shabb
+- w.sabiyye
+exercises:
+- kind: tip_card
+  titleHe: מקשיבים ל"ש־"
+  bodyHe: |-
+    במשפט ארוך מחפשים את המילים הקטנות שמחברות:
+    - {ar:اللي} = ש־
+    - {ar:قبل ما}, {ar:بعد ما} = לפני ש־, אחרי ש־
+    - {ar:كلّ ما} = כל פעם ש־
+  examples:
+  - ar: الصبيّة اللي ساكنة هون ممرّضة.
+    heTranslit: אִצַּבִּיֶּה אִלִּי סַאכְּנֶה הוֹן מֻמַרְּצַ'ה.
+    meaningHe: הבחורה שגרה כאן אחות.
+    speaker: shir
+  - ar: بعد ما خلّصت، رحت.
+    heTranslit: בַּעְד מַא חַ'לַּצְת, רֻחְת.
+    meaningHe: אחרי שגמרתי, הלכתי.
+    speaker: karim
+- kind: listen_select
+  prompt:
+    ar: الصبيّة اللي شفتها مبارح ممرّضة بالمستشفى.
+    heTranslit: אִצַּבִּיֶּה אִלִּי שֻפְתְהַא מְבַּארֵח מֻמַרְּצַ'ה בִּלְמֻסְתַשְפַא.
+    speaker: shir
+  options:
+  - הבחורה שראיתי אתמול היא אחות בבית החולים.
+  - ראיתי אתמול אחות בבית החולים.
+  - הבחור שראיתי אתמול רופא.
+  - הבחורה שראתה אותי אתמול אחות.
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: كلّ ما بروح على حيفا، بشرب قهوة مع جلعاد.
+    heTranslit: כֻּלּ מַא בְּרוּח עַלַא חֵיפַא, בַּשְרַבּ אַהְוֶה מַע גִ'לְעַאד.
+    speaker: karim
+  options:
+  - כל פעם שאני הולך לחיפה, אני שותה קפה עם גלעד.
+  - פעם אחת הלכתי לחיפה ושתיתי קפה.
+  - לפני שאני הולך לחיפה, אני שותה קפה.
+  - גלעד שותה קפה בחיפה כל יום.
+  answer: 0
+- kind: listen_type
+  audio:
+    ar: قبل ما أروح، بشرب قهوة.
+    heTranslit: אַבְּל מַא אַרוּח, בַּשְרַבּ אַהְוֶה.
+    speaker: samira
+  answers:
+  - قبل ما أروح بشرب قهوة
+  - قبل ما اروح بشرب قهوة
+  meaningHe: לפני שאני הולכת, אני שותה קפה.
+- kind: dialogue
+  lines:
+  - speaker: shir
+    text:
+      ar: ألو! وينك؟ / ألو! وينِك؟
+      heTranslit: אַלוֹ! וֵינַכּ? / אַלוֹ! וֵינִכּ?
+      byGender:
+        m:
+          ar: ألو! وينك؟
+          heTranslit: אַלוֹ! וֵינַכּ?
+        f:
+          ar: ألو! وينِك؟
+          heTranslit: אַלוֹ! וֵינִכּ?
+  - speaker: user
+    text:
+      ar: بالشغل. بجي بعد ما أخلّص.
+      heTranslit: בִּשֻּׁע'וֹל. בַּג'ִי בַּעְד מַא אַחַ'לֵּץ.
+    userTask: say
+    hintHe: בעבודה. אבוא אחרי שאגמור.
+  - speaker: shir
+    text:
+      ar: طيّب. وين بدّك نروح؟ / طيّب. وين بدِّك نروح؟
+      heTranslit: טַיֶּבּ. וֵין בִּדַּכּ נְרוּח? / טַיֶּבּ. וֵין בִּדִּכּ נְרוּח?
+      byGender:
+        m:
+          ar: طيّب. وين بدّك نروح؟
+          heTranslit: טַיֶּבּ. וֵין בִּדַּכּ נְרוּח?
+        f:
+          ar: طيّب. وين بدِّك نروح؟
+          heTranslit: טַיֶּבּ. וֵין בִּדִּכּ נְרוּח?
+  - speaker: user
+    text:
+      ar: وين ما بدِّك.
+      heTranslit: וֵין מַא בִּדִּכּ.
+    userTask: select
+    options:
+    - ar: وين ما بدِّك.
+      heTranslit: וֵין מַא בִּדִּכּ.
+    - ar: شبّ لطيف.
+      heTranslit: שַבּ לַטִיף.
+    - ar: أخدت رقمو.
+      heTranslit: אַחַ'דְת רַאְמוֹ.
+    answer: 0
+    hintHe: '{אמור|אמרי}: איפה שאת רוצה.'
+  - speaker: shir
+    text:
+      ar: بالقهوة اللي جنب البحر؟
+      heTranslit: בִּלְאַהְוֶה אִלִּי גַ'נְבּ אִלְבַּחְר?
+  - speaker: user
+    text:
+      ar: ماشي. بجي بعد ما أخلّص الشغل.
+      heTranslit: מַאשִי. בַּג'ִי בַּעְד מַא אַחַ'לֵּץ אִשֻּׁע'וֹל.
+    userTask: tile_build
+    distractors:
+    - قبل
+    - اللي
+    hintHe: בסדר. אבוא אחרי שאגמור את העבודה.
+  - speaker: shir
+    text:
+      ar: أكيد. بستنّاك! / أكيد. بستنّاكِ!
+      heTranslit: אַכִּיד. בַּסְתַנַּאכּ! / אַכִּיד. בַּסְתַנַּאכִּ!
+      byGender:
+        m:
+          ar: أكيد. بستنّاك!
+          heTranslit: אַכִּיד. בַּסְתַנַּאכּ!
+        f:
+          ar: أكيد. بستنّاكِ!
+          heTranslit: אַכִּיד. בַּסְתַנַּאכִּ!
+  - speaker: user
+    text:
+      ar: يلّا، بشوفِك بعد شوي!
+      heTranslit: יַלַּא, בְּשׁוּפִכּ בַּעְד שְוַיּ!
+    userTask: speak
+    hintHe: '{אמור|אמרי}: יאללה, נתראה עוד מעט!'
+- kind: listen_select
+  prompt:
+    ar: الشبّ اللي ساكن جنبي بيشتغل بالمستشفى.
+    heTranslit: אִשַּבּ אִלִּי סַאכֶּן גַ'נְבִּי בִּישְתְע'ֵל בִּלְמֻסְתַשְפַא.
+    speaker: gilad
+  options:
+  - הבחור שגר לידי עובד בבית החולים.
+  - הבחור שעובד איתי גר בבית החולים.
+  - אני גר ליד בית החולים.
+  - הבחורה שגרה לידי עובדת בבית החולים.
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: بعد ما خلّصت الشغل، رحت على البحر مع صاحبي.
+    heTranslit: בַּעְד מַא חַ'לַּצְת אִשֻּׁע'וֹל, רֻחְת עַלַא אִלְבַּחְר מַע צַאחְבִּי.
+  options:
+  - אחרי שגמרתי את העבודה, הלכתי לים עם החבר שלי.
+  - לפני העבודה, הלכתי לים עם החבר שלי.
+  - החבר שלי הלך לים בלעדיי.
+  - גמרתי את העבודה בים.
+  answer: 0
+- kind: listen_type
+  audio:
+    ar: الشبّ اللي شفتو لطيف.
+    heTranslit: אִשַּבּ אִלִּי שֻפְתוֹ לַטִיף.
+    speaker: shir
+  answers:
+  - الشب اللي شفتو لطيف
+  meaningHe: הבחור שראיתי נחמד.
+- kind: tile_build_he
+  prompt:
+    ar: كلّ ما بشوفها، بكون مبسوط.
+    heTranslit: כֻּלּ מַא בַּשׁוּפְהַא, בַּכּוּן מַבְּסוּט.
+    speaker: karim
+  answerHe: כל פעם שאני רואה אותה, אני שמח
+  distractorsHe:
+  - לפני
+  - אותו
+- kind: type_ar
+  promptHe: אחרי ש־
+  answers:
+  - بعد ما
+  answersTranslit:
+  - בעד מא
+- kind: say_he_to_ar
+  promptHe: אבוא אחרי שאגמור
+  target:
+    ar: بجي بعد ما أخلّص.
+    heTranslit: בַּג'ִי בַּעְד מַא אַחַ'לֵּץ.
+- kind: say_he_to_ar
+  promptHe: הבחורה שגרה כאן אחות
+  target:
+    ar: الصبيّة اللي ساكنة هون ممرّضة.
+    heTranslit: אִצַּבִּיֶּה אִלִּי סַאכְּנֶה הוֹן מֻמַרְּצַ'ה.
+- kind: speak_respond
+  questionAudio:
+    ar: إيمتى بتيجي؟ / إيمتى بتيجي؟
+    heTranslit: אֵימְתַא בְּתִיגִ'י? / אֵימְתַא בְּתִיגִ'י?
+    speaker: shir
+    byGender:
+      m:
+        ar: إيمتى بتيجي؟
+        heTranslit: אֵימְתַא בְּתִיגִ'י?
+      f:
+        ar: إيمتى بتيجي؟
+        heTranslit: אֵימְתַא בְּתִיגִ'י?
+  expected:
+  - ar: بجي بعد ما أخلّص الشغل.
+    heTranslit: בַּג'ִי בַּעְד מַא אַחַ'לֵּץ אִשֻּׁע'וֹל.
+  - ar: بعد ما أخلّص.
+    heTranslit: בַּעְד מַא אַחַ'לֵּץ.
+  promptHe: 'שיר שואלת מתי {תבוא|תבואי}. {ענה|עני}: אחרי שאגמור את העבודה.'
