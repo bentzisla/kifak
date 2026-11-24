@@ -1,0 +1,142 @@
+# Catch-up lesson (ADR 0023): meeting and parting. مرحبتين, نهارك سعيد, منحكي, منلتقي, دير بالك, برافو عليك. Uses only u01-u25.
+# TODO(native): مرحبتين يا كريم, باي منحكي بعدين, منلتقي بكرا, ديري بالِك: natural?
+id: u25.l7
+type: intro
+titleHe: "מרחבתין ונתראה"
+newItems:
+- c.marhabtein
+- c.naharak_sa3eed
+- c.mnihki
+- c.mniltqi
+- c.deer_baalak
+- c.brafo_3aleek
+reviewItems:
+- c.marhaba
+- c.sabah_elkheer
+- c.bye
+- w.baadeen
+- w.bukra
+- c.inshallah
+- w.laazem
+- c.laazem_arooh
+exercises:
+- kind: intro_card
+  item: c.marhabtein
+- kind: intro_card
+  item: c.naharak_sa3eed
+- kind: listen_select
+  prompt: c.marhabtein
+  options:
+  - תשובה ל"מרחבא"
+  - יום טוב
+  - נדבר
+  - כל הכבוד
+  answer: 0
+- kind: listen_select
+  prompt: c.naharak_sa3eed
+  options:
+  - יום טוב
+  - בוקר טוב
+  - ניפגש מחר
+  - כל הכבוד
+  answer: 0
+- kind: tip_card
+  titleHe: "שלום ולהתראות"
+  bodyHe: "על {ar:مرحبا} עונים {ar:مرحبتين}, פעמיים מרחבא. בפרידה: {ar:منحكي} = נדבר, {ar:منلتقي} = ניפגש, {ar:دير بالك} = {שמור|שמרי} על עצמך. ו{ar:برافو عليك} = כל הכבוד לך."
+  examples:
+  - ar: مرحبتين!
+    heTranslit: מַרְחַבְּתֵין!
+  - ar: باي، منحكي بعدين
+    heTranslit: בַּאי, מְנִחְכִּי בַּעְדֵין
+- kind: tile_build
+  promptHe: מרחבתין, כרים!
+  answer:
+    ar: مرحبتين يا كريم!
+    heTranslit: מַרְחַבְּתֵין יַא כַּרִים!
+  distractors:
+  - مرحبا
+  - سعيد
+  - بكرا
+- kind: intro_card
+  item: c.mnihki
+- kind: intro_card
+  item: c.mniltqi
+- kind: listen_select
+  prompt: c.mniltqi
+  options:
+  - נדבר
+  - ניפגש
+  - נלך
+  - נראה
+  answer: 1
+- kind: intro_card
+  item: c.deer_baalak
+- kind: intro_card
+  item: c.brafo_3aleek
+- kind: say_he_to_ar
+  promptHe: ניפגש מחר.
+  target:
+    ar: منلتقي بكرا.
+    heTranslit: מְנִלְתְאִי בֻּכְּרַא.
+- kind: fill_gap
+  meaningHe: ביי, נדבר אחר כך.
+  sentence:
+    ar: باي، منحكي بعدين.
+    heTranslit: בַּאי, מְנִחְכִּי בַּעְדֵין.
+  gapIndex: 1
+  options:
+  - منحكي
+  - مرحبتين
+  - برافو
+  answer: 0
+  explainHe: "{ar:منحكي} = נדבר."
+- kind: say_he_to_ar
+  promptHe: "(לסמירה) כל הכבוד לך!"
+  target:
+    ar: برافو عليكِ!
+    heTranslit: בְּרַאפוֹ עַלֵיכִּ!
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مرحبتين
+      heTranslit: מַרְחַבְּתֵין
+    he: תשובה למרחבא
+  - ar:
+      ar: منحكي
+      heTranslit: מְנִחְכִּי
+    he: נדבר
+  - ar:
+      ar: منلتقي
+      heTranslit: מְנִלְתְאִי
+    he: ניפגש
+  - ar:
+      ar: دير بالك
+      heTranslit: דִיר בַּאלַכּ
+    he: שמור על עצמך
+- kind: speak
+  target:
+    ar: منلتقي بكرا، إن شاء الله.
+    heTranslit: מְנִלְתְאִי בֻּכְּרַא, אִנְשַאלְלַה.
+  promptHe: "{אמור|אמרי} בקול: ניפגש מחר, אם ירצה השם."
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: مرحبا!
+      heTranslit: מַרְחַבַּא!
+  - speaker: user
+    text:
+      ar: مرحبتين!
+      heTranslit: מַרְחַבְּתֵין!
+    userTask: say
+    hintHe: '{ענה|עני} למרחבא.'
+  - speaker: samira
+    text:
+      ar: لازم أروح. منحكي بعدين.
+      heTranslit: לַאזִם אַרוּח. מְנִחְכִּי בַּעְדֵין.
+  - speaker: user
+    text:
+      ar: ديري بالِك! منلتقي بكرا.
+      heTranslit: דִירִי בַּאלִכּ! מְנִלְתְאִי בֻּכְּרַא.
+    userTask: speak
+    hintHe: 'תשמרי על עצמך! ניפגש מחר.'

@@ -1,0 +1,176 @@
+# Catch-up lesson (ADR 0023): ordinals 3-7, which the unit did not teach (8-10 are in l8).
+# TODO(native): الخميس هو اليوم الخامس في الأسبوع: טבעי עם هو? אומרים ثالث (תַאלֵת) ו-ثامن (תַאמֵן) עם ת?
+id: u24.l7
+type: intro
+titleHe: "שלישי, רביעי, חמישי"
+newItems:
+- w.taalet
+- w.raabe3
+- w.khaames
+- w.saades
+- w.saabe3
+reviewItems:
+- c.awwal_shi
+- w.tani
+- w.bayt
+- w.walad
+- w.eele
+- w.yom
+- w.usbu3
+- w.elkhamis
+- w.dughri
+- w.yimeen
+- w.shmaal
+- w.jamb
+- w.dukkan
+- c.ta3al
+- w.sabaa
+- c.inshallah
+exercises:
+- kind: intro_card
+  item: w.taalet
+- kind: intro_card
+  item: w.raabe3
+- kind: intro_card
+  item: w.khaames
+- kind: tip_card
+  titleHe: ראשון, שני, שלישי
+  bodyHe: |-
+    ראשון הוא {ar:أوّل}, ושני הוא {ar:ثاني}.
+    מ"שלישי" והלאה המילה בנויה מהמספר: {ar:ثلاثة} ← {ar:ثالث}, {ar:أربعة} ← {ar:رابع}, {ar:خمسة} ← {ar:خامس}.
+    היא באה אחרי השם, עם ال: {ar:البيت الخامس}. ליד שם בנקבה מוסיפים ـة: {ar:ثالثة}.
+  examples:
+  - ar: البيت الخامس
+    heTranslit: אִלְבֵּית אִלְח'ַאמֵס
+  - ar: أنا الولد الثالث في العيلة.
+    heTranslit: אַנַא אִלְוַלַד אִתַּאלֵת פִי אִלְעֵילֶה.
+- kind: listen_select
+  prompt:
+    ar: روح دغري، والبيت الخامس على اليمين.
+    heTranslit: רוּח דְּע'רִי, וּאִלְבֵּית אִלְח'ַאמֵס עַלַא אִלְיַמִין.
+  options:
+  - לך ישר, והבית החמישי מימין.
+  - לך ישר, והבית השלישי משמאל.
+  - לך ימינה, והבית הרביעי ישר.
+  - הבית שלי ליד החנות, משמאל.
+  answer: 0
+- kind: tile_build
+  promptHe: אני הילד השלישי במשפחה
+  answer:
+    ar: أنا الولد الثالث في العيلة.
+    heTranslit: אַנַא אִלְוַלַד אִתַּאלֵת פִי אִלְעֵילֶה.
+  distractors:
+  - الرابع
+  - بنت
+  - البيت
+- kind: intro_card
+  item: w.saades
+- kind: intro_card
+  item: w.saabe3
+- kind: say_he_to_ar
+  promptHe: הבית הרביעי מימין
+  target:
+    ar: البيت الرابع على اليمين.
+    heTranslit: אִלְבֵּית אִרַּאבֵּע עַלַא אִלְיַמִין.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ثالث
+      heTranslit: תַאלֵת
+    he: שלישי
+  - ar:
+      ar: رابع
+      heTranslit: רַאבֵּע
+    he: רביעי
+  - ar:
+      ar: خامس
+      heTranslit: ח'ַאמֵס
+    he: חמישי
+  - ar:
+      ar: سادس
+      heTranslit: סַאדֵס
+    he: שישי
+  - ar:
+      ar: سابع
+      heTranslit: סַאבֵּע
+    he: שביעי
+- kind: type_ar
+  promptHe: היום השישי
+  answers:
+  - اليوم السادس
+  answersTranslit:
+  - אִלְיוֹם אִסַּאדֵס
+  - אליום אסאדס
+- kind: fill_gap
+  sentence:
+    ar: الخميس هو اليوم الخامس في الأسبوع.
+    heTranslit: אִלְח'ַמִיס הֻוֶּה אִלְיוֹם אִלְח'ַאמֵס פִי אִלְאֻסְבּוּע.
+  gapIndex: 3
+  options:
+  - الخامس
+  - السادس
+  - الرابع
+  answer: 0
+  meaningHe: יום חמישי הוא היום החמישי בשבוע
+  explainHe: "{ar:الخميس} בא מ-{ar:خمسة}, כמו {ar:خامس}: היום החמישי בשבוע."
+- kind: dialogue
+  lines:
+  - speaker: user
+    text:
+      ar: وين بيتك يا كريم؟
+      heTranslit: וֵין בֵּיתַכּ יַא כַּרִים?
+    userTask: speak
+    hintHe: "{שאל|שאלי} את כרים איפה הבית שלו"
+  - speaker: karim
+    text:
+      ar: روح دغري، وبعدين على الشمال. / روحي دغري، وبعدين على الشمال.
+      heTranslit: רוּח דְּע'רִי, וּבַּעְדֵין עַלַא אִשְּׁמַאל. / רוּחִי דְּע'רִי, וּבַּעְדֵין עַלַא אִשְּׁמַאל.
+      byGender:
+        m:
+          ar: روح دغري، وبعدين على الشمال.
+          heTranslit: רוּח דְּע'רִי, וּבַּעְדֵין עַלַא אִשְּׁמַאל.
+        f:
+          ar: روحي دغري، وبعدين على الشمال.
+          heTranslit: רוּחִי דְּע'רִי, וּבַּעְדֵין עַלַא אִשְּׁמַאל.
+  - speaker: user
+    text:
+      ar: البيت الأوّل؟
+      heTranslit: אִלְבֵּית אִלְאַוַּל?
+    userTask: say
+    hintHe: הבית הראשון?
+  - speaker: karim
+    text:
+      ar: لأ، مش الأوّل. البيت الثالث، جنب الدكّان.
+      heTranslit: לַא, מִש אִלְאַוַּל. אִלְבֵּית אִתַּאלֵת, גַ'נְבּ אִדֻּכַּאן.
+  - speaker: user
+    text:
+      ar: تمام، البيت الثالث جنب الدكّان.
+      heTranslit: תַמַאם, אִלְבֵּית אִתַּאלֵת גַ'נְבּ אִדֻּכַּאן.
+    userTask: tile_build
+    hintHe: "{חזור|חזרי} על מה שכרים אמר: הבית השלישי ליד החנות"
+    distractors:
+    - الرابع
+    - ورا
+    - بعيد
+  - speaker: karim
+    text:
+      ar: آه! تعال الساعة سبعة. / آه! تعالي الساعة سبعة.
+      heTranslit: אַהּ! תַעַאל אִסַּאעַה סַבְּעַה. / אַהּ! תַעַאלִי אִסַּאעַה סַבְּעַה.
+      byGender:
+        m:
+          ar: آه! تعال الساعة سبعة.
+          heTranslit: אַהּ! תַעַאל אִסַּאעַה סַבְּעַה.
+        f:
+          ar: آه! تعالي الساعة سبعة.
+          heTranslit: אַהּ! תַעַאלִי אִסַּאעַה סַבְּעַה.
+  - speaker: user
+    text:
+      ar: إن شاء الله!
+      heTranslit: אִנְשַאלְלַה!
+    userTask: speak
+    hintHe: "{אמור|אמרי}: בעזרת השם!"
+- kind: say_he_to_ar
+  promptHe: אני הילד השלישי במשפחה
+  target:
+    ar: أنا الولد الثالث في العيلة.
+    heTranslit: אַנַא אִלְוַלַד אִתַּאלֵת פִי אִלְעֵילֶה.
