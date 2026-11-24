@@ -1,0 +1,137 @@
+id: u44.l12
+type: story
+titleHe: יום ההולדת של ג'ודי
+newItems: []
+reviewItems:
+- c.inbasatt_ana
+- c.ijtama3na
+- c.inkasrat
+- c.saa3adt
+- c.istanneit
+- c.ista3malt
+exercises:
+- kind: story
+  titleHe: יום ההולדת של ג'ודי
+  sceneHe: הערב אחרי יום ההולדת של ג'ודי. סמירה מסדרת, וג'ודי מספרת לה.
+  lines:
+  - speaker: judy
+    text:
+      ar: خالتو، انبسطت كتير اليوم!
+      heTranslit: ח'ַאלְתוּ, אִנְבַּסַטְת כְּתִיר אִלְיוֹם!
+    phrases:
+    - ar: خالتو،
+      he: דודה,
+    - ar: انبسطت كتير اليوم!
+      he: נהניתי מאוד היום!
+    check:
+      kind: meaning
+      promptHe: איך ג'ודי מרגישה?
+      optionsHe:
+      - היא נהנתה מאוד
+      - היא עייפה ועצובה
+      - היא כועסת
+      - היא מפחדת
+      answer: 0
+  - speaker: samira
+    text:
+      ar: الحمد لله. اجتمعنا كلّنا عشانك.
+      heTranslit: אִלְחַמְדִלְלַה. אִגְ'תַמַעְנַא כֻּלְּנַא עַשַאנִכּ.
+    phrases:
+    - ar: الحمد لله.
+      he: ברוך השם.
+    - ar: اجتمعنا كلّنا عشانك.
+      he: כולנו התאספנו בשבילך.
+  - speaker: judy
+    text:
+      ar: وشفتي الهديّة؟ تلفون جديد!
+      heTranslit: וּשֻפְתִי אִלְהַדִיֶּה? תִלִפוֹן גְ'דִיד!
+    phrases:
+    - ar: وشفتي الهديّة؟
+      he: וראית את המתנה?
+    - ar: تلفون جديد!
+      he: טלפון חדש!
+    check:
+      kind: meaning
+      promptHe: מה המתנה?
+      optionsHe:
+      - טלפון חדש
+      - אופניים
+      - כוס
+      - ספר
+      answer: 0
+  - speaker: samira
+    text:
+      ar: آه، وبس انكسرت كاسة وحدة.
+      heTranslit: אַהּ, וּבַּס אִנְכַּסְרַת כַּאסֶה וַחְדֶה.
+    phrases:
+    - ar: آه،
+      he: כן,
+    - ar: وبس انكسرت كاسة وحدة.
+      he: ורק כוס אחת נשברה.
+  - speaker: judy
+    text:
+      ar: أنا كسرتها! آسفة يا خالتو.
+      heTranslit: אַנַא כַּסַרְתְהַא! אַאסְפֶה יַא ח'ַאלְתוּ.
+    phrases:
+    - ar: أنا كسرتها!
+      he: אני שברתי אותה!
+    - ar: آسفة يا خالتو.
+      he: סליחה, דודה.
+    check:
+      kind: reply
+      distractors:
+      - ar: انقطعت الكهربا.
+        heTranslit: אִנְאַטְעַת אִלְכַּהְרַבַּא.
+      - ar: استعملت شمعة.
+        heTranslit: אִסְתַעְמַלְת שַמְעַה.
+  - speaker: samira
+    text:
+      ar: ولا يهمِّك حبيبتي.
+      heTranslit: וַלַא יְהִמִּכּ חַבִּיבְּתִי.
+    phrases:
+    - ar: ولا يهمِّك حبيبتي.
+      he: לא נורא, מתוקה.
+  - speaker: samira
+    text:
+      ar: يلّا، ساعديني بالبيت.
+      heTranslit: יַלַּא, סַאעְדִינִי בִּלְבֵּית.
+    phrases:
+    - ar: يلّا، ساعديني بالبيت.
+      he: יאללה, תעזרי לי בבית.
+    check:
+      kind: build
+      distractors:
+      - انكسر
+      - كهربا
+  - speaker: judy
+    text:
+      ar: أكيد! منتساعد كلّنا.
+      heTranslit: אַכִּיד! מְנִתְסַאעַד כֻּלְּנַא.
+    phrases:
+    - ar: أكيد!
+      he: בטח!
+    - ar: منتساعد كلّنا.
+      he: כולנו עוזרים זה לזה.
+- kind: translate_select
+  promptHe: מי שבר את הכוס?
+  options:
+  - ar: جودي.
+    heTranslit: גַ'וּדִי.
+  - ar: سميرة.
+    heTranslit: סַמִירַה.
+  - ar: كريم.
+    heTranslit: כַּרִים.
+  - ar: مجد.
+    heTranslit: מַגְ'ד.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: انبسطت كتير اليوم!
+    heTranslit: אִנְבַּסַטְת כְּתִיר אִלְיוֹם!
+    speaker: judy
+  expected:
+  - ar: الحمد لله! وأنا كمان انبسطت.
+    heTranslit: אִלְחַמְדִלְלַה! וּאַנַא כַּמַאן אִנְבַּסַטְת.
+  - ar: برافو عليكِ!
+    heTranslit: בְּרַאפוֹ עַלֵיכִּ!
+  promptHe: 'ג''ודי אומרת שהיא נהנתה מאוד. {ענה|עני}: ברוך השם! גם אני נהניתי.'

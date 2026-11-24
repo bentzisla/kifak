@@ -431,8 +431,8 @@ words:
   - { level: A2, ar: سكّر, he: לסגור, items: [c.sakker] }
   - { level: A2, ar: لبس, he: ללבוש, catchUp: u21 }
   - { level: A2, ar: غسل, he: "לשטוף, לכבס", catchUp: u14 }
-  - { level: A2, ar: ساعد, he: לעזור, items: [c.mumkin_tsa3edni], lemma: true }
-  - { level: A2, ar: استنّى, he: לחכות, items: [c.istanna] }
+  - { level: A2, ar: ساعد, he: לעזור, items: [c.mumkin_tsa3edni, c.saa3adt, c.bsaa3dak], lemma: true }
+  - { level: A2, ar: استنّى, he: לחכות, items: [c.istanna, c.istanneit] }
   - { level: A1, ar: حبّ, he: לאהוב, items: [f.bahibb_X], lemma: true }
   - { level: A1, ar: بدّي, he: לרצות, items: [f.biddi_X, f.biddak_X] }
   - { level: A1, ar: بقدر, he: יכול, items: [c.baqdar, c.biqdar] }
@@ -601,12 +601,12 @@ words:
   - { level: A2, ar: انولد, he: נולד, catchUp: u22 }
   - { level: A2, ar: شرح, he: הסביר, items: [c.ishrahli], lemma: true }
   - { level: A2, ar: عزم, he: הזמין (אורח), items: [c.3azamoona], lemma: true }
-  - { level: A2, ar: انبسط, he: נהנה, catchUp: u17 }
+  - { level: A2, ar: انبسط, he: נהנה, items: [c.inbasatt_ana], lemma: true }
   - { level: A2, ar: قرّر, he: החליט, catchUp: u20 }
   - { level: A2, ar: حضر, he: צפה (בטלוויזיה), items: [c.ba7dar], lemma: true }
   - { level: A2, ar: ربح, he: "ניצח, הרוויח", items: [c.barba7], lemma: true }
   - { level: A2, ar: خسر, he: הפסיד, items: [c.bakhsar], lemma: true }
-  - { level: A2, ar: استعمل, he: השתמש, catchUp: u23 }
+  - { level: A2, ar: استعمل, he: השתמש, items: [c.ista3malt, c.bista3mel], lemma: true }
   - { level: A2, ar: طفى, he: כיבה, catchUp: u14 }
   - { level: A2, ar: عجب, he: מצא חן, items: [c.ajabni, c.ajabak], lemma: true }
   - { level: A2, ar: تمشّى, he: טייל ברגל, catchUp: u17 }
@@ -766,3 +766,12 @@ words:
   - { level: B1+, ar: تغيّر, he: השתנה, items: [c.kull_eshi_tghayyar, c.ma_tghayyart], lemma: true }
   - { level: B1+, ar: نظّف, he: ניקה, items: [c.nazzaft], lemma: true }
   - { level: B1+, ar: تعوّد, he: התרגל, items: [c.t3awwadt], lemma: true }
+  # Taught by u44
+  - { level: B1+, ar: انكسر, he: נשבר, items: [c.inkasar, c.inkasrat] }
+  - { level: B1+, ar: كسر, he: שבר, items: [c.kasart], lemma: true }
+  - { level: B1+, ar: انقطع, he: נפסק (חשמל), items: [c.inqat3at_elkahraba], lemma: true }
+  - { level: B1+, ar: كهربا, he: חשמל, items: [w.kahraba] }
+  - { level: B1+, ar: اجتمع, he: התאסף, items: [c.ijtama3na], lemma: true }
+  - { level: B1+, ar: تساعد, he: עזרו זה לזה, items: [c.mnitsaa3ad], lemma: true }
+  - { level: B1+, ar: كاسة, he: כוס (זכוכית), items: [w.kaase] }
+  - { level: B1+, ar: شمعة, he: נר, items: [w.sham3a] }

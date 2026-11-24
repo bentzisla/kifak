@@ -1,0 +1,131 @@
+id: u44.l8
+type: grammar
+titleHe: נשבר מעצמו
+newItems: []
+reviewItems:
+- c.kasart
+- c.inkasar
+- c.inkasrat
+- c.inbasatt_ana
+- c.inqat3at_elkahraba
+exercises:
+- kind: tip_card
+  titleHe: '{ar:ان}: לא אני עשיתי'
+  bodyHe: |-
+    כשמשהו קרה ולא אומרים מי עשה, משתמשים ב-{ar:ان}:
+    - {ar:كسرت الكاسة} = שברתי את הכוס (אני אשם)
+    - {ar:الكاسة انكسرت} = הכוס נשברה (זה קרה)
+    הסוף מתאים: {ar:انكسر} (הוא), {ar:انكسرت} (היא).
+  examples:
+  - ar: الكاسة انكسرت!
+    heTranslit: אִלְכַּאסֶה אִנְכַּסְרַת!
+    meaningHe: הכוס נשברה!
+    speaker: judy
+  - ar: مين كسر الكاسة؟
+    heTranslit: מִין כַּסַר אִלְכַּאסֶה?
+    meaningHe: מי שבר את הכוס?
+    speaker: umm_samir
+- kind: listen_select
+  prompt:
+    ar: مين كسر الكاسة؟
+    heTranslit: מִין כַּסַר אִלְכַּאסֶה?
+    speaker: umm_samir
+  options:
+  - מי שבר את הכוס?
+  - איפה הכוס?
+  - הכוס נשברה.
+  - מי רוצה כוס?
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: الصحن انكسر.
+    heTranslit: אִצַּחְן אִנְכַּסַר.
+    speaker: judy
+  gapIndex: 1
+  options:
+  - انكسر
+  - انكسرت
+  - كسرت
+  answer: 0
+  meaningHe: הצלחת נשברה.
+  explainHe: '{ar:صحن} הוא זכר: {ar:انكسر}. {ar:كاسة} נקבה: {ar:انكسرت}.'
+- kind: tile_build
+  promptHe: הכוס נשברה
+  answer:
+    ar: الكاسة انكسرت.
+    heTranslit: אִלְכַּאסֶה אִנְכַּסְרַת.
+  distractors:
+  - كسرت
+  - انكسر
+- kind: say_he_to_ar
+  promptHe: שברתי את הצלחת
+  target:
+    ar: كسرت الصحن.
+    heTranslit: כַּסַרְת אִצַּחְן.
+- kind: translate_select
+  promptHe: הטלפון נשבר
+  options:
+  - ar: التلفون انكسر.
+    heTranslit: אִתִּלִפוֹן אִנְכַּסַר.
+  - ar: كسرت التلفون.
+    heTranslit: כַּסַרְת אִתִּלִפוֹן.
+  - ar: التلفون ما بيشتغل.
+    heTranslit: אִתִּלִפוֹן מַא בִּישְתְע'ֵל.
+  - ar: غيّرت التلفون.
+    heTranslit: ע'ַיַּרְת אִתִּלִפוֹן.
+  answer: 0
+- kind: tile_build
+  promptHe: מי שבר את הכוס?
+  answer:
+    ar: مين كسر الكاسة؟
+    heTranslit: מִין כַּסַר אִלְכַּאסֶה?
+  distractors:
+  - انكسرت
+  - صحن
+- kind: say_he_to_ar
+  promptHe: הצלחת נשברה
+  target:
+    ar: الصحن انكسر.
+    heTranslit: אִצַּחְן אִנְכַּסַר.
+- kind: type_ar
+  promptHe: נשבר
+  answers:
+  - انكسر
+  answersTranslit:
+  - אנכסר
+- kind: tile_build
+  promptHe: החשמל נפל, והטלפון לא עובד
+  answer:
+    ar: انقطعت الكهربا، والتلفون ما بيشتغل.
+    heTranslit: אִנְאַטְעַת אִלְכַּהְרַבַּא, וּאִתִּלִפוֹן מַא בִּישְתְע'ֵל.
+  distractors:
+  - انكسر
+  - شمعة
+- kind: say_he_to_ar
+  promptHe: נהניתי מאוד
+  target:
+    ar: انبسطت كتير.
+    heTranslit: אִנְבַּסַטְת כְּתִיר.
+- kind: speak
+  target:
+    ar: الكاسة انكسرت.
+    heTranslit: אִלְכַּאסֶה אִנְכַּסְרַת.
+  promptHe: 'אמרו בקול: הכוס נשברה.'
+- kind: speak_respond
+  questionAudio:
+    ar: مين كسر الكاسة؟
+    heTranslit: מִין כַּסַר אִלְכַּאסֶה?
+    speaker: umm_samir
+  expected:
+  - ar: أنا كسرتها، آسف. / أنا كسرتها، آسفة.
+    heTranslit: אַנַא כַּסַרְתְהַא, אַאסֵף. / אַנַא כַּסַרְתְהַא, אַאסְפֶה.
+    byGender:
+      m:
+        ar: أنا كسرتها، آسف.
+        heTranslit: אַנַא כַּסַרְתְהַא, אַאסֵף.
+      f:
+        ar: أنا كسرتها، آسفة.
+        heTranslit: אַנַא כַּסַרְתְהַא, אַאסְפֶה.
+  - ar: الكاسة انكسرت.
+    heTranslit: אִלְכַּאסֶה אִנְכַּסְרַת.
+  promptHe: 'אום סמיר שואלת מי שבר את הכוס. {ענה|עני}: הכוס נשברה.'

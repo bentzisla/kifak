@@ -1,0 +1,120 @@
+id: u44.l4
+type: intro
+titleHe: השתמשתי וחיכיתי
+newItems:
+- g.istaf3al
+- c.ista3malt
+- c.bista3mel
+- c.istanneit
+- w.sham3a
+reviewItems:
+- c.ma_bishtighel
+- w.kahraba
+- c.ta3allamt
+exercises:
+- kind: tip_card
+  titleHe: '{ar:است}: בניין חדש'
+  bodyHe: |-
+    בעברית אין בניין כזה. {ar:است} בהתחלה, ואחריו השורש:
+    - {ar:استعمل} = השתמש: {ar:استعملت} = השתמשתי
+    - {ar:استنّى} = חיכה: {ar:استنّيت} = חיכיתי
+    את {ar:بستنّى} ("אני מחכה") כבר {מכיר|מכירה}.
+  examples:
+  - ar: استعملت برنامج جديد.
+    heTranslit: אִסְתַעְמַלְת בַּרְנַאמֶג' גְ'דִיד.
+    meaningHe: השתמשתי בתוכנה חדשה.
+    speaker: karim
+- kind: intro_card
+  item: g.istaf3al
+- kind: intro_card
+  item: c.ista3malt
+- kind: listen_select
+  prompt:
+    ar: استعملت برنامج جديد.
+    heTranslit: אִסְתַעְמַלְת בַּרְנַאמֶג' גְ'דִיד.
+    speaker: karim
+  options:
+  - השתמשתי בתוכנה חדשה.
+  - קניתי מחשב חדש.
+  - התוכנה לא עובדת.
+  - למדתי תוכנה חדשה.
+  answer: 0
+- kind: intro_card
+  item: c.bista3mel
+- kind: intro_card
+  item: c.istanneit
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: استعملت
+      heTranslit: אִסְתַעְמַלְת
+    he: השתמשתי
+  - ar:
+      ar: استنّيت
+      heTranslit: אִסְתַנֵּית
+    he: חיכיתי
+  - ar:
+      ar: بستنّى
+      heTranslit: בַּסְתַנַּא
+    he: אני מחכה
+  - ar:
+      ar: اجتمعنا
+      heTranslit: אִגְ'תַמַעְנַא
+    he: התאספנו
+- kind: intro_card
+  item: w.sham3a
+- kind: translate_select
+  promptHe: חיכיתי שעה
+  options:
+  - ar: استنّيت ساعة.
+    heTranslit: אִסְתַנֵּית סַאעַה.
+  - ar: بستنّى ساعة.
+    heTranslit: בַּסְתַנַּא סַאעַה.
+  - ar: تأخّرت ساعة.
+    heTranslit: תְאַחַּ'רְת סַאעַה.
+  - ar: اشتغلت ساعة.
+    heTranslit: אִשְׁתַע'ַלְת סַאעַה.
+  answer: 0
+- kind: tile_build
+  promptHe: אין חשמל, השתמשתי בנר
+  answer:
+    ar: ما في كهربا، استعملت شمعة.
+    heTranslit: מַא פִי כַּהְרַבַּא, אִסְתַעְמַלְת שַמְעַה.
+  distractors:
+  - استنّيت
+  - كاسة
+- kind: say_he_to_ar
+  promptHe: חיכיתי שעתיים
+  target:
+    ar: استنّيت ساعتين.
+    heTranslit: אִסְתַנֵּית סַאעְתֵין.
+- kind: say_he_to_ar
+  promptHe: אני {משתמש|משתמשת} בטלפון
+  target:
+    ar: بستعمل التلفون.
+    heTranslit: בַּסְתַעְמֵל אִתִּלִפוֹן.
+- kind: type_ar
+  promptHe: נר
+  answers:
+  - شمعة
+  answersTranslit:
+  - שמעה
+  - שמעא
+- kind: speak_respond
+  questionAudio:
+    ar: قدّيش استنّيت؟ / قدّيش استنّيتي؟
+    heTranslit: אַדֵּיש אִסְתַנֵּית? / אַדֵּיש אִסְתַנֵּיתִי?
+    speaker: samira
+    byGender:
+      m:
+        ar: قدّيش استنّيت؟
+        heTranslit: אַדֵּיש אִסְתַנֵּית?
+      f:
+        ar: قدّيش استنّيتي؟
+        heTranslit: אַדֵּיש אִסְתַנֵּיתִי?
+  expected:
+  - ar: استنّيت ساعة.
+    heTranslit: אִסְתַנֵּית סַאעַה.
+  - ar: استنّيت ساعتين!
+    heTranslit: אִסְתַנֵּית סַאעְתֵין!
+  promptHe: 'סמירה שואלת כמה זמן חיכית. {ענה|עני}: חיכיתי שעה.'

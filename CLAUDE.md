@@ -8,7 +8,7 @@ rules and pointers; the detail lives in the docs it links (audit DOC-17: keep it
 **כיפכ** (Kifak; package and bundle id `app.kifak`, scheme `kifak://`), a short-lesson app (iOS, Android, web) teaching
 **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, built to get learners speaking everyday sentences as
 fast as possible. The spec phase is closed: scope changes go through a new ADR (`docs/adr/README.md` is the index). The
-app plays Units 1–43 (u44 onward are titles only in `content/course.yaml`); the syllabus runs to U82 (docs/07): B2 at U62, then deepening with no C1/C2 claim (ADR 0027 §6).
+app plays Units 1–44 (u45 onward are titles only in `content/course.yaml`); the syllabus runs to U82 (docs/07): B2 at U62, then deepening with no C1/C2 claim (ADR 0027 §6).
 No native reviewer is available for now (ADR 0024); the only native-approved items are the forms recorded from Ben's teacher (ADR 0030, `docs/curriculum/native-approved.md`).
 
 ## Commands

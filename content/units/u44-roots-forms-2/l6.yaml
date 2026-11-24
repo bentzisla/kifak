@@ -1,0 +1,151 @@
+id: u44.l6
+type: story
+titleHe: החשמל נפל בבניין
+newItems: []
+reviewItems:
+- c.inqat3at_elkahraba
+- c.ma_fi_kahraba
+- w.sham3a
+- c.inkasrat
+- c.bsaa3dak
+- c.mnitsaa3ad
+- c.ma_bishtighel
+exercises:
+- kind: story
+  titleHe: החשמל נפל בבניין
+  sceneHe: ערב חורפי בחיפה. סמירה ואמא שלה בבית, ופתאום הכול נהיה חשוך.
+  lines:
+  - speaker: umm_samir
+    text:
+      ar: سميرة! انقطعت الكهربا!
+      heTranslit: סַמִירַה! אִנְאַטְעַת אִלְכַּהְרַבַּא!
+    phrases:
+    - ar: سميرة!
+      he: סמירה!
+    - ar: انقطعت الكهربا!
+      he: החשמל נפל!
+    check:
+      kind: meaning
+      promptHe: מה קרה?
+      optionsHe:
+      - החשמל נפל
+      - הטלפון נשבר
+      - יורד שלג
+      - השכנים הגיעו
+      answer: 0
+  - speaker: samira
+    text:
+      ar: كمان مرّة؟ والتلفون كمان ما بيشتغل.
+      heTranslit: כַּמַאן מַרַּה? וּאִתִּלִפוֹן כַּמַאן מַא בִּישְתְע'ֵל.
+    phrases:
+    - ar: كمان مرّة؟
+      he: שוב?
+    - ar: والتلفون كمان ما بيشتغل.
+      he: וגם הטלפון לא עובד.
+  - speaker: umm_samir
+    text:
+      ar: وين الشمعة؟ ما بشوف إشي!
+      heTranslit: וֵין אִשַּׁמְעַה? מַא בַּשוּף אִשִי!
+    phrases:
+    - ar: وين الشمعة؟
+      he: איפה הנר?
+    - ar: ما بشوف إشي!
+      he: אני לא רואה כלום!
+  - speaker: samira
+    text:
+      ar: هاي الشمعة. ما تخافي.
+      heTranslit: הַאי אִשַּׁמְעַה. מַא תְח'ַאפִי.
+    phrases:
+    - ar: هاي الشمعة.
+      he: הנה הנר.
+    - ar: ما تخافي.
+      he: אל תפחדי.
+    check:
+      kind: build
+      distractors:
+      - كاسة
+      - كهربا
+  - speaker: umm_samir
+    text:
+      ar: آه! الكاسة انكسرت!
+      heTranslit: אַהּ! אִלְכַּאסֶה אִנְכַּסְרַת!
+    phrases:
+    - ar: آه!
+      he: אוי!
+    - ar: الكاسة انكسرت!
+      he: הכוס נשברה!
+    check:
+      kind: meaning
+      promptHe: מה נשבר?
+      optionsHe:
+      - כוס
+      - צלחת
+      - טלפון
+      - נר
+      answer: 0
+  - speaker: samira
+    text:
+      ar: ولا يهمِّك، أنا بساعدِك.
+      heTranslit: וַלַא יְהִמִּכּ, אַנַא בַּסַאעְדִכּ.
+    phrases:
+    - ar: ولا يهمِّك،
+      he: לא נורא,
+    - ar: أنا بساعدِك.
+      he: אני אעזור לך.
+  - speaker: umm_samir
+    text:
+      ar: والجيران؟ عندهم كهربا؟
+      heTranslit: וּאִלְגִ'ירַאן? עִנְדְהֻם כַּהְרַבַּא?
+    phrases:
+    - ar: والجيران؟
+      he: והשכנים?
+    - ar: عندهم كهربا؟
+      he: יש להם חשמל?
+  - speaker: samira
+    text:
+      ar: لأ، ما في كهربا عند كلّ الجيران.
+      heTranslit: לַאא, מַא פִי כַּהְרַבַּא עִנְד כֻּלּ אִלְגִ'ירַאן.
+    phrases:
+    - ar: لأ،
+      he: לא,
+    - ar: ما في كهربا عند كلّ الجيران.
+      he: אין חשמל אצל כל השכנים.
+    check:
+      kind: reply
+      distractors:
+      - ar: انبسطت كتير!
+        heTranslit: אִנְבַּסַטְת כְּתִיר!
+      - ar: استعملت برنامج جديد.
+        heTranslit: אִסְתַעְמַלְת בַּרְנַאמֶג' גְ'דִיד.
+  - speaker: umm_samir
+    text:
+      ar: يلّا، منروح عند الجيران. منتساعد.
+      heTranslit: יַלַּא, מִנְרוּח עִנְד אִלְגִ'ירַאן. מְנִתְסַאעַד.
+    phrases:
+    - ar: يلّا، منروح عند الجيران.
+      he: יאללה, נלך לשכנים.
+    - ar: منتساعد.
+      he: נעזור זה לזה.
+- kind: translate_select
+  promptHe: לאן הן הולכות בסוף?
+  options:
+  - ar: عند الجيران.
+    heTranslit: עִנְד אִלְגִ'ירַאן.
+  - ar: على الشغل.
+    heTranslit: עַלַא אִשֻּׁע'וֹל.
+  - ar: على البحر.
+    heTranslit: עַלַא אִלְבַּחְר.
+  - ar: على الفندق.
+    heTranslit: עַלַא אִלְפֻנְדֻא.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: انقطعت الكهربا!
+    heTranslit: אִנְאַטְעַת אִלְכַּהְרַבַּא!
+    speaker: umm_samir
+  expected:
+  - ar: ما تخافي، أنا بساعدِك.
+    heTranslit: מַא תְח'ַאפִי, אַנַא בַּסַאעְדִכּ.
+  - ar: وين الشمعة؟
+    heTranslit: וֵין אִשַּׁמְעַה?
+  promptHe: 'אום סמיר צועקת שהחשמל נפל. {ענה|עני}: אל תפחדי, אני אעזור לך.'

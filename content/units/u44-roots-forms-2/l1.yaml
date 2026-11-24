@@ -1,0 +1,137 @@
+id: u44.l1
+type: frame
+titleHe: שבר ונשבר
+newItems:
+- g.infa3al
+- c.kasart
+- c.inkasar
+- c.inkasrat
+- w.kaase
+reviewItems:
+- c.ta3allamt
+- c.3allamni
+- c.kull_eshi_tghayyar
+- w.sahn
+exercises:
+- kind: intro_card
+  item: g.infa3al
+- kind: tip_card
+  titleHe: '{ar:ان} = נפעל'
+  bodyHe: |-
+    כמו בעברית "שבר" ו"נשבר":
+    - {ar:كسرت} = שברתי (אני עשיתי)
+    - {ar:انكسر} = נשבר (קרה מעצמו)
+  examples:
+  - ar: كسرت الكاسة!
+    heTranslit: כַּסַרְת אִלְכַּאסֶה!
+    meaningHe: שברתי את הכוס!
+    speaker: judy
+  - ar: الصحن انكسر.
+    heTranslit: אִצַּחְן אִנְכַּסַר.
+    meaningHe: הצלחת נשברה.
+    speaker: umm_samir
+- kind: intro_card
+  item: w.kaase
+- kind: intro_card
+  item: c.kasart
+- kind: listen_select
+  prompt:
+    ar: كسرت الكاسة!
+    heTranslit: כַּסַרְת אִלְכַּאסֶה!
+    speaker: judy
+  options:
+  - שברתי את הכוס!
+  - הכוס נשברה מעצמה.
+  - קניתי כוס חדשה!
+  - תביאי לי כוס.
+  answer: 0
+- kind: intro_card
+  item: c.inkasar
+- kind: intro_card
+  item: c.inkasrat
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: كسرت
+      heTranslit: כַּסַרְת
+    he: שברתי
+  - ar:
+      ar: انكسر
+      heTranslit: אִנְכַּסַר
+    he: נשבר
+  - ar:
+      ar: كاسة
+      heTranslit: כַּאסֶה
+    he: כוס
+  - ar:
+      ar: صحن
+      heTranslit: צַחְן
+    he: צלחת
+- kind: fill_gap
+  sentence:
+    ar: الكاسة انكسرت.
+    heTranslit: אִלְכַּאסֶה אִנְכַּסְרַת.
+    speaker: umm_samir
+  gapIndex: 1
+  options:
+  - انكسرت
+  - كسرت
+  - تغيّر
+  answer: 0
+  meaningHe: הכוס נשברה.
+  explainHe: 'הכוס נשברה מעצמה: {ar:انكسرت}, עם {ar:ان}.'
+- kind: tile_build
+  promptHe: שברתי את הכוס
+  answer:
+    ar: كسرت الكاسة.
+    heTranslit: כַּסַרְת אִלְכַּאסֶה.
+  distractors:
+  - انكسر
+  - صحن
+- kind: translate_select
+  promptHe: הצלחת נשברה
+  options:
+  - ar: الصحن انكسر.
+    heTranslit: אִצַּחְן אִנְכַּסַר.
+  - ar: كسرت الصحن.
+    heTranslit: כַּסַרְת אִצַּחְן.
+  - ar: الكاسة انكسرت.
+    heTranslit: אִלְכַּאסֶה אִנְכַּסְרַת.
+  - ar: صلّحت الصحن.
+    heTranslit: צַלַּחְת אִצַּחְן.
+  answer: 0
+- kind: type_ar
+  promptHe: כוס
+  answers:
+  - كاسة
+  answersTranslit:
+  - כאסה
+  - כאסי
+- kind: say_he_to_ar
+  promptHe: שברתי את הכוס
+  target:
+    ar: كسرت الكاسة.
+    heTranslit: כַּסַרְת אִלְכַּאסֶה.
+- kind: speak
+  target:
+    ar: الصحن انكسر.
+    heTranslit: אִצַּחְן אִנְכַּסַר.
+  promptHe: 'אמרו בקול: הצלחת נשברה.'
+- kind: speak_respond
+  questionAudio:
+    ar: شو صار؟
+    heTranslit: שוּ צַאר?
+    speaker: umm_samir
+  expected:
+  - ar: آسف، كسرت الكاسة. / آسفة، كسرت الكاسة.
+    heTranslit: אַאסֵף, כַּסַרְת אִלְכַּאסֶה. / אַאסְפֶה, כַּסַרְת אִלְכַּאסֶה.
+    byGender:
+      m:
+        ar: آسف، كسرت الكاسة.
+        heTranslit: אַאסֵף, כַּסַרְת אִלְכַּאסֶה.
+      f:
+        ar: آسفة، كسرت الكاسة.
+        heTranslit: אַאסְפֶה, כַּסַרְת אִלְכַּאסֶה.
+  - ar: الكاسة انكسرت.
+    heTranslit: אִלְכַּאסֶה אִנְכַּסְרַת.
+  promptHe: 'אום סמיר שואלת מה קרה. {התנצל|התנצלי}: שברתי את הכוס.'
