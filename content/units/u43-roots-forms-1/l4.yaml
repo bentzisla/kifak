@@ -2,12 +2,12 @@ id: u43.l4
 type: intro
 titleHe: אופניים ואיחורים
 newItems:
-- w.bisklet
 - c.arkab_bisklet
 - c.t2akhkhart
 - c.ma_tit2akhkhar
 - c.t3awwadt
 reviewItems:
+- w.biskleet
 - c.ta3allamt
 - c.3allamni
 - w.bisur3a
@@ -25,8 +25,6 @@ exercises:
     heTranslit: תְעַלַּמְת אַרְכַּבּ בִּסְכְּלֵית!
     meaningHe: למדתי לרכוב על אופניים!
     speaker: judy
-- kind: intro_card
-  item: w.bisklet
 - kind: intro_card
   item: c.arkab_bisklet
 - kind: listen_select

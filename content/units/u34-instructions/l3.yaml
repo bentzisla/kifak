@@ -6,8 +6,8 @@ newItems:
 - f.khalleeni_X
 - f.khalleena_X
 - c.saa3idni
-- c.hutt
 reviewItems:
+- c.hutt
 - c.lahza
 - c.khallik_shway
 - c.yalla_nshoof
@@ -60,8 +60,6 @@ exercises:
   - أروح
 - kind: intro_card
   item: c.saa3idni
-- kind: intro_card
-  item: c.hutt
 - kind: match_pairs
   pairs:
   - ar:

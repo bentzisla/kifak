@@ -4,8 +4,8 @@ titleHe: לא עובד
 newItems:
 - g.ifta3al
 - c.ijtama3na
-- c.ma_bishtighel
 reviewItems:
+- c.ma_byishtghil
 - c.inqat3at_elkahraba
 - w.kahraba
 - c.sallaht
@@ -14,8 +14,6 @@ reviewItems:
 exercises:
 - kind: intro_card
   item: g.ifta3al
-- kind: intro_card
-  item: c.ma_bishtighel
 - kind: listen_select
   prompt:
     ar: الكمبيوتر ما بيشتغل.

@@ -7,9 +7,9 @@ newItems:
 - f.min_X
 - w.waja3
 - w.harara
-- w.ahha
 - w.dayikh
 reviewItems:
+- w.ahha
 - f.booja3ni_X
 - c.booja3ni
 - c.btuuja3ni
@@ -72,8 +72,6 @@ exercises:
   item: w.waja3
 - kind: intro_card
   item: w.harara
-- kind: intro_card
-  item: w.ahha
 - kind: intro_card
   item: w.dayikh
 - kind: tip_card

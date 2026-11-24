@@ -147,8 +147,8 @@ items:
 - id: g.fa33al_house
   kind: grammar
   text:
-    ar: صلّح · نظّف · رتّب
-    heTranslit: צַלַּח · נַט'ַּף · רַתַּבּ
+    ar: صلّح · نضّف · رتّب
+    heTranslit: צַלַּח · נַצַּ'ף · רַתַּבּ
   he:
   - עוד פעלים עם אות אמצעית כפולה, כמו פיעל
   importance: 2
@@ -175,11 +175,11 @@ items:
   tags:
   - u43
   reviewStatus: draft
-- id: c.nazzaft
+- id: c.naddaft
   kind: chunk
   text:
-    ar: نظّفت
-    heTranslit: נַט'ַּפְת
+    ar: نضّفت
+    heTranslit: נַצַּ'פְת
   he:
   - ניקיתי
   importance: 2
@@ -214,20 +214,6 @@ items:
   pos: verb
   audio: []
   introducedIn: u43.l3
-  tags:
-  - u43
-  reviewStatus: draft
-- id: w.bisklet
-  kind: word
-  text:
-    ar: بسكليت
-    heTranslit: בִּסְכְּלֵית
-  he:
-  - אופניים
-  importance: 2
-  pos: noun
-  audio: []
-  introducedIn: u43.l4
   tags:
   - u43
   reviewStatus: draft

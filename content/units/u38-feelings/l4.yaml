@@ -4,10 +4,10 @@ titleHe: רבנו והשלמנו
 newItems:
 - c.tkhaana2na
 - c.tsaalahna
-- c.mish_2asdi
 - w.sirr
 - c.hakeetilha
 reviewItems:
+- c.mish_qasdi
 - w.sahbti
 - c.samehni
 - c.ma3lesh
@@ -46,8 +46,6 @@ exercises:
   - רבנו אתמול, ועוד לא השלמנו.
   - נפגשנו אתמול, ודיברנו היום.
   answer: 0
-- kind: intro_card
-  item: c.mish_2asdi
 - kind: intro_card
   item: w.sirr
 - kind: match_pairs

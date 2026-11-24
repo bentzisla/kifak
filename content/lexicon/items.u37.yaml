@@ -60,20 +60,6 @@ items:
   tags:
   - u37
   reviewStatus: draft
-- id: w.ktaab
-  kind: word
-  text:
-    ar: كتاب
-    heTranslit: כְּתַאבּ
-  he:
-  - ספר
-  importance: 1
-  pos: noun
-  audio: []
-  introducedIn: u37.l1
-  tags:
-  - u37
-  reviewStatus: draft
 - id: c.illi_saakin_hon
   kind: chunk
   text:
@@ -211,20 +197,6 @@ items:
   tags:
   - u37
   reviewStatus: draft
-- id: c.abl_ma
-  kind: chunk
-  text:
-    ar: قبل ما
-    heTranslit: אַבְּל מַא
-  he:
-  - לפני ש־
-  importance: 1
-  pos: phrase
-  audio: []
-  introducedIn: u37.l3
-  tags:
-  - u37
-  reviewStatus: draft
 - id: c.la7add_ma
   kind: chunk
   text:
@@ -294,20 +266,6 @@ items:
   pos: phrase
   audio: []
   introducedIn: u37.l3
-  tags:
-  - u37
-  reviewStatus: draft
-- id: w.atar
-  kind: word
-  text:
-    ar: قطار
-    heTranslit: אַטַאר
-  he:
-  - רכבת
-  importance: 2
-  pos: noun
-  audio: []
-  introducedIn: u37.l4
   tags:
   - u37
   reviewStatus: draft

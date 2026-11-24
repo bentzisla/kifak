@@ -158,20 +158,6 @@ items:
   tags:
   - u44
   reviewStatus: draft
-- id: c.ma_bishtighel
-  kind: chunk
-  text:
-    ar: ما بيشتغل
-    heTranslit: מַא בִּישְתְע'ֵל
-  he:
-  - לא עובד (מכשיר)
-  importance: 1
-  pos: phrase
-  audio: []
-  introducedIn: u44.l3
-  tags:
-  - u44
-  reviewStatus: draft
 - id: g.istaf3al
   kind: grammar
   text:

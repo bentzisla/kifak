@@ -59,22 +59,6 @@ items:
   tags:
   - u41
   reviewStatus: draft
-- id: w.wara2a
-  kind: word
-  text:
-    ar: ورقة
-    heTranslit: וַרַאַה
-  he:
-  - מסמך
-  - טופס
-  - דף
-  importance: 1
-  pos: noun
-  audio: []
-  introducedIn: u41.l1
-  tags:
-  - u41
-  reviewStatus: draft
 - id: w.tawqee3
   kind: word
   text:

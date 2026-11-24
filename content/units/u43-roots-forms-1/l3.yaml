@@ -4,7 +4,7 @@ titleHe: תיקנתי, ניקיתי, סידרתי
 newItems:
 - g.fa33al_house
 - c.sallaht
-- c.nazzaft
+- c.naddaft
 - c.rattabt
 - c.bsalleh
 reviewItems:
@@ -28,7 +28,7 @@ exercises:
   - סגרתי את החלון.
   answer: 0
 - kind: intro_card
-  item: c.nazzaft
+  item: c.naddaft
 - kind: intro_card
   item: c.rattabt
 - kind: match_pairs
@@ -38,8 +38,8 @@ exercises:
       heTranslit: צַלַּחְת
     he: תיקנתי
   - ar:
-      ar: نظّفت
-      heTranslit: נַט'ַּפְת
+      ar: نضّفت
+      heTranslit: נַצַּ'פְת
     he: ניקיתי
   - ar:
       ar: رتّبت
@@ -53,22 +53,22 @@ exercises:
   item: c.bsalleh
 - kind: fill_gap
   sentence:
-    ar: نظّفت البيت كلّه.
-    heTranslit: נַט'ַּפְת אִלְבֵּית כֻּלּוֹ.
+    ar: نضّفت البيت كلّه.
+    heTranslit: נַצַּ'פְת אִלְבֵּית כֻּלּוֹ.
     speaker: samira
   gapIndex: 0
   options:
-  - نظّفت
+  - نضّفت
   - صلّحت
   - تعلّمت
   answer: 0
   meaningHe: ניקיתי את כל הבית.
-  explainHe: 'ניקיתי = {ar:نظّفت}: גם פה האות האמצעית כפולה.'
+  explainHe: 'ניקיתי = {ar:نضّفت}: גם פה האות האמצעית כפולה.'
 - kind: tile_build
   promptHe: ניקיתי וסידרתי את הבית
   answer:
-    ar: نظّفت ورتّبت البيت.
-    heTranslit: נַט'ַּפְת וּרַתַּבְּת אִלְבֵּית.
+    ar: نضّفت ورتّبت البيت.
+    heTranslit: נַצַּ'פְת וּרַתַּבְּת אִלְבֵּית.
   distractors:
   - صلّحت
   - الشبّاك
@@ -100,8 +100,8 @@ exercises:
 - kind: say_he_to_ar
   promptHe: ניקיתי את הבית
   target:
-    ar: نظّفت البيت.
-    heTranslit: נַט'ַּפְת אִלְבֵּית.
+    ar: نضّفت البيت.
+    heTranslit: נַצַּ'פְת אִלְבֵּית.
 - kind: speak
   target:
     ar: رتّبت البيت.
@@ -120,8 +120,8 @@ exercises:
         ar: شو عملتي اليوم؟
         heTranslit: שוּ עְמִלְתִי אִלְיוֹם?
   expected:
-  - ar: نظّفت البيت، وصلّحت الشبّاك.
-    heTranslit: נַט'ַּפְת אִלְבֵּית, וּצַלַּחְת אִשֻּׁבַּאכּ.
+  - ar: نضّفت البيت، وصلّحت الشبّاك.
+    heTranslit: נַצַּ'פְת אִלְבֵּית, וּצַלַּחְת אִשֻּׁבַּאכּ.
   - ar: رتّبت البيت.
     heTranslit: רַתַּבְּת אִלְבֵּית.
   promptHe: 'סמירה שואלת מה עשית היום. {ספר|ספרי}: ניקיתי את הבית ותיקנתי את החלון.'

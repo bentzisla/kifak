@@ -42,13 +42,16 @@ exercises:
   - בעלי
   answer: 0
 - kind: listen_select
-  prompt: w.sahbi
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.sahbi
+  prompt:
+    ar: هاد صاحبي كريم
+    heTranslit: הַאד צַאחְבִּי כַּרִים
   options:
-  - בעלי
-  - החבר שלי
-  - החברה שלי
-  - אשתי
-  answer: 1
+  - החברה שלי מחיפה.
+  - מה השם של אח שלך?
+  - זה החבר שלי כרים
+  - זה אחי וזאת אחותי
+  answer: 2
 - kind: tile_build
   promptHe: זאת החברה שלי, ג'ודי.
   answer:

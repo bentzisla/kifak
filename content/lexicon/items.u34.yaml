@@ -308,27 +308,6 @@ items:
   tags:
   - u34
   reviewStatus: draft
-- id: c.hutt
-  kind: chunk
-  text:
-    ar: حطّ / حطّي
-    heTranslit: חֻטּ / חֻטִּי
-    byGender:
-      m:
-        ar: حطّ
-        heTranslit: חֻטּ
-      f:
-        ar: حطّي
-        heTranslit: חֻטִּי
-  he:
-  - '{שים|שימי}'
-  importance: 1
-  pos: verb
-  audio: []
-  introducedIn: u34.l3
-  tags:
-  - u34
-  reviewStatus: draft
 - id: w.maqloobe
   kind: word
   text:
@@ -395,28 +374,6 @@ items:
   - אש
   importance: 2
   pos: noun
-  audio: []
-  introducedIn: u34.l4
-  tags:
-  - u34
-  reviewStatus: draft
-- id: c.ighsil
-  kind: chunk
-  text:
-    ar: اغسل / اغسلي
-    heTranslit: אִע'ְסִל / אִע'ְסְלִי
-    byGender:
-      m:
-        ar: اغسل
-        heTranslit: אִע'ְסִל
-      f:
-        ar: اغسلي
-        heTranslit: אִע'ְסְלִי
-  he:
-  - '{שטוף|שטפי}'
-  - '{רחץ|רחצי}'
-  importance: 2
-  pos: verb
   audio: []
   introducedIn: u34.l4
   tags:

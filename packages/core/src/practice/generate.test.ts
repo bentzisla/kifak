@@ -58,7 +58,7 @@ const REFERENT = [
   // u35: "I'll give it to you", the ending follows the listener
   'c.ba3teek_yaah',
   // u38: feelings, said of the speaker, the listener or a third person
-  'w.mishtaa2', 'w.mitdaayi2', 'w.ghayraan', 'w.mistihi', 'w.2al2aan', 'w.fakhoor', 'w.zahqaan',
+  'w.mitdaayi2', 'w.ghayraan', 'w.mistihi', 'w.2al2aan', 'w.fakhoor', 'w.zahqaan',
   // u40: a fiancé(e), and who is invited
   'w.khateeb', 'w.ma3zoom',
 ];

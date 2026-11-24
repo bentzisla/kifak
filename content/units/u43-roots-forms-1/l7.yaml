@@ -4,7 +4,7 @@ titleHe: מקשיבים לפעלים
 newItems: []
 reviewItems:
 - c.sallaht
-- c.nazzaft
+- c.naddaft
 - c.rattabt
 - c.ghayyart
 - c.ta3allamt
@@ -16,17 +16,17 @@ exercises:
   bodyHe: |-
     באוזן, האות הכפולה נשמעת ארוכה וחזקה:
     - {ar:صلّحت} = צַלַּחְת
-    - {ar:نظّفت} = נַט'ַּפְת
+    - {ar:نضّفت} = נַצַּ'פְת
     ו-{ar:ت} בהתחלה: {ar:تعلّمت}, {ar:تأخّرت}.
   examples:
-  - ar: نظّفت المطبخ، وكريم صلّح الباب.
-    heTranslit: נַט'ַּפְת אִלְמַטְבַּח', וּכַּרִים צַלַּח אִלְבַּאבּ.
+  - ar: نضّفت المطبخ، وكريم صلّح الباب.
+    heTranslit: נַצַּ'פְת אִלְמַטְבַּח', וּכַּרִים צַלַּח אִלְבַּאבּ.
     meaningHe: ניקיתי את המטבח, וכרים תיקן את הדלת.
     speaker: samira
 - kind: listen_select
   prompt:
-    ar: نظّفت المطبخ، وكريم صلّح الباب.
-    heTranslit: נַט'ַּפְת אִלְמַטְבַּח', וּכַּרִים צַלַּח אִלְבַּאבּ.
+    ar: نضّفت المطبخ، وكريم صلّح الباب.
+    heTranslit: נַצַּ'פְת אִלְמַטְבַּח', וּכַּרִים צַלַּח אִלְבַּאבּ.
     speaker: samira
   options:
   - ניקיתי את המטבח, וכרים תיקן את הדלת.
@@ -134,7 +134,7 @@ exercises:
       heTranslit: תְעַלַּמְת בְּסֻרְעַה.
     userTask: tile_build
     distractors:
-    - نظّفت
+    - نضّفت
     - بسكليت
     hintHe: למדתי מהר.
 - kind: read_select
@@ -178,8 +178,8 @@ exercises:
 - kind: translate_select
   promptHe: ניקיתי את המטבח
   options:
-  - ar: نظّفت المطبخ.
-    heTranslit: נַט'ַּפְת אִלְמַטְבַּח'.
+  - ar: نضّفت المطبخ.
+    heTranslit: נַצַּ'פְת אִלְמַטְבַּח'.
   - ar: صلّحت المطبخ.
     heTranslit: צַלַּחְת אִלְמַטְבַּח'.
   - ar: رتّبت الغرفة.

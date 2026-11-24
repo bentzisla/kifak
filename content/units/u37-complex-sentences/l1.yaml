@@ -6,9 +6,9 @@ newItems:
 - w.shabb
 - w.sabiyye
 - c.illi_shufto
-- w.ktaab
 - c.illi_saakin_hon
 reviewItems:
+- w.ktaab
 - c.illi
 - c.shufto
 - c.ishtareet
@@ -54,8 +54,6 @@ exercises:
   answer: 0
 - kind: intro_card
   item: w.sabiyye
-- kind: intro_card
-  item: w.ktaab
 - kind: match_pairs
   pairs:
   - ar:

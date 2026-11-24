@@ -17,7 +17,7 @@ Each row is its own PR. A row that adds audio waits for Ben's ear, so the rows t
 | 5 | Daily-goal copy: what each goal means in time to the next level, 15 minutes recommended | 6 | None | Done (1.10.51; the level map's time to B2 follows the plan since 1.10.61); the store listing is left | I48 |
 | 6 | The tooling of ADR 0031: sampler, Gemini on every take, `audio: none`, report count, continuous listening mode | Ben's limit | Lowers it | Done (1.10.53): `sample.mjs`, `reuse.mjs`, `page.mjs mark --continuous`, `apply.mjs --sample`, `audio: none` | |
 | 7 | Build exercises: the validator's count, then new combinations in catch-up and review lessons | 3 | Lowered by row 6 | Not started | I46 |
-| 8 | Sentence-length listening prompts in Sections 1–4, from lines that have a clip | 10 | None at first | Not started | I47 |
+| 8 | Sentence-length listening prompts in Sections 1–4, from lines that have a clip | 10 | None at first | First pass done (1.10.64): 20 lessons; the rest needs new sentences and clips | I47 |
 | 9 | The 184 A2 catch-up words (ADR 0022) and the B1 word list | 4, 8 | Yes | Running (earlier plan) | I44 |
 | 10 | The long-input kind (ADR, schema, player) and docs/07 for Sections 5–7 unit by unit | 1, 2 | Yes | Not started; before U34 | I45 |
 | 11 | The usage batch to the Worker, with the privacy policy and the Play Data safety form | 7 | None | Not started; after 4 | I50 |

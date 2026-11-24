@@ -49,12 +49,15 @@ exercises:
 - kind: intro_card
   item: c.habibi
 - kind: listen_select
-  prompt: w.tayyeb_ok
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.tayyeb_ok
+  prompt:
+    ar: طيّب، بدّي قهوة.
+    heTranslit: טַיֵּבּ, בִּדִּי אַהְוֶה.
   options:
-  - תודה
-  - טוב, בסדר
-  - מצוין
-  - בבקשה
+  - מה את רוצה, סמירה?
+  - טוב, אני רוצה קפה.
+  - כרים, אתה רוצה סוכר?
+  - רוצה קפה, סמירה?
   answer: 1
 - kind: say_he_to_ar
   promptHe: מצוין, תודה!

@@ -38,20 +38,6 @@ items:
   tags:
   - u38
   reviewStatus: draft
-- id: w.mishtaa2
-  kind: word
-  text:
-    ar: مشتاق / مشتاقة
-    heTranslit: מִשְתַאא / מִשְתַאאַה
-  he:
-  - מתגעגע / מתגעגעת
-  importance: 1
-  pos: adj
-  audio: []
-  introducedIn: u38.l1
-  tags:
-  - u38
-  reviewStatus: draft
 - id: c.ishta2tillo
   kind: chunk
   text:
@@ -296,20 +282,6 @@ items:
   - התפייסנו
   importance: 2
   pos: verb
-  audio: []
-  introducedIn: u38.l4
-  tags:
-  - u38
-  reviewStatus: draft
-- id: c.mish_2asdi
-  kind: chunk
-  text:
-    ar: مش قصدي
-    heTranslit: מִש אַצְדִי
-  he:
-  - לא התכוונתי
-  importance: 1
-  pos: phrase
   audio: []
   introducedIn: u38.l4
   tags:

@@ -37,13 +37,16 @@ exercises:
   - ar: وعليكم السلام
     heTranslit: וּעַלֵיכֻּם אִסַּלַאם
 - kind: listen_select
-  prompt: c.assalamu_alaikum
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt c.assalamu_alaikum
+  prompt:
+    ar: السلام عليكم يا أبو سمير
+    heTranslit: אִסַּלַאמוּ עַלֵיכֻּם יַא אַבּוּ סַמִיר
   options:
-  - שלום עליכם
-  - להתראות
-  - בוקר טוב
-  - תודה
-  answer: 0
+  - מה שלומך, אבו סמיר?
+  - הכל בסדר, ברוך השם
+  - שלום עליכם, אבו סמיר
+  - ועליכם השלום, ברוך הבא
+  answer: 2
 - kind: listen_select
   prompt: c.wa_alaikum_issalam
   options:

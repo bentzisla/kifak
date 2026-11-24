@@ -4,10 +4,10 @@ titleHe: התגעגעתי אליך
 newItems:
 - g.ishta2t_l
 - c.ishta2tillak
-- w.mishtaa2
 - c.ishta2tillo
 - c.ishta2tilha
 reviewItems:
+- w.mishtaa
 - c.habibi
 - w.mbareh
 - c.keefak
@@ -44,8 +44,6 @@ exercises:
   - סמירה! לא ראיתי אותך!
   - סמירה! התגעגעת אליי?
   answer: 0
-- kind: intro_card
-  item: w.mishtaa2
 - kind: intro_card
   item: c.ishta2tillo
 - kind: match_pairs

@@ -4,7 +4,7 @@ titleHe: אני, אתה, הוא
 newItems: []
 reviewItems:
 - c.sallaht
-- c.nazzaft
+- c.naddaft
 - c.3allamni
 - c.ghayyart
 - c.ta3allamt
@@ -22,8 +22,8 @@ exercises:
     heTranslit: כַּרִים צַלַּח אִלְבַּאבּ.
     meaningHe: כרים תיקן את הדלת.
     speaker: samira
-  - ar: سميرة نظّفت المطبخ.
-    heTranslit: סַמִירַה נַט'ַּפַת אִלְמַטְבַּח'.
+  - ar: سميرة نضّفت المطبخ.
+    heTranslit: סַמִירַה נַצַּ'פַת אִלְמַטְבַּח'.
     meaningHe: סמירה ניקתה את המטבח.
     speaker: karim
 - kind: listen_select
@@ -39,24 +39,24 @@ exercises:
   answer: 0
 - kind: fill_gap
   sentence:
-    ar: سميرة نظّفت المطبخ.
-    heTranslit: סַמִירַה נַט'ַּפַת אִלְמַטְבַּח'.
+    ar: سميرة نضّفت المطبخ.
+    heTranslit: סַמִירַה נַצַּ'פַת אִלְמַטְבַּח'.
     speaker: karim
   gapIndex: 1
   options:
-  - نظّفت
+  - نضّفت
   - صلّح
   - تعلّم
   answer: 0
   meaningHe: סמירה ניקתה את המטבח.
-  explainHe: היא ניקתה = {ar:نظّفت} (נַט'ַּפַת).
+  explainHe: היא ניקתה = {ar:نضّفت} (נַצַּ'פַת).
 - kind: tile_build
   promptHe: כרים תיקן את הדלת
   answer:
     ar: كريم صلّح الباب.
     heTranslit: כַּרִים צַלַּח אִלְבַּאבּ.
   distractors:
-  - نظّفت
+  - نضّفت
   - تعلّمت
 - kind: say_he_to_ar
   promptHe: תיקנתי את הדלת
@@ -86,8 +86,8 @@ exercises:
 - kind: say_he_to_ar
   promptHe: ניקיתי וסידרתי
   target:
-    ar: نظّفت ورتّبت.
-    heTranslit: נַט'ַּפְת וּרַתַּבְּת.
+    ar: نضّفت ورتّبت.
+    heTranslit: נַצַּ'פְת וּרַתַּבְּת.
 - kind: type_ar
   promptHe: סידרתי
   answers:
@@ -102,7 +102,7 @@ exercises:
     ar: أبوي صلّح الكمبيوتر.
     heTranslit: אַבּוּי צַלַּח אִלְכּוֹמְפְּיוּטֶר.
   distractors:
-  - نظّفت
+  - نضّفت
   - بسكليت
 - kind: say_he_to_ar
   promptHe: הכול השתנה

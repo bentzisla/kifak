@@ -3,7 +3,7 @@ type: grammar
 titleHe: לפני, אחרי, עד
 newItems: []
 reviewItems:
-- c.abl_ma
+- c.qabl_ma
 - c.ba3d_ma
 - c.la7add_ma
 - c.tool_ma

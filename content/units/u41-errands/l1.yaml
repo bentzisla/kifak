@@ -6,10 +6,10 @@ newItems:
 - c.ween_eddor
 - c.meen_akhir_wahad
 - w.baladiyye
-- w.wara2a
 - w.tawqee3
 - c.waqqe3_hon
 reviewItems:
+- w.wara2a
 - w.mwazzaf
 - w.maw3ed
 - c.biddi_a3mal_maw3ed
@@ -49,8 +49,6 @@ exercises:
   answer: 0
 - kind: intro_card
   item: w.baladiyye
-- kind: intro_card
-  item: w.wara2a
 - kind: match_pairs
   pairs:
   - ar:

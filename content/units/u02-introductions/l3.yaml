@@ -73,13 +73,16 @@ exercises:
 - kind: intro_card
   item: w.talib
 - kind: listen_select
-  prompt: w.kaman
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.kaman
+  prompt:
+    ar: وأنا كمان من يافا
+    heTranslit: וּאַנַא כַּמַאן מִן יַאפַא
   options:
-  - גם
-  - לא
-  - כן
-  - שלום
-  answer: 0
+  - מאיפה אתה?
+  - אני מירושלים
+  - גם אני מיפו
+  - אני מחיפה
+  answer: 2
 - kind: tile_build
   explainHe: "גבר: {ar:طالب}, אישה: {ar:طالبة} — הנקבה מקבלת {ar:ـة}. אין {b:להיות}, לכן {ar:أنا طالب} בלי פועל."
   promptHe: אני {סטודנט|סטודנטית}

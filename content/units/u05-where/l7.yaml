@@ -45,13 +45,16 @@ exercises:
   - 'תחנה'
   answer: 0
 - kind: listen_select
-  prompt: w.markaz
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.markaz
+  prompt:
+    ar: البنك في مركز المدينة.
+    heTranslit: אִלְבַּנְכּ פִי מַרְכַּז אִלְמַדִינֶה.
   options:
-  - 'שוק'
-  - 'מרכז'
-  - 'קרוב'
-  - 'בית מרקחת'
-  answer: 1
+  - השוק בדרום העיר.
+  - הספרייה מעל הבנק
+  - הבנק במרכז העיר.
+  - והבנק? איפה הבנק?
+  answer: 2
 - kind: tile_build
   promptHe: 'התחנה במרכז העיר.'
   answer:

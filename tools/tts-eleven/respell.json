@@ -334,8 +334,8 @@
  {
   "ar": "الطاولة",
   "heTranslit": "אִטַּאוְלֶה",
-  "send": "الطّاوْلِه",
-  "note": "the table; with --imala (الطاولِهْ) it was marked bad (u26, 2026-10-23)."
+  "send": "إطّاوْلِهْ",
+  "note": "the table; with --imala (الطاولِهْ) it was marked bad (u26, 2026-10-23). u14 catch-up (Ben, 2026-11-15/19): الطّاوْلِه was heard al-taawle; he wants the article assimilated (it-taawle) and picked v3 إطّاوْلِهْ in الطّاولة نضيفة. (18b02df631107dc9 t4) and المفتاح تحت الطاولة. (1ca45db5faed89c6 t14). One v4 الطّاوْلِه take (70b725368f95700c t2) passed."
  },
  {
   "ar": "كيفكِ",
@@ -347,7 +347,7 @@
   "ar": "إنتَ",
   "heTranslit": "אִנְתֶה",
   "send": "إنْتِهْ",
-  "note": "you (m), said inte (Ben 2026-10-23). Plain إنتَ is read inta, إنتِ inti; the final ِهْ is the -e of the imala rule. Ben accepted it in 27 of 28 u01-u25 lines; in Salma's من وين إنتَ؟ it was heard as inti and إنتِه (no sukun) was picked."
+  "note": "you (m), said inte (Ben 2026-10-23). Plain إنتَ is read inta, إنتِ inti; the final ِهْ is the -e of the imala rule. Ben accepted it in 27 of 28 u01-u25 lines; in Salma's من وين إنتَ؟ it was heard as inti and إنتِه (no sukun) was picked. A gap after it in questions (u14, u15 catch-up, 2026-11-19/21): Ben picked v3 إنْتَه جاهِز؟ (9d9047cbbe2d1290 t23) and v3 إنْتَهْ فاضي هلّأ؟ (7470f85b22569b7f t6); the fatha keeps it from inti."
  },
  {
   "ar": "عقبال",
@@ -883,7 +883,7 @@
   "ar": "قريب",
   "heTranslit": "אַרִיבּ",
   "send": "أَرِيب",
-  "note": "near; marked (u05, Ben 2026-11-05). Ben approved the retake."
+  "note": "near; marked (u05, Ben 2026-11-05). Ben approved the retake. In المطار قريب. (u13 catch-up, 2026-11-10) أَرِيب was still marked; Ben picked v3 ئَرِيب (d17cab12ba70ef6f t5) over v4 أَرِيبْ and أريبْ. In the question في مكان قريب؟ (u15 catch-up, 2026-11-21) Ben picked v3 فِي مَكان أَرِيب؟ (c843c05a14d5f043 t8); on v3 Gemini heard مكان with an MSA ending (makaanan) in most takes, and إرِيبْ as ireeb."
  },
  {
   "ar": "هناك",
@@ -1368,5 +1368,209 @@
   "heTranslit": "נַעִימַא",
   "send": "نعيمى",
   "note": "said after a haircut or bath; plain heard na'iiman (tanwin, FIXES: alif as ى); نعيمى picked over نَعِيمَا (CX-03e 08c5b84aaa32a78e, Ben 2026-11-21, PR 282)"
+ },
+ {
+  "ar": "قطار",
+  "heTranslit": "אִטַאר",
+  "send": "أِطار",
+  "note": "train. The --qaf form أطار is read atar (Ben, u13 catch-up, 2026-11-10); he picked v4 أِطار (9cc238ee423a7fc3 t1); ءِطار and إطار lost."
+ },
+ {
+  "ar": "القطار",
+  "heTranslit": "אִלְאִטַאר",
+  "send": "إلْإِطار",
+  "note": "the train. The --qaf form الأطار is read il-atar (Ben, u13 catch-up, 2026-11-10); he picked إلْإِطار on v4 (eef843a3ea28a1c8 t1) and v3 (b32fb54bd896d76a t4); إلْأِطار and الإِطار lost."
+ },
+ {
+  "ar": "الطيّارة",
+  "heTranslit": "אִטַּיַּארַה",
+  "send": "إطّيّارة",
+  "note": "the plane: the article must assimilate (it-tayyara). Ben marked the plain spelling (u13 catch-up, 2026-11-10) and picked v4 إطّيّارة in both lines (98fd94c4456692dd t1, 5d76bc81ed4bb2e9 t1); إطَّيَّارَة and اِطّيّارَه lost."
+ },
+ {
+  "ar": "بسوق",
+  "heTranslit": "בְּסוּא",
+  "send": "بْسُوءْ",
+  "note": "I drive. The --qaf form بسوأ is read baswa' (Ben and Gemini, u13 catch-up, 2026-11-10); he picked بْسُوءْ in all four lines, on v4 (ddefbf8a0fde27da t1, e2de1849d888d375 t1) and v3 (34cae497c38ffd1d t4, 96acecaf1246891c t4); بِسوء and بْسوءْ lost."
+ },
+ {
+  "ar": "بركب",
+  "heTranslit": "בַּרְכַּבּ",
+  "send": "بَرْكَبْ",
+  "note": "I ride. Ben marked the plain take (u13 catch-up, 2026-11-10) and picked v4 بَرْكَبْ (58b59c33ef06da99 t1); برْكب and بَرْكَب lost."
+ },
+ {
+  "ar": "أزمة",
+  "heTranslit": "אַזְמֶה",
+  "send": "أزْمِهْ",
+  "note": "traffic jam. The --imala form أزمِهْ is read azmihi (Ben and Gemini, u13 catch-up, 2026-11-10); he picked v4 أزْمِهْ (5024741a2109bebe t3); أزْمِه and أَزْمِه lost."
+ },
+ {
+  "ar": "البسّة",
+  "heTranslit": "אִלְבִּסֶּה",
+  "send": "إلْبِسِّهْ",
+  "note": "the cat. Read il-basse everywhere (Ben, u14 catch-up, 2026-11-15/19); he picked v4 إلْبِسِّهْ in all six lines (9d2522bd0cc50616, 5b182cfded7fcd96, cb203f3cb2c99128, 2c0dccc63c90051e, 57add9c919379e71 t1); اِلْبِسِّه and إلْبِسّه lost."
+ },
+ {
+  "ar": "بسّة",
+  "heTranslit": "בִּסֶּה",
+  "send": "بِسِّهْ",
+  "note": "cat. Read basse (Ben, u14 catch-up, 2026-11-15/19); he picked v4 بِسِّهْ (7577b5178b74bdea t1)."
+ },
+ {
+  "ar": "الكلب",
+  "heTranslit": "אִלְכַּלְבּ",
+  "send": "إلْكَلْبْ",
+  "note": "the dog. Read il-kalbu (a case ending; Ben, u14 catch-up, 2026-11-15/19, and Gemini); he picked v4 إلْكَلْبْ in all three lines (ca80fa1df272500e, 8b7920e2f83e2660, beba8e7490ce80f4 t1)."
+ },
+ {
+  "ar": "المفتاح",
+  "heTranslit": "אִלְמִפְתַאח",
+  "send": "إلْمِفْتاحْ",
+  "note": "the key. Read il-muftaah (Ben, u14 catch-up, 2026-11-15/19, and Gemini); إلْمِفْتاحْ won 3 lines on v4 (28daeba07105b8bb, f86c8e9578a59860, 85b2aec18b4ff72e), اِلْمِفْتاح 3 on v4 and 1 on v3 (70b725368f95700c, 3a6fa5130e291df5, 74d35a610fddbb21; 1ca45db5faed89c6), المِفْتاحْ 1 (7e640f2f381a4add). Either of the first two."
+ },
+ {
+  "ar": "ثلّاجة",
+  "heTranslit": "תַלַּאגֶ'ה",
+  "send": "تَلّاجِهْ",
+  "note": "fridge. Sent with ث (read th) and no --imala (Ben, u14 catch-up, 2026-11-15/19); he picked v4 تَلّاجِهْ (e0cddecb0cd80120 t1)."
+ },
+ {
+  "ar": "الثلّاجة",
+  "heTranslit": "אִתַּלַּאגֶ'ה",
+  "send": "إتّلّاجِهْ",
+  "note": "the fridge (the article assimilated; ث = t). He picked v4 إتّلّاجِهْ (c12d3d4a2a4a2997 t1; Ben, u14 catch-up, 2026-11-15/19)."
+ },
+ {
+  "ar": "خلّصت",
+  "heTranslit": "ח'ַלַּצְת",
+  "send": "خَلَّصْتْ",
+  "note": "I finished. Gemini heard khallasat; Ben marked both lines and picked v4 خَلَّصْتْ (6e9c96511b9de56c, 91f8add1ed4c8f26 t1; Ben, u14 catch-up, 2026-11-15/19)."
+ },
+ {
+  "ar": "لقيت",
+  "heTranslit": "לַאֵית",
+  "send": "لَأَيْتْ",
+  "note": "I found. Gemini heard la'ayti; Ben picked لَأَيْتْ on v4 (f86c8e9578a59860 t1) and v3 (2a6312bb856cb234 t4), and v3 لَئِيتْ once (b94f0b623972a442 t5; Ben, u14 catch-up, 2026-11-15/19)."
+ },
+ {
+  "ar": "الجنينة",
+  "heTranslit": "אִלְג'ְנֵינֶה",
+  "send": "إلْجْنِينِهْ",
+  "note": "the garden. Gemini heard il-janeeneh; Ben picked v4 إلْجْنِينِهْ in three lines (ca80fa1df272500e, 5b182cfded7fcd96, 8b7920e2f83e2660; Ben, u14 catch-up, 2026-11-15/19)."
+ },
+ {
+  "ar": "جوّا",
+  "heTranslit": "ג'וַּא",
+  "send": "جُوّى",
+  "note": "inside. Gemini heard juwwan (tanwin); Ben picked v4 جُوّى in both lines (3a6fa5130e291df5, 74d35a610fddbb21 t2; Ben, u14 catch-up, 2026-11-15/19). Like غدى, مرحبى (FIXES)."
+ },
+ {
+  "ar": "كتاب",
+  "heTranslit": "כְּתַאבּ",
+  "send": "كْتابْ",
+  "note": "book (ktaab). Ben marked the plain take and picked v3 كْتابْ (6b532f89c031772c t4; Ben, u14 catch-up, 2026-11-15/19)."
+ },
+ {
+  "ar": "فرشاية",
+  "heTranslit": "פֻרְשַאיֶה",
+  "send": "فُرْشايِه",
+  "note": "brush. Ben marked the --imala take فرشايِهْ and picked v4 فُرْشايِه (bef33651fdb32eb7 t1; Ben, u14 catch-up, 2026-11-15/19)."
+ },
+ {
+  "ar": "صابون",
+  "heTranslit": "צַאבּוּן",
+  "send": "صابونْ",
+  "note": "soap. Ben marked ما في صابون. and picked v4 صابونْ (db0ed6280d33cebc t1; Ben, u14 catch-up, 2026-11-15/19)."
+ },
+ {
+  "ar": "الغرفة",
+  "heTranslit": "אִלְע'ֻרְפֶה",
+  "send": "إلْغُرْفِهْ",
+  "note": "the room. Ben marked رتّبي الغرفة! and picked v3 رَتّْبي إلْغُرْفِهْ! (594ee30750d0f266 t4; Ben, u14 catch-up, 2026-11-15/19)."
+ },
+ {
+  "ar": "فاضية",
+  "heTranslit": "פַאצְ'יֶה",
+  "send": "فَاضْيِه",
+  "note": "free (f), faaḍye with the long first syllable stressed. The --imala form فاضيِهْ was heard with the weight on ض (Ben, u15 catch-up, 2026-11-21). He picked v4 فَاضْيِه in أنا مش فاضية هلّق. (390471c04d9ef3fd t3) and v3 فاضْيِهْ in the question إنتِ فاضية هلّق؟ (912481500acbd087 t5); فااضْيِه and فاضْيِة lost, and Gemini heard faddiyye in a v3 فاضْيِة take."
+ },
+ {
+  "ar": "مشتاق",
+  "heTranslit": "מִשְתַּאא",
+  "send": "مِشْتاءْ",
+  "note": "missing (m). Gemini heard tanwin (mishtaa'un); Ben, u16 catch-up, 2026-11-23: he picked v4 مِشْتاءْ (7bdb6e0a0ffc0675 t1)."
+ },
+ {
+  "ar": "مشتاقة",
+  "heTranslit": "מִשְתַּאאַה",
+  "send": "مِشْتاأَه",
+  "note": "missing (f). Gemini heard mishtaa'atan; Ben, u16 catch-up, 2026-11-23: he picked v4 مِشْتاأَه in both lines (471dfc5a3b78b3cf t2, 55d218f34ca24859 t2)."
+ },
+ {
+  "ar": "معصّبة",
+  "heTranslit": "מְעַצְּבֶּה",
+  "send": "مْعَصّْبِه",
+  "note": "angry (f). Ben, u16 catch-up, 2026-11-23: he marked the --imala take and picked v3 مْعَصّْبِه (923ba2e902b5fa4b t4)."
+ },
+ {
+  "ar": "معصّب",
+  "heTranslit": "מְעַצַּבּ",
+  "send": "مْعَصَّبْ",
+  "note": "angry (m). Ben, u16 catch-up, 2026-11-23: he marked ليش هوّه معصّب؟ and picked v4 مْعَصَّبْ (05d45d55e7a59d20 t1)."
+ },
+ {
+  "ar": "ببكي",
+  "heTranslit": "בַּבְּכִּי",
+  "send": "بَبْكي",
+  "note": "I cry (babki). Ben, u16 catch-up, 2026-11-23: he picked v4 بَبْكي (7b9b238afde7b253 t1)."
+ },
+ {
+  "ar": "سلامتكِ",
+  "heTranslit": "סַלַאמִתִכּ",
+  "send": "سَلامِتِك",
+  "note": "get well (to f), salaamitik. Gemini heard salamtak; Ben, u16 catch-up, 2026-11-23: he picked v4 سَلامِتِك (2a7fb5bb3c43a7bc t1) and سَلَامِتِك (026c13524229bfa7 t3)."
+ },
+ {
+  "ar": "سلامتك",
+  "heTranslit": "סַלַאמִתַכּ",
+  "send": "سَلَامِتَك",
+  "note": "get well (to m), salaamitak. Gemini heard salaamatuk; Ben, u16 catch-up, 2026-11-23: he picked v4 سَلَامِتَك (c8fd3ddb2976d1ef t3)."
+ },
+ {
+  "ar": "رشح",
+  "heTranslit": "רַשַח",
+  "send": "رَشَحْ",
+  "note": "a cold (rashaḥ). Ben, u16 catch-up, 2026-11-23: he picked v4 رَشَحْ in three lines (8bed5d700723dc64, c38ce5173ce0e71c, c90c5ef49286b7e1 t1)."
+ },
+ {
+  "ar": "كلّه",
+  "heTranslit": "כֻּלּוֹ",
+  "send": "كُلّو",
+  "note": "all of it (kullo). Ben, u16 catch-up, 2026-11-23: he picked كُلّو in جسمي كلّه بوجعني on v4 (2d301b747eba1b53 t2) and v3 (ab11af08ad02067b t4)."
+ },
+ {
+  "ar": "بوجعني",
+  "heTranslit": "בּוֹגַ'עְנִי",
+  "send": "بُوجَعْني",
+  "note": "hurts me (bojaʿni). Ben, u16 catch-up, 2026-11-23: he picked v4 بُوجَعْني (2d301b747eba1b53 t2) and v3 بوجَعْني (ab11af08ad02067b t4)."
+ },
+ {
+  "ar": "وقحّة",
+  "heTranslit": "וּאַחַּה",
+  "send": "وأَحَّه",
+  "note": "and a cough (aḥḥa). Ben, u16 catch-up, 2026-11-23: he picked v4 وأَحَّه (c38ce5173ce0e71c t1)."
+ },
+ {
+  "ar": "ومناخيري",
+  "heTranslit": "וּמַנַאח'ִירִי",
+  "send": "ومَناخيري",
+  "note": "and my nose. Ben, u16 catch-up, 2026-11-23: he picked v4 ومَناخيري (c90c5ef49286b7e1 t1)."
+ },
+ {
+  "ar": "بتوجعني",
+  "heTranslit": "בְּתוּגַ'עְנִי",
+  "send": "بْتوجَعْني",
+  "note": "hurts me (f subject). Ben, u16 catch-up, 2026-11-23: he picked v4 بْتوجَعْني (c90c5ef49286b7e1 t1)."
  }
 ]

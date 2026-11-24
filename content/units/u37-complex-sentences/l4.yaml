@@ -2,13 +2,13 @@ id: u37.l4
 type: intro
 titleHe: ברכבת
 newItems:
-- w.atar
 - c.a3adt
 - c.it3arrafna
 - w.raqam
 - c.baji
 - c.akhadt
 reviewItems:
+- w.itaar
 - f.t3arraft_3ala_X
 - w.jamb
 - w.telefon
@@ -17,8 +17,6 @@ reviewItems:
 - w.jaam3a
 - c.badrus
 exercises:
-- kind: intro_card
-  item: w.atar
 - kind: tip_card
   titleHe: מה קרה ברכבת
   bodyHe: |-

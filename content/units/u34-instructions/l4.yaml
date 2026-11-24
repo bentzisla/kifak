@@ -7,9 +7,9 @@ newItems:
 - w.zahra
 - w.tanjara
 - w.naar
-- c.ighsil
 - c.qatte3
 reviewItems:
+- c.ighsil
 - w.ruzz
 - w.jaaj
 - w.basal
@@ -60,8 +60,6 @@ exercises:
   - שטפי את הסיר.
   - שימי את האורז בסיר.
   answer: 0
-- kind: intro_card
-  item: c.ighsil
 - kind: intro_card
   item: c.qatte3
 - kind: match_pairs

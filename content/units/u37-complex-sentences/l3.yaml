@@ -3,13 +3,13 @@ type: frame
 titleHe: לפני שאני הולך
 newItems:
 - g.time_ma
-- c.abl_ma
 - c.la7add_ma
 - c.tool_ma
 - c.abl_ma_arooh
 - c.akhallis
 - c.ba3d_ma_khallast
 reviewItems:
+- c.qabl_ma
 - w.abl
 - w.ba3d
 - w.la7add
@@ -37,8 +37,6 @@ exercises:
     heTranslit: בַּעְד מַא חַ'לַּצְת, רֻחְת עַלַא אִלְבֵּית.
     meaningHe: אחרי שגמרתי, הלכתי הביתה.
     speaker: samira
-- kind: intro_card
-  item: c.abl_ma
 - kind: listen_select
   prompt:
     ar: بعد ما خلّصت الشغل، رحت على البحر.

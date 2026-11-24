@@ -1,0 +1,176 @@
+# Catch-up lesson (ADR 0023): words of level-vocab.yaml (catchUp: u14). Uses only u01-u14.
+# TODO(native): اغسل الطاولة بالمي والصابون טבעי, או امسح الطاولة לשולחן (امسح לא נלמד)?
+# TODO(native): خلّصت! المطبخ نضيف. טבעי אחרי ניקיון?
+id: u14.l10
+type: frame
+titleHe: "נקי ומלוכלך"
+newItems:
+- w.ndeef
+- w.wisekh
+- w.saboon
+- c.ighsil
+- c.bnaddif
+- c.khallast
+reviewItems:
+- w.matbakh
+- w.salon
+- w.ghurfe
+- w.bayt
+- w.tawle
+- w.kbeer
+- w.mayy
+- w.sayyaara
+- c.kull_yom
+- w.hallaq
+- w.shughol
+- c.ahlen
+- w.kteer
+- w.jamb
+- w.shubbak
+- w.shukran
+- w.helw
+- c.ma_fi
+- w.fi
+exercises:
+- kind: intro_card
+  item: w.ndeef
+- kind: intro_card
+  item: w.wisekh
+- kind: tip_card
+  titleHe: נקי ונקייה
+  bodyHe: |-
+    כמו בעברית, התואר הולך אחרי השם: {ar:المطبخ نضيف} (המטבח נקי), {ar:الطاولة نضيفة} (השולחן נקי).
+    {ar:الطاولة} נקבה, ולכן {ar:نضيفة} ו-{ar:وسخة}.
+  examples:
+  - ar: المطبخ وسخ
+    heTranslit: אִלְמַטְבַּח' וִסִח'
+  - ar: الطاولة نضيفة
+    heTranslit: אִטַּאוְלֶה נְצ'ִיפֶה
+- kind: listen_select
+  prompt:
+    ar: المطبخ وسخ.
+    heTranslit: אִלְמַטְבַּח' וִסִח'.
+  options:
+  - המטבח מלוכלך
+  - המטבח נקי
+  - הסלון מלוכלך
+  - החדר נקי
+  answer: 0
+- kind: intro_card
+  item: w.saboon
+- kind: intro_card
+  item: c.ighsil
+- kind: tile_build
+  promptHe: "{שטוף|שטפי} את השולחן במים ובסבון."
+  answer:
+    ar: اغسل الطاولة بالمي والصابون.
+    heTranslit: אִע'ְסִל אִטַּאוְלֶה בִּלְמַיּ וּאִצַּאבּוּן.
+    byGender:
+      m:
+        ar: اغسل الطاولة بالمي والصابون.
+        heTranslit: אִע'ְסִל אִטַּאוְלֶה בִּלְמַיּ וּאִצַּאבּוּן.
+      f:
+        ar: اغسلي الطاولة بالمي والصابون.
+        heTranslit: אִע'ְסְלִי אִטַּאוְלֶה בִּלְמַיּ וּאִצַּאבּוּן.
+  distractors:
+  - نضيف
+  - ثلّاجة
+  - تحت
+- kind: fill_gap
+  meaningHe: השולחן נקי
+  sentence:
+    ar: الطاولة نضيفة.
+    heTranslit: אִטַּאוְלֶה נְצ'ִיפֶה.
+  gapIndex: 1
+  options:
+  - نضيفة
+  - وسخة
+  - كبيرة
+  answer: 0
+  explainHe: "{ar:نضيفة} = נקייה. {ar:وسخة} = מלוכלכת."
+- kind: intro_card
+  item: c.bnaddif
+- kind: intro_card
+  item: c.khallast
+- kind: tip_card
+  titleHe: מנקה, סיימתי
+  bodyHe: |-
+    {ar:بنضّف} (בְּנַצֵּ'ף) = אני מנקה, כמו {ar:بروح}: {ar:بنضّف البيت كلّ يوم}.
+    {ar:خلّصت} (ח'ַלַּצְת) = סיימתי. זה עבר, כמו {ar:ما فهمت}: {ar:خلّصت الشغل}.
+  examples:
+  - ar: بنضّف البيت كلّ يوم
+    heTranslit: בְּנַצֵּ'ף אִלְבֵּית כֻּלּ יוֹם
+  - ar: خلّصت الشغل
+    heTranslit: ח'ַלַּצְת אִשֻּׁע'וֹל
+- kind: tile_build
+  promptHe: אני מנקה את המטבח כל יום.
+  answer:
+    ar: بنضّف المطبخ كلّ يوم.
+    heTranslit: בְּנַצֵּ'ף אִלְמַטְבַּח' כֻּלּ יוֹם.
+  distractors:
+  - اغسل
+  - وسخ
+  - صابون
+- kind: say_he_to_ar
+  promptHe: המטבח מלוכלך
+  target:
+    ar: المطبخ وسخ.
+    heTranslit: אִלְמַטְבַּח' וִסִח'.
+- kind: dialogue
+  lines:
+  - speaker: umm_samir
+    text:
+      ar: أهلين! المطبخ وسخ كتير.
+      heTranslit: אַהְלֵין! אִלְמַטְבַּח' וִסִח' כְּתִיר.
+  - speaker: user
+    text:
+      ar: بنضّف المطبخ هلّق.
+      heTranslit: בְּנַצֵּ'ף אִלְמַטְבַּח' הַלַּא.
+    userTask: say
+    hintHe: 'אני מנקה את המטבח עכשיו.'
+    alsoAccept:
+    - ar: هلّق بنضّف المطبخ.
+      heTranslit: הַלַּא בְּנַצֵּ'ף אִלְמַטְבַּח'.
+  - speaker: umm_samir
+    text:
+      ar: يسلمو! في صابون جنب الشباك.
+      heTranslit: יִסְלַמוּ! פִי צַאבּוּן גַ'נְבּ אִשֻּׁבַּאכּ.
+  - speaker: user
+    text:
+      ar: خلّصت! المطبخ نضيف.
+      heTranslit: ח'ַלַּצְת! אִלְמַטְבַּח' נְצ'ִיף.
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} שסיימת ושהמטבח נקי"
+    distractors:
+    - وسخ
+    - ثلّاجة
+    - تحت
+  - speaker: umm_samir
+    text:
+      ar: حلو! شكرا كتير.
+      heTranslit: חִלוּ! שֻכְּרַן כְּתִיר.
+- kind: say_he_to_ar
+  promptHe: סיימתי את העבודה
+  target:
+    ar: خلّصت الشغل.
+    heTranslit: ח'ַלַּצְת אִשֻּׁע'וֹל.
+- kind: say_he_to_ar
+  promptHe: "{שטוף|שטפי} את המכונית"
+  target:
+    ar: اغسل السيّارة.
+    heTranslit: אִע'ְסִל אִסַּיַּארַה.
+    byGender:
+      m:
+        ar: اغسل السيّارة.
+        heTranslit: אִע'ְסִל אִסַּיַּארַה.
+      f:
+        ar: اغسلي السيّارة.
+        heTranslit: אִע'ְסְלִי אִסַּיַּארַה.
+- kind: listen_type
+  audio:
+    ar: ما في صابون.
+    heTranslit: מַא פִי צַאבּוּן.
+  answers:
+  - ما في صابون.
+  explainHe: "{ar:ما في صابون} = אין סבון."
+  meaningHe: אין סבון.
