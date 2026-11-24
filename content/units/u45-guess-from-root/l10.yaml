@@ -1,0 +1,156 @@
+id: u45.l10
+type: real_life
+titleHe: בבריכה
+newItems: []
+reviewItems:
+- w.masbah
+- w.madkhal
+- w.makhraj
+- w.maw2af
+- w.mashroob
+- w.maktoob
+- c.istanneit
+exercises:
+- kind: tip_card
+  titleHe: בבריכה
+  bodyHe: |-
+    מבקשים כרטיס, שואלים איפה הכניסה, וקוראים שלטים:
+    - {ar:وين المدخل؟} = איפה הכניסה?
+    - {ar:شو مكتوب هون؟} = מה כתוב פה?
+    - {ar:ممنوع} = אסור
+  examples:
+  - ar: أهلا! المسبح مفتوح لحدّ الساعة ستّة.
+    heTranslit: אַהְלַן! אִלְמַסְבַּח מַפְתוּח לַחַדּ אִסַּאעַה סִתֶּה.
+    meaningHe: שלום! הבריכה פתוחה עד שש.
+    speaker: rana
+- kind: dialogue
+  lines:
+  - speaker: rana
+    text:
+      ar: أهلا! المسبح مفتوح لحدّ الساعة ستّة.
+      heTranslit: אַהְלַן! אִלְמַסְבַּח מַפְתוּח לַחַדּ אִסַּאעַה סִתֶּה.
+  - speaker: user
+    text:
+      ar: منيح. وين المدخل؟
+      heTranslit: מְנִיח. וֵין אִלְמַדְח'ַל?
+    userTask: say
+    hintHe: טוב. איפה הכניסה?
+  - speaker: rana
+    text:
+      ar: هون، يمين. وشو مكتوب على الباب؟
+      heTranslit: הוֹן, יַמִין. וּשוּ מַכְּתוּבּ עַלַא אִלְבַּאבּ?
+  - speaker: user
+    text:
+      ar: ممنوع الأكل جوّا.
+      heTranslit: מַמְנוּע אִלְאַכֶל ג'וַּא.
+    userTask: select
+    options:
+    - ar: ممنوع الأكل جوّا.
+      heTranslit: מַמְנוּע אִלְאַכֶל ג'וַּא.
+    - ar: أنا نصراوي.
+      heTranslit: אַנַא נַצְרַאוִי.
+    - ar: خالي نجّار.
+      heTranslit: ח'ַאלִי נַגַּ'אר.
+    answer: 0
+    hintHe: '{קרא|קראי} את השלט: אסור לאכול בפנים.'
+  - speaker: rana
+    text:
+      ar: صح! بس مسموح تشرب. / صح! بس مسموح تشربي.
+      heTranslit: צַח! בַּס מַסְמוּח תִשְׁרַבּ. / צַח! בַּס מַסְמוּח תִשְׁרְבִּי.
+      byGender:
+        m:
+          ar: صح! بس مسموح تشرب.
+          heTranslit: צַח! בַּס מַסְמוּח תִשְׁרַבּ.
+        f:
+          ar: صح! بس مسموح تشربي.
+          heTranslit: צַח! בַּס מַסְמוּח תִשְׁרְבִּי.
+  - speaker: user
+    text:
+      ar: طيّب، بدّي مشروب بارد.
+      heTranslit: טַיֶּבּ, בִּדִּי מַשְרוּבּ בַּארֵד.
+    userTask: tile_build
+    distractors:
+    - مكسور
+    - مخرج
+    hintHe: טוב, אני רוצה משקה קר.
+  - speaker: rana
+    text:
+      ar: تفضّل. / تفضّلي.
+      heTranslit: תְפַצַּ'ל. / תְפַצַּ'לִי.
+      byGender:
+        m:
+          ar: تفضّل.
+          heTranslit: תְפַצַּ'ל.
+        f:
+          ar: تفضّلي.
+          heTranslit: תְפַצַּ'לִי.
+  - speaker: user
+    text:
+      ar: يسلمو!
+      heTranslit: יִסְלַמוּ!
+    userTask: speak
+    hintHe: '{אמור|אמרי}: תודה!'
+- kind: listen_select
+  prompt:
+    ar: المسبح مفتوح لحدّ الساعة ستّة.
+    heTranslit: אִלְמַסְבַּח מַפְתוּח לַחַדּ אִסַּאעַה סִתֶּה.
+    speaker: rana
+  options:
+  - הבריכה פתוחה עד שש.
+  - הבריכה סגורה היום.
+  - הבריכה נפתחת בשש.
+  - החניון פתוח עד שש.
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: ممنوع الأكل بالمسبح، بس المشروب مسموح.
+    heTranslit: מַמְנוּע אִלְאַכֶל בִּלְמַסְבַּח, בַּס אִלְמַשְרוּבּ מַסְמוּח.
+  options:
+  - אסור לאכול בבריכה, אבל מותר לשתות משקאות.
+  - מותר לאכול בבריכה.
+  - אסור להביא משקאות.
+  - הבריכה סגורה.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: אני רוצה משקה קר
+  target:
+    ar: بدّي مشروب بارد.
+    heTranslit: בִּדִּי מַשְרוּבּ בַּארֵד.
+- kind: tile_build
+  promptHe: היציאה מכאן
+  answer:
+    ar: المخرج من هون.
+    heTranslit: אִלְמַח'ְרַג' מִן הוֹן.
+  distractors:
+  - مدخل
+  - مسبح
+- kind: type_ar
+  promptHe: כניסה
+  answers:
+  - مدخل
+  answersTranslit:
+  - מדח'ל
+  - מדחל
+- kind: say_he_to_ar
+  promptHe: איפה הבריכה?
+  target:
+    ar: وين المسبح؟
+    heTranslit: וֵין אִלְמַסְבַּח?
+- kind: speak_respond
+  questionAudio:
+    ar: بدّك تشرب إشي؟ / بدِّك تشربي إشي؟
+    heTranslit: בִּדַּכּ תִשְׁרַבּ אִשִי? / בִּדִּכּ תִשְׁרְבִּי אִשִי?
+    speaker: rana
+    byGender:
+      m:
+        ar: بدّك تشرب إشي؟
+        heTranslit: בִּדַּכּ תִשְׁרַבּ אִשִי?
+      f:
+        ar: بدِّك تشربي إشي؟
+        heTranslit: בִּדִּכּ תִשְׁרְבִּי אִשִי?
+  expected:
+  - ar: آه، بدّي مشروب بارد.
+    heTranslit: אַהּ, בִּדִּי מַשְרוּבּ בַּארֵד.
+  - ar: لأ، يسلمو.
+    heTranslit: לַאא, יִסְלַמוּ.
+  promptHe: 'רנא שואלת אם {תרצה|תרצי} משהו לשתות. {ענה|עני}: כן, משקה קר.'

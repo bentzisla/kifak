@@ -1,0 +1,143 @@
+id: u45.l11
+type: grammar
+titleHe: לנחש לבד
+newItems: []
+reviewItems:
+- g.maf3al
+- g.faa3il
+- g.maf3ool
+- g.nisba
+- w.jidr
+- c.shu_ya3ni_hal_kilme
+exercises:
+- kind: tip_card
+  titleHe: ארבע תבניות
+  bodyHe: |-
+    מילה חדשה? {חפש|חפשי} את השורש, ואז את התבנית:
+    - {ar:مـ} = מקום ({ar:مسبح})
+    - {ar:فاعل} = מי שעושה ({ar:لاعب})
+    - {ar:مفعول} = מה שנעשה לו ({ar:مكسور})
+    - {ar:ـي} = מאיפה ({ar:لبناني})
+  examples:
+  - ar: لعب ← لاعب، ملعب.
+    heTranslit: לִעִבּ ← לַאעֵבּ, מַלְעַבּ.
+    meaningHe: שיחק ← שחקן, מגרש.
+    speaker: rana
+  - ar: الكاتب لبناني.
+    heTranslit: אִלְכַּאתֵבּ לִבְּנַאנִי.
+    meaningHe: הסופר לבנוני.
+    speaker: rana
+- kind: listen_select
+  prompt:
+    ar: لعب ← لاعب، ملعب.
+    heTranslit: לִעִבּ ← לַאעֵבּ, מַלְעַבּ.
+    speaker: rana
+  options:
+  - שיחק ← שחקן, מגרש.
+  - כתב ← סופר, משרד.
+  - בישל ← טבח, מטבח.
+  - שתה ← משקה.
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: اللاعب بالملعب.
+    heTranslit: אִלְלַאעֵבּ בִּלְמַלְעַבּ.
+    speaker: karim
+  gapIndex: 1
+  options:
+  - بالملعب
+  - بالمكتوب
+  - باللبناني
+  answer: 0
+  meaningHe: השחקן במגרש.
+  explainHe: מקום ({ar:مـ}) של {ar:لعب} = {ar:ملعب}.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ملعب
+      heTranslit: מַלְעַבּ
+    he: מקום
+  - ar:
+      ar: لاعب
+      heTranslit: לַאעֵבּ
+    he: מי שעושה
+  - ar:
+      ar: مكسور
+      heTranslit: מַכְּסוּר
+    he: מה שנעשה לו
+  - ar:
+      ar: لبناني
+      heTranslit: לִבְּנַאנִי
+    he: מאיפה
+- kind: translate_select
+  promptHe: החלון שבור
+  options:
+  - ar: الشبّاك مكسور.
+    heTranslit: אִשֻּׁבַּאכּ מַכְּסוּר.
+  - ar: الشبّاك مكتوب.
+    heTranslit: אִשֻּׁבַּאכּ מַכְּתוּבּ.
+  - ar: كسرت الشبّاك.
+    heTranslit: כַּסַרְת אִשֻּׁבַּאכּ.
+  - ar: الشبّاك مفتوح.
+    heTranslit: אִשֻּׁבַּאכּ מַפְתוּח.
+  answer: 0
+- kind: tile_build
+  promptHe: הסופר לבנוני
+  answer:
+    ar: الكاتب لبناني.
+    heTranslit: אִלְכַּאתֵבּ לִבְּנַאנִי.
+  distractors:
+  - مكتوب
+  - ملعب
+- kind: say_he_to_ar
+  promptHe: השחקן במגרש
+  target:
+    ar: اللاعب بالملعب.
+    heTranslit: אִלְלַאעֵבּ בִּלְמַלְעַבּ.
+- kind: say_he_to_ar
+  promptHe: מה פירוש המילה הזאת?
+  target:
+    ar: شو يعني هاي الكلمة؟
+    heTranslit: שוּ יַעְנִי הַאי אִלְכִּלְמֶה?
+- kind: type_ar
+  promptHe: נצרתי
+  answers:
+  - نصراوي
+  answersTranslit:
+  - נצראוי
+- kind: tile_build
+  promptHe: הבנתי מהשורש
+  answer:
+    ar: فهمت من الجذر.
+    heTranslit: פְהִמְת מִן אִלְגִ'דְר.
+  distractors:
+  - مكسور
+  - لاعب
+- kind: say_he_to_ar
+  promptHe: הבנתי מהשורש
+  target:
+    ar: فهمت من الجذر.
+    heTranslit: פְהִמְת מִן אִלְגִ'דְר.
+- kind: speak
+  target:
+    ar: لعب، لاعب، ملعب.
+    heTranslit: לִעִבּ, לַאעֵבּ, מַלְעַבּ.
+  promptHe: 'אמרו בקול: שיחק, שחקן, מגרש.'
+- kind: speak_respond
+  questionAudio:
+    ar: كيف عرفت شو يعني مسبح؟ / كيف عرفتي شو يعني مسبح؟
+    heTranslit: כִּיף עְרִפְת שוּ יַעְנִי מַסְבַּח? / כִּיף עְרִפְתִי שוּ יַעְנִי מַסְבַּח?
+    speaker: rana
+    byGender:
+      m:
+        ar: كيف عرفت شو يعني مسبح؟
+        heTranslit: כִּיף עְרִפְת שוּ יַעְנִי מַסְבַּח?
+      f:
+        ar: كيف عرفتي شو يعني مسبح؟
+        heTranslit: כִּיף עְרִפְתִי שוּ יַעְנִי מַסְבַּח?
+  expected:
+  - ar: فهمت من الجذر.
+    heTranslit: פְהִמְת מִן אִלְגִ'דְר.
+  - ar: من الجذر، زيّ ملعب.
+    heTranslit: מִן אִלְגִ'דְר, זַיּ מַלְעַבּ.
+  promptHe: 'רנא שואלת איך ידעת מה זה {ar:مسبح}. {ענה|עני}: הבנתי מהשורש.'

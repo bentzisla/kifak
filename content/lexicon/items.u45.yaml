@@ -1,0 +1,295 @@
+items:
+- id: g.maf3al
+  kind: grammar
+  text:
+    ar: مطبخ · مكتب · ملعب
+    heTranslit: מַטְבַּח' · מַכְּתַבּ · מַלְעַבּ
+  he:
+  - '{ar:مـ} + שורש = המקום שבו עושים את הפעולה'
+  importance: 1
+  heExamples:
+  - מטבח
+  - משרד
+  - מגרש
+  audio: []
+  introducedIn: u45.l1
+  tags:
+  - u45
+  reviewStatus: draft
+- id: w.masbah
+  kind: word
+  text:
+    ar: مسبح
+    heTranslit: מַסְבַּח
+  he:
+  - בריכה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u45.l1
+  tags:
+  - u45
+  reviewStatus: draft
+- id: w.maw2af
+  kind: word
+  text:
+    ar: موقف
+    heTranslit: מַוְאַף
+  he:
+  - חניון
+  - תחנה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u45.l1
+  tags:
+  - u45
+  reviewStatus: draft
+- id: w.madkhal
+  kind: word
+  text:
+    ar: مدخل
+    heTranslit: מַדְח'ַל
+  he:
+  - כניסה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u45.l1
+  tags:
+  - u45
+  reviewStatus: draft
+- id: w.makhraj
+  kind: word
+  text:
+    ar: مخرج
+    heTranslit: מַח'ְרַג'
+  he:
+  - יציאה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u45.l1
+  tags:
+  - u45
+  reviewStatus: draft
+- id: g.faa3il
+  kind: grammar
+  text:
+    ar: كاتب · لاعب · طبّاخ
+    heTranslit: כַּאתֵבּ · לַאעֵבּ · טַבַּאח'
+  he:
+  - 'מי שעושה: {ar:فاعل} ({ar:كاتب}) או {ar:فعّال} ({ar:طبّاخ})'
+  importance: 2
+  heExamples:
+  - סופר
+  - שחקן
+  - טבח
+  audio: []
+  introducedIn: u45.l2
+  tags:
+  - u45
+  reviewStatus: draft
+- id: w.kaateb
+  kind: word
+  text:
+    ar: كاتب
+    heTranslit: כַּאתֵבּ
+  he:
+  - סופר
+  - כותב
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u45.l2
+  tags:
+  - u45
+  reviewStatus: draft
+- id: w.laa3eb
+  kind: word
+  text:
+    ar: لاعب
+    heTranslit: לַאעֵבּ
+  he:
+  - שחקן (ספורט)
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u45.l2
+  tags:
+  - u45
+  reviewStatus: draft
+- id: w.najjaar
+  kind: word
+  text:
+    ar: نجّار
+    heTranslit: נַגַּ'אר
+  he:
+  - נגר
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u45.l2
+  tags:
+  - u45
+  reviewStatus: draft
+- id: w.khabbaaz
+  kind: word
+  text:
+    ar: خبّاز
+    heTranslit: ח'ַבַּאז
+  he:
+  - אופה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u45.l2
+  tags:
+  - u45
+  reviewStatus: draft
+- id: g.maf3ool
+  kind: grammar
+  text:
+    ar: مكتوب · مكسور · مشروب
+    heTranslit: מַכְּתוּבּ · מַכְּסוּר · מַשְרוּבּ
+  he:
+  - '{ar:مفعول} = מה שעשו לו, כמו "כתוב", "שבור"'
+  importance: 2
+  heExamples:
+  - כתוב
+  - שבור
+  - משקה
+  audio: []
+  introducedIn: u45.l3
+  tags:
+  - u45
+  reviewStatus: draft
+- id: w.maktoob
+  kind: word
+  text:
+    ar: مكتوب
+    heTranslit: מַכְּתוּבּ
+  he:
+  - כתוב
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u45.l3
+  tags:
+  - u45
+  reviewStatus: draft
+- id: w.maksoor
+  kind: word
+  text:
+    ar: مكسور
+    heTranslit: מַכְּסוּר
+  he:
+  - שבור
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u45.l3
+  tags:
+  - u45
+  reviewStatus: draft
+- id: w.mashroob
+  kind: word
+  text:
+    ar: مشروب
+    heTranslit: מַשְרוּבּ
+  he:
+  - משקה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u45.l3
+  tags:
+  - u45
+  reviewStatus: draft
+- id: g.nisba
+  kind: grammar
+  text:
+    ar: فلسطيني · لبناني · نصراوي
+    heTranslit: פַלַסְטִינִי · לִבְּנַאנִי · נַצְרַאוִי
+  he:
+  - '{ar:ـي} בסוף = מאיפה, כמו "ישראלי"'
+  importance: 2
+  heExamples:
+  - פלסטיני
+  - לבנוני
+  - מנצרת
+  audio: []
+  introducedIn: u45.l4
+  tags:
+  - u45
+  reviewStatus: draft
+- id: w.falasteeni
+  kind: word
+  text:
+    ar: فلسطيني
+    heTranslit: פַלַסְטִינִי
+  he:
+  - פלסטיני
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u45.l4
+  tags:
+  - u45
+  reviewStatus: draft
+- id: w.lubnaani
+  kind: word
+  text:
+    ar: لبناني
+    heTranslit: לִבְּנַאנִי
+  he:
+  - לבנוני
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u45.l4
+  tags:
+  - u45
+  reviewStatus: draft
+- id: w.nasraawi
+  kind: word
+  text:
+    ar: نصراوي
+    heTranslit: נַצְרַאוִי
+  he:
+  - מנצרת (נצרתי)
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u45.l4
+  tags:
+  - u45
+  reviewStatus: draft
+- id: c.shu_ya3ni_hal_kilme
+  kind: chunk
+  text:
+    ar: شو يعني هاي الكلمة؟
+    heTranslit: שוּ יַעְנִי הַאי אִלְכִּלְמֶה?
+  he:
+  - מה פירוש המילה הזאת?
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u45.l5
+  tags:
+  - u45
+  reviewStatus: draft
+- id: w.jidr
+  kind: word
+  text:
+    ar: جذر
+    heTranslit: גִ'דְר
+  he:
+  - שורש (של מילה)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u45.l5
+  tags:
+  - u45
+  reviewStatus: draft

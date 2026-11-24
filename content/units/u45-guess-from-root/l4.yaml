@@ -1,0 +1,120 @@
+id: u45.l4
+type: intro
+titleHe: מאיפה?
+newItems:
+- g.nisba
+- w.falasteeni
+- w.lubnaani
+- w.nasraawi
+reviewItems:
+- w.maktoob
+- w.kaateb
+exercises:
+- kind: tip_card
+  titleHe: '{ar:ـي} = מאיפה'
+  bodyHe: |-
+    כמו "ישראלי" מ"ישראל":
+    - {ar:لبنان} ← {ar:لبناني}
+    - {ar:الناصرة} ← {ar:نصراوي}
+    לאישה מוסיפים {ar:ـة}: {ar:فلسطينيّة}, {ar:نصراويّة}.
+  examples:
+  - ar: أنا نصراوي، من الناصرة.
+    heTranslit: אַנַא נַצְרַאוִי, מִן אִנַּאצְרַה.
+    meaningHe: אני נצרתי, מנצרת.
+    speaker: majd
+  - ar: الكاتب لبناني.
+    heTranslit: אִלְכַּאתֵבּ לִבְּנַאנִי.
+    meaningHe: הסופר לבנוני.
+    speaker: majd
+- kind: intro_card
+  item: g.nisba
+- kind: intro_card
+  item: w.nasraawi
+- kind: listen_select
+  prompt:
+    ar: أنا نصراوي، من الناصرة.
+    heTranslit: אַנַא נַצְרַאוִי, מִן אִנַּאצְרַה.
+    speaker: majd
+  options:
+  - אני נצרתי, מנצרת.
+  - אני גר בחיפה.
+  - אני לבנוני.
+  - אני נוסע לנצרת.
+  answer: 0
+- kind: intro_card
+  item: w.falasteeni
+- kind: intro_card
+  item: w.lubnaani
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: فلسطيني
+      heTranslit: פַלַסְטִינִי
+    he: פלסטיני
+  - ar:
+      ar: لبناني
+      heTranslit: לִבְּנַאנִי
+    he: לבנוני
+  - ar:
+      ar: نصراوي
+      heTranslit: נַצְרַאוִי
+    he: נצרתי
+  - ar:
+      ar: عربي
+      heTranslit: עַרַבִּי
+    he: ערבי
+- kind: translate_select
+  promptHe: הוא נצרתי
+  options:
+  - ar: هو نصراوي.
+    heTranslit: הֻוֶּה נַצְרַאוִי.
+  - ar: هو بالناصرة.
+    heTranslit: הֻוֶּה בִּנַּאצְרַה.
+  - ar: هو لبناني.
+    heTranslit: הֻוֶּה לִבְּנַאנִי.
+  - ar: هو كاتب.
+    heTranslit: הֻוֶּה כַּאתֵבּ.
+  answer: 0
+- kind: tile_build
+  promptHe: אני נצרתי, מנצרת
+  answer:
+    ar: أنا نصراوي، من الناصرة.
+    heTranslit: אַנַא נַצְרַאוִי, מִן אִנַּאצְרַה.
+  distractors:
+  - لبناني
+  - مكتوب
+- kind: say_he_to_ar
+  promptHe: הסופר לבנוני
+  target:
+    ar: الكاتب لبناني.
+    heTranslit: אִלְכַּאתֵבּ לִבְּנַאנִי.
+- kind: say_he_to_ar
+  promptHe: הוא פלסטיני
+  target:
+    ar: هو فلسطيني.
+    heTranslit: הֻוֶּה פַלַסְטִינִי.
+- kind: type_ar
+  promptHe: לבנוני
+  answers:
+  - لبناني
+  answersTranslit:
+  - לבנאני
+  - ליבנאני
+- kind: speak_respond
+  questionAudio:
+    ar: إنتَ من وين؟ / إنتِ من وين؟
+    heTranslit: אִנְתֶה מִן וֵין? / אִנְתִ מִן וֵין?
+    speaker: majd
+    byGender:
+      m:
+        ar: إنتَ من وين؟
+        heTranslit: אִנְתֶה מִן וֵין?
+      f:
+        ar: إنتِ من وين؟
+        heTranslit: אִנְתִ מִן וֵין?
+  expected:
+  - ar: أنا من حيفا.
+    heTranslit: אַנַא מִן חֵיפַא.
+  - ar: أنا من القدس.
+    heTranslit: אַנַא מִן אִלְאֻדְס.
+  promptHe: מג'ד שואל מאיפה את{ה|}. {ענה|עני}.

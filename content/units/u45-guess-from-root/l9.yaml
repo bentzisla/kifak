@@ -1,0 +1,145 @@
+id: u45.l9
+type: story
+titleHe: מאיפה את?
+newItems: []
+reviewItems:
+- w.nasraawi
+- w.falasteeni
+- w.lubnaani
+- w.kaateb
+- c.shu_ya3ni_hal_kilme
+- c.t3awwadt
+- c.istanneit
+exercises:
+- kind: story
+  titleHe: מאיפה את?
+  sceneHe: בתחנת האוטובוס בנצרת. שיר מחכה, ומג'ד מתחיל לדבר איתה.
+  lines:
+  - speaker: majd
+    text:
+      ar: صارلك كتير بتستنّي؟
+      heTranslit: צַארְלִכּ כְּתִיר בְּתִסְתַנִּי?
+    phrases:
+    - ar: صارلك كتير بتستنّي؟
+      he: את מחכה כבר הרבה זמן?
+  - speaker: shir
+    text:
+      ar: آه، استنّيت نصّ ساعة.
+      heTranslit: אַהּ, אִסְתַנֵּית נֻצּ סַאעַה.
+    phrases:
+    - ar: آه،
+      he: כן,
+    - ar: استنّيت نصّ ساعة.
+      he: חיכיתי חצי שעה.
+    check:
+      kind: meaning
+      promptHe: כמה זמן שיר מחכה?
+      optionsHe:
+      - חצי שעה
+      - שעה
+      - דקה
+      - שעתיים
+      answer: 0
+  - speaker: majd
+    text:
+      ar: إنتِ مش من هون، صح؟
+      heTranslit: אִנְתִ מִש מִן הוֹן, צַח?
+    phrases:
+    - ar: إنتِ مش من هون، صح؟
+      he: את לא מפה, נכון?
+  - speaker: shir
+    text:
+      ar: لأ، أنا من حيفا. وإنتَ نصراوي؟
+      heTranslit: לַאא, אַנַא מִן חֵיפַא. וּאִנְתֶה נַצְרַאוִי?
+    phrases:
+    - ar: لأ، أنا من حيفا.
+      he: לא, אני מחיפה.
+    - ar: وإنتَ نصراوي؟
+      he: ואתה נצרתי?
+    check:
+      kind: build
+      distractors:
+      - لبناني
+      - كاتب
+  - speaker: majd
+    text:
+      ar: آه، نصراوي، وستّي لبنانيّة.
+      heTranslit: אַהּ, נַצְרַאוִי, וּסִתִּי לִבְּנַאנִיֶּה.
+    phrases:
+    - ar: آه، نصراوي،
+      he: כן, נצרתי,
+    - ar: وستّي لبنانيّة.
+      he: וסבתא שלי לבנונית.
+    check:
+      kind: meaning
+      promptHe: מאיפה הסבתא של מג'ד?
+      optionsHe:
+      - מלבנון
+      - מנצרת
+      - מחיפה
+      - מירושלים
+      answer: 0
+  - speaker: shir
+    text:
+      ar: حلو! وإنتَ بتحكي عربي حلو.
+      heTranslit: חִלוּ! וּאִנְתֶה בְּתִחְכִּי עַרַבִּי חִלוּ.
+    phrases:
+    - ar: حلو!
+      he: נחמד!
+    - ar: وإنتَ بتحكي عربي حلو.
+      he: ואתה מדבר ערבית יפה.
+  - speaker: majd
+    text:
+      ar: أنا عربي! وإنتِ بتحكي منيح كمان.
+      heTranslit: אַנַא עַרַבִּי! וּאִנְתִ בְּתִחְכִּי מְנִיח כַּמַאן.
+    phrases:
+    - ar: أنا عربي!
+      he: אני ערבי!
+    - ar: وإنتِ بتحكي منيح كمان.
+      he: ואת מדברת טוב גם.
+  - speaker: shir
+    text:
+      ar: يسلمو! تعلّمت بالشغل، وتعوّدت.
+      heTranslit: יִסְלַמוּ! תְעַלַּמְת בִּשֻּׁע'וֹל, וּתְעַוַּדְת.
+    phrases:
+    - ar: يسلمو!
+      he: תודה!
+    - ar: تعلّمت بالشغل، وتعوّدت.
+      he: למדתי בעבודה, והתרגלתי.
+    check:
+      kind: reply
+      distractors:
+      - ar: الشبّاك مكسور.
+        heTranslit: אִשֻּׁבַּאכּ מַכְּסוּר.
+      - ar: وين المدخل؟
+        heTranslit: וֵין אִלְמַדְח'ַל?
+- kind: translate_select
+  promptHe: מאיפה שיר?
+  options:
+  - ar: من حيفا.
+    heTranslit: מִן חֵיפַא.
+  - ar: من الناصرة.
+    heTranslit: מִן אִנַּאצְרַה.
+  - ar: من يافا.
+    heTranslit: מִן יַאפַא.
+  - ar: من القدس.
+    heTranslit: מִן אִלְאֻדְס.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: إنتَ مش من هون، صح؟ / إنتِ مش من هون، صح؟
+    heTranslit: אִנְתֶה מִש מִן הוֹן, צַח? / אִנְתִ מִש מִן הוֹן, צַח?
+    speaker: majd
+    byGender:
+      m:
+        ar: إنتَ مش من هون، صح؟
+        heTranslit: אִנְתֶה מִש מִן הוֹן, צַח?
+      f:
+        ar: إنتِ مش من هون، صح؟
+        heTranslit: אִנְתִ מִש מִן הוֹן, צַח?
+  expected:
+  - ar: لأ، أنا من حيفا.
+    heTranslit: לַאא, אַנַא מִן חֵיפַא.
+  - ar: آه، أنا من هون.
+    heTranslit: אַהּ, אַנַא מִן הוֹן.
+  promptHe: מג'ד שואל אם את{ה|} לא מפה. {ענה|עני} מאיפה את{ה|}.

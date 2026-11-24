@@ -1,0 +1,126 @@
+id: u45.l2
+type: frame
+titleHe: מי שעושה
+newItems:
+- g.faa3il
+- w.kaateb
+- w.laa3eb
+- w.najjaar
+- w.khabbaaz
+reviewItems:
+- w.tabbaakh
+- w.bayyaa3
+- c.ta3allamt
+- w.madkhal
+exercises:
+- kind: intro_card
+  item: g.faa3il
+- kind: intro_card
+  item: w.kaateb
+- kind: listen_select
+  prompt:
+    ar: خالي كاتب، كتب كتاب جديد.
+    heTranslit: ח'ַאלִי כַּאתֵבּ, כַּתַבּ כְּתַאבּ גְ'דִיד.
+    speaker: samira
+  options:
+  - הדוד שלי סופר, הוא כתב ספר חדש.
+  - הדוד שלי קורא ספר חדש.
+  - הדוד שלי עובד במשרד.
+  - הדוד שלי מוכר ספרים.
+  answer: 0
+- kind: intro_card
+  item: w.laa3eb
+- kind: intro_card
+  item: w.najjaar
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: كاتب
+      heTranslit: כַּאתֵבּ
+    he: סופר
+  - ar:
+      ar: لاعب
+      heTranslit: לַאעֵבּ
+    he: שחקן
+  - ar:
+      ar: نجّار
+      heTranslit: נַגַּ'אר
+    he: נגר
+  - ar:
+      ar: طبّاخ
+      heTranslit: טַבַּאח'
+    he: טבח
+- kind: intro_card
+  item: w.khabbaaz
+- kind: fill_gap
+  sentence:
+    ar: أخوي لاعب كورة.
+    heTranslit: אַח'וּי לַאעֵבּ כּוֹרַה.
+    speaker: majd
+  gapIndex: 1
+  options:
+  - لاعب
+  - كاتب
+  - ملعب
+  answer: 0
+  meaningHe: אח שלי שחקן כדורגל.
+  explainHe: מי שמשחק ({ar:لعب}) = {ar:لاعب}.
+- kind: tile_build
+  promptHe: הדוד שלי נגר
+  answer:
+    ar: خالي نجّار.
+    heTranslit: ח'ַאלִי נַגַּ'אר.
+  distractors:
+  - كاتب
+  - مسبح
+- kind: translate_select
+  promptHe: האופה מגיע בבוקר
+  options:
+  - ar: الخبّاز بيجي الصبح.
+    heTranslit: אִלְח'ַבַּאז בִּיגִ'י אִצֻּבְּח.
+  - ar: الطبّاخ بيجي الصبح.
+    heTranslit: אִטַּבַּאח' בִּיגִ'י אִצֻּבְּח.
+  - ar: النجّار بيجي الصبح.
+    heTranslit: אִנַּגַּ'אר בִּיגִ'י אִצֻּבְּח.
+  - ar: الخبز بيجي الصبح.
+    heTranslit: אִלְח'ֻבְּז בִּיגִ'י אִצֻּבְּח.
+  answer: 0
+- kind: type_ar
+  promptHe: סופר (כותב)
+  answers:
+  - كاتب
+  answersTranslit:
+  - כאתב
+- kind: say_he_to_ar
+  promptHe: אח שלי שחקן כדורגל
+  target:
+    ar: أخوي لاعب كورة.
+    heTranslit: אַח'וּי לַאעֵבּ כּוֹרַה.
+- kind: say_he_to_ar
+  promptHe: הדוד שלי נגר
+  target:
+    ar: خالي نجّار.
+    heTranslit: ח'ַאלִי נַגַּ'אר.
+- kind: say_he_to_ar
+  promptHe: למדתי הרבה
+  target:
+    ar: تعلّمت كتير.
+    heTranslit: תְעַלַּמְת כְּתִיר.
+- kind: speak_respond
+  questionAudio:
+    ar: شو بيشتغل خالك؟ / شو بيشتغل خالِك؟
+    heTranslit: שוּ בִּישְתְע'ֵל ח'ַאלַכּ? / שוּ בִּישְתְע'ֵל ח'ַאלִכּ?
+    speaker: majd
+    byGender:
+      m:
+        ar: شو بيشتغل خالك؟
+        heTranslit: שוּ בִּישְתְע'ֵל ח'ַאלַכּ?
+      f:
+        ar: شو بيشتغل خالِك؟
+        heTranslit: שוּ בִּישְתְע'ֵל ח'ַאלִכּ?
+  expected:
+  - ar: خالي نجّار.
+    heTranslit: ח'ַאלִי נַגַּ'אר.
+  - ar: خالي كاتب.
+    heTranslit: ח'ַאלִי כַּאתֵבּ.
+  promptHe: 'מג''ד שואל מה הדוד שלך עושה. {ענה|עני}: הדוד שלי נגר.'

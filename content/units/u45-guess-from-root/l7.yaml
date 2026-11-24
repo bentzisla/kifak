@@ -1,0 +1,168 @@
+id: u45.l7
+type: listening
+titleHe: מנחשים באוזן
+newItems: []
+reviewItems:
+- w.masbah
+- w.maw2af
+- w.kaateb
+- w.laa3eb
+- w.maktoob
+- w.maksoor
+- w.nasraawi
+exercises:
+- kind: tip_card
+  titleHe: לשמוע את התבנית
+  bodyHe: |-
+    גם בלי להכיר את המילה, שומעים את התבנית:
+    - "מַ..." בהתחלה = מקום או מה שנעשה לו: {ar:مسبح}, {ar:مكسور}
+    - "...אִי" בסוף = מאיפה: {ar:لبناني}
+  examples:
+  - ar: المسبح مسكّر اليوم، مكتوب على الباب.
+    heTranslit: אִלְמַסְבַּח מְסַכַּר אִלְיוֹם, מַכְּתוּבּ עַלַא אִלְבַּאבּ.
+    meaningHe: הבריכה סגורה היום, כתוב על הדלת.
+    speaker: majd
+- kind: listen_select
+  prompt:
+    ar: المسبح مسكّر اليوم، مكتوب على الباب.
+    heTranslit: אִלְמַסְבַּח מְסַכַּר אִלְיוֹם, מַכְּתוּבּ עַלַא אִלְבַּאבּ.
+    speaker: majd
+  options:
+  - הבריכה סגורה היום, כתוב על הדלת.
+  - הבריכה פתוחה היום.
+  - הדלת של הבריכה שבורה.
+  - כתבתי על הדלת.
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: خالي كاتب لبناني، ساكن بحيفا.
+    heTranslit: ח'ַאלִי כַּאתֵבּ לִבְּנַאנִי, סַאכֵּן בְּחֵיפַא.
+    speaker: shir
+  options:
+  - הדוד שלי סופר לבנוני, גר בחיפה.
+  - הדוד שלי נגר מחיפה.
+  - הדוד שלי קורא ספרים לבנוניים.
+  - הדוד שלי גר בלבנון.
+  answer: 0
+- kind: listen_type
+  audio:
+    ar: الشبّاك مكسور.
+    heTranslit: אִשֻּׁבַּאכּ מַכְּסוּר.
+    speaker: karim
+  answers:
+  - الشبّاك مكسور
+  - الشباك مكسور
+  meaningHe: החלון שבור.
+- kind: dialogue
+  lines:
+  - speaker: majd
+    text:
+      ar: وين السيّارة؟
+      heTranslit: וֵין אִסַּיַּארַה?
+  - speaker: user
+    text:
+      ar: بالموقف، جنب المدخل.
+      heTranslit: בִּלְמַוְאַף, גַ'נְבּ אִלְמַדְח'ַל.
+    userTask: say
+    hintHe: בחניון, ליד הכניסה.
+  - speaker: majd
+    text:
+      ar: منيح. إنتَ من وين؟ / منيح. إنتِ من وين؟
+      heTranslit: מְנִיח. אִנְתֶה מִן וֵין? / מְנִיח. אִנְתִ מִן וֵין?
+      byGender:
+        m:
+          ar: منيح. إنتَ من وين؟
+          heTranslit: מְנִיח. אִנְתֶה מִן וֵין?
+        f:
+          ar: منيح. إنتِ من وين؟
+          heTranslit: מְנִיח. אִנְתִ מִן וֵין?
+  - speaker: user
+    text:
+      ar: أنا من حيفا. وإنتَ؟
+      heTranslit: אַנַא מִן חֵיפַא. וּאִנְתֶה?
+    userTask: select
+    options:
+    - ar: أنا من حيفا. وإنتَ؟
+      heTranslit: אַנַא מִן חֵיפַא. וּאִנְתֶה?
+    - ar: الشبّاك مكسور.
+      heTranslit: אִשֻּׁבַּאכּ מַכְּסוּר.
+    - ar: بدّي مشروب.
+      heTranslit: בִּדִּי מַשְרוּבּ.
+    answer: 0
+    hintHe: '{אמור|אמרי} שאת{ה|} מחיפה, ו{שאל|שאלי} אותו.'
+  - speaker: majd
+    text:
+      ar: أنا نصراوي.
+      heTranslit: אַנַא נַצְרַאוִי.
+  - speaker: user
+    text:
+      ar: يعني من الناصرة!
+      heTranslit: יַעְנִי מִן אִנַּאצְרַה!
+    userTask: tile_build
+    distractors:
+    - لبناني
+    - مسبح
+    hintHe: כלומר מנצרת!
+- kind: listen_select
+  prompt:
+    ar: ممنوع الأكل بالمسبح.
+    heTranslit: מַמְנוּע אִלְאַכֶל בִּלְמַסְבַּח.
+    speaker: karim
+  options:
+  - אסור לאכול בבריכה.
+  - מותר לשתות בבריכה.
+  - הבריכה סגורה.
+  - המטבח ליד הבריכה.
+  answer: 0
+- kind: type_ar
+  promptHe: כניסה
+  answers:
+  - مدخل
+  answersTranslit:
+  - מדח'ל
+- kind: read_select
+  prompt:
+    ar: 'مكتوب على الباب: المخرج من هون.'
+    heTranslit: 'מַכְּתוּבּ עַלַא אִלְבַּאבּ: אִלְמַח''ְרַג'' מִן הוֹן.'
+  options:
+  - 'כתוב על הדלת: היציאה מכאן.'
+  - 'כתוב על הדלת: הכניסה מכאן.'
+  - הדלת שבורה.
+  - החניון מכאן.
+  answer: 0
+- kind: tile_build_he
+  prompt:
+    ar: أخوي لاعب كورة بالملعب الجديد.
+    heTranslit: אַח'וּי לַאעֵבּ כּוֹרַה בִּלְמַלְעַבּ אִלְגְ'דִיד.
+    speaker: karim
+  answerHe: אח שלי שחקן כדורגל במגרש החדש
+  distractorsHe:
+  - סופר
+  - הישן
+- kind: type_ar
+  promptHe: שבור
+  answers:
+  - مكسور
+  answersTranslit:
+  - מכסור
+- kind: say_he_to_ar
+  promptHe: בחניון, ליד הכניסה
+  target:
+    ar: بالموقف، جنب المدخل.
+    heTranslit: בִּלְמַוְאַף, גַ'נְבּ אִלְמַדְח'ַל.
+- kind: say_he_to_ar
+  promptHe: החלון שבור
+  target:
+    ar: الشبّاك مكسور.
+    heTranslit: אִשֻּׁבַּאכּ מַכְּסוּר.
+- kind: speak_respond
+  questionAudio:
+    ar: وين السيّارة؟
+    heTranslit: וֵין אִסַּיַּארַה?
+    speaker: majd
+  expected:
+  - ar: بالموقف، جنب المدخل.
+    heTranslit: בִּלְמַוְאַף, גַ'נְבּ אִלְמַדְח'ַל.
+  - ar: جنب المخرج.
+    heTranslit: גַ'נְבּ אִלְמַח'ְרַג'.
+  promptHe: 'מג''ד שואל איפה חנית. {ענה|עני}: בחניון, ליד הכניסה.'

@@ -1,0 +1,132 @@
+id: u45.l8
+type: grammar
+titleHe: שורש אחד, הרבה מילים
+newItems: []
+reviewItems:
+- g.maf3al
+- g.faa3il
+- g.maf3ool
+- w.kaateb
+- w.maktoob
+- w.maktab
+- w.ktaab
+exercises:
+- kind: tip_card
+  titleHe: משפחה של {ar:كتب}
+  bodyHe: |-
+    שורש אחד, הרבה מילים:
+    - {ar:كتب} = כתב, {ar:كتاب} = ספר
+    - {ar:كاتب} = סופר, {ar:مكتوب} = כתוב
+    - {ar:مكتب} = משרד, {ar:مكتبة} = ספרייה
+  examples:
+  - ar: الكاتب كتب الكتاب بالمكتب.
+    heTranslit: אִלְכַּאתֵבּ כַּתַבּ אִלְכְּתַאבּ בִּלְמַכְּתַבּ.
+    meaningHe: הסופר כתב את הספר במשרד.
+    speaker: karim
+- kind: listen_select
+  prompt:
+    ar: الكاتب كتب الكتاب بالمكتب.
+    heTranslit: אִלְכַּאתֵבּ כַּתַבּ אִלְכְּתַאבּ בִּלְמַכְּתַבּ.
+    speaker: karim
+  options:
+  - הסופר כתב את הספר במשרד.
+  - הספר כתוב בספרייה.
+  - קראתי את הספר במשרד.
+  - הסופר עובד בספרייה.
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: الكتاب بالمكتبة.
+    heTranslit: אִלְכְּתַאבּ בִּלְמַכְּתַבֶּה.
+    speaker: samira
+  gapIndex: 1
+  options:
+  - بالمكتبة
+  - بالكاتب
+  - بالمكتوب
+  answer: 0
+  meaningHe: הספר בספרייה.
+  explainHe: מקום של ספרים = {ar:مكتبة}.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: كتاب
+      heTranslit: כְּתַאבּ
+    he: ספר
+  - ar:
+      ar: كاتب
+      heTranslit: כַּאתֵבּ
+    he: סופר
+  - ar:
+      ar: مكتوب
+      heTranslit: מַכְּתוּבּ
+    he: כתוב
+  - ar:
+      ar: مكتب
+      heTranslit: מַכְּתַבּ
+    he: משרד
+- kind: tile_build
+  promptHe: הסופר כתב ספר חדש
+  answer:
+    ar: الكاتب كتب كتاب جديد.
+    heTranslit: אִלְכַּאתֵבּ כַּתַבּ כְּתַאבּ גְ'דִיד.
+  distractors:
+  - مكتوب
+  - مكتب
+- kind: translate_select
+  promptHe: השחקן במגרש
+  options:
+  - ar: اللاعب بالملعب.
+    heTranslit: אִלְלַאעֵבּ בִּלְמַלְעַבּ.
+  - ar: اللاعب بالمسبح.
+    heTranslit: אִלְלַאעֵבּ בִּלְמַסְבַּח.
+  - ar: الكاتب بالمكتب.
+    heTranslit: אִלְכַּאתֵבּ בִּלְמַכְּתַבּ.
+  - ar: الطبّاخ بالمطبخ.
+    heTranslit: אִטַּבַּאח' בִּלְמַטְבַּח'.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: הטבח במטבח
+  target:
+    ar: الطبّاخ بالمطبخ.
+    heTranslit: אִטַּבַּאח' בִּלְמַטְבַּח'.
+- kind: tile_build
+  promptHe: השחקן במגרש
+  answer:
+    ar: اللاعب بالملعب.
+    heTranslit: אִלְלַאעֵבּ בִּלְמַלְעַבּ.
+  distractors:
+  - كاتب
+  - مسبح
+- kind: say_he_to_ar
+  promptHe: מה כתוב בספר?
+  target:
+    ar: شو مكتوب بالكتاب؟
+    heTranslit: שוּ מַכְּתוּבּ בִּלְכְּתַאבּ?
+- kind: type_ar
+  promptHe: משקה
+  answers:
+  - مشروب
+  answersTranslit:
+  - משרוב
+- kind: say_he_to_ar
+  promptHe: הכוס שבורה
+  target:
+    ar: الكاسة مكسورة.
+    heTranslit: אִלְכַּאסֶה מַכְּסוּרַה.
+- kind: speak
+  target:
+    ar: الكاتب كتب الكتاب بالمكتب.
+    heTranslit: אִלְכַּאתֵבּ כַּתַבּ אִלְכְּתַאבּ בִּלְמַכְּתַבּ.
+  promptHe: 'אמרו בקול: הסופר כתב את הספר במשרד.'
+- kind: speak_respond
+  questionAudio:
+    ar: وين الطبّاخ؟
+    heTranslit: וֵין אִטַּבַּאח'?
+    speaker: karim
+  expected:
+  - ar: الطبّاخ بالمطبخ.
+    heTranslit: אִטַּבַּאח' בִּלְמַטְבַּח'.
+  - ar: بالمطبخ.
+    heTranslit: בִּלְמַטְבַּח'.
+  promptHe: 'כרים שואל איפה הטבח. {ענה|עני}: הטבח במטבח.'

@@ -774,3 +774,19 @@ words:
   - { level: B1+, ar: تساعد, he: עזרו זה לזה, items: [c.mnitsaa3ad], lemma: true }
   - { level: B1+, ar: كاسة, he: כוס (זכוכית), items: [w.kaase] }
   - { level: B1+, ar: شمعة, he: נר, items: [w.sham3a] }
+  # Taught by u45
+  - { level: B1+, ar: مسبح, he: בריכה, items: [w.masbah] }
+  - { level: B1+, ar: موقف, he: חניון, items: [w.maw2af] }
+  - { level: B1+, ar: مدخل, he: כניסה, items: [w.madkhal] }
+  - { level: B1+, ar: مخرج, he: יציאה, items: [w.makhraj] }
+  - { level: B1+, ar: كاتب, he: סופר, items: [w.kaateb] }
+  - { level: B1+, ar: لاعب, he: שחקן, items: [w.laa3eb] }
+  - { level: B1+, ar: نجّار, he: נגר, items: [w.najjaar] }
+  - { level: B1+, ar: خبّاز, he: אופה, items: [w.khabbaaz] }
+  - { level: B1+, ar: مكتوب, he: כתוב, items: [w.maktoob] }
+  - { level: B1+, ar: مكسور, he: שבור, items: [w.maksoor] }
+  - { level: B1+, ar: مشروب, he: משקה, items: [w.mashroob] }
+  - { level: B1+, ar: فلسطيني, he: פלסטיני, items: [w.falasteeni] }
+  - { level: B1+, ar: لبناني, he: לבנוני, items: [w.lubnaani] }
+  - { level: B1+, ar: نصراوي, he: נצרתי, items: [w.nasraawi] }
+  - { level: B1+, ar: جذر, he: שורש, items: [w.jidr] }
