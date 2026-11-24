@@ -24,12 +24,6 @@
   "heTranslit": "בַּלַדִיֶּה"
  },
  {
-  "key": "c5500bd817977e8d",
-  "gender": "m",
-  "ar": "ورقة",
-  "heTranslit": "וַרַאַה"
- },
- {
   "key": "9f8d75ff77aa06a4",
   "gender": "m",
   "ar": "توقيع",
@@ -60,6 +54,12 @@
   "speaker": "abu_samir",
   "ar": "مين آخر واحد؟",
   "heTranslit": "מִין אַאח'ִר וַאחַד?"
+ },
+ {
+  "key": "c5500bd817977e8d",
+  "gender": "m",
+  "ar": "ورقة",
+  "heTranslit": "וַרַאַה"
  },
  {
   "key": "0eb46e9fc2ef7bc9",
