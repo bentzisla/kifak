@@ -1,0 +1,214 @@
+id: u43.l7
+type: listening
+titleHe: מקשיבים לפעלים
+newItems: []
+reviewItems:
+- c.sallaht
+- c.nazzaft
+- c.rattabt
+- c.ghayyart
+- c.ta3allamt
+- c.t2akhkhart
+- c.jarrabt
+exercises:
+- kind: tip_card
+  titleHe: לשמוע את הכפולה
+  bodyHe: |-
+    באוזן, האות הכפולה נשמעת ארוכה וחזקה:
+    - {ar:صلّحت} = צַלַּחְת
+    - {ar:نظّفت} = נַט'ַּפְת
+    ו-{ar:ت} בהתחלה: {ar:تعلّمت}, {ar:تأخّرت}.
+  examples:
+  - ar: نظّفت المطبخ، وكريم صلّح الباب.
+    heTranslit: נַט'ַּפְת אִלְמַטְבַּח', וּכַּרִים צַלַּח אִלְבַּאבּ.
+    meaningHe: ניקיתי את המטבח, וכרים תיקן את הדלת.
+    speaker: samira
+- kind: listen_select
+  prompt:
+    ar: نظّفت المطبخ، وكريم صلّح الباب.
+    heTranslit: נַט'ַּפְת אִלְמַטְבַּח', וּכַּרִים צַלַּח אִלְבַּאבּ.
+    speaker: samira
+  options:
+  - ניקיתי את המטבח, וכרים תיקן את הדלת.
+  - כרים ניקה את המטבח.
+  - תיקנתי את הדלת, וכרים סידר את הבית.
+  - המטבח מלוכלך, והדלת מקולקלת.
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: تأخّرت اليوم، كان في شغل كتير.
+    heTranslit: תְאַחַּ'רְת אִלְיוֹם, כַּאן פִי שֻׁע'וֹל כְּתִיר.
+    speaker: karim
+  options:
+  - איחרתי היום, הייתה הרבה עבודה.
+  - הגעתי מוקדם היום.
+  - מחר אאחר, יש הרבה עבודה.
+  - היום אין עבודה.
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: تعوّدت على الشغل الجديد.
+    heTranslit: תְעַוַּדְת עַלַא אִשֻּׁע'וֹל אִלְגְ'דִיד.
+    speaker: rana
+  options:
+  - התרגלתי לעבודה החדשה.
+  - החלפתי עבודה.
+  - אני לא אוהבת את העבודה החדשה.
+  - איחרתי לעבודה.
+  answer: 0
+- kind: listen_type
+  audio:
+    ar: غيّرت رأيي!
+    heTranslit: ע'ַיַּרְת רַאְיִי!
+    speaker: majd
+  answers:
+  - غيّرت رأيي
+  - غيرت رأيي
+  - غيرت رايي
+  meaningHe: שיניתי את דעתי!
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: وين كنت؟ / وين كنتي؟
+      heTranslit: וֵין כֻּנְת? / וֵין כֻּנְתִי?
+      byGender:
+        m:
+          ar: وين كنت؟
+          heTranslit: וֵין כֻּנְת?
+        f:
+          ar: وين كنتي؟
+          heTranslit: וֵין כֻּנְתִי?
+  - speaker: user
+    text:
+      ar: آسف، تأخّرت بالشغل. / آسفة، تأخّرت بالشغل.
+      heTranslit: אַאסֵף, תְאַחַּ'רְת בִּשֻּׁע'וֹל. / אַאסְפֶה, תְאַחַּ'רְת בִּשֻּׁע'וֹל.
+      byGender:
+        m:
+          ar: آسف، تأخّرت بالشغل.
+          heTranslit: אַאסֵף, תְאַחַּ'רְת בִּשֻּׁע'וֹל.
+        f:
+          ar: آسفة، تأخّرت بالشغل.
+          heTranslit: אַאסְפֶה, תְאַחַּ'רְת בִּשֻּׁע'וֹל.
+    userTask: say
+    hintHe: '{מצטער|מצטערת}, איחרתי בעבודה.'
+  - speaker: karim
+    text:
+      ar: ولا يهمّك. شو عملت؟ / ولا يهمِّك. شو عملتي؟
+      heTranslit: וַלַא יְהִמַּכּ. שוּ עְמִלְת? / וַלַא יְהִמִּכּ. שוּ עְמִלְתִי?
+      byGender:
+        m:
+          ar: ولا يهمّك. شو عملت؟
+          heTranslit: וַלַא יְהִמַּכּ. שוּ עְמִלְת?
+        f:
+          ar: ولا يهمِّك. شو عملتي؟
+          heTranslit: וַלַא יְהִמִּכּ. שוּ עְמִלְתִי?
+  - speaker: user
+    text:
+      ar: صلّحت الكمبيوتر.
+      heTranslit: צַלַּחְת אִלְכּוֹמְפְּיוּטֶר.
+    userTask: select
+    options:
+    - ar: صلّحت الكمبيوتر.
+      heTranslit: צַלַּחְת אִלְכּוֹמְפְּיוּטֶר.
+    - ar: تعلّمت أركب بسكليت.
+      heTranslit: תְעַלַּמְת אַרְכַּבּ בִּסְכְּלֵית.
+    - ar: ما تتأخّر.
+      heTranslit: מַא תִתְאַחַּ'ר.
+    answer: 0
+    hintHe: '{ספר|ספרי} שתיקנת את המחשב.'
+  - speaker: karim
+    text:
+      ar: برافو! إنتَ شاطر. / برافو! إنتِ شاطرة.
+      heTranslit: בְּרַאפוֹ! אִנְתֶה שַאטֵר. / בְּרַאפוֹ! אִנְתִ שַאטְרֶה.
+      byGender:
+        m:
+          ar: برافو! إنتَ شاطر.
+          heTranslit: בְּרַאפוֹ! אִנְתֶה שַאטֵר.
+        f:
+          ar: برافو! إنتِ شاطرة.
+          heTranslit: בְּרַאפוֹ! אִנְתִ שַאטְרֶה.
+  - speaker: user
+    text:
+      ar: تعلّمت بسرعة.
+      heTranslit: תְעַלַּמְת בְּסֻרְעַה.
+    userTask: tile_build
+    distractors:
+    - نظّفت
+    - بسكليت
+    hintHe: למדתי מהר.
+- kind: read_select
+  prompt:
+    ar: 'مجد غيّر التلفون، بس بعدين قال: غيّرت رأيي!'
+    heTranslit: 'מַגְ''ד ע''ַיַּר אִתִּלִפוֹן, בַּס בַּעְדֵין אַאל: ע''ַיַּרְת רַאְיִי!'
+  options:
+  - מג'ד החליף את הטלפון, אבל אחר כך שינה את דעתו.
+  - מג'ד תיקן את הטלפון.
+  - מג'ד לא רוצה טלפון חדש.
+  - הטלפון של מג'ד מקולקל.
+  answer: 0
+- kind: tile_build_he
+  prompt:
+    ar: تعلّمت أركب بسكليت بسرعة.
+    heTranslit: תְעַלַּמְת אַרְכַּבּ בִּסְכְּלֵית בְּסֻרְעַה.
+    speaker: judy
+  answerHe: למדתי לרכוב על אופניים מהר
+  distractorsHe:
+  - לימדתי
+  - לאט
+- kind: type_ar
+  promptHe: איחרתי
+  answers:
+  - تأخّرت
+  - تأخرت
+  - تاخرت
+  answersTranslit:
+  - תאח'רת
+  - תאחרת
+- kind: say_he_to_ar
+  promptHe: סידרתי את הבית
+  target:
+    ar: رتّبت البيت.
+    heTranslit: רַתַּבְּת אִלְבֵּית.
+- kind: say_he_to_ar
+  promptHe: למדתי מהר
+  target:
+    ar: تعلّمت بسرعة.
+    heTranslit: תְעַלַּמְת בְּסֻרְעַה.
+- kind: translate_select
+  promptHe: ניקיתי את המטבח
+  options:
+  - ar: نظّفت المطبخ.
+    heTranslit: נַט'ַּפְת אִלְמַטְבַּח'.
+  - ar: صلّحت المطبخ.
+    heTranslit: צַלַּחְת אִלְמַטְבַּח'.
+  - ar: رتّبت الغرفة.
+    heTranslit: רַתַּבְּת אִלְע'ֻרְפֶה.
+  - ar: غيّرت المطبخ.
+    heTranslit: ע'ַיַּרְת אִלְמַטְבַּח'.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: ليش تأخّرت؟ / ليش تأخّرتي؟
+    heTranslit: לֵיש תְאַחַּ'רְת? / לֵיש תְאַחַּ'רְתִי?
+    speaker: karim
+    byGender:
+      m:
+        ar: ليش تأخّرت؟
+        heTranslit: לֵיש תְאַחַּ'רְת?
+      f:
+        ar: ليش تأخّرتي؟
+        heTranslit: לֵיש תְאַחַּ'רְתִי?
+  expected:
+  - ar: آسف، تأخّرت بالشغل. / آسفة، تأخّرت بالشغل.
+    heTranslit: אַאסֵף, תְאַחַּ'רְת בִּשֻּׁע'וֹל. / אַאסְפֶה, תְאַחַּ'רְת בִּשֻּׁע'וֹל.
+    byGender:
+      m:
+        ar: آسف، تأخّرت بالشغل.
+        heTranslit: אַאסֵף, תְאַחַּ'רְת בִּשֻּׁע'וֹל.
+      f:
+        ar: آسفة، تأخّرت بالشغل.
+        heTranslit: אַאסְפֶה, תְאַחַּ'רְת בִּשֻּׁע'וֹל.
+  - ar: كان في شغل كتير.
+    heTranslit: כַּאן פִי שֻׁע'וֹל כְּתִיר.
+  promptHe: כרים שואל למה איחרת. {הסבר|הסבירי}.

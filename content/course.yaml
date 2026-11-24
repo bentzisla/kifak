@@ -208,6 +208,7 @@ sections:
     dir: u41-errands
   - id: u42
     titleHe: טיולים ומזג אוויר
+    dir: u42-trips-weather
   checkpoint:
     id: cp5
     titleHe: 'Checkpoint 5: חוויה + תוכנית + פתרון בעיה (2–3 דקות)'
@@ -217,6 +218,7 @@ sections:
   units:
   - id: u43
     titleHe: שורשים ובניינים א'
+    dir: u43-roots-forms-1
   - id: u44
     titleHe: שורשים ובניינים ב'
   - id: u45

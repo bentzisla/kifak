@@ -1,0 +1,158 @@
+id: u42.l5
+type: real_life
+titleHe: יוצאים בגשם
+newItems:
+- w.shamsiyye
+- c.khod_jakeit
+reviewItems:
+- c.3am_bitshatti
+- c.eddinye_bard
+- w.hawa
+- c.keef_eljaw
+- c.yalla
+- c.ma_tkhaaf
+exercises:
+- kind: intro_card
+  item: w.shamsiyye
+- kind: intro_card
+  item: c.khod_jakeit
+- kind: listen_select
+  prompt:
+    ar: عم بتشتّي. خدي شمسيّة وجاكيت!
+    heTranslit: עַם בִּתְשַתִּי. ח'ֻדִי שַמְסִיֶּה וּגַ'אכֵּית!
+    speaker: umm_samir
+  options:
+  - יורד גשם. קחי מטרייה ומעיל!
+  - חם. קחי כובע!
+  - יורד שלג. תישארי בבית!
+  - יש רוח. סגרי את החלון!
+  answer: 0
+- kind: dialogue
+  lines:
+  - speaker: umm_samir
+    text:
+      ar: لوين رايح؟ / لوين رايحة؟
+      heTranslit: לְוֵין רַאיֵח? / לְוֵין רַאיְחַה?
+      byGender:
+        m:
+          ar: لوين رايح؟
+          heTranslit: לְוֵין רַאיֵח?
+        f:
+          ar: لوين رايحة؟
+          heTranslit: לְוֵין רַאיְחַה?
+  - speaker: user
+    text:
+      ar: رايح على البحر. / رايحة على البحر.
+      heTranslit: רַאיֵח עַלַא אִלְבַּחְר. / רַאיְחַה עַלַא אִלְבַּחְר.
+      byGender:
+        m:
+          ar: رايح على البحر.
+          heTranslit: רַאיֵח עַלַא אִלְבַּחְר.
+        f:
+          ar: رايحة على البحر.
+          heTranslit: רַאיְחַה עַלַא אִלְבַּחְר.
+    userTask: say
+    hintHe: '{אני הולך|אני הולכת} לים.'
+  - speaker: umm_samir
+    text:
+      ar: على البحر؟ بس عم بتشتّي، والدنيا برد!
+      heTranslit: עַלַא אִלְבַּחְר? בַּס עַם בִּתְשַתִּי, וּאִדִּנְיַא בַּרְד!
+  - speaker: user
+    text:
+      ar: والله؟ كيف الجوّ بكرا؟
+      heTranslit: וַלְלַה? כִּיף אִלְגַ'וּ בֻּכְּרַא?
+    userTask: select
+    options:
+    - ar: والله؟ كيف الجوّ بكرا؟
+      heTranslit: וַלְלַה? כִּיף אִלְגַ'וּ בֻּכְּרַא?
+    - ar: حجزت غرفة.
+      heTranslit: חַגַ'זְת ע'ֻרְפֶה.
+    - ar: في تلج.
+      heTranslit: פִי תַלְג'.
+    answer: 0
+    hintHe: '{שאל|שאלי} איך מזג האוויר מחר.'
+  - speaker: umm_samir
+    text:
+      ar: بكرا في شمس.
+      heTranslit: בֻּכְּרַא פִי שַמְס.
+  - speaker: user
+    text:
+      ar: طيّب، بروح بكرا.
+      heTranslit: טַיֶּבּ, בְּרוּח בֻּכְּרַא.
+    userTask: tile_build
+    distractors:
+    - شمسيّة
+    - تلج
+    hintHe: טוב, אלך מחר.
+  - speaker: umm_samir
+    text:
+      ar: منيح. وخود جاكيت! / منيح. وخدي جاكيت!
+      heTranslit: מְנִיח. וּח'וֹד גַ'אכֵּית! / מְנִיח. וּח'ֻדִי גַ'אכֵּית!
+      byGender:
+        m:
+          ar: منيح. وخود جاكيت!
+          heTranslit: מְנִיח. וּח'וֹד גַ'אכֵּית!
+        f:
+          ar: منيح. وخدي جاكيت!
+          heTranslit: מְנִיח. וּח'ֻדִי גַ'אכֵּית!
+  - speaker: user
+    text:
+      ar: على عيني.
+      heTranslit: עַלַא עֵינִי.
+    userTask: speak
+    hintHe: '{אמור|אמרי}: בשמחה (על הראש שלי).'
+- kind: translate_select
+  promptHe: יורד גשם, {קח|קחי} מטרייה
+  options:
+  - ar: عم بتشتّي، خود شمسيّة.
+    heTranslit: עַם בִּתְשַתִּי, ח'וֹד שַמְסִיֶּה.
+  - ar: الدنيا شوب، روح على البحر.
+    heTranslit: אִדִּנְיַא שוֹבּ, רוּח עַלַא אִלְבַּחְר.
+  - ar: في تلج على الجبل.
+    heTranslit: פִי תַלְג' עַלַא אִלְגַ'בַּל.
+  - ar: الجوّ حلو اليوم.
+    heTranslit: אִלְגַ'וּ חִלוּ אִלְיוֹם.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: '{קח|קחי} מעיל, קר'
+  target:
+    ar: خود جاكيت، الدنيا برد. / خدي جاكيت، الدنيا برد.
+    heTranslit: ח'וֹד גַ'אכֵּית, אִדִּנְיַא בַּרְד. / ח'ֻדִי גַ'אכֵּית, אִדִּנְיַא בַּרְד.
+    byGender:
+      m:
+        ar: خود جاكيت، الدنيا برد.
+        heTranslit: ח'וֹד גַ'אכֵּית, אִדִּנְיַא בַּרְד.
+      f:
+        ar: خدي جاكيت، الدنيا برد.
+        heTranslit: ח'ֻדִי גַ'אכֵּית, אִדִּנְיַא בַּרְד.
+- kind: tile_build
+  promptHe: יורד גשם, ויש רוח
+  answer:
+    ar: عم بتشتّي، وفي هوا.
+    heTranslit: עַם בִּתְשַתִּי, וּפִי הַוַא.
+  distractors:
+  - شوب
+  - فندق
+- kind: type_ar
+  promptHe: מטרייה
+  answers:
+  - شمسيّة
+  - شمسية
+  answersTranslit:
+  - שמסיה
+- kind: say_he_to_ar
+  promptHe: לא קרה כלום
+  target:
+    ar: ما في إشي.
+    heTranslit: מַא פִי אִשִי.
+- kind: speak_respond
+  questionAudio:
+    ar: كيف الجوّ برّا؟
+    heTranslit: כִּיף אִלְגַ'וּ בַּרַּא?
+    speaker: umm_samir
+  expected:
+  - ar: عم بتشتّي، والدنيا برد.
+    heTranslit: עַם בִּתְשַתִּי, וּאִדִּנְיַא בַּרְד.
+  - ar: الجوّ حلو، في شمس.
+    heTranslit: אִלְגַ'וּ חִלוּ, פִי שַמְס.
+  promptHe: אום סמיר שואלת איך מזג האוויר בחוץ. {ענה|עני} לפי מה שיש עכשיו.

@@ -1,0 +1,146 @@
+id: u43.l11
+type: grammar
+titleHe: לימד, התלמד
+newItems: []
+reviewItems:
+- g.fa33al_tfa33al
+- g.ghayyar_tghayyar
+- c.ta3allamt
+- c.3allamni
+- c.kull_eshi_tghayyar
+- c.t2akhkhart
+- c.t3awwadt
+exercises:
+- kind: tip_card
+  titleHe: 'גשר: פיעל והתפעל'
+  bodyHe: |-
+    בעברית ובערבית אותה שיטה:
+    - לימד / התלמד ← {ar:علّم} / {ar:تعلّم}
+    - שינה / השתנה ← {ar:غيّر} / {ar:تغيّر}
+    - איחר ← {ar:تأخّر}, התרגל ← {ar:تعوّد}
+    ה-{ar:ت} בהתחלה = הפעולה חוזרת אליי.
+  examples:
+  - ar: غيّرت الشغل، وكلّ إشي تغيّر.
+    heTranslit: ע'ַיַּרְת אִשֻּׁע'וֹל, וּכֻּלּ אִשִי תְע'ַיַּר.
+    meaningHe: החלפתי עבודה, והכול השתנה.
+    speaker: karim
+  - ar: أبوي علّمني، وأنا تعلّمت.
+    heTranslit: אַבּוּי עַלַּמְנִי, וּאַנַא תְעַלַּמְת.
+    meaningHe: אבא שלי לימד אותי, ואני למדתי.
+    speaker: samira
+- kind: listen_select
+  prompt:
+    ar: غيّرت الشغل، وكلّ إشي تغيّر.
+    heTranslit: ע'ַיַּרְת אִשֻּׁע'וֹל, וּכֻּלּ אִשִי תְע'ַיַּר.
+    speaker: karim
+  options:
+  - החלפתי עבודה, והכול השתנה.
+  - העבודה השתנתה, ואני לא.
+  - לא החלפתי עבודה.
+  - למדתי הרבה בעבודה.
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: أنا تعلّمت، وأبوي علّمني.
+    heTranslit: אַנַא תְעַלַּמְת, וּאַבּוּי עַלַּמְנִי.
+    speaker: samira
+  gapIndex: 1
+  options:
+  - تعلّمت
+  - علّمني
+  - صلّحت
+  answer: 0
+  meaningHe: אני למדתי, ואבא שלי לימד אותי.
+  explainHe: 'אני למדתי בעצמי: {ar:تعلّمت}, עם {ar:ت}.'
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: علّم
+      heTranslit: עַלַּם
+    he: לימד
+  - ar:
+      ar: تعلّم
+      heTranslit: תְעַלַּם
+    he: למד
+  - ar:
+      ar: غيّر
+      heTranslit: ע'ַיַּר
+    he: שינה
+  - ar:
+      ar: تغيّر
+      heTranslit: תְע'ַיַּר
+    he: השתנה
+- kind: translate_select
+  promptHe: החלפתי עבודה, והכול השתנה
+  options:
+  - ar: غيّرت الشغل، وكلّ إشي تغيّر.
+    heTranslit: ע'ַיַּרְת אִשֻּׁע'וֹל, וּכֻּלּ אִשִי תְע'ַיַּר.
+  - ar: تغيّر الشغل.
+    heTranslit: תְע'ַיַּר אִשֻּׁע'וֹל.
+  - ar: تعلّمت بالشغل.
+    heTranslit: תְעַלַּמְת בִּשֻּׁע'וֹל.
+  - ar: تأخّرت بالشغل.
+    heTranslit: תְאַחַּ'רְת בִּשֻּׁע'וֹל.
+  answer: 0
+- kind: tile_build
+  promptHe: החלפתי עבודה ולמדתי הרבה
+  answer:
+    ar: غيّرت الشغل، وتعلّمت كتير.
+    heTranslit: ע'ַיַּרְת אִשֻּׁע'וֹל, וּתְעַלַּמְת כְּתִיר.
+  distractors:
+  - تغيّر
+  - علّمني
+- kind: say_he_to_ar
+  promptHe: התרגלתי
+  target:
+    ar: تعوّدت.
+    heTranslit: תְעַוַּדְת.
+- kind: say_he_to_ar
+  promptHe: איחרתי היום
+  target:
+    ar: تأخّرت اليوم.
+    heTranslit: תְאַחַּ'רְת אִלְיוֹם.
+- kind: type_ar
+  promptHe: לימד אותי
+  answers:
+  - علّمني
+  - علمني
+  answersTranslit:
+  - עלמני
+  - עללמני
+- kind: tile_build
+  promptHe: אבא שלי לימד אותי, ולמדתי מהר
+  answer:
+    ar: أبوي علّمني، وتعلّمت بسرعة.
+    heTranslit: אַבּוּי עַלַּמְנִי, וּתְעַלַּמְת בְּסֻרְעַה.
+  distractors:
+  - غيّرت
+  - تأخّرت
+- kind: say_he_to_ar
+  promptHe: הכול השתנה, ושיניתי את דעתי
+  target:
+    ar: كلّ إشي تغيّر، وغيّرت رأيي.
+    heTranslit: כֻּלּ אִשִי תְע'ַיַּר, וּע'ַיַּרְת רַאְיִי.
+- kind: speak
+  target:
+    ar: غيّرت رأيي.
+    heTranslit: ע'ַיַּרְת רַאְיִי.
+  promptHe: 'אמרו בקול: שיניתי את דעתי.'
+- kind: speak_respond
+  questionAudio:
+    ar: شو تغيّر بحياتك؟ / شو تغيّر بحياتِك؟
+    heTranslit: שוּ תְע'ַיַּר בְּחַיַאתַכּ? / שוּ תְע'ַיַּר בְּחַיַאתִכּ?
+    speaker: gilad
+    byGender:
+      m:
+        ar: شو تغيّر بحياتك؟
+        heTranslit: שוּ תְע'ַיַּר בְּחַיַאתַכּ?
+      f:
+        ar: شو تغيّر بحياتِك؟
+        heTranslit: שוּ תְע'ַיַּר בְּחַיַאתִכּ?
+  expected:
+  - ar: غيّرت الشغل، وتعلّمت كتير.
+    heTranslit: ע'ַיַּרְת אִשֻּׁע'וֹל, וּתְעַלַּמְת כְּתִיר.
+  - ar: تعلّمت عربي!
+    heTranslit: תְעַלַּמְת עַרַבִּי!
+  promptHe: גלעד שואל מה השתנה בחיים שלך. {ספר|ספרי}.
