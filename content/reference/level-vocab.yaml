@@ -66,15 +66,15 @@ words:
   - { level: A2, ar: ورا, he: מאחורי, items: [w.wara] }
   - { level: A2, ar: عن, he: על (נושא), catchUp: u15 }
   - { level: A2, ar: لحدّ, he: עד, items: [w.la7add] }
-  - { level: A2, ar: برّا, he: בחוץ, catchUp: u14 }
+  - { level: A2, ar: برّا, he: בחוץ, items: [c.barra_lblaad], lemma: true }
   - { level: A2, ar: حوالين, he: מסביב, catchUp: u21 }
   - { level: A2, ar: بدال, he: במקום, catchUp: u24 }
   # Conjunctions
   - { level: A1, ar: ولّا, he: או, items: [w.walla] }
   - { level: A1, ar: بس, he: אבל, items: [w.bas] }
   - { level: A1, ar: لأنّ, he: כי, items: [c.laannu, w.3ashaan], lemma: true }
-  - { level: A2, ar: إذا, he: אם, catchUp: u29 }
-  - { level: A2, ar: لو, he: לו, catchUp: u24 }
+  - { level: A2, ar: إذا, he: אם, items: [c.iza_biddak, g.iza_cond], lemma: true }
+  - { level: A2, ar: لو, he: לו, items: [c.law_ba3ref, g.law_cond], lemma: true }
   - { level: A2, ar: لمّا, he: כש-, items: [w.lamma] }
   - { level: A2, ar: بعدين, he: "ואז, אחר כך", items: [w.baadeen] }
   - { level: A2, ar: إنّو, he: ש-, items: [g.innu] }
@@ -294,8 +294,8 @@ words:
   - { level: A2, ar: فيلم, he: סרט, items: [w.film] }
   - { level: A2, ar: لعبة, he: משחק, items: [w.li3be] }
   - { level: A2, ar: الطقس, he: מזג אוויר, catchUp: u20 }
-  - { level: A2, ar: شتا, he: גשם, catchUp: u20 }
-  - { level: A2, ar: شمس, he: שמש, catchUp: u20 }
+  - { level: A2, ar: شتا, he: גשם, items: [w.shita] }
+  - { level: A2, ar: شمس, he: שמש, items: [w.shams] }
   - { level: A2, ar: بسّة, he: "חתול, כלב", catchUp: u14 }
   # Food and drink
   - { level: A1, ar: أكل, he: אוכל, items: [w.akel, c.akal] }
@@ -444,7 +444,7 @@ words:
   - { level: A2, ar: طلع, he: "לצאת, לעלות", items: [c.itla3], lemma: true }
   - { level: A2, ar: نزل, he: לרדת, items: [c.inzel], lemma: true }
   - { level: A2, ar: دخل, he: להיכנס, items: [c.udkhul], lemma: true }
-  - { level: A2, ar: ضلّ, he: להישאר, catchUp: u26 }
+  - { level: A2, ar: ضلّ, he: להישאר, items: [c.mndall], lemma: true }
   - { level: A2, ar: خلّص, he: לסיים, items: [c.khallis] }
   - { level: A2, ar: بلّش, he: להתחיל, catchUp: u24 }
   - { level: A2, ar: سافر, he: לנסוע לחו"ל, items: [c.saafart], lemma: true }
@@ -463,7 +463,7 @@ words:
   - { level: A2, ar: نضّف, he: לנקות, catchUp: u14 }
   - { level: A2, ar: عمل, he: לעשות, items: [c.3milt, c.3mil] }
   - { level: A2, ar: وصل, he: להגיע, items: [c.byoosal], lemma: true }
-  - { level: A2, ar: ترك, he: לעזוב, catchUp: u18 }
+  - { level: A2, ar: ترك, he: לעזוב, items: [c.batruk], lemma: true }
   - { level: A2, ar: خاف, he: לפחד, items: [c.ma_tkhaaf], lemma: true }
   - { level: A2, ar: تجوّز, he: להתחתן, items: [c.itjawwaz], lemma: true }
   - { level: A2, ar: جرّب, he: לנסות, catchUp: u23 }
@@ -701,3 +701,9 @@ words:
   - { level: B1, ar: قلب, he: להפוך, items: [c.iqlib], lemma: true }
   - { level: B1, ar: مفاجأة, he: הפתעה, items: [w.mfaaja2a] }
   - { level: B1, ar: ياه, he: אותו (אחרי "לי"), items: [g.yaah, c.aateeni_yaah], lemma: true }
+  # Taught by u36
+  - { level: B1, ar: لولا, he: אלמלא, items: [c.lawlaak, f.lawla_X], lemma: true }
+  - { level: B1, ar: وإلّا, he: אחרת, items: [c.willa] }
+  - { level: B1, ar: على حسب, he: תלוי, items: [c.3ala_hasab] }
+  - { level: B1, ar: تأخّر, he: לאחר, items: [c.mnit2akhkhar, w.mit2akhkher], lemma: true }
+  - { level: B1, ar: لوتو, he: לוטו, items: [w.lotto] }

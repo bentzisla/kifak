@@ -1,0 +1,463 @@
+items:
+- id: g.iza_cond
+  kind: grammar
+  text:
+    ar: إذا بدّك · إذا في وقت · إذا شتّت · إذا إجيت
+    heTranslit: אִזַא בִּדַּכּ · אִזַא פִי וַאְת · אִזַא שַתַּת · אִזַא אִג'ִית
+  he:
+  - '"אם": {ar:إذا} + משפט. אחרי {ar:إذا} גם עבר מדבר על העתיד'
+  importance: 1
+  heExamples:
+  - אם אתה רוצה
+  - אם יש זמן
+  - אם ירד גשם
+  - אם תבוא
+  audio: []
+  introducedIn: u36.l1
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.iza_fi_wa2t
+  kind: chunk
+  text:
+    ar: إذا في وقت
+    heTranslit: אִזַא פִי וַאְת
+  he:
+  - אם יש זמן
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l1
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.iza_ijeet
+  kind: chunk
+  text:
+    ar: إذا إجيت / إذا إجيتي
+    heTranslit: אִזַא אִג'ִית / אִזַא אִג'ִיתִי
+    byGender:
+      m:
+        ar: إذا إجيت
+        heTranslit: אִזַא אִג'ִית
+      f:
+        ar: إذا إجيتي
+        heTranslit: אִזַא אִג'ִיתִי
+  he:
+  - אם {תבוא|תבואי}
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l1
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.mnrooh
+  kind: chunk
+  text:
+    ar: منروح
+    heTranslit: מִנְרוּח
+  he:
+  - אנחנו הולכים
+  - נלך
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u36.l1
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.iza_shattat
+  kind: chunk
+  text:
+    ar: إذا شتّت
+    heTranslit: אִזַא שַתַּת
+  he:
+  - אם ירד גשם
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l1
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.shita
+  kind: word
+  text:
+    ar: شتا
+    heTranslit: שִתַא
+  he:
+  - גשם
+  - חורף
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u36.l1
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.mndall
+  kind: chunk
+  text:
+    ar: منضلّ
+    heTranslit: מִנְצַ'ל
+  he:
+  - נישאר
+  - אנחנו נשארים
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u36.l1
+  tags:
+  - u36
+  reviewStatus: draft
+- id: g.law_cond
+  kind: grammar
+  text:
+    ar: لو بعرف · لو عندي · لو كنت · كان قلتلّك · كان رحت
+    heTranslit: לַו בַּעְרֵף · לַו עִנְדִי · לַו כֻּנְת · כַּאן אֻלְתִלַּכּ · כַּאן רֻחְת
+  he:
+  - '"לו": {ar:لو} למשהו שלא קורה. התוצאה: {ar:كان} + עבר'
+  importance: 1
+  heExamples:
+  - לו ידעתי
+  - לו היה לי
+  - לו הייתי
+  - הייתי אומר לך
+  - הייתי הולך
+  audio: []
+  introducedIn: u36.l2
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.law_ba3ref
+  kind: chunk
+  text:
+    ar: لو بعرف
+    heTranslit: לַו בַּעְרֵף
+  he:
+  - לו ידעתי
+  - אילו ידעתי
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l2
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.kaan_ultillak
+  kind: chunk
+  text:
+    ar: كان قلتلّك / كان قلتلِّك
+    heTranslit: כַּאן אֻלְתִלַּכּ / כַּאן אֻלְתִלִּכּ
+    byGender:
+      m:
+        ar: كان قلتلّك
+        heTranslit: כַּאן אֻלְתִלַּכּ
+      f:
+        ar: كان قلتلِّك
+        heTranslit: כַּאן אֻלְתִלִּכּ
+  he:
+  - '{הייתי אומר|הייתי אומרת} לך'
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l2
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.law_3indi_wa2t
+  kind: chunk
+  text:
+    ar: لو عندي وقت
+    heTranslit: לַו עִנְדִי וַאְת
+  he:
+  - לו היה לי זמן
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l2
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.kaan_ruht
+  kind: chunk
+  text:
+    ar: كان رحت
+    heTranslit: כַּאן רֻחְת
+  he:
+  - '{הייתי הולך|הייתי הולכת}'
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l2
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.law_kunt_mahallak
+  kind: chunk
+  text:
+    ar: لو كنت محلّك / لو كنت محلِّك
+    heTranslit: לַו כֻּנְת מַחַלַּכּ / לַו כֻּנְת מַחַלִּכּ
+    byGender:
+      m:
+        ar: لو كنت محلّك
+        heTranslit: לַו כֻּנְת מַחַלַּכּ
+      f:
+        ar: لو كنت محلِّك
+        heTranslit: לַו כֻּנְת מַחַלִּכּ
+  he:
+  - אילו הייתי במקומך
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l2
+  tags:
+  - u36
+  reviewStatus: draft
+- id: g.willa_lawla
+  kind: grammar
+  text:
+    ar: وإلّا · لولا · لولاك
+    heTranslit: וּאִלַּא · לַוְלַא · לַוְלַאכּ
+  he:
+  - '{ar:وإلّا} = אחרת. {ar:لولا} = אלמלא, בלי'
+  importance: 2
+  heExamples:
+  - אחרת
+  - אלמלא
+  - בלעדיך
+  audio: []
+  introducedIn: u36.l3
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.willa
+  kind: chunk
+  text:
+    ar: وإلّا
+    heTranslit: וּאִלַּא
+  he:
+  - אחרת
+  - ואם לא
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l3
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.mnit2akhkhar
+  kind: chunk
+  text:
+    ar: منتأخّر
+    heTranslit: מְנִתְאַחַּ'ר
+  he:
+  - נאחר
+  - אנחנו מאחרים
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u36.l3
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.lawlaak
+  kind: chunk
+  text:
+    ar: لولاك / لولاكِ
+    heTranslit: לַוְלַאכּ / לַוְלַאכִּ
+    byGender:
+      m:
+        ar: لولاك
+        heTranslit: לַוְלַאכּ
+      f:
+        ar: لولاكِ
+        heTranslit: לַוְלַאכִּ
+  he:
+  - בלעדיך
+  - אלמלא {אתה|את}
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l3
+  tags:
+  - u36
+  reviewStatus: draft
+- id: f.lawla_X
+  kind: frame
+  text:
+    ar: لولا ___
+    heTranslit: לַוְלַא ___
+  he:
+  - אלמלא ___
+  - בלי ___
+  importance: 2
+  audio: []
+  introducedIn: u36.l3
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.3rift
+  kind: chunk
+  text:
+    ar: عرفت
+    heTranslit: עְרִפְת
+  he:
+  - ידעתי
+  - הבנתי
+  - גיליתי
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u36.l3
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.ma_kunt_3rift
+  kind: chunk
+  text:
+    ar: ما كنت عرفت
+    heTranslit: מַא כֻּנְת עְרִפְת
+  he:
+  - לא {הייתי יודע|הייתי יודעת}
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l3
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.lotto
+  kind: word
+  text:
+    ar: لوتو
+    heTranslit: לוֹתוֹ
+  he:
+  - לוטו
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u36.l4
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.rbiht
+  kind: chunk
+  text:
+    ar: ربحت
+    heTranslit: רְבִּחְת
+  he:
+  - זכיתי
+  - הרווחתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u36.l4
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.bsaafer
+  kind: chunk
+  text:
+    ar: بسافر
+    heTranslit: בְּסַאפֵר
+  he:
+  - אני {נוסע|נוסעת}
+  - אסע
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u36.l4
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.barra_lblaad
+  kind: chunk
+  text:
+    ar: برّا البلاد
+    heTranslit: בַּרַּא אִלְבְּלַאד
+  he:
+  - לחו"ל
+  - בחו"ל
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l4
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.bashtri
+  kind: chunk
+  text:
+    ar: بشتري
+    heTranslit: בַּשְתְרִי
+  he:
+  - אני {קונה|קונה}
+  - אקנה
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u36.l4
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.batruk
+  kind: chunk
+  text:
+    ar: بترك
+    heTranslit: בַּתְרֻכּ
+  he:
+  - אני {עוזב|עוזבת}
+  - אעזוב
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u36.l4
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.shu_mni3mal
+  kind: chunk
+  text:
+    ar: شو منعمل؟
+    heTranslit: שוּ מְנִעְמַל?
+  he:
+  - מה נעשה?
+  - מה אנחנו עושים?
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l5
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.3ala_hasab
+  kind: chunk
+  text:
+    ar: على حسب
+    heTranslit: עַלַא חַסַבּ
+  he:
+  - תלוי
+  - לפי
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l5
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.shams
+  kind: word
+  text:
+    ar: شمس
+    heTranslit: שַמְס
+  he:
+  - שמש
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u36.l5
+  tags:
+  - u36
+  reviewStatus: draft

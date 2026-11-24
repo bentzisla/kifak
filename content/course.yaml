@@ -190,6 +190,7 @@ sections:
     dir: u35-object-pronouns
   - id: u36
     titleHe: אם ולו
+    dir: u36-if
   - id: u37
     titleHe: משפטים מורכבים
   - id: u38

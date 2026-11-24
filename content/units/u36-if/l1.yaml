@@ -1,0 +1,152 @@
+id: u36.l1
+type: frame
+titleHe: אם יש זמן
+newItems:
+- g.iza_cond
+- c.iza_fi_wa2t
+- c.iza_ijeet
+- c.mnrooh
+- c.iza_shattat
+- w.shita
+- c.mndall
+reviewItems:
+- c.iza_biddak
+- w.ba7r
+- w.bukra
+- c.sawa
+- w.bayt
+- w.elyom
+- c.yalla
+exercises:
+- kind: intro_card
+  item: g.iza_cond
+- kind: tip_card
+  titleHe: אם
+  bodyHe: |-
+    כבר מכירים {ar:إذا بدّك} = אם אתה רוצה.
+    {ar:إذا} = אם, ואחריו משפט שלם:
+    - {ar:إذا في وقت} = אם יש זמן
+    - {ar:إذا إجيت} = אם תבוא
+    - {ar:إذا شتّت} = אם ירד גשם
+    שימו לב: אחרי {ar:إذا} בא לפעמים עבר ({ar:إجيت}, {ar:شتّت}), והכוונה לעתיד.
+  examples:
+  - ar: إذا في وقت، منروح على البحر.
+    heTranslit: אִזַא פִי וַאְת, מִנְרוּח עַלַא אִלְבַּחְר.
+    meaningHe: אם יש זמן, נלך לים.
+    speaker: samira
+  - ar: إذا بدّك، منروح سوا.
+    heTranslit: אִזַא בִּדַּכּ, מִנְרוּח סַוַא.
+    meaningHe: אם אתה רוצה, נלך ביחד.
+    speaker: karim
+- kind: intro_card
+  item: c.iza_fi_wa2t
+- kind: listen_select
+  prompt:
+    ar: إذا في وقت بكرا، منروح على البحر.
+    heTranslit: אִזַא פִי וַאְת בֻּכְּרַא, מִנְרוּח עַלַא אִלְבַּחְר.
+    speaker: shir
+  options:
+  - אם יש זמן מחר, נלך לים.
+  - אם אין זמן מחר, נישאר בבית.
+  - מחר יש זמן, הלכנו לים.
+  - לו היה זמן, היינו הולכים לים.
+  answer: 0
+- kind: intro_card
+  item: c.iza_ijeet
+- kind: intro_card
+  item: c.mnrooh
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: إذا في وقت
+      heTranslit: אִזַא פִי וַאְת
+    he: אם יש זמן
+  - ar:
+      ar: إذا إجيت
+      heTranslit: אִזַא אִג'ִית
+    he: אם תבוא
+  - ar:
+      ar: منروح
+      heTranslit: מִנְרוּח
+    he: נלך
+  - ar:
+      ar: إذا بدّك
+      heTranslit: אִזַא בִּדַּכּ
+    he: אם אתה רוצה
+  - ar:
+      ar: بكرا
+      heTranslit: בֻּכְּרַא
+    he: מחר
+- kind: fill_gap
+  sentence:
+    ar: كريم، إذا إجيت بكرا، منروح سوا.
+    heTranslit: כַּרִים, אִזַא אִג'ִית בֻּכְּרַא, מִנְרוּח סַוַא.
+    speaker: samira
+  gapIndex: 4
+  options:
+  - منروح
+  - بروح
+  - رحت
+  answer: 0
+  meaningHe: כרים, אם תבוא מחר, נלך ביחד.
+  explainHe: '{ar:منروح} = אנחנו הולכים, נלך. {ar:بروح} = אני הולך.'
+- kind: intro_card
+  item: c.iza_shattat
+- kind: intro_card
+  item: w.shita
+- kind: intro_card
+  item: c.mndall
+- kind: listen_select
+  prompt:
+    ar: إذا شتّت بكرا، منضلّ بالبيت.
+    heTranslit: אִזַא שַתַּת בֻּכְּרַא, מִנְצַ'ל בִּלְבֵּית.
+    speaker: karim
+  options:
+  - אם ירד גשם מחר, נישאר בבית.
+  - אם ירד גשם מחר, נלך לים.
+  - ירד גשם אתמול, ונשארנו בבית.
+  - אם יש שמש מחר, נישאר בבית.
+  answer: 0
+- kind: translate_select
+  promptHe: אם {תבוא|תבואי}, נלך ביחד
+  options:
+  - ar: إذا إجيت، منروح سوا. / إذا إجيتي، منروح سوا.
+    heTranslit: אִזַא אִג'ִית, מִנְרוּח סַוַא. / אִזַא אִג'ִיתִי, מִנְרוּח סַוַא.
+    byGender:
+      m:
+        ar: إذا إجيت، منروح سوا.
+        heTranslit: אִזַא אִג'ִית, מִנְרוּח סַוַא.
+      f:
+        ar: إذا إجيتي، منروح سوا.
+        heTranslit: אִזַא אִג'ִיתִי, מִנְרוּח סַוַא.
+  - ar: إذا شتّت، منضلّ بالبيت.
+    heTranslit: אִזַא שַתַּת, מִנְצַ'ל בִּלְבֵּית.
+  - ar: إذا في وقت، منروح.
+    heTranslit: אִזַא פִי וַאְת, מִנְרוּח.
+  - ar: إذا بدّك، بروح.
+    heTranslit: אִזַא בִּדַּכּ, בְּרוּח.
+  answer: 0
+- kind: tile_build
+  promptHe: אם ירד גשם, נישאר בבית
+  answer:
+    ar: إذا شتّت، منضلّ بالبيت.
+    heTranslit: אִזַא שַתַּת, מִנְצַ'ל בִּלְבֵּית.
+  distractors:
+  - منروح
+  - البحر
+- kind: speak
+  target:
+    ar: إذا في وقت، منروح على البحر.
+    heTranslit: אִזַא פִי וַאְת, מִנְרוּח עַלַא אִלְבַּחְר.
+  promptHe: 'אמרו בקול: אם יש זמן, נלך לים.'
+- kind: speak_respond
+  questionAudio:
+    ar: بكرا منروح على البحر؟
+    heTranslit: בֻּכְּרַא מִנְרוּח עַלַא אִלְבַּחְר?
+    speaker: samira
+  expected:
+  - ar: إذا في وقت، منروح.
+    heTranslit: אִזַא פִי וַאְת, מִנְרוּח.
+  - ar: إذا شتّت، منضلّ بالبيت.
+    heTranslit: אִזַא שַתַּת, מִנְצַ'ל בִּלְבֵּית.
+  promptHe: 'סמירה שואלת אם הולכים מחר לים. {ענה|עני}: אם יש זמן, נלך.'

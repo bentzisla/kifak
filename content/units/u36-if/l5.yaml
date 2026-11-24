@@ -1,0 +1,140 @@
+id: u36.l5
+type: real_life
+titleHe: מה עושים מחר?
+newItems:
+- c.shu_mni3mal
+- c.3ala_hasab
+- w.shams
+reviewItems:
+- c.iza_fi_wa2t
+- c.iza_shattat
+- c.mndall
+- c.mnrooh
+- c.ya_reet
+- w.ba7r
+- w.bukra
+- c.inshallah
+- c.bshoofak
+exercises:
+- kind: intro_card
+  item: c.shu_mni3mal
+- kind: intro_card
+  item: c.3ala_hasab
+- kind: intro_card
+  item: w.shams
+- kind: listen_select
+  prompt:
+    ar: شو منعمل بكرا؟ إذا في شمس، منروح على البحر.
+    heTranslit: שוּ מְנִעְמַל בֻּכְּרַא? אִזַא פִי שַמְס, מִנְרוּח עַלַא אִלְבַּחְר.
+    speaker: samira
+  options:
+  - מה נעשה מחר? אם יש שמש, נלך לים.
+  - מה עשינו אתמול? הלכנו לים.
+  - מה נעשה מחר? אם יורד גשם, נלך לים.
+  - מחר יש שמש, אז נישאר בבית.
+  answer: 0
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: مرحبا! شو منعمل بكرا؟
+      heTranslit: מַרְחַבַּא! שוּ מְנִעְמַל בֻּכְּרַא?
+  - speaker: user
+    text:
+      ar: على حسب. إذا في شمس، منروح على البحر.
+      heTranslit: עַלַא חַסַבּ. אִזַא פִי שַמְס, מִנְרוּח עַלַא אִלְבַּחְר.
+    userTask: select
+    options:
+    - ar: على حسب. إذا في شمس، منروح على البحر.
+      heTranslit: עַלַא חַסַבּ. אִזַא פִי שַמְס, מִנְרוּח עַלַא אִלְבַּחְר.
+    - ar: لولاكِ، ما كنت عرفت.
+      heTranslit: לַוְלַאכִּ, מַא כֻּנְת עְרִפְת.
+    - ar: لو ربحت، بسافر.
+      heTranslit: לַו רְבִּחְת, בְּסַאפֵר.
+    answer: 0
+    hintHe: '{אמור|אמרי}: תלוי. אם יש שמש, נלך לים.'
+  - speaker: samira
+    text:
+      ar: وإذا شتّت؟
+      heTranslit: וּאִזַא שַתַּת?
+  - speaker: user
+    text:
+      ar: إذا شتّت، منضلّ بالبيت.
+      heTranslit: אִזַא שַתַּת, מִנְצַ'ל בִּלְבֵּית.
+    userTask: speak
+    hintHe: '{אמור|אמרי}: אם ירד גשם, נישאר בבית.'
+  - speaker: samira
+    text:
+      ar: يا ريت في شمس! بدّي أروح على البحر.
+      heTranslit: יַא רֵית פִי שַמְס! בִּדִּי אַרוּח עַלַא אִלְבַּחְר.
+  - speaker: user
+    text:
+      ar: وأنا كمان! يلّا، إن شاء الله في شمس.
+      heTranslit: וּאַנַא כַּמַאן! יַלַּא, אִנְשַאלְלַה פִי שַמְס.
+    userTask: tile_build
+    distractors:
+    - شتا
+    - لو
+    hintHe: גם אני! יאללה, אם ירצה השם תהיה שמש.
+  - speaker: samira
+    text:
+      ar: بس تعال بكّير، وإلّا منتأخّر. / بس تعالي بكّير، وإلّا منتأخّر.
+      heTranslit: בַּס תַעַאל בַּכִּיר, וּאִלַּא מְנִתְאַחַּ'ר. / בַּס תַעַאלִי בַּכִּיר, וּאִלַּא מְנִתְאַחַּ'ר.
+      byGender:
+        m:
+          ar: بس تعال بكّير، وإلّا منتأخّر.
+          heTranslit: בַּס תַעַאל בַּכִּיר, וּאִלַּא מְנִתְאַחַּ'ר.
+        f:
+          ar: بس تعالي بكّير، وإلّا منتأخّر.
+          heTranslit: בַּס תַעַאלִי בַּכִּיר, וּאִלַּא מְנִתְאַחַּ'ר.
+  - speaker: user
+    text:
+      ar: ماشي! بشوفِك بكرا.
+      heTranslit: מַאשִי! בְּשׁוּפִכּ בֻּכְּרַא.
+    userTask: say
+    hintHe: בסדר! נתראה מחר.
+- kind: translate_select
+  promptHe: מה נעשה מחר?
+  options:
+  - ar: شو منعمل بكرا؟
+    heTranslit: שוּ מְנִעְמַל בֻּכְּרַא?
+  - ar: شو عملت مبارح؟
+    heTranslit: שוּ עְמִלְת מְבַּארֵח?
+  - ar: وين منروح هلّق؟
+    heTranslit: וֵין מִנְרוּח הַלַּא?
+  - ar: على حسب.
+    heTranslit: עַלַא חַסַבּ.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: תלוי. אם יש שמש, נלך לים
+  target:
+    ar: على حسب. إذا في شمس، منروح على البحر.
+    heTranslit: עַלַא חַסַבּ. אִזַא פִי שַמְס, מִנְרוּח עַלַא אִלְבַּחְר.
+- kind: tile_build
+  promptHe: אם ירד גשם מחר, נישאר בבית
+  answer:
+    ar: إذا شتّت بكرا، منضلّ بالبيت.
+    heTranslit: אִזַא שַתַּת בֻּכְּרַא, מִנְצַ'ל בִּלְבֵּית.
+  distractors:
+  - شمس
+  - منروح
+- kind: type_ar
+  promptHe: שמש
+  answers:
+  - شمس
+- kind: say_he_to_ar
+  promptHe: מה נעשה מחר?
+  target:
+    ar: شو منعمل بكرا؟
+    heTranslit: שוּ מְנִעְמַל בֻּכְּרַא?
+- kind: speak_respond
+  questionAudio:
+    ar: منروح على البحر بكرا؟
+    heTranslit: מִנְרוּח עַלַא אִלְבַּחְר בֻּכְּרַא?
+    speaker: samira
+  expected:
+  - ar: على حسب. إذا في شمس، منروح.
+    heTranslit: עַלַא חַסַבּ. אִזַא פִי שַמְס, מִנְרוּח.
+  - ar: إذا شتّت، منضلّ بالبيت.
+    heTranslit: אִזַא שַתַּת, מִנְצַ'ל בִּלְבֵּית.
+  promptHe: 'סמירה שואלת אם הולכים לים מחר. {ענה|עני}: תלוי. אם יש שמש, נלך.'
