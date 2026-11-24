@@ -1,0 +1,136 @@
+id: u43.l2
+type: frame
+titleHe: שיניתי, השתנה
+newItems:
+- g.ghayyar_tghayyar
+- c.ghayyart
+- c.kull_eshi_tghayyar
+- c.ma_tghayyart
+- c.ghayyart_ra2yi
+reviewItems:
+- c.ta3allamt
+- c.3allamni
+- w.zamaan
+- c.bra2yi
+exercises:
+- kind: intro_card
+  item: g.ghayyar_tghayyar
+- kind: intro_card
+  item: c.ghayyart
+- kind: listen_select
+  prompt:
+    ar: غيّرت التلفون، هاد جديد.
+    heTranslit: ע'ַיַּרְת אִתִּלִפוֹן, הַאד גְ'דִיד.
+    speaker: majd
+  options:
+  - החלפתי את הטלפון, זה חדש.
+  - תיקנתי את הטלפון.
+  - הטלפון שלי ישן.
+  - הטלפון התקלקל.
+  answer: 0
+- kind: intro_card
+  item: c.kull_eshi_tghayyar
+- kind: intro_card
+  item: c.ma_tghayyart
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: غيّرت
+      heTranslit: ע'ַיַּרְת
+    he: שיניתי
+  - ar:
+      ar: تغيّر
+      heTranslit: תְע'ַיַּר
+    he: השתנה
+  - ar:
+      ar: تعلّمت
+      heTranslit: תְעַלַּמְת
+    he: למדתי
+  - ar:
+      ar: علّم
+      heTranslit: עַלַּם
+    he: לימד
+- kind: intro_card
+  item: c.ghayyart_ra2yi
+- kind: fill_gap
+  sentence:
+    ar: كلّ إشي تغيّر هون!
+    heTranslit: כֻּלּ אִשִי תְע'ַיַּר הוֹן!
+    speaker: gilad
+  gapIndex: 2
+  options:
+  - تغيّر
+  - غيّرت
+  - تعلّمت
+  answer: 0
+  meaningHe: הכול השתנה פה!
+  explainHe: 'הכול השתנה מעצמו: {ar:تغيّر}, עם {ar:ت}.'
+- kind: tile_build
+  promptHe: שיניתי את דעתי
+  answer:
+    ar: غيّرت رأيي.
+    heTranslit: ע'ַיַּרְת רַאְיִי.
+  distractors:
+  - تغيّر
+  - علّمني
+- kind: translate_select
+  promptHe: לא השתנית
+  options:
+  - ar: ما تغيّرت. / ما تغيّرتي.
+    heTranslit: מַא תְע'ַיַּרְת. / מַא תְע'ַיַּרְתִי.
+    byGender:
+      m:
+        ar: ما تغيّرت.
+        heTranslit: מַא תְע'ַיַּרְת.
+      f:
+        ar: ما تغيّرتي.
+        heTranslit: מַא תְע'ַיַּרְתִי.
+  - ar: كلّ إشي تغيّر.
+    heTranslit: כֻּלּ אִשִי תְע'ַיַּר.
+  - ar: غيّرت رأيي.
+    heTranslit: ע'ַיַּרְת רַאְיִי.
+  - ar: تعلّمت كتير.
+    heTranslit: תְעַלַּמְת כְּתִיר.
+  answer: 0
+- kind: type_ar
+  promptHe: שיניתי
+  answers:
+  - غيّرت
+  - غيرت
+  answersTranslit:
+  - ע'יירת
+  - עיירת
+  - ע'ירת
+- kind: say_he_to_ar
+  promptHe: הכול השתנה
+  target:
+    ar: كلّ إشي تغيّر.
+    heTranslit: כֻּלּ אִשִי תְע'ַיַּר.
+- kind: say_he_to_ar
+  promptHe: החלפתי את הטלפון
+  target:
+    ar: غيّرت التلفون.
+    heTranslit: ע'ַיַּרְת אִתִּלִפוֹן.
+- kind: say_he_to_ar
+  promptHe: שיניתי את דעתי
+  target:
+    ar: غيّرت رأيي.
+    heTranslit: ע'ַיַּרְת רַאְיִי.
+- kind: speak_respond
+  questionAudio:
+    ar: والله ما تغيّرت! / والله ما تغيّرتي!
+    heTranslit: וַלְלַה מַא תְע'ַיַּרְת! / וַלְלַה מַא תְע'ַיַּרְתִי!
+    speaker: gilad
+    byGender:
+      m:
+        ar: والله ما تغيّرت!
+        heTranslit: וַלְלַה מַא תְע'ַיַּרְת!
+      f:
+        ar: والله ما تغيّرتي!
+        heTranslit: וַלְלַה מַא תְע'ַיַּרְתִי!
+  expected:
+  - ar: ولا إنتَ! بس كلّ إشي تغيّر هون.
+    heTranslit: וַלַא אִנְתֶה! בַּס כֻּלּ אִשִי תְע'ַיַּר הוֹן.
+  - ar: يسلمو! كلّ إشي تغيّر.
+    heTranslit: יִסְלַמוּ! כֻּלּ אִשִי תְע'ַיַּר.
+  promptHe: 'גלעד אומר שלא השתנית. {ענה|עני}: גם אתה לא! אבל הכול השתנה פה.'

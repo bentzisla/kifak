@@ -263,6 +263,16 @@
     ]
   },
   {
+    "key": "016977dc4344fc3e",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَه، جَرَّبْت كُلّ إِشِي.",
+    "heTranslit": "אַהּ, גַ'רַּבְּת כֻּלּ אִשִי.",
+    "sources": [
+      "u43.l5#3:dialogue",
+      "u43.l5#9:speak_respond"
+    ]
+  },
+  {
     "key": "016fe20e10b2ab13",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بِتَعْرِفِينِي؟",
@@ -334,6 +344,17 @@
     "heTranslit": "אַלְלַה יִנְעִם עַלֵיכּ יַא כַּרִים!",
     "sources": [
       "u25.l4#17:speak_respond"
+    ]
+  },
+  {
+    "key": "01bfbd48fe97bf9e",
+    "voice": "char:abu_samir",
+    "ttsText": "مَا تِخَاف، بَصَلِّح إِتِّلِفُون بُكْرَا.",
+    "heTranslit": "מַא תְח'ַאף, בַּצַלֵּח אִתִּלִפוֹן בֻּכְּרַא.",
+    "speaker": "abu_samir",
+    "gender": "m",
+    "sources": [
+      "u43.l5#3:dialogue"
     ]
   },
   {
@@ -635,6 +656,17 @@
     ]
   },
   {
+    "key": "02f624ae35c099b5",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَاسِف، تِأَخَّرْت بِشُّغُول.",
+    "heTranslit": "אַאסֵף, תְאַחַּ'רְת בִּשֻּׁע'וֹל.",
+    "sources": [
+      "u43.l4#13:speak_respond",
+      "u43.l7#12:speak_respond",
+      "u43.l7#5:dialogue"
+    ]
+  },
+  {
     "key": "02fdb170f18aad54",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بِيأْدَر",
@@ -688,6 +720,15 @@
     "sources": [
       "deep.u31.d1#12:tip_card",
       "u31.l1#9:tip_card"
+    ]
+  },
+  {
+    "key": "031c2526d8e46fac",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِعَلَّمْت بِتِّلِفُون، وَبِشُّغُول.",
+    "heTranslit": "תְעַלַּמְת בִּתִּלִפוֹן, וּבִּשֻּׁע'וֹל.",
+    "sources": [
+      "u43.l10#1:dialogue"
     ]
   },
   {
@@ -962,6 +1003,15 @@
     ]
   },
   {
+    "key": "0449669b55c3e387",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "نَظَّفْت إِلْمَطْبَخ.",
+    "heTranslit": "נַט'ַּפְת אִלְמַטְבַּח'.",
+    "sources": [
+      "u43.l7#11:translate_select"
+    ]
+  },
+  {
     "key": "0449b875c7846091",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "شُو أَالَت إِدُّكْتُورَه لِأَبُو سَمِير؟",
@@ -986,6 +1036,15 @@
     "heTranslit": "אַלְלַה יְח'ַלִּיכִּ, בַּס בִּדִּי אַרוּח. מִנְשׁוּפְכֻּם!",
     "sources": [
       "u26.l5#12:dialogue"
+    ]
+  },
+  {
+    "key": "04686eb21969977c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "صَلَّح، نَظَّف، رَتَّب",
+    "heTranslit": "צַלַּח · נַט'ַּף · רַתַּבּ",
+    "sources": [
+      "lexicon:g.fa33al_house"
     ]
   },
   {
@@ -1082,6 +1141,17 @@
       "r02.l3#14:type_translit",
       "r02.l3#17:match_pairs",
       "u10.l7#9:match_pairs"
+    ]
+  },
+  {
+    "key": "04b4ae9ec113dd12",
+    "voice": "char:rana",
+    "ttsText": "مِين عَلَّمِك عَرَبِي؟",
+    "heTranslit": "מִין עַלַּמִכּ עַרַבִּי?",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u43.l10#8:speak_respond"
     ]
   },
   {
@@ -2038,6 +2108,15 @@
     ]
   },
   {
+    "key": "092b0ed5ea99f190",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِأَخَّرَت بِشُّغُول.",
+    "heTranslit": "תְאַחַּ'רַת בִּשֻּׁע'וֹל.",
+    "sources": [
+      "u43.l12#1:translate_select"
+    ]
+  },
+  {
     "key": "092f61a47d2653dc",
     "voice": "char:karim",
     "ttsText": "فَاهِم عَلَيّ؟",
@@ -2293,6 +2372,17 @@
     ]
   },
   {
+    "key": "0a23524a9a349c0a",
+    "voice": "char:karim",
+    "ttsText": "بِرَافُو! إِنْتِ شَاطْرِه.",
+    "heTranslit": "בְּרַאפוֹ! אִנְתִ שַאטְרֶה.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l7#5:dialogue"
+    ]
+  },
+  {
     "key": "0a267af59cc18301",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بَشُوف",
@@ -2308,6 +2398,15 @@
     "heTranslit": "צַחְתֵין!",
     "sources": [
       "u25.l6#0:story"
+    ]
+  },
+  {
+    "key": "0a2ab3f270206a2b",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "جَرّبِي كَمَان مَرَّه.",
+    "heTranslit": "גַ'רְּבִּי כַּמַאן מַרַּה.",
+    "sources": [
+      "u43.l5#6:tile_build"
     ]
   },
   {
@@ -2480,6 +2579,17 @@
     ]
   },
   {
+    "key": "0af39a384ca04d87",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَبُوي عَلَّمْنِي.",
+    "heTranslit": "אַבּוּי עַלַּמְנִי.",
+    "sources": [
+      "u43.l1#12:speak",
+      "u43.l1#13:speak_respond",
+      "u43.l10#8:speak_respond"
+    ]
+  },
+  {
     "key": "0af595609350006e",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "كَرِيم كَان فِي إِشُّغُول.",
@@ -2539,6 +2649,18 @@
     ]
   },
   {
+    "key": "0b5f12e17e3a62db",
+    "voice": "char:samira",
+    "ttsText": "نَظَّفْت إِلْمَطْبَخ، وَكَرِيم صَلَّح إِلْبَاب.",
+    "heTranslit": "נַט'ַּפְת אִלְמַטְבַּח', וּכַּרִים צַלַּח אִלְבַּאבּ.",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l7#0:tip_card",
+      "u43.l7#1:listen_select"
+    ]
+  },
+  {
     "key": "0b606815a0e5d7d5",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "وَعَلِيكُم إِسَّلَام! أَنَا سَاكِن بِتِل أَبِيب.",
@@ -2584,6 +2706,17 @@
     "heTranslit": "סַבְּעִין",
     "sources": [
       "u11.l7#11:match_pairs"
+    ]
+  },
+  {
+    "key": "0b87bfc4e7d64a21",
+    "voice": "char:gilad",
+    "ttsText": "مَا تِغَيَّرْتِي!",
+    "heTranslit": "מַא תְע'ַיַּרְתִי!",
+    "speaker": "gilad",
+    "gender": "m",
+    "sources": [
+      "u43.l9#2:speak_respond"
     ]
   },
   {
@@ -2639,6 +2772,17 @@
     "sources": [
       "lexicon:c.booja3ni",
       "lexicon:f.booja3ni_X"
+    ]
+  },
+  {
+    "key": "0bac52671e0168da",
+    "voice": "char:rana",
+    "ttsText": "مُمْتَاز! جَرّبِي كَمَان مَرَّه، بِسُرْعَه.",
+    "heTranslit": "מֻמְתַאז! גַ'רְּבִּי כַּמַאן מַרַּה, בְּסֻרְעַה.",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u43.l10#1:dialogue"
     ]
   },
   {
@@ -2932,6 +3076,17 @@
     ]
   },
   {
+    "key": "0ca6d2baf612e9eb",
+    "voice": "char:samira",
+    "ttsText": "إِلْبَاب خَرْبَان!",
+    "heTranslit": "אִלְבַּאבּ ח'ַרְבַּאן!",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l12#2:speak_respond"
+    ]
+  },
+  {
     "key": "0cc665c3316522f4",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "مِش أَصْدِي، سَامْحِينِي.",
@@ -3174,6 +3329,15 @@
       "lexicon:c.ishta2tillo",
       "u38.l1#10:translate_select",
       "u38.l1#6:match_pairs"
+    ]
+  },
+  {
+    "key": "0e324be9bc763cf6",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "جَرَّبْت كُلّ إِشِي.",
+    "heTranslit": "גַ'רַּבְּת כֻּלּ אִשִי.",
+    "sources": [
+      "u43.l5#4:translate_select"
     ]
   },
   {
@@ -3563,6 +3727,15 @@
     "sources": [
       "deep.u31.d3#13:dialogue",
       "u31.l3#14:dialogue"
+    ]
+  },
+  {
+    "key": "0f66d7b177a2da20",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بِدِّي أِرُوح بَرَّا.",
+    "heTranslit": "בִּדִּי אְרוּח בַּרַּא.",
+    "sources": [
+      "u43.l9#1:translate_select"
     ]
   },
   {
@@ -4286,6 +4459,17 @@
     ]
   },
   {
+    "key": "128e93fb31229258",
+    "voice": "char:abu_samir",
+    "ttsText": "مَا تِخَافِي، بَصَلِّح إِتِّلِفُون بُكْرَا.",
+    "heTranslit": "מַא תְח'ַאפִי, בַּצַלֵּח אִתִּלִפוֹן בֻּכְּרַא.",
+    "speaker": "abu_samir",
+    "gender": "m",
+    "sources": [
+      "u43.l5#3:dialogue"
+    ]
+  },
+  {
     "key": "12954fb8ff505236",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "يَا حَرَام!",
@@ -4455,6 +4639,17 @@
     ]
   },
   {
+    "key": "133cc0e9757c98e1",
+    "voice": "char:rana",
+    "ttsText": "مُمْتَاز! جَرِّب كَمَان مَرَّه، بِسُرْعَه.",
+    "heTranslit": "מֻמְתַאז! גַ'רֵּבּ כַּמַאן מַרַּה, בְּסֻרְעַה.",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u43.l10#1:dialogue"
+    ]
+  },
+  {
     "key": "1342d1e2229bf2ef",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَنَا كَمَان! أَحْيَانَن بَرْبَح وَأَحْيَانَن بَخْسَر.",
@@ -4488,6 +4683,17 @@
     ]
   },
   {
+    "key": "134aea9b6b827d80",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "غَيَّرْت",
+    "heTranslit": "ע'ַיַּרְת",
+    "sources": [
+      "lexicon:c.ghayyart",
+      "u43.l2#5:match_pairs",
+      "u43.l3#5:match_pairs"
+    ]
+  },
+  {
     "key": "134e149b335d8002",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مِعَلِّم",
@@ -4495,6 +4701,15 @@
     "sources": [
       "lexicon:w.muallim",
       "u02.l4#4:tip_card"
+    ]
+  },
+  {
+    "key": "134eeb6fe9315c7b",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كُلّ إِشِي تِغَيَّر، وَغَيَّرْت رَأْيِي.",
+    "heTranslit": "כֻּלּ אִשִי תְע'ַיַּר, וּע'ַיַּרְת רַאְיִי.",
+    "sources": [
+      "u43.l11#10:say_he_to_ar"
     ]
   },
   {
@@ -4645,6 +4860,15 @@
     "heTranslit": "וּעַלֵיכֻּם אִסַּלַאם! אַנַא סַאכְּנֶה בְּתֵל אַבִּיבּ.",
     "sources": [
       "u02.l6#12:dialogue"
+    ]
+  },
+  {
+    "key": "13cfd9cd071083f1",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كَرِيم.",
+    "heTranslit": "כַּרִים.",
+    "sources": [
+      "u43.l6#1:translate_select"
     ]
   },
   {
@@ -4806,6 +5030,15 @@
     ]
   },
   {
+    "key": "14b34af50e84844f",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "صَلَّحْت إِلْمَطْبَخ.",
+    "heTranslit": "צַלַּחְת אִלְמַטְבַּח'.",
+    "sources": [
+      "u43.l7#11:translate_select"
+    ]
+  },
+  {
     "key": "14c8c3251aa665d6",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بِنْت",
@@ -4929,6 +5162,15 @@
     "heTranslit": "שוּ כַּאן הוֹן?",
     "sources": [
       "lexicon:c.shu_kaan_hon"
+    ]
+  },
+  {
+    "key": "152671f78d5a1fe0",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مِين بَعَلِّم؟",
+    "heTranslit": "מִין בַּעַלֵּם?",
+    "sources": [
+      "u43.l1#9:translate_select"
     ]
   },
   {
@@ -5260,6 +5502,18 @@
     ]
   },
   {
+    "key": "1697611b1a4e101b",
+    "voice": "char:karim",
+    "ttsText": "سَمِيرَه نَظَّفَت إِلْمَطْبَخ.",
+    "heTranslit": "סַמִירַה נַט'ַּפַת אִלְמַטְבַּח'.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l8#0:tip_card",
+      "u43.l8#2:fill_gap"
+    ]
+  },
+  {
     "key": "16a4eab0b7b1d86a",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "هُنِّي كِبَار، وِهُوِّه زِغِير.",
@@ -5397,6 +5651,15 @@
     ]
   },
   {
+    "key": "1791f1247f59a87a",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِعَوَّدْت",
+    "heTranslit": "תְעַוַּדְת",
+    "sources": [
+      "lexicon:c.t3awwadt"
+    ]
+  },
+  {
     "key": "1794f2d38fb5c32a",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "أَهْلَن وَسَهْلَن! نَوَّرْتِي!",
@@ -5468,6 +5731,15 @@
     "sources": [
       "deep.u30.d2#15:speak_respond",
       "u30.l2#14:speak_respond"
+    ]
+  },
+  {
+    "key": "17cb3062effdb0ac",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "غَيَّر، تِغَيَّر",
+    "heTranslit": "ע'ַיַּר · תְע'ַיַּר",
+    "sources": [
+      "lexicon:g.ghayyar_tghayyar"
     ]
   },
   {
@@ -6287,6 +6559,17 @@
     ]
   },
   {
+    "key": "1ac895de3dea2c83",
+    "voice": "char:judy",
+    "ttsText": "تِعَلَّمْت بِسُرْعَه! بُكْرَا بَعَلِّم أَخُوي.",
+    "heTranslit": "תְעַלַּמְת בְּסֻרְעַה! בֻּכְּרַא בַּעַלֵּם אַח'וּי.",
+    "speaker": "judy",
+    "gender": "f",
+    "sources": [
+      "u43.l6#0:story"
+    ]
+  },
+  {
     "key": "1ad348427665ec58",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "أَهْلِين! شُو بِتِعْمَل هُون؟",
@@ -6335,6 +6618,17 @@
       "u34.l1#14:speak",
       "u34.l1#15:speak_respond",
       "u34.l2#12:what_would_you_say"
+    ]
+  },
+  {
+    "key": "1b1aac63b2d02ae7",
+    "voice": "char:judy",
+    "ttsText": "خَالْتُو، بِدِّي أَرْكَب بِسْكِلِيت!",
+    "heTranslit": "ח'ַאלְתוּ, בִּדִּי אַרְכַּבּ בִּסְכְּלֵית!",
+    "speaker": "judy",
+    "gender": "f",
+    "sources": [
+      "u43.l6#0:story"
     ]
   },
   {
@@ -6803,6 +7097,25 @@
     ]
   },
   {
+    "key": "1cdbc0a268bd8b34",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كَرِيم صَلَّح إِلْبَاب.",
+    "heTranslit": "כַּרִים צַלַּח אִלְבַּאבּ.",
+    "sources": [
+      "u43.l8#12:speak_respond",
+      "u43.l8#3:tile_build"
+    ]
+  },
+  {
+    "key": "1cebb1a25eca27b2",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "رَنَا.",
+    "heTranslit": "רַנַא.",
+    "sources": [
+      "u43.l6#1:translate_select"
+    ]
+  },
+  {
     "key": "1cee15c61009c524",
     "voice": "char:karim",
     "ttsText": "بَعْد إِلْأَكِل، مِنْرُوح عَلَا إِلْأَهْوِه عِنْد أَبُو سَمِير.",
@@ -7266,6 +7579,17 @@
     "heTranslit": "מַשְׁע'וּלֶה",
     "sources": [
       "lexicon:w.mashghool"
+    ]
+  },
+  {
+    "key": "1e98d855127fec33",
+    "voice": "char:judy",
+    "ttsText": "أَه! شُوفِي، أَنَا شَاطْرِه!",
+    "heTranslit": "אַהּ! שוּפִי, אַנַא שַאטְרֶה!",
+    "speaker": "judy",
+    "gender": "f",
+    "sources": [
+      "u43.l6#0:story"
     ]
   },
   {
@@ -7873,6 +8197,15 @@
     "heTranslit": "שוּ מְנִעְמַל?",
     "sources": [
       "lexicon:c.shu_mni3mal"
+    ]
+  },
+  {
+    "key": "20ba246efd97acd1",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَجْد غَيَّر إِتِّلِفُون، بَس بَعْدِين أَال غَيَّرْت رَأْيِي!",
+    "heTranslit": "מַגְ'ד ע'ַיַּר אִתִּלִפוֹן, בַּס בַּעְדֵין אַאל: ע'ַיַּרְת רַאְיִי!",
+    "sources": [
+      "u43.l7#6:read_select"
     ]
   },
   {
@@ -8749,7 +9082,8 @@
     "ttsText": "بِتْعَلَّم",
     "heTranslit": "בִּתְעַלַּם",
     "sources": [
-      "lexicon:c.bit3allam"
+      "lexicon:c.bit3allam",
+      "u43.l1#5:match_pairs"
     ]
   },
   {
@@ -8955,6 +9289,17 @@
     "heTranslit": "מֻמְכִּן תְצַלֵּח ___?",
     "sources": [
       "lexicon:f.mumkin_tsalleh_X"
+    ]
+  },
+  {
+    "key": "2618ece7f96ce3b9",
+    "voice": "char:gilad",
+    "ttsText": "وَلَّه مَا تِغَيَّرْت!",
+    "heTranslit": "וַלְלַה מַא תְע'ַיַּרְת!",
+    "speaker": "gilad",
+    "gender": "m",
+    "sources": [
+      "u43.l2#14:speak_respond"
     ]
   },
   {
@@ -9186,6 +9531,17 @@
       "r04.l4#11:type_translit",
       "u05.l1#13:match_pairs",
       "u05.l7#10:match_pairs"
+    ]
+  },
+  {
+    "key": "26c67c37f23044cb",
+    "voice": "char:karim",
+    "ttsText": "بِرَافُو! إِنْتِه شَاطِر.",
+    "heTranslit": "בְּרַאפוֹ! אִנְתֶה שַאטֵר.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l7#5:dialogue"
     ]
   },
   {
@@ -9456,6 +9812,24 @@
     ]
   },
   {
+    "key": "27d022a2de197c34",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "صَلَّحْت كُلّ إِشِي.",
+    "heTranslit": "צַלַּחְת כֻּלּ אִשִי.",
+    "sources": [
+      "u43.l5#4:translate_select"
+    ]
+  },
+  {
+    "key": "27d33652de93088c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَجْد.",
+    "heTranslit": "מַגְ'ד.",
+    "sources": [
+      "u43.l6#1:translate_select"
+    ]
+  },
+  {
     "key": "27d6e286c2c780a3",
     "voice": "char:karim",
     "ttsText": "بَس عَم بِتْشَتِّي، وَإِدِّنْيَا بَرْد كِتِير.",
@@ -9666,6 +10040,16 @@
     ]
   },
   {
+    "key": "2887c3b681e19a64",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِعَلَّمْت بِشُّغُول.",
+    "heTranslit": "תְעַלַּמְת בִּשֻּׁע'וֹל.",
+    "sources": [
+      "u43.l1#13:speak_respond",
+      "u43.l11#4:translate_select"
+    ]
+  },
+  {
     "key": "28b8938656888b18",
     "voice": "char:majd",
     "ttsText": "مَاشِي! يَلَّا بَاي.",
@@ -9778,6 +10162,17 @@
     "sources": [
       "deep.u30.d4#18:speak_respond",
       "u30.l4#17:speak_respond"
+    ]
+  },
+  {
+    "key": "28d927ffedf27c42",
+    "voice": "char:majd",
+    "ttsText": "إِتِّلِفُون خَرْبَان. جَرَّبْت كُلّ إِشِي!",
+    "heTranslit": "אִתִּלִפוֹן ח'ַרְבַּאן. גַ'רַּבְּת כֻּלּ אִשִי!",
+    "speaker": "majd",
+    "gender": "m",
+    "sources": [
+      "u43.l5#2:listen_select"
     ]
   },
   {
@@ -10881,6 +11276,15 @@
     ]
   },
   {
+    "key": "2dcc3fb0d2660467",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "صَلَّحْت إِشُّبَاك.",
+    "heTranslit": "צַלַּחְת אִשֻּׁבַּאכּ.",
+    "sources": [
+      "u43.l3#11:say_he_to_ar"
+    ]
+  },
+  {
     "key": "2dd115bcaa245fe8",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "أَيّ كِلْمِه؟",
@@ -11071,6 +11475,17 @@
     ]
   },
   {
+    "key": "2e7b0dc4facee9e1",
+    "voice": "char:samira",
+    "ttsText": "شُو عِمِلْت إِلْيُوم؟",
+    "heTranslit": "שוּ עְמִלְת אִלְיוֹם?",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l3#14:speak_respond"
+    ]
+  },
+  {
     "key": "2e7c0a1470bd7a94",
     "voice": "char:gilad",
     "ttsText": "رُحْنَا رِحْلِه عَلَا إِلْجَبَل.",
@@ -11139,6 +11554,17 @@
     "heTranslit": "בַּתְרֻכּ",
     "sources": [
       "lexicon:c.batruk"
+    ]
+  },
+  {
+    "key": "2ed612c1abdd50f8",
+    "voice": "char:judy",
+    "ttsText": "أَنَا خَايْفِه!",
+    "heTranslit": "אַנַא ח'ַאיְפֶה!",
+    "speaker": "judy",
+    "gender": "f",
+    "sources": [
+      "u43.l6#2:speak_respond"
     ]
   },
   {
@@ -11830,7 +12256,8 @@
     "ttsText": "بَعَلِّم",
     "heTranslit": "בַּעַלֵּם",
     "sources": [
-      "lexicon:c.ba3allem"
+      "lexicon:c.ba3allem",
+      "u43.l1#5:match_pairs"
     ]
   },
   {
@@ -12945,6 +13372,17 @@
     ]
   },
   {
+    "key": "35e91904abcee8ad",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِعَلَّمْت أَرْكَب بِسْكِلِيت.",
+    "heTranslit": "תְעַלַּמְת אַרְכַּבּ בִּסְכְּלֵית.",
+    "sources": [
+      "u43.l4#9:tile_build",
+      "u43.l5#3:dialogue",
+      "u43.l7#5:dialogue"
+    ]
+  },
+  {
     "key": "360729228be542c5",
     "voice": "char:abu_samir",
     "ttsText": "شُو بِدِّك هُون؟",
@@ -13313,6 +13751,15 @@
     ]
   },
   {
+    "key": "37815577d83651cf",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "غَيَّرْت رَأْيِي",
+    "heTranslit": "ע'ַיַּרְת רַאְיִי",
+    "sources": [
+      "lexicon:c.ghayyart_ra2yi"
+    ]
+  },
+  {
     "key": "37854155606b666e",
     "voice": "char:majd",
     "ttsText": "لَا، مَا عِنْدِي خِبْرَه. بَس بَحِب إِنَّاس.",
@@ -13330,6 +13777,17 @@
     "heTranslit": "אִלְג'ֻמְעַה אִלִּי פַאתַת אִשְׁתַעַ'לְת",
     "sources": [
       "u17.l2#4:tip_card"
+    ]
+  },
+  {
+    "key": "378f353eed8d6e1f",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "أَاسْفِه، تِأَخَّرْت بِشُّغُول.",
+    "heTranslit": "אַאסְפֶה, תְאַחַּ'רְת בִּשֻּׁע'וֹל.",
+    "sources": [
+      "u43.l4#13:speak_respond",
+      "u43.l7#12:speak_respond",
+      "u43.l7#5:dialogue"
     ]
   },
   {
@@ -13524,6 +13982,15 @@
     "heTranslit": "לַאא, מַא בִּסְמַעַכּ. פִי דּוֹשֶה, וּאַנַא בַּדְרֻס!",
     "sources": [
       "u15.l6#0:story"
+    ]
+  },
+  {
+    "key": "3822e2e8cc74fc4f",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "وَإِنْتِه كَمَان! بَس كُلّ إِشِي تِغَيَّر هُون.",
+    "heTranslit": "וּאִנְתֶה כַּמַאן! בַּס כֻּלּ אִשִי תְע'ַיַּר הוֹן.",
+    "sources": [
+      "u43.l9#2:speak_respond"
     ]
   },
   {
@@ -14187,6 +14654,26 @@
     ]
   },
   {
+    "key": "3ac3ba7f7db39ecf",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "سَمِيرَه.",
+    "heTranslit": "סַמִירַה.",
+    "sources": [
+      "u43.l6#1:translate_select"
+    ]
+  },
+  {
+    "key": "3ac947f7d3853d0f",
+    "voice": "char:karim",
+    "ttsText": "صَلَّحْت إِشُّبَاك.",
+    "heTranslit": "צַלַּחְת אִשֻּׁבַּאכּ.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l3#2:listen_select"
+    ]
+  },
+  {
     "key": "3acf9fd30991b67e",
     "voice": "char:judy",
     "ttsText": "سَمِيرَه، رَاسِي بُوجَعْنِي. بَس بِدِّي أَرُوح عَلَا إِلْمَدْرَسِه!",
@@ -14783,6 +15270,26 @@
     ]
   },
   {
+    "key": "3d1bfbfe31d64ef5",
+    "voice": "char:samira",
+    "ttsText": "أَبُوي عَلَّمْنِي، وَأَنَا تِعَلَّمْت.",
+    "heTranslit": "אַבּוּי עַלַּמְנִי, וּאַנַא תְעַלַּמְת.",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l11#0:tip_card"
+    ]
+  },
+  {
+    "key": "3d2a35f1cfe3f6db",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كُلّ إِشِي تِغَيَّر! تِعَوَّدْت.",
+    "heTranslit": "כֻּלּ אִשִי תְע'ַיַּר! תְעַוַּדְת.",
+    "sources": [
+      "u43.l10#1:dialogue"
+    ]
+  },
+  {
     "key": "3d2fc302aa33532d",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "تِحَمَّمْت، وِهَلَّا بِدِّي أَرْتَاح.",
@@ -15355,6 +15862,15 @@
     "heTranslit": "חִלוּ! וְשוּ עְמִלְת בַּעְד מַא סַבַּחְת?",
     "sources": [
       "u24:checkpoint"
+    ]
+  },
+  {
+    "key": "3f27b3bbf411e901",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِعَلَّمَت عَرَبِي.",
+    "heTranslit": "תְעַלַּמַת עַרַבִּי.",
+    "sources": [
+      "u43.l12#1:translate_select"
     ]
   },
   {
@@ -16065,6 +16581,17 @@
     ]
   },
   {
+    "key": "4256db0f0ba706e6",
+    "voice": "char:samira",
+    "ttsText": "إِلْبَاب خَرْبَان. جَرَّبْت كُلّ إِشِي، بَس مَا زَبَط.",
+    "heTranslit": "אִלְבַּאבּ ח'ַרְבַּאן. גַ'רַּבְּת כֻּלּ אִשִי, בַּס מַא זַבַּט.",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l12#0:story"
+    ]
+  },
+  {
     "key": "4260701f3f8e3d19",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَهْلِين. شُو يَعْنِي؟",
@@ -16564,6 +17091,15 @@
     ]
   },
   {
+    "key": "44a44242b77718f0",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِتِّلِفُون خَرْبَان. مُمْكِن تِصَلّحُو؟",
+    "heTranslit": "אִתִּלִפוֹן ח'ַרְבַּאן. מֻמְכִּן תְצַלְּחוֹ?",
+    "sources": [
+      "u43.l5#3:dialogue"
+    ]
+  },
+  {
     "key": "44b1ae907a6e5f4f",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بِدِّي أَشْتِرِي أَمِيص وَكُنْدَرَه",
@@ -16672,6 +17208,15 @@
     ]
   },
   {
+    "key": "4538096d06e11611",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "جَرَّبْت",
+    "heTranslit": "גַ'רַּבְּת",
+    "sources": [
+      "lexicon:c.jarrabt"
+    ]
+  },
+  {
     "key": "45674743831886a0",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "رَح أَرُوح، رَح تِرُوح، رَح تِرُوحِي، رَح يِرُوح، رَح نِرُوح، مِش رَح أَرُوح",
@@ -16707,6 +17252,15 @@
     "gender": "m",
     "sources": [
       "u36.l10#1:listen_select"
+    ]
+  },
+  {
+    "key": "4573f137564451f4",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِأَخَّرْت بِشُّغُول.",
+    "heTranslit": "תְאַחַּ'רְת בִּשֻּׁע'וֹל.",
+    "sources": [
+      "u43.l11#4:translate_select"
     ]
   },
   {
@@ -17159,6 +17713,15 @@
     "sources": [
       "deep.u30.d3#check0:translate_select",
       "u30.l3#13:translate_select"
+    ]
+  },
+  {
+    "key": "477252541dfdf79f",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بَصَلِّح",
+    "heTranslit": "בַּצַלֵּח",
+    "sources": [
+      "lexicon:c.bsalleh"
     ]
   },
   {
@@ -17834,6 +18397,15 @@
     ]
   },
   {
+    "key": "4a203db05ea8d229",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "أَاسْفِه، كَان فِي شُغُول كِتِير.",
+    "heTranslit": "אַאסְפֶה, כַּאן פִי שֻׁע'וֹל כְּתִיר.",
+    "sources": [
+      "u43.l4#13:speak_respond"
+    ]
+  },
+  {
     "key": "4a28c0fd3531e196",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "هَدَاك إِزَّلَمِه خَالِي",
@@ -18380,6 +18952,18 @@
     ]
   },
   {
+    "key": "4ca63fb85734bcc8",
+    "voice": "char:judy",
+    "ttsText": "تِعَلَّمْت أَرْكَب بِسْكِلِيت!",
+    "heTranslit": "תְעַלַּמְת אַרְכַּבּ בִּסְכְּלֵית!",
+    "speaker": "judy",
+    "gender": "f",
+    "sources": [
+      "u43.l4#0:tip_card",
+      "u43.l4#3:listen_select"
+    ]
+  },
+  {
     "key": "4cb10c5ea8c64ec7",
     "voice": "char:shir",
     "ttsText": "إِيمْتَا بِتِيجِي؟",
@@ -18748,6 +19332,17 @@
     ]
   },
   {
+    "key": "4e13e2082a920cec",
+    "voice": "char:rana",
+    "ttsText": "مِين عَلَّمَك عَرَبِي؟",
+    "heTranslit": "מִין עַלַּמַכּ עַרַבִּי?",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u43.l10#8:speak_respond"
+    ]
+  },
+  {
     "key": "4e1428690f38ac56",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "جُوعَان",
@@ -19061,6 +19656,17 @@
     ]
   },
   {
+    "key": "4f54cf318c9bd912",
+    "voice": "char:karim",
+    "ttsText": "تِأَخَّرْت إِلْيُوم، كَان فِي شُغُول كِتِير.",
+    "heTranslit": "תְאַחַּ'רְת אִלְיוֹם, כַּאן פִי שֻׁע'וֹל כְּתִיר.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l7#2:listen_select"
+    ]
+  },
+  {
     "key": "4f5623881ab220c7",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "يَا حَرَام، مَرَّه تَانْيِه!",
@@ -19237,6 +19843,17 @@
     ]
   },
   {
+    "key": "4fccfe9a19bc32f5",
+    "voice": "char:gilad",
+    "ttsText": "كُنْت بِدِّي، بَس غَيَّرْت رَأْيِي. حِيفَا أَحْلَا!",
+    "heTranslit": "כֻּנְת בִּדִּי, בַּס ע'ַיַּרְת רַאְיִי. חֵיפַא אַחְלַא!",
+    "speaker": "gilad",
+    "gender": "m",
+    "sources": [
+      "u43.l9#0:story"
+    ]
+  },
+  {
     "key": "4fdc9ed90934fa88",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِلْيُوم بِلِّيل.",
@@ -19283,6 +19900,17 @@
     "heTranslit": "כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר! וּאִנְתֶה בִּח'ֵיר!",
     "sources": [
       "u27.l1#3:tip_card"
+    ]
+  },
+  {
+    "key": "500359d4c7c766ab",
+    "voice": "char:karim",
+    "ttsText": "غَيَّرْت رَأْيِي.",
+    "heTranslit": "ע'ַיַּרְת רַאְיִי.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l12#0:story"
     ]
   },
   {
@@ -19512,6 +20140,15 @@
     "gender": "m",
     "sources": [
       "u36.l7#2:listen_select"
+    ]
+  },
+  {
+    "key": "511e0bf4a683424d",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "جَرِّب كَمَان مَرَّه، شِوَيّ شِوَيّ.",
+    "heTranslit": "גַ'רֵּבּ כַּמַאן מַרַּה, שְוַיּ שְוַיּ.",
+    "sources": [
+      "u43.l10#5:tile_build"
     ]
   },
   {
@@ -20003,6 +20640,17 @@
     ]
   },
   {
+    "key": "53c40603cf560ae5",
+    "voice": "char:gilad",
+    "ttsText": "مِين عَلَّمَك عَرَبِي؟",
+    "heTranslit": "מִין עַלַּמַכּ עַרַבִּי?",
+    "speaker": "gilad",
+    "gender": "m",
+    "sources": [
+      "u43.l1#13:speak_respond"
+    ]
+  },
+  {
     "key": "53e713166e827eda",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَنَا مِسْتَعْجِل! مُمْكِن تِسَاعِدْنِي؟",
@@ -20177,6 +20825,18 @@
     ]
   },
   {
+    "key": "547352875ad780b6",
+    "voice": "char:samira",
+    "ttsText": "أَبُوي عَلَّمْنِي عَرَبِي.",
+    "heTranslit": "אַבּוּי עַלַּמְנִי עַרַבִּי.",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l1#1:tip_card",
+      "u43.l1#4:listen_select"
+    ]
+  },
+  {
     "key": "547bd21278913c16",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "إِنْزِلِي",
@@ -20233,6 +20893,16 @@
     "gender": "f",
     "sources": [
       "u38.l9#1:story"
+    ]
+  },
+  {
+    "key": "5502fd9ea5350da2",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مِين عَلَّمَك؟",
+    "heTranslit": "מִין עַלַּמַכּ?",
+    "sources": [
+      "lexicon:c.meen_3allamak",
+      "u43.l1#9:translate_select"
     ]
   },
   {
@@ -20767,6 +21437,28 @@
     ]
   },
   {
+    "key": "5752451f2c891577",
+    "voice": "char:abu_samir",
+    "ttsText": "أَهْلَن! شُو فِي؟",
+    "heTranslit": "אַהְלַן! שוּ פִי?",
+    "speaker": "abu_samir",
+    "gender": "m",
+    "sources": [
+      "u43.l5#3:dialogue"
+    ]
+  },
+  {
+    "key": "575f1f92549cfcff",
+    "voice": "char:rana",
+    "ttsText": "جَرِّب كَمَان مَرَّه.",
+    "heTranslit": "גַ'רֵּבּ כַּמַאן מַרַּה.",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u43.l10#0:tip_card"
+    ]
+  },
+  {
     "key": "577ecf4bb9e62db1",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَصْلِي مِن يَافَا",
@@ -20782,6 +21474,17 @@
     "heTranslit": "אַכַלְנַא אִלְע'ַדַא.",
     "sources": [
       "u40.l7#10:translate_select"
+    ]
+  },
+  {
+    "key": "5784d8b39c3991db",
+    "voice": "char:samira",
+    "ttsText": "وَلَا يِهِمَّك. أَنَا نَظَّفْت إِلْبِيت وَرَتَّبْت كُلّ إِشِي.",
+    "heTranslit": "וַלַא יְהִמַּכּ. אַנַא נַט'ַּפְת אִלְבֵּית וּרַתַּבְּת כֻּלּ אִשִי.",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l12#0:story"
     ]
   },
   {
@@ -21001,6 +21704,15 @@
     ]
   },
   {
+    "key": "58334217579cd888",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَا تِخَافِي، أَنَا بَعَلّمِك.",
+    "heTranslit": "מַא תְח'ַאפִי, אַנַא בַּעַלְּמִכּ.",
+    "sources": [
+      "u43.l6#2:speak_respond"
+    ]
+  },
+  {
     "key": "5834d4a5616021c7",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَيَّار",
@@ -21019,12 +21731,32 @@
     ]
   },
   {
+    "key": "584251a2bac1539d",
+    "voice": "char:karim",
+    "ttsText": "وَلَا يِهِمَّك. شُو عِمِلْت؟",
+    "heTranslit": "וַלַא יְהִמַּכּ. שוּ עְמִלְת?",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l7#5:dialogue"
+    ]
+  },
+  {
     "key": "585ef6dba7a87443",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بَعْدِين، سَمِيرَه شَبْعَانِه.",
     "heTranslit": "בַּעְדֵין, סַמִירַה שַבְּעַאנֶה.",
     "sources": [
       "u09.l6#0:story"
+    ]
+  },
+  {
+    "key": "58600956687f96d7",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "نَظَّفْت وَرَتَّبْت إِلْبِيت.",
+    "heTranslit": "נַט'ַּפְת וּרַתַּבְּת אִלְבֵּית.",
+    "sources": [
+      "u43.l3#8:tile_build"
     ]
   },
   {
@@ -21047,6 +21779,15 @@
       "u41.l8#10:say_he_to_ar",
       "u42.l11#11:say_he_to_ar",
       "u42.l5#3:dialogue"
+    ]
+  },
+  {
+    "key": "587972b73becc06b",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "نَظَّفْت إِلْبِيت، وَصَلَّحْت إِشُّبَاك.",
+    "heTranslit": "נַט'ַּפְת אִלְבֵּית, וּצַלַּחְת אִשֻּׁבַּאכּ.",
+    "sources": [
+      "u43.l3#14:speak_respond"
     ]
   },
   {
@@ -21468,6 +22209,16 @@
     ]
   },
   {
+    "key": "5a286b901f855287",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "رَتَّبْت",
+    "heTranslit": "רַתַּבְּת",
+    "sources": [
+      "lexicon:c.rattabt",
+      "u43.l3#5:match_pairs"
+    ]
+  },
+  {
     "key": "5a2db696a44b6d23",
     "voice": "char:judy",
     "ttsText": "كِيف إِدِّنْيَا بَرَّا؟",
@@ -21563,6 +22314,17 @@
     "gender": "m",
     "sources": [
       "u36.l11#10:listen_select"
+    ]
+  },
+  {
+    "key": "5aeb1c7c5fb5014e",
+    "voice": "char:karim",
+    "ttsText": "وِين كُنْتِي؟",
+    "heTranslit": "וֵין כֻּנְתִי?",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l7#5:dialogue"
     ]
   },
   {
@@ -21681,6 +22443,17 @@
     "gender": "m",
     "sources": [
       "u42.l6#0:story"
+    ]
+  },
+  {
+    "key": "5ba72a45c15cac88",
+    "voice": "char:rana",
+    "ttsText": "تِعَوَّدْت عَلَا إِشُّغُول إِلْجِدِيد.",
+    "heTranslit": "תְעַוַּדְת עַלַא אִשֻּׁע'וֹל אִלְגְ'דִיד.",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u43.l7#3:listen_select"
     ]
   },
   {
@@ -22435,6 +23208,15 @@
     ]
   },
   {
+    "key": "5ead1b066773c463",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَرْكَب بِسْكِلِيت",
+    "heTranslit": "אַרְכַּבּ בִּסְכְּלֵית",
+    "sources": [
+      "lexicon:c.arkab_bisklet"
+    ]
+  },
+  {
     "key": "5ecaaa248032af3c",
     "voice": "char:dr_nadia",
     "ttsText": "أَهْلَن وَسَهْلَن! بَعْتَزِر، فِي نَاس كِتِير إِلْيُوم.",
@@ -22544,6 +23326,17 @@
     "heTranslit": "מַא מַעִי אִלְהֻוִיֶּה.",
     "sources": [
       "u41.l4#14:speak_respond"
+    ]
+  },
+  {
+    "key": "5f9342908e4d5641",
+    "voice": "char:karim",
+    "ttsText": "يَعْنِي بِدَّك تِرُوح بَرَّا كَمَان مَرَّه؟",
+    "heTranslit": "יַעְנִי בִּדַּכּ תְרוּח בַּרַּא כַּמַאן מַרַּה?",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l9#0:story"
     ]
   },
   {
@@ -22830,6 +23623,15 @@
     ]
   },
   {
+    "key": "60615b366c3926c2",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "مَا تِتْأَخَّرِي",
+    "heTranslit": "מַא תִתְאַחַּ'רִי",
+    "sources": [
+      "lexicon:c.ma_tit2akhkhar"
+    ]
+  },
+  {
     "key": "6069e1ebb1476822",
     "voice": "char:umm_samir",
     "ttsText": "حُطِّي إِصَّحْن عَلَا إِطَّاوْلِه.",
@@ -22859,6 +23661,17 @@
       "u02.l5#12:speak_respond",
       "u02.l5#4:what_would_you_say",
       "u05.l1#14:translate_select"
+    ]
+  },
+  {
+    "key": "607b066e6ca642cb",
+    "voice": "char:samira",
+    "ttsText": "مِين صَلَّح إِلْبَاب؟",
+    "heTranslit": "מִין צַלַּח אִלְבַּאבּ?",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l8#12:speak_respond"
     ]
   },
   {
@@ -23025,6 +23838,17 @@
     ]
   },
   {
+    "key": "611b52ebd150746b",
+    "voice": "char:samira",
+    "ttsText": "شُو عِمِلْتِي إِلْيُوم؟",
+    "heTranslit": "שוּ עְמִלְתִי אִלְיוֹם?",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l3#14:speak_respond"
+    ]
+  },
+  {
     "key": "613b873a8c0853e1",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "كَرِيم مِبَرْمِج فِي حِيفَا.",
@@ -23040,6 +23864,15 @@
     "heTranslit": "לֵיש מַא רֻחְת?",
     "sources": [
       "u19.l5#12:dialogue"
+    ]
+  },
+  {
+    "key": "6178d854d07601a6",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "هُوِّه تِعَلَّم.",
+    "heTranslit": "הֻוֶּה תְעַלַּם.",
+    "sources": [
+      "u43.l8#5:translate_select"
     ]
   },
   {
@@ -23094,7 +23927,8 @@
     "heTranslit": "אִתִּלִפוֹן ח'ַרְבַּאן.",
     "sources": [
       "deep.u29.d2#15:speak_respond",
-      "u29.l2#15:speak_respond"
+      "u29.l2#15:speak_respond",
+      "u43.l5#5:say_he_to_ar"
     ]
   },
   {
@@ -23541,6 +24375,17 @@
     ]
   },
   {
+    "key": "63a4ac5330ec4a59",
+    "voice": "char:samira",
+    "ttsText": "يَلَّا، بَس إِلْمَرَّه إِلْجَايِه مَا تِتْأَخَّر!",
+    "heTranslit": "יַלַּא, בַּס אִלְמַרַּה אִלְגַ'איֶה מַא תִתְאַחַּ'ר!",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l12#0:story"
+    ]
+  },
+  {
     "key": "63a5c9061accdfb7",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "خَالْتِي",
@@ -23586,6 +24431,17 @@
     "heTranslit": "זַיּ ___",
     "sources": [
       "lexicon:f.zayy_X"
+    ]
+  },
+  {
+    "key": "63f2039bf43461fd",
+    "voice": "char:karim",
+    "ttsText": "عَلَا عِينِي!",
+    "heTranslit": "עַלַא עֵינִי!",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l12#0:story"
     ]
   },
   {
@@ -23859,6 +24715,16 @@
     ]
   },
   {
+    "key": "64dfe3684b46c901",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عَلَّمْنِي",
+    "heTranslit": "עַלַּמְנִי",
+    "sources": [
+      "lexicon:c.3allamni",
+      "u43.l1#5:match_pairs"
+    ]
+  },
+  {
     "key": "65120a385554edd3",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "يَا حَرَام",
@@ -24025,6 +24891,16 @@
     "heTranslit": "לַאא. לַחְטַ'ה. מַא פִי שַׁבַּכֶּה.",
     "sources": [
       "u15.l5#5:dialogue"
+    ]
+  },
+  {
+    "key": "65c4746ec7879b09",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "نَظَّفْت إِلْبِيت.",
+    "heTranslit": "נַט'ַּפְת אִלְבֵּית.",
+    "sources": [
+      "u43.l3#12:say_he_to_ar",
+      "u43.l5#3:dialogue"
     ]
   },
   {
@@ -24198,6 +25074,25 @@
     ]
   },
   {
+    "key": "6694f1d31360b4c0",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "غَيَّرْت إِلْمَطْبَخ.",
+    "heTranslit": "ע'ַיַּרְת אִלְמַטְבַּח'.",
+    "sources": [
+      "u43.l7#11:translate_select"
+    ]
+  },
+  {
+    "key": "66a51504655906bc",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِعَوَّدْت.",
+    "heTranslit": "תְעַוַּדְת.",
+    "sources": [
+      "u43.l11#6:say_he_to_ar",
+      "u43.l4#8:translate_select"
+    ]
+  },
+  {
     "key": "66a571ae091cf1ba",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَنَا مَرِيض.",
@@ -24263,6 +25158,17 @@
     "heTranslit": "הֻנִּי אִג'וּ מִן חֵיפַא.",
     "sources": [
       "u18.l2#15:what_would_you_say"
+    ]
+  },
+  {
+    "key": "66e5b8e484878b34",
+    "voice": "char:karim",
+    "ttsText": "لَاأ، غَيَّرْت إِشُّغُول، وَتِعَلَّمْت كِتِير.",
+    "heTranslit": "לַאא, ע'ַיַּרְת אִשֻּׁע'וֹל, וּתְעַלַּמְת כְּתִיר.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l9#0:story"
     ]
   },
   {
@@ -24334,6 +25240,15 @@
     ]
   },
   {
+    "key": "671c4844aeca3efd",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِأَخَّرْت.",
+    "heTranslit": "תְאַחַּ'רְת.",
+    "sources": [
+      "u43.l10#1:dialogue"
+    ]
+  },
+  {
     "key": "67225bfbf5987fe4",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "شُو صَار مَع إِتَّأْرِير؟",
@@ -24350,6 +25265,17 @@
     "sources": [
       "lexicon:c.3eed_sa3eed",
       "u27.l1#10:match_pairs"
+    ]
+  },
+  {
+    "key": "672baf86b2bba7b9",
+    "voice": "char:samira",
+    "ttsText": "أَنَا تِعَلَّمْت، وَأَبُوي عَلَّمْنِي.",
+    "heTranslit": "אַנַא תְעַלַּמְת, וּאַבּוּי עַלַּמְנִי.",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l11#2:fill_gap"
     ]
   },
   {
@@ -24854,6 +25780,15 @@
     ]
   },
   {
+    "key": "68cc0f9fe4ba9492",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِغَيَّر إِشُّغُول.",
+    "heTranslit": "תְע'ַיַּר אִשֻּׁע'וֹל.",
+    "sources": [
+      "u43.l11#4:translate_select"
+    ]
+  },
+  {
     "key": "68cc5ca72304a8ad",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِلْخَمِيس",
@@ -25051,6 +25986,17 @@
       "u36.l11#5:say_he_to_ar",
       "u36.l12#1:translate_select",
       "u36.l2#12:say_he_to_ar"
+    ]
+  },
+  {
+    "key": "695d56c1a481dc1d",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "رَتَّبْت إِلْبِيت.",
+    "heTranslit": "רַתַּבְּת אִלְבֵּית.",
+    "sources": [
+      "u43.l3#13:speak",
+      "u43.l3#14:speak_respond",
+      "u43.l7#9:say_he_to_ar"
     ]
   },
   {
@@ -25398,6 +26344,15 @@
     ]
   },
   {
+    "key": "6aca4b0fdb3eb82e",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "غَيَّرْت إِلْكُومْبِيُوطِر.",
+    "heTranslit": "ע'ַיַּרְת אִלְכּוֹמְפְּיוּטֶר.",
+    "sources": [
+      "u43.l3#9:translate_select"
+    ]
+  },
+  {
     "key": "6ad0ef718fe8fb81",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بَأْدَر",
@@ -25716,7 +26671,8 @@
     "speaker": "abu_samir",
     "gender": "m",
     "sources": [
-      "u35.l10#2:dialogue"
+      "u35.l10#2:dialogue",
+      "u43.l5#3:dialogue"
     ]
   },
   {
@@ -25881,6 +26837,15 @@
       "lexicon:f.yom_X",
       "lexicon:w.yom",
       "u00.l3#1:tip_card"
+    ]
+  },
+  {
+    "key": "6c71096f3f4fcae8",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَا تِخَافِي، هَلَّا بَصَلِّح إِلْبَاب.",
+    "heTranslit": "מַא תְח'ַאפִי, הַלַּא בַּצַלֵּח אִלְבַּאבּ.",
+    "sources": [
+      "u43.l12#2:speak_respond"
     ]
   },
   {
@@ -26184,6 +27149,15 @@
       "u08.l1#12:match_pairs",
       "u08.l1#14:translate_select",
       "u08.l2#12:say_he_to_ar"
+    ]
+  },
+  {
+    "key": "6d6ceb034ede84f8",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "نَظَّفَت إِلْبِيت وَرَتَّبَت كُلّ إِشِي.",
+    "heTranslit": "נַט'ַּפַת אִלְבֵּית וּרַתַּבַּת כֻּלּ אִשִי.",
+    "sources": [
+      "u43.l12#1:translate_select"
     ]
   },
   {
@@ -26585,6 +27559,15 @@
     ]
   },
   {
+    "key": "6f591e56562cdcaa",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "وَلَا إِنْتِه! بَس كُلّ إِشِي تِغَيَّر هُون.",
+    "heTranslit": "וַלַא אִנְתֶה! בַּס כֻּלּ אִשִי תְע'ַיַּר הוֹן.",
+    "sources": [
+      "u43.l2#14:speak_respond"
+    ]
+  },
+  {
     "key": "6f5b27490a5dd824",
     "voice": "char:karim",
     "ttsText": "عَلَا أَلْبَك!",
@@ -26684,6 +27667,17 @@
     "heTranslit": "שֻכְּרַן. אִלְבֵּית חִלוּ כְּתִיר!",
     "sources": [
       "u26.l3#13:dialogue"
+    ]
+  },
+  {
+    "key": "6fe5cfb7d62edb51",
+    "voice": "char:rana",
+    "ttsText": "أَهْلَن! مِن إِيمْتَا بِتِحْكِي عَرَبِي؟",
+    "heTranslit": "אַהְלַן! מִן אֵימְתַא בְּתִחְכִּי עַרַבִּי?",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u43.l10#1:dialogue"
     ]
   },
   {
@@ -27468,6 +28462,17 @@
     ]
   },
   {
+    "key": "732a02644067942f",
+    "voice": "char:gilad",
+    "ttsText": "مَا تِغَيَّرْت!",
+    "heTranslit": "מַא תְע'ַיַּרְת!",
+    "speaker": "gilad",
+    "gender": "m",
+    "sources": [
+      "u43.l9#2:speak_respond"
+    ]
+  },
+  {
     "key": "7332ecf30c43cd77",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "كُنْت",
@@ -27974,6 +28979,16 @@
     ]
   },
   {
+    "key": "756f853bd321f758",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "أَاسْفِه، تِأَخَّرْت.",
+    "heTranslit": "אַאסְפֶה, תְאַחַּ'רְת.",
+    "sources": [
+      "u43.l4#10:say_he_to_ar",
+      "u43.l4#8:translate_select"
+    ]
+  },
+  {
     "key": "7574237cbdb03fdd",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "دُكْتُورَه",
@@ -28061,6 +29076,15 @@
     ]
   },
   {
+    "key": "75b97eec9f79a40a",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَدِّيش بِدَّك؟",
+    "heTranslit": "אַדֵּיש בִּדַּכּ?",
+    "sources": [
+      "u43.l5#3:dialogue"
+    ]
+  },
+  {
     "key": "75bebe7dc8c1995c",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "كَانَت حِلْوِه كِتِير! رُحْنَا رِحْلِه عَلَا إِلْجَبَل.",
@@ -28087,6 +29111,25 @@
     "sources": [
       "u11.l8#14:dialogue",
       "u11.l8#6:listen_type"
+    ]
+  },
+  {
+    "key": "75df60e234c7f0a3",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَا تِتْأَخَّر.",
+    "heTranslit": "מַא תִתְאַחַּ'ר.",
+    "sources": [
+      "u43.l4#8:translate_select",
+      "u43.l7#5:dialogue"
+    ]
+  },
+  {
+    "key": "75df6de234c806ba",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَا تِتْأَخَّر!",
+    "heTranslit": "מַא תִתְאַחַּ'ר!",
+    "sources": [
+      "u43.l4#11:say_he_to_ar"
     ]
   },
   {
@@ -28383,6 +29426,17 @@
     "sources": [
       "u38.l3#1:tip_card",
       "u38.l7#8:tile_build_he"
+    ]
+  },
+  {
+    "key": "76a44d10033de4f9",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "صَلَّحْت إِلْكُومْبِيُوطِر.",
+    "heTranslit": "צַלַּחְת אִלְכּוֹמְפְּיוּטֶר.",
+    "sources": [
+      "u43.l3#9:translate_select",
+      "u43.l7#5:dialogue",
+      "u43.l8#11:speak"
     ]
   },
   {
@@ -29008,6 +30062,18 @@
     ]
   },
   {
+    "key": "7923c4d25df3d3ac",
+    "voice": "char:abu_samir",
+    "ttsText": "جَرَّبْتِي كُلّ إِشِي؟",
+    "heTranslit": "גַ'רַּבְּתִי כֻּלּ אִשִי?",
+    "speaker": "abu_samir",
+    "gender": "m",
+    "sources": [
+      "u43.l5#3:dialogue",
+      "u43.l5#9:speak_respond"
+    ]
+  },
+  {
     "key": "792bbb6c864a7cad",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مَا فِي دَاعِي تِسْتِحِي!",
@@ -29385,6 +30451,17 @@
     ]
   },
   {
+    "key": "7a77fdc4ac07521b",
+    "voice": "char:gilad",
+    "ttsText": "وَأَنَا تِعَوَّدْت عَلَا إِلْبَرْد بَرَّا.",
+    "heTranslit": "וּאַנַא תְעַוַּדְת עַלַא אִלְבַּרְד בַּרַּא.",
+    "speaker": "gilad",
+    "gender": "m",
+    "sources": [
+      "u43.l9#0:story"
+    ]
+  },
+  {
     "key": "7a818ba72fc86562",
     "voice": "char:abu_samir",
     "ttsText": "وَلَا يِهِمَّك يَا كَرِيم! صَحْتِين، وَبِتَّوْفِيأ!",
@@ -29632,6 +30709,17 @@
     ]
   },
   {
+    "key": "7b95a1900bd39cd7",
+    "voice": "char:gilad",
+    "ttsText": "وَلَّه مَا تِغَيَّرْتِي!",
+    "heTranslit": "וַלְלַה מַא תְע'ַיַּרְתִי!",
+    "speaker": "gilad",
+    "gender": "m",
+    "sources": [
+      "u43.l2#14:speak_respond"
+    ]
+  },
+  {
     "key": "7b9ad87c094ae23a",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَهْلَن فِيك. كِيفَك يَا أَبُو سَمِير؟",
@@ -29695,6 +30783,16 @@
     "heTranslit": "אִרְתַּאחִי, וְאִשְרְבִּי מַיּ כְּתִיר.",
     "sources": [
       "u32.l5#7:listen_select"
+    ]
+  },
+  {
+    "key": "7c0bd21151cc1896",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بِسْكِلِيت",
+    "heTranslit": "בִּסְכְּלֵית",
+    "sources": [
+      "lexicon:w.bisklet",
+      "u43.l4#6:match_pairs"
     ]
   },
   {
@@ -30039,6 +31137,15 @@
     "gender": "m",
     "sources": [
       "u36.l12#0:story"
+    ]
+  },
+  {
+    "key": "7d0b174b2658cb5e",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَبُوي صَلَّح إِلْكُومْبِيُوطِر.",
+    "heTranslit": "אַבּוּי צַלַּח אִלְכּוֹמְפְּיוּטֶר.",
+    "sources": [
+      "u43.l8#9:tile_build"
     ]
   },
   {
@@ -30399,6 +31506,16 @@
     "gender": "f",
     "sources": [
       "u33.l6#0:story"
+    ]
+  },
+  {
+    "key": "7ecb621e2bf384a1",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِأَخَّرْت",
+    "heTranslit": "תְאַחַּ'רְת",
+    "sources": [
+      "lexicon:c.t2akhkhart",
+      "u43.l4#6:match_pairs"
     ]
   },
   {
@@ -30785,6 +31902,17 @@
       "lexicon:c.addesh_elma3aash",
       "u39.l2#12:say_he_to_ar",
       "u39.l4#8:translate_select"
+    ]
+  },
+  {
+    "key": "802a1a86a10904f7",
+    "voice": "char:gilad",
+    "ttsText": "وَإِنْتِه كَمَان! بَس حِيفَا، كُلّ إِشِي تِغَيَّر.",
+    "heTranslit": "וּאִנְתֶה כַּמַאן! בַּס חֵיפַא, כֻּלּ אִשִי תְע'ַיַּר.",
+    "speaker": "gilad",
+    "gender": "m",
+    "sources": [
+      "u43.l9#0:story"
     ]
   },
   {
@@ -31205,6 +32333,16 @@
     ]
   },
   {
+    "key": "81c52ddbe01fc8e2",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِغَيَّر",
+    "heTranslit": "תְע'ַיַּר",
+    "sources": [
+      "u43.l11#3:match_pairs",
+      "u43.l2#5:match_pairs"
+    ]
+  },
+  {
     "key": "81c9b51ceb240188",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "عَن جَد",
@@ -31283,6 +32421,27 @@
     "gender": "f",
     "sources": [
       "u41.l7#4:dialogue"
+    ]
+  },
+  {
+    "key": "81fed941195d3d2f",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِعَلَّمْت بِسُرْعَه.",
+    "heTranslit": "תְעַלַּמְת בְּסֻרְעַה.",
+    "sources": [
+      "u43.l7#10:say_he_to_ar",
+      "u43.l7#5:dialogue"
+    ]
+  },
+  {
+    "key": "820673d48d46ad86",
+    "voice": "char:rana",
+    "ttsText": "بِرَافُو! مِين عَلَّمَك؟",
+    "heTranslit": "בְּרַאפוֹ! מִין עַלַּמַכּ?",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u43.l10#1:dialogue"
     ]
   },
   {
@@ -31432,6 +32591,34 @@
     "heTranslit": "פֻסְתַאן, וּעַג'ַבְּהַא כְּתִיר.",
     "sources": [
       "u35.l12#2:speak_respond"
+    ]
+  },
+  {
+    "key": "82a959915f3da06b",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "نَظَّفْت",
+    "heTranslit": "נַט'ַּפְת",
+    "sources": [
+      "lexicon:c.nazzaft",
+      "u43.l3#5:match_pairs"
+    ]
+  },
+  {
+    "key": "82bba0121ccfbf79",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَجْد غَيَّر إِتِّلِفُون.",
+    "heTranslit": "מַגְ'ד ע'ַיַּר אִתִּלִפוֹן.",
+    "sources": [
+      "u43.l8#6:tile_build"
+    ]
+  },
+  {
+    "key": "82c6163c05b5a5b2",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "لَاأ، لِسَّا مَا جَرَّبْت.",
+    "heTranslit": "לַאא, לִסַּא מַא גַ'רַּבְּת.",
+    "sources": [
+      "u43.l5#9:speak_respond"
     ]
   },
   {
@@ -32260,6 +33447,15 @@
     ]
   },
   {
+    "key": "86d880866b280c39",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "هُوِّه غَيَّر.",
+    "heTranslit": "הֻוֶּה ע'ַיַּר.",
+    "sources": [
+      "u43.l8#5:translate_select"
+    ]
+  },
+  {
     "key": "86d9819361500761",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مَرْحَبَا! كِيفَك؟",
@@ -32357,6 +33553,18 @@
     "heTranslit": "תַמַאם. רַח אַגִ'י יוֹם אִסַּבְּת אִסַּאעַה תַלַאתֶה.",
     "sources": [
       "u11.l5#8:dialogue"
+    ]
+  },
+  {
+    "key": "87161ba4644d2153",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "غَيَّرْت رَأْيِي.",
+    "heTranslit": "ע'ַיַּרְת רַאְיִי.",
+    "sources": [
+      "u43.l11#11:speak",
+      "u43.l2#13:say_he_to_ar",
+      "u43.l2#8:tile_build",
+      "u43.l2#9:translate_select"
     ]
   },
   {
@@ -32610,6 +33818,17 @@
     ]
   },
   {
+    "key": "8876fc45b3346460",
+    "voice": "char:rana",
+    "ttsText": "بِرَافُو! مِين عَلَّمِك؟",
+    "heTranslit": "בְּרַאפוֹ! מִין עַלַּמִכּ?",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u43.l10#1:dialogue"
+    ]
+  },
+  {
     "key": "887a768d2b550785",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "حَبِيبْتِي",
@@ -32694,6 +33913,18 @@
     ]
   },
   {
+    "key": "88c08a59ed5a9431",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِعَلَّمْت",
+    "heTranslit": "תְעַלַּמְת",
+    "sources": [
+      "lexicon:c.ta3allamt",
+      "u43.l1#5:match_pairs",
+      "u43.l2#5:match_pairs",
+      "u43.l4#6:match_pairs"
+    ]
+  },
+  {
     "key": "88c9188142c4df23",
     "voice": "char:karim",
     "ttsText": "بِرَافُو يَا مَجْد! شُفْت؟ مَا فِي دَاعِي تِسْتِحِي!",
@@ -32711,6 +33942,16 @@
     "heTranslit": "תְפַצַּ'ל, צַחְתֵין!",
     "sources": [
       "u09.l3#16:speak_respond"
+    ]
+  },
+  {
+    "key": "88def906b96383fd",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بَصَلِّح إِلْكُومْبِيُوطِر.",
+    "heTranslit": "בַּצַלֵּח אִלְכּוֹמְפְּיוּטֶר.",
+    "sources": [
+      "u43.l3#9:translate_select",
+      "u43.l5#8:say_he_to_ar"
     ]
   },
   {
@@ -33270,6 +34511,18 @@
     ]
   },
   {
+    "key": "8b0801d8b36db5ad",
+    "voice": "char:samira",
+    "ttsText": "كَرِيم صَلَّح إِلْبَاب.",
+    "heTranslit": "כַּרִים צַלַּח אִלְבַּאבּ.",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l8#0:tip_card",
+      "u43.l8#1:listen_select"
+    ]
+  },
+  {
     "key": "8b112095c9edf7e9",
     "voice": "ar-LB-RamiNeural",
     "ttsText": "لَاأ يَا أَبُو سَمِير! عَشْرَه وَنُصّ.",
@@ -33475,6 +34728,15 @@
     "heTranslit": "ג'ַאהֵז",
     "sources": [
       "lexicon:w.jahez"
+    ]
+  },
+  {
+    "key": "8ba28704845b2862",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "جَرِّب",
+    "heTranslit": "גַ'רֵּבּ",
+    "sources": [
+      "lexicon:c.jarrib"
     ]
   },
   {
@@ -34592,6 +35854,17 @@
     ]
   },
   {
+    "key": "8fe9cd46d3a3dab1",
+    "voice": "char:samira",
+    "ttsText": "أَبُوي عَلَّمْنِي عَرَبِي، وَأَنَا تِعَلَّمْت بِسُرْعَه.",
+    "heTranslit": "אַבּוּי עַלַּמְנִי עַרַבִּי, וּאַנַא תְעַלַּמְת בְּסֻרְעַה.",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43:grammarTip"
+    ]
+  },
+  {
     "key": "90040e03e8d1979c",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "وِين بُوجَعَك؟",
@@ -34962,6 +36235,15 @@
     ]
   },
   {
+    "key": "91deae56116abf65",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَا تِغَيَّرْت.",
+    "heTranslit": "מַא תְע'ַיַּרְת.",
+    "sources": [
+      "u43.l2#9:translate_select"
+    ]
+  },
+  {
     "key": "91f1f1af77437369",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَلَّه أَكْرَم!",
@@ -35148,6 +36430,15 @@
     "heTranslit": "אַח'וּי מִתְג'ַוֵּז",
     "sources": [
       "u07.l5#9:tile_build"
+    ]
+  },
+  {
+    "key": "9296679fb9643e6c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "صَلَّحْت إِلْبِسْكِلِيت.",
+    "heTranslit": "צַלַּחְת אִלְבִּסְכְּלֵית.",
+    "sources": [
+      "u43.l4#8:translate_select"
     ]
   },
   {
@@ -35855,6 +37146,15 @@
     ]
   },
   {
+    "key": "95c899990e9298c8",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِعَلَّم",
+    "heTranslit": "תְעַלַּם",
+    "sources": [
+      "u43.l11#3:match_pairs"
+    ]
+  },
+  {
     "key": "95ccf3ade65e70e3",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "لَاأ، مِش فَاهِم. إِشْرَحِيلِي كَمَان مَرَّه.",
@@ -36112,6 +37412,26 @@
     ]
   },
   {
+    "key": "96dce77ded6989e4",
+    "voice": "char:gilad",
+    "ttsText": "شُو تِغَيَّر بِحَيَاتِك؟",
+    "heTranslit": "שוּ תְע'ַיַּר בְּחַיַאתִכּ?",
+    "speaker": "gilad",
+    "gender": "m",
+    "sources": [
+      "u43.l11#12:speak_respond"
+    ]
+  },
+  {
+    "key": "96df77cb0ea9d4ad",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "شُو تِعَلَّمْت؟",
+    "heTranslit": "שוּ תְעַלַּמְת?",
+    "sources": [
+      "u43.l1#9:translate_select"
+    ]
+  },
+  {
     "key": "96e553984e718b87",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "تِفَضَّلِي حَبِيبْتِي!",
@@ -36362,6 +37682,17 @@
     ]
   },
   {
+    "key": "987317376a41b02b",
+    "voice": "char:karim",
+    "ttsText": "جِلْعَاد! يَا زَلَمِه، مَا تِغَيَّرْت!",
+    "heTranslit": "גִ'לְעַאד! יַא זַלַמֶה, מַא תְע'ַיַּרְת!",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l9#0:story"
+    ]
+  },
+  {
     "key": "987403de6484e112",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "خُدِي إِدَّوَا، وَلَا تِرُوحِي عَلَا إِلْمَدْرَسِه.",
@@ -36419,6 +37750,24 @@
     "gender": "m",
     "sources": [
       "u37.l7#0:tip_card"
+    ]
+  },
+  {
+    "key": "98af4eef9e6788b5",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِعَلَّمْت عَرَبِي.",
+    "heTranslit": "תְעַלַּמְת עַרַבִּי.",
+    "sources": [
+      "u43.l1#11:say_he_to_ar"
+    ]
+  },
+  {
+    "key": "98af4fef9e678a68",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِعَلَّمْت عَرَبِي!",
+    "heTranslit": "תְעַלַּמְת עַרַבִּי!",
+    "sources": [
+      "u43.l11#12:speak_respond"
     ]
   },
   {
@@ -37149,6 +38498,17 @@
     ]
   },
   {
+    "key": "9b597df004605aef",
+    "voice": "char:samira",
+    "ttsText": "يَا سَلَام! إِنْتِ مِعَلِّمِه كَمَان!",
+    "heTranslit": "יַא סַלַאם! אִנְתִ מְעַלֵּמֶה כַּמַאן!",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l6#0:story"
+    ]
+  },
+  {
     "key": "9b732e597ea52e9f",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "شِيفْت لِيل؟ يَا حَرَام.",
@@ -37507,6 +38867,15 @@
     ]
   },
   {
+    "key": "9cda935c7906cbfb",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بَصَلِّح إِلْبَاب بُكْرَا.",
+    "heTranslit": "בַּצַלֵּח אִלְבַּאבּ בֻּכְּרַא.",
+    "sources": [
+      "u43.l12#2:speak_respond"
+    ]
+  },
+  {
     "key": "9ce2902bc5bc6d0d",
     "voice": "char:narrator",
     "ttsText": "بَعْد سَاعَه، جُودِي نَايْمِه.",
@@ -37585,6 +38954,15 @@
     "heTranslit": "הֻוֶּה חַכַּא. אַנַא חַכֵּית.",
     "sources": [
       "u18:grammarTip"
+    ]
+  },
+  {
+    "key": "9d37f9a5f81c4794",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "جَرّبِي",
+    "heTranslit": "גַ'רְּבִּי",
+    "sources": [
+      "lexicon:c.jarrib"
     ]
   },
   {
@@ -37850,6 +39228,19 @@
       "u16.l7#11:tile_build",
       "u16.l7#7:listen_select",
       "u16.l7#8:say_he_to_ar"
+    ]
+  },
+  {
+    "key": "9e21996ed2a1657d",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كُلّ إِشِي تِغَيَّر.",
+    "heTranslit": "כֻּלּ אִשִי תְע'ַיַּר.",
+    "sources": [
+      "u43.l10#1:dialogue",
+      "u43.l2#11:say_he_to_ar",
+      "u43.l2#9:translate_select",
+      "u43.l5#4:translate_select",
+      "u43.l8#10:say_he_to_ar"
     ]
   },
   {
@@ -38132,6 +39523,17 @@
     "gender": "m",
     "sources": [
       "u33.l5#3:dialogue"
+    ]
+  },
+  {
+    "key": "9f377b58d6d66f9f",
+    "voice": "char:karim",
+    "ttsText": "لِيش تِأَخَّرْت؟",
+    "heTranslit": "לֵיש תְאַחַּ'רְת?",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l7#12:speak_respond"
     ]
   },
   {
@@ -38688,6 +40090,15 @@
     ]
   },
   {
+    "key": "a17df10fd1eacb98",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَنَا صَلَّحْت إِلْبَاب.",
+    "heTranslit": "אַנַא צַלַּחְת אִלְבַּאבּ.",
+    "sources": [
+      "u43.l8#12:speak_respond"
+    ]
+  },
+  {
     "key": "a18b5b5dcc559e2a",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بِحَضِّر",
@@ -38695,6 +40106,15 @@
     "sources": [
       "lexicon:c.bahadder",
       "u33.l1#9:match_pairs"
+    ]
+  },
+  {
+    "key": "a18d122734009f67",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَبُوي عَلَّمْنِي عَرَبِي.",
+    "heTranslit": "אַבּוּי עַלַּמְנִי עַרַבִּי.",
+    "sources": [
+      "u43.l1#8:tile_build"
     ]
   },
   {
@@ -38848,6 +40268,17 @@
     "heTranslit": "בִּלְגַ'אמְעַה.",
     "sources": [
       "u37.l12#1:translate_select"
+    ]
+  },
+  {
+    "key": "a2377bd0e6da18e5",
+    "voice": "char:karim",
+    "ttsText": "تِعَلَّمْت أَرْكَب بِسْكِلِيت.",
+    "heTranslit": "תְעַלַּמְת אַרְכַּבּ בִּסְכְּלֵית.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l12#0:story"
     ]
   },
   {
@@ -39305,6 +40736,15 @@
     ]
   },
   {
+    "key": "a421f21e54c1b239",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "غَيَّر",
+    "heTranslit": "ע'ַיַּר",
+    "sources": [
+      "u43.l11#3:match_pairs"
+    ]
+  },
+  {
     "key": "a426e37717558e88",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَه، تَمَام! بِدِّي أَدْفَع كَاش. بُكْرَا بَاخُد إِلْبَاس. يِسْلَمُو يَا سُوَّاأ.",
@@ -39374,6 +40814,17 @@
     "heTranslit": "מַא בַּפְהַם.",
     "sources": [
       "u12.l11#13:dialogue"
+    ]
+  },
+  {
+    "key": "a46eeed0054832e3",
+    "voice": "char:rana",
+    "ttsText": "جَرِّب كَمَان مَرَّه، شِوَيّ شِوَيّ.",
+    "heTranslit": "גַ'רֵּבּ כַּמַאן מַרַּה, שְוַיּ שְוַיּ.",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u43.l10#2:listen_select"
     ]
   },
   {
@@ -40015,6 +41466,17 @@
     ]
   },
   {
+    "key": "a72c8a77aaf7e90d",
+    "voice": "char:karim",
+    "ttsText": "أَاسِف، تِأَخَّرْت بِشُّغُول.",
+    "heTranslit": "אַאסֵף, תְאַחַּ'רְת בִּשֻּׁע'וֹל.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l12#0:story"
+    ]
+  },
+  {
     "key": "a7501a4546797523",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "إِلْعَفُو! أَلُو؟ أَلُو؟ فِي حَدَا؟ مَا فِي شَبَكِه.",
@@ -40474,6 +41936,29 @@
     ]
   },
   {
+    "key": "a91a083b701dbfed",
+    "voice": "char:karim",
+    "ttsText": "أَه، زَمَان كَان فِي هُون مَطْعَم زِغِير.",
+    "heTranslit": "אַהּ, זַמַאן כַּאן פִי הוֹן מַטְעַם זְע'ִיר.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l9#0:story"
+    ]
+  },
+  {
+    "key": "a930c7f7008ecd62",
+    "voice": "char:karim",
+    "ttsText": "غَيَّرْت إِشُّغُول، وَكُلّ إِشِي تِغَيَّر.",
+    "heTranslit": "ע'ַיַּרְת אִשֻּׁע'וֹל, וּכֻּלּ אִשִי תְע'ַיַּר.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l11#0:tip_card",
+      "u43.l11#1:listen_select"
+    ]
+  },
+  {
     "key": "a9322d67fe3c2317",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مِش أَصْدِي",
@@ -40799,6 +42284,16 @@
     ]
   },
   {
+    "key": "aac95e940c5825c1",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "يِسْلَمُو! كُلّ إِشِي تِغَيَّر.",
+    "heTranslit": "יִסְלַמוּ! כֻּלּ אִשִי תְע'ַיַּר.",
+    "sources": [
+      "u43.l2#14:speak_respond",
+      "u43.l9#2:speak_respond"
+    ]
+  },
+  {
     "key": "aacf7b7b1dc6b310",
     "voice": "ar-LB-RamiNeural",
     "ttsText": "سَلَامِتَك يَا كَرِيم! رُوح عِنْد إِدُّكْتُور! أَكَلْت؟ شِرِبْتّ أَهْوِه؟",
@@ -40992,6 +42487,15 @@
     ]
   },
   {
+    "key": "ab66ca112f2f8e32",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كَان فِي شُغُول كِتِير.",
+    "heTranslit": "כַּאן פִי שֻׁע'וֹל כְּתִיר.",
+    "sources": [
+      "u43.l7#12:speak_respond"
+    ]
+  },
+  {
     "key": "ab6a5c67c3f70887",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "دَايْمَن بِأُوم إِسَّاعَه سَبْعَه",
@@ -41061,6 +42565,15 @@
     "heTranslit": "צַבַּאח ___",
     "sources": [
       "lexicon:f.sabah_X"
+    ]
+  },
+  {
+    "key": "abcaf41fd166b2fb",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "غَيَّرْت إِتِّلِفُون.",
+    "heTranslit": "ע'ַיַּרְת אִתִּלִפוֹן.",
+    "sources": [
+      "u43.l2#12:say_he_to_ar"
     ]
   },
   {
@@ -41297,6 +42810,15 @@
     ]
   },
   {
+    "key": "acb0d7964c8c7351",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "جَرِّب كَمَان مَرَّه.",
+    "heTranslit": "גַ'רֵּבּ כַּמַאן מַרַּה.",
+    "sources": [
+      "u43.l5#6:tile_build"
+    ]
+  },
+  {
     "key": "acc2ac31f6abec87",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "خُدِي حَبِه مَرّتِين بِلْيُوم، بَعْد إِلْأَكِل.",
@@ -41455,6 +42977,17 @@
     ]
   },
   {
+    "key": "ad528b05bf15855b",
+    "voice": "char:samira",
+    "ttsText": "تَعَالِي، أَنَا بَعَلّمِك.",
+    "heTranslit": "תַעַאלִי, אַנַא בַּעַלְּמִכּ.",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l6#0:story"
+    ]
+  },
+  {
     "key": "ad57748cddab7e09",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِنْشَالَّه",
@@ -41570,6 +43103,15 @@
     "heTranslit": "וּאַנַא כַּמַאן! יַלַּא, אִנְשַאלְלַה פִי שַמְס.",
     "sources": [
       "u36.l5#4:dialogue"
+    ]
+  },
+  {
+    "key": "add62c67dca294b8",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "رَنَا مِعَلِّمِه، وَأَالَت جَرِّب كَمَان مَرَّه!",
+    "heTranslit": "רַנַא מְעַלֵּמֶה, וּאַאלַת: גַ'רֵּבּ כַּמַאן מַרַּה!",
+    "sources": [
+      "u43.l10#3:read_select"
     ]
   },
   {
@@ -41860,6 +43402,17 @@
     ]
   },
   {
+    "key": "aeefb7555b372210",
+    "voice": "char:karim",
+    "ttsText": "مَا تِخَافِي، هَلَّا بَصَلِّح إِلْبَاب.",
+    "heTranslit": "מַא תְח'ַאפִי, הַלַּא בַּצַלֵּח אִלְבַּאבּ.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l12#0:story"
+    ]
+  },
+  {
     "key": "aef3b3f1ed65d430",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مِن عِيُونِي! وِهَاي سَلَطَت أُمّ سَمِير. صَحْتِين!",
@@ -41884,6 +43437,17 @@
     "heTranslit": "סַמִירַה שַאטְרֶה",
     "sources": [
       "u21.l2#4:tip_card"
+    ]
+  },
+  {
+    "key": "af10a9e59abe7d3e",
+    "voice": "char:rana",
+    "ttsText": "مِنِيح. إِحْكِي كُلّ إِشِي تِغَيَّر.",
+    "heTranslit": "מְנִיח. אִחְכִּי: כֻּלּ אִשִי תְע'ַיַּר.",
+    "speaker": "rana",
+    "gender": "f",
+    "sources": [
+      "u43.l10#1:dialogue"
     ]
   },
   {
@@ -42152,6 +43716,15 @@
     "gender": "m",
     "sources": [
       "u40.l10#1:dialogue"
+    ]
+  },
+  {
+    "key": "afe854eceb43d1a3",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِأَخَّرْت إِلْيُوم.",
+    "heTranslit": "תְאַחַּ'רְת אִלְיוֹם.",
+    "sources": [
+      "u43.l11#7:say_he_to_ar"
     ]
   },
   {
@@ -42523,6 +44096,15 @@
     "sources": [
       "lexicon:c.jeebli",
       "u35.l4#7:match_pairs"
+    ]
+  },
+  {
+    "key": "b13b3edfa4265dff",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "صَلَّحَت إِلْبَاب.",
+    "heTranslit": "צַלַּחַת אִלְבַּאבּ.",
+    "sources": [
+      "u43.l12#1:translate_select"
     ]
   },
   {
@@ -43034,6 +44616,16 @@
     "heTranslit": "בְּתִאְדְרִי תִּיגִ'י אִלְאַחַד?",
     "sources": [
       "u23.l2#16:speak_respond"
+    ]
+  },
+  {
+    "key": "b3a7115531616f4b",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عَلَّم",
+    "heTranslit": "עַלַּם",
+    "sources": [
+      "u43.l11#3:match_pairs",
+      "u43.l2#5:match_pairs"
     ]
   },
   {
@@ -43787,6 +45379,15 @@
     ]
   },
   {
+    "key": "b65d12eea05136de",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "مَا تِغَيَّرْتِي.",
+    "heTranslit": "מַא תְע'ַיַּרְתִי.",
+    "sources": [
+      "u43.l2#9:translate_select"
+    ]
+  },
+  {
     "key": "b65e56812a5d6c29",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِنْتِ زَعْلَانِه مِنِّي؟",
@@ -43857,6 +45458,17 @@
     "heTranslit": "אַנַא מַעִכּ מִיֶּה בִּלְמִיֶּה!",
     "sources": [
       "u28.l2#9:what_would_you_say"
+    ]
+  },
+  {
+    "key": "b6abbaca0fc4f937",
+    "voice": "char:karim",
+    "ttsText": "بِرَافُو! وَأَنَا شُو بَعْمَل؟",
+    "heTranslit": "בְּרַאפוֹ! וּאַנַא שוּ בַּעְמַל?",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l12#0:story"
     ]
   },
   {
@@ -44185,6 +45797,17 @@
     ]
   },
   {
+    "key": "b7f72a58f8b1e06b",
+    "voice": "char:samira",
+    "ttsText": "مَا تِخَافِي. جَرّبِي شِوَيّ شِوَيّ.",
+    "heTranslit": "מַא תְח'ַאפִי. גַ'רְּבִּי שְוַיּ שְוַיּ.",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l6#0:story"
+    ]
+  },
+  {
     "key": "b7f993afdb8e559b",
     "voice": "char:karim",
     "ttsText": "إِنْتِه حَجَزْت مِن هَلَّا؟",
@@ -44394,6 +46017,15 @@
     "sources": [
       "u06.l4#5:tile_build",
       "u10.l5#9:listen_select"
+    ]
+  },
+  {
+    "key": "b8dd937cbcb37a87",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "جَرّبِي كَمَان مَرَّه، شِوَيّ شِوَيّ.",
+    "heTranslit": "גַ'רְּבִּי כַּמַאן מַרַּה, שְוַיּ שְוַיּ.",
+    "sources": [
+      "u43.l10#5:tile_build"
     ]
   },
   {
@@ -45447,6 +47079,17 @@
     ]
   },
   {
+    "key": "bd77880ceb9dba9c",
+    "voice": "char:samira",
+    "ttsText": "نَظَّفْت إِلْبِيت كُلُّو.",
+    "heTranslit": "נַט'ַּפְת אִלְבֵּית כֻּלּוֹ.",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l3#7:fill_gap"
+    ]
+  },
+  {
     "key": "bd7888ac90fc3650",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بَعَتّلَك",
@@ -45454,6 +47097,16 @@
     "sources": [
       "lexicon:c.ba3attlak",
       "u35.l3#6:match_pairs"
+    ]
+  },
+  {
+    "key": "bd80892f5d9d3737",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِعَلَّمْت بِتِّلِفُون.",
+    "heTranslit": "תְעַלַּמְת בִּתִּלִפוֹן.",
+    "sources": [
+      "u43.l10#7:say_he_to_ar",
+      "u43.l10#8:speak_respond"
     ]
   },
   {
@@ -45875,6 +47528,18 @@
     "heTranslit": "מַא פְהִמְת. כַּמַאן מַרַּה, לַו סַמַחְתּ.",
     "sources": [
       "u08.l7#14:dialogue"
+    ]
+  },
+  {
+    "key": "be97d5d9567a9747",
+    "voice": "char:gilad",
+    "ttsText": "كُلّ إِشِي تِغَيَّر هُون!",
+    "heTranslit": "כֻּלּ אִשִי תְע'ַיַּר הוֹן!",
+    "speaker": "gilad",
+    "gender": "m",
+    "sources": [
+      "u43.l2#7:fill_gap",
+      "u43:grammarTip"
     ]
   },
   {
@@ -46429,6 +48094,15 @@
     ]
   },
   {
+    "key": "c0572c3a75bdbea9",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَا تِغَيَّرْت",
+    "heTranslit": "מַא תְע'ַיַּרְת",
+    "sources": [
+      "lexicon:c.ma_tghayyart"
+    ]
+  },
+  {
     "key": "c057abc9a5d0692b",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "إِلْأَكِل زَاكِي كِتِير! إِلْحِسَاب، لَوْ سَمَحْت.",
@@ -46568,6 +48242,15 @@
     ]
   },
   {
+    "key": "c0fcbcea9a138055",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَبُوي عَلَّمْنِي، وَتِعَلَّمْت بِسُرْعَه.",
+    "heTranslit": "אַבּוּי עַלַּמְנִי, וּתְעַלַּמְת בְּסֻרְעַה.",
+    "sources": [
+      "u43.l11#9:tile_build"
+    ]
+  },
+  {
     "key": "c10369add9fdd1d9",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "جُودِي مِش مَرِيضَه، مَا عِنْدِهَا سُخُونِه.",
@@ -46623,6 +48306,17 @@
     "heTranslit": "בִּרַּבִּיע רֻחְנַא רִחְלֶה עַלַא אִלְגַ'בַּל.",
     "sources": [
       "u42.l4#9:tile_build"
+    ]
+  },
+  {
+    "key": "c1573f33a480f012",
+    "voice": "char:gilad",
+    "ttsText": "شُو تِغَيَّر بِحَيَاتَك؟",
+    "heTranslit": "שוּ תְע'ַיַּר בְּחַיַאתַכּ?",
+    "speaker": "gilad",
+    "gender": "m",
+    "sources": [
+      "u43.l11#12:speak_respond"
     ]
   },
   {
@@ -46882,6 +48576,15 @@
     ]
   },
   {
+    "key": "c2565a18de5b249c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "عَلَّم، تِعَلَّم",
+    "heTranslit": "עַלַּם · תְעַלַּם",
+    "sources": [
+      "lexicon:g.fa33al_tfa33al"
+    ]
+  },
+  {
     "key": "c25fe32bb78594c0",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "جِيبِي",
@@ -46889,6 +48592,15 @@
     "sources": [
       "lexicon:c.jeeb",
       "u10.l9#8:tip_card"
+    ]
+  },
+  {
+    "key": "c2652f7dbd04f805",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "غَيَّر إِشُّغُول.",
+    "heTranslit": "ע'ַיַּר אִשֻּׁע'וֹל.",
+    "sources": [
+      "u43.l9#1:translate_select"
     ]
   },
   {
@@ -46931,6 +48643,15 @@
     "gender": "f",
     "sources": [
       "u34.l5#7:dialogue"
+    ]
+  },
+  {
+    "key": "c27593f4c7489284",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "مَا تِغَيَّرْتِي",
+    "heTranslit": "מַא תְע'ַיַּרְתִי",
+    "sources": [
+      "lexicon:c.ma_tghayyart"
     ]
   },
   {
@@ -47154,6 +48875,15 @@
     "heTranslit": "___, וּאִנְתִ?",
     "sources": [
       "lexicon:f.w_inta"
+    ]
+  },
+  {
+    "key": "c318649c0cdf5012",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "رَتَّبْت إِلْغُرْفِه.",
+    "heTranslit": "רַתַּבְּת אִלְע'ֻרְפֶה.",
+    "sources": [
+      "u43.l7#11:translate_select"
     ]
   },
   {
@@ -47903,6 +49633,18 @@
     ]
   },
   {
+    "key": "c5c330f055fe6ebe",
+    "voice": "char:karim",
+    "ttsText": "تِعَلَّمْت عِبْرِي بِشُّغُول.",
+    "heTranslit": "תְעַלַּמְת עִבְּרִי בִּשֻּׁע'וֹל.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l1#1:tip_card",
+      "u43.l1#7:fill_gap"
+    ]
+  },
+  {
     "key": "c5cbefd4d3681966",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "كَرِيم شَاطِر",
@@ -48220,6 +49962,17 @@
     "gender": "m",
     "sources": [
       "u33.l5#3:dialogue"
+    ]
+  },
+  {
+    "key": "c7756dddc78c1cb7",
+    "voice": "char:judy",
+    "ttsText": "تِعَلَّمْت أَرْكَب بِسْكِلِيت بِسُرْعَه.",
+    "heTranslit": "תְעַלַּמְת אַרְכַּבּ בִּסְכְּלֵית בְּסֻרְעַה.",
+    "speaker": "judy",
+    "gender": "f",
+    "sources": [
+      "u43.l7#7:tile_build_he"
     ]
   },
   {
@@ -48623,6 +50376,15 @@
     ]
   },
   {
+    "key": "c9899b1b84621e39",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "هُوِّه عَلَّمْنِي.",
+    "heTranslit": "הֻוֶּה עַלַּמְנִי.",
+    "sources": [
+      "u43.l8#5:translate_select"
+    ]
+  },
+  {
     "key": "c993254652f98004",
     "voice": "char:samira",
     "ttsText": "نَاأْصِنِي وَرَأَه.",
@@ -48745,6 +50507,17 @@
     "sources": [
       "u01.l2#7:speak",
       "u01.l5#12:speak_respond"
+    ]
+  },
+  {
+    "key": "c9e5d87c1f21e150",
+    "voice": "char:majd",
+    "ttsText": "غَيَّرْت رَأْيِي!",
+    "heTranslit": "ע'ַיַּרְת רַאְיִי!",
+    "speaker": "majd",
+    "gender": "m",
+    "sources": [
+      "u43.l7#4:listen_type"
     ]
   },
   {
@@ -49026,6 +50799,17 @@
     ]
   },
   {
+    "key": "cb45b8ed7c862023",
+    "voice": "char:judy",
+    "ttsText": "غَيَّرْت إِتِّلِفُون.",
+    "heTranslit": "ע'ַיַּרְת אִתִּלִפוֹן.",
+    "speaker": "judy",
+    "gender": "f",
+    "sources": [
+      "u43.l6#0:story"
+    ]
+  },
+  {
     "key": "cb544aad1fae4d0e",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بِرَّبِيع فِي تَلْج.",
@@ -49192,6 +50976,15 @@
     ]
   },
   {
+    "key": "cc2c3d1849b312c4",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "وِين بِتْعَلَّم؟",
+    "heTranslit": "וֵין בִּתְעַלַּם?",
+    "sources": [
+      "u43.l1#9:translate_select"
+    ]
+  },
+  {
     "key": "cc2fbfa4e12dc27c",
     "voice": "char:judy",
     "ttsText": "مَجْد! شُو هَاد؟ إِلِي؟",
@@ -49327,6 +51120,15 @@
     "heTranslit": "ח'ַטִירַה",
     "sources": [
       "lexicon:w.khateer"
+    ]
+  },
+  {
+    "key": "ccbb81ca1cbb8421",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كُلّ إِشِي تِغَيَّر",
+    "heTranslit": "כֻּלּ אִשִי תְע'ַיַּר",
+    "sources": [
+      "lexicon:c.kull_eshi_tghayyar"
     ]
   },
   {
@@ -49811,6 +51613,16 @@
     ]
   },
   {
+    "key": "ce841fd9cc1e3a9b",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "مِين عَلَّمِك؟",
+    "heTranslit": "מִין עַלַּמִכּ?",
+    "sources": [
+      "lexicon:c.meen_3allamak",
+      "u43.l1#9:translate_select"
+    ]
+  },
+  {
     "key": "ce84c989666cdb40",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مَحَطَّه",
@@ -49922,6 +51734,17 @@
     "gender": "m",
     "sources": [
       "u33.l5#3:dialogue"
+    ]
+  },
+  {
+    "key": "cef544b35f5ad3a9",
+    "voice": "char:samira",
+    "ttsText": "بِرَافُو عَلِيكِ! إِنْتِ شَاطْرِه كِتِير.",
+    "heTranslit": "בְּרַאפוֹ עַלֵיכִּ! אִנְתִ שַאטְרֶה כְּתִיר.",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l6#0:story"
     ]
   },
   {
@@ -50422,6 +52245,17 @@
     "heTranslit": "אֵימְתַא אִלְעֻרְס?",
     "sources": [
       "u40.l4#8:translate_select"
+    ]
+  },
+  {
+    "key": "d14e0a5d7e83d0a8",
+    "voice": "char:samira",
+    "ttsText": "لِيش تِأَخَّرْتِي؟",
+    "heTranslit": "לֵיש תְאַחַּ'רְתִי?",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l4#13:speak_respond"
     ]
   },
   {
@@ -51601,6 +53435,17 @@
     ]
   },
   {
+    "key": "d705c5f7578ecfc1",
+    "voice": "char:karim",
+    "ttsText": "وَلَا يِهِمِّك. شُو عِمِلْتِي؟",
+    "heTranslit": "וַלַא יְהִמִּכּ. שוּ עְמִלְתִי?",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l7#5:dialogue"
+    ]
+  },
+  {
     "key": "d706d1a84a6e433e",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِشْتَأْتِلُّو كِتِير.",
@@ -52031,6 +53876,15 @@
     ]
   },
   {
+    "key": "d8736cee9554781c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَنَا تِعَلَّمْت.",
+    "heTranslit": "אַנַא תְעַלַּמְת.",
+    "sources": [
+      "u43.l8#5:translate_select"
+    ]
+  },
+  {
     "key": "d87bbc88dd00a442",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "خُود إِدَّوَا بَعْد إِلْأَكِل.",
@@ -52046,6 +53900,16 @@
     "heTranslit": "כוּל!",
     "sources": [
       "u34.l1#12:translate_select"
+    ]
+  },
+  {
+    "key": "d8879c3d7301d39c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "غَيَّرْت إِشُّغُول، وَتِعَلَّمْت كِتِير.",
+    "heTranslit": "ע'ַיַּרְת אִשֻּׁע'וֹל, וּתְעַלַּמְת כְּתִיר.",
+    "sources": [
+      "u43.l11#12:speak_respond",
+      "u43.l11#5:tile_build"
     ]
   },
   {
@@ -52646,6 +54510,18 @@
     ]
   },
   {
+    "key": "dac66ca603847c6a",
+    "voice": "char:abu_samir",
+    "ttsText": "جَرَّبْت كُلّ إِشِي؟",
+    "heTranslit": "גַ'רַּבְּת כֻּלּ אִשִי?",
+    "speaker": "abu_samir",
+    "gender": "m",
+    "sources": [
+      "u43.l5#3:dialogue",
+      "u43.l5#9:speak_respond"
+    ]
+  },
+  {
     "key": "dadc2219dd7b2e11",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَه، إِلْأَكِل زَاكِي وَحَامِي!",
@@ -52936,6 +54812,15 @@
     "heTranslit": "מַא פְהִמְת. כַּמַאן מַרַּה, לַו סַמַחְתִּי.",
     "sources": [
       "u08.l7#14:dialogue"
+    ]
+  },
+  {
+    "key": "dc1507ef4bff08e4",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "حِيفَا أَحْلَا!",
+    "heTranslit": "חֵיפַא אַחְלַא!",
+    "sources": [
+      "u43.l9#1:translate_select"
     ]
   },
   {
@@ -53467,6 +55352,15 @@
     ]
   },
   {
+    "key": "de4abe12f1868181",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "غَيَّرْت كُلّ إِشِي.",
+    "heTranslit": "ע'ַיַּרְת כֻּלּ אִשִי.",
+    "sources": [
+      "u43.l5#4:translate_select"
+    ]
+  },
+  {
     "key": "de4c9f28c8e48354",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بَحَاوِل أَحْكِي عَرَبِي عَشَّان أَحْكِي أَحْسَن",
@@ -53952,6 +55846,17 @@
     ]
   },
   {
+    "key": "dfe8349176a0e5e7",
+    "voice": "char:samira",
+    "ttsText": "كَرِيم، وِينَك؟ صَارْلِي سَاعَه بَسْتَنَّا!",
+    "heTranslit": "כַּרִים, וֵינַכּ? צַארְלִי סַאעַה בַּסְתַנַּא!",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l12#0:story"
+    ]
+  },
+  {
     "key": "dff5808324d1bfd1",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "يِسْلَمُو يَا مِمَرِّضَه! مَسْمُوح أَاكُول شِي؟",
@@ -54095,6 +56000,15 @@
     "heTranslit": "תַעַאלִי זוּרִינַא יוֹם אִסַּבְּת.",
     "sources": [
       "u26.l1#4:tile_build"
+    ]
+  },
+  {
+    "key": "e0879ee5c67204f3",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِلْكُومْبِيُوطِر خَرْبَان.",
+    "heTranslit": "אִלְכּוֹמְפְּיוּטֶר ח'ַרְבַּאן.",
+    "sources": [
+      "u43.l3#9:translate_select"
     ]
   },
   {
@@ -54434,6 +56348,17 @@
     ]
   },
   {
+    "key": "e1d03b290478feee",
+    "voice": "char:samira",
+    "ttsText": "لِيش تِأَخَّرْت؟",
+    "heTranslit": "לֵיש תְאַחַּ'רְת?",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u43.l4#13:speak_respond"
+    ]
+  },
+  {
     "key": "e1d27c760c6fd5a4",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "سِيف",
@@ -54698,7 +56623,8 @@
     "sources": [
       "u39.l10#1:dialogue",
       "u39.l7#4:dialogue",
-      "u42.l10#1:dialogue"
+      "u42.l10#1:dialogue",
+      "u43.l5#3:dialogue"
     ]
   },
   {
@@ -55288,12 +57214,32 @@
     ]
   },
   {
+    "key": "e54ff23cf59e582a",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "غَيَّرْت إِشُّغُول، وَكُلّ إِشِي تِغَيَّر.",
+    "heTranslit": "ע'ַיַּרְת אִשֻּׁע'וֹל, וּכֻּלּ אִשִי תְע'ַיַּר.",
+    "sources": [
+      "u43.l11#4:translate_select"
+    ]
+  },
+  {
     "key": "e554266ee96641cc",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "لِيش كَرِيم كَان مِتْأَخَّر؟",
     "heTranslit": "לֵיש כַּרִים כַּאן מִתְאַחַּ'ר?",
     "sources": [
       "u22.l6#2:speak_respond"
+    ]
+  },
+  {
+    "key": "e560c98ae50ff2f9",
+    "voice": "char:gilad",
+    "ttsText": "وَإِنْتِه؟ لِسَّا بِنَفْس إِشُّغُول؟",
+    "heTranslit": "וּאִנְתֶה? לִסַּא בִּנַפְס אִשֻּׁע'וֹל?",
+    "speaker": "gilad",
+    "gender": "m",
+    "sources": [
+      "u43.l9#0:story"
     ]
   },
   {
@@ -55689,6 +57635,15 @@
     ]
   },
   {
+    "key": "e6f9ed2ee83c6368",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِعَلَّم عَرَبِي.",
+    "heTranslit": "תְעַלַּם עַרַבִּי.",
+    "sources": [
+      "u43.l9#1:translate_select"
+    ]
+  },
+  {
     "key": "e700315b2184fc0c",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "سُوأ",
@@ -55970,6 +57925,16 @@
     ]
   },
   {
+    "key": "e83948417178d463",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "صَلَّحْت إِلْبَاب.",
+    "heTranslit": "צַלַּחְת אִלְבַּאבּ.",
+    "sources": [
+      "u43.l10#1:dialogue",
+      "u43.l8#4:say_he_to_ar"
+    ]
+  },
+  {
     "key": "e83a62c0374eafa6",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَنَا عِنْدِي شَاحِن",
@@ -56045,6 +58010,15 @@
     ]
   },
   {
+    "key": "e87a3b931fa1ae0d",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "نَظَّفْت وَرَتَّبْت.",
+    "heTranslit": "נַט'ַּפְת וּרַתַּבְּת.",
+    "sources": [
+      "u43.l8#7:say_he_to_ar"
+    ]
+  },
+  {
     "key": "e87f3c83f865c89e",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مِن إِيمْتَا؟",
@@ -56061,6 +58035,16 @@
     "heTranslit": "בִּדִּכּ כַּעְכֶּה מַע אִלְאַהְוֶה?",
     "sources": [
       "u09.l8#11:dialogue"
+    ]
+  },
+  {
+    "key": "e8a05c781730afb3",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "صَارْلِي سِنِه بِتْعَلَّم عَرَبِي.",
+    "heTranslit": "צַארְלִי סִנֶה בִּתְעַלַּם עַרַבִּי.",
+    "sources": [
+      "u43.l10#1:dialogue",
+      "u43.l10#4:say_he_to_ar"
     ]
   },
   {
@@ -56290,6 +58274,17 @@
     ]
   },
   {
+    "key": "e994203141eee108",
+    "voice": "char:karim",
+    "ttsText": "وِين كُنْت؟",
+    "heTranslit": "וֵין כֻּנְת?",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l7#5:dialogue"
+    ]
+  },
+  {
     "key": "e99724f7c3f72508",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَنَا مَا بَحْكِي إِنْجّلِيزِي.",
@@ -56514,6 +58509,17 @@
     ]
   },
   {
+    "key": "ea6c0cf72d487945",
+    "voice": "char:karim",
+    "ttsText": "لِيش تِأَخَّرْتِي؟",
+    "heTranslit": "לֵיש תְאַחַּ'רְתִי?",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u43.l7#12:speak_respond"
+    ]
+  },
+  {
     "key": "ea70131540084cab",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بَعْد مَا أَكَلْت، رُحْت.",
@@ -56699,6 +58705,17 @@
     "heTranslit": "ג'וּדִי צַארַת מַבְּסוּטַה.",
     "sources": [
       "u18.l5#7:tip_card"
+    ]
+  },
+  {
+    "key": "eb4eeaffa4e4576f",
+    "voice": "char:majd",
+    "ttsText": "غَيَّرْت إِتِّلِفُون، هَاد جِدِيد.",
+    "heTranslit": "ע'ַיַּרְת אִתִּלִפוֹן, הַאד גְ'דִיד.",
+    "speaker": "majd",
+    "gender": "m",
+    "sources": [
+      "u43.l2#2:listen_select"
     ]
   },
   {
@@ -57049,6 +59066,28 @@
     ]
   },
   {
+    "key": "ec827f1913560b93",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "صَلَّحْت",
+    "heTranslit": "צַלַּחְת",
+    "sources": [
+      "lexicon:c.sallaht",
+      "u43.l3#5:match_pairs",
+      "u43.l4#6:match_pairs"
+    ]
+  },
+  {
+    "key": "ecaec888c7cc0414",
+    "voice": "char:judy",
+    "ttsText": "بَس أَنَا خَايْفِه!",
+    "heTranslit": "בַּס אַנַא ח'ַאיְפֶה!",
+    "speaker": "judy",
+    "gender": "f",
+    "sources": [
+      "u43.l6#0:story"
+    ]
+  },
+  {
     "key": "ecb21346f599214c",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "فُسْتَان حِلُو كِتِير.",
@@ -57392,6 +59431,16 @@
     ]
   },
   {
+    "key": "ee25e23520d88b96",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَاسِف، تِأَخَّرْت.",
+    "heTranslit": "אַאסֵף, תְאַחַּ'רְת.",
+    "sources": [
+      "u43.l4#10:say_he_to_ar",
+      "u43.l4#8:translate_select"
+    ]
+  },
+  {
     "key": "ee34f0e2f2a3cb24",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "وِين إِلْعُرْس؟",
@@ -57426,6 +59475,15 @@
     "heTranslit": "אַנַא מְמַרֵּצ'ַה. רוּח עִנְד אִדֹּכְּתוֹר, וּבַּלַא רִיַאצַ'ה!",
     "sources": [
       "u16.l5#6:dialogue"
+    ]
+  },
+  {
+    "key": "ee63cd11cc1e8980",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَا تِخَافِي. جَرّبِي شِوَيّ شِوَيّ.",
+    "heTranslit": "מַא תְח'ַאפִי. גַ'רְּבִּי שְוַיּ שְוַיּ.",
+    "sources": [
+      "u43.l6#2:speak_respond"
     ]
   },
   {
@@ -57548,6 +59606,17 @@
     "sources": [
       "lexicon:w.khamsmiyye",
       "u06.l6#9:match_pairs"
+    ]
+  },
+  {
+    "key": "eecceb54b55826a3",
+    "voice": "char:gilad",
+    "ttsText": "مِين عَلَّمِك عَرَبِي؟",
+    "heTranslit": "מִין עַלַּמִכּ עַרַבִּי?",
+    "speaker": "gilad",
+    "gender": "m",
+    "sources": [
+      "u43.l1#13:speak_respond"
     ]
   },
   {
@@ -58679,6 +60748,15 @@
     ]
   },
   {
+    "key": "f362b67394f66c63",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "أَاسِف، كَان فِي شُغُول كِتِير.",
+    "heTranslit": "אַאסֵף, כַּאן פִי שֻׁע'וֹל כְּתִיר.",
+    "sources": [
+      "u43.l4#13:speak_respond"
+    ]
+  },
+  {
     "key": "f37524d5688ad9e3",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بِسْمَع أَغَانِي",
@@ -59209,6 +61287,15 @@
     ]
   },
   {
+    "key": "f5d2526d64c17d7f",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "مَا تِتْأَخَّر",
+    "heTranslit": "מַא תִתְאַחַּ'ר",
+    "sources": [
+      "lexicon:c.ma_tit2akhkhar"
+    ]
+  },
+  {
     "key": "f5d8ffc4feaea959",
     "voice": "char:shir",
     "ttsText": "أَكِيد. بَسْتَنَّاكِ!",
@@ -59313,6 +61400,15 @@
     "gender": "m",
     "sources": [
       "u37.l2#15:speak_respond"
+    ]
+  },
+  {
+    "key": "f65c9aa663a0a795",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تِعَلَّمْت كِتِير.",
+    "heTranslit": "תְעַלַּמְת כְּתִיר.",
+    "sources": [
+      "u43.l2#9:translate_select"
     ]
   },
   {
@@ -60104,6 +62200,17 @@
     "gender": "f",
     "sources": [
       "u18.l5#9:dialogue"
+    ]
+  },
+  {
+    "key": "fa313c80a1a0e595",
+    "voice": "char:judy",
+    "ttsText": "تِأَخَّرْت.",
+    "heTranslit": "תְאַחַּ'רְת.",
+    "speaker": "judy",
+    "gender": "f",
+    "sources": [
+      "u43.l6#0:story"
     ]
   },
   {
@@ -61281,6 +63388,15 @@
     "heTranslit": "אַדֵּיש אִלְכִּילוֹ? פִי אַרְחַ'צ?",
     "sources": [
       "u13.l6#0:story"
+    ]
+  },
+  {
+    "key": "fe94e079e51d13b9",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "مَا تِتْأَخَّرِي!",
+    "heTranslit": "מַא תִתְאַחַּ'רִי!",
+    "sources": [
+      "u43.l4#11:say_he_to_ar"
     ]
   },
   {

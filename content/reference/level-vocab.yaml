@@ -273,7 +273,7 @@ words:
   - { level: A1, ar: سيّارة, he: מכונית, items: [w.sayyaara] }
   - { level: A1, ar: باص, he: אוטובוס, items: [w.baas] }
   - { level: A1, ar: تكسي, he: מונית, items: [w.taksi] }
-  - { level: A2, ar: بسكليت, he: אופניים, catchUp: u13 }
+  - { level: A2, ar: بسكليت, he: אופניים, items: [w.bisklet] }
   - { level: A2, ar: قطار, he: רכבת, items: [w.atar] }
   - { level: A2, ar: صورة, he: תמונה, items: [w.sura] }
   - { level: A2, ar: هديّة, he: מתנה, items: [w.hdiyye] }
@@ -412,8 +412,8 @@ words:
   - { level: A2, ar: جاوب, he: לענות, items: [c.rudd], lemma: true }
   - { level: A1, ar: عرف, he: לדעת, items: [f.ba3ref_X], lemma: true }
   - { level: A1, ar: فهم, he: להבין, items: [c.ma_fhimt], lemma: true }
-  - { level: A2, ar: تعلّم, he: ללמוד, items: [c.bit3allam], lemma: true }
-  - { level: A2, ar: علّم, he: ללמד, items: [c.ba3allem], lemma: true }
+  - { level: A2, ar: تعلّم, he: ללמוד, items: [c.bit3allam, c.ta3allamt], lemma: true }
+  - { level: A2, ar: علّم, he: ללמד, items: [c.ba3allem, c.3allamni, c.meen_3allamak], lemma: true }
   - { level: A2, ar: درس, he: ללמוד (במוסד), items: [c.badrus], lemma: true }
   - { level: A2, ar: قرا, he: לקרוא, items: [c.ba2ra], lemma: true }
   - { level: A2, ar: كتب, he: לכתוב, items: [c.katabt, c.katbat], lemma: true }
@@ -459,20 +459,20 @@ words:
   - { level: A2, ar: بكى, he: לבכות, catchUp: u16 }
   - { level: A2, ar: سبح, he: לשחות, items: [c.bisbah], lemma: true }
   - { level: A2, ar: غنّى, he: לשיר, items: [c.baghanni], lemma: true }
-  - { level: A2, ar: صلّح, he: לתקן, items: [f.mumkin_tsalleh_X], lemma: true }
+  - { level: A2, ar: صلّح, he: לתקן, items: [f.mumkin_tsalleh_X, c.sallaht, c.bsalleh], lemma: true }
   - { level: A2, ar: نضّف, he: לנקות, catchUp: u14 }
   - { level: A2, ar: عمل, he: לעשות, items: [c.3milt, c.3mil] }
   - { level: A2, ar: وصل, he: להגיע, items: [c.byoosal], lemma: true }
   - { level: A2, ar: ترك, he: לעזוב, items: [c.batruk, c.tarakt_eshshughol], lemma: true }
   - { level: A2, ar: خاف, he: לפחד, items: [c.ma_tkhaaf], lemma: true }
   - { level: A2, ar: تجوّز, he: להתחתן, items: [c.itjawwaz], lemma: true }
-  - { level: A2, ar: جرّب, he: לנסות, catchUp: u23 }
+  - { level: A2, ar: جرّب, he: לנסות, items: [c.jarrabt, c.jarrib], lemma: true }
   - { level: A2, ar: محتاج, he: "להזדקק, צריך", catchUp: u23 }
   - { level: A2, ar: اختار, he: לבחור, catchUp: u21 }
   - { level: A2, ar: تعرّف, he: "לפגוש, להכיר", items: [f.t3arraft_3ala_X], lemma: true }
   - { level: A2, ar: ركض, he: לרוץ, items: [c.barkod], lemma: true }
   - { level: A2, ar: حمل, he: לסחוב, items: [c.ihmil], lemma: true }
-  - { level: A2, ar: غيّر, he: לשנות, catchUp: u29 }
+  - { level: A2, ar: غيّر, he: לשנות, items: [c.ghayyart, c.ghayyart_ra2yi], lemma: true }
   - { level: A2, ar: صدّق, he: להאמין, catchUp: u28 }
   - { level: A2, ar: فرجى, he: להראות, catchUp: u21 }
   - { level: A2, ar: دخّن, he: לעשן, items: [c.mamnoo3_tdakhkhin], lemma: true }
@@ -670,7 +670,7 @@ words:
   - { level: A2, ar: برّا البلاد, he: חוץ לארץ, catchUp: u20 }
   - { level: A2, ar: تخرّج, he: סיים לימודים, catchUp: u20 }
   - { level: A2, ar: فرشاية, he: מברשת, catchUp: u14 }
-  - { level: A2, ar: رتّب, he: סידר, catchUp: u14 }
+  - { level: A2, ar: رتّب, he: סידר, items: [c.rattabt], lemma: true }
   - { level: A2, ar: شريك, he: שותף, catchUp: u14 }
   - { level: A2, ar: صاحبة, he: "חברה (ידידה)", items: [w.sahbti], lemma: true }   # صديقة is the written form (msaContrast); زوج is the written form of جوز, listed at A1
   - { level: A2, ar: دراسة, he: לימודים, items: [w.diraase] }
@@ -705,7 +705,7 @@ words:
   - { level: B1, ar: لولا, he: אלמלא, items: [c.lawlaak, f.lawla_X], lemma: true }
   - { level: B1, ar: وإلّا, he: אחרת, items: [c.willa] }
   - { level: B1, ar: على حسب, he: תלוי, items: [c.3ala_hasab] }
-  - { level: B1, ar: تأخّر, he: לאחר, items: [c.mnit2akhkhar, w.mit2akhkher], lemma: true }
+  - { level: B1, ar: تأخّر, he: לאחר, items: [c.mnit2akhkhar, w.mit2akhkher, c.t2akhkhart, c.ma_tit2akhkhar], lemma: true }
   - { level: B1, ar: لوتو, he: לוטו, items: [w.lotto] }
   # Taught by u37
   - { level: B1, ar: قبل ما, he: לפני ש־, items: [c.abl_ma] }
@@ -762,3 +762,7 @@ words:
   - { level: B1, ar: طبيعة, he: טבע, items: [w.tabee3a] }
   - { level: B1, ar: اتمشّى, he: טייל ברגל, items: [c.mnitmashsha], lemma: true }
   - { level: B1, ar: شمسيّة, he: מטרייה, items: [w.shamsiyye] }
+  # Taught by u43 (B1+: its full list is still to write, like B1's)
+  - { level: B1+, ar: تغيّر, he: השתנה, items: [c.kull_eshi_tghayyar, c.ma_tghayyart], lemma: true }
+  - { level: B1+, ar: نظّف, he: ניקה, items: [c.nazzaft], lemma: true }
+  - { level: B1+, ar: تعوّد, he: התרגל, items: [c.t3awwadt], lemma: true }

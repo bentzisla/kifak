@@ -1,0 +1,156 @@
+id: u43.l4
+type: intro
+titleHe: אופניים ואיחורים
+newItems:
+- w.bisklet
+- c.arkab_bisklet
+- c.t2akhkhart
+- c.ma_tit2akhkhar
+- c.t3awwadt
+reviewItems:
+- c.ta3allamt
+- c.3allamni
+- w.bisur3a
+- c.ma_tkhaaf
+exercises:
+- kind: tip_card
+  titleHe: עוד פעלים עם {ar:ت}
+  bodyHe: |-
+    גם אלה מתחילים ב-{ar:ت} ואומרים מה קרה לי עצמי:
+    - {ar:تأخّرت} = איחרתי
+    - {ar:تعوّدت} = התרגלתי
+    - {ar:تعلّمت أركب بسكليت} = למדתי לרכוב על אופניים
+  examples:
+  - ar: تعلّمت أركب بسكليت!
+    heTranslit: תְעַלַּמְת אַרְכַּבּ בִּסְכְּלֵית!
+    meaningHe: למדתי לרכוב על אופניים!
+    speaker: judy
+- kind: intro_card
+  item: w.bisklet
+- kind: intro_card
+  item: c.arkab_bisklet
+- kind: listen_select
+  prompt:
+    ar: تعلّمت أركب بسكليت!
+    heTranslit: תְעַלַּמְת אַרְכַּבּ בִּסְכְּלֵית!
+    speaker: judy
+  options:
+  - למדתי לרכוב על אופניים!
+  - קניתי אופניים חדשים!
+  - אני רוצה ללמוד לרכוב.
+  - האופניים התקלקלו!
+  answer: 0
+- kind: intro_card
+  item: c.t2akhkhart
+- kind: intro_card
+  item: c.ma_tit2akhkhar
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: تأخّرت
+      heTranslit: תְאַחַּ'רְת
+    he: איחרתי
+  - ar:
+      ar: بسكليت
+      heTranslit: בִּסְכְּלֵית
+    he: אופניים
+  - ar:
+      ar: صلّحت
+      heTranslit: צַלַּחְת
+    he: תיקנתי
+  - ar:
+      ar: تعلّمت
+      heTranslit: תְעַלַּמְת
+    he: למדתי
+- kind: intro_card
+  item: c.t3awwadt
+- kind: translate_select
+  promptHe: סליחה, איחרתי
+  options:
+  - ar: آسف، تأخّرت. / آسفة، تأخّرت.
+    heTranslit: אַאסֵף, תְאַחַּ'רְת. / אַאסְפֶה, תְאַחַּ'רְת.
+    byGender:
+      m:
+        ar: آسف، تأخّرت.
+        heTranslit: אַאסֵף, תְאַחַּ'רְת.
+      f:
+        ar: آسفة، تأخّرت.
+        heTranslit: אַאסְפֶה, תְאַחַּ'רְת.
+  - ar: ما تتأخّر.
+    heTranslit: מַא תִתְאַחַּ'ר.
+  - ar: تعوّدت.
+    heTranslit: תְעַוַּדְת.
+  - ar: صلّحت البسكليت.
+    heTranslit: צַלַּחְת אִלְבִּסְכְּלֵית.
+  answer: 0
+- kind: tile_build
+  promptHe: למדתי לרכוב על אופניים
+  answer:
+    ar: تعلّمت أركب بسكليت.
+    heTranslit: תְעַלַּמְת אַרְכַּבּ בִּסְכְּלֵית.
+  distractors:
+  - صلّحت
+  - تأخّرت
+- kind: say_he_to_ar
+  promptHe: '{מצטער|מצטערת}, איחרתי'
+  target:
+    ar: آسف، تأخّرت. / آسفة، تأخّرت.
+    heTranslit: אַאסֵף, תְאַחַּ'רְת. / אַאסְפֶה, תְאַחַּ'רְת.
+    byGender:
+      m:
+        ar: آسف، تأخّرت.
+        heTranslit: אַאסֵף, תְאַחַּ'רְת.
+      f:
+        ar: آسفة، تأخّرت.
+        heTranslit: אַאסְפֶה, תְאַחַּ'רְת.
+- kind: say_he_to_ar
+  promptHe: אל {תאחר|תאחרי}!
+  target:
+    ar: ما تتأخّر! / ما تتأخّري!
+    heTranslit: מַא תִתְאַחַּ'ר! / מַא תִתְאַחַּ'רִי!
+    byGender:
+      m:
+        ar: ما تتأخّر!
+        heTranslit: מַא תִתְאַחַּ'ר!
+      f:
+        ar: ما تتأخّري!
+        heTranslit: מַא תִתְאַחַּ'רִי!
+- kind: type_ar
+  promptHe: אופניים
+  answers:
+  - بسكليت
+  answersTranslit:
+  - בסכלית
+  - ביסכלית
+- kind: speak_respond
+  questionAudio:
+    ar: ليش تأخّرت؟ / ليش تأخّرتي؟
+    heTranslit: לֵיש תְאַחַּ'רְת? / לֵיש תְאַחַּ'רְתִי?
+    speaker: samira
+    byGender:
+      m:
+        ar: ليش تأخّرت؟
+        heTranslit: לֵיש תְאַחַּ'רְת?
+      f:
+        ar: ليش تأخّرتي؟
+        heTranslit: לֵיש תְאַחַּ'רְתִי?
+  expected:
+  - ar: آسف، كان في شغل كتير. / آسفة، كان في شغل كتير.
+    heTranslit: אַאסֵף, כַּאן פִי שֻׁע'וֹל כְּתִיר. / אַאסְפֶה, כַּאן פִי שֻׁע'וֹל כְּתִיר.
+    byGender:
+      m:
+        ar: آسف، كان في شغل كتير.
+        heTranslit: אַאסֵף, כַּאן פִי שֻׁע'וֹל כְּתִיר.
+      f:
+        ar: آسفة، كان في شغل كتير.
+        heTranslit: אַאסְפֶה, כַּאן פִי שֻׁע'וֹל כְּתִיר.
+  - ar: آسف، تأخّرت بالشغل. / آسفة، تأخّرت بالشغل.
+    heTranslit: אַאסֵף, תְאַחַּ'רְת בִּשֻּׁע'וֹל. / אַאסְפֶה, תְאַחַּ'רְת בִּשֻּׁע'וֹל.
+    byGender:
+      m:
+        ar: آسف، تأخّرت بالشغل.
+        heTranslit: אַאסֵף, תְאַחַּ'רְת בִּשֻּׁע'וֹל.
+      f:
+        ar: آسفة، تأخّرت بالشغل.
+        heTranslit: אַאסְפֶה, תְאַחַּ'רְת בִּשֻּׁע'וֹל.
+  promptHe: סמירה שואלת למה איחרת. {התנצל|התנצלי} ו{הסבר|הסבירי}.

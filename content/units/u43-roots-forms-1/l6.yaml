@@ -1,0 +1,140 @@
+id: u43.l6
+type: story
+titleHe: ג'ודי לומדת לרכוב
+newItems: []
+reviewItems:
+- w.bisklet
+- c.arkab_bisklet
+- c.3allamni
+- c.ta3allamt
+- c.jarrib
+- c.ma_tkhaaf
+- w.bisur3a
+exercises:
+- kind: story
+  titleHe: ג'ודי לומדת לרכוב
+  sceneHe: שבת בבוקר בגן בחיפה. ג'ודי קיבלה אופניים חדשים, וסמירה מלמדת אותה לרכוב.
+  lines:
+  - speaker: judy
+    text:
+      ar: خالتو، بدّي أركب بسكليت!
+      heTranslit: ח'ַאלְתוּ, בִּדִּי אַרְכַּבּ בִּסְכְּלֵית!
+    phrases:
+    - ar: خالتو،
+      he: דודה,
+    - ar: بدّي أركب بسكليت!
+      he: אני רוצה לרכוב על אופניים!
+    check:
+      kind: meaning
+      promptHe: מה ג'ודי רוצה?
+      optionsHe:
+      - ללמוד לרכוב על אופניים
+      - לקנות אופניים
+      - ללכת לים
+      - לתקן את האופניים
+      answer: 0
+  - speaker: samira
+    text:
+      ar: تعالي، أنا بعلّمك.
+      heTranslit: תַעַאלִי, אַנַא בַּעַלְּמִכּ.
+    phrases:
+    - ar: تعالي،
+      he: בואי,
+    - ar: أنا بعلّمك.
+      he: אני אלמד אותך.
+  - speaker: judy
+    text:
+      ar: بس أنا خايفة!
+      heTranslit: בַּס אַנַא ח'ַאיְפֶה!
+    phrases:
+    - ar: بس أنا خايفة!
+      he: אבל אני מפחדת!
+    check:
+      kind: reply
+      distractors:
+      - ar: تأخّرت.
+        heTranslit: תְאַחַּ'רְת.
+      - ar: غيّرت التلفون.
+        heTranslit: ע'ַיַּרְת אִתִּלִפוֹן.
+  - speaker: samira
+    text:
+      ar: ما تخافي. جرّبي شوي شوي.
+      heTranslit: מַא תְח'ַאפִי. גַ'רְּבִּי שְוַיּ שְוַיּ.
+    phrases:
+    - ar: ما تخافي.
+      he: אל תפחדי.
+    - ar: جرّبي شوي شوي.
+      he: תנסי לאט לאט.
+    check:
+      kind: build
+      distractors:
+      - صلّحت
+      - تعوّدت
+  - speaker: judy
+    text:
+      ar: آه! شوفي، أنا شاطرة!
+      heTranslit: אַהּ! שוּפִי, אַנַא שַאטְרֶה!
+    phrases:
+    - ar: آه! شوفي،
+      he: אה! תראי,
+    - ar: أنا شاطرة!
+      he: אני מוכשרת!
+  - speaker: samira
+    text:
+      ar: برافو عليكِ! إنتِ شاطرة كتير.
+      heTranslit: בְּרַאפוֹ עַלֵיכִּ! אִנְתִ שַאטְרֶה כְּתִיר.
+    phrases:
+    - ar: برافو عليكِ!
+      he: כל הכבוד לך!
+    - ar: إنتِ شاطرة كتير.
+      he: את מאוד מוכשרת.
+  - speaker: judy
+    text:
+      ar: تعلّمت بسرعة! بكرا بعلّم أخوي.
+      heTranslit: תְעַלַּמְת בְּסֻרְעַה! בֻּכְּרַא בַּעַלֵּם אַח'וּי.
+    phrases:
+    - ar: تعلّمت بسرعة!
+      he: למדתי מהר!
+    - ar: بكرا بعلّم أخوي.
+      he: מחר אלמד את אח שלי.
+    check:
+      kind: meaning
+      promptHe: מה ג'ודי תעשה מחר?
+      optionsHe:
+      - תלמד את אח שלה
+      - תקנה אופניים
+      - תלך לבית הספר
+      - תתקן את האופניים
+      answer: 0
+  - speaker: samira
+    text:
+      ar: يا سلام! إنتِ معلّمة كمان!
+      heTranslit: יַא סַלַאם! אִנְתִ מְעַלֵּמֶה כַּמַאן!
+    phrases:
+    - ar: يا سلام!
+      he: איזה יופי!
+    - ar: إنتِ معلّمة كمان!
+      he: את גם מורה!
+- kind: translate_select
+  promptHe: מי לימד את ג'ודי לרכוב?
+  options:
+  - ar: سميرة.
+    heTranslit: סַמִירַה.
+  - ar: كريم.
+    heTranslit: כַּרִים.
+  - ar: مجد.
+    heTranslit: מַגְ'ד.
+  - ar: رنا.
+    heTranslit: רַנַא.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: أنا خايفة!
+    heTranslit: אַנַא ח'ַאיְפֶה!
+    speaker: judy
+  expected:
+  - ar: ما تخافي. جرّبي شوي شوي.
+    heTranslit: מַא תְח'ַאפִי. גַ'רְּבִּי שְוַיּ שְוַיּ.
+  - ar: ما تخافي، أنا بعلّمك.
+    heTranslit: מַא תְח'ַאפִי, אַנַא בַּעַלְּמִכּ.
+  promptHe: 'ג''ודי מפחדת. {הרגע|הרגיעי} אותה: אל תפחדי, תנסי לאט לאט.'
