@@ -586,7 +586,7 @@ words:
   - { level: A2, ar: جواب, he: תשובה, items: [w.jawab] }
   - { level: A2, ar: كورة, he: "כדור, כדורגל", items: [w.koora] }
   - { level: A2, ar: معصّب, he: עצבני, catchUp: u16 }
-  - { level: A2, ar: مشتاق, he: מתגעגע, catchUp: u16 }
+  - { level: A2, ar: مشتاق, he: מתגעגע, items: [w.mishtaa2] }
   - { level: A2, ar: فرحان, he: שמח, catchUp: u16 }
   - { level: A2, ar: مرتاح, he: "רגוע, נוח לו", catchUp: u16 }
   - { level: A2, ar: مفروض, he: אמור, catchUp: u23 }
@@ -713,3 +713,14 @@ words:
   - { level: B1, ar: كلّ ما, he: כל פעם ש־, items: [c.kull_ma] }
   - { level: B1, ar: رقم, he: מספר, items: [w.raqam] }
   - { level: B1, ar: تعرّف, he: להכיר, items: [c.it3arrafna, f.t3arraft_3ala_X], lemma: true }
+  # Taught by u38
+  - { level: B1, ar: قلقان, he: מודאג, items: [w.2al2aan] }
+  - { level: B1, ar: مستحي, he: מתבייש, items: [w.mistihi] }
+  - { level: B1, ar: فخور, he: גאה, items: [w.fakhoor] }
+  - { level: B1, ar: غيران, he: מקנא, items: [w.ghayraan] }
+  - { level: B1, ar: زهقان, he: משועמם, items: [w.zahqaan] }
+  - { level: B1, ar: متضايق, he: מוטרד, items: [w.mitdaayi2] }
+  - { level: B1, ar: سرّ, he: סוד, items: [w.sirr] }
+  - { level: B1, ar: اشتاق, he: להתגעגע, items: [c.ishta2tillak, c.ishta2tillo, c.ishta2tilha], lemma: true }
+  - { level: B1, ar: تخانق, he: לריב, items: [c.tkhaana2na], lemma: true }
+  - { level: B1, ar: تصالح, he: להשלים, items: [c.tsaalahna], lemma: true }

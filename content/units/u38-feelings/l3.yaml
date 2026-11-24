@@ -1,0 +1,135 @@
+id: u38.l3
+type: frame
+titleHe: מתבייש וגאה
+newItems:
+- g.feelings
+- w.mistihi
+- c.ma_tistihi
+- w.2al2aan
+- w.fakhoor
+- c.fakhoreen_feek
+reviewItems:
+- w.mabsoot
+- w.khaayef
+- w.ta3baan
+- c.ma_tkhaaf
+- c.mabrook
+- w.kull
+exercises:
+- kind: intro_card
+  item: g.feelings
+- kind: tip_card
+  titleHe: עוד הרגשות
+  bodyHe: |-
+    כבר מכירים {ar:مبسوط}, {ar:زعلان}, {ar:خايف}. עוד כמה:
+    - {ar:مستحي} = מתבייש
+    - {ar:قلقان} = מודאג
+    - {ar:فخور} = גאה
+    לאישה מוסיפים {ar:ـة}: {ar:مستحية}, {ar:قلقانة}, {ar:فخورة}.
+  examples:
+  - ar: أنا مستحي أحكي قدّام الناس.
+    heTranslit: אַנַא מִסְתְחִי אַחְכִּי אֻדַּאם אִנַּאס.
+    meaningHe: אני מתבייש לדבר מול אנשים.
+    speaker: majd
+  - ar: أنا قلقانة على مجد.
+    heTranslit: אַנַא אַלְאַאנֶה עַלַא מַג'ְד.
+    meaningHe: אני מודאגת לגבי מג'ד.
+    speaker: umm_samir
+- kind: intro_card
+  item: w.mistihi
+- kind: intro_card
+  item: c.ma_tistihi
+- kind: listen_select
+  prompt:
+    ar: ما تستحي يا جودي، احكي!
+    heTranslit: מַא תִסְתְחִי יַא גִ'וּדִי, אִחְכִּי!
+    speaker: samira
+  options:
+  - אל תתביישי, ג'ודי, דברי!
+  - אל תפחדי, ג'ודי, בואי!
+  - ג'ודי, את מתביישת?
+  - ג'ודי, אל תדברי!
+  answer: 0
+- kind: intro_card
+  item: w.2al2aan
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مستحي
+      heTranslit: מִסְתְחִי
+    he: מתבייש
+  - ar:
+      ar: قلقان
+      heTranslit: אַלְאַאן
+    he: מודאג
+  - ar:
+      ar: خايف
+      heTranslit: ח'ַאיֵף
+    he: מפחד
+  - ar:
+      ar: مبسوط
+      heTranslit: מַבְּסוּט
+    he: שמח
+  - ar:
+      ar: ما تستحي
+      heTranslit: מַא תִסְתְחִי
+    he: אל תתבייש
+- kind: intro_card
+  item: w.fakhoor
+- kind: intro_card
+  item: c.fakhoreen_feek
+- kind: fill_gap
+  sentence:
+    ar: يا سميرة، إحنا فخورين فيكِ!
+    heTranslit: יַא סַמִירַה, אִחְנַא פַח'וּרִין פִיכִּ!
+    speaker: umm_samir
+  gapIndex: 3
+  options:
+  - فخورين
+  - قلقان
+  - زعلان
+  answer: 0
+  meaningHe: סמירה, אנחנו גאים בך!
+  explainHe: '{ar:فخورين} = גאים. סמירה עשתה משהו טוב.'
+- kind: tile_build
+  promptHe: אני {מודאג|מודאגת} לגבי מג'ד
+  answer:
+    ar: أنا قلقان على مجد. / أنا قلقانة على مجد.
+    heTranslit: אַנַא אַלְאַאן עַלַא מַג'ְד. / אַנַא אַלְאַאנֶה עַלַא מַג'ְד.
+    byGender:
+      m:
+        ar: أنا قلقان على مجد.
+        heTranslit: אַנַא אַלְאַאן עַלַא מַג'ְד.
+      f:
+        ar: أنا قلقانة على مجد.
+        heTranslit: אַנַא אַלְאַאנֶה עַלַא מַג'ְד.
+  distractors:
+  - مستحي
+  - من
+- kind: type_ar
+  promptHe: מתבייש
+  answers:
+  - مستحي
+  answersTranslit:
+  - מסתחי
+- kind: say_he_to_ar
+  promptHe: אל {תתבייש|תתביישי}!
+  target:
+    ar: ما تستحي!
+    heTranslit: מַא תִסְתְחִי!
+- kind: say_he_to_ar
+  promptHe: אנחנו גאים בך! (אומרים למג'ד)
+  target:
+    ar: إحنا فخورين فيك!
+    heTranslit: אִחְנַא פַח'וּרִין פִיכּ!
+- kind: speak_respond
+  questionAudio:
+    ar: بكرا عندي امتحان...
+    heTranslit: בֻּכְּרַא עִנְדִי אִמְתִחַאן...
+    speaker: majd
+  expected:
+  - ar: ما تخاف! إحنا فخورين فيك.
+    heTranslit: מַא תְח'ַאף! אִחְנַא פַח'וּרִין פִיכּ.
+  - ar: ما في مشكلة. إحنا معك.
+    heTranslit: מַא פִי מֻשְכְּלֶה. אִחְנַא מַעַכּ.
+  promptHe: 'למג''ד יש מחר מבחן, והוא לחוץ. {הרגע|הרגיעי} אותו: אל תפחד! אנחנו גאים בך.'

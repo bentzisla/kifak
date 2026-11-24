@@ -1,0 +1,129 @@
+id: u38.l4
+type: intro
+titleHe: רבנו והשלמנו
+newItems:
+- c.tkhaana2na
+- c.tsaalahna
+- c.mish_2asdi
+- w.sirr
+- c.hakeetilha
+reviewItems:
+- w.sahbti
+- c.samehni
+- c.ma3lesh
+- c.illi
+- w.za3laan
+- c.za3alt
+exercises:
+- kind: intro_card
+  item: c.tkhaana2na
+- kind: tip_card
+  titleHe: רבים ומשלימים
+  bodyHe: |-
+    שתי מילים שמספרות סיפור שלם:
+    - {ar:تخانقنا} = רבנו
+    - {ar:تصالحنا} = השלמנו
+    ובאמצע: {ar:مش قصدي} = לא התכוונתי, {ar:سامحيني} = סלחי לי.
+  examples:
+  - ar: تخانقنا مبارح، بس اليوم تصالحنا.
+    heTranslit: תְח'אנַאְנַא מְבַּארֵח, בַּס אִלְיוֹם תְצַאלַחְנַא.
+    meaningHe: רבנו אתמול, אבל היום השלמנו.
+    speaker: samira
+  - ar: مش قصدي، سامحيني.
+    heTranslit: מִש אַצְדִי, סַאמְחִינִי.
+    meaningHe: לא התכוונתי, סלחי לי.
+    speaker: shir
+- kind: intro_card
+  item: c.tsaalahna
+- kind: listen_select
+  prompt:
+    ar: تخانقنا مبارح، بس اليوم تصالحنا.
+    heTranslit: תְח'אנַאְנַא מְבַּארֵח, בַּס אִלְיוֹם תְצַאלַחְנַא.
+    speaker: samira
+  options:
+  - רבנו אתמול, אבל היום השלמנו.
+  - השלמנו אתמול, אבל היום רבנו.
+  - רבנו אתמול, ועוד לא השלמנו.
+  - נפגשנו אתמול, ודיברנו היום.
+  answer: 0
+- kind: intro_card
+  item: c.mish_2asdi
+- kind: intro_card
+  item: w.sirr
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: تخانقنا
+      heTranslit: תְח'אנַאְנַא
+    he: רבנו
+  - ar:
+      ar: تصالحنا
+      heTranslit: תְצַאלַחְנַא
+    he: השלמנו
+  - ar:
+      ar: مش قصدي
+      heTranslit: מִש אַצְדִי
+    he: לא התכוונתי
+  - ar:
+      ar: سرّ
+      heTranslit: סִרּ
+    he: סוד
+  - ar:
+      ar: سامحني
+      heTranslit: סַאמְחְנִי
+    he: סלח לי
+- kind: intro_card
+  item: c.hakeetilha
+- kind: read_select
+  prompt:
+    ar: حكيتلها سرّ، وهي قالت لكلّ الناس.
+    heTranslit: חַכֵּיתִלְהַא סִרּ, וּהִיֶּה אַאלַת לְכֻּלּ אִנַּאס.
+  options:
+  - סיפרתי לה סוד, והיא אמרה לכל האנשים.
+  - היא סיפרה לי סוד, ואני לא אמרתי לאף אחד.
+  - סיפרתי לה סוד, והיא שמרה אותו.
+  - אין לי סודות.
+  answer: 0
+- kind: tile_build
+  promptHe: לא התכוונתי, {סלח לי|סלחי לי}
+  answer:
+    ar: مش قصدي، سامحني. / مش قصدي، سامحيني.
+    heTranslit: מִש אַצְדִי, סַאמְחְנִי. / מִש אַצְדִי, סַאמְחִינִי.
+    byGender:
+      m:
+        ar: مش قصدي، سامحني.
+        heTranslit: מִש אַצְדִי, סַאמְחְנִי.
+      f:
+        ar: مش قصدي، سامحيني.
+        heTranslit: מִש אַצְדִי, סַאמְחִינִי.
+  distractors:
+  - تخانقنا
+  - سرّ
+- kind: type_ar
+  promptHe: סוד
+  answers:
+  - سرّ
+  - سر
+- kind: listen_type
+  audio:
+    ar: مش قصدي.
+    heTranslit: מִש אַצְדִי.
+    speaker: shir
+  answers:
+  - مش قصدي
+  meaningHe: לא התכוונתי.
+- kind: say_he_to_ar
+  promptHe: רבנו אתמול, אבל היום השלמנו
+  target:
+    ar: تخانقنا مبارح، بس اليوم تصالحنا.
+    heTranslit: תְח'אנַאְנַא מְבַּארֵח, בַּס אִלְיוֹם תְצַאלַחְנַא.
+- kind: say_he_to_ar
+  promptHe: סיפרתי לה סוד
+  target:
+    ar: حكيتلها سرّ.
+    heTranslit: חַכֵּיתִלְהַא סִרּ.
+- kind: speak
+  target:
+    ar: مش قصدي، سامحيني.
+    heTranslit: מִש אַצְדִי, סַאמְחִינִי.
+  promptHe: 'אמרו בקול לסמירה: לא התכוונתי, סלחי לי.'

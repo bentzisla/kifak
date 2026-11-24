@@ -1,0 +1,145 @@
+id: u38.l5
+type: real_life
+titleHe: מה יש לך?
+newItems:
+- w.zahqaan
+- c.ma_tiz3al
+reviewItems:
+- c.shu_maalak
+- c.za3alt
+- w.mitdaayi2
+- w.shughol
+- c.ma_fi_ishi
+- c.wala_yhimmak
+- c.ana_ma3ak
+- c.yalla
+exercises:
+- kind: intro_card
+  item: w.zahqaan
+- kind: intro_card
+  item: c.ma_tiz3al
+- kind: listen_select
+  prompt:
+    ar: أنا زهقان من الشغل، كلّ يوم نفس الإشي.
+    heTranslit: אַנַא זַהְאַאן מִן אִשֻּׁע'וֹל, כֻּלּ יוֹם נַפְס אִלְאִשִי.
+    speaker: karim
+  options:
+  - נמאס לי מהעבודה, כל יום אותו דבר.
+  - אני אוהב את העבודה, כל יום משהו חדש.
+  - אני עייף מהעבודה, כל היום.
+  - אין לי עבודה כבר יום.
+  answer: 0
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: مرحبا...
+      heTranslit: מַרְחַבַּא...
+  - speaker: user
+    text:
+      ar: شو مالك؟ إنتَ زعلان؟
+      heTranslit: שוּ מַאלַכּ? אִנְתֶה זַעְלַאן?
+    userTask: select
+    options:
+    - ar: شو مالك؟ إنتَ زعلان؟
+      heTranslit: שוּ מַאלַכּ? אִנְתֶה זַעְלַאן?
+    - ar: اشتقتلّو.
+      heTranslit: אִשְתַאְתִלּוֹ.
+    - ar: تصالحنا.
+      heTranslit: תְצַאלַחְנַא.
+    answer: 0
+    hintHe: '{שאל|שאלי} מה יש לו, ואם הוא כועס.'
+  - speaker: karim
+    text:
+      ar: لا، مش زعلان. بس زهقان من الشغل.
+      heTranslit: לַא, מִש זַעְלַאן. בַּס זַהְאַאן מִן אִשֻּׁע'וֹל.
+  - speaker: user
+    text:
+      ar: ليش؟ شو صار؟
+      heTranslit: לֵיש? שוּ צַאר?
+    userTask: say
+    hintHe: למה? מה קרה?
+  - speaker: karim
+    text:
+      ar: كلّ يوم نفس الإشي، ورنا متضايقة منّي.
+      heTranslit: כֻּלּ יוֹם נַפְס אִלְאִשִי, וּרַנַא מִתְצַ'איְאַה מִנִּי.
+  - speaker: user
+    text:
+      ar: ما تزعل. يلّا، منروح على البحر.
+      heTranslit: מַא תִזְעַל. יַלַּא, מִנְרוּח עַלַא אִלְבַּחְר.
+    userTask: tile_build
+    distractors:
+    - مستحي
+    - زعلت
+    hintHe: אל תכעס. יאללה, נלך לים.
+  - speaker: karim
+    text:
+      ar: فكرة حلوة. يسلمو!
+      heTranslit: פִכְּרַה חִלְוֶה. יִסְלַמוּ!
+  - speaker: user
+    text:
+      ar: ولا يهمّك. أنا معك.
+      heTranslit: וַלַא יְהִמַּכּ. אַנַא מַעַכּ.
+    userTask: speak
+    hintHe: '{אמור|אמרי}: אין בעיה. אני איתך.'
+- kind: translate_select
+  promptHe: נמאס לי מהעבודה
+  options:
+  - ar: أنا زهقان من الشغل.
+    heTranslit: אַנַא זַהְאַאן מִן אִשֻּׁע'וֹל.
+  - ar: أنا مبسوط بالشغل.
+    heTranslit: אַנַא מַבְּסוּט בִּשֻּׁע'וֹל.
+  - ar: أنا مستحي من الشغل.
+    heTranslit: אַנַא מִסְתְחִי מִן אִשֻּׁע'וֹל.
+  - ar: أنا بشتغل كتير.
+    heTranslit: אַנַא בַּשְתְע'ֵל כְּתִיר.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: מה יש לך? למה {אתה כועס|את כועסת}?
+  target:
+    ar: شو مالك؟ ليش زعلان؟ / شو مالِك؟ ليش زعلانة؟
+    heTranslit: שוּ מַאלַכּ? לֵיש זַעְלַאן? / שוּ מַאלִכּ? לֵיש זַעְלַאנֶה?
+    byGender:
+      m:
+        ar: شو مالك؟ ليش زعلان؟
+        heTranslit: שוּ מַאלַכּ? לֵיש זַעְלַאן?
+      f:
+        ar: شو مالِك؟ ليش زعلانة؟
+        heTranslit: שוּ מַאלִכּ? לֵיש זַעְלַאנֶה?
+- kind: tile_build
+  promptHe: אל {תכעס|תכעסי}, אני {איתך|איתך}
+  answer:
+    ar: ما تزعل، أنا معك. / ما تزعلي، أنا معِك.
+    heTranslit: מַא תִזְעַל, אַנַא מַעַכּ. / מַא תִזְעַלִי, אַנַא מַעִכּ.
+    byGender:
+      m:
+        ar: ما تزعل، أنا معك.
+        heTranslit: מַא תִזְעַל, אַנַא מַעַכּ.
+      f:
+        ar: ما تزعلي، أنا معِك.
+        heTranslit: מַא תִזְעַלִי, אַנַא מַעִכּ.
+  distractors:
+  - منّو
+  - زهقان
+- kind: type_ar
+  promptHe: משועמם
+  answers:
+  - زهقان
+  answersTranslit:
+  - זהאאן
+- kind: say_he_to_ar
+  promptHe: אל תכעס. יאללה, נלך לים (אומרים לכרים)
+  target:
+    ar: ما تزعل. يلّا، منروح على البحر.
+    heTranslit: מַא תִזְעַל. יַלַּא, מִנְרוּח עַלַא אִלְבַּחְר.
+- kind: speak_respond
+  questionAudio:
+    ar: أنا زهقان كتير اليوم.
+    heTranslit: אַנַא זַהְאַאן כְּתִיר אִלְיוֹם.
+    speaker: karim
+  expected:
+  - ar: شو مالك؟ شو صار؟
+    heTranslit: שוּ מַאלַכּ? שוּ צַאר?
+  - ar: ما تزعل. يلّا، منروح على البحر.
+    heTranslit: מַא תִזְעַל. יַלַּא, מִנְרוּח עַלַא אִלְבַּחְר.
+  promptHe: כרים אומר שנמאס לו היום. {שאל|שאלי} מה יש לו, או {הצע|הציעי} ללכת לים.

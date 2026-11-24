@@ -1,0 +1,160 @@
+id: u38.l6
+type: story
+titleHe: סמירה ושיר רבו
+newItems: []
+reviewItems:
+- c.tkhaana2na
+- w.sirr
+- c.hakeetilha
+- f.za3laan_min_X
+- c.za3alt
+- w.mitdaayi2
+- c.ma_tiz3al
+- c.shu_maalak
+- w.sahbti
+- c.ya_haram
+- c.mish_2asdi
+exercises:
+- kind: story
+  titleHe: סמירה ושיר רבו
+  sceneHe: ערב בבית בנצרת. סמירה חוזרת מהלימודים עם פרצוף עצוב, ואמא שלה מחכה במטבח.
+  lines:
+  - speaker: umm_samir
+    text:
+      ar: سميرة، حبيبتي، شو مالِك؟
+      heTranslit: סַמִירַה, חַבִּיבְּתִי, שוּ מַאלִכּ?
+    phrases:
+    - ar: سميرة، حبيبتي،
+      he: סמירה, מתוקה שלי,
+    - ar: شو مالِك؟
+      he: מה יש לך?
+  - speaker: samira
+    text:
+      ar: تخانقنا أنا وشير اليوم.
+      heTranslit: תְח'אנַאְנַא אַנַא וּשִׁיר אִלְיוֹם.
+    phrases:
+    - ar: تخانقنا أنا وشير اليوم.
+      he: רבנו היום, אני ושיר.
+    check:
+      kind: meaning
+      promptHe: עם מי סמירה רבה?
+      optionsHe:
+      - עם שיר
+      - עם ג'ודי
+      - עם כרים
+      - עם אמא שלה
+      answer: 0
+  - speaker: umm_samir
+    text:
+      ar: مع شير؟ ليش؟ شو صار؟
+      heTranslit: מַע שִׁיר? לֵיש? שוּ צַאר?
+    phrases:
+    - ar: مع شير؟
+      he: עם שיר?
+    - ar: ليش؟ شو صار؟
+      he: למה? מה קרה?
+  - speaker: samira
+    text:
+      ar: حكيتلها سرّ، وهي قالت لكلّ الناس.
+      heTranslit: חַכֵּיתִלְהַא סִרּ, וּהִיֶּה אַאלַת לְכֻּלּ אִנַּאס.
+    phrases:
+    - ar: حكيتلها سرّ،
+      he: סיפרתי לה סוד,
+    - ar: وهي قالت لكلّ الناس.
+      he: והיא אמרה לכולם.
+    check:
+      kind: build
+      distractors:
+      - منّو
+      - سامحيني
+  - speaker: umm_samir
+    text:
+      ar: يا حرام. وإنتِ زعلانة منها كتير؟
+      heTranslit: יַא חַרַאם. וּאִנְתִ זַעְלַאנֶה מִנְהַא כְּתִיר?
+    phrases:
+    - ar: يا حرام.
+      he: מסכנה.
+    - ar: وإنتِ زعلانة منها كتير؟
+      he: ואת כועסת עליה מאוד?
+  - speaker: samira
+    text:
+      ar: آه. زعلت كتير، ومستحية من الناس.
+      heTranslit: אַהּ. זְעִלְת כְּתִיר, וּמִסְתַחְיֶה מִן אִנַּאס.
+    phrases:
+    - ar: آه. زعلت كتير،
+      he: כן. נעלבתי מאוד,
+    - ar: ومستحية من الناس.
+      he: ואני מתביישת מול כולם.
+    check:
+      kind: meaning
+      promptHe: איך סמירה מרגישה?
+      optionsHe:
+      - נעלבת ומתביישת
+      - שמחה
+      - מתגעגעת
+      - גאה
+      answer: 0
+  - speaker: umm_samir
+    text:
+      ar: ما تزعلي. يمكن مش قصدها.
+      heTranslit: מַא תִזְעַלִי. יִמְכִּן מִש אַצְדְהַא.
+    phrases:
+    - ar: ما تزعلي.
+      he: אל תכעסי.
+    - ar: يمكن مش قصدها.
+      he: אולי היא לא התכוונה.
+  - speaker: samira
+    text:
+      ar: يمكن... بس هلّق ما بحكي معها.
+      heTranslit: יִמְכִּן... בַּס הַלַּא מַא בַּחְכִּי מַעְהַא.
+    phrases:
+    - ar: يمكن...
+      he: אולי...
+    - ar: بس هلّق ما بحكي معها.
+      he: אבל עכשיו אני לא מדברת איתה.
+  - speaker: umm_samir
+    text:
+      ar: شير صاحبتك من زمان. بكرا احكي معها.
+      heTranslit: שִׁיר צַאחְבְּתִכּ מִן זַמַאן. בֻּכְּרַא אִחְכִּי מַעְהַא.
+    phrases:
+    - ar: شير صاحبتك من زمان.
+      he: שיר חברה שלך מזמן.
+    - ar: بكرا احكي معها.
+      he: מחר דברי איתה.
+    check:
+      kind: reply
+      distractors:
+      - ar: اشتقتلّو كتير.
+        heTranslit: אִשְתַאְתִלּוֹ כְּתִיר.
+      - ar: إحنا فخورين فيك.
+        heTranslit: אִחְנַא פַח'וּרִין פִיכּ.
+  - speaker: samira
+    text:
+      ar: طيّب.
+      heTranslit: טַיֶּבּ.
+    phrases:
+    - ar: طيّب.
+      he: טוב.
+- kind: translate_select
+  promptHe: למה סמירה כועסת על שיר?
+  options:
+  - ar: شير قالت السرّ لكلّ الناس.
+    heTranslit: שִׁיר אַאלַת אִסִּרּ לְכֻּלּ אִנַּאס.
+  - ar: شير ما إجت على الحفلة.
+    heTranslit: שִׁיר מַא אִגְ'ת עַלַא אִלְחַפְלֶה.
+  - ar: شير أخدت كتابها.
+    heTranslit: שִׁיר אַחַ'דַת כְּתַאבְּהַא.
+  - ar: شير زعلانة من سميرة.
+    heTranslit: שִׁיר זַעְלַאנֶה מִן סַמִירַה.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: ليش سميرة زعلانة؟
+    heTranslit: לֵיש סַמִירַה זַעְלַאנֶה?
+    speaker: umm_samir
+  expected:
+  - ar: لأنّو شير قالت السرّ لكلّ الناس.
+    heTranslit: לַאנּוּ שִׁיר אַאלַת אִסִּרּ לְכֻּלּ אִנַּאס.
+  - ar: تخانقنا أنا وشير.
+    heTranslit: תְח'אנַאְנַא אַנַא וּשִׁיר.
+  promptHe: '{ענה|עני} במשפט קצר: למה סמירה כועסת? (רבה עם שיר)'
