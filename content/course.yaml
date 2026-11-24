@@ -205,6 +205,7 @@ sections:
     dir: u40-family-life
   - id: u41
     titleHe: סידורים ובירוקרטיה
+    dir: u41-errands
   - id: u42
     titleHe: טיולים ומזג אוויר
   checkpoint:
