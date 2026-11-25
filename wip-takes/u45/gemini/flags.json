@@ -1,0 +1,696 @@
+[
+ {
+  "key": "1ecc2eb5bb76d569",
+  "ar": "مخرج",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "مخرج",
+    "heard": "mukhrej",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "مخرج",
+    "heard": "mukhrij",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "b70a6528a8a241cf",
+  "ar": "المخرج جنب الموقف.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "المخرج",
+    "heard": "ilmukhrej",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "المخرج",
+    "heard": "ilmukhrij",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "2a0c222c5169e8c5",
+  "ar": "هناك، جنب المخرج.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "المخرج",
+    "heard": "ilmukhrej",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "المخرج",
+    "heard": "ilmukhrij",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "579ee20c3c50866e",
+  "ar": "خالي كاتب، كتب كتاب جديد.",
+  "problems": [
+   0.95,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "كتب",
+    "heard": "kataba",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "كتاب",
+    "heard": "ktaaba",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "كتاب",
+    "heard": "kitaaba",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "9a9b87d1bde33216",
+  "ar": "الطبّاخ بيجي الصبح.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "الطبّاخ",
+    "heard": "eṭ-ṭibaḵ",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الطبّاخ",
+    "heard": "it-tibakh",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الصبح",
+    "heard": "isbah",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a3b6db779e52e70d",
+  "ar": "النجّار بيجي الصبح.",
+  "problems": [
+   0.6,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "النجّار",
+    "heard": "en-nejjar",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "النجّار",
+    "heard": "in-najjar",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الصبح",
+    "heard": "isbah",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c8ce08a3eb09e769",
+  "ar": "الخبز بيجي الصبح.",
+  "problems": [
+   0.5,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "الخبز",
+    "heard": "el-xebz",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الخبز",
+    "heard": "il-khibz",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الصبح",
+    "heard": "isbah",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "57203a8f1d092af1",
+  "ar": "كسرت التلفون.",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "كسرت",
+    "heard": "kasarat",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "fdd20de945e0e183",
+  "ar": "أنا نصراوي، من الناصرة.",
+  "problems": [
+   0.5,
+   0.5
+  ],
+  "trusted": [
+   {
+    "word": "الناصرة",
+    "heard": "innāṣira",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الناصرة",
+    "heard": "in-naasira",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4b807c29d11ea33b",
+  "ar": "إنتَ من وين؟",
+  "problems": [
+   0.7,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "إنتَ",
+    "heard": "inti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a2b0cf36410996f8",
+  "ar": "برافو! عرفت من الجذر.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "عرفت",
+    "heard": "'rifti",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "عرفت",
+    "heard": "'irifti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الجذر",
+    "heard": "ež-žazr",
+    "kind": "wrong_consonant"
+   },
+   {
+    "word": "الجذر",
+    "heard": "ij-jidhir",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "9c3235925e808e9c",
+  "ar": "خبّاز؟ من خبز!",
+  "problems": [
+   0.7,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "من",
+    "heard": "man",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "2847f4186a13293c",
+  "ar": "وهون مكتوب: مشروب بارد.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "مشروب",
+    "heard": "mashroobun",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "1818649433ef0ef2",
+  "ar": "منيح! من طبخ، زيّ بالعبري. انبسطت!",
+  "problems": [
+   0.6,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "زيّ",
+    "heard": "zaya",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "زيّ",
+    "heard": "zayya",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "2b05a85da73a5441",
+  "ar": "خبّاز؟ من خبز!",
+  "problems": [
+   0.7,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "خبز",
+    "heard": "khibz",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4dcf9c847f4f268b",
+  "ar": "المسبح مسكّر اليوم، مكتوب على الباب.",
+  "problems": [
+   1,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "المسبح",
+    "heard": "al-masbahu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "مسكّر",
+    "heard": "musakkarun",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "مكتوب",
+    "heard": "maktoobun",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "مسكّر",
+    "heard": "musakkarul",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "68ebedd2f74d9f83",
+  "ar": "مكتوب على الباب: المخرج من هون.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "المخرج",
+    "heard": "el-mukhrij",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "المخرج",
+    "heard": "al-mukhrij",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "77c1c25a3c5d4ae4",
+  "ar": "جنب المخرج.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "المخرج",
+    "heard": "el-mukhrij",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "المخرج",
+    "heard": "ilmukhrij",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3cdc76f9f9918654",
+  "ar": "الكاتب كتب كتاب جديد.",
+  "problems": [
+   0.95,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "كتب",
+    "heard": "kataba",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "كتاب",
+    "heard": "kitāba",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "كتاب",
+    "heard": "kitaaba",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "5df539852894b61e",
+  "ar": "الطبّاخ بالمطبخ.",
+  "problems": [
+   0.8,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "الطبّاخ",
+    "heard": "eṭ-ṭibbākh",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الطبّاخ",
+    "heard": "it-tibbaakh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "036345ad7daba667",
+  "ar": "صارلك كتير بتستنّي؟",
+  "problems": [
+   0.8,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "صارلك",
+    "heard": "saralak",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "صارلك",
+    "heard": "saarlak",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "14002abdb94b1dcb",
+  "ar": "لأ، أنا من حيفا. وإنتَ نصراوي؟",
+  "problems": [
+   0.7,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "وإنتَ",
+    "heard": "w-inti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "f5570d1eadf85a23",
+  "ar": "إنتَ مش من هون، صح؟",
+  "problems": [
+   0.8,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "إنتَ",
+    "heard": "inti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "6be3a27f61a6ccc3",
+  "ar": "تفضّل.",
+  "problems": [
+   0.7,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "تفضّل",
+    "heard": "tafaddal",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4e5c8dd317d55b91",
+  "ar": "تفضّلي.",
+  "problems": [
+   0.7,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "تفضّلي",
+    "heard": "tafaddali",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "01f67ef68d1a5919",
+  "ar": "المسبح مفتوح لحدّ الساعة ستّة.",
+  "problems": [
+   0.8,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "الساعة",
+    "heard": "es-saa'at",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "25c58205655fff8b",
+  "ar": "المخرج من هون.",
+  "problems": [
+   0.75,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "المخرج",
+    "heard": "el-mukhraj",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "المخرج",
+    "heard": "el-mukhrej",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "18a648a40209301a",
+  "ar": "كسرت الشبّاك.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "كسرت",
+    "heard": "kasarat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشبّاك",
+    "heard": "eš-šbaak",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشبّاك",
+    "heard": "eshbaak",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4bac0e1427e185ec",
+  "ar": "فهمت من الجذر.",
+  "problems": [
+   0.95,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "فهمت",
+    "heard": "fhimtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "فهمت",
+    "heard": "fahimtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الجذر",
+    "heard": "el-jadhr",
+    "kind": "wrong_consonant"
+   },
+   {
+    "word": "الجذر",
+    "heard": "al-jadhr",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "319a1b72bee849a6",
+  "ar": "لاعب؟ من لعب؟",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "من",
+    "heard": "man",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "لعب",
+    "heard": "la'eb",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "من",
+    "heard": "mal",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "لعب",
+    "heard": "la'ib",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "9097a1e31a585a4d",
+  "ar": "اللعب.",
+  "problems": [
+   0.7,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "اللعب",
+    "heard": "al-la'b",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "اللعب",
+    "heard": "el-la'b",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "fa81cfc23b9ea4a0",
+  "ar": "مكتوب: المخرج من هون.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "المخرج",
+    "heard": "al-mukhrij",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "المخرج",
+    "heard": "el-mukhrej",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ }
+]
