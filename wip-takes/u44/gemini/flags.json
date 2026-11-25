@@ -1,0 +1,854 @@
+[
+ {
+  "key": "bbe7d2bafaf7e266",
+  "ar": "كسرت",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "كسرت",
+    "heard": "kasarat",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "f28ea96541f9d5e5",
+  "ar": "كسرت الصحن.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "كسرت",
+    "heard": "kasarat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الصحن",
+    "heard": "isḥan",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3f29655fbb53d7bb",
+  "ar": "آسف، كسرت الكاسة.",
+  "problems": [
+   0.9,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "كسرت",
+    "heard": "kasartu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "10de4ecb0bca9c25",
+  "ar": "آسفة، كسرت الكاسة.",
+  "problems": [
+   0.95,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "آسفة",
+    "heard": "āsifeh",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كسرت",
+    "heard": "kasartu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "abded5f0b7e852f1",
+  "ar": "انقطعت الكهربا",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "انقطعت",
+    "heard": "an'aṭa't",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "انقطعت",
+    "heard": "in'ata't",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "cd5de267ae4dde3b",
+  "ar": "انقطعت الكهربا بالبيت.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "انقطعت",
+    "heard": "an'ata'at",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "انقطعت",
+    "heard": "in'ata't",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "f3f867087fc4d0ed",
+  "ar": "انقطعت الكهربا.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "انقطعت",
+    "heard": "an'ata'at",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "انقطعت",
+    "heard": "in'ata't",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "e98b4ff1de18d7b1",
+  "ar": "انقطعت",
+  "problems": [
+   0.8,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "انقطعت",
+    "heard": "an'ata'at",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "انقطعت",
+    "heard": "in'ata't",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "b7861b68018da7b9",
+  "ar": "استعملت برنامج جديد.",
+  "problems": [
+   0.95,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "استعملت",
+    "heard": "ista'malat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "برنامج",
+    "heard": "barnāmajan",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "برنامج",
+    "heard": "barnamajan",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4571d10e07eae557",
+  "ar": "اشتغلت ساعة.",
+  "problems": [
+   0.75,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "اشتغلت",
+    "heard": "ishtaghalti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c2b996df72b8962d",
+  "ar": "لأ، انقطعت الكهربا.",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "انقطعت",
+    "heard": "in'ata't",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c884d2354cab89db",
+  "ar": "منتساعد.",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "منتساعد",
+    "heard": "mentasaa'ed",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "منتساعد",
+    "heard": "min tasaa'id",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "07abdf0c8a628225",
+  "ar": "سميرة! انقطعت الكهربا!",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "انقطعت",
+    "heard": "in'ata'ti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "250fc702573a3cde",
+  "ar": "آه! الكاسة انكسرت!",
+  "problems": [
+   0.75,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "انكسرت",
+    "heard": "henkasarat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "انكسرت",
+    "heard": "inkasarat",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "10a2b1edeec7fca6",
+  "ar": "لأ، ما في كهربا عند كلّ الجيران.",
+  "problems": [
+   0.75,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "6e2fa0dd485c3c5a",
+  "ar": "على الشغل.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "ishghel",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "ff19b4bf21c4112a",
+  "ar": "على الفندق.",
+  "problems": [
+   0.9,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "الفندق",
+    "heard": "il-fenda",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الفندق",
+    "heard": "il-fenda'",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "31054cbb897c02c6",
+  "ar": "انقطعت الكهربا!",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "انقطعت",
+    "heard": "an'aTa'ti",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "انقطعت",
+    "heard": "in'ata'ti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "b1d9814a4ac0b90e",
+  "ar": "استعملت التلفون، لأنّو الكمبيوتر ما بيشتغل.",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "استعملت",
+    "heard": "ista'maltu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "e6ab6b9f80c5f162",
+  "ar": "استعملت التلفون.",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "استعملت",
+    "heard": "ista'maltu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "92690c22fcca7338",
+  "ar": "بس انبسطت بالآخر.",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "انبسطت",
+    "heard": "inbasaTat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "انبسطت",
+    "heard": "inbasattu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "7a7059ec5c9c19e1",
+  "ar": "انقطعت الكهربا، واستعملت شمعة، واستنّيت.",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "انقطعت",
+    "heard": "an'aTa'ti",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "انقطعت",
+    "heard": "in'ata'ti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "192852c9dd952030",
+  "ar": "الكاسة انكسرت، بس ولا يهمّك.",
+  "problems": [
+   0.8,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "انكسرت",
+    "heard": "henkasarat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "انكسرت",
+    "heard": "inkasarat",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "19ef3676180caef5",
+  "ar": "انبسطت كتير! اجتمعنا كلّنا.",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "انبسطت",
+    "heard": "inbasaTat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "انبسطت",
+    "heard": "inbasattu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "8b4fc6436e329edc",
+  "ar": "انبسطت.",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "انبسطت",
+    "heard": "inbasaTat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "انبسطت",
+    "heard": "inbasattu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "b6bd9c9202e52ecb",
+  "ar": "الكاسة انكسرت!",
+  "problems": [
+   0.8,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "انكسرت",
+    "heard": "henkasarat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "انكسرت",
+    "heard": "inkasarat",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "57203a8f1d092af1",
+  "ar": "كسرت التلفون.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "كسرت",
+    "heard": "kasarat",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "abcaf41fd166b2fb",
+  "ar": "غيّرت التلفون.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "غيّرت",
+    "heard": "ghayyarat",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "bc3ad699205dc96e",
+  "ar": "بعد الاجتماع، المدير قال: انبسطت!",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "انبسطت",
+    "heard": "inbasatt?",
+    "kind": "intonation"
+   }
+  ]
+ },
+ {
+  "key": "198583f057e3e268",
+  "ar": "شفت؟ كلّ إشي منيح بالآخر.",
+  "problems": [
+   0.8,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kōl",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "66bd4113cb450662",
+  "ar": "ألو؟ شو المشكلة؟",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "المشكلة",
+    "heard": "l-meshkele",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "المشكلة",
+    "heard": "el-mashkale",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a043eb6133590093",
+  "ar": "جرّبت كلّ إشي؟",
+  "problems": [
+   0.9,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "جرّبت",
+    "heard": "jarrabti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "01e5d7f1d6e80760",
+  "ar": "بعرف، معِك حق. بساعدِك اليوم.",
+  "problems": [
+   0.95,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "معِك",
+    "heard": "ma'ak",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بساعدِك",
+    "heard": "basa'dak",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "حق",
+    "heard": "haq",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "00c16cc7e5286804",
+  "ar": "الفنّي بيجي بكرا الصبح.",
+  "problems": [
+   1,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "الصبح",
+    "heard": "asbah",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "بيجي",
+    "heard": "biigi",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "7ba107fc825b1227",
+  "ar": "شو المشكلة؟",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "المشكلة",
+    "heard": "l-meshkele",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "المشكلة",
+    "heard": "el-mashkale",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3d0482c5eb43590c",
+  "ar": "ساعدت إمّي.",
+  "problems": [
+   0.9,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "ساعدت",
+    "heard": "saa'adtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "26107be9b7d21093",
+  "ar": "ساعدت كلّ الجيران.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "ساعدت",
+    "heard": "sā'adat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "ساعدت",
+    "heard": "saa'adat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "63efcc14f8dc2119",
+  "ar": "استعملت شمعة، واستنّيت.",
+  "problems": [
+   0.9,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "استعملت",
+    "heard": "ista'maltu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "واستنّيت",
+    "heard": "wastannayt",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "ab0e53473b442a14",
+  "ar": "استعملت شمعة، وساعدت الجيران.",
+  "problems": [
+   0.95,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "استعملت",
+    "heard": "ista'maltu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "وساعدت",
+    "heard": "wasā'adtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "وساعدت",
+    "heard": "wa saa'adtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "d835c9e7d2287aa8",
+  "ar": "خالتو، انبسطت كتير اليوم!",
+  "problems": [
+   0.8,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "انبسطت",
+    "heard": "inbasatti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "b9051c0aa55dff35",
+  "ar": "استعملت شمعة.",
+  "problems": [
+   0.9,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "استعملت",
+    "heard": "ista'maltu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "ac84053b53b6c7f1",
+  "ar": "الكاسة انكسرت!",
+  "problems": [
+   0.75,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "انكسرت",
+    "heard": "inkasarat",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الكاسة",
+    "heard": "el-kāse...",
+    "kind": "pause"
+   }
+  ]
+ },
+ {
+  "key": "cbce66ab8dc408a6",
+  "ar": "انقطعت الكهربا، بس منتساعد.",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "انقطعت",
+    "heard": "an'aṭa'at",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "انقطعت",
+    "heard": "in'ata'at",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ }
+]
