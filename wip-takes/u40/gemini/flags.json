@@ -1,0 +1,528 @@
+[
+ {
+  "key": "bf4dc824ac4f9049",
+  "ar": "الله يتمّم بخير",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "الله",
+    "heard": "allahu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "6ef1875e5e11d350",
+  "ar": "مرت أخوي حامل!",
+  "problems": [
+   0.95,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "مرت",
+    "heard": "marrat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "مرت",
+    "heard": "marat",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "مرت",
+    "heard": "marrat [pause]",
+    "kind": "pause"
+   },
+   {
+    "word": "مرت",
+    "heard": "marat ...",
+    "kind": "pause"
+   }
+  ]
+ },
+ {
+  "key": "911621683b9992e4",
+  "ar": "بدلة",
+  "problems": [
+   0.8,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "بدلة",
+    "heard": "badaleh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "2c4e581a3da445e3",
+  "ar": "إنتَ معزوم على العرس؟",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "إنتَ",
+    "heard": "inti",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "معزوم",
+    "heard": "ma'zoomun",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "معزوم",
+    "heard": "ma'zumun",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "إنتَ",
+    "heard": "intihi",
+    "kind": "other"
+   }
+  ]
+ },
+ {
+  "key": "1d778fd7d3f9ca7b",
+  "ar": "منرقص",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "منرقص",
+    "heard": "min ra's",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "منرقص",
+    "heard": "minras",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "3d50ac7133147598",
+  "ar": "الزفّة إجت! يلّا، منرقص!",
+  "problems": [
+   0.85,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "منرقص",
+    "heard": "min ra's",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "منرقص",
+    "heard": "minras",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "f6f49ef6acd4df59",
+  "ar": "يلّا، منرقص!",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "منرقص",
+    "heard": "min ra's",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "منرقص",
+    "heard": "mongros",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "b552582efb3ca608",
+  "ar": "بنت من حيفا. اتخطبوا من سنة.",
+  "problems": [
+   0.6,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "سنة",
+    "heard": "sinne",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "سنة",
+    "heard": "sinneh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "f12f00ec8808cb72",
+  "ar": "آه، بدلة جديدة. والزفّة الساعة سبعة.",
+  "problems": [
+   0.95,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "بدلة",
+    "heard": "baddileh",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الساعة",
+    "heard": "issaa'at",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "بدلة",
+    "heard": "badaleh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الساعة",
+    "heard": "issā'at",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "70a24f4bb8158e91",
+  "ar": "يا سلام! منرقص كلّ الليل!",
+  "problems": [
+   0.7,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "منرقص",
+    "heard": "minra'as",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "78e4cc22aeea3d0f",
+  "ar": "من سنة.",
+  "problems": [
+   0.6,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "سنة",
+    "heard": "sinne",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "سنة",
+    "heard": "sinneh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "19efff9104fb9d6f",
+  "ar": "عرس ابن خالِك بعد أسبوع!",
+  "problems": [
+   0.6,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "ابن",
+    "heard": "ibna",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "fa8e0dfb26943b06",
+  "ar": "حماي وحماتي عزمونا على الغدا.",
+  "problems": [
+   0.5,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "حماي",
+    "heard": "himaay",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "وحماتي",
+    "heard": "u-hanati",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "fd4b42d3190b4172",
+  "ar": "يتربّى بعزّكم.",
+  "problems": [
+   0.9,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "يتربّى",
+    "heard": "yatarabba",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بعزّكم",
+    "heard": "bi'izzikum",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "b67aa3b556224eba",
+  "ar": "سلامتك.",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "سلامتك",
+    "heard": "salamtek",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "سلامتك",
+    "heard": "salamtik",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "2ddc8680a92bbe6e",
+  "ar": "وفي زفّة؟",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "زفّة",
+    "heard": "ziffeh",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "زفّة",
+    "heard": "ziffe",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "91f2824e745e8b15",
+  "ar": "آه، وكلّنا منرقص!",
+  "problems": [
+   0.7,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "منرقص",
+    "heard": "mnir'as",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "منرقص",
+    "heard": "min ra's",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "38d470ff5c0e2227",
+  "ar": "يسلمو! ما في داعي!",
+  "problems": [
+   0.8,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "يسلمو",
+    "heard": "yisallemo",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "يسلمو",
+    "heard": "yisallimu",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "2e8af00e39be8292",
+  "ar": "شفت البنت؟ حلوة؟",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "حلوة",
+    "heard": "helwa",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "حلوة",
+    "heard": "hilwa",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "ad676d7f545532ac",
+  "ar": "شفتي البنت؟ حلوة؟",
+  "problems": [
+   0.7,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "حلوة",
+    "heard": "helwa",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "شفتي",
+    "heard": "shuft",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "حلوة",
+    "heard": "hilwa",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "7ea77548f384e60b",
+  "ar": "وإنتَ؟ مبسوط؟",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "وإنتَ",
+    "heard": "w-inti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "0144f5f661fb08f4",
+  "ar": "آه! بس أختي بعيدة، واشتقتلها.",
+  "problems": [
+   0.8,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "واشتقتلها",
+    "heard": "wišta'talaha",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "واشتقتلها",
+    "heard": "washta'talaha",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "5de3e60ff770ad1e",
+  "ar": "بروح لعند أختي.",
+  "problems": [
+   0.7,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "بروح",
+    "heard": "birūḥ",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بروح",
+    "heard": "biruh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a56b0be0e7168638",
+  "ar": "بروح على عرس.",
+  "problems": [
+   0.7,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "بروح",
+    "heard": "birūḥ",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بروح",
+    "heard": "biruh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ }
+]
