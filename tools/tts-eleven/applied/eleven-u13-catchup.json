@@ -1,0 +1,533 @@
+[
+ {
+  "key": "9cc238ee423a7fc3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قطار",
+  "sent": "أِطار"
+ },
+ {
+  "key": "45cda1c7d45ad74c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طيّارة",
+  "sent": "طيّارة"
+ },
+ {
+  "key": "08890cb10cc92610",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مطار",
+  "sent": "مطار"
+ },
+ {
+  "key": "7c0bd21151cc1896",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بسكليت",
+  "sent": "بسكليت"
+ },
+ {
+  "key": "58b59c33ef06da99",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بركب",
+  "sent": "بَرْكَبْ"
+ },
+ {
+  "key": "5cc45612ed216b85",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لوين",
+  "sent": "لوين"
+ },
+ {
+  "key": "c7c210c702cb30cc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بالقطار",
+  "sent": "بالأطار"
+ },
+ {
+  "key": "6de9fcab8932a607",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بالطيّارة",
+  "sent": "بالطيّارة"
+ },
+ {
+  "key": "eef843a3ea28a1c8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "القطار رايح على تل أبيب.",
+  "sent": "إلْإِطار رايح على تل أبيب."
+ },
+ {
+  "key": "98fd94c4456692dd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الطيّارة في المطار",
+  "sent": "إطّيّارة في المطار"
+ },
+ {
+  "key": "b32fb54bd896d76a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "القطار في المحطّة",
+  "sent": "إلْإِطار في المحطّة"
+ },
+ {
+  "key": "7e5091ad496ae0b3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الباص في المحطّة",
+  "sent": "الباص في المحطّة"
+ },
+ {
+  "key": "cf15c3b172784ced",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التكسي في المطار",
+  "sent": "التكسي في المطار"
+ },
+ {
+  "key": "6b7b9d14a76fe9b6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لوين رايح؟",
+  "sent": "لوين رايح؟"
+ },
+ {
+  "key": "c47f98334e0fd28c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بركب بسكليت",
+  "sent": "بركب بسكليت"
+ },
+ {
+  "key": "408b1d9579db38f5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بركب بسكليت كلّ يوم.",
+  "sent": "بركب بسكليت كول يوم."
+ },
+ {
+  "key": "5d76bc81ed4bb2e9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الطيّارة في المطار.",
+  "sent": "إطّيّارة في المطار."
+ },
+ {
+  "key": "41e093d8d7eff212",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! لوين رايح؟",
+  "sent": "أهلين! لوين رايح؟"
+ },
+ {
+  "key": "926bdad3ac8b7f63",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! لوين رايحة؟",
+  "sent": "أهلين! لوين رايحة؟"
+ },
+ {
+  "key": "02149f7e4161b455",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رايح على المطار.",
+  "sent": "رايح على المطار."
+ },
+ {
+  "key": "3da6afb822a13b25",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رايحة على المطار.",
+  "sent": "رايحة على المطار."
+ },
+ {
+  "key": "dc03ba3ea1e6d9d6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بالباص؟ المطار بعيد.",
+  "sent": "بالباص؟ المطار بعيد."
+ },
+ {
+  "key": "b0be325aea90bf42",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، بالقطار. القطار بيوصل بسرعة.",
+  "sent": "لأ، بالأطار. الأطار بيوصل بسرعة."
+ },
+ {
+  "key": "d17cab12ba70ef6f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t5",
+  "ar": "لأ، بالطيّارة. المطار قريب.",
+  "sent": "لأ، بالطيّارة. المطار ئَرِيب."
+ },
+ {
+  "key": "98e8beebe1cd7e38",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا بسرعة! القطار الساعة خمسة.",
+  "sent": "يلّا بسرعة! الأطار الساعة خمسِهْ."
+ },
+ {
+  "key": "264e0bebf13fa1dc",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لوين رايحة؟",
+  "sent": "لوين رايحة؟"
+ },
+ {
+  "key": "a2e24a257f7f1d53",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا بسرعة! الباص جاي.",
+  "sent": "يلّا بسرعة! الباص جاي."
+ },
+ {
+  "key": "4848595ce3146f7b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طريق",
+  "sent": "طريأ"
+ },
+ {
+  "key": "49dda5f8e0167e83",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زحمة",
+  "sent": "زحمِهْ"
+ },
+ {
+  "key": "8af60a2d46112891",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أزمة",
+  "sent": "أزمِهْ"
+ },
+ {
+  "key": "6de8e41a4d88d871",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بمشي",
+  "sent": "بمشي"
+ },
+ {
+  "key": "34cae497c38ffd1d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "بسوق",
+  "sent": "بْسُوءْ"
+ },
+ {
+  "key": "d0fbc2e4d3e0c0a6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السوق زحمة",
+  "sent": "إسُّوءْ زحمِهْ"
+ },
+ {
+  "key": "1407991bb8473b64",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في أزمة على الطريق",
+  "sent": "في أزمِهْ على الطريأ"
+ },
+ {
+  "key": "905ed965bfbe698d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في أزمة على طريق حيفا.",
+  "sent": "في أزمِهْ على طريأ حيفا."
+ },
+ {
+  "key": "63672794ea704c86",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السوق زحمة كتير.",
+  "sent": "إسُّوءْ زحمِهْ كتير."
+ },
+ {
+  "key": "ebd9330961855a2f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بمشي لحدّ المحطّة",
+  "sent": "بمشي لحدّ المحطّة"
+ },
+ {
+  "key": "ddefbf8a0fde27da",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بسوق سيّارة",
+  "sent": "بْسُوءْ سيّارة"
+ },
+ {
+  "key": "54153ee4d0abe950",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دغري لحدّ الإشارة، وبعدين يمين.",
+  "sent": "دغري لحدّ الإشارة، وبعدين يمين."
+ },
+ {
+  "key": "5024741a2109bebe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "في أزمة على الطريق.",
+  "sent": "في أزْمِهْ على الطريأ."
+ },
+ {
+  "key": "96acecaf1246891c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "أنا بسوق سيّارة كلّ يوم.",
+  "sent": "أنا بْسُوءْ سيّارة كول يوم."
+ },
+ {
+  "key": "0c1a97561d1802c5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح الخير! في أزمة على طريق حيفا. أنا متأخّر.",
+  "sent": "صباح الخير! في أزمِهْ على طريأ حيفا. أنا مِتْأَخَّر."
+ },
+ {
+  "key": "ace0249afd4efbc3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح النور! أنا بمشي لحدّ المحطّة.",
+  "sent": "صباح النور! أنا بمشي لحدّ المحطّة."
+ },
+ {
+  "key": "e2de1849d888d375",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "منيح. أنا بسوق، والطريق زحمة كتير.",
+  "sent": "منيح. أنا بْسُوءْ، والطريأ زحمِهْ كتير."
+ },
+ {
+  "key": "4fec7e0ef1447e93",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. مع السلامة!",
+  "sent": "تمام. مع السلامِهْ!"
+ },
+ {
+  "key": "643c764bb481b0ff",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بسوق لحدّ حيفا.",
+  "sent": "بسوأ لحدّ حيفا."
+ },
+ {
+  "key": "2dc69bc7fcd769c9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دغري لحدّ الدوّار.",
+  "sent": "دغري لحدّ الدوّار."
+ },
+ {
+  "key": "e59f60d4de570b26",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيروح",
+  "sent": "بيروح"
+ },
+ {
+  "key": "f7f36ad7c2efc9d1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مشوار",
+  "sent": "مشوار"
+ },
+ {
+  "key": "d4bbb5370663aa24",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم بيروح بالباص",
+  "sent": "كريم بيروح بالباص"
+ },
+ {
+  "key": "bd1cac4cffd75758",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي مشوار",
+  "sent": "عندي مشوار"
+ },
+ {
+  "key": "ebf75a2fe5ab5745",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم بيروح على الشغل بالباص.",
+  "sent": "كريم بيروح على الشغل بالباص."
+ },
+ {
+  "key": "f340320e2ff11779",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لوين بيروح؟",
+  "sent": "لوين بيروح؟"
+ },
+ {
+  "key": "876526b03c48a364",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي مشوار هلّق.",
+  "sent": "عندي مشوار هلّأ."
+ },
+ {
+  "key": "2f103cd6bae99d82",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي مشوار.",
+  "sent": "عندي مشوار."
+ },
+ {
+  "key": "f3aeef31b8d5944c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم بيروح بالتكسي.",
+  "sent": "كريم بيروح بالتكسي."
+ },
+ {
+  "key": "0f05bfed30683bda",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي مشوار بالباص.",
+  "sent": "عندي مشوار بالباص."
+ },
+ {
+  "key": "a76459a2165a32f8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وأبو سمير؟",
+  "sent": "وأبو سمير؟"
+ },
+ {
+  "key": "992550df61fff80a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبو سمير بيروح بالتكسي.",
+  "sent": "أبو سمير بيروح بالتكسي."
+ }
+]
