@@ -54,6 +54,9 @@ document how ElevenLabs sound problems were solved").
 | The first word of a line said literary (الورقة في الخزانة) | A leading comma: `، اِلْوَرَءَة في الخَزانِهْ` (v4) | `إلْوَرَأَة`, `لْوَرْءَة` and other spellings | u14 catch-up, Ben 2026-11-19 |
 | A gap after the first word (هاي صاحبتي) | Drop the final period (`هاي صاحْبْتي`); in a longer line a comma before it (`أهلا فيك، هاي …`) | `هايْ`, joined `هايْصاحْبْتي` | u07 catch-up, Ben 2026-11-08 |
 | A two-word phrase too slow (هيك هيك) | The take sped up 1.25x with ffmpeg atempo (pitch kept) | ElevenLabs `speed: 1.2`, joined spelling | u01 catch-up, Ben 2026-11-08 |
+| A word marked even though it already had a respell row or a rule spelling (u36: كنتْ, ألتلّك, إشّغل, إصّبح marked 2–8 times each) | **Full vowelling read off the heTranslit** (fatha/kasra/damma per point, sukun on every vowelless letter including the last): it won 29 of Ben's 32 picks in u36 round 1, in every voice tried (Hadi N, Salma, Samira, Karim, Shir, Rana, Abu Samir, narrator), against one alternative spelling per line. Rows written that way: `كُنْتْ`, `أُلْتِلَّكْ`, `رْبِحْتْ`, `مْنِتْأَخَّرْ`, `مْنِعْمَلْ`, `إِزَا`, `وَءْتْ`, `عِنْدِي`, `مِشْ`, `إدِّكْتُورْ`, `مِنْضَلّْ` | Partial vowelling (the older rows), and the alternatives: `كونتْ` (heard kawwant in all 9 lines), `اُلْتِلَّكْ`, `مْنيعمل`, `إزا`, `وَئْت`. The alternative won only 3 times (`ربِحْتْ` twice, `إصُّبُح` once) | u36 round 1, Ben 2026-11-26 |
+| A per-voice spelling? | Not needed so far: in u36 the same spelling won and lost within one voice depending on the line (`كُنْتْ` in Hadi N won in long lines, lost in short ones), and the winners above won across voices. The rows stay voice-free | | u36 round 1, Ben 2026-11-26 |
+| A question on v3 marked (u36 `بكرا عندك وقت؟`) | Make it on v4 too: the same spelling won on v4 (3c7ef42f260b0e0b.t1), while its f twin won on v3 (d176a67a68880695.t2). Keep making both | | u36 round 1, Ben 2026-11-26 |
 
 ## Open
 
@@ -65,6 +68,10 @@ document how ElevenLabs sound problems were solved").
 | u33 `ساكنة` | The best take still sounds saakine (the `ساكْنِهْ` row) | | Another spelling |
 | u33 `بعد خمس دقايق` | Heard "ba'deh, khamsi" | | |
 | u33 `شايفة` inside a question | Wrong | | |
+| u36 short كنت lines (`لو كنت محلّك`, `ما كنت عرفت`, `لولاك، ما كنت عرفت.`, `لولا سميرة، ما كنت عرفت.`) | Every take rejected in Hadi N, Salma and Karim, though `كُنْتْ` won in the longer lines | `كنتْ`, `كُنْتْ`, `كونتْ` (v4) | Round 2: `كُنِتْ`, `كِنِتْ`, `كُنْتْ` on v3 |
+| u36 `لولاك` | Stress on the first syllable (Hadi N), a doubling heard (Karim) | plain | Round 2: `لَوْلَاكْ،`, `لو لاكْ،`, `لَولاك،` |
+| u36 Karim `أنا بحبّ الشغل معك!` | الشغل wrong in every take | `إشُّغُلْ`, `إشّغول`, `إشّغُلْ`, `إشّغُول` | Round 2: `بَحِبّ إشُّغُلْ مَعَكْ`, `بَحِبّ الشُّغُل مَعَك`, `إشْشُغُل` |
+| u36 `عملنا كعكة بالبيت.`, `إذا في وقت` (alone) | Rejected; Gemini heard ka3kihi | `كَعْكِهْ` / `كَعْكِه` with `بالبيتْ`; `إِزَا في وَءْتْ`, `إزا في وَئْت` | Round 2 |
 
 ## Candidates (not yet heard by Ben)
 
