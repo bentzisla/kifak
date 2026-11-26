@@ -3,6 +3,7 @@ import type { StateCreator } from 'zustand';
 import { buildPath } from '../content';
 import { defaultNudgePrefs, loadEggDiscoveries, saveAudioSpeed, saveEggDiscoveries, saveHintCostSeen, saveNudgePrefs, type AudioSpeed, type NudgePrefs } from '../deviceState';
 import { newId } from '../ids';
+import { saveUsageConsent } from '../usage';
 import { loadPathState } from '../persist';
 import { defaultPrefs, type UserPrefs } from '../repo';
 import { prefsEventFor } from '../sync';
@@ -37,6 +38,13 @@ export type PrefsSlice = {
   /** How fast Arabic clips play (Settings, full scan #20). Device-only, never synced. */
   audioSpeed: AudioSpeed;
   setAudioSpeed(speed: AudioSpeed): Promise<void>;
+
+  /**
+   * The learner's switch for the anonymous usage data (ADR 0029 §4): on by default. Device-only, never synced. Off
+   * deletes what was noted and the analytics id at once; on again starts with a new id.
+   */
+  usageConsent: boolean;
+  setUsageConsent(on: boolean): Promise<void>;
 };
 
 export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set, get) => ({
@@ -44,6 +52,7 @@ export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set
   nudgePrefs: { ...defaultNudgePrefs },
   hintCostSeen: false,
   audioSpeed: 'normal',
+  usageConsent: true,
 
   async completeOnboarding(partial) {
     const prefs: UserPrefs = { ...get().prefs, ...partial, onboarded: true };
@@ -103,6 +112,11 @@ export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set
   async setAudioSpeed(speed) {
     set({ audioSpeed: speed });
     await saveAudioSpeed(getRepo(), speed);
+  },
+
+  async setUsageConsent(on) {
+    set({ usageConsent: on });
+    await saveUsageConsent(getRepo(), on);
   },
 
   async setNudgePrefs(partial) {

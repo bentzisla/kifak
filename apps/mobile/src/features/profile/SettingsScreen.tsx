@@ -25,6 +25,8 @@ import { copy as reportCopy } from '@/features/reports/copy';
 import { GoalPaceNote } from '@/features/learn/GoalPaceNote';
 import { openSettingsScreenReport } from '@/features/reports/store';
 import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
+import { usageCopy } from '@/features/usage/copy';
+import { usageSendingAvailable } from '@/features/usage/usage';
 
 import { EGG_HINT_COUNTS, initialTapState, nextProverbIndex, registerTap, type TapState } from './egg';
 import { DisclosureRow, Divider, Group, SegmentedRow, SwitchRow } from './parts';
@@ -157,6 +159,10 @@ export function SettingsScreen() {
   const updatePrefs = useAppStore((s) => s.updatePrefs);
   const audioSpeed = useAppStore((s) => s.audioSpeed);
   const setAudioSpeed = useAppStore((s) => s.setAudioSpeed);
+  // ADR 0029 §4: the switch exists only in a build that sends usage data (a release build with a backend).
+  const usageOn = usageSendingAvailable();
+  const usageConsent = useAppStore((s) => s.usageConsent);
+  const setUsageConsent = useAppStore((s) => s.setUsageConsent);
   const todayXp = useAppStore((s) => s.todayXp);
   const goalXp = useAppStore((s) => s.goalXp);
   const [reminderDenied, setReminderDenied] = useState(false);
@@ -396,14 +402,18 @@ export function SettingsScreen() {
               </>
             ) : null}
             <WhatsNewRow />
+            {usageOn ? (
+              <>
+                <Divider />
+                <SwitchRow testID="settings-usage" title={usageCopy.settingsTitle} note={usageCopy.settingsNote} value={usageConsent} onChange={(v) => void setUsageConsent(v)} />
+              </>
+            ) : null}
             <DeleteRecordingsRow />
           </Group>
 
           <Group title="אודות">
             <AppText variant="heSmall" color="textSecondary" style={{ paddingVertical: 12 }}>
-              {signedIn
-                ? 'ההתקדמות נשמרת במכשיר ומגובה בחשבון שלך. לא נאספים נתוני שימוש.'
-                : 'ההתקדמות נשמרת רק במכשיר הזה. החשבון אופציונלי, ולא נאספים נתוני שימוש.'}
+              {`${signedIn ? 'ההתקדמות נשמרת במכשיר ומגובה בחשבון שלך.' : 'ההתקדמות נשמרת רק במכשיר הזה, והחשבון אופציונלי.'} ${usageCopy.about(usageOn && usageConsent)}`}
             </AppText>
             {privacyPolicyUrl ? (
               <>

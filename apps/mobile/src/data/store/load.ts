@@ -5,6 +5,7 @@ import { buildPath } from '../content';
 import { loadAudioSpeed, loadChallengeState, loadHintCostSeen, loadLatencyHistory, loadNudgePrefs } from '../deviceState';
 import { newId } from '../ids';
 import { effectiveIncludeSection0 } from '../readingTrack';
+import { loadUsageConsent } from '../usage';
 import { ensureBaseline, loadLessonRuns, loadLessonSeconds, loadPathState, loadSectionRefreshes } from '../persist';
 import type { ProgressRepo, UserPrefs } from '../types';
 import { loadContentState, settlePath } from './contentSync';
@@ -64,7 +65,7 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
   const baseline = await ensureBaseline(r, steps, now, newId);
   if (baseline.dropped.length > 0) console.warn('[init] baseline left out values the server would reject', baseline.dropped);
   const path = await loadPathState(r, steps);
-  const [streak, progress, challengeState, latencyHistory, recentLessonRuns, lessonSeconds, content, accountOwner, syncState, numbers, nudgePrefs, sectionRefreshes, hintCostSeen, audioSpeed] = await Promise.all([
+  const [streak, progress, challengeState, latencyHistory, recentLessonRuns, lessonSeconds, content, accountOwner, syncState, numbers, nudgePrefs, sectionRefreshes, hintCostSeen, audioSpeed, usageConsent] = await Promise.all([
     r.getStreak(),
     r.getLessonProgress(),
     loadChallengeState(r),
@@ -79,6 +80,7 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
     loadSectionRefreshes(r),
     loadHintCostSeen(r),
     loadAudioSpeed(r),
+    loadUsageConsent(r),
   ]);
   const signals = await loadSignals(r, now);
   return {
@@ -87,6 +89,7 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
     nudgePrefs,
     hintCostSeen,
     audioSpeed,
+    usageConsent,
     ...numbers,
     prefs,
     steps,

@@ -332,7 +332,7 @@
 - **שמירת שיעור:** `SessionSnapshot` (core `engine/snapshot.ts`) ב-kv `lesson_snapshot` (`data/store/lessonSnapshot.ts`), לא מסונכרן.
 - **אין:** `exercise_attempts`, `noMicUntil`/`noAudioUntil`, `noArabicKbdTipShown`, `hapticsOn`/`sfxOn`. מצב הסשן הוא `SessionState` בזיכרון (React state, לא Zustand).
 - **רשת:** אין קריאת רשת מנגן השיעור: התוכן והשמע מצורפים או מורדים כחבילות, ובדיקת הדיבור רצה במכשיר ([ADR 0004](../adr/0004-on-device-speech-recognition.md)). סנכרון התקדמות של חשבון מחובר קורה מחוץ לנגן ([ADR 0007](../adr/0007-accounts-backend-sync-friends.md)).
-- אין אירועי analytics ב-v1 (ADR 0002); רק דיווחי שגיאות שהאפליקציה שולחת ל-`POST /v1/client-errors` של ה-Worker (ללא Sentry ובלי SDK חיצוני; [02-architecture §1](../02-architecture.md)).
+- אין אירועי analytics לכל פעולה. שיעור מסלול שהסתיים, או שיצאו ממנו בדיאלוג היציאה, נרשם ביומן השימוש האנונימי שבמכשיר ([ADR 0029](../adr/0029-first-party-usage-analytics.md) §2: מזהה השיעור, זמן פעיל, שיעור ניסיון ראשון, באיזה תרגיל יצאו, זמני תשובה לפי סוג תרגיל וכמה תרגילי דיבור והאזנה דולגו), רק כשהמתג בהגדרות דלוק, ונשלח פעם ביום. מלבד זה רק דיווחי שגיאות שהאפליקציה שולחת ל-`POST /v1/client-errors` של ה-Worker (ללא Sentry ובלי SDK חיצוני; [02-architecture §1](../02-architecture.md)).
 
 ## 11. Acceptance tests
 > אין חבילת Maestro במאגר. כיסוי אוטומטי: `e2e/course.web.mjs` (כל תרגיל בכל יחידה, `__E2E_PLAIN__`), `e2e/challenge.web.mjs` (החימום והטרנספורמציות), ובדיקות vitest ב-core. הרשימה היא התנהגות מצופה.
