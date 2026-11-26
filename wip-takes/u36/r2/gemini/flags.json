@@ -1,0 +1,144 @@
+[
+ {
+  "key": "e1cc9b3e6079c7e0.t1",
+  "ar": "عملنا كعكة بالبيت.",
+  "problems": [
+   0.8,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كعكة",
+    "heard": "ka3k-hi",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "كعكة",
+    "heard": "ka3kehi",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "e1cc9b3e6079c7e0.t2",
+  "ar": "عملنا كعكة بالبيت.",
+  "problems": [
+   0.8,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كعكة",
+    "heard": "ka3k-hi",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "كعكة",
+    "heard": "ka3kehi",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c3ebf1c33b3207fd.t1",
+  "ar": "لو كنت محلِّك",
+  "problems": [
+   0.7,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "محلك",
+    "heard": "mu7allik",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "محلِّك",
+    "heard": "muHallik",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c3ebf1c33b3207fd.t2",
+  "ar": "لو كنت محلِّك",
+  "problems": [
+   0.7,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kinit",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "محلك",
+    "heard": "m7allik",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "محلِّك",
+    "heard": "miHallik",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3f2c4f0f5eaa50ce.t3",
+  "ar": "مش مشكلة. أنا بحبّ الشغل معك!",
+  "problems": [
+   0.9,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "ashghal",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشغل",
+    "heard": "eshghol",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "29d4ffa4b73f801a.t3",
+  "ar": "لو كنت محلّك",
+  "problems": [
+   0.85,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kunti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c3ebf1c33b3207fd.t3",
+  "ar": "لو كنت محلِّك",
+  "problems": [
+   0.85,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kunti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ }
+]

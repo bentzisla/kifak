@@ -1,0 +1,186 @@
+[
+ {
+  "key": "0fb91a82124beea5",
+  "take": 1,
+  "file": "0fb91a82124beea5.t1.mp3",
+  "text": "إِزَا فِي وَءِتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "0fb91a82124beea5",
+  "take": 2,
+  "file": "0fb91a82124beea5.t2.mp3",
+  "text": "إزا في وَأتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "0fb91a82124beea5",
+  "take": 3,
+  "file": "0fb91a82124beea5.t3.mp3",
+  "text": "إِزَا في وَءْتْ",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "29d4ffa4b73f801a",
+  "take": 1,
+  "file": "29d4ffa4b73f801a.t1.mp3",
+  "text": "لو كُنِتْ محلّك",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "29d4ffa4b73f801a",
+  "take": 2,
+  "file": "29d4ffa4b73f801a.t2.mp3",
+  "text": "لو كِنِتْ محلّك",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "33af666c2eab76cc",
+  "take": 1,
+  "file": "33af666c2eab76cc.t1.mp3",
+  "text": "ما كُنِتْ عرفتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "33af666c2eab76cc",
+  "take": 2,
+  "file": "33af666c2eab76cc.t2.mp3",
+  "text": "ما كِنِتْ عرفتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "33af666c2eab76cc",
+  "take": 3,
+  "file": "33af666c2eab76cc.t3.mp3",
+  "text": "ما كُنْتْ عرفتْ",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "80765f20cd44c6b7",
+  "take": 1,
+  "file": "80765f20cd44c6b7.t1.mp3",
+  "text": "لَوْلَاكْ، ما كُنِتْ عرفتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "80765f20cd44c6b7",
+  "take": 2,
+  "file": "80765f20cd44c6b7.t2.mp3",
+  "text": "لو لاكْ، ما كِنِتْ عرفتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "80765f20cd44c6b7",
+  "take": 3,
+  "file": "80765f20cd44c6b7.t3.mp3",
+  "text": "لَولاك، ما كُنِتْ عرفتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "e1cc9b3e6079c7e0",
+  "take": 3,
+  "file": "e1cc9b3e6079c7e0.t3.mp3",
+  "text": "عْمِلْنا كَعْكِهْ بِلْبيت.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 1,
+  "file": "c3ebf1c33b3207fd.t1.mp3",
+  "text": "لو كُنِتْ محلِّك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 2,
+  "file": "c3ebf1c33b3207fd.t2.mp3",
+  "text": "لو كِنِتْ محلِّك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 3,
+  "file": "c3ebf1c33b3207fd.t3.mp3",
+  "text": "لو كُنْتْ محلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "381e0cc07647304f",
+  "take": 1,
+  "file": "381e0cc07647304f.t1.mp3",
+  "text": "لَوْلَاكْ، ما كُنِتْ عرفتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "381e0cc07647304f",
+  "take": 2,
+  "file": "381e0cc07647304f.t2.mp3",
+  "text": "لو لاكْ، ما كِنِتْ عرفتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "381e0cc07647304f",
+  "take": 3,
+  "file": "381e0cc07647304f.t3.mp3",
+  "text": "لَولاك، ما كُنِتْ عرفتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "bc879240ea6ab649",
+  "take": 1,
+  "file": "bc879240ea6ab649.t1.mp3",
+  "text": "لولا سميرة، ما كُنِتْ عرفتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "bc879240ea6ab649",
+  "take": 2,
+  "file": "bc879240ea6ab649.t2.mp3",
+  "text": "لولا سميرة، ما كِنِتْ عرفتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "bc879240ea6ab649",
+  "take": 3,
+  "file": "bc879240ea6ab649.t3.mp3",
+  "text": "لولا سميرة، ما كُنْتْ عرفتْ.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "3f2c4f0f5eaa50ce",
+  "take": 1,
+  "file": "3f2c4f0f5eaa50ce.t1.mp3",
+  "text": "مِشْ مشكلِهْ. أنا بَحِبّ إشُّغُلْ مَعَكْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "3f2c4f0f5eaa50ce",
+  "take": 2,
+  "file": "3f2c4f0f5eaa50ce.t2.mp3",
+  "text": "مِشْ مشكلِهْ. أنا بَحِبّ الشُّغُل مَعَك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+]
