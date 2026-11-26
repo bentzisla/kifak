@@ -35,9 +35,10 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "68e7fcd9d79ec64a": {
-  "text": "كولي",
+  "text": "كُولِي",
   "model": "eleven_v4",
-  "voice": "a1KZUXKFVFDOb33I1uqr"
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "pick": "r1 68e7fcd9d79ec64a.t1.mp3, Ben 2026-11-27"
  },
  "39a0762205c2a514": {
   "text": "كولوا",
@@ -85,9 +86,10 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "25ff555fafb6b41e": {
-  "text": "كولي!",
+  "text": "كُولِي!",
   "model": "eleven_v4",
-  "voice": "IYnFszSKzmym2OstwHS0"
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "pick": "r1 25ff555fafb6b41e.t1.mp3, Ben 2026-11-27"
  },
  "a0573e2b710954a0": {
   "text": "اأعدوا!",
@@ -425,9 +427,10 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "049f23a26f142cc4": {
-  "text": "زيد",
+  "text": "زِيدْ",
   "model": "eleven_v4",
-  "voice": "IYnFszSKzmym2OstwHS0"
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "pick": "r1 049f23a26f142cc4.t1.mp3, Ben 2026-11-27"
  },
  "0db376b6f6739dcb": {
   "text": "زيدي",
@@ -435,14 +438,16 @@
   "voice": "a1KZUXKFVFDOb33I1uqr"
  },
  "707a83831c161519": {
-  "text": "ألّب",
+  "text": "أَلِّبْ",
   "model": "eleven_v4",
-  "voice": "IYnFszSKzmym2OstwHS0"
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "pick": "r1 707a83831c161519.t1.mp3, Ben 2026-11-27"
  },
  "004949cde96d0437": {
-  "text": "ألّبي",
+  "text": "أَلّْبِي",
   "model": "eleven_v4",
-  "voice": "a1KZUXKFVFDOb33I1uqr"
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "pick": "r1 004949cde96d0437.t1.mp3, Ben 2026-11-27"
  },
  "bebc28290260d26e": {
   "text": "على نار هاديِهْ",
@@ -455,9 +460,10 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "6c57e40168495221": {
-  "text": "األب",
+  "text": "إِءْلِبْ",
   "model": "eleven_v4",
-  "voice": "IYnFszSKzmym2OstwHS0"
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "pick": "r1 6c57e40168495221.t1.mp3, Ben 2026-11-27"
  },
  "3f4dbb9f953130f2": {
   "text": "األبي",
@@ -465,9 +471,10 @@
   "voice": "a1KZUXKFVFDOb33I1uqr"
  },
  "5d6e9257f6a2ffe9": {
-  "text": "زيدي شوي ملح، وألّبي.",
+  "text": "زيدي شْوَيّْ مِلْح، وْأَلّْبِي.",
   "model": "eleven_v4",
-  "voice": "Yo6x25A93cpBAqe9B91H"
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "pick": "r1 5d6e9257f6a2ffe9.t1.mp3, Ben 2026-11-27"
  },
  "46ea1ba0e774cb33": {
   "text": "ألّبي الرز شوي.",
@@ -665,9 +672,10 @@
   "voice": "jAAHNNqlbAX9iWjJPEtE"
  },
  "fd94e9cf882068d9": {
-  "text": "منيح كتير! بس ديري بالِك من النار.",
+  "text": "مْنِيحْ كْتِيرْ! بَسّْ ديري بالِك من النار.",
   "model": "eleven_v4",
-  "voice": "Yo6x25A93cpBAqe9B91H"
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "pick": "r1 fd94e9cf882068d9.t1.mp3, Ben 2026-11-27"
  },
  "ccdc58bcd8ebe7b5": {
   "text": "بَعْدْ ساعة، المألوبِهْ جاهزِهْ.",
@@ -730,9 +738,10 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "df131e59c23588d2": {
-  "text": "عملت مألوبِهْ مع أُمْ سمير.",
+  "text": "عِمْلَتْ مَأْلوبِهْ مَعْ أُمّْ سْمير.",
   "model": "eleven_v4",
-  "voice": "IYnFszSKzmym2OstwHS0"
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "pick": "r1 df131e59c23588d2.t2.mp3, Ben 2026-11-27"
  },
  "80115ee2ae3aaf1c": {
   "text": "روح دغري، وبعدين شمال.",
@@ -856,8 +865,9 @@
  },
  "490c7dac33377507": {
   "text": "وين اِلْبَنْك؟ بعيد؟",
-  "model": "eleven_v4",
-  "voice": "jAAHNNqlbAX9iWjJPEtE"
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "pick": "r1 490c7dac33377507.t3.mp3, Ben 2026-11-27"
  },
  "9946af49871cf4b7": {
   "text": "مش بعيد. روحي دغري، وبعدين شمال.",
@@ -870,9 +880,10 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "1cd8ee076367865a": {
-  "text": "يلّا يا ولاد، روحوا على المَدْرَسِهْ!",
+  "text": "يلّا يا وْلاد، روحوا على المَدْرَسِهْ!",
   "model": "eleven_v4",
-  "voice": "Yo6x25A93cpBAqe9B91H"
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "pick": "r1 1cd8ee076367865a.t2.mp3, Ben 2026-11-27"
  },
  "91f6fa195d3be505": {
   "text": "روحوا على الشغل، صارت الساعة ثمانيِهْ.",
@@ -1007,7 +1018,8 @@
  "43a3c6afb452052f": {
   "text": "طيّب. خلّيني أشوف مسلسل؟",
   "model": "eleven_v4",
-  "voice": "hxVLXZtpLMZepthqBUI4"
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "pick": "r1 43a3c6afb452052f.t1.mp3, Ben 2026-11-27"
  },
  "81ba2ee203657b5d": {
   "text": "ماشي، بس ساعة وحدِهْ.",
@@ -1065,9 +1077,10 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "34034696535e0d0d": {
-  "text": "تعالوا، عِنّا اجتماع هلّأ.",
+  "text": "تَعَالُوا، عِنّا اجتماع هلّأ.",
   "model": "eleven_v4",
-  "voice": "g3YpdjT1OTh9cunaumJs"
+  "voice": "g3YpdjT1OTh9cunaumJs",
+  "pick": "r1 34034696535e0d0d.t1.mp3, Ben 2026-11-27"
  },
  "30312bf77c369ff4": {
   "text": "لا تروحوا، لسّا في شغل.",
@@ -1205,9 +1218,10 @@
   "voice": "a1KZUXKFVFDOb33I1uqr"
  },
  "ca8615ba6f8230f7": {
-  "text": "يلّا يا ولاد، تعالوا هون!",
+  "text": "يلّا يا وْلاد، تَعَالُوا هون!",
   "model": "eleven_v4",
-  "voice": "ImbiOuCPuOOSk0iSh31F"
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "pick": "r1 ca8615ba6f8230f7.t2.mp3, Ben 2026-11-27"
  },
  "a372f1e8298f84d2": {
   "text": "لا تروحوا على البحر اليوم.",
