@@ -16,6 +16,7 @@ import {
   activeSecondsOf,
   skipListeningFromHere,
   skipSpeakingFromHere,
+  skippedKinds,
   startActiveClock,
   tickActiveClock,
   createSession,
@@ -539,7 +540,15 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep, resume }: Props)
         () =>
           useAppStore
             .getState()
-            .recordLessonResult({ lessonId: lesson.id, stepIndex, result: summary, now, ...(activeSeconds !== undefined ? { activeSeconds } : {}) }),
+            .recordLessonResult({
+              lessonId: lesson.id,
+              stepIndex,
+              result: summary,
+              now,
+              ...(activeSeconds !== undefined ? { activeSeconds } : {}),
+              // ADR 0029 §2: a path lesson is noted in the anonymous usage log (the store checks the switch); a deep chapter and the e2e harness are not.
+              ...(!deep && !e2ePlain ? { usage: { skipped: skippedKinds(lesson, session) } } : {}),
+            }),
         (outcome) => ({ lessonId: lesson.id, summary, stepIndex, outcome }),
         'lesson',
       );
@@ -597,6 +606,18 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep, resume }: Props)
     setLeaving(true);
     // The learner chose to leave (the dialog says the answers are lost): nothing to offer back on Today.
     if (keepsSnapshot) void clearLessonSnapshot(lesson.id);
+    // ADR 0029 §2: where a path lesson was left, in the anonymous usage log (the store checks the switch). Nothing else is kept.
+    if (keepsSnapshot && !e2ePlain && !isFinished(session)) {
+      const now = Date.now();
+      const clock = activeClock.current ? tickActiveClock(activeClock.current, now) : undefined;
+      const onScreen = current(session)?.authoredIndex;
+      void useAppStore.getState().recordLessonLeft({
+        lessonId: lesson.id,
+        now: new Date(now),
+        ...(onScreen !== undefined && onScreen >= 0 ? { leftAt: onScreen } : {}),
+        ...(clock ? { activeSeconds: activeSecondsOf(clock) } : {}),
+      });
+    }
   };
   const stay = () => {
     pendingExit.current = null;

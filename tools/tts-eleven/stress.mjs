@@ -33,7 +33,6 @@ export function stressOf(word) {
   const us = units(word);
   const ph = []; // { kind: 'C' | 'V', long?, unit }
   let unsure = false;
-  const lastV = () => [...ph].reverse().find((p) => p.kind === 'V');
   us.forEach((u, i) => {
     if (!u.letter) { ph.push({ kind: 'X', unit: i }); return; }
     const v = vowelOf(u);

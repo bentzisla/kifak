@@ -16,9 +16,9 @@ const columns = async (table: string) => {
   return results.map((r) => r.name);
 };
 
-describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits + 0006_activity_and_byte_budget + 0007_recent_days_and_nudges + 0008_problem_reports + 0009_event_received + 0010_used_google_tokens + 0011_problem_report_screenshots migrations", () => {
-  it("creates the thirteen tables", async () => {
-    expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "events", "follows", "invite_codes", "nudges", "problem_report_screenshots", "problem_reports", "reports", "used_google_tokens", "user_stats", "users"]);
+describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits + 0006_activity_and_byte_budget + 0007_recent_days_and_nudges + 0008_problem_reports + 0009_event_received + 0010_used_google_tokens + 0011_problem_report_screenshots + 0012_usage migrations", () => {
+  it("creates the sixteen tables", async () => {
+    expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "events", "follows", "invite_codes", "nudges", "problem_report_screenshots", "problem_reports", "reports", "usage_days", "usage_lesson_months", "usage_months", "used_google_tokens", "user_stats", "users"]);
   });
 
   it("creates the columns the Drizzle schema expects", async () => {
@@ -47,13 +47,19 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_
     ]);
     // The image is the last column: reading the others never touches its overflow pages.
     expect(await columns("problem_report_screenshots")).toEqual(["user_id", "report_id", "bytes", "created_at", "jpeg"]);
+    // ADR 0029: no usage table has a user id, a device id or a timestamp.
+    expect(await columns("usage_days")).toEqual([
+      "analytics_id", "day", "received_on", "app_version", "platform", "content_schema_version", "lessons_done", "reviews", "goal_met", "lessons", "kinds",
+    ]);
+    expect(await columns("usage_lesson_months")).toEqual(["month", "lesson_id", "plays", "completions", "timed_completions", "active_seconds"]);
+    expect(await columns("usage_months")).toEqual(["month", "active_days", "lessons_done", "reviews", "goal_days"]);
   });
 
   it("creates the lookup indexes", async () => {
     const { results } = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'index' AND name LIKE 'idx_%' ORDER BY name").all<{ name: string }>();
     expect(results.map((r) => r.name)).toEqual([
       "idx_auth_sessions_prev_refresh", "idx_auth_sessions_user_id", "idx_blocks_blocked", "idx_events_user_counted_day_xp", "idx_events_user_seq",
-      "idx_follows_followee", "idx_nudges_from_day", "idx_nudges_to", "idx_problem_report_screenshots_user_day", "idx_problem_reports_handled", "idx_problem_reports_user_day", "idx_reports_reporter", "idx_reports_target", "idx_used_google_tokens_expires", "idx_users_handle_lower",
+      "idx_follows_followee", "idx_nudges_from_day", "idx_nudges_to", "idx_problem_report_screenshots_user_day", "idx_problem_reports_handled", "idx_problem_reports_user_day", "idx_reports_reporter", "idx_reports_target", "idx_usage_days_day", "idx_used_google_tokens_expires", "idx_users_handle_lower",
     ]);
   });
 

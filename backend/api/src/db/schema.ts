@@ -269,3 +269,48 @@ export const problemReportScreenshots = sqliteTable(
     index("idx_problem_report_screenshots_user_day").on(t.userId, t.createdAt),
   ],
 );
+
+/**
+ * One anonymous usage day of one install (ADR 0029 §2-§3, POST /v1/usage). No user id: `analyticsId` is random and made
+ * on the device. `lessons` and `kinds` hold the validated JSON arrays of the wire format. Deleted 90 days after `day`.
+ */
+export const usageDays = sqliteTable(
+  "usage_days",
+  {
+    analyticsId: text("analytics_id").notNull(),
+    day: text("day").notNull(),
+    receivedOn: text("received_on").notNull(),
+    appVersion: text("app_version").notNull(),
+    platform: text("platform", { enum: ["android", "ios", "web"] }).notNull(),
+    contentSchemaVersion: integer("content_schema_version").notNull(),
+    lessonsDone: integer("lessons_done").notNull(),
+    reviews: integer("reviews").notNull(),
+    goalMet: integer("goal_met", { mode: "boolean" }).notNull(),
+    lessons: text("lessons").notNull(),
+    kinds: text("kinds").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.analyticsId, t.day] }), index("idx_usage_days_day").on(t.day)],
+);
+
+/** Usage older than 180 days, per month and lesson, with no analytics id (written by the daily sweep with raw SQL). */
+export const usageLessonMonths = sqliteTable(
+  "usage_lesson_months",
+  {
+    month: text("month").notNull(),
+    lessonId: text("lesson_id").notNull(),
+    plays: integer("plays").notNull(),
+    completions: integer("completions").notNull(),
+    timedCompletions: integer("timed_completions").notNull(),
+    activeSeconds: integer("active_seconds").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.month, t.lessonId] })],
+);
+
+/** Usage older than 180 days, per month: the day totals (written by the daily sweep with raw SQL). */
+export const usageMonths = sqliteTable("usage_months", {
+  month: text("month").primaryKey(),
+  activeDays: integer("active_days").notNull(),
+  lessonsDone: integer("lessons_done").notNull(),
+  reviews: integer("reviews").notNull(),
+  goalDays: integer("goal_days").notNull(),
+});
