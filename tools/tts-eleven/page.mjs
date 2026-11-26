@@ -8,7 +8,7 @@
 //     unit of 150 clips is about ten minutes.
 //   node tools/tts-eleven/page.mjs pick <lines.json> <takes dir> <out.html> --keys k1,k2,... [--min-take 1] [...]
 //     Several takes per line from <takes dir>/takes-*.json (written by retake.mjs), the text sent next to each;
-//     the listener picks one take or "אף אחד".
+//     the app's current clip folded above them, and the listener picks one take or "אף אחד".
 //
 // Every player has a "לאט" button that plays that clip at 0.75 speed (the pitch is kept). The summary at the bottom
 // is what Ben pastes back into the chat. Each line names the voice its clip was made with (and, for a character-voice
@@ -84,7 +84,9 @@ if (mode === 'mark') {
       .map((t) => `<div class="take"><div class="tl">ניסיון ${t.take}${t.voice ? ` · ${esc(voiceName(t.voice, voiceMap))}` : ''}${t.text !== l.ar ? ` · נשלח: <span dir="rtl" class="arsm">${esc(t.text)}</span>` : ''}</div>
     ${player(join(dir, t.file))}<button class="pick" data-v="${t.file}">זה</button></div>`)
       .join('');
-    return `<div class="card" data-n="${i + 1}" data-key="${key}">${head(l, i + 1)}${takes}
+    const app = join('apps/mobile/assets/audio/tts', `${key}.mp3`);
+    const now = existsSync(app) ? `<details><summary>הקליפ שבאפליקציה עכשיו</summary>${player(app)}</details>` : '';
+    return `<div class="card" data-n="${i + 1}" data-key="${key}">${head(l, i + 1)}${now}${takes}
   <div class="btns"><button class="pick" data-v="אף אחד">אף אחד טוב</button></div>
   <input type="text" placeholder="הערה (לא חובה)">
 </div>`;
