@@ -70,3 +70,36 @@ test('tha writes ث and ذ as the letter the heTranslit word shows (Ben, 2026-10
   assert.equal(text('ثلاثين', 'תְלַאתִין'), 'ثلاثين');
   assert.equal(t('ثلاثين شيكل جديد', 'תְלַאתִין שֵיכֶּל'), 'ثلاثين شيكل جديد');
 });
+
+const ruled = makeTextOf({ qaf: true, imala: true, tha: true, rules: true, respell });
+const rt = (ar, heTranslit) => ruled({ ar, heTranslit }).text;
+
+test('--rules: a sukun on a final ת/ت (past 1sg/2sg -t, said -tu)', () => {
+  assert.equal(rt('قعدت بالبيت', 'אַעַדְת בִּלְבֵּית'), 'أعدتْ بالبيتْ');
+  assert.equal(rt('رحت على حيفا وتمشّيت.', 'רֻחְת עַלַא חֵיפַא וּתְמַשֵּׁית.'), 'رحتْ على حيفا وتمشّيتْ.');
+});
+
+test('--rules: no sukun on any other final consonant, on a vowel, or on a ت already marked', () => {
+  assert.equal(rt('في مكان قريب؟', 'פִי מַכַּאן אַרִיבּ?'), 'في مكان أريب؟');
+  assert.equal(rt('بدّي شاي', 'בִּדִּי שַאי'), 'بدّي شاي');
+  assert.equal(rt('فاتت', 'פַאתַת'), 'فاتتْ');
+  assert.equal(rt('بنتِ', 'בִּנְת'), 'بنتِ');
+  assert.equal(rt('معك', 'מַעִכּ'), 'معِك');
+});
+
+test('--rules: the article assimilated before a sun letter, only when the heTranslit shows it', () => {
+  assert.equal(rt('الطاولة', 'אִטַּאוְלֶה'), 'إطّاولِهْ');
+  assert.equal(rt('الثلّاجة', "אִתַּלַּאגֶ'ה"), 'إتّلّاجِهْ');
+  assert.equal(rt('الثالث', 'אִתַּאלֶת'), 'إتّالتْ');
+  assert.equal(rt('الكلب', 'אִלְכַּלְבּ'), 'الكلب');
+  assert.equal(rt('الطاولة', 'אִלְטַאוְלֶה'), 'الطاولِهْ');
+});
+
+test('--rules: a table row still wins, and without --rules nothing changes', () => {
+  assert.equal(rt('هو', 'הֻוֶּה'), 'هُوِّهْ');
+  assert.equal(text('قعدت بالبيت', 'אַעַדְת בִּלְבֵּית'), 'أعدت بالبيت');
+});
+
+test("imala sees the geresh of ג' / צ' / ח' before the final ה", () => {
+  assert.equal(text('ثلّاجة', "תַלַּאגֶ'ה"), 'ثلّاجِهْ');
+});
