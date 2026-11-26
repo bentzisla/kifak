@@ -10,6 +10,7 @@ import { LaunchSplash } from '@/features/boot/LaunchSplash';
 import { InitError } from '@/features/boot/InitError';
 import { useNudgeFetching } from '@/features/friends/useNudges';
 import { installErrorHandlers } from '@/features/errors/install';
+import { installUsage, sendUsageIfDue, usageSendingAvailable } from '@/features/usage/usage';
 import { reportError } from '@/features/errors/report';
 import { e2ePlain } from '@/features/lesson/e2e';
 import { cancelReminder, scheduleDailyReminder } from '@/features/reminder/reminder';
@@ -23,6 +24,8 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 export { ErrorBoundary } from '@/features/errors/ErrorBoundary';
 // Uncaught errors and unhandled promise rejections, reported once and then handled as before.
 installErrorHandlers();
+// ADR 0029: tells the data layer whether this build sends anonymous usage data at all (a release build with a backend).
+installUsage();
 // The web e2e harness plays the authored path only: no section refresh before the next section (ADR 0009 §3).
 setSectionRefreshEnabled(!e2ePlain);
 // ... and no review steps inside a unit (ADR 0019 §2).
@@ -90,6 +93,18 @@ export default function RootLayout() {
       setSyncTransport(null);
       setReportTransport(null);
     };
+  }, [ready]);
+
+  // Anonymous usage data (ADR 0029 §2-§4): the finished days of the usage log go to our Worker, at most once a day, when
+  // the app starts or comes back to the front. Guests included; the learner's switch (Settings) is checked by the sender.
+  // The request carries no account and no token, so it does not go through the sync transport.
+  useEffect(() => {
+    if (!ready || !usageSendingAvailable()) return;
+    sendUsageIfDue();
+    const appState = AppState.addEventListener('change', (state) => {
+      if (state === 'active') sendUsageIfDue();
+    });
+    return () => appState.remove();
   }, [ready]);
 
   // Content packs (docs/screens/offline-storage.md §5): a download that waited for the network or for Wi-Fi starts

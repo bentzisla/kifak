@@ -8,7 +8,7 @@
 //     unit of 150 clips is about ten minutes.
 //   node tools/tts-eleven/page.mjs pick <lines.json> <takes dir> <out.html> --keys k1,k2,... [--min-take 1] [...]
 //     Several takes per line from <takes dir>/takes-*.json (written by retake.mjs), the text sent next to each;
-//     the listener picks one take or "אף אחד".
+//     the app's current clip folded above them, and the listener picks one take or "אף אחד".
 //
 // Every player has a "לאט" button that plays that clip at 0.75 speed (the pitch is kept). The summary at the bottom
 // is what Ben pastes back into the chat. Each line names the voice its clip was made with (and, for a character-voice
@@ -17,6 +17,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadVoiceMap, voiceForLine, voiceName } from './voice-map.mjs';
 import { loadApplied } from '../tts-azure/eleven-only.mjs';
+import { stressHtml } from './stress.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => {
@@ -45,9 +46,12 @@ const voiceLabel = (l, usedId) => {
   const name = usedId ? voiceName(usedId, voiceMap) : want.name;
   return `${l.speaker ? `${l.speaker}: ` : ''}${name}${want.pending ? ' (קול זמני)' : ''}`;
 };
+// Under the heTranslit, the same words with the estimated stressed syllable in bold (stress.mjs; Ben, 2026-11-26). A "?"
+// marks a word where a ב/כ/פ with a dagesh may be doubled, which the transliteration does not show.
 const head = (l, n) =>
   `<div class="top"><span class="num">${n}</span><span class="ar" dir="rtl">${esc(l.ar)}</span></div>
-  <div class="he">${esc(l.heTranslit)} · ${esc(voiceLabel(l, sent[l.key]?.voice))}</div>`;
+  <div class="he">${esc(l.heTranslit)} · ${esc(voiceLabel(l, sent[l.key]?.voice))}</div>
+  <div class="he stress" dir="rtl"><span class="lbl">הטעמה משוערת:</span> ${stressHtml(l.heTranslit)}</div>`;
 
 let cards;
 const continuous = mode === 'mark' && args.includes('--continuous');
@@ -84,7 +88,9 @@ if (mode === 'mark') {
       .map((t) => `<div class="take"><div class="tl">ניסיון ${t.take}${t.voice ? ` · ${esc(voiceName(t.voice, voiceMap))}` : ''}${t.text !== l.ar ? ` · נשלח: <span dir="rtl" class="arsm">${esc(t.text)}</span>` : ''}</div>
     ${player(join(dir, t.file))}<button class="pick" data-v="${t.file}">זה</button></div>`)
       .join('');
-    return `<div class="card" data-n="${i + 1}" data-key="${key}">${head(l, i + 1)}${takes}
+    const app = join('apps/mobile/assets/audio/tts', `${key}.mp3`);
+    const now = existsSync(app) ? `<details><summary>הקליפ שבאפליקציה עכשיו</summary>${player(app)}</details>` : '';
+    return `<div class="card" data-n="${i + 1}" data-key="${key}">${head(l, i + 1)}${now}${takes}
   <div class="btns"><button class="pick" data-v="אף אחד">אף אחד טוב</button></div>
   <input type="text" placeholder="הערה (לא חובה)">
 </div>`;
@@ -110,7 +116,7 @@ main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:32px 0 2px}.hint,.lead{color:var(--mute);margin:0 0 12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
 .top{display:flex;gap:10px;align-items:baseline}.num{font-weight:700;color:var(--acc);min-width:1.6em}
-.ar{font-size:22px}.arsm{font-size:16px}.he{color:var(--mute)}
+.ar{font-size:22px}.arsm{font-size:16px}.he{color:var(--mute)}.stress{font-size:15px}.stress b{color:var(--acc)}.stress .lbl{font-size:12px;margin-inline-end:4px}
 .take{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:8px}.tl{flex-basis:100%;font-size:13px;color:var(--mute)}
 .player{display:flex;gap:6px;align-items:center;flex:1;min-width:220px}audio{flex:1;min-width:0}
 details{margin:8px 0;color:var(--mute);font-size:14px}details .player{margin-top:4px}

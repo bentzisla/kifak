@@ -17,3 +17,4 @@ export * from './text/translit';
 export * from './text/letters';
 export * from './lesson';
 export * from './deep';
+export * from './usage';

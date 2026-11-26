@@ -23,6 +23,7 @@ import { bootContent } from '../packs/boot';
 import { writeSession } from '../persist';
 import { defaultPrefs, type LessonProgress } from '../repo';
 import { activeStoreId, restoreActiveStore } from '../stores';
+import { noteUsage, resetKeepingUsageConsent } from '../usage';
 import { clearVoiceRecordings } from '../voice';
 import { publishStatus, resetContentSync, settlePath } from './contentSync';
 import { afterSaved, getRepo, loadCardSnapshot, today } from './helpers';
@@ -52,6 +53,20 @@ export type RecordLessonInput = {
   /** `false`: a deep-lesson chapter that was not passed grades and earns XP but completes no step (ADR 0026 §4). */
   completes?: boolean;
   /** ADR 0029 §1: the lesson's active time in seconds, when the player measured it from the start. */
+  activeSeconds?: number;
+  /**
+   * ADR 0029 §2: the lesson is noted in the anonymous usage log (only when the build sends it and the learner's switch
+   * is on), with the speaking and listening exercises it left out (core `skippedKinds`). Absent: not noted (a deep
+   * chapter, the e2e harness).
+   */
+  usage?: { skipped: Record<string, number> };
+};
+
+export type RecordLessonLeftInput = {
+  lessonId: string;
+  now: Date;
+  /** The authored index of the exercise on screen; absent on a warm-up or a remedy card. */
+  leftAt?: number;
   activeSeconds?: number;
 };
 
@@ -122,6 +137,12 @@ export type ProgressSlice = {
    */
   recordLessonResult(input: RecordLessonInput): Promise<SessionOutcome>;
   /**
+   * The learner left a lesson through the exit dialog. Nothing of the lesson is saved (its answers are lost, as the
+   * dialog says); the only trace is one line in the anonymous usage log (ADR 0029 §2: which lesson, at which exercise),
+   * and only when the build sends it and the switch is on. Never rejects.
+   */
+  recordLessonLeft(input: RecordLessonLeftInput): Promise<void>;
+  /**
    * A finished unit checkpoint: FSRS grades + XP (15 for a pass, 5 for a try that failed, ADR 0008 §5) + streak day.
    * The path step is completed, and the path advances, ONLY when `result.checkpoint.passed` (>= 70%); a failed try
    * leaves the path where it was and can be repeated without limit. The outcome carries the `checkpoint` verdict, whose
@@ -184,7 +205,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     }
   },
 
-  async recordLessonResult({ lessonId, result, now, completes, activeSeconds }) {
+  async recordLessonResult({ lessonId, result, now, completes, activeSeconds, usage }) {
     const r = getRepo();
     const day = today(now);
     const streak = recordActivity(get().streak, day);
@@ -219,9 +240,26 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       set({ ...numbers, lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])) });
       if (get().steps !== steps) await settlePath();
     });
+    if (usage) {
+      await noteUsage(
+        r,
+        day,
+        { type: 'lesson', lessonId, firstTryShare: result.accuracy, ...(activeSeconds !== undefined ? { activeSeconds } : {}), ...(result.latencies ? { latencies: result.latencies } : {}), skipped: usage.skipped },
+        get().todayXp >= get().goalXp,
+      );
+    }
     get().scheduleContentRefresh(now); // the frontier moved: fetch what is now ahead
     get().scheduleSync();
     return outcome;
+  },
+
+  async recordLessonLeft({ lessonId, now, leftAt, activeSeconds }) {
+    await noteUsage(
+      getRepo(),
+      today(now),
+      { type: 'left', lessonId, ...(leftAt !== undefined ? { leftAt } : {}), ...(activeSeconds !== undefined ? { activeSeconds } : {}) },
+      get().todayXp >= get().goalXp,
+    );
   },
 
   async recordCheckpointResult({ unitId, result, now }) {
@@ -286,7 +324,8 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     const owner = syncingAs();
     if (owner !== null) await stopSyncing();
     try {
-      await r.resetAll();
+      // Everything goes, the usage log and its analytics id included; only the learner's "off" for usage data stays.
+      await resetKeepingUsageConsent(r);
       // The learner's own recordings go with the progress (ADR 0016 §4).
       await clearVoiceRecordings(activeStoreId());
       // `resetAll` also forgot who owns the store. A learner who is signed in stays the owner (the progress is in their
