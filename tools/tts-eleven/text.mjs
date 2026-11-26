@@ -84,8 +84,11 @@ export function vowelize(arWord, heWord) {
       // the article's ا, which the transliteration leaves out after a prefix (بالبيت בִּלְבֵּית)
       if (!pairs && ch === 'ا') { out += ch; continue; }
       if (!pairs) return arWord;
+      // ة is sent as the sound the heTranslit gives it: ه for a final -a (ה), ت for a construct -at (ת). Sent as ة,
+      // v4 read إدّكتورة and إسّاعة with -at (u37 v6, Ben 2026-11-26: "אִדִּכְּתוֹרַה נאמר אִדִּכְּתוֹרַת").
+      if (ch === 'ة') { out += t.letter === 'ת' ? 'ت' : 'ه'; j += 1; continue; }
       // a vowel letter carries nothing; ا as a consonant (אִ at the start) takes its vowel
-      out += ch + (t.mater || ch === 'ة' || ch === 'آ' ? '' : sh + t.vowel);
+      out += ch + (t.mater || ch === 'آ' ? '' : sh + t.vowel);
       j += 1;
       continue;
     }
@@ -160,8 +163,11 @@ export const makeTextOf = ({ field = 'ar', qaf = false, tha = false, imala = fal
       return out;
     })
     .join('');
+  // آه before a comma comes out a drawn-out sigh; a full stop after it worked (FIXES.md, u09 catch-up; the u37 v6 run sent
+  // آهْ، and Ben heard "אהההה" again, 2026-11-26).
+  const ah = rules || vowel ? text.replace(/(^|\s)[آأ][َ]?هْ?،/g, '$1أه.') : text;
   // An arrow in a comparison table is read as the word for arrow; a pause is meant.
-  return { text: text.replaceAll('←', '،'), unheard };
+  return { text: ah.replaceAll('←', '،'), unheard };
 };
 
 /**
