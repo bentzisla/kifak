@@ -7,6 +7,8 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } fr
 
 import { appVersion, defaultPrefs, useAppStore, type UserPrefs } from "@/data";
 import { AppText, Button, Icon, Screen, fonts, mk, mockBg2, useTheme } from "@/ui";
+import { usageCopy } from "@/features/usage/copy";
+import { usageSendingAvailable } from "@/features/usage/usage";
 import { accountAvailable, useAccountStore } from "@/features/account";
 import { copy as accountCopy } from "@/features/account/copy";
 import { characterImages } from "@/features/characters/art";
@@ -246,6 +248,12 @@ export default function OnboardingScreen() {
                 </>
               ) : null}
             </Group>
+            {usageSendingAvailable() ? (
+              // ADR 0029 §4: on by default, said in plain words before the first lesson; the switch is in Settings.
+              <AppText testID="onb-usage-note" variant="heSmall" color="textSecondary" style={{ textAlign: "center" }}>
+                {usageCopy.onboarding}
+              </AppText>
+            ) : null}
           </View>
         )}
       </ScrollView>

@@ -25,4 +25,5 @@ a change of substance, a What's new line (policy §8). The Play Data safety answ
 
 Sources of the facts: [the security review](plans/2026-10-security-review.md) ("Privacy facts for the policy"),
 [ADR 0007](adr/0007-accounts-backend-sync-friends.md) §7, [ADR 0010](adr/0010-friend-day-chart-and-nudges.md),
-[ADR 0011](adr/0011-problem-reports.md), [ADR 0016](adr/0016-teacher-not-game.md) §4.
+[ADR 0011](adr/0011-problem-reports.md), [ADR 0016](adr/0016-teacher-not-game.md) §4,
+[ADR 0029](adr/0029-first-party-usage-analytics.md) (the anonymous usage data: §1 of the policy, changed 2026-11-22).
