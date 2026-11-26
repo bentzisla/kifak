@@ -29,7 +29,7 @@ Words answered are not words said. From B1 on a level is proven only when all th
 
 The marker moves toward the level with the smaller of the two shares, and stops at 95% of the way while only the checkpoint is missing.
 
-A1 and A2 ask for neither (`PROVEN_SPEECH_FROM = 'B1'`): the app recorded nothing about what was said before this amendment, so asking there would take the marker from every learner without their having forgotten anything. The level map shows the count of words said aloud at every level (`level-spoken`), so the learner sees it grow before B1 asks for it. Which levels ask is Ben's choice (asked 2026-11-26; built on the recommended answer, B1 and up).
+A1 and A2 ask for neither (`PROVEN_SPEECH_FROM = 'B1'`): the app recorded nothing about what was said before this amendment, so asking there would take the marker from every learner without their having forgotten anything. The level map shows the count of words said aloud at every level (`level-spoken`), so the learner sees it grow before B1 asks for it. Which levels ask is Ben's choice (2026-11-26: B1 and up only).
 
 How it is recorded: the session's review entry of such an item carries `skill: 'speaking'`, a field the wire format already had and the app did not write. No schema change; an older app ignores it.
 
