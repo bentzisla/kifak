@@ -12,7 +12,7 @@ export type WhatsNewEntry = { version: string; date: string; items: string[] };
  */
 export const whatsNew: WhatsNewEntry[] = [
   {
-    version: '1.10.67',
+    version: '1.10.68',
     date: '2026-11-26',
     items: ['מפת הרמות: הסימון "שולט ב" יכול עכשיו להתקדם מעבר ל-A2, לפי המילים של B1 שכבר נלמדו'],
   },
