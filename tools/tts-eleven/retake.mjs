@@ -1,6 +1,6 @@
 // Generates extra takes of chosen lines, optionally with a different spelling, to <dir>/<key>.t<n>.mp3.
 // Usage: node tools/tts-eleven/retake.mjs <lines.json> <takes.json> <out dir> [--m <voice id>] [--f <voice id>] [--model eleven_v4]
-//   [--respell <file>] [--qaf] [--imala] [--text ar|ttsText] [--voices <voices.json>] [--allow-pending]
+//   [--respell <file>] [--qaf] [--imala] [--rules] [--vowel] [--text ar|ttsText] [--voices <voices.json>] [--allow-pending]
 // takes.json: [{ "key": "...", "text": "optional spelling to send instead of the line's ar", "takes": 2 }, ...]
 // Without a take's `text`, the line's text is made as pilot.mjs makes it, with the same options.
 // The voice per line is pilot.mjs's (voices.json via voice-map.mjs: a character's own voice, else --m / --f or the

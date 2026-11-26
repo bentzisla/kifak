@@ -35,9 +35,74 @@ const sunLetters = 'تثدذرزسشصضطظن';
 // אִ, a letter, its points, and a dagesh among them: the article assimilated (אִטַּ, אִתַּ).
 const startsAssimilated = /^אִ([א-ת])[ְ-ׇֻׁׂ]*ּ/;
 
+// --vowel: full vowelling read off the heTranslit (u36 round 1, Ben 2026-11-26: it won 29 of 32 picks; FIXES.md). Each
+// Arabic letter is paired with the Hebrew letter it transliterates and gets that letter's vowel: patah/qamats a (fatha),
+// hiriq/tsere/segol i or e (kasra), qubuts/holam u or o (damma), shva or no point a sukun (also on the last letter).
+// א/ו/י/ה with no point of their own are vowel letters (matres): they pair with ا/و/ي/ى/ة and carry nothing; a pointless
+// consonant before וּ / וֹ gets a damma. A shadda already in the Arabic word stays. When the letters do not pair up one
+// for one (a word the transliteration writes differently), the word is left as it was.
+const heVowel = { 'ַ': 'َ', 'ָ': 'َ', 'ֲ': 'َ', 'ִ': 'ِ', 'ֵ': 'ِ', 'ֶ': 'ِ', 'ֱ': 'ِ', 'ֻ': 'ُ', 'ֹ': 'ُ', 'ֳ': 'ُ', 'ְ': 'ْ' };
+const heTokens = (heWord) => {
+  const out = [];
+  for (const ch of heWord.normalize('NFC')) {
+    if (/[א-ת]/.test(ch)) out.push({ letter: ch, marks: '' });
+    else if (out.length) out.at(-1).marks += ch;
+  }
+  for (const [i, t] of out.entries()) {
+    const vowel = [...t.marks].find((m) => heVowel[m]);
+    t.vowel = vowel ? heVowel[vowel] : '';
+    const dot = t.marks.includes('ּ');
+    const prev = out[i - 1];
+    // ו with a dot (shuruk) or holam after a letter with no vowel, or at the start: the vowel u/o, not a consonant
+    if (t.letter === 'ו' && (dot || t.marks.includes('ֹ')) && (!prev || !prev.vowel)) t.mater = 'u';
+    // א/י/ה (and a bare ו) with no point of their own after a vowel: a vowel letter
+    else if (/[אוי]/.test(t.letter) && !t.vowel && !dot && prev) t.mater = 'long';
+    else if (t.letter === 'ה' && !t.vowel && !dot && i === out.length - 1) t.mater = 'end';
+  }
+  return out;
+};
+const arLong = 'اآىة';
+export function vowelize(arWord, heWord) {
+  const letters = [...arWord.replace(/[ًٌٍَُِْ]/g, '')].reduce((acc, ch) => {
+    if (ch === 'ّ' && acc.length) acc.at(-1).shadda = true;
+    else acc.push({ ch, shadda: false });
+    return acc;
+  }, []);
+  if (!letters.length || letters.some((l) => !/[ء-ي]/.test(l.ch))) return arWord;
+  const he = heTokens(heWord);
+  let out = '';
+  let j = 0;
+  for (const { ch, shadda } of letters) {
+    // a Hebrew vowel letter the Arabic does not write (الشغل אִשֻּׁע'וֹל): its vowel is already on the letter before
+    while (he[j]?.mater && !arLong.includes(ch) && !/[وي]/.test(ch) && !(ch === 'ه' && he[j].mater === 'end') &&
+      !(/[ءأؤئ]/.test(ch) && he[j].letter === 'א')) j += 1;
+    const t = he[j];
+    if (!t) return arWord;
+    const sh = shadda ? 'ّ' : '';
+    if (arLong.includes(ch) || (/[وي]/.test(ch) && t.mater)) {
+      const pairs = /[אוי]/.test(t.letter) || (ch === 'ة' && /[הת]/.test(t.letter));
+      // the article's ا, which the transliteration leaves out after a prefix (بالبيت בִּלְבֵּית)
+      if (!pairs && ch === 'ا') { out += ch; continue; }
+      if (!pairs) return arWord;
+      // a vowel letter carries nothing; ا as a consonant (אִ at the start) takes its vowel
+      out += ch + (t.mater || ch === 'ة' || ch === 'آ' ? '' : sh + t.vowel);
+      j += 1;
+      continue;
+    }
+    j += 1;
+    // a final ه after imala, and a hamza written for a final א (حق חַא → حأ): a sukun
+    if (t.mater) { out += ch + sh + 'ْ'; continue; }
+    const vowel = t.vowel || (he[j]?.mater === 'u' ? 'ُ' : 'ْ');
+    out += ch + sh + vowel;
+  }
+  // a final ה the Arabic does not write (إنتَ אִנְתֶה): its -e cannot be shown, so the word stays as it was
+  while (he[j]?.mater && he[j].mater !== 'end') j += 1;
+  return j === he.length ? out.normalize('NFC') : arWord;
+}
+
 // Returns { text, unheard }: unheard lists the respell rows marked "heard": false that the text used, so their clips
 // get a listen first.
-export const makeTextOf = ({ field = 'ar', qaf = false, tha = false, imala = false, rules = false, respell = [] }) => (line) => {
+export const makeTextOf = ({ field = 'ar', qaf = false, tha = false, imala = false, rules = false, vowel = false, respell = [] }) => (line) => {
   if (field !== 'ar') return { text: line[field], unheard: [] };
   const heBare = line.heTranslit.split(/\s+/).map((w) => w.replace(hePunct, ''));
   // A word may carry the conjunction و (Hebrew ו with its vowel), which the table entries leave out.
@@ -88,6 +153,10 @@ export const makeTextOf = ({ field = 'ar', qaf = false, tha = false, imala = fal
           out = out.replace(/ت(?=[.,!?:؟،·]*$)/, 'تْ');
         }
       }
+      if (vowel) {
+        const m = out.match(/^([.,!?:؟،·]*)(.*?)([.,!?:؟،·]*)$/);
+        out = m[1] + vowelize(m[2], heWord) + m[3];
+      }
       return out;
     })
     .join('');
@@ -118,5 +187,6 @@ export const textOptions = (args, opt) => ({
   tha: args.includes('--tha'),
   imala: args.includes('--imala'),
   rules: args.includes('--rules'),
+  vowel: args.includes('--vowel'),
   respell: opt('respell') ? JSON.parse(readFileSync(opt('respell'), 'utf8')) : [],
 });

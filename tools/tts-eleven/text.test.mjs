@@ -103,3 +103,30 @@ test('--rules: a table row still wins, and without --rules nothing changes', () 
 test("imala sees the geresh of ג' / צ' / ח' before the final ה", () => {
   assert.equal(text('ثلّاجة', "תַלַּאגֶ'ה"), 'ثلّاجِهْ');
 });
+
+const vowelled = makeTextOf({ qaf: true, imala: true, tha: true, rules: true, vowel: true, respell });
+const vt = (ar, heTranslit) => vowelled({ ar, heTranslit }).text;
+
+test('--vowel: the full vowelling of the heTranslit, as in the u36 round-1 winners (Ben 2026-11-26)', () => {
+  assert.equal(vt('كنت', 'כֻּנְת'), 'كُنْتْ');
+  assert.equal(vt('كان قلتلّك', 'כַּאן אֻלְתִלַּכּ'), 'كَانْ أُلْتِلَّكْ');
+  assert.equal(vt('ربحت', 'רְבִּחְת'), 'رْبِحْتْ');
+  assert.equal(vt('شو منعمل؟', 'שוּ מְנִעְמַל?'), 'شُو مْنِعْمَلْ؟');
+  // The winner was إِزَا في وَءْتْ; وَءْتْ is the وقت table row, the rule alone gives the --qaf أ.
+  assert.equal(vt('إذا في وقت', 'אִזַא פִי וַאְת'), 'إِزَا فِي وَأْتْ');
+});
+
+test('--vowel: the article ا the heTranslit leaves out, a long vowel the Arabic leaves out, imala and the rules', () => {
+  assert.equal(vt('عملنا كعكة بالبيت.', 'עְמִלְנַא כַּעְכֶּה בִּלְבֵּית.'), 'عْمِلْنَا كَعْكِهْ بِالْبِيتْ.');
+  assert.equal(vt('بترك الشغل', "בַּתְרֻכּ אִשֻּׁע'וֹל"), 'بَتْرُكْ إِشُّغُلْ');
+  assert.equal(vt('مش مشكلة', 'מִש מֻשְכְּלֶה'), 'مِشْ مُشْكْلِهْ');
+});
+
+test('--vowel: a word whose letters do not pair up stays as it was, and a table row still wins', () => {
+  assert.equal(vt('أهلا وسهلا', 'אַהְלַן וּסַהְלַן'), 'أهلا وسهلا');
+  // إنتَ אִנְתֶה: the final -e has no Arabic letter, so the rule would read inti
+  assert.equal(vt('إنتَ', 'אִנְתֶה'), 'إنتَ');
+  assert.equal(vt('هو', 'הֻוֶּה'), 'هُوِّهْ');
+  // without --vowel nothing changes
+  assert.equal(rt('ربحت', 'רְבִּחְת'), 'ربحتْ');
+});
