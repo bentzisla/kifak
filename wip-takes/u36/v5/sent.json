@@ -25,7 +25,7 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "7f026c24f9a0db61": {
-  "text": "إِزا في وَءْت، منروح على البحر.",
+  "text": "إِزَا في وَءْتْ، منروح على البحر.",
   "model": "eleven_v4",
   "voice": "a1KZUXKFVFDOb33I1uqr"
  },
@@ -50,7 +50,7 @@
   "voice": "a1KZUXKFVFDOb33I1uqr"
  },
  "241895b50f32467d": {
-  "text": "إِزا في وَءْت، منروح.",
+  "text": "إِزَا في وَءْتْ، منروح.",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
@@ -65,7 +65,7 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "eb70e9180e9e3806": {
-  "text": "لو بعرف · لو عندي · لو كنتْ · كانْ ألتلّك · كانْ رُحْت",
+  "text": "لو بعرف · لو عِنْدِي · لو كُنْتْ · كانْ أُلْتِلَّكْ · كانْ رُحْت",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
@@ -75,17 +75,17 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "035de7e008aded1c": {
-  "text": "كانْ ألتلّك",
+  "text": "كانْ أُلْتِلَّكْ",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "6224800c50fe9749": {
-  "text": "كانْ ألتلِّك",
+  "text": "كانْ أُلْتِلِّكْ",
   "model": "eleven_v4",
   "voice": "a1KZUXKFVFDOb33I1uqr"
  },
  "0231d434ff34b53c": {
-  "text": "لو عندي وَءْت",
+  "text": "لو عِنْدِي وَءْتْ",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
@@ -105,7 +105,7 @@
   "voice": "a1KZUXKFVFDOb33I1uqr"
  },
  "f48e2c9bca606a73": {
-  "text": "لو بعرف، كانْ ألتلّك.",
+  "text": "لو بعرف، كانْ أُلْتِلَّكْ.",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
@@ -125,7 +125,7 @@
   "voice": "a1KZUXKFVFDOb33I1uqr"
  },
  "694953dd4707a42b": {
-  "text": "لو بعرف، كانْ ألتلّك.",
+  "text": "لو بعرف، كانْ أُلْتِلَّكْ.",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
@@ -145,7 +145,7 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "aac749f41ed68ed7": {
-  "text": "منتأخّر",
+  "text": "مْنِتْأَخَّرْ",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
@@ -180,7 +180,7 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "4fde0aa005a05b30": {
-  "text": "آه، يلّا، وإلّا منتأخّر!",
+  "text": "آه، يلّا، وإلّا مْنِتْأَخَّرْ!",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
@@ -315,7 +315,7 @@
   "voice": "jAAHNNqlbAX9iWjJPEtE"
  },
  "8d4d9ece02f9f2cb": {
-  "text": "طيّب. بس تعالي بكّير، وإلّا منتأخّر.",
+  "text": "طيّب. بس تَعَالِي بكّير، وإلّا مْنِتْأَخَّرْ.",
   "model": "eleven_v4",
   "voice": "jAAHNNqlbAX9iWjJPEtE"
  },
@@ -370,7 +370,7 @@
   "voice": "a1KZUXKFVFDOb33I1uqr"
  },
  "a77cf8110bc18204": {
-  "text": "لو بعرف، كانْ ألتلّك.",
+  "text": "لو بعرف، كانْ أُلْتِلَّكْ.",
   "model": "eleven_v4",
   "voice": "a1KZUXKFVFDOb33I1uqr"
  },
@@ -400,7 +400,7 @@
   "voice": "a1KZUXKFVFDOb33I1uqr"
  },
  "f388b7d4d67b3443": {
-  "text": "عملنا كعكِهْ.",
+  "text": "عملنا كَعْكِهْ.",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
@@ -520,7 +520,7 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "8d01aa4e83d6815b": {
-  "text": "إِزا شتّتْ",
+  "text": "إِزَا شتّتْ",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
@@ -610,7 +610,7 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "3dcc3199f91291bc": {
-  "text": "ربحتْ",
+  "text": "رْبِحْتْ",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
@@ -620,7 +620,7 @@
   "voice": "RL04FaPrUG6vS8aWd9NZ"
  },
  "14e84c079fe76aa7": {
-  "text": "لو ربحتْ، بسافر برّا البلاد.",
+  "text": "لو ربِحْتْ، بسافر برّا البلاد.",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
@@ -630,7 +630,7 @@
   "voice": "RL04FaPrUG6vS8aWd9NZ"
  },
  "6c81142cbb4d4863": {
-  "text": "لو ربحتْ مليون شيكل، بترك إشّغل.",
+  "text": "لو رْبِحْتْ مليون شيكل، بَتْرُكْ إشُّغُلْ.",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
@@ -645,12 +645,12 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "32696af3046a97b2": {
-  "text": "لو ربحتْ باللوتو، بشتري بيتْ كبير.",
+  "text": "لو رْبِحْتْ باللوتو، بشتري بِيتْ كبير.",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "b8d9195b646bd037": {
-  "text": "لو ربحتْ، بترك إشّغل.",
+  "text": "لو رْبِحْتْ، بَتْرُكْ إشُّغُلْ.",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
@@ -660,13 +660,13 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "20aea74bb37032c8": {
-  "text": "شو منعمل؟",
-  "model": "eleven_v3",
+  "text": "شو مْنِعْمَلْ؟",
+  "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "94b5eaf94fb61e7d": {
-  "text": "مرحبى! شو منعمل بكرا؟",
-  "model": "eleven_v3",
+  "text": "مرحبى! شو مْنِعْمَلْ بكرا؟",
+  "model": "eleven_v4",
   "voice": "a1KZUXKFVFDOb33I1uqr"
  },
  "b883c36823ef6346": {
@@ -775,12 +775,12 @@
   "voice": "RL04FaPrUG6vS8aWd9NZ"
  },
  "c5e4f45904ea63de": {
-  "text": "لو ربحتْ، بشتري بيتْ كبير.",
+  "text": "لو ربِحْتْ، بشتري بيت كبير.",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "3def3b197f04cd48": {
-  "text": "إِزا في شمس بكرا، منروح على البحر إصّبح.",
+  "text": "إزا في شمس بكرا، منروح على البحر إصُّبُح.",
   "model": "eleven_v4",
   "voice": "jAAHNNqlbAX9iWjJPEtE"
  },
@@ -860,7 +860,7 @@
   "voice": "jN2L0WufWIAXnexEWTfh"
  },
  "36882a26ef26178e": {
-  "text": "إِزا شتّتْ، منضلّ بالبيتْ.",
+  "text": "إِزَا شتّتْ، مِنْضَلّْ بالبيتْ.",
   "model": "eleven_v4",
   "voice": "a1KZUXKFVFDOb33I1uqr"
  },
@@ -870,12 +870,12 @@
   "voice": "jN2L0WufWIAXnexEWTfh"
  },
  "5f1a45bfcfc87aa3": {
-  "text": "ثاني يوم إصّبح، في شتا كتير.",
+  "text": "ثاني يوم إصُّبْحْ، في شتا كتير.",
   "model": "eleven_v4",
   "voice": "rFDdsCQRZCUL8cPOWtnP"
  },
  "5c003b0a1b34d52c": {
-  "text": "مش مشكلِهْ. منضلّ بالبيتْ، ومنعمل كعكِهْ.",
+  "text": "مِشْ مشكلِهْ. مِنْضَلّْ بالبيتْ، وْمْنِعْمَلْ كَعْكِهْ.",
   "model": "eleven_v4",
   "voice": "a1KZUXKFVFDOb33I1uqr"
  },
@@ -945,7 +945,7 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "f44102bb57decc49": {
-  "text": "وإنْتِهْ؟ لو ربحتْ، شو بْتِعْمَل؟",
+  "text": "وْإِنْتِهْ؟ لو رْبِحْتْ، شو بْتِعْمَلْ؟",
   "model": "eleven_v3",
   "voice": "ImbiOuCPuOOSk0iSh31F"
  },
@@ -975,7 +975,7 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "f5fc6b0504c4754c": {
-  "text": "لو كنتْ محلّك، كانْ رُحْت على إدّكتور.",
+  "text": "لو كُنْتْ محلّك، كانْ رُحْت على إدِّكْتُورْ.",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
@@ -995,12 +995,12 @@
   "voice": "a1KZUXKFVFDOb33I1uqr"
  },
  "3c7ef42f260b0e0b": {
-  "text": "بكرا عِنْدَكْ وَءْت؟ منروح على البحر؟",
-  "model": "eleven_v3",
+  "text": "بكرا عِنْدَكْ وَءْتْ؟ منروح على البحر؟",
+  "model": "eleven_v4",
   "voice": "a1KZUXKFVFDOb33I1uqr"
  },
  "d176a67a68880695": {
-  "text": "بكرا عندِكْ وَءْت؟ منروح على البحر؟",
+  "text": "بكرا عِنْدِكْ وَءْتْ؟ منروح على البحر؟",
   "model": "eleven_v3",
   "voice": "a1KZUXKFVFDOb33I1uqr"
  },
@@ -1020,8 +1020,8 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "41271c7eae7e3cf3": {
-  "text": "مش مشكلِهْ. بس إتّأْرير جاهز؟",
-  "model": "eleven_v3",
+  "text": "مِشْ مشكلِهْ. بس إتّأْرير جاهز؟",
+  "model": "eleven_v4",
   "voice": "g3YpdjT1OTh9cunaumJs"
  },
  "f930b7537810831c": {
@@ -1045,7 +1045,7 @@
   "voice": "g3YpdjT1OTh9cunaumJs"
  },
  "ba486708b9af0d2c": {
-  "text": "ما كنتْ بعرف. لو بعرف، كانْ إجيتْ بكّير.",
+  "text": "ما كُنْتْ بعرف. لو بعرف، كانْ إجيتْ بكّير.",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
