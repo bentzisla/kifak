@@ -47,7 +47,7 @@ Every unit, in every section, asks the learner for sentences the course never sh
 
 ### 5. The proven marker goes on
 
-The proven marker (ADR 0027 §2) is the course's answer to a score that only counts finished lessons. It is extended, in this order: the B1 list (§1); a speaking part, so that a level is proven by words said aloud from memory and by its section checkpoint, not only by words answered (its design is an amendment to ADR 0027 when built).
+The proven marker (ADR 0027 §2) is the course's answer to a score that only counts finished lessons. It is extended, in this order: the B1 list (§1); a speaking part, so that a level is proven by words said aloud from memory and by its section checkpoint, not only by words answered (built: ADR 0027 §2a).
 
 ### 6. Phrases for talking to Arabic speakers, in the first lessons
 

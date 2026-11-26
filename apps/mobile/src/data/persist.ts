@@ -107,12 +107,13 @@ export async function gradeItemsDetailed(
   });
   if (updates.length > 0) await r.upsertCards(updates);
   return {
-    applied: grades.map(({ itemId, grade, mistake, contrast, recognitionOnly }) => ({
+    applied: grades.map(({ itemId, grade, mistake, contrast, recognitionOnly, spoken }) => ({
       itemId,
       grade,
       ...(mistake ? { mistake } : {}),
       ...(contrast !== undefined ? { contrast } : {}),
       ...(recognitionOnly ? { recognitionOnly: true as const } : {}),
+      ...(spoken && (grade === 'good' || grade === 'easy') ? { spoken: true as const } : {}),
     })),
     created: [...new Set(grades.filter(({ itemId }) => !cards[itemId]).map(({ itemId }) => itemId))],
   };

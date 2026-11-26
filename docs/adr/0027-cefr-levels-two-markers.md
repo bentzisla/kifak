@@ -19,6 +19,22 @@ The level map (`/level`, `LevelCard`) draws one Pre-A1 → B2 scale with two mar
 
 The level label at the top is the material's level; the proven level is shown beside it with its own words ("מוכח"). Friends keep seeing the material's level (the server has no grades).
 
+### 2a. The speaking part of the proven marker (amendment, 2026-11-26; [ADR 0028](0028-volume-input-and-pace-to-b2.md) §5)
+
+Words answered are not words said. From B1 on a level is proven only when all three hold:
+
+- 90% of its words are proven as in §2;
+- half of its words (`PROVEN_SPOKEN_SHARE`) were **said aloud from memory**: a `say_he_to_ar` exercise or a dialogue `say` line, heard by the device recognizer and passed on a first try with no hint, in a session after the one that introduced the item, on a card that is not fading (`spokenItems`). "I said it right" does not count (it already grades `hard`, ADR 0017 decision 1), and neither does the typed answer that replaces the exercise when speaking is off;
+- the checkpoint of the section that completes the level (U42 for B1, U62 for B2) is behind the learner on the path.
+
+The marker moves toward the level with the smaller of the two shares, and stops at 95% of the way while only the checkpoint is missing.
+
+A1 and A2 ask for neither (`PROVEN_SPEECH_FROM = 'B1'`): the app recorded nothing about what was said before this amendment, so asking there would take the marker from every learner without their having forgotten anything. The level map shows the count of words said aloud at every level (`level-spoken`), so the learner sees it grow before B1 asks for it. Which levels ask is Ben's choice (asked 2026-11-26; built on the recommended answer, B1 and up).
+
+How it is recorded: the session's review entry of such an item carries `skill: 'speaking'`, a field the wire format already had and the app did not write. No schema change; an older app ignores it.
+
+Known limit: a learner whose device has no recognizer (the web app, a denied microphone) cannot be proven at B1. That is what "the app can vouch for" means; the map says what is missing.
+
 ### 3. What a level means
 
 For the level the learner is in (and any level tapped on the map), the map shows what a speaker at that level can do, from the CEFR self-assessment grid for listening, spoken interaction and spoken production, written for spoken Palestinian Arabic, and one paragraph on what it means for a Hebrew speaker who learned it in Israel. The texts are in `apps/mobile/src/features/learn/levelFormat.ts` (`CAN_DO`, `IN_ISRAEL`). They are descriptions, not promises: the proven marker is the only claim the app makes about the learner.

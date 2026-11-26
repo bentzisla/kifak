@@ -57,7 +57,7 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
       </Card>
       <AppText variant="heCaption" color="textTertiary" testID="level-note">
         {
-          heG('הסולם הוא CEFR (מועצת אירופה) לערבית מדוברת, לא לקריאה ולכתיבה. "למדת עד" הוא החומר שהקורס כבר לימד. "{שולט|שולטת}" נקבע לפי מילות הרמה שענית עליהן נכון בניסיון הראשון, בלי רמז, אחרי השיעור שבו למדת אותן, ושעוד לא נשכחו; גם מבחן יחידה נחשב. רמה נחשבת בשליטה כש-90% מהמילים שלה כאלה.', gender)
+          heG('הסולם הוא CEFR (מועצת אירופה) לערבית מדוברת, לא לקריאה ולכתיבה. "למדת עד" הוא החומר שהקורס כבר לימד. "{שולט|שולטת}" נקבע לפי מילות הרמה שענית עליהן נכון בניסיון הראשון, בלי רמז, אחרי השיעור שבו למדת אותן, ושעוד לא נשכחו; גם מבחן יחידה נחשב. רמה נחשבת בשליטה כש-90% מהמילים שלה כאלה. מ-B1 צריך גם שחצי ממילות הרמה נאמרו בקול מהזיכרון והאפליקציה שמעה אותן, ושנקודת הביקורת של סוף החלק עברה.', gender)
         }
       </AppText>
     </View>
@@ -93,6 +93,11 @@ function Summary({ est, learned, provenLevel }: { est: LearnerLevel; learned: nu
           <AppText variant="heCaption" color="onSuccessSoft">
             {provenRow && provenRow.verifiable ? `${provenRow.proven} מתוך ${provenRow.words} מילות ${iso(provenRow.level)}` : 'אין עוד רשימה לרמה הבאה'}
           </AppText>
+          {provenRow && provenRow.verifiable ? (
+            <AppText variant="heCaption" color="onSuccessSoft" testID="level-spoken">
+              {`מהן ${provenRow.spoken} נאמרו בקול מהזיכרון`}
+            </AppText>
+          ) : null}
         </View>
       </View>
       <AppText variant="heBody">{MEANING[est.level]}</AppText>
