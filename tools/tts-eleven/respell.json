@@ -26,8 +26,8 @@
  {
   "ar": "عملت",
   "heTranslit": "עְמִלְת",
-  "send": "عْمِلْت",
-  "note": "you (m) did, in a female voice; read as imilti (u17.l5)"
+  "send": "عْمِلْتْ",
+  "note": "you (m) did, in a female voice; read as imilti (u17.l5) You (m) did / I did. The earlier send عْمِلْت was still marked (said -tu); Ben, u17 catch-up, 2026-11-26: he picked v4 عْمِلْتْ (9a79e81094bf9241 t1) and v4 عِمِلْتْ (5c381bd566dc39bf t2)."
  },
  {
   "ar": "غدا",
@@ -80,8 +80,8 @@
  {
   "ar": "رحت",
   "heTranslit": "רֻחְת",
-  "send": "رُحْت",
-  "note": "I went; read as rahat or rehet (u19)"
+  "send": "رُوحْتْ",
+  "note": "I went; read as rahat or rehet (u19) I went. The earlier send رُحْت was marked (said -tu); Ben, u17 catch-up, 2026-11-26: he picked v3 رُوحْتْ (2bab17f829873cee t5); رُحْتْ and رُحتْ lost."
  },
  {
   "ar": "هو",
@@ -822,8 +822,8 @@
  {
   "ar": "المسا",
   "heTranslit": "אִלְמַסַא",
-  "send": "المَسَاءْ",
-  "note": "the evening; same as مسا: evening; plain مسا and the vowelled مَسَا, مْسَا, مَسَاا were stressed MA-sa; مَسَاءْ gave ma-SĀ in 2 of 2 lines (Ben, 2026-11-04, PR 236)"
+  "send": "إلْمَسَاءْ",
+  "note": "the evening; same as مسا: evening; plain مسا and the vowelled مَسَا, مْسَا, مَسَاا were stressed MA-sa; مَسَاءْ gave ma-SĀ in 2 of 2 lines (Ben, 2026-11-04, PR 236) the evening. The earlier send المَسَاءْ was marked inside a line; Ben, u17 catch-up, 2026-11-26: he picked v4 إلْمَسَاءْ with a comma after it (مبارح إلْمَسَاءْ، تْمشّيتْ, fb86cb6d396d254b t3); إلْمَسا and المَسَا lost. Keep a comma or ! after it (FIXES.md)."
  },
  {
   "ar": "العفو",
@@ -1572,5 +1572,29 @@
   "heTranslit": "בְּתוּגַ'עְנִי",
   "send": "بْتوجَعْني",
   "note": "hurts me (f subject). Ben, u16 catch-up, 2026-11-23: he picked v4 بْتوجَعْني (c90c5ef49286b7e1 t1)."
+ },
+ {
+  "ar": "قعدت",
+  "heTranslit": "אַעַדְת",
+  "send": "أَعَدْتْ",
+  "note": "I sat/stayed. The --qaf form أعدت was said a'adtu (Ben and Gemini); Ben, u17 catch-up, 2026-11-26: he picked v4 أَعَدْتْ (ad4a72af45c78fa4 t1, 78e8ac3a454c96b4 t1) and v3 (5f15b1c0f6740058 t4)."
+ },
+ {
+  "ar": "اتّصلت",
+  "heTranslit": "אִתַּצַלְת",
+  "send": "إتّصَلْتْ",
+  "note": "I called. Said ittaṣaltu (Ben and Gemini); Ben, u17 catch-up, 2026-11-26: he picked v3 إتّصَلْتْ (9b3648976068e279 t4, and وإتّصَلْتْ in 5f15b1c0f6740058 t4) and v3 اِتَّصَلْتْ (03041a91b57b3d0d t5). The v4 takes lost."
+ },
+ {
+  "ar": "وصلت",
+  "heTranslit": "וְצִלְת",
+  "send": "وْصِلْتْ",
+  "note": "I arrived (wṣilt). Said waṣaltu (Gemini); Ben, u17 catch-up, 2026-11-26: he picked v4 وْصِلْتْ (65014ae7e7c578b4 t1)."
+ },
+ {
+  "ar": "تمشّيت",
+  "heTranslit": "תְמַשֵּׁית",
+  "send": "تْمشّيتْ",
+  "note": "I walked. Said tamashaytu (Ben and Gemini); Ben, u17 catch-up, 2026-11-26: he picked v4 تْمشّيتْ (fb86cb6d396d254b t3) and v3 وتمَشّيْتْ (2bab17f829873cee t5)."
  }
 ]
