@@ -20,7 +20,6 @@ Deferred (Ben, 2026-10-28, [ADR 0024](adr/0024-work-without-a-native-reviewer.md
 
 | ID | What | Where / how to close |
 |---|---|---|
-| A2 | u21.l4 `أروح` (in رح أروح) is read as "arwaah". | ElevenLabs retake with a respelling row. |
 | A3 | Lines deliberately left on Azure in the ElevenLabs units (u17 3, u18 1, u21 1, u22 2, u23 8 (`شو بدّك` m is a doubt, plan §14), plus `طبخت غدا وأكلت.` from the Karim batch) and units not started (u20, u24 and Sections 1–2). | [ElevenLabs plan](plans/2026-10-elevenlabs-tts.md) §12, ADR 0015 |
 | A5 | New story-answer lines (1.9.44, u09–u24 `l6` `speak_respond`, played by "הצגת תשובה") have Azure clips only; u20 and u24 lines join A3, u17–u19 and u21–u23 need ElevenLabs takes. | `tools/tts-eleven/lines.mjs` for those units |
 | A4 | Section 4 (ADR 0015 §5a, ElevenLabs only): u25-u29 are released (1.9.40, 1.9.61-1.9.64); u30 and u31 are released (1.10.15), u32 with u33 in 1.10.24; every line an ElevenLabs take Ben picked. u30's والله لازم تيجي! still pauses after والله, to retake. | [ElevenLabs plan](plans/2026-10-elevenlabs-tts.md) §15 |
@@ -36,15 +35,9 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 
 | Report | Problem | Status |
 |---|---|---|
-| u21.l4 match_pairs (×2) | أروح read as "arwaah". | A2. |
 | u17.l5 dialogue | "More than two speakers in the story." | Not reproduced in current content; watch. |
-| u02.l2 speak (web) | Note about the dagesh in الناصرة (אִנַּאצְרַה). | The transliteration is right; unclear what was wrong; watch. |
-| u23.l1 warm-up listen_select (1.9.18, audio) | ناوي أروح sounds MSA. | Not triaged yet; with A2 (أروح). |
 | u22.l5 type_ar #11 (1.9.16, marked_wrong) | The learner's word order for "פעם היו כאן הרבה אנשים" (also typed نس for ناس). | Native check N4. |
 | u32.l4 type_ar #15 (1.10.48, marked_wrong) | لازم تجي نص الساعة قبل الموعد for "צריך לבוא חצי שעה לפני התור". | Native check N10. |
-| u30.l6 story (1.10.25, other) | ماشي in the story's clip sounds like a question. | Needs an ElevenLabs retake Ben picks (`tools/tts-eleven/README.md`). |
-| u13.l6 story and its questions (1.10.44, ×2), a review match_pairs (1.10.40) | Robotic, MSA-sounding clips: the story's last line (استنّى، في إشارة قدّام الدوّار) and other lines, and إنجليزيّ. They are Azure clips. | ElevenLabs takes Ben picks (`tools/tts-eleven/README.md`); A3. |
-| u12.l12 intro_card (1.10.27, display) | مسلسل sounds like "baul". | ElevenLabs retake Ben picks. |
 | u09.l9 listen_type #1 (1.10.44, other) | "The explanation could be better." The card has a link to the previous explanation; unclear which text is meant. | Ask Ben which explanation. |
 | u29.l3 dialogue #12 (1.10.7, display, ×2) | "The window does not fit" and "why is there an ✕ on the right answer?" (no screenshot). | Not reproduced on 1.10.51 (the choice marks moved off the text then); watch. |
 
