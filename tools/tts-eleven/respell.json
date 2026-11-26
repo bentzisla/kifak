@@ -122,8 +122,9 @@
  {
   "ar": "كنت",
   "heTranslit": "כֻּנְת",
-  "send": "كنتْ",
-  "note": "I was; the row's كُنتْ was heard kuntu in two lines; كنتْ picked in both over كُنْتْ (CX-03e 703f4cbb45033815, Ben 2026-11-21, PR 282); was كُنتْ: I was; a vowel was added on the t (u22) كُنْت still gave kuntu; كُنتْ (sukun on t) worked (u22)."
+  "send": "كُنْتْ",
+  "note": "I was; the row's كُنتْ was heard kuntu in two lines; كنتْ picked in both over كُنْتْ (CX-03e 703f4cbb45033815, Ben 2026-11-21, PR 282); was كُنتْ: I was; a vowel was added on the t (u22) كُنْت still gave kuntu; كُنتْ (sukun on t) worked (u22). Then كنتْ was marked in 8 u36 lines; the full vowelling كُنْتْ won in the longer lines (eb70e9180e9e3806.t1, f5fc6b0504c4754c.t1, ba486708b9af0d2c.t1, Hadi N, u36 r1, Ben 2026-11-26) but was rejected in every short one (لو كنت محلّك, ما كنت عرفت, in Hadi N, Salma and Karim); كونتْ heard kawwant in all 9 lines (Gemini). Short lines: see FIXES.md.",
+  "heard": true
  },
  {
   "ar": "كل",
@@ -158,8 +159,9 @@
  {
   "ar": "وقت",
   "heTranslit": "וַאְת",
-  "send": "وَءْت",
-  "note": "time; with --qaf (وأت) read like English what (u22) وَأْت still sounded like what; وَءْت worked (u22)."
+  "send": "وَءْتْ",
+  "note": "time; with --qaf (وأت) read like English what (u22) وَأْت still sounded like what; وَءْت worked (u22). A sukun on the final ت too: وَءْتْ won in 0231d434ff34b53c.t1, 241895b50f32467d.t1, 7f026c24f9a0db61.t1 (u36 r1, Ben 2026-11-26); وَئْت lost.",
+  "heard": true
  },
  {
   "ar": "قرية",
@@ -418,8 +420,9 @@
  {
   "ar": "إذا",
   "heTranslit": "אִזַא",
-  "send": "إِزا",
-  "note": "if; ذ was said th, the course says z (u29, 2026-10-23)."
+  "send": "إِزَا",
+  "note": "if; ذ was said th, the course says z (u29, 2026-10-23). The full vowelling إِزَا won in 8d01aa4e83d6815b.t1, 241895b50f32467d.t1, 7f026c24f9a0db61.t1, 36882a26ef26178e.t1 (Hadi N, Samira; u36 r1, Ben 2026-11-26); plain إزا lost.",
+  "heard": true
  },
  {
   "ar": "صحّتين",
@@ -799,19 +802,22 @@
   "ar": "عندك",
   "heTranslit": "עִנְדַכּ",
   "send": "عِنْدَكْ",
-  "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
+  "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake. Ben marked it on v3 in a question (3c7ef42f260b0e0b); the same spelling won on v4 (t1, Samira; u36 r1, Ben 2026-11-26). عِنِدْكْ heard 3indik (Gemini).",
+  "heard": true
  },
  {
   "ar": "عندِك",
   "heTranslit": "עִנְדִכּ",
-  "send": "عندِكْ",
-  "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
+  "send": "عِنْدِكْ",
+  "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake. The full vowelling عِنْدِكْ won on v3 in d176a67a68880695.t2 (Samira, a question; u36 r1, Ben 2026-11-26).",
+  "heard": true
  },
  {
   "ar": "عندك",
   "heTranslit": "עִנְדַכּ",
   "send": "عِنْدَكْ",
-  "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
+  "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake. Ben marked it on v3 in a question (3c7ef42f260b0e0b); the same spelling won on v4 (t1, Samira; u36 r1, Ben 2026-11-26). عِنِدْكْ heard 3indik (Gemini).",
+  "heard": true
  },
  {
   "ar": "مسا",
@@ -941,9 +947,9 @@
  {
   "ar": "بتعمل",
   "heTranslit": "בְּתִעְמַל",
-  "send": "بْتِعْمَل",
+  "send": "بْتِعْمَلْ",
   "heard": true,
-  "note": "you do (m.); heard bta3mal in every u33 round-3 spelling; Ben picked بْتِعْمَل (sukun on ب) in 2 lines and بتيعمل in 1 (2026-11-06)."
+  "note": "you do (m.); heard bta3mal in every u33 round-3 spelling; Ben picked بْتِعْمَل (sukun on ب) in 2 lines and بتيعمل in 1 (2026-11-06). With a final sukun, بْتِعْمَلْ won in f44102bb57decc49.t2 (Abu Samir, v3; u36 r1, Ben 2026-11-26)."
  },
  {
   "ar": "تعملي",
@@ -1596,5 +1602,117 @@
   "heTranslit": "תְמַשֵּׁית",
   "send": "تْمشّيتْ",
   "note": "I walked. Said tamashaytu (Ben and Gemini); Ben, u17 catch-up, 2026-11-26: he picked v4 تْمشّيتْ (fb86cb6d396d254b t3) and v3 وتمَشّيْتْ (2bab17f829873cee t5)."
+ },
+ {
+  "ar": "قلتلّك",
+  "heTranslit": "אֻלְתִלַּכּ",
+  "send": "أُلْتِلَّكْ",
+  "heard": true,
+  "note": "I would have told you (m). The --qaf form ألتلّك was marked in 6 u36 lines; the full vowelling won in all 5 it was offered in, in Hadi N, Samira and Karim (eb70e9180e9e3806.t1, 035de7e008aded1c.t1, 694953dd4707a42b.t1, a77cf8110bc18204.t1, f48e2c9bca606a73.t1; u36 r1, Ben 2026-11-26); اُلْتِلَّكْ lost."
+ },
+ {
+  "ar": "قلتلِّك",
+  "heTranslit": "אֻלְתִלִּכּ",
+  "send": "أُلْتِلِّكْ",
+  "heard": true,
+  "note": "I would have told you (f). ألتلِّك was marked; the full vowelling won (6224800c50fe9749.t1, Hadi N; u36 r1, Ben 2026-11-26)."
+ },
+ {
+  "ar": "ربحت",
+  "heTranslit": "רְבִּחְת",
+  "send": "رْبِحْتْ",
+  "heard": true,
+  "note": "I won. ربحتْ was marked in 6 u36 lines; رْبِحْتْ won in 4 (3dcc3199f91291bc.t1, 6c81142cbb4d4863.t1, 32696af3046a97b2.t1, b8d9195b646bd037.t1, Hadi N) and in Abu Samir's v3 question (f44102bb57decc49.t2); ربِحْتْ won in 2 (c5e4f45904ea63de.t2 Hadi N, 14e84c079fe76aa7.t2 Karim) (u36 r1, Ben 2026-11-26)."
+ },
+ {
+  "ar": "بترك",
+  "heTranslit": "בַּתְרֻכּ",
+  "send": "بَتْرُكْ",
+  "heard": true,
+  "note": "I (would) leave; the plain word was marked; بَتْرُكْ won in 6c81142cbb4d4863.t1 and b8d9195b646bd037.t1 (Hadi N; u36 r1, Ben 2026-11-26)."
+ },
+ {
+  "ar": "الشغل",
+  "heTranslit": "אִשֻּׁע'וֹל",
+  "send": "إشُّغُلْ",
+  "heard": true,
+  "note": "the work. The article rule's إشّغل lost the u (marked 3 times in u36); إشُّغُلْ won in 6c81142cbb4d4863.t1 and b8d9195b646bd037.t1 (Hadi N; u36 r1, Ben 2026-11-26). In Karim's أنا بحبّ الشغل معك every spelling failed (إشُّغُلْ, إشّغول, إشّغُلْ, إشّغُول), see FIXES.md Open."
+ },
+ {
+  "ar": "منتأخّر",
+  "heTranslit": "מְנִתְאַחַּ'ר",
+  "send": "مْنِتْأَخَّرْ",
+  "heard": true,
+  "note": "we will be late; the plain word lost its n (Ben). مْنِتْأَخَّرْ won in aac749f41ed68ed7.t1, 4fde0aa005a05b30.t1 (Hadi N) and 8d4d9ece02f9f2cb.t1 (Shir) (u36 r1, Ben 2026-11-26)."
+ },
+ {
+  "ar": "منعمل",
+  "heTranslit": "מְנִעְמַל",
+  "send": "مْنِعْمَلْ",
+  "heard": true,
+  "note": "we do; the plain word was marked. مْنِعْمَلْ won in 20aea74bb37032c8.t1 (Hadi N, v4 question) and 94b5eaf94fb61e7d.t1 (Samira, v4 question) (u36 r1, Ben 2026-11-26); مْنيعمل lost."
+ },
+ {
+  "ar": "ومنعمل",
+  "heTranslit": "וּמְנִעְמַל",
+  "send": "وْمْنِعْمَلْ",
+  "heard": true,
+  "note": "and we do; وْمْنِعْمَلْ won in 5c003b0a1b34d52c.t1 (Samira; u36 r1, Ben 2026-11-26)."
+ },
+ {
+  "ar": "كعكة",
+  "heTranslit": "כַּעְכֶּה",
+  "send": "كَعْكِهْ",
+  "heard": true,
+  "note": "cake. كَعْكِهْ won in the short عملنا كعكة. (f388b7d4d67b3443.t1, Hadi N; u36 r1, Ben 2026-11-26); in عملنا كعكة بالبيت. it was rejected and Gemini heard ka3kihi (round 2 pending)."
+ },
+ {
+  "ar": "الدكتور",
+  "heTranslit": "אִדִּכְּתוֹר",
+  "send": "إدِّكْتُورْ",
+  "heard": true,
+  "note": "the doctor; إدّكتور was marked; إدِّكْتُورْ won in f5fc6b0504c4754c.t1 (Hadi N; u36 r1, Ben 2026-11-26)."
+ },
+ {
+  "ar": "منضلّ",
+  "heTranslit": "מִנְצַ'ל",
+  "send": "مِنْضَلّْ",
+  "heard": true,
+  "note": "we stay; مِنْضَلّْ won in 36882a26ef26178e.t1 and 5c003b0a1b34d52c.t1 (Samira; u36 r1, Ben 2026-11-26)."
+ },
+ {
+  "ar": "عندي",
+  "heTranslit": "עִנְדִי",
+  "send": "عِنْدِي",
+  "heard": true,
+  "note": "I have; عِنْدِي won in eb70e9180e9e3806.t1 and 0231d434ff34b53c.t1 (Hadi N; u36 r1, Ben 2026-11-26)."
+ },
+ {
+  "ar": "مش",
+  "heTranslit": "מִש",
+  "send": "مِشْ",
+  "heard": true,
+  "note": "not; plain مش was marked (41271c7eae7e3cf3); مِشْ won there and in 5c003b0a1b34d52c.t1 (Rana, Samira; u36 r1, Ben 2026-11-26)."
+ },
+ {
+  "ar": "الصبح",
+  "heTranslit": "אִצֻּבְּח",
+  "send": "إصُّبْحْ",
+  "heard": true,
+  "note": "the morning; the article rule's إصّبح was marked twice. إصُّبْحْ won for the narrator (5f1a45bfcfc87aa3.t1), إصُّبُح for Shir (3def3b197f04cd48.t2) (u36 r1, Ben 2026-11-26)."
+ },
+ {
+  "ar": "تعالي",
+  "heTranslit": "תַעַאלִי",
+  "send": "تَعَالِي",
+  "heard": true,
+  "note": "come (f); Ben heard the stress on ع; تَعَالِي won in 8d4d9ece02f9f2cb.t1 (Shir; u36 r1, Ben 2026-11-26)."
+ },
+ {
+  "ar": "وإنتَ",
+  "heTranslit": "וּאִנְתֶה",
+  "send": "وْإِنْتِهْ",
+  "heard": true,
+  "note": "and you (m); وْإِنْتِهْ won in f44102bb57decc49.t2 (Abu Samir, v3; u36 r1, Ben 2026-11-26)."
  }
 ]
