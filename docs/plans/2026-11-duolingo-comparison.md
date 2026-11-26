@@ -14,10 +14,10 @@ Each row is its own PR. A row that adds audio waits for Ben's ear, so the rows t
 | 2 | Mark the teacher's forms `native_approved` (83 items) | 9 | None | Done (this PR); the whole notebook is left | I51 |
 | 3 | Lessons u01.l8 ("I am learning Arabic"), u02.l8 (a whole first conversation: asking to speak Arabic, "how do you say", "what does it mean") and u08.l9 (saying why I am learning Arabic) | Ben's addition | 3 takes | Done: u01.l8 (1.10.44), u02.l8 (1.10.45) and u08.l9 (1.10.49); reuse in later lines is left | I53 |
 | 4 | Lesson time measured on the device and used for the time left to a level | 7 | None | Done (1.10.50) | |
-| 5 | Daily-goal copy: what each goal means in time to the next level, 15 minutes recommended | 6 | None | Done (1.10.51); the level map's time to B2 and the store listing are left | I48 |
-| 6 | The tooling of ADR 0031: sampler, Gemini on every take, `audio: none`, report count, continuous listening mode | Ben's limit | Lowers it | Not started | I54 |
-| 7 | Build exercises: the validator's count, then new combinations in catch-up and review lessons | 3 | Depends on I54 | Not started | I46 |
-| 8 | Sentence-length listening prompts in Sections 1–4, from lines that have a clip | 10 | None at first | Not started | I47 |
+| 5 | Daily-goal copy: what each goal means in time to the next level, 15 minutes recommended | 6 | None | Done (1.10.51; the level map's time to B2 follows the plan since 1.10.61); the store listing is left | I48 |
+| 6 | The tooling of ADR 0031: sampler, Gemini on every take, `audio: none`, report count, continuous listening mode | Ben's limit | Lowers it | Done (1.10.53): `sample.mjs`, `reuse.mjs`, `page.mjs mark --continuous`, `apply.mjs --sample`, `audio: none` | |
+| 7 | Build exercises: the validator's count, then new combinations in catch-up and review lessons | 3 | Lowered by row 6 | Not started | I46 |
+| 8 | Sentence-length listening prompts in Sections 1–4, from lines that have a clip | 10 | None at first | First pass done (1.10.64): 20 lessons; the rest needs new sentences and clips | I47 |
 | 9 | The 184 A2 catch-up words (ADR 0022) and the B1 word list | 4, 8 | Yes | Running (earlier plan) | I44 |
 | 10 | The long-input kind (ADR, schema, player) and docs/07 for Sections 5–7 unit by unit | 1, 2 | Yes | Not started; before U34 | I45 |
 | 11 | The usage batch to the Worker, with the privacy policy and the Play Data safety form | 7 | None | Not started; after 4 | I50 |
@@ -25,6 +25,6 @@ Each row is its own PR. A row that adds audio waits for Ben's ear, so the rows t
 
 ## What limits the pace
 
-- **Ben's ear** (ADR 0015): rows 3, 7, 9 and 10 add clips. Until the tooling of ADR 0031 exists (I54), new lessons are composed from lines that already have an approved clip.
+- **Ben's ear** (ADR 0015): rows 3, 7, 9 and 10 add clips. The tooling of ADR 0031 exists since 1.10.53 (`tools/tts-eleven/README.md`, the sampling flow): a whole new unit goes through it, and new lessons still reuse lines that have a clip where they can (`reuse.mjs`).
 - **No native reviewer** (ADR 0024): no taught form changes; the first-week phrases are forms the course already teaches (u08, u12, u15).
 - **Released units** change only through catch-up lessons (ADR 0023).

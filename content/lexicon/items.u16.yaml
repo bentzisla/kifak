@@ -616,3 +616,319 @@ items:
   tags:
   - u16
   reviewStatus: draft
+- id: w.wijj
+  kind: word
+  importance: 3
+  text:
+    ar: وجّ
+    heTranslit: וִגּ'
+  he:
+  - פנים
+  pos: noun
+  msaContrast:
+    ar: وجه
+    note: "הכתיב הספרותי; בדיבור {ar:وجّ}"
+  acceptedVariants:
+  - وج
+  audio: []
+  introducedIn: u16.l10
+  tags:
+  - u16
+  reviewStatus: draft
+# TODO(native): مناخير — מַנַאח'ִיר, צורת רבים לאף אחד. مناخيري بتوجعني (נקבה כמו רבים) טבעי?
+- id: w.manakheer
+  kind: word
+  importance: 4
+  text:
+    ar: مناخير
+    heTranslit: מַנַאח'ִיר
+  he:
+  - אף
+  pos: noun
+  msaContrast:
+    ar: أنف
+    note: "אף בספר; בדיבור {ar:مناخير}"
+  audio: []
+  introducedIn: u16.l10
+  tags:
+  - u16
+  reviewStatus: draft
+# TODO(native): إصبع — אִצְבַּע. זכר (إصبعي بوجعني) או נקבה (بتوجعني)? נשמע גם صبع / أصبع?
+- id: w.isba3
+  kind: word
+  importance: 4
+  text:
+    ar: إصبع
+    heTranslit: אִצְבַּע
+  he:
+  - אצבע
+  pos: noun
+  acceptedVariants:
+  - أصبع
+  audio: []
+  introducedIn: u16.l10
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.jism
+  kind: word
+  importance: 3
+  text:
+    ar: جسم
+    heTranslit: גִ'סְם
+  he:
+  - גוף
+  pos: noun
+  audio: []
+  introducedIn: u16.l10
+  tags:
+  - u16
+  reviewStatus: draft
+# TODO(native): رشح — רַשַח = נזלת, ליד برد (צינון). عندي رشح טבעי?
+- id: w.rasheh
+  kind: word
+  importance: 3
+  text:
+    ar: رشح
+    heTranslit: רַשַח
+  he:
+  - נזלת
+  pos: noun
+  audio: []
+  introducedIn: u16.l10
+  tags:
+  - u16
+  reviewStatus: draft
+# TODO(native): قحّة — אַחַּה (ق = א, ة אחרי ح = -a). عندي قحّة טבעי?
+- id: w.ahha
+  kind: word
+  importance: 3
+  text:
+    ar: قحّة
+    heTranslit: אַחַּה
+  he:
+  - שיעול
+  pos: noun
+  msaContrast:
+    ar: سعال
+    note: "שיעול בספר; בדיבור {ar:قحّة}"
+  hearAlso:
+  - ar: كحّة
+    heTranslit: כַּחַּה
+    region: בכפר ובצפון (כ); התשובה הנדרשת قحّة
+  audio: []
+  introducedIn: u16.l10
+  tags:
+  - u16
+  reviewStatus: draft
+# TODO(native): إسعاف — אִסְעַאף. رنّ على الإسعاف! ו-الإسعاف جاي טבעיים, או اطلب الإسعاف?
+- id: w.is3aaf
+  kind: word
+  importance: 3
+  text:
+    ar: إسعاف
+    heTranslit: אִסְעַאף
+  he:
+  - אמבולנס
+  pos: noun
+  audio: []
+  introducedIn: u16.l10
+  tags:
+  - u16
+  reviewStatus: draft
+# TODO(native): معصّب / معصّبة — מְעַצַּבּ / מְעַצְּבֶּה (ة אחרי ب = -e).
+- id: w.m3assab
+  kind: word
+  importance: 2
+  text:
+    ar: معصّب / معصّبة
+    heTranslit: מְעַצַּבּ / מְעַצְּבֶּה
+    byGender:
+      m:
+        ar: معصّب
+        heTranslit: מְעַצַּבּ
+      f:
+        ar: معصّبة
+        heTranslit: מְעַצְּבֶּה
+  he:
+  - עצבני / עצבנית
+  - כועס / כועסת
+  pos: adj
+  audio: []
+  introducedIn: u16.l8
+  tags:
+  - u16
+  reviewStatus: draft
+# TODO(native): مشتاق لـ — أنا مشتاق لإمّي, جودي مشتاقة لسميرة. מִשְתַּאא / מִשְתַּאאַה.
+- id: w.mishtaa
+  kind: word
+  importance: 2
+  text:
+    ar: مشتاق / مشتاقة
+    heTranslit: מִשְתַּאא / מִשְתַּאאַה
+    byGender:
+      m:
+        ar: مشتاق
+        heTranslit: מִשְתַּאא
+      f:
+        ar: مشتاقة
+        heTranslit: מִשְתַּאאַה
+  he:
+  - מתגעגע / מתגעגעת
+  pos: adj
+  audio: []
+  introducedIn: u16.l8
+  tags:
+  - u16
+  reviewStatus: draft
+# TODO(native): فرحان מול مبسوط — فرحان שמחה על משהו שקרה, مبسوط שמח ומרוצה. ההבחנה נכונה?
+- id: w.farhaan
+  kind: word
+  importance: 3
+  text:
+    ar: فرحان / فرحانة
+    heTranslit: פַרְחַאן / פַרְחַאנֶה
+    byGender:
+      m:
+        ar: فرحان
+        heTranslit: פַרְחַאן
+      f:
+        ar: فرحانة
+        heTranslit: פַרְחַאנֶה
+  he:
+  - מאושר / מאושרת
+  - שמח / שמחה
+  pos: adj
+  msaContrast:
+    ar: سعيد
+    note: "שמח של ספר; אומרים {ar:فرحان} או {ar:مبسوط}"
+  audio: []
+  introducedIn: u16.l8
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.mirtaah
+  kind: word
+  importance: 2
+  text:
+    ar: مرتاح / مرتاحة
+    heTranslit: מִרְתַּאח / מִרְתַּאחַה
+    byGender:
+      m:
+        ar: مرتاح
+        heTranslit: מִרְתַּאח
+      f:
+        ar: مرتاحة
+        heTranslit: מִרְתַּאחַה
+  he:
+  - רגוע / רגועה
+  - מרגיש בנוח / מרגישה בנוח
+  pos: adj
+  audio: []
+  introducedIn: u16.l8
+  tags:
+  - u16
+  reviewStatus: draft
+# TODO(native): بحسّ حالي ___ (אני מרגיש ___) — בַּחִסּ חַאלִי. או حاسس حالي לעכשיו?
+- id: c.bhiss_haali
+  kind: chunk
+  importance: 2
+  text:
+    ar: بحسّ حالي
+    heTranslit: בַּחִסּ חַאלִי
+  he:
+  - אני {מרגיש|מרגישה}
+  pos: verb
+  hearAlso:
+  - ar: حاسس حالي
+    heTranslit: חַאסֵס חַאלִי
+    region: עכשיו, ברגע זה
+  audio: []
+  introducedIn: u16.l9
+  tags:
+  - u16
+  reviewStatus: draft
+# TODO(native): بضحك בִּצְ'חַכּ / بتضحك בְּתִצְ'חַכּ — התנועות נכונות?
+- id: c.bidhak
+  kind: chunk
+  importance: 3
+  text:
+    ar: بضحك / بتضحك
+    heTranslit: בִּצְ'חַכּ / בְּתִצְ'חַכּ
+  he:
+  - אני {צוחק|צוחקת} / היא צוחקת
+  - "{אתה צוחק|את צוחקת}"
+  pos: verb
+  audio: []
+  introducedIn: u16.l9
+  tags:
+  - u16
+  reviewStatus: draft
+- id: c.babki
+  kind: chunk
+  importance: 3
+  text:
+    ar: ببكي / بتبكي
+    heTranslit: בַּבְּכִּי / בְּתִבְּכִּי
+  he:
+  - אני בוכה / היא בוכה
+  - "{אתה בוכה|את בוכה}"
+  pos: verb
+  audio: []
+  introducedIn: u16.l9
+  tags:
+  - u16
+  reviewStatus: draft
+- id: c.bkhaaf
+  kind: chunk
+  importance: 2
+  text:
+    ar: بخاف / بتخاف
+    heTranslit: בַּח'ַאף / בְּתִח'ַאף
+  he:
+  - אני {מפחד|מפחדת} / היא מפחדת
+  - "{אתה מפחד|את מפחדת}"
+  pos: verb
+  audio: []
+  introducedIn: u16.l9
+  tags:
+  - u16
+  reviewStatus: draft
+# ADR 0023 catch-up (u16.l11): حاسس حالي (right now, beside بحسّ حالي), بتمرّن.
+# TODO(native): حاسس حالي / حاسّة حالي "I feel (right now)" beside بحسّ حالي (u16.l9): both everyday? حاسّة as חַאסֶּה?
+- id: c.haases_haali
+  kind: chunk
+  importance: 2
+  text:
+    ar: حاسس حالي / حاسّة حالي
+    heTranslit: חַאסֵס חַאלִי / חַאסֶּה חַאלִי
+    byGender:
+      m:
+        ar: حاسس حالي
+        heTranslit: חַאסֵס חַאלִי
+      f:
+        ar: حاسّة حالي
+        heTranslit: חַאסֶּה חַאלִי
+  he:
+  - "אני {מרגיש|מרגישה} (עכשיו)"
+  pos: phrase
+  audio: []
+  introducedIn: u16.l11
+  tags:
+  - u16
+  reviewStatus: draft
+# TODO(native): بتمرّن (batmarran) "I work out, I train": the everyday verb for the gym?
+- id: c.batmarran
+  kind: chunk
+  importance: 3
+  text:
+    ar: بتمرّن
+    heTranslit: בַּתְמַרַּן
+  he:
+  - "אני {מתאמן|מתאמנת}"
+  pos: verb
+  audio: []
+  introducedIn: u16.l11
+  tags:
+  - u16
+  reviewStatus: draft

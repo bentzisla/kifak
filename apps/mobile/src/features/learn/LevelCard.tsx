@@ -48,7 +48,7 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
         </AppText>
         {est.lessonsToTarget > 0 ? (
           <AppText variant="heSmall" color="textSecondary">
-            {`${est.paceSource === 'history' ? 'בקצב שלך' : 'לפי היעד היומי'} (כ-${formatPaceMinutes(est.paceMinutesPerDay)} ביום): בערך ${formatMonths(est.monthsToNext)} עד ${iso(est.nextLevel ?? 'B2')}, ובערך ${formatMonths(est.monthsToTarget)} עד סוף החומר של ${iso('B2')}.`}
+            {`${est.paceSource === 'history' ? 'בקצב שלך' : 'לפי היעד היומי'} (כ-${formatPaceMinutes(est.paceMinutesPerDay)} ביום): בערך ${formatMonths(est.monthsToNext)} עד ${iso(est.nextLevel ?? 'B2')}, ובערך ${formatMonths(est.planMonthsToTarget)} עד סוף החומר של ${iso('B2')}, כולל חזרות ותרגול.`}
           </AppText>
         ) : null}
         <AppText variant="heCaption" color="textTertiary">

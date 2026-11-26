@@ -18,6 +18,8 @@ export const REVIEW_EXCLUDED_KINDS: ReadonlySet<Exercise['kind']> = kindsWhere('
 /** At most this many exercises per item. */
 export const REVIEW_EXERCISES_PER_ITEM = 2;
 export const REVIEW_MAX_EXERCISES = 15;
+/** At most this many intro cards (re-taught leeches and never-introduced items) in one review or warm-up. */
+export const REVIEW_MAX_INTRO_CARDS = 3;
 /** "Extra practice" (nothing due): how many weakest items to revisit. */
 export const EXTRA_PRACTICE_ITEMS = 10;
 
@@ -75,6 +77,12 @@ export interface BuildReviewInput {
    * not. With `intro_card` not among `enabledKinds`, no exercise tests any of them.
    */
   notIntroduced?: ReadonlySet<ItemId>;
+  /**
+   * At most this many picked items are re-taught with their intro card (default `REVIEW_MAX_INTRO_CARDS`): the
+   * never-introduced ones first, then the leeches, in `items` order. A leech past the cap gets no card; a never-introduced
+   * item past it is blocked like an unpicked one.
+   */
+  maxIntroCards?: number;
 }
 
 export interface ReviewGenerateOptions {
@@ -121,9 +129,16 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
   // cards are enabled); every other one is blocked. None is ever offered as a distractor.
   const notIntroduced = input.notIntroduced ?? new Set<ItemId>();
   const introCards = !enabled || enabled.has('intro_card');
-  const blocked = new Set([...notIntroduced].filter((id) => !(introCards && picked.has(id))));
-  const leeches =
-    notIntroduced.size > 0 ? new Set([...(input.leeches ?? []), ...[...notIntroduced].filter((id) => !blocked.has(id))]) : input.leeches;
+  // At most REVIEW_MAX_INTRO_CARDS items are re-taught with their card (report 2026-11-12: "many words I already know
+  // come back as new"): never-introduced items first (nothing else may test them), then the leeches, most urgent first.
+  const reteach = new Set(
+    [
+      ...items.filter((id) => introCards && notIntroduced.has(id)),
+      ...items.filter((id) => input.leeches?.has(id) && !notIntroduced.has(id)),
+    ].slice(0, input.maxIntroCards ?? REVIEW_MAX_INTRO_CARDS),
+  );
+  const blocked = new Set([...notIntroduced].filter((id) => !reteach.has(id)));
+  const leeches = input.leeches || notIntroduced.size > 0 ? reteach : undefined;
   const generate: ReviewGenerateOptions | undefined =
     input.generate && notIntroduced.size > 0
       ? { ...input.generate, learned: new Set([...input.generate.learned].filter((id) => !notIntroduced.has(id))) }
@@ -150,8 +165,14 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
       for (const t of hits) (byItem.get(t) ?? byItem.set(t, []).get(t)!).push(cand);
     });
   }
-  // Per item: shuffled, then home-lesson exercises first (stable sort keeps the shuffle inside each group).
-  for (const [id, cs] of byItem) byItem.set(id, shuffle(cs, rand).sort((a, b) => Number(b.home) - Number(a.home)));
+  // Per item: shuffled, then home-lesson exercises first, then the ones that test fewer items that were not picked
+  // (stable sort keeps the shuffle inside each group). A match_pairs of five items chosen for one of them grades the
+  // other four too, before they are due, so they keep coming back (report u12.l12, 2026-11-10: "the same words again
+  // and again").
+  const unpicked = (c: Candidate) => c.tested.filter((t) => !picked.has(t)).length;
+  for (const [id, cs] of byItem) {
+    byItem.set(id, shuffle(cs, rand).sort((a, b) => Number(b.home) - Number(a.home) || unpicked(a) - unpicked(b)));
+  }
 
   const chosen: Candidate[] = [];
   const chosenKeys = new Set<string>();

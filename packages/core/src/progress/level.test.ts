@@ -3,6 +3,23 @@ import { LESSON_MINUTES, SCALE_LEVELS, levelEstimate, lessonsToReach, levelPosit
 
 const sections = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((id) => ({ id, plannedLessons: 40 }));
 
+describe('the plan\'s time to the end of the B2 material', () => {
+  it('is two years from the start at 15 minutes a day, and shrinks with a faster pace and with progress', () => {
+    const at = (completedLessons: number, pace: number) => levelEstimate({ sections, completedLessons, dailyGoalMinutes: pace }).planMonthsToTarget;
+    expect(at(0, 15)).toBeCloseTo(24);
+    expect(at(0, 30)).toBeCloseTo(12);
+    expect(at(0, 60)).toBeCloseTo(6);
+    expect(at(0, 5)).toBeCloseTo(72);
+    expect(at(140, 15)).toBeCloseTo(12);
+    expect(at(280, 15)).toBe(0);
+  });
+
+  it('is never under the time to the next level', () => {
+    const e = levelEstimate({ sections, completedLessons: 0, dailyGoalMinutes: 15, lessonMinutes: 200 });
+    expect(e.planMonthsToTarget).toBeCloseTo(e.monthsToNext);
+  });
+});
+
 describe('level', () => {
   it('starts at Pre-A1 with the lessons to the end of the B2 material ahead', () => {
     const e = levelEstimate({ sections, completedLessons: 0, dailyGoalMinutes: 10 });

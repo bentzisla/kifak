@@ -1,5 +1,5 @@
 import type { ArText } from '@app/content-schema';
-import { itemsForArabic, resolveGender, textVoice, ttsClipFor, type TtsText } from '@app/core';
+import { itemsForArabic, resolveGender, textVoices, ttsClipFor, type TtsText } from '@app/core';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
@@ -62,13 +62,13 @@ const genderOfCharacter = (id: string): 'm' | 'f' | undefined => {
 };
 
 /**
- * The voice options of a play: what the caller gave (a dialogue or story line), else the text's own `speaker` (core
- * `textVoice`, the rule tools/tts-azure/walk.mjs keys the clip by), else none.
+ * The voice options of a play, best first: what the caller gave (a dialogue or story line), else the text's own `speaker`
+ * (core `textVoices`: the rule tools/tts-azure/walk.mjs keys the clip by, in the voice mode of the lesson on screen, then
+ * in the other mode for an exercise of another unit played in a warm-up or review), else none.
  */
-function voiceOptions(source: TtsText, opts: PlayOptions, characterVoices: boolean): PlayOptions {
-  if (opts.speakerGender !== undefined || opts.characterId !== undefined || !source.speaker) return opts;
-  const v = textVoice(source, genderOfCharacter, { characterVoices });
-  return { ...opts, speakerGender: v.speakerGender, characterId: v.characterId };
+function voiceOptions(source: TtsText, opts: PlayOptions, characterVoices: boolean): PlayOptions[] {
+  if (opts.speakerGender !== undefined || opts.characterId !== undefined || !source.speaker) return [opts];
+  return textVoices(source, genderOfCharacter, { characterVoices }).map((v) => ({ ...opts, speakerGender: v.speakerGender, characterId: v.characterId }));
 }
 
 /** Rate of the "slow" button on a bundled clip (the clips are already synthesized at -10%). */
@@ -102,7 +102,7 @@ function trace(text: string, via: 'downloaded' | 'bundled' | 'device' | 'none'):
 function resolveTarget(
   target: AudioTarget,
   gender: 'm' | 'f',
-): { itemId?: string; text: string; heTranslit?: string; source: TtsText } | undefined {
+): { itemId?: string; text: string; heTranslit?: string; source: TtsText; noAudio?: boolean } | undefined {
   if (typeof target === 'string') {
     // An item id, or (feedback "correct answer") a bare Arabic string: map it to its lexicon item so the bundled clip is found.
     const id = lexicon[target] ? target : itemsForArabic([target], lexicon)[0];
@@ -112,7 +112,8 @@ function resolveTarget(
     return { itemId: id, text: r.ar, heTranslit: r.heTranslit, source: item.text };
   }
   const r = resolveGender(target, gender);
-  return { itemId: itemsForArabic([r.ar], lexicon)[0], text: r.ar, heTranslit: r.heTranslit, source: target };
+  // `audio: none` (ADR 0031 §4): an answer that ships without a clip; when no clip is found that is not a gap.
+  return { itemId: itemsForArabic([r.ar], lexicon)[0], text: r.ar, heTranslit: r.heTranslit, source: target, ...(target.audio === 'none' ? { noAudio: true } : {}) };
 }
 
 /**
@@ -295,21 +296,20 @@ export function afterListening(): Promise<void> {
  * Plays the clip for `source`: a downloaded one if the content store has it, else the one bundled in the app. Returns how
  * it was served, or undefined (nothing started) when there is no clip or the player cannot be used.
  */
-function playBundled(
-  source: TtsText,
-  gender: 'm' | 'f',
-  slow: boolean,
-  speakerGender: 'm' | 'f' | undefined,
-  dialogueJiimVoice: boolean,
-  characterId: string | undefined,
-  hooks: ClipHooks,
-): 'downloaded' | 'bundled' | undefined {
-  const key = ttsClipFor(source, gender, speakerGender, dialogueJiimVoice, characterId).key;
+/** The clip key of `source` in one voice (`PlayOptions` as `voiceOptions` gives them). */
+function keyFor(source: TtsText, gender: 'm' | 'f', v: PlayOptions): string {
+  return ttsClipFor(source, gender, v.speakerGender, v.dialogueJiimVoice ?? false, v.characterId).key;
+}
+
+function playBundled(source: TtsText, gender: 'm' | 'f', slow: boolean, voices: readonly PlayOptions[], hooks: ClipHooks): 'downloaded' | 'bundled' | undefined {
   const candidates: { via: 'downloaded' | 'bundled'; asset: string | number }[] = [];
-  const downloaded = localClipUri(key);
-  if (downloaded !== undefined) candidates.push({ via: 'downloaded', asset: downloaded });
-  const bundled = ttsAssets[key];
-  if (bundled !== undefined) candidates.push({ via: 'bundled', asset: bundled });
+  for (const v of voices) {
+    const key = keyFor(source, gender, v);
+    const downloaded = localClipUri(key);
+    if (downloaded !== undefined) candidates.push({ via: 'downloaded', asset: downloaded });
+    const bundled = ttsAssets[key];
+    if (bundled !== undefined) candidates.push({ via: 'bundled', asset: bundled });
+  }
   if (candidates.length === 0) return undefined;
   ensurePlaybackMode();
   for (const { via, asset } of candidates) {
@@ -336,22 +336,23 @@ function playBundled(
 function clipExists(target: AudioTarget, gender: 'm' | 'f', opts: PlayOptions, characterVoices: boolean): boolean {
   const resolved = resolveTarget(target, gender);
   if (!resolved) return false;
-  const v = voiceOptions(resolved.source, opts, characterVoices);
-  const key = ttsClipFor(resolved.source, gender, v.speakerGender, v.dialogueJiimVoice ?? false, v.characterId).key;
-  return localClipUri(key) !== undefined || ttsAssets[key] !== undefined;
+  return voiceOptions(resolved.source, opts, characterVoices).some((v) => {
+    const key = keyFor(resolved.source, gender, v);
+    return localClipUri(key) !== undefined || ttsAssets[key] !== undefined;
+  });
 }
 
 function playClip(
-  resolved: { text: string; heTranslit?: string; source: TtsText },
+  resolved: { text: string; heTranslit?: string; source: TtsText; noAudio?: boolean },
   gender: 'm' | 'f',
-  opts: PlayOptions,
+  voices: readonly PlayOptions[],
   hooks: ClipHooks,
 ): void {
   stopSpeech();
-  const slow = opts.slow ?? false;
-  const via = playBundled(resolved.source, gender, slow, opts.speakerGender, opts.dialogueJiimVoice ?? false, opts.characterId, hooks);
+  const slow = voices[0]?.slow ?? false;
+  const via = playBundled(resolved.source, gender, slow, voices, hooks);
   if (via) return trace(resolved.text, via);
-  trace(resolved.text, 'none');
+  if (!resolved.noAudio) trace(resolved.text, 'none');
   hooks.onEnd(true);
 }
 
@@ -409,7 +410,16 @@ export function useArabicAudio() {
     [gender, characterVoices],
   );
 
-  return { play, stop, playing, enabled: audioOn, hasClip };
+  /**
+   * An answer that ships without a clip on purpose (`audio: none`, ADR 0031 §4) and has none from another line either:
+   * its speaker buttons are left out.
+   */
+  const silentByDesign = useCallback(
+    (target: AudioTarget, opts?: PlayOptions) => typeof target !== 'string' && target.audio === 'none' && !clipExists(target, gender, opts ?? {}, characterVoices),
+    [gender, characterVoices],
+  );
+
+  return { play, stop, playing, enabled: audioOn, hasClip, silentByDesign };
 }
 
 /** Plays `target` once when the component mounts (not with a screen reader on: docs §9). */

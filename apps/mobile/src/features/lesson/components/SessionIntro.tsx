@@ -8,7 +8,7 @@ import { course, getUnit, lexicon, useAppStore } from '@/data';
 import { unitNumbers } from '@/features/profile/voiceCopy';
 import { AccentProvider, AppText, Button, Icon, accentForUnit, fonts, mk, mockBg2, space, useTheme } from '@/ui';
 
-import { rowFromRight } from './layout';
+import { rowFromRight, startEdge } from './layout';
 
 export type IntroStat = { value: string; label: string };
 
@@ -83,7 +83,7 @@ function Body(p: Parameters<typeof SessionIntro>[0]) {
           {p.title}
         </AppText>
         <Pressable testID="intro-back" accessibilityRole="button" accessibilityLabel="חזרה" onPress={back} hitSlop={10} style={styles.back}>
-          <Icon name="chevron" size={22} color="textSecondary" />
+          <Icon name="back" size={22} color="textSecondary" />
         </Pressable>
       </View>
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
   safe: { flex: 1 },
   header: { height: mk(44), justifyContent: 'center', alignItems: 'center', paddingHorizontal: space.gutter },
   headerTitle: { fontFamily: fonts.fontUi[800], fontSize: mk(14), lineHeight: mk(20) },
-  back: { position: 'absolute', left: space.gutter, top: 0, bottom: 0, justifyContent: 'center' },
+  back: { position: 'absolute', [startEdge]: space.gutter, top: 0, bottom: 0, justifyContent: 'center' },
   scroll: { paddingHorizontal: space.gutter, paddingTop: mk(10), paddingBottom: space.s6, gap: mk(12) },
   hero: { flexDirection: rowFromRight, alignItems: 'center', borderRadius: mk(22), paddingHorizontal: mk(18), paddingVertical: mk(22), gap: mk(12) },
   heroKicker: { fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: mk(15), opacity: 0.85, textAlign: 'auto' },

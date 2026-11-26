@@ -74,13 +74,16 @@ exercises:
       heTranslit: מַע
     he: עם
 - kind: listen_select
-  prompt: w.hummus
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.hummus
+  prompt:
+    ar: بدّي آكل سلطة وحمّص
+    heTranslit: בִּדִּי אַאכוֹל סַלַטַה וּחֻמֻּצ
   options:
-  - סלט
-  - חומוס
-  - גבינה
-  - ביצים
-  answer: 1
+  - אני רוצה לאכול סלט וחומוס
+  - אני רוצה לאכול ביצים ולחם
+  - אני רוצה לשתות קפה עם חלב
+  - לא, תודה. אני לא רוצה כלום
+  answer: 0
 - kind: tile_build
   promptHe: אני רוצה לאכול לחם עם גבינה
   answer:

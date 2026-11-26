@@ -39,13 +39,16 @@ exercises:
   answer: 0
   explainHe: 'כִּיף בִּאוּלוּ ___ בִּלְעַרַבִּי? במקום ___ אומרים את המילה שרוצים לדעת. בִּאוּלוּ = "אומרים", כמו בעברית, ולכן זה אותו משפט מול גבר ומול אישה.'
 - kind: listen_select
-  prompt: c.ma_fhimt
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt c.ma_fhimt
+  prompt:
+    ar: ما فهمت. شو يعني؟
+    heTranslit: מַא פְהִמְת. שוּ יַעְנִי?
   options:
-  - 'לא הבנתי'
-  - 'אין לי'
-  - 'לא רוצה'
-  - 'הבנתי'
-  answer: 0
+  - שלום סמירה! מה נשמע?
+  - גם אני רוצה קפה עכשיו!
+  - לא הבנתי. מה זה אומר?
+  - למה לא? כי אני רוצה קפה
+  answer: 2
 - kind: what_would_you_say
   situationHe: '{אתה|את} רוצה לשאול את סמירה איך אומרים מילה בערבית.'
   options:

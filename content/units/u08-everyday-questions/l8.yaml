@@ -64,13 +64,16 @@ exercises:
 - kind: intro_card
   item: w.tamreen
 - kind: listen_select
-  prompt: w.waadeh
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.waadeh
+  prompt:
+    ar: ما فهمت، مش واضح.
+    heTranslit: מַא פְהִמְת, מִש וַאצֶ'ח.
   options:
-  - מובן
-  - ברור
-  - תרגיל
-  - שוב
-  answer: 1
+  - מה את עושה, סמירה?
+  - מה זה אומר "תמאם"?
+  - אני רוצה קפה עכשיו
+  - לא הבנתי, לא ברור.
+  answer: 3
 - kind: say_he_to_ar
   promptHe: "אני {מבין|מבינה}."
   target:

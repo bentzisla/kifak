@@ -25,6 +25,11 @@ import {
   unitTestLessonId,
   type LessonRun,
 } from './index';
+import { voicedByAsker } from '../engine/say-he-to-ar';
+import type { Exercise as PlayedExercise } from '@app/content-schema';
+
+/** As the session plays it: a say_he_to_ar in the asker's gender (`voicedByAsker`). */
+const asPlayed = (e: PlayedExercise): PlayedExercise => (e.kind === 'say_he_to_ar' ? voicedByAsker(e) : e);
 
 // ---- a small synthetic course -------------------------------------------------------------------------
 
@@ -560,7 +565,7 @@ describe('buildUnitTest (real course)', () => {
       const test = buildUnitTest(bundle, unit.id, 'play')!;
       // Challenge level 3 everywhere would transform an ordinary lesson; a unit test runs as authored.
       const s = createSession(test, open, { levels: uniform(3), lexicon: bundle.lexicon });
-      expect(s.exercises.map((x) => x.exercise)).toEqual(test.exercises);
+      expect(s.exercises.map((x) => x.exercise)).toEqual(test.exercises.map(asPlayed));
       expect(s.exercises.every((x) => x.originalKind === undefined && x.ui === undefined)).toBe(true);
       expect(s.totalGraded).toBe(UNIT_TEST_SIZE);
       for (const g of ['m', 'f'] as const) {

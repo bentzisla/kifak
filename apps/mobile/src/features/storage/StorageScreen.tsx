@@ -1,5 +1,5 @@
 import { heG } from '@app/core';
-import { useRouter } from 'expo-router';
+import { Redirect, useRouter } from 'expo-router';
 import { Alert, Pressable, View } from 'react-native';
 
 import { contentDownloadsEnabled, course, useAppStore } from '@/data';
@@ -41,7 +41,8 @@ export function StorageScreen() {
   const removeDownloadedUnit = useAppStore((s) => s.removeDownloadedUnit);
   const gender = useAppStore((s) => s.prefs.addressGender);
 
-  if (!contentDownloadsEnabled()) return null;
+  // Downloads off (the web, no backend): an old link lands back on Settings instead of a blank page (UX audit 2026-11-21).
+  if (!contentDownloadsEnabled()) return <Redirect href="/settings" />;
 
   const statuses = Object.entries(contentStatus);
   const usedBytes = statuses.reduce((sum, [, s]) => sum + downloadedBytes(s), 0);

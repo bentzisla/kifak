@@ -41,6 +41,7 @@ function ArabicChoices({
         };
       })}
       disabled={disabled}
+      playOnPick
       correctIndex={result ? answer : undefined}
       onChange={(index) => onAnswerChange({ kind: 'choice', index })}
     />

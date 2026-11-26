@@ -1,0 +1,172 @@
+# Catch-up lesson (ADR 0023): جوّا beside برّا, رتّب, فرشاية, شريك, and خلّص (moved here from u31.l2). Uses only u01-u14.
+# TODO(native): الفرشاية جوّا الخزانة, أنا جوّا بالمطبخ, رتّب المطبخ: natural?
+id: u14.l12
+type: intro
+titleHe: "בפנים ובחוץ"
+newItems:
+- w.juwwa
+- c.rattib
+- w.furshaaye
+- w.shareek
+- c.khallis
+reviewItems:
+- w.barra
+- w.taht
+- w.jamb
+- w.miftaah
+- w.khazane
+- w.matbakh
+- w.ghurfe
+- w.shughol
+- c.law_samaht
+- c.tamam
+- w.inta
+exercises:
+- kind: intro_card
+  item: w.juwwa
+- kind: listen_select
+  prompt: w.juwwa
+  options:
+  - בפנים
+  - בחוץ
+  - מתחת
+  - ליד
+  answer: 0
+- kind: intro_card
+  item: c.rattib
+- kind: intro_card
+  item: w.furshaaye
+- kind: tip_card
+  titleHe: "בפנים ובחוץ"
+  bodyHe: "{ar:جوّا} = בפנים, {ar:برّا} = בחוץ. {ar:جوّا الخزانة} = בתוך הארון."
+  examples:
+  - ar: المفتاح جوّا
+    heTranslit: אִלְמִפְתַאח ג'וַּא
+  - ar: الولاد برّا
+    heTranslit: אִלְוְלַאד בַּרַּא
+- kind: tile_build
+  promptHe: המפתח בפנים.
+  answer:
+    ar: المفتاح جوّا.
+    heTranslit: אִלְמִפְתַאח ג'וַּא.
+  distractors:
+  - برّا
+  - تحت
+  - الباب
+- kind: intro_card
+  item: w.shareek
+- kind: intro_card
+  item: c.khallis
+- kind: listen_select
+  prompt: w.shareek
+  options:
+  - מברשת
+  - שותף
+  - ארון
+  - מפתח
+  answer: 1
+- kind: say_he_to_ar
+  promptHe: "{סדר|סדרי} את החדר!"
+  target:
+    ar: رتّب الغرفة! / رتّبي الغرفة!
+    heTranslit: רַתֵּבּ אִלְע'ֻרְפֶה! / רַתְּבִּי אִלְע'ֻרְפֶה!
+    byGender:
+      m:
+        ar: رتّب الغرفة!
+        heTranslit: רַתֵּבּ אִלְע'ֻרְפֶה!
+      f:
+        ar: رتّبي الغرفة!
+        heTranslit: רַתְּבִּי אִלְע'ֻרְפֶה!
+- kind: fill_gap
+  meaningHe: המברשת בתוך הארון.
+  sentence:
+    ar: الفرشاية جوّا الخزانة.
+    heTranslit: אִלְפֻרְשַאיֶה ג'וַּא אִלְח'ַזַאנֶה.
+  gapIndex: 1
+  options:
+  - جوّا
+  - برّا
+  - تحت
+  answer: 0
+  explainHe: "{ar:جوّا} = בתוך, בפנים."
+- kind: type_ar
+  promptHe: "{כתוב|כתבי}: מברשת"
+  answers:
+  - فرشاية
+  - فرشايه
+  answersTranslit:
+  - פֻרְשַאיֶה
+  - פורשאיה
+  - פרשאיה
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: جوّا
+      heTranslit: ג'וַּא
+    he: בפנים
+  - ar:
+      ar: برّا
+      heTranslit: בַּרַּא
+    he: בחוץ
+  - ar:
+      ar: تحت
+      heTranslit: תַחְת
+    he: מתחת
+  - ar:
+      ar: جنب
+      heTranslit: גַ'נְבּ
+    he: ליד
+- kind: listen_select
+  prompt: c.khallis
+  options:
+  - "{סיים|סיימי}"
+  - "{סדר|סדרי}"
+  - "{פתח|פתחי}"
+  - "{סגור|סגרי}"
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: זה השותף שלי בעבודה.
+  target:
+    ar: هاد شريكي بالشغل.
+    heTranslit: הַאד שְרִיכִּי בִּשֻּׁע'וֹל.
+- kind: speak
+  target:
+    ar: أنا جوّا!
+    heTranslit: אַנַא ג'וַּא!
+  promptHe: "{אמור|אמרי} בקול: אני בפנים!"
+- kind: dialogue
+  lines:
+  - speaker: umm_samir
+    text:
+      ar: وين إنتَ؟ / وين إنتِ؟
+      heTranslit: וֵין אִנְתֶה? / וֵין אִנְתִ?
+      byGender:
+        m:
+          ar: وين إنتَ؟
+          heTranslit: וֵין אִנְתֶה?
+        f:
+          ar: وين إنتِ؟
+          heTranslit: וֵין אִנְתִ?
+  - speaker: user
+    text:
+      ar: أنا جوّا، بالمطبخ.
+      heTranslit: אַנַא ג'וַּא, בִּלְמַטְבַּח'.
+    userTask: say
+    hintHe: 'אני בפנים, במטבח.'
+  - speaker: umm_samir
+    text:
+      ar: رتّب المطبخ، لو سمحت! / رتّبي المطبخ، لو سمحتِ!
+      heTranslit: רַתֵּבּ אִלְמַטְבַּח', לַו סַמַחְתּ! / רַתְּבִּי אִלְמַטְבַּח', לַו סַמַחְתִּי!
+      byGender:
+        m:
+          ar: رتّب المطبخ، لو سمحت!
+          heTranslit: רַתֵּבּ אִלְמַטְבַּח', לַו סַמַחְתּ!
+        f:
+          ar: رتّبي المطبخ، لو سمحتِ!
+          heTranslit: רַתְּבִּי אִלְמַטְבַּח', לַו סַמַחְתִּי!
+  - speaker: user
+    text:
+      ar: تمام، بس وين الفرشاية؟
+      heTranslit: תַמַאם, בַּס וֵין אִלְפֻרְשַאיֶה?
+    userTask: speak
+    hintHe: 'בסדר, אבל איפה המברשת?'

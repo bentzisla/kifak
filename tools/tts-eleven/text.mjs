@@ -62,6 +62,22 @@ export const makeTextOf = ({ field = 'ar', qaf = false, tha = false, imala = fal
   return { text: text.replaceAll('←', '،'), unheard };
 };
 
+/**
+ * The respelling rows a line uses (the same match as makeTextOf): a word a model already got wrong once, so the line's
+ * clip is always heard (ADR 0031 §2).
+ */
+export function respellHits(line, respell = []) {
+  const heBare = line.heTranslit.split(/\s+/).map((w) => w.replace(hePunct, ''));
+  const he = heBare.flatMap((w) => [w, w.replace(/^ו[ְ-ּ]*/, '')]);
+  const hits = [];
+  for (const w of line.ar.split(/\s+/).filter(Boolean)) {
+    const bare = w.replace(arPunct, '');
+    const r = [bare, bare.replace(/^و/, '')].map((word) => respell.find((e) => e.ar === word && he.includes(e.heTranslit))).find(Boolean);
+    if (r) hits.push(r);
+  }
+  return hits;
+}
+
 // The options both scripts take: --text, --qaf, --tha, --imala, --respell <file>.
 export const textOptions = (args, opt) => ({
   field: opt('text') ?? 'ar',
