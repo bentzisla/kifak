@@ -196,7 +196,8 @@ export const Exercise = z.discriminatedUnion("kind", [
   ex("speak_respond", { questionAudio: ArText, expected: z.array(ArText).min(1), promptHe: z.string() }),
   ex("what_would_you_say", { situationHe: z.string(), options: z.array(ArText), answer: idx }),
   ex("dialogue", { lines: z.array(DialogueLine) }),
-  ex("story", { titleHe: z.string(), sceneHe: z.string(), lines: z.array(StoryLine) }),
+  // `listen` (ADR 0032, Section 5 on): the story is heard without its text first, then its checks are asked.
+  ex("story", { titleHe: z.string(), sceneHe: z.string(), lines: z.array(StoryLine), listen: z.literal(true).optional() }),
 ]);
 export type Exercise = z.infer<typeof Exercise>;
 export type ExerciseKind = Exercise["kind"];

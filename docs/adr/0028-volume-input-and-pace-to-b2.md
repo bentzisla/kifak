@@ -31,7 +31,7 @@ Before U34 is written, the B1 word list (ADR 0022 §4, open item I44) is written
 
 ### 2. Long input from Section 5
 
-From Section 5 a story may run 20–40 lines with more than two speakers, and a listening exercise may be a monologue or a dialogue of several sentences heard without its text. This needs a change to the `story` kind or a new kind (schema, player, validator); its ADR specifies it before U34. Until then, and wherever possible after, long input is assembled from lines that already have a clip.
+From Section 5 a story may run 20–40 lines with more than two speakers, and a listening exercise may be a monologue or a dialogue of several sentences heard without its text. This needs a change to the `story` kind or a new kind (schema, player, validator); its ADR specifies it before U34 ([ADR 0032](0032-long-input.md): the `story` kind, longer, and `listen: true`). Until then, and wherever possible after, long input is assembled from lines that already have a clip.
 
 In Sections 1–4, listening exercises move toward whole sentences inside the kinds that exist: a new or rewritten `listen_select` or `listen_type` prompt is a sentence, not a word, unless the lesson is teaching that word's sound.
 

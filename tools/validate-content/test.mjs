@@ -502,6 +502,23 @@ check('story lesson without the question is an error', hasErr(lessonShape((s) =>
 check('story lesson in the wrong order is an error', hasErr(lessonShape((s) => [rs(), s, sp()]), /story lesson must hold exactly/));
 check('story lesson with an extra exercise is an error', hasErr(lessonShape((s) => [s, rs(), rs(), sp()]), /story lesson must hold exactly/));
 check('story lesson with a speak instead of speak_respond is an error', hasErr(lessonShape((s) => [s, rs(), { kind: 'speak', target: ST('مرحبا') }]), /story lesson must hold exactly/));
+// ADR 0032: long input from Section 5.
+const sec5 = (edit) => edit('units/u01-test/unit.yaml', (d) => { d.section = 5; });
+const longStory = (fix) => storyLesson(fix, sec5);
+check('listen: true is an error before Section 5', hasErr(storyLesson((s) => { s.listen = true; }), /is for Section 5 on/));
+check('listen: true passes in Section 5', longStory((s) => { s.listen = true; }).code === 0, JSON.stringify(longStory((s) => { s.listen = true; }).json.errors));
+check('a Section 5 story lesson may ask two questions', longStory((s, d) => { d.exercises.splice(2, 0, rs()); }).code === 0);
+check('a Section 5 story lesson may not ask four questions', hasErr(longStory((s, d) => { d.exercises.splice(2, 0, rs(), rs(), rs()); }), /story lesson must hold exactly/));
+check('a Section 5 story may have 20 lines and three speakers', (() => {
+  const r = longStory((s) => { for (let i = 0; i < 11; i++) s.lines.push(sline(i % 2 ? 'sara' : 'omar', 'مرحبا')); s.lines[10].speaker = 'narrator'; });
+  return r.code === 0 || !hasErr(r, /lines \(must be|speakers besides/);
+})());
+check('a Section 5 story of 41 lines is an error', hasErr(longStory((s) => { for (let i = 0; i < 32; i++) s.lines.push(sline('sara', 'مرحبا')); }), /lines \(must be 8-40\)/));
+check('a long story needs a check for every 10 lines', hasErr(longStory((s) => { for (let i = 0; i < 26; i++) s.lines.push(sline('sara', 'مرحبا')); }), /checks \(must be 4-8\)/));
+check('a monologue of one speaker passes in Section 5', (() => {
+  const r = longStory((s) => { for (const l of s.lines) if (l.speaker === 'omar') { l.speaker = 'sara'; if (l.check?.kind === 'reply') l.check = { kind: 'meaning', optionsHe: ['a', 'b', 'c'], answer: 0 }; } });
+  return !hasErr(r, /speakers besides|must have exactly 2/);
+})());
 check('story lesson with newItems is an error', hasErr(storyLesson((s, d) => { d.newItems = ['w.salam']; }), /story lesson must have empty newItems/));
 check('story lesson with an intro_card is an error', hasErr(storyLesson((s, d) => d.exercises.push({ kind: 'intro_card', item: 'w.salam' })), /must not contain intro_card/));
 check('story exercise is not allowed when course.yaml does not enable it', hasErr(storyLesson(() => {}, (e, tmp) => fs.writeFileSync(path.join(tmp, 'course.yaml'), stringify({ enabledExerciseKinds: ['read_select', 'translate_select', 'speak_respond', 'listen_select', 'tile_build', 'type_ar', 'listen_type', 'intro_card', 'speak', 'dialogue', 'fill_gap', 'match_pairs', 'what_would_you_say', 'tile_build_he', 'type_translit', 'grammar_tip', 'tip_card'] }))), /Exercise kind "story" is not enabled/));
