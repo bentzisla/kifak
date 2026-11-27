@@ -585,8 +585,8 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "33af666c2eab76cc": {
-  "text": "ما كنتْ عرفتْ",
-  "model": "eleven_v4",
+  "text": "ما كُنْتْ عرفتْ",
+  "model": "eleven_v3",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "381e0cc07647304f": {
@@ -595,8 +595,8 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "bc879240ea6ab649": {
-  "text": "لولا سميرة، ما كنتْ عرفتْ.",
-  "model": "eleven_v4",
+  "text": "لولا سميرة، ما كُنْتْ عرفتْ.",
+  "model": "eleven_v3",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "80765f20cd44c6b7": {
@@ -755,7 +755,7 @@
   "voice": "RL04FaPrUG6vS8aWd9NZ"
  },
  "3f2c4f0f5eaa50ce": {
-  "text": "مش مشكلِهْ. أنا بحبّ إشّغل معك!",
+  "text": "مِشْ مشكلِهْ. أنا بَحِبّ الشُّغُل مَعَك!",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
@@ -905,8 +905,8 @@
   "voice": "jN2L0WufWIAXnexEWTfh"
  },
  "e1cc9b3e6079c7e0": {
-  "text": "عملنا كعكِهْ بالبيتْ.",
-  "model": "eleven_v4",
+  "text": "عْمِلْنا كَعْكِهْ بِلْبيت.",
+  "model": "eleven_v3",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "63158512b482deb9": {
