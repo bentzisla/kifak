@@ -178,8 +178,8 @@ exercises:
     text:
       ar: صباح النور!
       heTranslit: צַבַּאח אִנּוּר!
-    userTask: speak
-    hintHe: '{ענה|עני} לאבו סמיר שאומר לך בוקר טוב: בוקר אור'
+    userTask: say
+    hintHe: 'בוקר אור!'
   - speaker: abu_samir
     text:
       ar: أهلا وسهلا! كيفك؟

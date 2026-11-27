@@ -159,8 +159,8 @@ exercises:
     text:
       ar: أكيد! يلّا، بحكيك بعدين.
       heTranslit: אַכִּיד! יַלַּא, בַּחְכִּיכּ בַּעְדֵין.
-    userTask: speak
-    hintHe: 'הסכימו איתו בביטחון ("בטח!"), והיפרדו: נדבר אחר כך'
+    userTask: say
+    hintHe: 'בטח! יאללה, נדבר אחר כך.'
 - kind: translate_select
   promptHe: אין בעיה, פעם אחרת! (כרים מתנצל שהוא לא יכול לבוא)
   options:

@@ -39,7 +39,7 @@ exercises:
 - kind: intro_card
   item: w.alam
 - kind: tip_card
-  titleHe: ה-ق נשמעת א
+  titleHe: ה-{ar:ق} נשמעת א
   bodyHe: |-
     כמו ב-{ar:قدّيش}: {ar:قلم} (אַלַם, עט) ו-{ar:ورقة} (וַרַאַה, דף).
     {ar:كتاب} (כְּתַאבּ) הוא ספר, ו-{ar:دفتر} שלמדת הוא מחברת.

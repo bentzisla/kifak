@@ -96,8 +96,8 @@ exercises:
     text:
       ar: صباح النور! آه، يلّا.
       heTranslit: צַבַּאח אִנּוּר! אַהּ, יַלַּא.
-    userTask: speak
-    hintHe: ענו לרנא "בוקר אור", ואמרו שאפשר להתחיל
+    userTask: say
+    hintHe: 'בוקר אור! כן, יאללה.'
   - speaker: rana
     text:
       ar: بعتّلك إيميل مبارح. وصلك؟ / بعتّلِك إيميل مبارح. وصلكِ؟

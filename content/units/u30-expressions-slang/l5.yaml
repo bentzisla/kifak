@@ -98,8 +98,8 @@ exercises:
     text:
       ar: إن شاء الله خير؟ شو صار؟
       heTranslit: אִנְשַאלְלַה ח'ֵיר? שוּ צַאר?
-    userTask: speak
-    hintHe: שאלו את מג'ד בדאגה אם הכול בסדר, ומה קרה
+    userTask: say
+    hintHe: 'מקווה שהכול בסדר? מה קרה?'
   - speaker: majd
     text:
       ar: ما في إشي، بسيطة. بس زهقت! كل يوم بدرس.

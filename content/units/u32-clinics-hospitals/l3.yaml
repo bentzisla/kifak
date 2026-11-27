@@ -120,8 +120,8 @@ exercises:
     text:
       ar: بطني بوجعني، وعندي حرارة.
       heTranslit: בַּטְנִי בּוֹגַ'עְנִי, וְעִנְדִי חַרַארַה.
-    userTask: speak
-    hintHe: אמרו לרופאה שהבטן כואבת לכם, ושיש לכם חום
+    userTask: say
+    hintHe: 'הבטן כואבת לי, ויש לי חום.'
   - speaker: dr_nadia
     text:
       ar: سلامتك! من إيمتى؟ / سلامتكِ! من إيمتى؟
