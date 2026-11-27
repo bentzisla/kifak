@@ -1,6 +1,6 @@
 # ADR 0032 · Long input: long stories and stories heard without their text
 
-- Status: **proposed** (2026-11-27, from [ADR 0028](0028-volume-input-and-pace-to-b2.md) §2, which asked for this ADR before U34; open item I45). Ben confirms it by merging the PR that carries it. Built in the same PR; the pilot is the story of U33 (`u33.l6`).
+- Status: **accepted** (Ben, 2026-11-27, project thread "Compare Duolingo's Italian B2 course to Kifak": "למזג", on the proposal of the same day; from [ADR 0028](0028-volume-input-and-pace-to-b2.md) §2, which asked for this ADR before U34; open item I45). Built in 1.10.69; the pilot is the story of U33 (`u33.l6`).
 - Amends: [ADR 0014](0014-story-player.md) §1 (the limits of a `story`), §2 (the story lesson's list) and §4 (the player), from Section 5 on only; [docs/05-content-schema.md](../05-content-schema.md) §2 and §3.
 - ADR 0016: serves goal 1 (understanding people at their own length and speed is what a B1 learner lacks most; the course gave only 8–12 lines with the text on screen).
 
