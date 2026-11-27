@@ -95,8 +95,8 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "29d4ffa4b73f801a": {
-  "text": "لو كنتْ محلّك",
-  "model": "eleven_v4",
+  "text": "لو كنت محلّك",
+  "model": "eleven_v3",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "c3ebf1c33b3207fd": {
@@ -590,8 +590,8 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "381e0cc07647304f": {
-  "text": "لولاك، ما كنتْ عرفتْ.",
-  "model": "eleven_v4",
+  "text": "لولاك، ما كُنْت عرفتْ.",
+  "model": "eleven_v3",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "bc879240ea6ab649": {
@@ -600,8 +600,8 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "80765f20cd44c6b7": {
-  "text": "لولاك، ما كنتْ عرفتْ.",
-  "model": "eleven_v4",
+  "text": "لولاك، ما كُنْت عرفتْ.",
+  "model": "eleven_v3",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "9fbb1ae3b2a6a4ce": {
