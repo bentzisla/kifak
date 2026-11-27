@@ -31,7 +31,7 @@
  },
  "b5a56da53d306761": {
   "text": "كول",
-  "model": "eleven_v4",
+  "model": "eleven_v3",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "68e7fcd9d79ec64a": {
@@ -543,13 +543,13 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "c86a256586c045a8": {
-  "text": "لا لا، بس شوي! ودير بالك من النار.",
+  "text": "لا لا بَسْ شْوَيّْ! ودير بالَكْ من النار.",
   "model": "eleven_v4",
   "voice": "Yo6x25A93cpBAqe9B91H"
  },
  "c569093b6c4c5cc4": {
-  "text": "لا لا، بس شوي! وديري بالِك من النار.",
-  "model": "eleven_v4",
+  "text": "لا لا، بَسّ شوَيّ! وديري بالِك من النار.",
+  "model": "eleven_v3",
   "voice": "Yo6x25A93cpBAqe9B91H"
  },
  "571539402ce93c36": {
@@ -573,8 +573,8 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "bf2cfc10ff8184f5": {
-  "text": "بَعْدْ ساعة األب الطنجرة على الصينيِهْ. ما تخاف!",
-  "model": "eleven_v4",
+  "text": "بَعْدْ ساعَهْ إِءْلِبْ إطّنْجَرَهْ على الصّينيِهْ. ما تخاف!",
+  "model": "eleven_v3",
   "voice": "Yo6x25A93cpBAqe9B91H"
  },
  "4b2cd30e0067726d": {
