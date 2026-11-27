@@ -1,0 +1,18 @@
+[
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 1,
+  "file": "c3ebf1c33b3207fd.t1.mp3",
+  "text": "لَو كُنْتْ مَحَلِّكْ",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 2,
+  "file": "c3ebf1c33b3207fd.t2.mp3",
+  "text": "لَو كُنْت مَحَلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ }
+]
