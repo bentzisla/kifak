@@ -578,8 +578,8 @@
   "voice": "Yo6x25A93cpBAqe9B91H"
  },
  "4b2cd30e0067726d": {
-  "text": "بَعْدْ ساعة األبي الطنجرة على الصينيِهْ. ما تخافي!",
-  "model": "eleven_v4",
+  "text": "بَعْدْ ساعَهْ إِءْلْبِي إطّنْجَرَهْ على الصّينيِهْ. ما تخافي!",
+  "model": "eleven_v3",
   "voice": "Yo6x25A93cpBAqe9B91H"
  },
  "f0140bea6b1495cb": {
@@ -801,7 +801,7 @@
   "voice": "ImbiOuCPuOOSk0iSh31F"
  },
  "e2207fbe777f6cda": {
-  "text": "أريبِهْ؟ خمس دْأايِءْ؟",
+  "text": "أريبِهْ؟ خَمِس دْأايِءْ؟",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
  },
