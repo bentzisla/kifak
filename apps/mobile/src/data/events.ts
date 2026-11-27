@@ -10,7 +10,7 @@ import { MAX_XP_PER_SESSION } from '@app/sync-protocol';
 import { clamp01 } from './normalize';
 
 /** An FSRS grade that was actually applied to a card in this session, with its learning signals (ADR 0018 §2-§3). */
-export type AppliedGrade = { itemId: string; grade: Grade } & Pick<ItemGrade, 'mistake' | 'contrast' | 'recognitionOnly'>;
+export type AppliedGrade = { itemId: string; grade: Grade } & Pick<ItemGrade, 'mistake' | 'contrast' | 'recognitionOnly' | 'spoken'>;
 
 export type SessionEventInput = {
   /** A new UUIDv7 (`newId()`). */
@@ -63,13 +63,15 @@ export function buildSessionEvent(input: SessionEventInput): SessionEvent {
     localDay: input.localDay,
     xp: eventXp(input.xp),
     accuracy: clamp01(input.accuracy),
-    reviews: input.applied.map(({ itemId, grade, mistake, contrast, recognitionOnly }) => ({
+    reviews: input.applied.map(({ itemId, grade, mistake, contrast, recognitionOnly, spoken }) => ({
       itemId,
       grade,
       at,
       ...(mistake ? { mistake: { type: mistake.type, ...(mistake.otherItemId !== undefined ? { otherItemId: mistake.otherItemId } : {}) } } : {}),
       ...(contrast !== undefined ? { contrast } : {}),
       ...(recognitionOnly ? { recognitionOnly: true as const } : {}),
+      // ADR 0027 §2a: the one case the app writes `skill`: the item was said aloud from memory and the recognizer heard it.
+      ...(spoken ? { skill: 'speaking' as const } : {}),
     })),
     ...(input.newItems && input.newItems.length > 0 ? { newItems: [...input.newItems] } : {}),
     ...(activeSeconds !== undefined ? { activeSeconds } : {}),

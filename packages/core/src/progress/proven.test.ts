@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { newCard, review, type CardJson } from '../srs/fsrs';
 import type { SessionEvent, SyncEvent } from '../sync/types';
-import { PROVEN_LEVEL_SHARE, levelWordsRows, provenItems, provenLevel, type LevelVocab } from './proven';
+import { CHECKPOINT_HOLD, PROVEN_LEVEL_SHARE, PROVEN_SPOKEN_SHARE, levelWordsRows, provenItems, provenLevel, spokenItems, type LevelVocab } from './proven';
 
 const t0 = new Date('2026-11-01T10:00:00Z');
 const day = (n: number) => new Date(t0.getTime() + n * 86_400_000);
@@ -89,10 +89,49 @@ describe('provenLevel', () => {
 
   it('reports the words, the untaught ones and the proven ones per level', () => {
     const rows = levelWordsRows(vocab, new Set(proving('A1', 3)));
-    expect(rows.slice(0, 3)).toEqual([
+    expect(rows.slice(0, 3)).toMatchObject([
       { level: 'A1', words: 20, untaught: 2, proven: 3, verifiable: true },
       { level: 'A2', words: 20, untaught: 10, proven: 0, verifiable: true },
       { level: 'B1', words: 5, untaught: 0, proven: 0, verifiable: false },
     ]);
+  });
+});
+
+describe('the speaking part (ADR 0027 §2a)', () => {
+  const said = (itemId: string, grade: 'good' | 'hard' = 'good') => ({ itemId, grade, at: t0.toISOString(), skill: 'speaking' as const });
+
+  it('spokenItems counts a good grade marked speaking, outside the intro session, on a card that is not fading', () => {
+    const events: SyncEvent[] = [
+      session({ newItems: ['w.a'], reviews: [said('w.a')] }),
+      session({ sessionKind: 'review', reviews: [said('w.b'), said('w.c', 'hard'), r('w.d', 'good'), said('w.e')] }),
+    ];
+    const cards = Object.fromEntries(['w.a', 'w.b', 'w.c', 'w.d'].map((id) => [id, fresh()]));
+    expect([...spokenItems(events, cards, t0)]).toEqual(['w.b']);
+    expect(spokenItems(events, cards, day(400)).size).toBe(0);
+  });
+
+  const vocab: LevelVocab = {
+    verifiable: ['A1', 'A2', 'B1'],
+    words: (['A1', 'A2', 'B1'] as const).flatMap((level) => Array.from({ length: 10 }, (_, i) => ({ level, items: [`w.${level}.${i}`] }))),
+  };
+  const ids = (level: string, n: number) => Array.from({ length: n }, (_, i) => `w.${level}.${i}`);
+  const below = new Set([...ids('A1', 10), ...ids('A2', 10)]);
+
+  it('A1 and A2 ask for nothing said aloud', () => {
+    expect(provenLevel(vocab, below).position).toBe(2);
+    expect(provenLevel(vocab, below).rows[0]).toMatchObject({ spoken: 0, needsSpeech: false });
+  });
+
+  it('B1 moves with the smaller share and needs its checkpoint', () => {
+    const answered = new Set([...below, ...ids('B1', 9)]);
+    expect(provenLevel(vocab, answered).position).toBe(2);
+    const some = provenLevel(vocab, answered, { spoken: new Set(ids('B1', 2)), checkpointUnits: new Set() });
+    expect(some.position).toBeCloseTo(2 + 2 / 10 / PROVEN_SPOKEN_SHARE);
+    expect(some.rows[2]).toMatchObject({ spoken: 2, needsSpeech: true, checkpointPassed: false });
+    const noCheckpoint = provenLevel(vocab, answered, { spoken: new Set(ids('B1', 5)), checkpointUnits: new Set(['u24']) });
+    expect(noCheckpoint.position).toBeCloseTo(2 + CHECKPOINT_HOLD);
+    expect(noCheckpoint.level).toBe('A2');
+    const all = provenLevel(vocab, answered, { spoken: new Set(ids('B1', 5)), checkpointUnits: new Set(['u42']) });
+    expect(all).toMatchObject({ position: 3, level: 'B1' });
   });
 });
