@@ -5,7 +5,7 @@ ships this log (open item D9, closed in 1.10.36): learners see only `whatsNew` i
 `apps/mobile/src/data/changelog.ts`, one sentence for each change a learner feels. Add an entry here with every
 version bump (`docs/release.md` §1).
 
-## 1.10.68 (2026-11-26)
+## 1.10.68 (2026-11-27)
 
 - רשימת אוצר המילים של B1 (ADR 0022, ADR 0027 §2, פריט I44, שורה 9 בתכנית ההשוואה לדואולינגו): 395 שורות חדשות ב-`content/reference/level-vocab.yaml`. 87 מהן מילים שהקורס כבר מלמד (המילים הבודדות של U25 עד U33 שלא היו ברשימת A1 ו-A2, ועוד כמה מיחידות קודמות), ו-308 מתוכננות ליחידות U34 עד U42 לפי הנושאים של docs/07 §5. הבודק לא יעביר יחידה חדשה בלי המילים שתוכננו לה.
 - B1 נוספה ל-`verifiable`: הסימון "שולט ב" במפת הרמות ממשיך מעבר ל-A2 לפי חלק מילות B1 שהוכחו. המילים המתוכננות נספרות נגד הרמה, ולכן אי אפשר להוכיח B1 עד שהיחידות ייכתבו.
