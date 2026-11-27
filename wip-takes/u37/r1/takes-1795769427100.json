@@ -1,0 +1,74 @@
+[
+ {
+  "key": "404bb25b8afd5882",
+  "take": 2,
+  "file": "404bb25b8afd5882.t2.mp3",
+  "text": "شو بْتِعْمَلْ أَبْل ما تروح على إشُّغُلْ؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "17f8848122b4fac4",
+  "take": 2,
+  "file": "17f8848122b4fac4.t2.mp3",
+  "text": "شو بِتِعِمْلي أَبْل ما تروحي على إشُّغُلْ؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "3ef223ffc45c8de0",
+  "take": 2,
+  "file": "3ef223ffc45c8de0.t2.mp3",
+  "text": "طيّب. وين بِدِّك نروح؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ {
+  "key": "b5915f6b161c31ec",
+  "take": 2,
+  "file": "b5915f6b161c31ec.t2.mp3",
+  "text": "بالأهوِهْ اللي جنب البحر؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ {
+  "key": "2d2922135816ee36",
+  "take": 2,
+  "file": "2d2922135816ee36.t2.mp3",
+  "text": "شو اسمها؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ {
+  "key": "3add0d357fd76292",
+  "take": 2,
+  "file": "3add0d357fd76292.t2.mp3",
+  "text": "يا سلام! وبَعْدْ الأكل؟",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ {
+  "key": "8cbcf08e32b5f3c5",
+  "take": 2,
+  "file": "8cbcf08e32b5f3c5.t2.mp3",
+  "text": "بِدَّك نفس الجبنِهْ اللي اشتريتها مبارح؟",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ {
+  "key": "1565232a08650f18",
+  "take": 2,
+  "file": "1565232a08650f18.t2.mp3",
+  "text": "بِدِّك نفس الجبنِهْ اللي اشتريتيها مبارح؟",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ {
+  "key": "34cdadd024ade9e0",
+  "take": 2,
+  "file": "34cdadd024ade9e0.t2.mp3",
+  "text": "وهُوِّهْ حلو؟",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ }
+]
