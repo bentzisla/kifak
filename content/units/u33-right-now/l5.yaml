@@ -154,6 +154,24 @@ exercises:
       heTranslit: אַלְלַה יְסַלְמַכּ!
     userTask: say
     hintHe: שאלוהים ישמור עליך! (התשובה להתראות)
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: شو عم بصير؟
+      heTranslit: שוּ עַם בְּצִיר?
+    he: מה קורה (עכשיו)?
+  - ar:
+      ar: بعد خمس دقايق
+      heTranslit: בַּעְד ח'ַמְס דַאאַיֶא
+    he: בעוד חמש דקות
+  - ar:
+      ar: باص
+      heTranslit: בַּאס
+    he: אוטובוס
+  - ar:
+      ar: دوشة
+      heTranslit: דּוֹשֶה
+    he: רעש
 - kind: say_he_to_ar
   promptHe: מה קורה עכשיו?
   target:

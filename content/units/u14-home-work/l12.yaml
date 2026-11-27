@@ -57,14 +57,31 @@ exercises:
   item: w.shareek
 - kind: intro_card
   item: c.khallis
-- kind: listen_select
-  prompt: w.shareek
-  options:
-  - מברשת
-  - שותף
-  - ארון
-  - מפתח
-  answer: 1
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: شريك
+      heTranslit: שְרִיכּ
+    he: שותף
+  - ar:
+      ar: رتّب / رتّبي
+      heTranslit: רַתֵּבּ / רַתְּבִּי
+      byGender:
+        m:
+          ar: رتّب
+          heTranslit: רַתֵּבּ
+        f:
+          ar: رتّبي
+          heTranslit: רַתְּבִּי
+    he: "{סדר|סדרי}!"
+  - ar:
+      ar: فرشاية
+      heTranslit: פֻרְשַאיֶה
+    he: מברשת
+  - ar:
+      ar: جوّا
+      heTranslit: ג'וַּא
+    he: בפנים
 - kind: say_he_to_ar
   promptHe: "{סדר|סדרי} את החדר!"
   target:

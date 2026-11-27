@@ -73,6 +73,25 @@ exercises:
   - كانت
   - عندي
   - بيت
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: كان عنده / كان عندها
+      heTranslit: כַּאן עִנְדוֹ / כַּאן עִנְדְהַא
+    he: היה לו / היה לה
+  - ar:
+      ar: كيف كان؟
+      heTranslit: כִּיף כַּאן?
+    he: איך היה?
+  - ar:
+      ar: شو كان هون؟
+      heTranslit: שוּ כַּאן הוֹן?
+    he: מה היה כאן?
+  - ar:
+      ar: الحمد لله
+      arVocalized: الحَمْد لِله
+      heTranslit: אִלְחַמְדִלְלַה
+    he: ברוך השם
 - kind: type_ar
   promptHe: הייתה לה דירה
   answers:

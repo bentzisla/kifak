@@ -146,6 +146,24 @@ exercises:
       heTranslit: תַמַאם. מַע אִסַּלַאמֶה!
     userTask: speak
     hintHe: "{אמור|אמרי} בסדר ו{היפרד|היפרדי}"
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: لحدّ
+      heTranslit: לַחַדּ
+    he: עד (זמן)
+  - ar:
+      ar: طريق
+      heTranslit: טַרִיא
+    he: דרך
+  - ar:
+      ar: زحمة
+      heTranslit: זַחְמֶה
+    he: עומס
+  - ar:
+      ar: أزمة
+      heTranslit: אַזְמֶה
+    he: פקק
 - kind: say_he_to_ar
   promptHe: אני {נוהג|נוהגת} עד חיפה
   target:

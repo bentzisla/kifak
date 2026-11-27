@@ -66,6 +66,19 @@ exercises:
   - شباك
   - تخت
   - باب
+- kind: fill_gap
+  meaningHe: סגור את הדלת (פונים לגבר)
+  explainHe: "פונים לגבר: {ar:سكّر}. לאישה: {ar:سكّري}. כאן זה \"סגור\", ולא סוכר."
+  sentence:
+    ar: سكّر الباب.
+    heTranslit: סַכֵּר אִלְבַּאבּ.
+  gapIndex: 0
+  options:
+  - سكّر
+  - افتح
+  - شباك
+  - دفتر
+  answer: 0
 - kind: type_translit
   prompt:
     ar: دفتر
@@ -93,19 +106,6 @@ exercises:
   - باب
   - افتح
   - خزانة
-- kind: fill_gap
-  meaningHe: סגור את הדלת (פונים לגבר)
-  explainHe: "פונים לגבר: {ar:سكّر}. לאישה: {ar:سكّري}. כאן זה \"סגור\", ולא סוכר."
-  sentence:
-    ar: سكّر الباب.
-    heTranslit: סַכֵּר אִלְבַּאבּ.
-  gapIndex: 0
-  options:
-  - سكّر
-  - افتح
-  - شباك
-  - دفتر
-  answer: 0
 - kind: say_he_to_ar
   promptHe: איפה המטבח?
   target:

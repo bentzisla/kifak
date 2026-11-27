@@ -81,6 +81,24 @@ exercises:
   - بكرا
   - مبارح
   answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بغنّي
+      heTranslit: בַּע'ַנִּי
+    he: אני {שר|שרה}
+  - ar:
+      ar: بصحى
+      heTranslit: בַּצְחַא
+    he: אני {מתעורר|מתעוררת}
+  - ar:
+      ar: بقوم
+      heTranslit: בְּאוּם
+    he: אני {קם|קמה}
+  - ar:
+      ar: بقرا
+      heTranslit: בַּאְרַא
+    he: אני {קורא|קוראת}
 - kind: listen_type
   meaningHe: 'לפעמים אני {שר|שרה}'
   audio:

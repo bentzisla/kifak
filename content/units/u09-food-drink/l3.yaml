@@ -43,6 +43,31 @@ exercises:
   item: w.enab
 - kind: intro_card
   item: w.rumman
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: صحّتين
+      heTranslit: צַחְתֵין
+    he: בתיאבון
+  - ar:
+      ar: زاكي / زاكية
+      heTranslit: זַאכִּי / זַאכְיֶה
+    he: טעים / טעימה
+  - ar:
+      ar: حلو / حلوة
+      heTranslit: חִלוּ / חִלְוֶה
+    he: מתוק / מתוקה
+  - ar:
+      ar: شبعان / شبعانة
+      heTranslit: שַבְּעַאן / שַבְּעַאנֶה
+      byGender:
+        m:
+          ar: شبعان
+          heTranslit: שַבְּעַאן
+        f:
+          ar: شبعانة
+          heTranslit: שַבְּעַאנֶה
+    he: שבע / שבעה
 - kind: listen_type
   audio: c.sahhteen
   answers:
@@ -116,11 +141,6 @@ exercises:
   target:
     ar: ما في حليب. بدّي قهوة بس
     heTranslit: מַא פִי חַלִיבּ. בִּדִּי אַהְוֶה בַּס
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: הענבים מתוקים, וגם הרימון מתוק"
-  target:
-    ar: العنب حلو، والرمّان حلو كمان
-    heTranslit: אִלְעִנַבּ חִלוּ, וּאִרֻּמַּאן חִלוּ כַּמַאן
 - kind: speak_respond
   questionAudio:
     ar: تفضّل، صحّتين! / تفضّلي، صحّتين!

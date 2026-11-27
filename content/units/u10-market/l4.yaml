@@ -68,13 +68,16 @@ exercises:
   - גם
   answer: 1
   explainHe: '{ar:ثاني} = אחר (וגם "שני"). "עוד אחד" אומרים {ar:كمان واحد}.'
-- kind: listen_type
-  meaningHe: 'יש לבנה בחנות?'
-  audio:
+- kind: listen_select
+  prompt:
     ar: في لبنة في الدكّان؟
     heTranslit: פִי לַבַּנֶה פִי אִדֻּכַּאן?
-  answers:
-  - في لبنة في الدكّان؟
+  options:
+  - יש לבנה בחנות?
+  - בוא / בואי
+  - חכה / חכי
+  - אחר
+  answer: 0
 - kind: intro_card
   item: w.mishmish
 - kind: tile_build
@@ -114,7 +117,11 @@ exercises:
   target:
     ar: في أرخص؟
     heTranslit: פִי אַרְחַ'צ?
-- kind: type_ar
-  promptHe: משמש
-  answers:
-  - مشمش
+- kind: listen_select
+  prompt: w.mishmish
+  options:
+  - משמש
+  - פלפל
+  - לבנה
+  - אחר
+  answer: 0

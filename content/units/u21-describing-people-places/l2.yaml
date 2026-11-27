@@ -92,6 +92,17 @@ exercises:
   distractors:
   - كسلانة
   - هادية
+- kind: what_would_you_say
+  situationHe: מספרים על ג'ודי, שהיא חרוצה.
+  options:
+  - ar: جودي شاطر.
+    heTranslit: ג'וּדִי שַאטֵר.
+  - ar: جودي شاطرين.
+    heTranslit: ג'וּדִי שַאטְרִין.
+  - ar: جودي شاطرة.
+    heTranslit: ג'וּדִי שַאטְרֶה.
+  answer: 2
+  explainHe: ג'ודי היא ילדה, ולכן התואר מקבל {ar:ـة} ונהיה {ar:شاطرة}. {ar:شاطر} הוא לזכר, ו{ar:شاطرين} הוא לרבים.
 - kind: type_translit
   prompt:
     ar: شاطرين
@@ -110,17 +121,6 @@ exercises:
   - ar: جودي طيّبة وشاطرة، بس مش هادية.
     heTranslit: ג'וּדִי טַיְּבֶּה וְשַאטְרֶה, בַּס מִש הַאדְיֶה.
   answer: 2
-- kind: what_would_you_say
-  situationHe: מספרים על ג'ודי, שהיא חרוצה.
-  options:
-  - ar: جودي شاطر.
-    heTranslit: ג'וּדִי שַאטֵר.
-  - ar: جودي شاطرين.
-    heTranslit: ג'וּדִי שַאטְרִין.
-  - ar: جودي شاطرة.
-    heTranslit: ג'וּדִי שַאטְרֶה.
-  answer: 2
-  explainHe: ג'ודי היא ילדה, ולכן התואר מקבל {ar:ـة} ונהיה {ar:شاطرة}. {ar:شاطر} הוא לזכר, ו{ar:شاطرين} הוא לרבים.
 - kind: say_he_to_ar
   promptHe: השיער שלה ארוך
   target:

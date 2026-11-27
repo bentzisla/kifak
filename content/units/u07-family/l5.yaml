@@ -97,6 +97,31 @@ exercises:
   - متجوّزة
   - أختي
   - كبير
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: زغير / زغيرة
+      heTranslit: זְע'ִיר / זְע'ִירֶה
+    he: קטן / קטנה
+  - ar:
+      ar: متجوّز / متجوّزة
+      heTranslit: מִתְג'ַוֵּז / מִתְג'ַוְּזֶה
+      byGender:
+        m:
+          ar: متجوّز
+          heTranslit: מִתְג'ַוֵּז
+        f:
+          ar: متجوّزة
+          heTranslit: מִתְג'ַוְּזֶה
+    he: "{נשוי|נשואה}"
+  - ar:
+      ar: كبير / كبيرة
+      heTranslit: כְּבִּיר / כְּבִּירֶה
+    he: גדול / גדולה
+  - ar:
+      ar: ما شاء الله
+      heTranslit: מַאשַאלְלַה
+    he: ברוך השם
 - kind: say_he_to_ar
   promptHe: אחותי קטנה
   target:
