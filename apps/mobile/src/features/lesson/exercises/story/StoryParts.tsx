@@ -80,7 +80,7 @@ export function StoryChatHeader({ titleHe, sceneHe, cast }: { titleHe: string; s
             {titleHe}
           </AppText>
           <AppText variant="heSmall" color="textSecondary" style={{ textAlign: textAlignStart }}>
-            {cast.map((ch) => ch.nameHe).join(' ו')}
+            {cast.length > 2 ? `${cast.slice(0, -1).map((ch) => ch.nameHe).join(', ')} ו${cast[cast.length - 1]!.nameHe}` : cast.map((ch) => ch.nameHe).join(' ו')}
           </AppText>
         </View>
       </View>
