@@ -477,7 +477,7 @@
   "pick": "r1 5d6e9257f6a2ffe9.t1.mp3, Ben 2026-11-27"
  },
  "46ea1ba0e774cb33": {
-  "text": "ألّبي الرز شوي.",
+  "text": "أَلّْبِي إِرُّزّ شوَيّ.",
   "model": "eleven_v4",
   "voice": "Yo6x25A93cpBAqe9B91H"
  },
@@ -683,7 +683,7 @@
   "voice": "rFDdsCQRZCUL8cPOWtnP"
  },
  "58a00a39836c693c": {
-  "text": "هلّأ األبي الطنجرة على الصينيِهْ. ما تخافي!",
+  "text": "هَلَّأ ءْلْبِي إطّنْجَرَهْ على الصّينيِهْ. ما تخافي!",
   "model": "eleven_v4",
   "voice": "Yo6x25A93cpBAqe9B91H"
  },
@@ -834,7 +834,7 @@
   "voice": "ImbiOuCPuOOSk0iSh31F"
  },
  "d62b2391c734ace1": {
-  "text": "ولو! وإِزا في مشكلِهْ، رنّي عليّ.",
+  "text": "ولو! وإِزا في مُشْكْلِهْ، رنّي عليّ.",
   "model": "eleven_v4",
   "voice": "ImbiOuCPuOOSk0iSh31F"
  },
@@ -854,7 +854,7 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "c346117fda562ede": {
-  "text": "خلّينا نروح على إسُّوءْ بكرا الصبح.",
+  "text": "خَلّينا نْروح عَلَى السّوءْ بُكْرا الصُّبُح.",
   "model": "eleven_v4",
   "voice": "Yo6x25A93cpBAqe9B91H"
  },
@@ -1113,7 +1113,7 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "3342a7c985836d9a": {
-  "text": "وبكرا عِنّا اجتماع مع الزبون. لا تنسى!",
+  "text": "وبكرا عِنّا اجتماع مع الزَّبُون. لا تنسى!",
   "model": "eleven_v4",
   "voice": "g3YpdjT1OTh9cunaumJs"
  },
@@ -1143,7 +1143,7 @@
   "voice": "g3YpdjT1OTh9cunaumJs"
  },
  "2d7ce36e5204fff8": {
-  "text": "الساعة تسعة الصبح. تعالي بكّير!",
+  "text": "السّاعَهْ تسعة الصبح. تْعالي بَكّير!",
   "model": "eleven_v4",
   "voice": "g3YpdjT1OTh9cunaumJs"
  },
@@ -1309,7 +1309,7 @@
   "voice": "Yo6x25A93cpBAqe9B91H"
  },
  "66eaacd0a1939f18": {
-  "text": "روح على إسُّوءْ.",
+  "text": "روح على السّوءْ.",
   "model": "eleven_v4",
   "voice": "Yo6x25A93cpBAqe9B91H"
  },
@@ -1329,7 +1329,7 @@
   "voice": "Yo6x25A93cpBAqe9B91H"
  },
  "f5055caec36caf7d": {
-  "text": "أُمْ سمير، في مشكلِهْ كبيرِهْ! أنا خايف.",
+  "text": "أُمْ سمير، في مُشْكْلِهْ كبيرِهْ! أنا خايف.",
   "model": "eleven_v4",
   "voice": "ImbiOuCPuOOSk0iSh31F"
  },
