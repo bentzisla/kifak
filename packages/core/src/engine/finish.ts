@@ -23,6 +23,8 @@ export interface ItemGrade {
    * otherwise passes it to `review`, which moves the card only when it is due and never changes its difficulty.
    */
   recognitionOnly?: true;
+  /** ADR 0027 §2a: the grade is `good` or `easy` and the item was said aloud from memory, heard by the recognizer (`ItemOutcome.spoken`). */
+  spoken?: true;
 }
 
 export interface SessionSummary {
@@ -220,6 +222,7 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
       ...(recognitionOnly ? { recognitionOnly: true as const } : {}),
       ...(grade === 'again' && o.mistake ? { mistake: o.mistake } : {}),
       ...(grade !== 'again' && o.contrast ? { contrast: o.contrast } : {}),
+      ...((grade === 'good' || grade === 'easy') && o.spoken ? { spoken: true as const } : {}),
     }];
   });
   const hasGrade = new Set(itemGrades.map((g) => g.itemId));

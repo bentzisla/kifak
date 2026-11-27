@@ -47,7 +47,13 @@ export function useLevel(paceOverrideMinutes?: number): LearnerLevel {
     () => studyPace({ recentXpByDay: recentXpDays, dailyGoalMinutes: minutes, ...(lessonMinutes !== undefined ? { lessonMinutes } : {}) }),
     [recentXpDays, minutes, lessonMinutes],
   );
-  const proven = useMemo(() => provenLevel(levelVocab, provenItems), [provenItems]);
+  const spoken = useAppStore((s) => s.spoken);
+  // ADR 0027 §2a: the checkpoints behind the learner on the path (a completed step).
+  const checkpointUnits = useMemo(
+    () => new Set(steps.slice(0, path.nextIndex).flatMap((st) => (st.kind === 'checkpoint' ? [st.unitId] : []))),
+    [steps, path],
+  );
+  const proven = useMemo(() => provenLevel(levelVocab, provenItems, { spoken, checkpointUnits }), [provenItems, spoken, checkpointUnits]);
   return useMemo(() => {
     const capped = cappedCompletedLessons(sections, completedLessons, catchUpLevelCap(teaching));
     return {

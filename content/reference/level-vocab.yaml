@@ -8,7 +8,7 @@
 #            راح, أبوي for أب). Otherwise ar must be one of its items' forms (text, byGender, hearAlso, acceptedVariants).
 #   catchUp: the released unit the word belongs to; a catch-up lesson there will teach it (ADR 0023). Replace with
 #            items once that lesson is written.
-# A level's list must be here before its section is written (B1 before u33). Draft list (2026-10-24, from a sweep of
+# A level's list must be here before its section is written (B1+ before u43). Draft list (2026-10-24, from a sweep of
 # basic A1-A2 Levantine vocabulary against the lexicon, then an independent blind list of 689 words compared with both);
 # a native teacher's check is open item K36.
 levels:   # level: [first, last] unit of the section that completes it (docs/07-syllabus.md §5)
@@ -19,7 +19,7 @@ levels:   # level: [first, last] unit of the section that completes it (docs/07-
   B2: [u53, u62]
   C1: [u63, u72]
   C2: [u73, u82]
-verifiable: [A1, A2]   # ADR 0027 §2: levels whose list is complete, so the app can prove a learner against it. Add B1 when its list is written (open item A5).
+verifiable: [A1, A2, B1]   # ADR 0027 §2: levels whose list is complete, so the app can prove a learner against it. B1 since 2026-11-26; its planned words count against it until u34-u42 teach them.
 words:
   # Personal pronouns
   - { level: A1, ar: أنا, he: אני, items: [w.ana] }
@@ -687,3 +687,410 @@ words:
   - { level: B1, ar: جودة, he: איכות, catchUp: u28 }
   - { level: B1, ar: مدّة, he: משך זמן, catchUp: u22 }
   - { level: A2, ar: حاول, he: ניסה, items: [c.haawalt], lemma: true }
+  # B1 (ADR 0022, ADR 0027 §2; written 2026-11-26, model-written like the rest: native check P8 in docs/native-review-backlog.md).
+  # Taught already: the single words of u25-u33 that the A1-A2 list does not hold.
+  - { level: B1, ar: زميل, he: עמית לעבודה, items: [w.zameel] }
+  - { level: B1, ar: مدير, he: מנהל, items: [w.mudeer] }
+  - { level: B1, ar: دوام, he: שעות העבודה, items: [w.dawaam] }
+  - { level: B1, ar: ولو, he: אין בעד מה, items: [w.walaw] }
+  - { level: B1, ar: زيارة, he: ביקור, items: [w.ziyara] }
+  - { level: B1, ar: فنجان, he: ספל קפה קטן, items: [w.finjan] }
+  - { level: B1, ar: سادة, he: בלי סוכר (קפה), items: [w.saade] }
+  - { level: B1, ar: وسط, he: בינוני (סוכר), items: [w.wasat] }
+  - { level: B1, ar: عيد, he: חג, items: [w.3eed] }
+  - { level: B1, ar: رمضان, he: רמדאן, items: [w.ramadan] }
+  - { level: B1, ar: صايم, he: צם, items: [w.saayem] }
+  - { level: B1, ar: معمول, he: מעמול (עוגיות החג), items: [w.ma3mool] }
+  - { level: B1, ar: عرس, he: חתונה, items: [w.3irs] }
+  - { level: B1, ar: حفلة, he: מסיבה, items: [w.hafle] }
+  - { level: B1, ar: عزا, he: "בית האבלים, ניחום אבלים", items: [w.3aza] }
+  - { level: B1, ar: حارة, he: שכונה, items: [w.hara] }
+  - { level: B1, ar: مقتنع, he: משוכנע, items: [w.mi2tine3] }
+  - { level: B1, ar: مساعدة, he: עזרה, items: [w.musaa3ade] }
+  - { level: B1, ar: مستعجل, he: ממהר, items: [w.mista3jil] }
+  - { level: B1, ar: مكيّف, he: מזגן, items: [w.mukayyef] }
+  - { level: B1, ar: عطلان, he: מקולקל (לא עובד), items: [w.3atlaan] }
+  - { level: B1, ar: شغّال, he: "עובד, פועל (מכשיר)", items: [w.shaghghaal] }
+  - { level: B1, ar: خربان, he: שבור, items: [w.kharbaan] }
+  - { level: B1, ar: شوب, he: חום (מזג אוויר), items: [w.shob] }
+  - { level: B1, ar: ضروري, he: דחוף, items: [w.daruuri] }
+  - { level: B1, ar: فنّي, he: טכנאי, items: [w.fanni] }
+  - { level: B1, ar: تصليح, he: תיקון, items: [w.taslee7] }
+  - { level: B1, ar: مقطوع, he: "מנותק, לא זורם (מים, חשמל)", items: [w.maqtoo3] }
+  - { level: B1, ar: والله, he: באמת, items: [w.wallah] }
+  - { level: B1, ar: ماشي, he: בסדר, items: [w.maashi] }
+  - { level: B1, ar: مسكين, he: מסכן, items: [w.miskeen] }
+  - { level: B1, ar: صاحبي, he: החבר שלי, items: [w.saahbi] }
+  - { level: B1, ar: فضيحة, he: שערורייה, items: [w.fadeeha] }
+  - { level: B1, ar: مجنون, he: משוגע, items: [w.majnoon] }
+  - { level: B1, ar: مشروع, he: פרויקט, items: [w.mashroo3] }
+  - { level: B1, ar: فريق, he: צוות, items: [w.fareeq] }
+  - { level: B1, ar: تقرير, he: דוח, items: [w.taqreer] }
+  - { level: B1, ar: موضوع, he: נושא, items: [w.mawdoo3] }
+  - { level: B1, ar: ملفّ, he: קובץ, items: [w.milaff] }
+  - { level: B1, ar: ملاحظات, he: הערות, items: [w.mulahazat] }
+  - { level: B1, ar: صفحة, he: עמוד, items: [w.safha] }
+  - { level: B1, ar: عيادة, he: מרפאה, items: [w.3iyade] }
+  - { level: B1, ar: استقبال, he: קבלה (הדלפק בכניסה), items: [w.istiqbal] }
+  - { level: B1, ar: هويّة, he: תעודת זהות, items: [w.hawiyye] }
+  - { level: B1, ar: طوارئ, he: מיון (חדר מיון), items: [w.tawari] }
+  - { level: B1, ar: وجع, he: כאב, items: [w.waja3] }
+  - { level: B1, ar: حرارة, he: חום (של הגוף), items: [w.harara] }
+  - { level: B1, ar: دايخ, he: מסוחרר, items: [w.dayikh] }
+  - { level: B1, ar: فحص, he: בדיקה (אצל הרופא), items: [w.fahs] }
+  - { level: B1, ar: تحاليل, he: בדיקות מעבדה (בדיקות דם), items: [w.tahaleel] }
+  - { level: B1, ar: خطير, he: "רציני, מסוכן", items: [w.khateer] }
+  - { level: B1, ar: دوا, he: תרופה, items: [w.dawa] }
+  - { level: B1, ar: وصفة, he: מרשם, items: [w.wasfe] }
+  - { level: B1, ar: حساسية, he: "אלרגיה, רגישות", items: [w.hasasiyye] }
+  - { level: B1, ar: أنتيبيوتيك, he: אנטיביוטיקה, items: [w.antibiyotik] }
+  - { level: B1, ar: شراب, he: סירופ (תרופה), items: [w.sharaab] }
+  - { level: B1, ar: إبرة, he: זריקה, items: [w.ibre] }
+  - { level: B1, ar: قاعد, he: יושב, items: [w.qaa3ed] }
+  - { level: B1, ar: واقف, he: עומד, items: [w.waaqef] }
+  - { level: B1, ar: نايم, he: ישן, items: [w.naayem] }
+  - { level: B1, ar: صاحي, he: ער, items: [w.saa7i] }
+  - { level: B1, ar: عارف, he: יודע, items: [w.3aaref] }
+  - { level: B1, ar: شايف, he: רואה, items: [w.shaayef] }
+  - { level: B1, ar: سامع, he: שומע, items: [w.saame3] }
+  - { level: B1, ar: مستنّي, he: מחכה, items: [w.mistanni] }
+  - { level: B1, ar: طالع, he: יוצא, items: [w.taale3] }
+  - { level: B1, ar: راجع, he: חוזר, items: [w.raaje3] }
+  - { level: B1, ar: مسافر, he: נוסע, items: [w.msaafer] }
+  # Taught in u01-u33 by another item, and needed by a B1 unit below.
+  - { level: B1, ar: عم, he: "עכשיו, באמצע (לפני פועל)", items: [g.3am_vs_b] }
+  - { level: B1, ar: حضّر, he: הכין, items: [c.bahadder], lemma: true }
+  - { level: B1, ar: تفرّج على, he: צפה ב-, items: [f.batfarraj_3ala_X], lemma: true }
+  - { level: B1, ar: فاهم, he: מבין, items: [c.faahem_3alayy] }
+  - { level: B1, ar: فلفل, he: פלפל, items: [w.filfil] }
+  - { level: B1, ar: مسموح, he: מותר, items: [w.masmooh] }
+  - { level: B1, ar: ممنوع, he: אסור, items: [w.mamnoo3, f.mamnoo3_X] }
+  - { level: B1, ar: رسالة, he: "הודעה, מכתב", items: [w.risale] }
+  - { level: B1, ar: كيس, he: שקית, items: [w.kees] }
+  - { level: B1, ar: كيكة, he: עוגה, items: [w.ka3ke] }
+  - { level: B1, ar: مضطرّ, he: "נאלץ, חייב", items: [w.mudtarr] }
+  - { level: B1, ar: اللي, he: "ש-, אשר", items: [c.illi] }
+  - { level: B1, ar: بالعكس, he: להפך, items: [w.bil3aks] }
+  - { level: B1, ar: خايف, he: מפחד, items: [w.khaayef] }
+  - { level: B1, ar: لطيف, he: "נחמד, עדין", items: [w.latif] }
+  - { level: B1, ar: زبون, he: לקוח, items: [w.zabun] }
+  - { level: B1, ar: عنوان, he: כתובת, items: [w.3unwaan] }
+  - { level: B1, ar: برد, he: קור, items: [w.bard] }
+  - { level: B1, ar: صيف, he: קיץ, items: [w.seef] }
+  # Planned: u34 (הוראות ואיסורים, docs/07 §5)
+  - { level: B1, ar: شال, he: "הרים, הוריד", plan: u34 }
+  - { level: B1, ar: قلّب, he: "הפך, ערבב (בסיר)", plan: u34 }
+  - { level: B1, ar: خلط, he: ערבב, plan: u34 }
+  - { level: B1, ar: قطّع, he: חתך לחתיכות, plan: u34 }
+  - { level: B1, ar: قصّ, he: "גזר, חתך", plan: u34 }
+  - { level: B1, ar: قشّر, he: קילף, plan: u34 }
+  - { level: B1, ar: غلى, he: "הרתיח, רתח", plan: u34 }
+  - { level: B1, ar: قلى, he: טיגן, plan: u34 }
+  - { level: B1, ar: شوى, he: צלה, plan: u34 }
+  - { level: B1, ar: سخّن, he: חימם, plan: u34 }
+  - { level: B1, ar: برّد, he: קירר, plan: u34 }
+  - { level: B1, ar: غطّى, he: כיסה, plan: u34 }
+  - { level: B1, ar: صبّ, he: מזג, plan: u34 }
+  - { level: B1, ar: زاد, he: הוסיף, plan: u34 }
+  - { level: B1, ar: داق, he: טעם, plan: u34 }
+  - { level: B1, ar: خلّى, he: "השאיר, נתן ל-", plan: u34 }
+  - { level: B1, ar: انتبه, he: שם לב, plan: u34 }
+  - { level: B1, ar: استعجل, he: מיהר, plan: u34 }
+  - { level: B1, ar: طنجرة, he: סיר, plan: u34 }
+  - { level: B1, ar: مقلاية, he: מחבת, plan: u34 }
+  - { level: B1, ar: فرن, he: תנור, plan: u34 }
+  - { level: B1, ar: غاز, he: "כיריים, גז", plan: u34 }
+  - { level: B1, ar: نار, he: אש, plan: u34 }
+  - { level: B1, ar: بهارات, he: תבלינים, plan: u34 }
+  - { level: B1, ar: توم, he: שום, plan: u34 }
+  - { level: B1, ar: طحين, he: קמח, plan: u34 }
+  - { level: B1, ar: طبخة, he: תבשיל, plan: u34 }
+  - { level: B1, ar: مقلوبة, he: מקלובה, plan: u34 }
+  - { level: B1, ar: مستوي, he: "מבושל, מוכן", plan: u34 }
+  - { level: B1, ar: نيّ, he: "נא, לא מבושל", plan: u34 }
+  - { level: B1, ar: بالراحة, he: "בעדינות, בלי למהר", plan: u34 }
+  # Planned: u35 (אותו, לו, לי, docs/07 §5)
+  - { level: B1, ar: ورجى, he: הראה, plan: u35 }
+  - { level: B1, ar: خبّر, he: "סיפר, הודיע", plan: u35 }
+  - { level: B1, ar: ردّ, he: "השיב, ענה", plan: u35 }
+  - { level: B1, ar: رجّع, he: החזיר, plan: u35 }
+  - { level: B1, ar: وصّل, he: "הסיע, העביר", plan: u35 }
+  - { level: B1, ar: استلف, he: לווה, plan: u35 }
+  - { level: B1, ar: ديّن, he: הלווה, plan: u35 }
+  - { level: B1, ar: هدى, he: נתן במתנה, plan: u35 }
+  - { level: B1, ar: فهّم, he: "הסביר, הבהיר", plan: u35 }
+  - { level: B1, ar: وعد, he: הבטיח, plan: u35 }
+  - { level: B1, ar: سامح, he: סלח, plan: u35 }
+  - { level: B1, ar: شكر, he: הודה, plan: u35 }
+  - { level: B1, ar: سلّم على, he: "בירך לשלום, מסר ד\"ש", plan: u35 }
+  - { level: B1, ar: دقّ, he: "צלצל, דפק", plan: u35 }
+  - { level: B1, ar: ناول, he: "הגיש, העביר", plan: u35 }
+  - { level: B1, ar: ضيّع, he: איבד, plan: u35 }
+  - { level: B1, ar: لاقى, he: מצא, plan: u35 }
+  - { level: B1, ar: مسك, he: "תפס, החזיק", plan: u35 }
+  - { level: B1, ar: كبّ, he: "זרק, שפך", plan: u35 }
+  - { level: B1, ar: خبّى, he: החביא, plan: u35 }
+  - { level: B1, ar: فتّش على, he: חיפש, plan: u35 }
+  - { level: B1, ar: ذكّر, he: הזכיר ל-, plan: u35 }
+  - { level: B1, ar: مفاجأة, he: הפתעה, plan: u35 }
+  - { level: B1, ar: شمعة, he: נר, plan: u35 }
+  - { level: B1, ar: سرّ, he: סוד, plan: u35 }
+  - { level: B1, ar: خبر, he: "ידיעה, חדשה", plan: u35 }
+  - { level: B1, ar: ياه, he: "אותו (אחרי \"לי\", \"לך\")", plan: u35 }
+  - { level: B1, ar: ياها, he: "אותה (אחרי \"לי\", \"לך\")", plan: u35 }
+  - { level: B1, ar: علبة, he: קופסה, plan: u35 }
+  # Planned: u36 (אם ולו, docs/07 §5)
+  - { level: B1, ar: لولا, he: לולא, plan: u36 }
+  - { level: B1, ar: وإلّا, he: "אחרת, או ש-", plan: u36 }
+  - { level: B1, ar: مستحيل, he: בלתי אפשרי, plan: u36 }
+  - { level: B1, ar: احتمال, he: "סיכוי, אפשרות", plan: u36 }
+  - { level: B1, ar: فرصة, he: הזדמנות, plan: u36 }
+  - { level: B1, ar: حظّ, he: מזל, plan: u36 }
+  - { level: B1, ar: لوتو, he: לוטו, plan: u36 }
+  - { level: B1, ar: فقير, he: עני, plan: u36 }
+  - { level: B1, ar: حلم, he: חלום, plan: u36 }
+  - { level: B1, ar: حلم, he: חלם, plan: u36 }
+  - { level: B1, ar: تمنّى, he: "איחל, קיווה", plan: u36 }
+  - { level: B1, ar: أمل, he: תקווה, plan: u36 }
+  - { level: B1, ar: تغيّر, he: השתנה, plan: u36 }
+  - { level: B1, ar: نجح, he: הצליח, plan: u36 }
+  - { level: B1, ar: فشل, he: נכשל, plan: u36 }
+  - { level: B1, ar: بدل ما, he: במקום ש-, plan: u36 }
+  - { level: B1, ar: على شرط, he: בתנאי ש-, plan: u36 }
+  - { level: B1, ar: حتّى لو, he: אפילו אם, plan: u36 }
+  - { level: B1, ar: المهمّ, he: העיקר, plan: u36 }
+  - { level: B1, ar: نتيجة, he: תוצאה, plan: u36 }
+  - { level: B1, ar: سبب, he: סיבה, plan: u36 }
+  - { level: B1, ar: ظروف, he: נסיבות, plan: u36 }
+  - { level: B1, ar: حالة, he: "מצב, מקרה", plan: u36 }
+  - { level: B1, ar: قرار, he: החלטה, plan: u36 }
+  - { level: B1, ar: خطّة, he: תוכנית, plan: u36 }
+  - { level: B1, ar: ندم, he: התחרט, plan: u36 }
+  - { level: B1, ar: توقّع, he: "ציפה, חזה", plan: u36 }
+  - { level: B1, ar: محلّك, he: במקומך, plan: u36 }
+  - { level: B1, ar: جايزة, he: פרס, plan: u36 }
+  # Planned: u37 (משפטים מורכבים, docs/07 §5)
+  - { level: B1, ar: وين ما, he: "לאן ש-, איפה ש-", plan: u37 }
+  - { level: B1, ar: شو ما, he: "מה ש-, לא משנה מה", plan: u37 }
+  - { level: B1, ar: كل ما, he: כל פעם ש-, plan: u37 }
+  - { level: B1, ar: لحدّ ما, he: עד ש-, plan: u37 }
+  - { level: B1, ar: طول ما, he: כל עוד, plan: u37 }
+  - { level: B1, ar: من يوم ما, he: מאז ש-, plan: u37 }
+  - { level: B1, ar: أوّل ما, he: ברגע ש-, plan: u37 }
+  - { level: B1, ar: مع إنّو, he: למרות ש-, plan: u37 }
+  - { level: B1, ar: خصوصاً, he: במיוחד, plan: u37 }
+  - { level: B1, ar: فعلاً, he: "באמת, אכן", plan: u37 }
+  - { level: B1, ar: بالصدفة, he: במקרה, plan: u37 }
+  - { level: B1, ar: أصلاً, he: "בכלל, מלכתחילה", plan: u37 }
+  - { level: B1, ar: كل واحد, he: כל אחד, plan: u37 }
+  - { level: B1, ar: أيّ إشي, he: כל דבר שהוא, plan: u37 }
+  - { level: B1, ar: صبيّة, he: בחורה, plan: u37 }
+  - { level: B1, ar: تعرّف على, he: הכיר (מישהו חדש), plan: u37 }
+  - { level: B1, ar: قابل, he: פגש, plan: u37 }
+  - { level: B1, ar: وصف, he: תיאר, plan: u37 }
+  - { level: B1, ar: حكى عن, he: סיפר על, plan: u37 }
+  - { level: B1, ar: تفاصيل, he: פרטים, plan: u37 }
+  - { level: B1, ar: معلومة, he: "מידע, פרט מידע", plan: u37 }
+  - { level: B1, ar: بالنسبة لـ, he: "לגבי, מבחינת", plan: u37 }
+  - { level: B1, ar: من ناحية, he: "מצד אחד, מבחינת", plan: u37 }
+  - { level: B1, ar: بسبب, he: בגלל, plan: u37 }
+  # Planned: u38 (רגשות ויחסים, docs/07 §5)
+  - { level: B1, ar: اشتاق, he: התגעגע, plan: u38 }
+  - { level: B1, ar: زعل, he: "נעלב, כעס", plan: u38 }
+  - { level: B1, ar: عصّب, he: התעצבן, plan: u38 }
+  - { level: B1, ar: غيران, he: מקנא, plan: u38 }
+  - { level: B1, ar: غار, he: קינא, plan: u38 }
+  - { level: B1, ar: متضايق, he: "מוטרד, לא נוח לו", plan: u38 }
+  - { level: B1, ar: مستحي, he: מתבייש, plan: u38 }
+  - { level: B1, ar: استحى, he: התבייש, plan: u38 }
+  - { level: B1, ar: فخور, he: גאה, plan: u38 }
+  - { level: B1, ar: حزين, he: עצוב, plan: u38 }
+  - { level: B1, ar: قلقان, he: מודאג, plan: u38 }
+  - { level: B1, ar: متوتّر, he: "לחוץ, מתוח", plan: u38 }
+  - { level: B1, ar: مصدوم, he: המום, plan: u38 }
+  - { level: B1, ar: زهقان, he: "משועמם, נמאס לו", plan: u38 }
+  - { level: B1, ar: شعور, he: הרגשה, plan: u38 }
+  - { level: B1, ar: مشاعر, he: רגשות, plan: u38 }
+  - { level: B1, ar: صرّخ, he: צעק, plan: u38 }
+  - { level: B1, ar: تخانق, he: רב, plan: u38 }
+  - { level: B1, ar: خناقة, he: ריב, plan: u38 }
+  - { level: B1, ar: تصالح, he: התפייס, plan: u38 }
+  - { level: B1, ar: اعتذر, he: התנצל, plan: u38 }
+  - { level: B1, ar: كره, he: שנא, plan: u38 }
+  - { level: B1, ar: اهتمّ بـ, he: "התעניין ב-, דאג ל-", plan: u38 }
+  - { level: B1, ar: علاقة, he: "קשר, מערכת יחסים", plan: u38 }
+  - { level: B1, ar: صحبة, he: חברות, plan: u38 }
+  - { level: B1, ar: قلب, he: לב, plan: u38 }
+  - { level: B1, ar: دمعة, he: דמעה, plan: u38 }
+  - { level: B1, ar: همّ, he: דאגה, plan: u38 }
+  - { level: B1, ar: حنون, he: "חם, אוהב", plan: u38 }
+  - { level: B1, ar: أناني, he: אנוכי, plan: u38 }
+  - { level: B1, ar: صريح, he: "כן, גלוי", plan: u38 }
+  - { level: B1, ar: عنيد, he: עקשן, plan: u38 }
+  - { level: B1, ar: كذب, he: שיקר, plan: u38 }
+  - { level: B1, ar: كذّاب, he: שקרן, plan: u38 }
+  - { level: B1, ar: وثق بـ, he: סמך על, plan: u38 }
+  - { level: B1, ar: جرح, he: "פגע (ברגשות), פצע", plan: u38 }
+  - { level: B1, ar: تحمّل, he: "סבל, נשא", plan: u38 }
+  - { level: B1, ar: نفسيّة, he: "מצב רוח, מצב נפשי", plan: u38 }
+  - { level: B1, ar: مزاج, he: מצב רוח, plan: u38 }
+  # Planned: u39 (עבודה ופרנסה, docs/07 §5)
+  - { level: B1, ar: وظيفة, he: משרה, plan: u39 }
+  - { level: B1, ar: مقابلة, he: ראיון, plan: u39 }
+  - { level: B1, ar: معاش, he: משכורת, plan: u39 }
+  - { level: B1, ar: دوام كامل, he: משרה מלאה, plan: u39 }
+  - { level: B1, ar: دوام جزئي, he: משרה חלקית, plan: u39 }
+  - { level: B1, ar: خبرة, he: ניסיון, plan: u39 }
+  - { level: B1, ar: شهادة, he: "תעודה, תואר", plan: u39 }
+  - { level: B1, ar: ترقية, he: קידום, plan: u39 }
+  - { level: B1, ar: استقال, he: התפטר, plan: u39 }
+  - { level: B1, ar: طرد, he: פיטר, plan: u39 }
+  - { level: B1, ar: عامل, he: פועל, plan: u39 }
+  - { level: B1, ar: صاحب الشغل, he: המעסיק, plan: u39 }
+  - { level: B1, ar: مصنع, he: מפעל, plan: u39 }
+  - { level: B1, ar: ورشة, he: "סדנה, אתר עבודה", plan: u39 }
+  - { level: B1, ar: وردية, he: משמרת, plan: u39 }
+  - { level: B1, ar: عقد, he: חוזה, plan: u39 }
+  - { level: B1, ar: ضريبة, he: מס, plan: u39 }
+  - { level: B1, ar: تأمين, he: ביטוח, plan: u39 }
+  - { level: B1, ar: تقاعد, he: פנסיה, plan: u39 }
+  - { level: B1, ar: بطالة, he: אבטלה, plan: u39 }
+  - { level: B1, ar: مهنة, he: מקצוע, plan: u39 }
+  - { level: B1, ar: نجّار, he: נגר, plan: u39 }
+  - { level: B1, ar: حدّاد, he: מסגר, plan: u39 }
+  - { level: B1, ar: كهربجي, he: חשמלאי, plan: u39 }
+  - { level: B1, ar: مواسرجي, he: שרברב, plan: u39 }
+  - { level: B1, ar: دهّين, he: צבע, plan: u39 }
+  - { level: B1, ar: بنّا, he: בנאי, plan: u39 }
+  - { level: B1, ar: محاسب, he: רואה חשבון, plan: u39 }
+  - { level: B1, ar: تاجر, he: סוחר, plan: u39 }
+  - { level: B1, ar: مسؤول, he: אחראי, plan: u39 }
+  - { level: B1, ar: قدّم طلب, he: הגיש בקשה, plan: u39 }
+  - { level: B1, ar: سيرة ذاتية, he: קורות חיים, plan: u39 }
+  - { level: B1, ar: تدريب, he: "הכשרה, אימון", plan: u39 }
+  - { level: B1, ar: مصلحة, he: עסק, plan: u39 }
+  - { level: B1, ar: دوّر على, he: חיפש, plan: u39 }
+  - { level: B1, ar: توظّف, he: התקבל לעבודה, plan: u39 }
+  - { level: B1, ar: ساعات إضافية, he: שעות נוספות, plan: u39 }
+  # Planned: u40 (משפחה מורחבת ומעגל החיים, docs/07 §5)
+  - { level: B1, ar: خطوبة, he: אירוסין, plan: u40 }
+  - { level: B1, ar: عريس, he: חתן, plan: u40 }
+  - { level: B1, ar: عروس, he: כלה, plan: u40 }
+  - { level: B1, ar: حما, he: חם (אבי בן הזוג), plan: u40 }
+  - { level: B1, ar: حماة, he: חמות, plan: u40 }
+  - { level: B1, ar: كنّة, he: כלה (אשת הבן), plan: u40 }
+  - { level: B1, ar: صهر, he: "חתן (בעל הבת), גיס", plan: u40 }
+  - { level: B1, ar: نسايب, he: "מחותנים, קרובים מנישואין", plan: u40 }
+  - { level: B1, ar: سلفة, he: גיסה (אשת אחי הבעל), plan: u40 }
+  - { level: B1, ar: بنت خال, he: בת דוד (מצד האם), plan: u40 }
+  - { level: B1, ar: ابن أخ, he: אחיין, plan: u40 }
+  - { level: B1, ar: قرايب, he: קרובי משפחה, plan: u40 }
+  - { level: B1, ar: مجوّز, he: נשוי, plan: u40 }
+  - { level: B1, ar: أعزب, he: רווק, plan: u40 }
+  - { level: B1, ar: مطلّق, he: גרוש, plan: u40 }
+  - { level: B1, ar: أرمل, he: אלמן, plan: u40 }
+  - { level: B1, ar: خطب, he: התארס, plan: u40 }
+  - { level: B1, ar: طلّق, he: התגרש, plan: u40 }
+  - { level: B1, ar: حامل, he: בהיריון, plan: u40 }
+  - { level: B1, ar: ولدت, he: ילדה, plan: u40 }
+  - { level: B1, ar: توأم, he: תאומים, plan: u40 }
+  - { level: B1, ar: كبر, he: גדל, plan: u40 }
+  - { level: B1, ar: ربّى, he: גידל, plan: u40 }
+  - { level: B1, ar: مات, he: מת, plan: u40 }
+  - { level: B1, ar: جيل, he: דור, plan: u40 }
+  - { level: B1, ar: عادات, he: מנהגים, plan: u40 }
+  - { level: B1, ar: تقاليد, he: מסורות, plan: u40 }
+  - { level: B1, ar: مهر, he: מוהר, plan: u40 }
+  - { level: B1, ar: بدلة, he: חליפה, plan: u40 }
+  - { level: B1, ar: خاتم, he: טבעת, plan: u40 }
+  - { level: B1, ar: زفّة, he: תהלוכת החתן, plan: u40 }
+  - { level: B1, ar: دبكة, he: דבקה, plan: u40 }
+  - { level: B1, ar: معازيم, he: מוזמנים, plan: u40 }
+  - { level: B1, ar: قاعة, he: אולם, plan: u40 }
+  - { level: B1, ar: نقوط, he: מתנת כסף בחתונה, plan: u40 }
+  - { level: B1, ar: دعوة, he: הזמנה, plan: u40 }
+  - { level: B1, ar: شهر عسل, he: ירח דבש, plan: u40 }
+  - { level: B1, ar: جنازة, he: הלוויה, plan: u40 }
+  - { level: B1, ar: تحضيرات, he: הכנות, plan: u40 }
+  # Planned: u41 (סידורים ובירוקרטיה, docs/07 §5)
+  - { level: B1, ar: بلدية, he: עירייה, plan: u41 }
+  - { level: B1, ar: بريد, he: דואר, plan: u41 }
+  - { level: B1, ar: دور, he: תור, plan: u41 }
+  - { level: B1, ar: طلب, he: בקשה, plan: u41 }
+  - { level: B1, ar: نموذج, he: טופס, plan: u41 }
+  - { level: B1, ar: توقيع, he: חתימה, plan: u41 }
+  - { level: B1, ar: وقّع, he: חתם, plan: u41 }
+  - { level: B1, ar: جواز سفر, he: דרכון, plan: u41 }
+  - { level: B1, ar: رخصة, he: רישיון, plan: u41 }
+  - { level: B1, ar: شهادة ميلاد, he: תעודת לידה, plan: u41 }
+  - { level: B1, ar: ختم, he: חותמת, plan: u41 }
+  - { level: B1, ar: نسخة, he: העתק, plan: u41 }
+  - { level: B1, ar: أصلي, he: מקורי, plan: u41 }
+  - { level: B1, ar: رسوم, he: אגרה, plan: u41 }
+  - { level: B1, ar: وصل, he: קבלה (על תשלום), plan: u41 }
+  - { level: B1, ar: حساب, he: חשבון, plan: u41 }
+  - { level: B1, ar: حوالة, he: העברה (בנקאית), plan: u41 }
+  - { level: B1, ar: قرض, he: הלוואה, plan: u41 }
+  - { level: B1, ar: شيك, he: "צ'ק", plan: u41 }
+  - { level: B1, ar: سحب, he: משך (כסף), plan: u41 }
+  - { level: B1, ar: مخالفة, he: "דוח, קנס", plan: u41 }
+  - { level: B1, ar: طابع, he: בול, plan: u41 }
+  - { level: B1, ar: طرد, he: חבילה, plan: u41 }
+  - { level: B1, ar: مغلّف, he: מעטפה, plan: u41 }
+  - { level: B1, ar: عبّى, he: מילא (טופס), plan: u41 }
+  - { level: B1, ar: قدّم, he: הגיש, plan: u41 }
+  - { level: B1, ar: استلم, he: קיבל (לידיו), plan: u41 }
+  - { level: B1, ar: جدّد, he: חידש, plan: u41 }
+  - { level: B1, ar: ألغى, he: ביטל, plan: u41 }
+  - { level: B1, ar: أجّل, he: דחה, plan: u41 }
+  - { level: B1, ar: تأخير, he: עיכוב, plan: u41 }
+  - { level: B1, ar: محكمة, he: בית משפט, plan: u41 }
+  - { level: B1, ar: قانون, he: חוק, plan: u41 }
+  - { level: B1, ar: رسمي, he: רשמי, plan: u41 }
+  - { level: B1, ar: معاملة, he: "טיפול בבקשה, הליך", plan: u41 }
+  - { level: B1, ar: تأمين وطني, he: ביטוח לאומי, plan: u41 }
+  - { level: B1, ar: كهربا, he: חשמל, plan: u41 }
+  - { level: B1, ar: موافقة, he: אישור, plan: u41 }
+  - { level: B1, ar: ناقص, he: חסר, plan: u41 }
+  - { level: B1, ar: منتهي, he: "פג תוקף, נגמר", plan: u41 }
+  # Planned: u42 (טיולים ומזג אוויר, docs/07 §5)
+  - { level: B1, ar: طقس, he: מזג אוויר, plan: u42 }
+  - { level: B1, ar: شتّت, he: ירד גשם, plan: u42 }
+  - { level: B1, ar: مغيّم, he: מעונן, plan: u42 }
+  - { level: B1, ar: مشمس, he: שמשי, plan: u42 }
+  - { level: B1, ar: رطوبة, he: לחות, plan: u42 }
+  - { level: B1, ar: درجة الحرارة, he: טמפרטורה, plan: u42 }
+  - { level: B1, ar: فصل, he: עונה, plan: u42 }
+  - { level: B1, ar: ربيع, he: אביב, plan: u42 }
+  - { level: B1, ar: خريف, he: סתיו, plan: u42 }
+  - { level: B1, ar: عاصفة, he: סערה, plan: u42 }
+  - { level: B1, ar: رعد, he: רעם, plan: u42 }
+  - { level: B1, ar: برق, he: ברק, plan: u42 }
+  - { level: B1, ar: ضباب, he: ערפל, plan: u42 }
+  - { level: B1, ar: حجز, he: הזמין מקום, plan: u42 }
+  - { level: B1, ar: رحلة, he: טיול, plan: u42 }
+  - { level: B1, ar: نهر, he: נהר, plan: u42 }
+  - { level: B1, ar: بحيرة, he: אגם, plan: u42 }
+  - { level: B1, ar: وادي, he: "ואדי, נחל", plan: u42 }
+  - { level: B1, ar: حرش, he: "יער, חורשה", plan: u42 }
+  - { level: B1, ar: صحرا, he: מדבר, plan: u42 }
+  - { level: B1, ar: شطّ, he: חוף, plan: u42 }
+  - { level: B1, ar: طبيعة, he: טבע, plan: u42 }
+  - { level: B1, ar: شجرة, he: עץ, plan: u42 }
+  - { level: B1, ar: وردة, he: פרח, plan: u42 }
+  - { level: B1, ar: حجر, he: אבן, plan: u42 }
+  - { level: B1, ar: تراب, he: "אדמה, עפר", plan: u42 }
+  - { level: B1, ar: سما, he: שמיים, plan: u42 }
+  - { level: B1, ar: قمر, he: ירח, plan: u42 }
+  - { level: B1, ar: نجمة, he: כוכב, plan: u42 }
+  - { level: B1, ar: منظر, he: נוף, plan: u42 }
+  - { level: B1, ar: خيمة, he: אוהל, plan: u42 }
+  - { level: B1, ar: صوّر, he: צילם, plan: u42 }
+  - { level: B1, ar: خريطة, he: מפה, plan: u42 }
+  - { level: B1, ar: ضاع, he: הלך לאיבוד, plan: u42 }
+  - { level: B1, ar: سايح, he: תייר, plan: u42 }
+  - { level: B1, ar: مرشد, he: מדריך, plan: u42 }
+  - { level: B1, ar: حدود, he: גבול, plan: u42 }
+  - { level: B1, ar: دافي, he: חמים, plan: u42 }
+  - { level: B1, ar: ناشف, he: יבש, plan: u42 }
+  - { level: B1, ar: مبلول, he: רטוב, plan: u42 }
