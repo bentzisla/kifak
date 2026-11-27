@@ -5017,8 +5017,7 @@
     "ttsText": "مَا بَتْزَكَر إِسْمُو.",
     "heTranslit": "מַא בַּתְזַכַּר אִסְמוֹ.",
     "sources": [
-      "u19.l7#10:dialogue",
-      "u19.l7#11:say_he_to_ar"
+      "u19.l7#10:dialogue"
     ]
   },
   {
@@ -7025,7 +7024,6 @@
     "ttsText": "أَنَا إِنْوَلَدْت فِي حِيفَا.",
     "heTranslit": "אַנַא אִנְוַלַדְת פִי חֵיפַא.",
     "sources": [
-      "u22.l7#16:say_he_to_ar",
       "u22.l7#3:tip_card",
       "u22.l7#5:tile_build"
     ]
@@ -7215,7 +7213,6 @@
     "ttsText": "أَنَا إِلْوَلَد إِتَّالِت فِي إِلْعِيلِه.",
     "heTranslit": "אַנַא אִלְוַלַד אִתַּאלֵת פִי אִלְעֵילֶה.",
     "sources": [
-      "u24.l7#13:say_he_to_ar",
       "u24.l7#3:tip_card",
       "u24.l7#5:tile_build"
     ]
@@ -15582,7 +15579,6 @@
     "ttsText": "حَتَّا أَبُوي إِجَا.",
     "heTranslit": "חַתַּא אַבּוּי אִגַ'א.",
     "sources": [
-      "u24.l9#14:say_he_to_ar",
       "u24.l9#3:tile_build"
     ]
   },
@@ -21226,7 +21222,6 @@
     "ttsText": "كَمَّلْت أَشْتِغِل فِي إِلْبِيت.",
     "heTranslit": "כַּמַּלְת אַשְׁתְעֵ'ל פִי אִלְבֵּית.",
     "sources": [
-      "u24.l8#14:say_he_to_ar",
       "u24.l8#2:tip_card"
     ]
   },
@@ -29450,8 +29445,7 @@
     "sources": [
       "u19.l7#10:dialogue",
       "u19.l7#2:tip_card",
-      "u19.l7#3:listen_select",
-      "u19.l7#6:say_he_to_ar"
+      "u19.l7#3:listen_select"
     ]
   },
   {
@@ -30400,7 +30394,6 @@
     "ttsText": "إِلْوِلَاد كُلّهُم كَانُو فِي إِلْبِيت.",
     "heTranslit": "אִלְוְלַאד כֻּלְּהֻם כַּאנוּ פִי אִלְבֵּית.",
     "sources": [
-      "u22.l7#15:say_he_to_ar",
       "u22.l7#9:tile_build"
     ]
   },
@@ -36371,8 +36364,7 @@
     "heTranslit": "תַרַכְּת אִלְמִפְתַאח בִּסַּיַּארַה.",
     "sources": [
       "u18.l8#1:tip_card",
-      "u18.l8#3:tile_build",
-      "u18.l8#9:say_he_to_ar"
+      "u18.l8#3:tile_build"
     ]
   },
   {
@@ -48910,8 +48902,7 @@
     "ttsText": "كَرِيم تَرَك إِشُّغُول.",
     "heTranslit": "כַּרִים תַרַכּ אִשֻּׁע'וֹל.",
     "sources": [
-      "u18.l8#2:listen_select",
-      "u18.l8#5:say_he_to_ar"
+      "u18.l8#2:listen_select"
     ]
   },
   {

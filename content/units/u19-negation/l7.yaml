@@ -68,10 +68,11 @@ exercises:
   - كلّ
   explainHe: "לפני פועל בעבר {ar:ما}, ו-{ar:أبدا} בסוף."
 - kind: say_he_to_ar
-  promptHe: אף אחד לא בא
+  promptHe: אף אחד לא בא היום
   target:
-    ar: ما حدا إجا.
-    heTranslit: מַא חַדַא אִגַ'א.
+    ar: ما حدا إجا اليوم.
+    heTranslit: מַא חַדַא אִגַ'א אִלְיוֹם.
+    audio: none
 - kind: intro_card
   item: c.batzakkar
   explainHe: "{ar:ما بتذكّر} פירושו \"אני לא {זוכר|זוכרת}\": {ar:ما} לפני הווה עם ב, כמו {ar:ما بعرف}."
@@ -136,14 +137,15 @@ exercises:
       ar: ما زبط ولا إشي!
       heTranslit: מַא זַבַּט וַלַא אִשִי!
 - kind: say_he_to_ar
-  promptHe: אני לא {זוכר|זוכרת} את השם שלו
+  promptHe: אני לא {זוכר|זוכרת} כלום
   target:
-    ar: ما بتذكّر اسمو.
-    heTranslit: מַא בַּתְזַכַּר אִסְמוֹ.
+    ar: ما بتذكّر ولا إشي.
+    heTranslit: מַא בַּתְזַכַּר וַלַא אִשִי.
     translitOverride: true
+    audio: none
   alsoAccept:
-  - ar: أنا ما بتذكّر اسمو.
-    heTranslit: אַנַא מַא בַּתְזַכַּר אִסְמוֹ.
+  - ar: أنا ما بتذكّر ولا إشي.
+    heTranslit: אַנַא מַא בַּתְזַכַּר וַלַא אִשִי.
     translitOverride: true
 - kind: speak
   promptHe: "{אמור|אמרי} בקול: אף אחד לא ענה לטלפון"

@@ -161,10 +161,11 @@ exercises:
     userTask: speak
     hintHe: "{אמור|אמרי}: כן, קצת."
 - kind: say_he_to_ar
-  promptHe: המשכתי לעבוד בבית
+  promptHe: המשכתי לעבוד בעכו
   target:
-    ar: كمّلت أشتغل في البيت.
-    heTranslit: כַּמַּלְת אַשְׁתְעֵ'ל פִי אִלְבֵּית.
+    ar: كمّلت أشتغل في عكّا.
+    heTranslit: כַּמַּלְת אַשְׁתְעֵ'ל פִי עַכַּא.
+    audio: none
   alsoAccept:
-  - ar: كمّلت أشتغل بالبيت.
-    heTranslit: כַּמַּלְת אַשְׁתְעֵ'ל בִּלְבֵּית.
+  - ar: كمّلت أشتغل بعكّا.
+    heTranslit: כַּמַּלְת אַשְׁתְעֵ'ל בְּעַכַּא.

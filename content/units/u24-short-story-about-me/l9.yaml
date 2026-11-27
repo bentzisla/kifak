@@ -181,7 +181,8 @@ exercises:
     - مبارح
     - لو
 - kind: say_he_to_ar
-  promptHe: אפילו אבי בא
+  promptHe: אפילו אחי בא
   target:
-    ar: حتّى أبوي إجا.
-    heTranslit: חַתַּא אַבּוּי אִגַ'א.
+    ar: حتّى أخوي إجا.
+    heTranslit: חַתַּא אַח'וּי אִגַ'א.
+    audio: none

@@ -179,15 +179,17 @@ exercises:
     userTask: speak
     hintHe: "{אמור|אמרי}: טוב, ברוך השם!"
 - kind: say_he_to_ar
-  promptHe: כל הילדים היו בבית
+  promptHe: כל הילדים היו בכפר
   target:
-    ar: الولاد كلّهم كانوا في البيت.
-    heTranslit: אִלְוְלַאד כֻּלְּהֻם כַּאנוּ פִי אִלְבֵּית.
+    ar: الولاد كلّهم كانوا في القرية.
+    heTranslit: אִלְוְלַאד כֻּלְּהֻם כַּאנוּ פִי אִלְאַרְיֶה.
+    audio: none
 - kind: say_he_to_ar
-  promptHe: נולדתי בחיפה
+  promptHe: נולדתי בכפר
   target:
-    ar: أنا انولدت في حيفا.
-    heTranslit: אַנַא אִנְוַלַדְת פִי חֵיפַא.
+    ar: أنا انولدت في القرية.
+    heTranslit: אַנַא אִנְוַלַדְת פִי אִלְאַרְיֶה.
+    audio: none
   alsoAccept:
-  - ar: انولدت في حيفا.
-    heTranslit: אִנְוַלַדְת פִי חֵיפַא.
+  - ar: انولدت في القرية.
+    heTranslit: אִנְוַלַדְת פִי אִלְאַרְיֶה.

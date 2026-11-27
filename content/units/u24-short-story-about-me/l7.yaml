@@ -170,7 +170,8 @@ exercises:
     userTask: speak
     hintHe: "{אמור|אמרי}: בעזרת השם!"
 - kind: say_he_to_ar
-  promptHe: אני הילד השלישי במשפחה
+  promptHe: אני הילד החמישי במשפחה
   target:
-    ar: أنا الولد الثالث في العيلة.
-    heTranslit: אַנַא אִלְוַלַד אִתַּאלֵת פִי אִלְעֵילֶה.
+    ar: أنا الولد الخامس في العيلة.
+    heTranslit: אַנַא אִלְוַלַד אִלְח'ַאמֵס פִי אִלְעֵילֶה.
+    audio: none
