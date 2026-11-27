@@ -1,0 +1,1022 @@
+# Deep lesson chapters of U30 (ADR 0026). Each chapter is its lesson's own exercises, copied verbatim (no new Arabic,
+# ADR 0024), with the tutor's Hebrew beats between them; the listed exercises moved to the check.
+# Every {ar:} form is taught by this unit. Ben reviews the beats while he learns the unit (ADR 0026 §8).
+chapters:
+- id: u30.d1
+  covers: u30.l1
+  titleHe: וואלה, טוב, חביבי
+  minutes: 10
+  steps:
+  - kind: scene
+    titleHe: על החוף עם כרים
+    bodyHe: כרים מספר לך שהוא הולך לים מחר בבוקר. השיחה מהירה ומלאה במילים קטנות. חצי מהן {אתה כבר מכיר|את כבר מכירה} מהעברית, רק עם משמעות קצת אחרת.
+    items:
+    - w.wallah
+    - w.maashi
+  - kind: predict
+    promptHe: '"וואלה" עברה לעברית. מה לדעתך פירושה המילולי בערבית?'
+    optionsHe:
+    - '"באלוהים", שבועה קטנה'
+    - '"באמת"'
+    - '"בסדר"'
+    answer: 0
+    revealHe: 'מילולית {ar:والله} היא "באלוהים", שבועה. בדיבור היא נשחקה ל"באמת", כמו "וואלה?" בעברית, וגם מחזקת משפט: {ar:والله ما بعرف}.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.wallah
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: וואלה? כמו בעברית, ועוד
+      bodyHe: 'בעברית "וואלה?" פירושו "באמת?".
+
+        גם בערבית {ar:والله؟} היא "באמת?", ו-{ar:عن جدّ؟} היא "ברצינות?".
+
+        בתוך משפט {ar:والله} מחזקת אותו, כמו "באמת" או "בכנות":
+
+        - {ar:والله ما بعرف} = באמת שאני לא יודע
+
+        - {ar:والله لازم تيجي} = באמת שאתה חייב לבוא'
+      examples:
+      - ar: والله؟ عن جدّ؟
+        heTranslit: וַלְלַה? עַן גַ'ד?
+      - ar: والله ما بعرف.
+        heTranslit: וַלְלַה מַא בַּעְרֵף.
+  - kind: exercise
+    exercise:
+      kind: listen_select
+      prompt:
+        ar: والله؟ عن جدّ؟
+        heTranslit: וַלְלַה? עַן גַ'ד?
+      options:
+      - באמת? אתה מדבר ברצינות?
+      - נו? יאללה, בוא כבר!
+      - אני לא יודע. אולי מחר.
+      - בסדר. סגור, נתראה.
+      answer: 0
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.maashi
+  - kind: insight
+    move: why
+    titleHe: '"זה הולך"'
+    bodyHe: מילולית {ar:ماشي} היא "הולך". כשמשהו הולך, הוא בסדר. גם בעברית אומרים "זה הולך" על משהו שמסתדר.
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: מילים קטנות שמחזיקות שיחה
+      bodyHe: 'בשיחה אמיתית יש מילים קטנות שנותנות זמן לחשוב:
+
+        - {ar:يعني} = כאילו, אממ (כשמחפשים מילה)
+
+        - {ar:طيّب} = טוב, אז… (כשממשיכים הלאה)
+
+        - {ar:ماشي} = בסדר, סגור (כשמסכימים)
+
+        את {ar:يعني} כבר למדנו במובן "כלומר". בדיבור היא גם "אממ".
+
+        גם {ar:طيّب} כבר פגשנו, במובן "טוב לב". בתחילת משפט היא "טוב, אז…".'
+      examples:
+      - ar: طيّب، يلّا نروح.
+        heTranslit: טַיֵּבּ, יַלַּא נְרוּח.
+      - ar: ماشي، بكرا.
+        heTranslit: מַאשִי, בֻּכְּרַא.
+  - kind: insight
+    move: anchor
+    titleHe: טַיֵּבּ, טוב
+    bodyHe: '{ar:طيّب} קרובה ל"טוב" העברית: אותו שורש, ט-י-ב בערבית, ט-ו-ב בעברית, כמו ב"היטיב" ו"מיטב". בערבית {ar:طيّب} היא "טוב" ו"טעים", ובשיחה גם "טוב, אז…".'
+    items:
+    - w.tayyeb_ok
+  - kind: exercise
+    exercise:
+      kind: match_pairs
+      pairs:
+      - ar:
+          ar: عن جدّ
+          heTranslit: עַן גַ'ד
+        he: ברצינות
+      - ar:
+          ar: طيّب
+          heTranslit: טַיֵּבּ
+        he: טוב, אז…
+      - ar:
+          ar: ماشي
+          heTranslit: מַאשִי
+        he: בסדר, סגור
+      - ar:
+          ar: يلّا
+          heTranslit: יַלַּא
+        he: יאללה, קדימה
+      - ar:
+          ar: خلص
+          heTranslit: חַ'לַצ
+        he: זהו, נגמר
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.ya_zalame
+  - kind: insight
+    move: culture
+    titleHe: למי אומרים {ar:يا زلمة}
+    bodyHe: '{ar:يا زلمة} היא מילולית "הוי, גבר". אומרים אותה לחבר, בהתלהבות או בתסכול: "נו באמת!". לא אומרים אותה לאישה, וגם לא לאדם שלא מכירים. {ar:حبيبي} ו-{ar:حبيبتي} חמות יותר, ונאמרות לחברים, לילדים ולבני משפחה.'
+  - kind: exercise
+    exercise:
+      kind: what_would_you_say
+      situationHe: כרים אומר שהוא הולך לים מחר בבוקר, ושואל אם {אתה בא|את באה} איתו. {אתה רוצה|את רוצה} לבוא. מה {תענה|תעני}?
+      options:
+      - ar: ماشي، رح أجي!
+        heTranslit: מַאשִי, רַח אַגִ'י!
+      - ar: عن جدّ؟ ما بعرف.
+        heTranslit: עַן גַ'ד? מַא בַּעְרֵף.
+      - ar: لأ، مش رح أجي.
+        heTranslit: לַאא, מִש רַח אַגִ'י.
+      answer: 0
+      explainHe: '{ar:ماشي} פירושה "בסדר, סגור", והיא הדרך הקצרה להסכים.'
+  - kind: exercise
+    exercise:
+      kind: tile_build
+      promptHe: באמת שאני לא {יודע|יודעת}
+      answer:
+        ar: والله ما بعرف.
+        heTranslit: וַלְלַה מַא בַּעְרֵף.
+      distractors:
+      - مبارح
+      - هون
+      - كتير
+  - kind: exercise
+    exercise:
+      kind: speak
+      target:
+        ar: والله؟ عن جدّ؟
+        heTranslit: וַלְלַה? עַן גַ'ד?
+      promptHe: 'חבר מספר לך משהו מפתיע. אמרו בקול: באמת? ברצינות?'
+  check:
+  - kind: read_select
+    prompt:
+      ar: يا زلمة، يلّا نروح!
+      heTranslit: יַא זַלַמֶה, יַלַּא נְרוּח!
+    options:
+    - נו באמת, אחי, בוא נלך!
+    - אחי, אני הולך הביתה.
+    - אחי, איפה אתה?
+    - נו, מה קרה?
+    answer: 0
+    explainHe: '{ar:يا زلمة} נאמר לגבר, בין חברים: "אחי", "נו באמת". לחבר או לחברה קרובים אומרים גם {ar:حبيبي} או {ar:حبيبتي}.'
+  - kind: translate_select
+    promptHe: באמת שאתה חייב לבוא! (מדברים עם כרים)
+    options:
+    - ar: والله لازم تيجي!
+      heTranslit: וַלְלַה לַאזִם תִּיגִ'י!
+    - ar: والله ما بعرف!
+      heTranslit: וַלְלַה מַא בַּעְרֵף!
+    - ar: عن جدّ؟ ما بقدر.
+      heTranslit: עַן גַ'ד? מַא בַּאְדַר.
+    answer: 0
+    explainHe: כאן {ar:والله} מחזקת את ההזמנה, כמו שלמדנו ב-{ar:والله لازم تشرب}.
+  - kind: tile_build
+    promptHe: טוב יקירי, יאללה נלך! (מדברים עם כרים)
+    answer:
+      ar: طيّب حبيبي، يلّا نروح!
+      heTranslit: טַיֵּבּ חַבִּיבִּי, יַלַּא נְרוּח!
+    distractors:
+    - مبارح
+    - ما
+    - هون
+  - kind: say_he_to_ar
+    promptHe: אני עוד לא אכלתי
+    target:
+      ar: أنا لسّا ما أكلت.
+      heTranslit: אַנַא לִסַּא מַא אַכַלְת.
+  missionHe: השבוע, בכל פעם {שאתה אומר|שאת אומרת} "סבבה", {חשוב|חשבי} {ar:ماشي}.
+- id: u30.d2
+  covers: u30.l2
+  titleHe: וואו, מטורף, הלוואי
+  minutes: 10
+  steps:
+  - kind: scene
+    titleHe: הציור של ג׳ודי
+    bodyHe: ג׳ודי ציירה את הים ומראה לך את הציור. זה רגע של התלהבות, ובערבית יש לה מילים משלה.
+    items:
+    - c.ya_salaam
+    - c.bijannin
+  - kind: predict
+    promptHe: בעברית אומרים "מטורף!" על משהו מצוין. מה לדעתך אומרים בערבית?
+    optionsHe:
+    - מילה מאותו שורש של "מג׳נון"
+    - מילה שפירושה "יפה מאוד"
+    - אין דבר כזה בערבית
+    answer: 0
+    revealHe: '{ar:بجنّن} היא מילולית "משגע", מאותו שורש של "מג׳נון". גם בערבית "מטורף" הוא מחמאה.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.ya_salaam
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.bijannin
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: וואו! מטורף!
+      bodyHe: 'בעברית אומרים "מטורף!" על משהו טוב מאוד. גם בערבית:
+
+        - {ar:يا سلام!} = וואו! איזה יופי!
+
+        - {ar:بجنّن} = מטורף, מדהים (מילולית "משגע")
+
+        - {ar:ممتاز} = מצוין
+
+        על משהו בלשון נקבה אומרים {ar:بتجنّن}: {ar:القهوة بتجنّن!}'
+      examples:
+      - ar: يا سلام! الأكل بجنّن!
+        heTranslit: יַא סַלַאם! אִלְאַכֶל בִּגַ'נִּן!
+      - ar: القهوة بتجنّن!
+        heTranslit: אִלְאַהְוֶה בִּתְגַ'נִּן!
+  - kind: exercise
+    exercise:
+      kind: listen_select
+      prompt:
+        ar: يا سلام! الأكل بجنّن!
+        heTranslit: יַא סַלַאם! אִלְאַכֶל בִּגַ'נִּן!
+      options:
+      - וואו! האוכל מטורף!
+      - אוי, האוכל לא טעים.
+      - שלום! יש אוכל?
+      - האוכל יקר מאוד.
+      answer: 0
+  - kind: insight
+    move: anchor
+    titleHe: שלום של התפעלות
+    bodyHe: '{ar:سلام} היא "שלום", ו-{ar:يا} פותחת קריאה. ביחד, {ar:يا سلام!} היא "וואו!". אותה מילה שאומרים בברכה משמשת כאן להתפעלות.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.brafo_3aleek
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.ya_reet
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: הלוואי! = {ar:يا ريت}
+      bodyHe: '{ar:يا ريت!} פירושו "הלוואי!", או "הייתי שמח!".
+
+        כשמזמינים אותך ו{אתה רוצה|את רוצה} מאוד, עונים {ar:يا ريت!}.
+
+        ואם אי אפשר: {ar:يا ريت! بس ما بقدر اليوم}.
+
+        ועל הצעה טובה אומרים {ar:فكرة حلوة!}: "רעיון טוב!".'
+      examples:
+      - ar: يا ريت! بس ما بقدر اليوم.
+        heTranslit: יַא רֵית! בַּס מַא בַּאְדַר אִלְיוֹם.
+      - ar: فكرة حلوة!
+        heTranslit: פִכְּרַה חִלְוֶה!
+  - kind: insight
+    move: culture
+    titleHe: הלוואי שהוא סירוב
+    bodyHe: 'כשמזמינים אותך ואי אפשר, {ar:يا ريت! بس ما بقدر اليوم} היא סירוב רך: קודם "הלוואי", ורק אחר כך "אבל". מי שהזמין שומע שרצית לבוא, ולא נעלב.'
+  - kind: exercise
+    exercise:
+      kind: match_pairs
+      pairs:
+      - ar:
+          ar: يا سلام
+          heTranslit: יַא סַלַאם
+        he: וואו!
+      - ar:
+          ar: ممتاز
+          heTranslit: מֻמְתַאז
+        he: מצוין
+      - ar:
+          ar: يا ريت
+          heTranslit: יַא רֵית
+        he: הלוואי
+      - ar:
+          ar: فكرة
+          heTranslit: פִכְּרַה
+        he: רעיון
+      - ar:
+          ar: برافو عليك
+          heTranslit: בְּרַאפוֹ עַלֵיכּ
+        he: כל הכבוד
+  - kind: insight
+    move: trap
+    titleHe: מטורף או מטורפת
+    bodyHe: 'ההתפעלות מקבלת את המין של הדבר: {ar:الأكل بجنّن}, אבל {ar:القهوة بتجنّن}. ה-ת שאחרי ה-ב היא סימן "היא", כמו ה-ת ב"היא תבוא".'
+    simplerHe: על דבר בנקבה, כמו {ar:قهوة}, אומרים {ar:بتجنّن}. על דבר בזכר, כמו {ar:أكل}, אומרים {ar:بجنّن}.
+  - kind: exercise
+    exercise:
+      kind: what_would_you_say
+      situationHe: ג'ודי מראה לך ציור יפה שהיא ציירה. {שבח|שבחי} אותה.
+      options:
+      - ar: برافو عليكِ يا جودي! حلو كتير.
+        heTranslit: בְּרַאפוֹ עַלֵיכִּ יַא ג'וּדִי! חִלוּ כְּתִיר.
+      - ar: برافو عليك يا جودي! حلو كتير.
+        heTranslit: בְּרַאפוֹ עַלֵיכּ יַא ג'וּדִי! חִלוּ כְּתִיר.
+      - ar: ما بعرف يا جودي.
+        heTranslit: מַא בַּעְרֵף יַא ג'וּדִי.
+      answer: 0
+      explainHe: מדברים עם ילדה, ולכן אומרים {ar:برافو عليكِ}.
+  - kind: exercise
+    exercise:
+      kind: say_he_to_ar
+      promptHe: הים יפה יותר מהעבודה
+      target:
+        ar: البحر أحلى من الشغل.
+        heTranslit: אִלְבַּחְר אַחְלַא מִן אִשֻּׁע'וֹל.
+  - kind: exercise
+    exercise:
+      kind: speak_respond
+      questionAudio:
+        ar: رح نروح على البحر بكرا. بدّك تيجي؟ / رح نروح على البحر بكرا. بدِّك تيجي؟
+        heTranslit: רַח נְרוּח עַלַא אִלְבַּחְר בֻּכְּרַא. בִּדַּכּ תִּיגִ'י? / רַח נְרוּח עַלַא אִלְבַּחְר בֻּכְּרַא. בִּדִּכּ תִּיגִ'י?
+        byGender:
+          m:
+            ar: رح نروح على البحر بكرا. بدّك تيجي؟
+            heTranslit: רַח נְרוּח עַלַא אִלְבַּחְר בֻּכְּרַא. בִּדַּכּ תִּיגִ'י?
+          f:
+            ar: رح نروح على البحر بكرا. بدِّك تيجي؟
+            heTranslit: רַח נְרוּח עַלַא אִלְבַּחְר בֻּכְּרַא. בִּדִּכּ תִּיגִ'י?
+      expected:
+      - ar: يا ريت! فكرة حلوة.
+        heTranslit: יַא רֵית! פִכְּרַה חִלְוֶה.
+      - ar: يا ريت!
+        heTranslit: יַא רֵית!
+      - ar: ماشي، فكرة حلوة!
+        heTranslit: מַאשִי, פִכְּרַה חִלְוֶה!
+      - ar: يا ريت! الله يخلّيك.
+        heTranslit: יַא רֵית! אַלְלַה יְח'ַלִּיכּ.
+      promptHe: חברים מזמינים אותך לים מחר, ו{אתה רוצה|את רוצה} מאוד. {ענה|עני} בקול, בהתלהבות.
+  check:
+  - kind: tile_build
+    promptHe: וואו! הים מדהים!
+    answer:
+      ar: يا سلام! البحر بجنّن!
+      heTranslit: יַא סַלַאם! אִלְבַּחְר בִּגַ'נִּן!
+    distractors:
+    - مبارح
+    - ما
+    - رحت
+  - kind: fill_gap
+    sentence:
+      ar: القهوة بتجنّن!
+      heTranslit: אִלְאַהְוֶה בִּתְגַ'נִּן!
+    gapIndex: 1
+    options:
+    - بجنّن
+    - بتجنّن
+    - مبسوط
+    answer: 1
+    meaningHe: הקפה מדהים!
+    explainHe: '{ar:قهوة} היא בלשון נקבה, ולכן {ar:بتجنّن}.'
+  - kind: tile_build
+    promptHe: הלוואי! אבל אני לא {יכול|יכולה} היום.
+    answer:
+      ar: يا ريت! بس ما بقدر اليوم.
+      heTranslit: יַא רֵית! בַּס מַא בַּאְדַר אִלְיוֹם.
+    distractors:
+    - بكرا
+    - رحت
+    - هون
+  - kind: say_he_to_ar
+    promptHe: באמת שאני לא {יודע|יודעת}
+    target:
+      ar: والله ما بعرف.
+      heTranslit: וַלְלַה מַא בַּעְרֵף.
+  missionHe: השבוע, כשמשהו ממש מוצא חן בעיניך, {אמור|אמרי} בלב {ar:يا سلام!}
+- id: u30.d3
+  covers: u30.l3
+  titleHe: לא נורא ומסכן
+  minutes: 11
+  steps:
+  - kind: scene
+    titleHe: יום שלא הסתדר
+    bodyHe: גלעד כותב לך שהיום שום דבר לא הסתדר. חבר טוב יודע מתי להרגיע, ומתי להשתתף בצער. בערבית אלה מילים שונות.
+    items:
+    - c.mish_mushkile
+    - c.ya_haram
+  - kind: predict
+    promptHe: מילולית {ar:حرام} פירושה "אסור". מה לדעתך פירוש {ar:يا حرام!}?
+    optionsHe:
+    - מסכן! חבל!
+    - אסור לעשות את זה!
+    - איזו בושה!
+    answer: 0
+    revealHe: 'כן. {ar:يا حرام!} היא השתתפות בצער: "מסכן!". זה אותו שורש של "חרם" בעברית.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.mish_mushkile
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.3aadi
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.baseeta
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: לא נורא! שלוש דרכים
+      bodyHe: 'כשמשהו קטן משתבש, מרגיעים:
+
+        - {ar:مش مشكلة} = לא נורא, אין בעיה
+
+        - {ar:بسيطة} = זה כלום, עניין קטן
+
+        - {ar:عادي} = זה רגיל, לא סיפור
+
+        ואם מישהו מתנצל בפניך, מתאים גם {ar:ولا يهمّك} שכבר למדנו.'
+      examples:
+      - ar: مش مشكلة، بسيطة.
+        heTranslit: מִש מֻשְכְּלֶה, בַּסִיטַה.
+  - kind: exercise
+    exercise:
+      kind: listen_select
+      prompt: c.baseeta
+      options:
+      - זה כלום, עניין קטן
+      - זה רציני מאוד
+      - זה פשוט יקר
+      - זה לא שלי
+      answer: 0
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.ya_haram
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.miskeen
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: מסכן! = {ar:يا حرام}
+      bodyHe: 'כשמישהו מספר על משהו רע שקרה לו, אומרים {ar:يا حرام!} ("מסכן!", "חבל!").
+
+        מילולית {ar:حرام} היא "אסור", אבל כאן זו השתתפות בצער.
+
+        {ar:مسكين} היא בדיוק "מסכן" של העברית, ולאישה {ar:مسكينة}.'
+      examples:
+      - ar: يا حرام! شو صار؟
+        heTranslit: יַא חַרַאם! שוּ צַאר?
+      - ar: جلعاد مسكين، الباص ما إجا.
+        heTranslit: גִלְעַאד מִסְכִּין, אִלְבַּאס מַא אִגַ'א.
+  - kind: insight
+    move: story
+    titleHe: מסכן, מילה של שלוש שפות
+    bodyHe: '{ar:مسكين} ו"מסכן" הן אותה מילה. היא מופיעה כבר בקהלת: "ומצא בה איש מסכן חכם". דרך הערבית היא הגיעה גם לאיטלקית, meschino, ולצרפתית, mesquin, שבה היא כבר "קטנוני".'
+    source: קהלת ט, טו; Trésor de la langue française informatisé, "mesquin"
+    items:
+    - w.miskeen
+  - kind: exercise
+    exercise:
+      kind: what_would_you_say
+      situationHe: סמירה כותבת לך שהיא חולה היום. מה {תענה|תעני} לה?
+      options:
+      - ar: يا حرام! سلامتكِ.
+        heTranslit: יַא חַרַאם! סַלַאמִתִכּ.
+      - ar: يا سلام! سلامتكِ.
+        heTranslit: יַא סַלַאם! סַלַאמִתִכּ.
+      - ar: برافو عليكِ!
+        heTranslit: בְּרַאפוֹ עַלֵיכִּ!
+      answer: 0
+      explainHe: '{ar:يا حرام} היא השתתפות בצער; {ar:يا سلام} היא התלהבות, והיא לא מתאימה כאן.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.shu_biddna_na3mal
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.hek_iddinye
+  - kind: insight
+    move: why
+    titleHe: מה אנחנו רוצים לעשות
+    bodyHe: '{ar:بدّنا} היא {ar:بدّ} עם הסיומת "שלנו", כמו {ar:بدّي} עם "שלי". מילולית {ar:شو بدّنا نعمل؟} היא "מה אנחנו רוצים לעשות?", ובפועל: "מה אפשר לעשות?". מוסיפים {ar:هيك الدنيا}, "ככה זה בחיים", וזה כל מה שצריך להגיד.'
+  - kind: exercise
+    exercise:
+      kind: match_pairs
+      pairs:
+      - ar:
+          ar: مش مشكلة
+          heTranslit: מִש מֻשְכְּלֶה
+        he: אין בעיה
+      - ar:
+          ar: يا حرام
+          heTranslit: יַא חַרַאם
+        he: חבל! (בצער)
+      - ar:
+          ar: مسكين
+          heTranslit: מִסְכִּין
+        he: מסכן
+      - ar:
+          ar: هيك الدنيا
+          heTranslit: הֵיכּ אִדִּנְיַא
+        he: ככה זה בחיים
+      - ar:
+          ar: شو بدّنا نعمل؟
+          heTranslit: שוּ בִּדְּנַא נַעְמַל?
+        he: מה אפשר לעשות?
+  - kind: insight
+    move: trap
+    titleHe: לא כל "לא נורא" מתאים
+    bodyHe: '{ar:مش مشكلة} ו-{ar:بسيطة} מרגיעות: "זה עניין קטן". {ar:عادي} אומרת "זה רגיל". על צרה של מישהו אחר, "זה רגיל" עלול להישמע כמו "מה הסיפור". כשמישהו מספר על צרה, מתחילים ב-{ar:يا حرام}.'
+  - kind: exercise
+    exercise:
+      kind: dialogue
+      lines:
+      - speaker: gilad
+        text:
+          ar: أهلين. والله اليوم ما زبط ولا إشي.
+          heTranslit: אַהְלֵין. וַלְלַה אִלְיוֹם מַא זַבַּט וַלַא אִשִי.
+      - speaker: user
+        text:
+          ar: يا حرام! شو صار؟
+          heTranslit: יַא חַרַאם! שוּ צַאר?
+        userTask: speak
+        hintHe: הביעו צער, ושאלו את גלעד מה קרה
+      - speaker: gilad
+        text:
+          ar: الباص ما إجا، وصرت متأخّر على الشغل.
+          heTranslit: אִלְבַּאס מַא אִגַ'א, וְצִרְת מִתְאַחַּ'ר עַלַא אִשֻּׁע'וֹל.
+      - speaker: user
+        text:
+          ar: مش مشكلة، بسيطة.
+          heTranslit: מִש מֻשְכְּלֶה, בַּסִיטַה.
+        userTask: tile_build
+        distractors:
+        - كتير
+        - مبارح
+        - هون
+        hintHe: 'הרגיעו אותו: לא נורא, זה עניין קטן'
+      - speaker: gilad
+        text:
+          ar: بس المدير زعلان كتير.
+          heTranslit: בַּס אִלְמֻדִיר זַעְלַאן כְּתִיר.
+      - speaker: user
+        text:
+          ar: عادي. شو بدّنا نعمل؟ هيك الدنيا.
+          heTranslit: עַאדִי. שוּ בִּדְּנַא נַעְמַל? הֵיכּ אִדִּנְיַא.
+        userTask: select
+        options:
+        - ar: عادي. شو بدّنا نعمل؟ هيك الدنيا.
+          heTranslit: עַאדִי. שוּ בִּדְּנַא נַעְמַל? הֵיכּ אִדִּנְיַא.
+        - ar: يا سلام! هيك الدنيا.
+          heTranslit: יַא סַלַאם! הֵיכּ אִדִּנְיַא.
+        - ar: برافو عليك! المدير زعلان.
+          heTranslit: בְּרַאפוֹ עַלֵיכּ! אִלְמֻדִיר זַעְלַאן.
+        answer: 0
+        hintHe: אמרו לו שזה רגיל, שאין מה לעשות, ושככה זה בחיים
+      - speaker: gilad
+        text:
+          ar: يعني، إن شاء الله بكرا أحسن.
+          heTranslit: יַעְנִי, אִנְשַאלְלַה בֻּכְּרַא אַחְסַן.
+      - speaker: user
+        text:
+          ar: أكيد! يلّا، بحكيك بعدين.
+          heTranslit: אַכִּיד! יַלַּא, בַּחְכִּיכּ בַּעְדֵין.
+        userTask: speak
+        hintHe: 'הסכימו איתו בביטחון ("בטח!"), והיפרדו: נדבר אחר כך'
+  - kind: exercise
+    exercise:
+      kind: say_he_to_ar
+      promptHe: הלוואי! אבל אני לא {יכול|יכולה} היום
+      target:
+        ar: يا ريت! بس ما بقدر اليوم.
+        heTranslit: יַא רֵית! בַּס מַא בַּאְדַר אִלְיוֹם.
+  check:
+  - kind: translate_select
+    promptHe: אין בעיה, פעם אחרת! (כרים מתנצל שהוא לא יכול לבוא)
+    options:
+    - ar: ولا يهمّك، مرّة ثانية!
+      heTranslit: וַלַא יְהִמַּכּ, מַרַּה תַאנְיֶה!
+    - ar: يا حرام، مرّة ثانية!
+      heTranslit: יַא חַרַאם, מַרַּה תַאנְיֶה!
+    - ar: يا سلام، مرّة ثانية!
+      heTranslit: יַא סַלַאם, מַרַּה תַאנְיֶה!
+    answer: 0
+    explainHe: 'למי שמתנצל עונים {ar:ولا يهمّك}: "אין בעיה, אל תדאג".'
+  - kind: listen_type
+    audio: c.mish_mushkile
+    answers:
+    - مش مشكلة
+  - kind: say_he_to_ar
+    promptHe: לא ייאמן! אני מחכה כבר שעה.
+    target:
+      ar: مش معقول! صارلي ساعة بستنّى.
+      heTranslit: מִש מַעְאוּל! צַארְלִי סַאעַה בַּסְתַנַּא.
+  - kind: say_he_to_ar
+    promptHe: באמת? ברצינות?
+    target:
+      ar: والله؟ عن جدّ؟
+      heTranslit: וַלְלַה? עַן גַ'ד?
+  missionHe: כשמישהו יספר לך על יום רע, {ענה|עני} בלב {ar:يا حرام!} לפני העצה.
+- id: u30.d4
+  covers: u30.l4
+  titleHe: מילים שעברו לעברית
+  minutes: 11
+  steps:
+  - kind: scene
+    titleHe: מילון בכיס
+    bodyHe: 'סחבק, פדיחה, כיף, אחלה: {אתה אומר|את אומרת} אותן כל יום. כולן באו מערבית, ורובן שינו משמעות בדרך. היום {תשמע|תשמעי} מה הן אומרות בבית.'
+    items:
+    - w.saahbi
+    - w.fadeeha
+  - kind: predict
+    promptHe: '"סחבק" בעברית פירושו "אני". מה לדעתך פירוש המילה הערבית שממנה הוא בא?'
+    optionsHe:
+    - '"החבר שלך"'
+    - '"האדון"'
+    - '"אחי"'
+    answer: 0
+    revealHe: מילולית "החבר שלך". מי שאומר בעברית "סחבק" קורא לעצמו "החבר שלך". בערבית {ar:صاحبي} הוא "החבר שלי", ו-{ar:صاحبتي} "החברה שלי".
+  - kind: exercise
+    exercise:
+      kind: grammar_tip
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.saahbi
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.fadeeha
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.3ala_keefak
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: אותה מילה, משמעות אחרת
+      bodyHe: 'כמה מילים עברו מערבית לסלנג העברי, ובדרך שינו משמעות. בערבית הן שומרות על המשמעות המקורית, אז אל {תשתמש|תשתמשי} בהן במובן העברי:
+
+        - {b:סחבק} בעברית זה "אני". בערבית {ar:صاحبك} פירושו "החבר שלך", ו-{ar:صاحبي} פירושו "החבר שלי".
+
+        - {b:כיף} בעברית זה הנאה. בערבית {ar:على كيفك} פירושו "איך שנוח לך".
+
+        - {b:אחלה} בעברית זה "מעולה". בערבית {ar:أحلى} פירושו "יפה יותר". כדי להגיד "אחלה!" {אמור|אמרי} {ar:ممتاز!}
+
+        - {b:פדיחה} בעברית זו מבוכה קטנה. בערבית {ar:فضيحة} היא שערורייה של ממש.'
+      examples:
+      - ar: هاد صاحبي.
+        heTranslit: הַאד צַאחְבִּי.
+      - ar: على كيفك.
+        heTranslit: עַלַא כֵּיפַכּ.
+  - kind: insight
+    move: anchor
+    titleHe: כיפכ, כמו שם האפליקציה
+    bodyHe: '{ar:على كيفك} באה מ-{ar:كيف}, "איך". זו אותה מילה של {ar:كيفك؟}, "מה שלומך?", ושל שם האפליקציה הזאת. מילולית {ar:على كيفك} היא "לפי האיך שלך", כלומר לפי מצב הרוח שלך. משם הגיע ה"כיף" העברי.'
+    items:
+    - c.3ala_keefak
+  - kind: insight
+    move: contrast
+    titleHe: פדיחה היא שערורייה
+    bodyHe: 'בעברית "פדיחה" היא מבוכה קטנה. {ar:فضيحة} בערבית כבדה יותר: שערורייה, משהו שפוגע בשם הטוב. אפשר להגיד אותה בצחוק, אבל כדאי לדעת שהיא חזקה.'
+  - kind: exercise
+    exercise:
+      kind: listen_select
+      prompt:
+        ar: هاد صاحبي.
+        heTranslit: הַאד צַאחְבִּי.
+      options:
+      - זה החבר שלי.
+      - זה אני.
+      - זה אחי.
+      - זה החבר שלך.
+      answer: 0
+      explainHe: בעברית "סחבק" זה "אני", אבל {ar:صاحبي} פירושו "החבר שלי".
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: w.majnoon
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.yalla_bay
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.ma_fi_ishi
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: מילים שעברו לעברית כמו שהן
+      bodyHe: 'את המילים האלה {אתה כבר מכיר|את כבר מכירה} מהעברית:
+
+        - {ar:يلّا} = יאללה, ו-{ar:يلّا باي} = יאללה ביי
+
+        - {ar:خلص} = חלאס, וגם "סגרנו": {ar:خلص، بكرا}
+
+        - {ar:مجنون} = מג''נון, משוגע
+
+        - {ar:مبسوط} = מבסוט, ובערבית פשוט "שמח"'
+      examples:
+      - ar: يلّا باي!
+        heTranslit: יַלַּא בַּאי!
+      - ar: خلص، بكرا.
+        heTranslit: חַ'לַצ, בֻּכְּרַא.
+  - kind: insight
+    move: trap
+    titleHe: '"אחלה" שאינה אחלה'
+    bodyHe: '"אחלה" באה מ-{ar:أحلى}, "יפה יותר" או "הכי יפה". בערבית {ar:أحلى} עדיין משווה: {ar:البحر أحلى من الشغل}. כדי להגיד "אחלה!" בערבית, {אמור|אמרי} {ar:ممتاز!}.'
+  - kind: exercise
+    exercise:
+      kind: what_would_you_say
+      situationHe: סמירה מתנצלת שהיא איחרה בכמה דקות. {הרגע|הרגיעי} אותה.
+      options:
+      - ar: ما في إشي، عادي!
+        heTranslit: מַא פִי אִשִי, עַאדִי!
+      - ar: يا سلام!
+        heTranslit: יַא סַלַאם!
+      - ar: فضيحة!
+        heTranslit: פַצִ'יחַה!
+      answer: 0
+      explainHe: '{ar:ما في إشي} פירושו "לא קרה כלום, הכול בסדר".'
+  - kind: exercise
+    exercise:
+      kind: say_he_to_ar
+      promptHe: הלכתי לים כדי לשחות
+      target:
+        ar: رحت على البحر عشان أسبح.
+        heTranslit: רֻחְת עַלַא אִלְבַּחְר עַשַּׁאן אַסְבַּח.
+  - kind: exercise
+    exercise:
+      kind: say_he_to_ar
+      promptHe: וואו! הים מדהים!
+      target:
+        ar: يا سلام! البحر بجنّن!
+        heTranslit: יַא סַלַאם! אִלְבַּחְר בִּגַ'נִּן!
+  - kind: exercise
+    exercise:
+      kind: speak_respond
+      questionAudio:
+        ar: يلّا، بدّي أروّح. باي!
+        heTranslit: יַלַּא, בִּדִּי אַרַוֵּח. בַּאי!
+      expected:
+      - ar: يلّا باي!
+        heTranslit: יַלַּא בַּאי!
+      - ar: ماشي، يلّا باي!
+        heTranslit: מַאשִי, יַלַּא בַּאי!
+      promptHe: חבר אומר שהוא הולך הביתה. {היפרד|היפרדי} ממנו בקול, כמו חברים.
+  check:
+  - kind: tile_build
+    promptHe: איך שנוח לך, אין בעיה (מדברים עם סמירה)
+    answer:
+      ar: على كيفِك، مش مشكلة.
+      heTranslit: עַלַא כֵּיפִכּ, מִש מֻשְכְּלֶה.
+    distractors:
+    - مبارح
+    - هون
+    - رحت
+  - kind: fill_gap
+    sentence:
+      ar: سميرة صاحبتي.
+      heTranslit: סַמִירַה צַאחְבְּתִי.
+    gapIndex: 1
+    options:
+    - صاحبي
+    - صاحبتي
+    - أختي
+    answer: 1
+    meaningHe: סמירה החברה שלי.
+    explainHe: על חברה אומרים {ar:صاحبتي}, ועל חבר {ar:صاحبي}.
+  - kind: tile_build_he
+    prompt:
+      ar: صاحبي مجنون! راح على البحر بالليل.
+      heTranslit: צַאחְבִּי מַגְ'נוּן! רַאח עַלַא אִלְבַּחְר בִּלֵּיל.
+    answerHe: החבר שלי משוגע! הוא הלך לים בלילה.
+    distractorsHe:
+    - אחי
+    - בבוקר
+  - kind: say_he_to_ar
+    promptHe: לא נורא, זה עניין קטן
+    target:
+      ar: مش مشكلة، بسيطة.
+      heTranslit: מִש מֻשְכְּלֶה, בַּסִיטַה.
+    alsoAccept:
+    - ar: بسيطة، مش مشكلة.
+      heTranslit: בַּסִיטַה, מִש מֻשְכְּלֶה.
+  missionHe: השבוע, בכל פעם {שאתה אומר|שאת אומרת} "סחבק" או "כיף", {היזכר|היזכרי} מה הן אומרות בערבית.
+- id: u30.d5
+  covers: u30.l5
+  titleHe: תשובות ופתגמים
+  minutes: 10
+  steps:
+  - kind: scene
+    titleHe: מג׳ד מתקשר
+    bodyHe: מג׳ד מתקשר ואומר שיש לו משהו לספר. זה יכול להיות כל דבר. חבר טוב עונה קודם בדאגה, ואחר כך מקשיב.
+    items:
+    - c.inshallah_kheer
+    - c.allah_y3eenak
+  - kind: predict
+    promptHe: חבר מספר שהאוטובוס לא הגיע והוא איחר. מה לדעתך יגיד לו חבר בערבית?
+    optionsHe:
+    - פתגם שאומר שכל עיכוב לטובה
+    - '"זו אשמתך"'
+    - לא אומרים כלום
+    answer: 0
+    revealHe: '{ar:كل تأخيرة فيها خيرة}: כל עיכוב לטובה. בערבית המדוברת יש פתגם כמעט לכל מצב, והם נאמרים כל הזמן, גם בין צעירים.'
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.inshallah_kheer
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.zhiqt
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.allah_y3eenak
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: מה עונה חבר טוב
+      bodyHe: 'כשחבר אומר "אני צריך לספר לך משהו", שואלים בדאגה {ar:إن شاء الله خير؟} ("מקווה שהכול בסדר?").
+
+        {ar:زهقت} פירושו "נמאס לי" או "השתעממתי".
+
+        למי שעמוס ועייף אומרים {ar:الله يعينك} ("שאלוהים יעזור לך"), ולאישה {ar:الله يعينِك}.'
+      examples:
+      - ar: زهقت! كل يوم بدرس.
+        heTranslit: זְהִאְת! כֻּלּ יוֹם בַּדְרֻס.
+      - ar: يا حرام! الله يعينك.
+        heTranslit: יַא חַרַאם! אַלְלַה יְעִינַכּ.
+  - kind: exercise
+    exercise:
+      kind: listen_select
+      prompt:
+        ar: زهقت! كل يوم بشتغل.
+        heTranslit: זְהִאְת! כֻּלּ יוֹם בַּשְׁתְעֵ'ל.
+      options:
+      - נמאס לי! כל יום אני עובד.
+      - אני שמח! כל יום אני עובד.
+      - התעייפתי אתמול בעבודה.
+      - אני לא עובד כל יום.
+      answer: 0
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.allah_kareem
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.allah_ma3ak
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.illi_faat_maat
+  - kind: exercise
+    exercise:
+      kind: intro_card
+      item: c.kull_ta2kheera
+  - kind: insight
+    move: culture
+    titleHe: אלוהים בכל משפט
+    bodyHe: '{ar:الله يعينك}, {ar:الله كريم}, {ar:الله معك}: אלוהים מופיע בהרבה ביטויים יומיומיים. אלה לא הצהרות אמונה אלא נוסחאות נימוס, כמו "בעזרת השם" או "ברוך השם" בעברית, שגם אנשים חילונים אומרים.'
+  - kind: exercise
+    exercise:
+      kind: tip_card
+      titleHe: שני פתגמים שאומרים כל הזמן
+      bodyHe: '- {ar:اللي فات مات} = מה שהיה היה (מילולית: "מה שעבר, מת")
+
+        - {ar:كل تأخيرة فيها خيرة} = כל עיכוב לטובה
+
+        שניהם נאמרים כשמשהו לא הסתדר, כדי לעודד.
+
+        גם {ar:الله كريم} מעודד: "יהיה בסדר" (מילולית "אלוהים נדיב").'
+      examples:
+      - ar: مش مشكلة، اللي فات مات!
+        heTranslit: מִש מֻשְכְּלֶה, אִלִּי פַאת מַאת!
+      - ar: كل تأخيرة فيها خيرة.
+        heTranslit: כֻּלּ תַאְח'ִירַה פִיהַא ח'ֵירַה.
+  - kind: insight
+    move: anchor
+    titleHe: גם זו לטובה
+    bodyHe: '{ar:كل تأخيرة فيها خيرة} קרובה ל"גם זו לטובה" העברית: מה שנראה רע עכשיו אולי יתברר כטוב. בערבית יש גם חרוז, תַאְח׳ִירַה וח׳ֵירַה, וכך גם {ar:اللي فات مات}: פַאת, מַאת. החרוז הוא מה שעוזר לזכור.'
+  - kind: exercise
+    exercise:
+      kind: dialogue
+      lines:
+      - speaker: majd
+        text:
+          ar: ألو! بدّي أحكي معك إشي. / ألو! بدّي أحكي معكِ إشي.
+          heTranslit: אַלוֹ! בִּדִּי אַחְכִּי מַעַכּ אִשִי. / אַלוֹ! בִּדִּי אַחְכִּי מַעִכּ אִשִי.
+          byGender:
+            m:
+              ar: ألو! بدّي أحكي معك إشي.
+              heTranslit: אַלוֹ! בִּדִּי אַחְכִּי מַעַכּ אִשִי.
+            f:
+              ar: ألو! بدّي أحكي معكِ إشي.
+              heTranslit: אַלוֹ! בִּדִּי אַחְכִּי מַעִכּ אִשִי.
+      - speaker: user
+        text:
+          ar: إن شاء الله خير؟ شو صار؟
+          heTranslit: אִנְשַאלְלַה ח'ֵיר? שוּ צַאר?
+        userTask: speak
+        hintHe: שאלו את מג'ד בדאגה אם הכול בסדר, ומה קרה
+      - speaker: majd
+        text:
+          ar: ما في إشي، بسيطة. بس زهقت! كل يوم بدرس.
+          heTranslit: מַא פִי אִשִי, בַּסִיטַה. בַּס זְהִאְת! כֻּלּ יוֹם בַּדְרֻס.
+      - speaker: user
+        text:
+          ar: يا حرام! الله يعينك.
+          heTranslit: יַא חַרַאם! אַלְלַה יְעִינַכּ.
+        userTask: tile_build
+        distractors:
+        - مبارح
+        - هون
+        - ما
+        hintHe: 'הביעו השתתפות, ואמרו לו: שאלוהים יעזור לך (מדברים עם גבר)'
+      - speaker: majd
+        text:
+          ar: ومبارح كان بدّي أروح على البحر، بس ما زبط.
+          heTranslit: וּמְבַּארֵח כַּאן בִּדִּי אַרוּח עַלַא אִלְבַּחְר, בַּס מַא זַבַּט.
+      - speaker: user
+        text:
+          ar: مش مشكلة، اللي فات مات! يلّا نروح بكرا؟
+          heTranslit: מִש מֻשְכְּלֶה, אִלִּי פַאת מַאת! יַלַּא נְרוּח בֻּכְּרַא?
+        userTask: select
+        options:
+        - ar: مش مشكلة، اللي فات مات! يلّا نروح بكرا؟
+          heTranslit: מִש מֻשְכְּלֶה, אִלִּי פַאת מַאת! יַלַּא נְרוּח בֻּכְּרַא?
+        - ar: فضيحة! ما بدّي أروح.
+          heTranslit: פַצִ'יחַה! מַא בִּדִּי אַרוּח.
+        - ar: يا سلام! ما زبط.
+          heTranslit: יַא סַלַאם! מַא זַבַּט.
+        answer: 0
+        hintHe: עודדו אותו (מה שהיה היה), והציעו ללכת לים מחר
+      - speaker: majd
+        text:
+          ar: يا سلام! فكرة ممتازة. إيمتى؟
+          heTranslit: יַא סַלַאם! פִכְּרַה מֻמְתַאזֶה. אֵימְתַא?
+      - speaker: user
+        text:
+          ar: الساعة عشرة الصبح، ماشي؟
+          heTranslit: אִסַּאעַה עַשְׁרַה אִצֻּבְּח, מַאשִי?
+        userTask: speak
+        hintHe: הציעו בעשר בבוקר, ושאלו אם זה בסדר
+      - speaker: majd
+        text:
+          ar: ماشي! يلّا باي.
+          heTranslit: מַאשִי! יַלַּא בַּאי.
+      - speaker: user
+        text:
+          ar: يلّا، الله معك!
+          heTranslit: יַלַּא, אַלְלַה מַעַכּ!
+        userTask: speak
+        hintHe: 'היפרדו ממנו: יאללה, שיהיה לך טוב (מדברים עם גבר)'
+  - kind: exercise
+    exercise:
+      kind: speak_respond
+      questionAudio:
+        ar: اليوم ما زبط ولا إشي! زهقت.
+        heTranslit: אִלְיוֹם מַא זַבַּט וַלַא אִשִי! זְהִאְת.
+      expected:
+      - ar: يا حرام! الله يعينك.
+        heTranslit: יַא חַרַאם! אַלְלַה יְעִינַכּ.
+      - ar: مش مشكلة، الله كريم.
+        heTranslit: מִש מֻשְכְּלֶה, אַלְלַה כַּרִים.
+      - ar: اللي فات مات!
+        heTranslit: אִלִּי פַאת מַאת!
+      - ar: بسيطة! بكرا أحسن، إن شاء الله.
+        heTranslit: בַּסִיטַה! בֻּכְּרַא אַחְסַן, אִנְשַאלְלַה.
+      promptHe: חבר מספר שהיום שום דבר לא הצליח לו ושנמאס לו. {עודד|עודדי} אותו בקול.
+  check:
+  - kind: read_select
+    prompt:
+      ar: الباص ما إجا؟ ما في إشي، كل تأخيرة فيها خيرة!
+      heTranslit: אִלְבַּאס מַא אִגַ'א? מַא פִי אִשִי, כֻּלּ תַאְח'ִירַה פִיהַא ח'ֵירַה!
+    options:
+    - האוטובוס לא הגיע? זה כלום, כל עיכוב לטובה!
+    - האוטובוס לא הגיע? איזו שערורייה, אני מאחר!
+    - האוטובוס הגיע? מצוין, יאללה נלך!
+    - האוטובוס לא הגיע? נמאס לי, אני הולך הביתה!
+    answer: 0
+  - kind: say_he_to_ar
+    promptHe: לדעתי, זה רעיון מצוין!
+    target:
+      ar: برأيي، هاي فكرة ممتازة!
+      heTranslit: בְּרַאְיִי, הַאי פִכְּרַה מֻמְתַאזֶה!
+    alsoAccept:
+    - ar: برأيي، فكرة ممتازة!
+      heTranslit: בְּרַאְיִי, פִכְּרַה מֻמְתַאזֶה!
+  - kind: say_he_to_ar
+    promptHe: איך שנוח לך, אין בעיה (מדברים עם סמירה)
+    target:
+      ar: على كيفِك، مش مشكلة.
+      heTranslit: עַלַא כֵּיפִכּ, מִש מֻשְכְּלֶה.
+  - kind: say_he_to_ar
+    promptHe: זה רגיל. מה אפשר לעשות? ככה זה בחיים.
+    target:
+      ar: عادي. شو بدّنا نعمل؟ هيك الدنيا.
+      heTranslit: עַאדִי. שוּ בִּדְּנַא נַעְמַל? הֵיכּ אִדִּנְיַא.
+  missionHe: בפעם הבאה שמשהו מתעכב לך, {אמור|אמרי} בלב {ar:كل تأخيرة فيها خيرة}.

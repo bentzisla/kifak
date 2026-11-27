@@ -4,12 +4,13 @@
  * `@app/sync-protocol`, which is what gets pushed to the server unchanged.
  */
 import type { Grade, ItemGrade, LocalDay, SessionEvent, StepId } from '@app/core';
+import { MAX_ACTIVE_SECONDS } from '@app/core';
 import { MAX_XP_PER_SESSION } from '@app/sync-protocol';
 
 import { clamp01 } from './normalize';
 
 /** An FSRS grade that was actually applied to a card in this session, with its learning signals (ADR 0018 §2-§3). */
-export type AppliedGrade = { itemId: string; grade: Grade } & Pick<ItemGrade, 'mistake' | 'contrast'>;
+export type AppliedGrade = { itemId: string; grade: Grade } & Pick<ItemGrade, 'mistake' | 'contrast' | 'recognitionOnly' | 'spoken'>;
 
 export type SessionEventInput = {
   /** A new UUIDv7 (`newId()`). */
@@ -30,6 +31,8 @@ export type SessionEventInput = {
   applied: readonly AppliedGrade[];
   /** Items the lesson introduced; left out of the event when empty. */
   newItems?: readonly string[] | undefined;
+  /** ADR 0029 §1: the session's active time (`activeSecondsOf`); left out of the event when it was not measured. */
+  activeSeconds?: number | undefined;
 };
 
 /**
@@ -41,8 +44,15 @@ function eventXp(xp: number): number {
   return Number.isFinite(xp) ? Math.min(MAX_XP_PER_SESSION, Math.max(0, Math.round(xp))) : 0;
 }
 
+/** Whole seconds within the wire format's bound, or nothing when the value is not a usable duration. */
+function eventActiveSeconds(seconds: number | undefined): number | undefined {
+  if (seconds === undefined || !Number.isFinite(seconds) || seconds < 0) return undefined;
+  return Math.min(MAX_ACTIVE_SECONDS, Math.round(seconds));
+}
+
 export function buildSessionEvent(input: SessionEventInput): SessionEvent {
   const at = input.now.toISOString();
+  const activeSeconds = eventActiveSeconds(input.activeSeconds);
   return {
     id: input.id,
     type: 'session',
@@ -53,13 +63,17 @@ export function buildSessionEvent(input: SessionEventInput): SessionEvent {
     localDay: input.localDay,
     xp: eventXp(input.xp),
     accuracy: clamp01(input.accuracy),
-    reviews: input.applied.map(({ itemId, grade, mistake, contrast }) => ({
+    reviews: input.applied.map(({ itemId, grade, mistake, contrast, recognitionOnly, spoken }) => ({
       itemId,
       grade,
       at,
       ...(mistake ? { mistake: { type: mistake.type, ...(mistake.otherItemId !== undefined ? { otherItemId: mistake.otherItemId } : {}) } } : {}),
       ...(contrast !== undefined ? { contrast } : {}),
+      ...(recognitionOnly ? { recognitionOnly: true as const } : {}),
+      // ADR 0027 §2a: the one case the app writes `skill`: the item was said aloud from memory and the recognizer heard it.
+      ...(spoken ? { skill: 'speaking' as const } : {}),
     })),
     ...(input.newItems && input.newItems.length > 0 ? { newItems: [...input.newItems] } : {}),
+    ...(activeSeconds !== undefined ? { activeSeconds } : {}),
   };
 }

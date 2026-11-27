@@ -64,6 +64,28 @@ exercises:
   - שלוש
   - עשרים
   answer: 0
+- kind: listen_select
+  prompt:
+    ar: ثلاثين شيكل
+    heTranslit: תְלַאתִין שֵיכֶּל
+  options:
+  - '13 ₪'
+  - '30 ₪'
+  - '3 ₪'
+  - '33 ₪'
+  answer: 1
+  explainHe: "{ar:ثلاثين} = 30: הסיומת {ar:ـين} היא עשרות. 13 הוא {ar:ثلطعش}, עם {ar:ـطعش}."
+- kind: listen_select
+  prompt:
+    ar: خمسين شيكل
+    heTranslit: ח'ַמְסִין שֵיכֶּל
+  options:
+  - '15 ₪'
+  - '5 ₪'
+  - '55 ₪'
+  - '50 ₪'
+  answer: 3
+  explainHe: "{ar:خمسين} = 50, עם {ar:ـين}. 15 הוא {ar:خمسطعش}."
 - kind: intro_card
   item: w.marrteen
 - kind: intro_card

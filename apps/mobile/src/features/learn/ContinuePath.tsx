@@ -1,21 +1,21 @@
 import { continueAction, heG, isReadingUnitId, resolveGender, type ContinueAction } from '@app/core';
 import { useMemo } from 'react';
 import { Image } from 'expo-image';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
-import { catchUpGateState, course, getLesson, lexicon, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
-import { endEdge, endPadding, rowFromRight } from '@/features/lesson/components/layout';
+import { catchUpGateState, course, getLesson, lexicon, openCatchUpLessons, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
+import { endEdge, endMargin, endPadding, rowFromRight } from '@/features/lesson/components/layout';
 import { useArabicAudio } from '@/features/audio';
 import { Breathe } from '@/features/characters/Breathe';
 import { characterImages } from '@/features/characters/art';
 import { AccentProvider, Icon, accentForUnit, mk, useTheme } from '@/ui';
 
 import { useHeroZoom } from './HeroZoom';
-import { heroDetail, heroSubtitle, heroTitle, waitingLine } from './continueHero';
+import { catchUpLine, heroDetail, heroSubtitle, heroTitle, waitingLine } from './continueHero';
 import { useUnitHost } from './useUnitHost';
 
 export function unitIdOf(action: ContinueAction): string | undefined {
-  if (action.kind === 'lesson') return action.lessonId.split('.')[0];
+  if (action.kind === 'lesson' || action.kind === 'catchUp') return action.lessonId.split('.')[0];
   if (action.kind === 'checkpoint' || action.kind === 'review') return action.unitId;
   return undefined;
 }
@@ -114,12 +114,17 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
   const dueCount = useAppStore((s) => s.dueCount);
   const action = useContinueAction();
   const unitId = unitIdOf(action);
-  const lesson = action.kind === 'lesson' ? getLesson(action.lessonId) : undefined;
+  const lesson = action.kind === 'lesson' || action.kind === 'catchUp' ? getLesson(action.lessonId) : undefined;
+  const steps = useAppStore((s) => s.steps);
+  const path = useAppStore((s) => s.path);
   const host = useUnitHost(unitId);
   const art = host ? characterImages(host, 'idle') : undefined;
   const { play, playing } = useArabicAudio();
   const sayId = promiseItem(lesson?.newItems);
   const zoom = useHeroZoom(c.primaryFill, mk(28));
+  // The character and the room kept for it shrink with a phone narrower than the mockup's 390 pt: at 360 pt the button
+  // beside it was too narrow for "יאללה, מתחילים" and cut it at both ends (UX audit 2026-11-21).
+  const fit = Math.min(1, useWindowDimensions().width / 390);
 
   // The path is finished and nothing is due: LearnScreen shows the "כל הכבוד" notice instead.
   if (action.kind === 'finished') return null;
@@ -128,6 +133,10 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
   const title = heroTitle(action, { lessonType: lesson?.type, lessonTitle: lesson?.titleHe });
   const subtitle = heroSubtitle(action.kind, { refreshCount: action.kind === 'refresh' || action.kind === 'review' ? action.count : undefined });
   const waiting = waitingLine(action.kind, dueCount);
+  // A catch-up lesson comes first (ADR 0023 §3 as amended 2026-11-15): say how many are left and where the path goes on.
+  const frontier = steps[path.nextIndex];
+  const frontierUnit = frontier ? (frontier.kind === 'lesson' ? frontier.lessonId.split('.')[0] : frontier.unitId) : undefined;
+  const catchUpNote = action.kind === 'catchUp' ? catchUpLine(openCatchUpLessons(steps, path).length, frontierUnit ? unitLabelHe(frontierUnit) : undefined) : undefined;
   const detail = heroDetail(action.kind, { refreshCount: action.kind === 'refresh' || action.kind === 'review' ? action.count : undefined, unitLabel });
   const say = sayId ? resolveGender(lexicon[sayId]!.text, gender) : undefined;
   const meaning = sayId ? lexicon[sayId]!.he[0] : undefined;
@@ -143,22 +152,32 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
       style={{ backgroundColor: c.primaryFill, borderRadius: mk(28), paddingTop: mk(16), paddingHorizontal: mk(16), paddingBottom: mk(14), minHeight: mk(236), overflow: 'hidden' }}
     >
       {art ? (
-        <Breathe style={{ position: 'absolute', [endEdge]: mk(-14), bottom: mk(52), width: mk(110), height: mk(150) }}>
+        // The art is cut at mid-torso: it stands on the card's bottom edge, so the cut is the card's edge, and the button
+        // keeps to the other side of it (Ben's report, 2026-11-16: Samira looked sliced above the button).
+        <Breathe style={{ position: 'absolute', [endEdge]: mk(-14) * fit, bottom: 0, width: mk(110) * fit, height: mk(176) * fit }}>
           <Image source={art.full} contentFit="contain" contentPosition="bottom" accessibilityIgnoresInvertColors style={{ width: '100%', height: '100%' }} />
         </Breathe>
       ) : null}
-      <View style={{ [endPadding]: art ? mk(80) : 0 }}>
+      <View style={{ [endPadding]: art ? mk(80) * fit : 0 }}>
         <Text testID="continue-detail" style={[styles.k, muted]}>
           {detail}
         </Text>
         <Text testID="continue-caption" style={[styles.h5, { color: white }]} accessibilityRole="header">
           {title}
         </Text>
+        {catchUpNote ? (
+          <Text testID="continue-catch-up" style={[styles.say, muted, { marginTop: mk(4) }]}>
+            {catchUpNote}
+          </Text>
+        ) : null}
         {say ? (
           <View testID="continue-preview">
             <Text style={[styles.say, muted]}>{heG('אחרי השיעור {תדע|תדעי} להגיד', gender)}</Text>
             <View style={{ flexDirection: rowFromRight, alignItems: 'center', gap: mk(8) }}>
-              <Text accessibilityLanguage="ar" style={[styles.ar, { color: white }]}>
+              {/* A sentence takes a smaller size so it stays on one or two lines: بدّي أحكي عربيّ. broke into three lines of one */}
+              {/* word and pushed the button off the screen (Ben's report on the u02.l8 catch-up, 2026-11-17). From 8 letters: صباح الخير */}
+              {/* at the full size broke into two lines of one word beside the character (UX audit 2026-11-21). */}
+              <Text accessibilityLanguage="ar" style={[styles.ar, say.ar.length > 7 && styles.arLong, say.ar.length > 12 && styles.arLonger, { color: white }]}>
                 {say.ar}
               </Text>
               <Pressable
@@ -191,10 +210,10 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
         testID="continue-path"
         accessibilityRole="button"
         accessibilityLabel={`המשך, ${title}${unitLabel !== undefined ? `, ${unitLabel}` : ''}, ${subtitle}`}
-        onPress={() => (action.kind === 'lesson' ? zoom.start(onContinue) : onContinue())}
-        style={({ pressed }) => ({ height: mk(44), borderRadius: mk(22), backgroundColor: c.onPrimaryFill, alignItems: 'center', justifyContent: 'center', transform: [{ scale: pressed ? 0.97 : 1 }] })}
+        onPress={() => (action.kind === 'lesson' || action.kind === 'catchUp' ? zoom.start(onContinue) : onContinue())}
+        style={({ pressed }) => ({ height: mk(44), borderRadius: mk(22), backgroundColor: c.onPrimaryFill, alignItems: 'center', justifyContent: 'center', [endMargin]: art ? mk(84) * fit : 0, transform: [{ scale: pressed ? 0.97 : 1 }] })}
       >
-        <Text style={[styles.go, { color: c.primaryFill }]}>{action.kind === 'lesson' ? 'יאללה, מתחילים' : 'המשך'}</Text>
+        <Text numberOfLines={1} style={[styles.go, { color: c.primaryFill, fontSize: mk(15) * fit }]}>{action.kind === 'lesson' || action.kind === 'catchUp' ? 'יאללה, מתחילים' : 'המשך'}</Text>
       </Pressable>
       {zoom.overlay}
     </View>
@@ -205,7 +224,10 @@ const styles = StyleSheet.create({
   k: { fontFamily: 'Heebo_700Bold', fontSize: mk(11), lineHeight: mk(16), textAlign: 'auto', writingDirection: 'rtl' },
   h5: { fontFamily: 'Heebo_900Black', fontSize: mk(21), lineHeight: mk(28), marginTop: mk(2), letterSpacing: -0.4, textAlign: 'auto', writingDirection: 'rtl' },
   say: { fontFamily: 'Heebo_600SemiBold', fontSize: mk(11), lineHeight: mk(16), marginTop: mk(12), textAlign: 'auto', writingDirection: 'rtl' },
-  ar: { fontFamily: 'NotoNaskhArabic_500Medium', fontSize: mk(30), lineHeight: mk(45), marginTop: mk(-2), writingDirection: 'rtl', flexShrink: 1 },
+  ar: { fontFamily: 'NotoNaskhArabic_500Medium', fontSize: mk(30), lineHeight: mk(45), marginTop: mk(-2), writingDirection: 'rtl', flexShrink: 1, minWidth: 0 },
+  arLong: { fontSize: mk(22), lineHeight: mk(36), marginTop: mk(2) },
+  // Two forms side by side (كيفَك؟ / كيفِك؟) stay on one line beside the character.
+  arLonger: { fontSize: mk(18), lineHeight: mk(30), marginTop: mk(4) },
   trw: { fontFamily: 'Heebo_500Medium', fontSize: mk(12), lineHeight: mk(17), textAlign: 'auto', writingDirection: 'rtl' },
   go: { fontFamily: 'Heebo_900Black', fontSize: mk(15) },
 });

@@ -426,3 +426,65 @@ describe('isUnlearned (ADR 0019 §4)', () => {
     expect(isUnlearned(review(review(newCard(t0), 'again', t0), 'good', new Date(t0.getTime() + 600_000)))).toBe(false);
   });
 });
+
+describe('decision D10: weak evidence and one update a day (ADR 0019 §3 as amended)', () => {
+  const t0 = new Date('2026-10-01T08:00:00Z');
+  const days = (n: number, h = 0) => new Date(t0.getTime() + n * 86_400_000 + h * 3_600_000);
+  const learned = review(review(newCard(t0), 'good', t0), 'good', days(3));
+
+  it('a second grade on the same day changes nothing', () => {
+    for (const grade of ['hard', 'good', 'easy'] as const) {
+      expect(review(learned, grade, days(3, 5), { sameDay: true })).toBe(learned);
+    }
+  });
+
+  it('a same-day again only brings the due date to a day from now, without a lapse or a new review', () => {
+    const now = days(3, 5);
+    const next = review(learned, 'again', now, { sameDay: true });
+    expect(next).toEqual({ ...learned, due: new Date(now.getTime() + 86_400_000).toISOString() });
+    // A card already due sooner keeps its date.
+    const soon = { ...learned, due: days(3, 10).toISOString() };
+    expect(review(soon, 'again', now, { sameDay: true })).toBe(soon);
+  });
+
+  it('sameDay never holds back the first grade of a new card', () => {
+    expect(review(newCard(t0), 'good', t0, { sameDay: true })).toEqual(review(newCard(t0), 'good', t0));
+  });
+
+  it('a recognition-only hard does nothing before the card is due', () => {
+    expect(isDue(learned, days(4))).toBe(false);
+    expect(review(learned, 'hard', days(4), { recognitionOnly: true })).toBe(learned);
+  });
+
+  it('a recognition-only hard on a due card moves the schedule and keeps the difficulty', () => {
+    const at = new Date(learned.due);
+    const plain = review(learned, 'hard', at);
+    const weak = review(learned, 'hard', at, { recognitionOnly: true });
+    expect(plain.difficulty).toBeGreaterThan(learned.difficulty);
+    expect(weak.difficulty).toBe(learned.difficulty);
+    expect(weak.stability).toBeGreaterThan(learned.stability);
+    expect(weak.reps).toBe(learned.reps + 1);
+    expect(Date.parse(weak.due)).toBeGreaterThan(at.getTime());
+  });
+
+  it('a replay applies the same rules from the sessions’ local days and the recognitionOnly flag', () => {
+    const at = (d: Date) => d.toISOString();
+    const replayed = replayCard({
+      reviews: [
+        { itemId: 'w.x', grade: 'good', at: at(t0), day: '2026-10-01' },
+        { itemId: 'w.x', grade: 'hard', at: at(days(0, 6)), day: '2026-10-01' },
+        { itemId: 'w.x', grade: 'again', at: at(days(0, 9)), day: '2026-10-01' },
+        { itemId: 'w.x', grade: 'hard', at: at(days(1)), day: '2026-10-02', recognitionOnly: true },
+        { itemId: 'w.x', grade: 'good', at: at(days(3)), day: '2026-10-04' },
+      ],
+    });
+    let live = review(newCard(t0), 'good', t0);
+    live = review(live, 'hard', days(0, 6), { sameDay: true });
+    live = review(live, 'again', days(0, 9), { sameDay: true });
+    live = review(live, 'hard', days(1), { recognitionOnly: true });
+    live = review(live, 'good', days(3));
+    expect(replayed).toEqual(live);
+    expect(live.reps).toBe(2);
+    expect(live.lapses).toBe(0);
+  });
+});

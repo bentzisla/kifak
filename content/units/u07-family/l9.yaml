@@ -1,0 +1,149 @@
+# Catch-up lesson (ADR 0023): صاحبتي, a woman friend, beside صاحبي. Uses only u01-u07.
+# TODO(native): هاي صاحبتي جودي، من حيفا and صاحبتي ساكنة قريب: natural?
+id: u07.l9
+type: intro
+titleHe: "החברה שלי"
+newItems:
+- w.sahbti
+reviewItems:
+- w.sahbi
+- w.jozi
+- w.marti
+- w.hay
+- w.hada
+- c.ahlan_wa_sahlan
+- c.ahlan_feek
+- w.haifa
+- w.saakin
+- w.areeb
+- w.kbeer
+- w.zghir
+- w.mitjawwiz
+- c.min_ween_inta
+- f.ana_min_X
+- c.tsharrafna
+exercises:
+- kind: intro_card
+  item: w.sahbti
+- kind: tip_card
+  titleHe: "חבר, חברה"
+  bodyHe: "{ar:صاحبي} = החבר שלי. {ar:صاحبتي} = החברה שלי. בכתב ובחדשות שומעים {ar:صديقي} ו{ar:صديقتي}, ובדיבור אומרים {ar:صاحبي} ו{ar:صاحبتي}."
+  examples:
+  - ar: هاد صاحبي
+    heTranslit: הַאד צַאחְבִּי
+  - ar: هاي صاحبتي
+    heTranslit: הַאי צַאחְבְּתִי
+- kind: listen_select
+  prompt: w.sahbti
+  options:
+  - החברה שלי
+  - אשתי
+  - החבר שלי
+  - בעלי
+  answer: 0
+- kind: listen_select
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.sahbi
+  prompt:
+    ar: هاد صاحبي كريم
+    heTranslit: הַאד צַאחְבִּי כַּרִים
+  options:
+  - החברה שלי מחיפה.
+  - מה השם של אח שלך?
+  - זה החבר שלי כרים
+  - זה אחי וזאת אחותי
+  answer: 2
+- kind: tile_build
+  promptHe: זאת החברה שלי, ג'ודי.
+  answer:
+    ar: هاي صاحبتي جودي.
+    heTranslit: הַאי צַאחְבְּתִי גֻ'ודִי.
+  distractors:
+  - هاد
+  - صاحبي
+  - مرتي
+- kind: fill_gap
+  meaningHe: זה החבר שלי, וזאת החברה שלי.
+  sentence:
+    ar: هاد صاحبي، وهاي صاحبتي.
+    heTranslit: הַאד צַאחְבִּי, וּהַאי צַאחְבְּתִי.
+  gapIndex: 3
+  options:
+  - صاحبتي
+  - صاحبي
+  - مرتي
+  answer: 0
+  explainHe: "{ar:هاي} לאישה, ולכן {ar:صاحبتي}."
+- kind: say_he_to_ar
+  promptHe: זאת החברה שלי.
+  target:
+    ar: هاي صاحبتي.
+    heTranslit: הַאי צַאחְבְּתִי.
+- kind: type_ar
+  promptHe: "{כתוב|כתבי}: החברה שלי"
+  answers:
+  - صاحبتي
+  answersTranslit:
+  - צַאחְבְּתִי
+  - צאחבתי
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: صاحبتي
+      heTranslit: צַאחְבְּתִי
+    he: החברה שלי
+  - ar:
+      ar: صاحبي
+      heTranslit: צַאחְבִּי
+    he: החבר שלי
+  - ar:
+      ar: جوزي
+      heTranslit: ג'וֹזִי
+    he: בעלי
+  - ar:
+      ar: مرتي
+      heTranslit: מַרְתִי
+    he: אשתי
+- kind: say_he_to_ar
+  promptHe: החברה שלי מחיפה.
+  target:
+    ar: صاحبتي من حيفا.
+    heTranslit: צַאחְבְּתִי מִן חֵיפַא.
+- kind: speak
+  target:
+    ar: هاي صاحبتي.
+    heTranslit: הַאי צַאחְבְּתִי.
+  promptHe: "{אמור|אמרי} בקול: זאת החברה שלי."
+- kind: tile_build
+  promptHe: החבר שלי והחברה שלי מחיפה.
+  answer:
+    ar: صاحبي وصاحبتي من حيفا.
+    heTranslit: צַאחְבִּי וּצַאחְבְּתִי מִן חֵיפַא.
+  distractors:
+  - جوزي
+  - هاي
+  - كبير
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: أهلا وسهلا!
+      heTranslit: אַהְלַן וּסַהְלַן!
+  - speaker: user
+    text:
+      ar: أهلا فيك. هاي صاحبتي جودي.
+      heTranslit: אַהְלַן פִיכּ. הַאי צַאחְבְּתִי גֻ'ודִי.
+    userTask: say
+    hintHe: 'אהלן גם לך. זאת החברה שלי, ג׳ודי.'
+    alsoAccept:
+    - ar: هاي صاحبتي جودي.
+      heTranslit: הַאי צַאחְבְּתִי גֻ'ודִי.
+  - speaker: abu_samir
+    text:
+      ar: تشرّفنا! من وين إنتِ؟
+      heTranslit: תְשַרַּפְנַא! מִן וֵין אִנְתִ?
+  - speaker: user
+    text:
+      ar: صاحبتي من حيفا.
+      heTranslit: צַאחְבְּתִי מִן חֵיפַא.
+    userTask: speak
+    hintHe: '{ענה|עני} בשבילה: החברה שלי מחיפה.'

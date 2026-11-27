@@ -1,0 +1,29 @@
+[
+ {
+  "key": "a8db2172a6e4bbc0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "بحكي عربيّ شوي",
+  "sent": "بحكي عَرَبي شوي"
+ },
+ {
+  "key": "dfa68bdf69d20129",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "احكي شوي شوي",
+  "sent": "احكي شوي شوي"
+ },
+ {
+  "key": "ab70854d521c1b24",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما فهمت",
+  "sent": "ما فهمت"
+ }
+]

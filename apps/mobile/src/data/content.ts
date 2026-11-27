@@ -1,17 +1,18 @@
-import type { CourseBundle, Gender, Lesson, LexiconItem } from '@app/content-schema';
-import { heG, knownWordTokens, isReadingUnitId, unitIdOfLessonId, type PathStep } from '@app/core';
+import type { CourseBundle, Exercise, Gender, Lesson, LexiconItem } from '@app/content-schema';
+import { heG, knownWordTokens, voicedByAsker, isReadingUnitId, unitIdOfLessonId, type PathStep } from '@app/core';
 
-import courseJson from '../../../../generated/content/app-course.json';
 import msaFormsJson from '../../../../generated/content/app-msa-forms.json';
 
+import { bundledCourseJson } from './bundledCourse';
 import { assembleCourseWithReport, type AssembleReport } from './packs/assemble';
 import type { LoadedPacks } from './packs/types';
 
 /**
- * The course compiled into the app (`pnpm build-content`): `app-course.json`, which is the whole course (course.json)
- * unless the build has `APP_BUNDLE=section1`, then only Section 0/1 units. The baseline that downloaded packs are laid over.
+ * The course compiled into the app (`pnpm build-content`, `bundledCourse.ts`): on iOS / Android `app-course.json`,
+ * which is the whole course (course.json) unless the build has `APP_BUNDLE=section1`, then only Section 0/1 units; on
+ * web always Section 0/1 (`web-course.json`). The baseline that downloaded or fetched packs are laid over.
  */
-const bundled = courseJson as unknown as CourseBundle;
+const bundled = bundledCourseJson as CourseBundle;
 
 /** The `msa` forms of the MSA blocklist (`pnpm build-content`), for the `msa` mistake type (ADR 0018 §2). */
 export const msaForms: readonly string[] = msaFormsJson as string[];
@@ -28,16 +29,25 @@ export const bundledUnitIds: readonly string[] = bundled.units.map((u) => u.id);
 /** The bundled course, or (after `applyPacks`) the bundled course with downloaded packs on top. Not yet resolved for gender. */
 let rawCourse: CourseBundle = bundled;
 
-/** Every string with `{masc|fem}` Hebrew resolved for the learner (ADR 0004). */
+/**
+ * Every string with `{masc|fem}` Hebrew resolved for the learner (ADR 0004). A `say_he_to_ar` is first put in the gender
+ * of the character pictured asking it (core's `voicedByAsker`, Ben's decision 2026-11-22); what it leaves (an imperative
+ * to the learner) is then resolved for the learner like the rest.
+ */
 function resolveDeep<T>(node: T, g: Gender): T {
   if (typeof node === 'string') return (node.includes('{') ? heG(node, g) : node) as T;
   if (Array.isArray(node)) return node.map((v) => resolveDeep(v, g)) as T;
   if (node && typeof node === 'object') {
+    const src = isSayHeToAr(node) ? voicedByAsker(node) : node;
     const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(node)) out[k] = resolveDeep(v, g);
+    for (const [k, v] of Object.entries(src)) out[k] = resolveDeep(v, g);
     return out as T;
   }
   return node;
+}
+
+function isSayHeToAr(node: object): node is Extract<Exercise, { kind: 'say_he_to_ar' }> {
+  return (node as { kind?: unknown }).kind === 'say_he_to_ar' && typeof (node as { promptHe?: unknown }).promptHe === 'string';
 }
 
 /**

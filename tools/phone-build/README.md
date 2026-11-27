@@ -6,8 +6,14 @@ the phone; `docs/release.md` says when.
 ```powershell
 powershell -File tools\phone-build\phone-build.ps1 [-Ref origin/main] [-Worktree C:\dev\ArabicLearning-build]
                [-ForcePrebuild] [-NoInstall] [-KeepDaemon] [-SkipChecks] [-NoPublish] [-Arch arm64-v8a]
-               [-Bundle section1|full]
+               [-Bundle section1|full] [-Store]
 ```
+
+**`-Store`: the Google Play build.** Same steps 1–5, but Gradle runs `bundleRelease` (an `.aab` with every ABI, which
+Play splits per phone) with `KIFAK_STORE=1`, so `extra.storeBuild` turns off the in-app "new version" prompt (Play forbids
+an app that updates itself outside Play). It never installs or publishes: upload
+`android\app\build\outputs\bundle\release\app-release.aab` in the Play Console. Every Play upload needs a higher
+versionCode, so bump `expo.version` first as for any release. The rest of the store steps: `docs/store/google-play.md`.
 
 What it does, in order (the script's header has the details):
 
@@ -50,8 +56,8 @@ What it does, in order (the script's header has the details):
 - JDK 17 (`C:\Program Files\Microsoft\jdk-17.0.20.101-hotspot`, `-JavaHome`), not JDK 24.
 - Gradle's home is the default `C:\Users\bentz\.gradle`. Never a longer one (a sandbox's Gradle cache): Ninja paths must stay under 260 characters.
 - Release builds are signed with the Kifak key when `~/.gradle/gradle.properties` has `KIFAK_UPLOAD_*`
-  (`apps/mobile/AUTH-SETUP.md`). The package is `com.bentzisla.kifak`; the app from before the
-  2026-10-25 rename stays installed as a separate app.
+  (`apps/mobile/AUTH-SETUP.md`). The package is `app.kifak` (since 1.10.29, 2026-11-11); the apps
+  under the older ids (`com.bentzisla.kifak`, and the one from before 2026-10-25) stay installed as separate apps.
 - Publishing needs wrangler signed in to the Cloudflare account (`npx wrangler login` once, from `backend/api`).
 - Build alone: tests, agents or another Gradle build at the same time make it 5 to 10 times slower. The script warns
   below 6 GB of free RAM.

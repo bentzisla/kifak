@@ -1,0 +1,242 @@
+# Catch-up lesson (ADR 0023): فاضي and عن, around the unit's phone phrases.
+# TODO(native): الاجتماع عن البرنامج — "הישיבה על התוכנה" טבעי, או الاجتماع عن شغل البرنامج?
+id: u15.l7
+type: frame
+titleHe: "פנוי? על מה מדברים?"
+newItems:
+- w.faadi
+- w.3an
+reviewItems:
+- w.mashghool
+- c.bahkiik_baadeen
+- c.alo
+- w.makaan
+- c.btahki
+- f.bahki_X
+- w.shughol
+- w.barnamaj
+- w.ijtimaa3
+- w.3ala
+- c.maa_meen
+- w.inta
+- w.hallaq
+- c.ib3atli
+- w.watsab
+exercises:
+- kind: intro_card
+  item: w.faadi
+  explainHe: "{ar:فاضي} פירושו פנוי, ההפך מ-{ar:مشغول}. על מקום הוא \"ריק\": {ar:مكان فاضي}."
+- kind: intro_card
+  item: w.3an
+  explainHe: "{ar:عن} הוא \"על\" של נושא: מדברים {ar:عن} משהו."
+- kind: tip_card
+  titleHe: "{ar:عن} ו-{ar:على}"
+  bodyHe: |-
+    בעברית "על" אחד, ובערבית שניים.
+    על נושא: {ar:عن}. {ar:عن شو بتحكي؟} פירושו "על מה {אתה מדבר|את מדברת}?".
+    על מקום: {ar:على}. {ar:المفتاح على الطاولة} פירושו "המפתח על השולחן".
+    {ar:فاضي} פירושו פנוי: {ar:إنتَ فاضي؟} לגבר, {ar:إنتِ فاضية؟} לאישה.
+  examples:
+  - ar: عن شو بتحكي؟
+    heTranslit: עַן שוּ בְּתִחְכִּי?
+  - ar: المفتاح على الطاولة.
+    heTranslit: אִלְמִפְתַאח עַלַא אִטַּאוְלֶה.
+  - ar: في مكان فاضي؟
+    heTranslit: פִי מַכַּאן פַאצִ'י?
+- kind: translate_select
+  promptHe: יש מקום פנוי?
+  options:
+  - ar: في مكان فاضي؟
+    heTranslit: פִי מַכַּאן פַאצִ'י?
+  - ar: في مكان قريب؟
+    heTranslit: פִי מַכַּאן אַרִיבּ?
+  - ar: ما في شبكة.
+    heTranslit: מַא פִי שַׁבַּכֶּה.
+  - ar: الخطّ مشغول.
+    heTranslit: אִלְחַ'טּ מַשְׁע'וּל.
+  answer: 0
+- kind: tile_build
+  promptHe: יש מקום פנוי?
+  answer:
+    ar: في مكان فاضي؟
+    heTranslit: פִי מַכַּאן פַאצִ'י?
+  distractors:
+  - مشغول
+  - وين
+  - شبكة
+- kind: listen_select
+  prompt:
+    ar: عن شو بتحكي؟
+    heTranslit: עַן שוּ בְּתִחְכִּי?
+  options:
+  - על מה {אתה מדבר|את מדברת}?
+  - עם מי {אתה מדבר|את מדברת}?
+  - מה {אתה עושה|את עושה}?
+  - מה המספר שלך?
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: "{אתה פנוי|את פנויה} עכשיו?"
+  target:
+    ar: إنتَ فاضي هلّق؟ / إنتِ فاضية هلّق؟
+    heTranslit: אִנְתֶה פַאצִ'י הַלַּא? / אִנְתִ פַאצְ'יֶה הַלַּא?
+    byGender:
+      m:
+        ar: إنتَ فاضي هلّق؟
+        heTranslit: אִנְתֶה פַאצִ'י הַלַּא?
+      f:
+        ar: إنتِ فاضية هلّق؟
+        heTranslit: אִנְתִ פַאצְ'יֶה הַלַּא?
+  alsoAccept:
+  - ar: فاضي هلّق؟ / فاضية هلّق؟
+    heTranslit: פַאצִ'י הַלַּא? / פַאצְ'יֶה הַלַּא?
+    byGender:
+      m:
+        ar: فاضي هلّق؟
+        heTranslit: פַאצִ'י הַלַּא?
+      f:
+        ar: فاضية هلّق؟
+        heTranslit: פַאצְ'יֶה הַלַּא?
+- kind: fill_gap
+  meaningHe: המפתח על השולחן
+  sentence:
+    ar: المفتاح على الطاولة
+    heTranslit: אִלְמִפְתַאח עַלַא אִטַּאוְלֶה
+  gapIndex: 1
+  options:
+  - على
+  - عن
+  - مع
+  answer: 0
+  explainHe: "על מקום אומרים {ar:على}. {ar:عن} הוא \"על\" של נושא."
+- kind: tile_build
+  promptHe: אני {מדבר|מדברת} על העבודה
+  answer:
+    ar: بحكي عن الشغل
+    heTranslit: בַּחְכִּי עַן אִשֻּׁע'וֹל
+  distractors:
+  - على
+  - مع
+  - بحكيك
+  explainHe: "על נושא: {ar:عن}. {ar:على} הוא על מקום."
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: ألو؟
+      heTranslit: אַלוֹ?
+  - speaker: user
+    text:
+      ar: ألو، كريم؟ إنتَ فاضي هلّق؟
+      heTranslit: אַלוֹ, כַּרִים? אִנְתֶה פַאצִ'י הַלַּא?
+    userTask: speak
+    hintHe: "{שאל|שאלי} את כרים אם הוא פנוי עכשיו"
+  - speaker: karim
+    text:
+      ar: لأ، مش فاضي. عندي اجتماع.
+      heTranslit: לַאא, מִש פַאצִ'י. עִנְדִי אִגְ'תִמַאע.
+  - speaker: user
+    text:
+      ar: الاجتماع عن شو؟
+      heTranslit: אִלְאִגְ'תִמַאע עַן שוּ?
+    userTask: say
+    hintHe: על מה הישיבה?
+    alsoAccept:
+    - ar: عن شو الاجتماع؟
+      heTranslit: עַן שוּ אִלְאִגְ'תִמַאע?
+  - speaker: karim
+    text:
+      ar: عن البرنامج. بحكيك بعدين. / عن البرنامج. بحكيكِ بعدين.
+      heTranslit: עַן אִלְבַּרְנַאמַג'. בַּחְכִּיכּ בַּעְדֵין. / עַן אִלְבַּרְנַאמַג'. בַּחְכִּיכִּ בַּעְדֵין.
+      byGender:
+        m:
+          ar: عن البرنامج. بحكيك بعدين.
+          heTranslit: עַן אִלְבַּרְנַאמַג'. בַּחְכִּיכּ בַּעְדֵין.
+        f:
+          ar: عن البرنامج. بحكيكِ بعدين.
+          heTranslit: עַן אִלְבַּרְנַאמַג'. בַּחְכִּיכִּ בַּעְדֵין.
+  - speaker: user
+    text:
+      ar: تمام. ابعتلي على الواتساب.
+      heTranslit: תַמַאם. אִבְּעַתְלִי עַלַא אִלְוַאתְסַאפּ.
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} שזה בסדר, ושישלח לך בוואטסאפ"
+    distractors:
+    - عنوان
+    - صوت
+    - مين
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: סמירה מדברת על ג'ודי"
+  target:
+    ar: سميرة بتحكي عن جودي.
+    heTranslit: סַמִירַה בְּתִחְכִּי עַן ג'וּדִי.
+- kind: read_select
+  prompt:
+    ar: الخطّ مشغول. كريم مش فاضي.
+    heTranslit: אִלְחַ'טּ מַשְׁע'וּל. כַּרִים מִש פַאצִ'י.
+  options:
+  - הקו תפוס. כרים לא פנוי.
+  - הקו פנוי. כרים עסוק.
+  - אין קליטה. כרים לא שומע.
+  - הקו תפוס. כרים בבית.
+  answer: 0
+- kind: type_ar
+  promptHe: איך שואלים "על מה?" (על איזה נושא)
+  answers:
+  - عن شو؟
+  - عن شو
+  answersTranslit:
+  - עַן שוּ?
+  - ען שו
+- kind: say_he_to_ar
+  promptHe: אני לא {פנוי|פנויה} עכשיו
+  target:
+    ar: أنا مش فاضي هلّق. / أنا مش فاضية هلّق.
+    heTranslit: אַנַא מִש פַאצִ'י הַלַּא. / אַנַא מִש פַאצְ'יֶה הַלַּא.
+    byGender:
+      m:
+        ar: أنا مش فاضي هلّق.
+        heTranslit: אַנַא מִש פַאצִ'י הַלַּא.
+      f:
+        ar: أنا مش فاضية هلّق.
+        heTranslit: אַנַא מִש פַאצְ'יֶה הַלַּא.
+  alsoAccept:
+  - ar: مش فاضي هلّق. / مش فاضية هلّق.
+    heTranslit: מִש פַאצִ'י הַלַּא. / מִש פַאצְ'יֶה הַלַּא.
+    byGender:
+      m:
+        ar: مش فاضي هلّق.
+        heTranslit: מִש פַאצִ'י הַלַּא.
+      f:
+        ar: مش فاضية هلّق.
+        heTranslit: מִש פַאצְ'יֶה הַלַּא.
+  - ar: أنا مشغول هلّق. / أنا مشغولة هلّق.
+    heTranslit: אַנַא מַשְׁע'וּל הַלַּא. / אַנַא מַשְׁע'וּלֶה הַלַּא.
+    byGender:
+      m:
+        ar: أنا مشغول هلّق.
+        heTranslit: אַנַא מַשְׁע'וּל הַלַּא.
+      f:
+        ar: أنا مشغولة هلّق.
+        heTranslit: אַנַא מַשְׁע'וּלֶה הַלַּא.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: فاضي
+      heTranslit: פַאצִ'י
+    he: פנוי
+  - ar:
+      ar: مشغول
+      heTranslit: מַשְׁע'וּל
+    he: עסוק
+  - ar:
+      ar: عن
+      heTranslit: עַן
+    he: על (נושא)
+  - ar:
+      ar: على
+      heTranslit: עַלַא
+    he: על (מקום)
+  - ar:
+      ar: مع
+      heTranslit: מַע
+    he: עם

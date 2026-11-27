@@ -150,7 +150,8 @@ function LetterSheet({ letter, card, onClose, bg2 }: { letter: string; card: Let
               {card ? (
                 <>
                   <RichLine line={card.titleHe} variant="heBody" style={{ fontFamily: fonts.fontUi[900], fontSize: mk(16), lineHeight: mk(22) }} />
-                  <Text numberOfLines={3} style={{ fontFamily: fonts.fontUi[400], fontSize: mk(11.5), lineHeight: mk(17), color: c.textSecondary, textAlign: textAlignStart }}>
+                  {/* The whole explanation: cut at three lines it ended in "…" mid-sentence (Ben's report on 1.10.49, 2026-11-20). */}
+                  <Text style={{ fontFamily: fonts.fontUi[400], fontSize: mk(11.5), lineHeight: mk(17), color: c.textSecondary, textAlign: textAlignStart }}>
                     {card.bodyHe.replace(/\{ar:([^}]*)\}/g, '$1').replace(/\{b:([^}]*)\}/g, '$1')}
                   </Text>
                 </>

@@ -7,7 +7,7 @@ import { weekStartOf } from '@/data/sync/clientStats';
 import { ltr } from '@/features/account/format';
 import { AppText, fonts, mk, mockBg2, useTheme } from '@/ui';
 
-import { textAlignStart } from '@/features/lesson/components/layout';
+import { textAlignStart, rowFromRight } from '@/features/lesson/components/layout';
 
 import { useLearningReport } from './useLearningReport';
 
@@ -57,14 +57,14 @@ export function LearningReportCard() {
         </AppText>
       ) : (
         <>
-          <View style={{ flexDirection: 'row-reverse', gap: mk(8) }}>
+          <View style={{ flexDirection: rowFromRight, gap: mk(8) }}>
             {tile(String(report.strengthenedWeek), 'מילים התחזקו', 'report-strengthened')}
             {report.coreRetention !== null ? tile(`${Math.round(report.coreRetention * 100)}%`, 'זוכר מהבסיס', 'report-core') : null}
             {report.accuracyWeek !== null ? tile(`${Math.round(report.accuracyWeek * 100)}%`, 'דיוק', 'report-accuracy') : null}
           </View>
           {report.coreAtRisk > 0 ? (
             <AppText variant="heSmall" color="warning" testID="report-core-at-risk">
-              {`${ltr(String(report.coreAtRisk))} מילים חשובות כדאי לרענן`}
+              {report.coreAtRisk === 1 ? 'מילה חשובה אחת כדאי לרענן' : `${ltr(String(report.coreAtRisk))} מילים חשובות כדאי לרענן`}
             </AppText>
           ) : null}
           {meaning ? (
@@ -75,12 +75,13 @@ export function LearningReportCard() {
           ) : null}
         </>
       )}
-      <View style={{ flexDirection: 'row-reverse', alignItems: 'flex-end', gap: mk(6), height: mk(60), marginTop: mk(10) }} testID="report-week-bars" accessible accessibilityLabel="XP השבוע לפי יום">
+      {/* Sunday at the start (right), as the week row on Today: `row-reverse` drew it on the left (UX audit 2026-11-21). */}
+      <View style={{ flexDirection: rowFromRight, alignItems: 'flex-end', gap: mk(6), height: mk(60), marginTop: mk(10) }} testID="report-week-bars" accessible accessibilityLabel="XP השבוע לפי יום">
         {days.map((d) => (
           <View key={d.l} style={{ flex: 1, height: Math.max(mk(2), (d.xp / max) * mk(50)), borderRadius: mk(3), backgroundColor: d.xp > 0 ? c.primaryFill : c.border }} />
         ))}
       </View>
-      <View style={{ flexDirection: 'row-reverse', gap: mk(6) }}>
+      <View style={{ flexDirection: rowFromRight, gap: mk(6) }}>
         {days.map((d) => (
           <Text key={d.l} style={{ flex: 1, textAlign: 'center', fontFamily: fonts.fontUi[700], fontSize: mk(10), color: c.textTertiary }}>
             {d.l}

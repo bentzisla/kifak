@@ -1,4 +1,5 @@
-import { useRouter } from 'expo-router';
+import { heG } from '@app/core';
+import { Redirect, useRouter } from 'expo-router';
 import { Alert, Pressable, View } from 'react-native';
 
 import { contentDownloadsEnabled, course, useAppStore } from '@/data';
@@ -38,8 +39,10 @@ export function StorageScreen() {
   const setDownloadOnCellular = useAppStore((s) => s.setDownloadOnCellular);
   const refreshContent = useAppStore((s) => s.refreshContent);
   const removeDownloadedUnit = useAppStore((s) => s.removeDownloadedUnit);
+  const gender = useAppStore((s) => s.prefs.addressGender);
 
-  if (!contentDownloadsEnabled()) return null;
+  // Downloads off (the web, no backend): an old link lands back on Settings instead of a blank page (UX audit 2026-11-21).
+  if (!contentDownloadsEnabled()) return <Redirect href="/settings" />;
 
   const statuses = Object.entries(contentStatus);
   const usedBytes = statuses.reduce((sum, [, s]) => sum + downloadedBytes(s), 0);
@@ -53,7 +56,7 @@ export function StorageScreen() {
     await refreshContent({ unitIds: [unitId], ...opts });
     const after = useAppStore.getState().contentStatus[unitId];
     if (after?.state === 'missing') {
-      Alert.alert('אי אפשר להוריד כרגע', after.reason === 'unpublished' ? 'היחידה הזאת עוד לא זמינה להורדה.' : 'ההורדה לא התחילה. {נסה|נסי} שוב בעוד רגע.');
+      Alert.alert('אי אפשר להוריד כרגע', after.reason === 'unpublished' ? 'היחידה הזאת עוד לא זמינה להורדה.' : heG('ההורדה לא התחילה. {נסה|נסי} שוב בעוד רגע.', gender));
     }
   };
 

@@ -1,0 +1,119 @@
+[
+ {
+  "key": "f983576ddb087760",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "بحاول أحكي عربيّ",
+  "sent": "بحاول أحكي عَرَبي"
+ },
+ {
+  "key": "4ddbebd52904bfd9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مع الناس",
+  "sent": "مع الناس"
+ },
+ {
+  "key": "c1b841d117b268f1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عشان أحكي أحسن",
+  "sent": "عشان أحكي أحسن"
+ },
+ {
+  "key": "192ca316fac6e586",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أكون مرتاح بالعربي",
+  "sent": "بدّي أكون مرتاح بالعربي"
+ },
+ {
+  "key": "6267f9ea53510938",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أكون مرتاحة بالعربي",
+  "sent": "بدّي أكون مرتاحة بالعربي"
+ },
+ {
+  "key": "e452acdc74fbcf78",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أقدر أحكي عربيّ",
+  "sent": "بدّي أأدر أحكي عَرَبي"
+ },
+ {
+  "key": "92afeee758f8ff32",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "اللي حواليّ",
+  "sent": "اللي حواليّ"
+ },
+ {
+  "key": "bb3d2db8155a6572",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بحاول أحكي عربيّ مع الناس",
+  "sent": "بحاول أحكي عَرَبي مع الناس"
+ },
+ {
+  "key": "de4c9f28c8e48354",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بحاول أحكي عربيّ عشان أحكي أحسن",
+  "sent": "بحاول أحكي عَرَبي عشان أحكي أحسن"
+ },
+ {
+  "key": "407c7033ffb4926f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أقدر أحكي عربيّ مع الناس اللي حواليّ",
+  "sent": "بدّي أأدر أحكي عَرَبي مع الناس اللي حواليّ"
+ },
+ {
+  "key": "effea9040418e706",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بحاول أحكي عربيّ مع الناس عشان أحكي أحسن",
+  "sent": "بحاول أحكي عَرَبي مع الناس عشان أحكي أحسن"
+ },
+ {
+  "key": "a4a1cfb2fd086f62",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! ليش عربيّ؟",
+  "sent": "أهلين! ليش عَرَبي؟"
+ },
+ {
+  "key": "50ad223dead34b12",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أهلين! ليش بتحكي معي عربيّ؟",
+  "sent": "أهلين! ليش بتحكي معي عَرَبي؟"
+ }
+]

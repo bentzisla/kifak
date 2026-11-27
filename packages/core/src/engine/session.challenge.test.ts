@@ -16,6 +16,11 @@ import {
   type AnswerContext,
   type SessionState,
 } from './index';
+import { voicedByAsker } from './say-he-to-ar';
+import type { Exercise as PlayedExercise } from '@app/content-schema';
+
+/** As the session plays it: a say_he_to_ar in the asker's gender (`voicedByAsker`). */
+const asPlayed = (e: PlayedExercise): PlayedExercise => (e.kind === 'say_he_to_ar' ? voicedByAsker(e) : e);
 
 const bundle = course as unknown as CourseBundle;
 const ctxFor = (g: Gender): AnswerContext => ({ addressGender: g, lexicon: bundle.lexicon });
@@ -151,7 +156,7 @@ describe('createSession with challenge levels', () => {
         const opts = { levels: uniform(3), lexicon: bundle.lexicon };
         const s = createSession(lesson, open, opts);
         if (lesson.type === 'real_life' || lesson.type === 'story') {
-          expect(s.exercises.map((x) => x.exercise), lesson.id).toEqual(lesson.exercises);
+          expect(s.exercises.map((x) => x.exercise), lesson.id).toEqual(lesson.exercises.map(asPlayed));
           untouchedSlots += s.exercises.length;
           continue;
         }

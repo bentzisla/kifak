@@ -44,6 +44,16 @@ document how ElevenLabs sound problems were solved").
 | A gap after a first word that ends in sukun | Add a linking vowel to that word instead of the sukun | The sukun | u30–u32, Ben's picks (2026-11-07) |
 | A doubled consonant after the article swallowed (الممرّضة heard il-marrDa) | `إلْمُمَرّْضَة`, v4 | The plain word | u30–u32, Ben's picks (2026-11-07) |
 | v3 returns a cut-off clip (about 2.5 s for a three-part sentence) | Make the take again; trimming is not the cause | | u30–u32, Ben's picks (2026-11-07) |
+| Catch-up u01–u17 (2026-11-08 to 2026-11-24): the per-word fixes Ben picked are `respell.json` rows, each with a `note` naming the line keys and takes (أصلي, تفضّل, صاحبتي, فاهمة, شوربة, بقول, متقاعد, قطار, الطيّارة, بسوق, البسّة, الكلب, المفتاح, فاضية, مشتاق, سلامتك, رشح and more) | Pass `--respell tools/tts-eleven/respell.json` on every pilot and retake | | `respell.json` notes |
+| A past verb said with -tu (قعدت a'adtu, اتّصلت, تمشّيت, رحت, عملت, وصلت, لقيت, خلّصت) | A sukun on the final ت (`أَعَدْتْ`, `خَلَّصْتْ`, `لَأَيْتْ`); automatic with `--rules` (text.mjs) wherever the heTranslit ends in ת | The plain verb | u14, u17 catch-up, Ben 2026-11-15 to 2026-11-24 |
+| The article not assimilated before a sun letter (الطيّارة, الطاولة, الثلّاجة heard al-) | `إ` + the letter doubled: `إطّيّارة`, `إطّاوْلِهْ`, `إتّلّاجِهْ`; automatic with `--rules` where the heTranslit starts with אִ and a doubled letter | `الطّاوْلِه` | u13, u14 catch-up, Ben 2026-11-10 to 2026-11-19 |
+| ثلّاجة went out with ة and ث | `--imala` missed words whose heTranslit has a geresh before the final ה (תַלַּאגֶ'ה); fixed in text.mjs 2026-11-24. Use `--tha` too | | u14 catch-up |
+| A question read flat (catch-up) | v3 won most of Ben's marked questions (u02 أصلك, u09 بدِّك, u14, u15 في مكان قريب؟); `pilot.mjs --question-model eleven_v3` makes every question on v3 first. Some still need retakes | | u02–u15 catch-up |
+| A gap after إنتَ / إنتِ in a question | v3 with a fatha on the ت and no stop: `إنْتَه جاهِز؟`, `إنْتَهْ فاضي هلّأ؟`; for إنتِ the row form or `إنتِ` | `إنْتِهْ` (the row) on v4, `إنتِهجاهِز؟` joined | u14, u15 catch-up, Ben 2026-11-19/21 |
+| A drawn-out آه before a comma (aaah) | A full stop after it: `أه. بدّي شاي مع عسل.` | `أه،`, `أَهْ،`, `آهْ،`, and no punctuation | u09 catch-up, Ben 2026-11-08 |
+| The first word of a line said literary (الورقة في الخزانة) | A leading comma: `، اِلْوَرَءَة في الخَزانِهْ` (v4) | `إلْوَرَأَة`, `لْوَرْءَة` and other spellings | u14 catch-up, Ben 2026-11-19 |
+| A gap after the first word (هاي صاحبتي) | Drop the final period (`هاي صاحْبْتي`); in a longer line a comma before it (`أهلا فيك، هاي …`) | `هايْ`, joined `هايْصاحْبْتي` | u07 catch-up, Ben 2026-11-08 |
+| A two-word phrase too slow (هيك هيك) | The take sped up 1.25x with ffmpeg atempo (pitch kept) | ElevenLabs `speed: 1.2`, joined spelling | u01 catch-up, Ben 2026-11-08 |
 
 ## Open
 

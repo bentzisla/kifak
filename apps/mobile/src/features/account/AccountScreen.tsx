@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, Linking, Platform, Pressable, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, BackHandler, Linking, Platform, Pressable, View } from 'react-native';
 
 import { useAppStore } from '@/data';
 import { reportError } from '@/features/errors/report';
@@ -20,7 +20,7 @@ import { requestGoogleIdToken } from './google';
 import { GoogleSignInButton } from './GoogleSignInButton';
 import type { GoogleIdTokenResult } from './googleTypes';
 import { rememberAfterSignIn, takeAfterSignIn } from './handoff';
-import { destinationAfterSignIn, destinationOnLeave, parseAccountEntry, type AccountEntry } from './navigation';
+import { destinationAfterRestore, destinationAfterSignIn, destinationOnLeave, parseAccountEntry, type AccountEntry } from './navigation';
 import { PersonAvatar } from './PersonAvatar';
 import { accountConfig, authStorage, pendingInvite, privacyPolicyUrl, useAccountStore } from './runtime';
 import { SignOutModal } from './SignOutModal';
@@ -77,11 +77,16 @@ export function AccountScreen() {
    */
   const goAfterSignIn = useCallback(
     async (target: AccountEntry) => {
+      // Web: the redirect came back to a plain /account; the restore from onboarding (UX-09) runs on its own entry.
+      if (target.from === 'onboarding') {
+        if (entry.from !== 'onboarding') router.replace('/account?from=onboarding');
+        return;
+      }
       const pending = target.returnTo || !onboarded ? null : await pendingInvite.take();
       const dest = destinationAfterSignIn(target, pending);
       if (dest) router.replace(dest as Href);
     },
-    [onboarded, router],
+    [entry.from, onboarded, router],
   );
 
   const leave = useCallback(() => {
@@ -95,6 +100,16 @@ export function AccountScreen() {
     else if (router.canGoBack()) router.back();
     else router.replace('/profile');
   }, [entry, router]);
+
+  // From onboarding this screen replaced it, so Android's back would close the app: it goes back to onboarding instead.
+  useEffect(() => {
+    if (Platform.OS === 'web' || entry.from !== 'onboarding') return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      leave();
+      return true;
+    });
+    return () => sub.remove();
+  }, [entry.from, leave]);
 
   // The one-time offer after the first lesson counts as shown the moment the screen is, even if the app is closed now.
   useEffect(() => {
@@ -129,8 +144,9 @@ export function AccountScreen() {
         if (result.reason === 'cancelled') announce(copy.error.cancelledA11y);
         else if (result.reason === 'unavailable') {
           // Google's own step failed in a way the learner cannot fix (a wrong client or SHA-1, a class R8 removed: 1.9.87 to
-          // 1.9.96). Our problem: say so, and report it so it is seen the first time, not ten days later.
-          reportError('sign-in', { name: 'GoogleUnavailable', message: 'requestGoogleIdToken: unavailable' });
+          // 1.9.96). Our problem: say so, and report it so it is seen the first time, not ten days later. Google's error code
+          // (DEVELOPER_ERROR: a package or SHA-1 no Android client lists) says which.
+          reportError('sign-in', { name: 'GoogleUnavailable', message: `requestGoogleIdToken: unavailable (${result.detail ?? 'no detail'})` });
           setError('misconfigured');
         } else setError(result.reason === 'network' ? 'network' : 'google');
         return;
@@ -180,6 +196,8 @@ export function AccountScreen() {
   }
 
   if (status === 'signed-in') {
+    // From onboarding (UX-09): bring the account's progress, then Today, or the rest of onboarding for a new account.
+    if (entry.from === 'onboarding') return <RestoreView />;
     return <SignedInView note={signedInNote} onLeave={leave} />;
   }
 
@@ -218,6 +236,7 @@ function SignedOutView({
 }) {
   const { theme } = useTheme();
   const firstLesson = entry.from === 'first-lesson' && !expired;
+  const fromOnboarding = entry.from === 'onboarding' && !expired;
   const errorCard =
     error === 'network' ? (
       <InfoCard testID="account-error" title={copy.error.networkTitle} body={copy.error.networkBody} actionTitle={copy.error.retry} onAction={onRetry} />
@@ -268,6 +287,15 @@ function SignedOutView({
           <AppText variant="heH1" accessibilityRole="header">
             {copy.card.expiredTitle}
           </AppText>
+        ) : fromOnboarding ? (
+          <View style={{ gap: theme.space.s3 }}>
+            <AppText variant="heH1" accessibilityRole="header">
+              {copy.onboarding.title}
+            </AppText>
+            <AppText variant="heBody" color="textSecondary">
+              {copy.onboarding.body}
+            </AppText>
+          </View>
         ) : (
           <View style={{ gap: theme.space.s3 }}>
             <AppText variant="heH1" accessibilityRole="header">
@@ -279,7 +307,7 @@ function SignedOutView({
           </View>
         )}
 
-        {expired ? <InfoCard testID="account-expired" body={copy.expired.body} /> : <Benefits />}
+        {expired ? <InfoCard testID="account-expired" body={copy.expired.body} /> : fromOnboarding ? null : <Benefits />}
 
         {errorCard}
 
@@ -309,7 +337,7 @@ function SignedOutView({
           ) : null}
         </View>
 
-        {firstLesson ? null : (
+        {firstLesson || fromOnboarding ? null : (
           <AppText variant="heSmall" color="textSecondary">
             {copy.optionalNote}
           </AppText>
@@ -347,6 +375,67 @@ function FirstLessonSheet({ onLeave, children }: { onLeave: () => void; children
         </Pressable>
       </SheetRise>
     </View>
+  );
+}
+
+/** How many sync runs the restore makes at most: each one pages through the account's history until it is complete. */
+const RESTORE_RUNS = 6;
+
+/**
+ * Signed in from onboarding (audit UX-09): brings the account's progress before anything else. A learner the account
+ * already knows (history or settings) goes to Today with their own path and settings; a new account goes back to
+ * onboarding to answer the questions. When the sync fails the learner can retry, or carry on meanwhile (the progress
+ * arrives with the next sync, and the device counts as onboarded then).
+ */
+function RestoreView() {
+  const { theme } = useTheme();
+  const router = useRouter();
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let live = true;
+    setFailed(false);
+    void (async () => {
+      let synced = false;
+      for (let i = 0; i < RESTORE_RUNS; i++) {
+        const report = await useAppStore.getState().syncNow('manual'); // the learner's own request: it goes through a recent 429's wait too
+        if (!report || report.status !== 'ok') break;
+        if (report.complete) {
+          synced = true;
+          break;
+        }
+      }
+      if (!live) return;
+      const dest = destinationAfterRestore({ synced, onboarded: useAppStore.getState().prefs.onboarded });
+      if (dest) router.replace(dest);
+      else setFailed(true);
+    })();
+    return () => {
+      live = false;
+    };
+  }, [attempt, router]);
+
+  if (failed) {
+    return (
+      <Screen scroll>
+        <View style={{ gap: theme.space.s5 }} testID="account-restore-failed">
+          <InfoCard title={copy.onboarding.failedTitle} body={copy.onboarding.failedBody} actionTitle={copy.onboarding.retry} onAction={() => setAttempt((n) => n + 1)} />
+          <Button testID="account-restore-skip" title={copy.onboarding.skip} variant="ghost" fullWidth onPress={() => router.replace('/onboarding')} />
+        </View>
+      </Screen>
+    );
+  }
+
+  return (
+    <Screen>
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: theme.space.s4 }} testID="account-restoring">
+        <ActivityIndicator color={theme.colors.primary} />
+        <AppText variant="heBody" color="textSecondary" accessibilityLiveRegion="polite">
+          {copy.onboarding.restoring}
+        </AppText>
+      </View>
+    </Screen>
   );
 }
 

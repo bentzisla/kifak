@@ -132,10 +132,13 @@ exercises:
     heTranslit: הִיֶּה אִגַ'ת מִן אִלְבֵּית.
   answer: 0
 - kind: listen_select
-  prompt: c.jiina
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt c.jiina
+  prompt:
+    ar: إحنا جينا من الشغل
+    heTranslit: אִחְנַא גִ'ינַא מִן אִשֻּׁע'וֹל
   options:
-  - באנו
-  - באו
-  - באתי
-  - באת לאישה
-  answer: 0
+  - ג'ודי הלכה לחיפה
+  - אנחנו באנו מהעבודה
+  - כרים בא מהעבודה
+  - ג'ודי באה מנצרת
+  answer: 1

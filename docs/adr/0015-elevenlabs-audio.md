@@ -1,7 +1,8 @@
 # ADR 0015 · Course audio moves from Azure to ElevenLabs (Eleven v4), one unit at a time, every clip heard before it ships
 
-- Status: **accepted**, amended 2026-10-20 (§5a), 2026-10-23 (§1a, character voices; §5b, no new Azure clip in any unit, written down 2026-10-26) and 2026-10-24 (§1b, the speaker of a text) (Ben, 2026-10-15: "מאשר, תמזג את ה-ADR". Proposed 2026-10-14: "תכתוב את ה-ADR עכשיו", after the u15.l5 pilot; same day: "תתחיל כרגע מסקשן 3 והלאה בלבד, אחרי זה נחזור אחורה אם יהיה צורך"; the model and spelling follow his blind listening test on u17, §1.)
+- Status: **accepted**, amended 2026-10-20 (§5a), 2026-10-23 (§1a, character voices; §5b, no new Azure clip in any unit, written down 2026-10-26) and 2026-10-24 (§1b, the speaker of a text) and 2026-11-21 (§1c, character voices before u27) (Ben, 2026-10-15: "מאשר, תמזג את ה-ADR". Proposed 2026-10-14: "תכתוב את ה-ADR עכשיו", after the u15.l5 pilot; same day: "תתחיל כרגע מסקשן 3 והלאה בלבד, אחרי זה נחזור אחורה אם יהיה צורך"; the model and spelling follow his blind listening test on u17, §1.)
 - Amends: [docs/02-architecture.md](../02-architecture.md) (the Audio row: Azure neural TTS) and [tools/tts-azure/README.md](../../tools/tts-azure/README.md) (Azure as the only source of clips). **Not** amended: clips are pre-generated, committed and bundled or packed (ADR 0002, ADR 0007 §4); a missing clip stays silent, the device voice is never used; vendor keys never go in the app; the clip key and the app's clip map.
+- Amended by: [ADR 0031](0031-audio-review-at-scale.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
 
 ## Context
 
@@ -44,6 +45,14 @@ Ben's reports of 2026-10-24 (u01.l6, u02.l6): "a man's voice although Samira spe
 - **`ArText.speaker`** (docs/05 §2): a character id, or `m` / `f` for an unnamed man or woman, on a text a character says outside a dialogue or story (a `speak_respond` question, a `listen_*` sentence, a `fill_gap` sentence, a tip example). Its clip is that gender's voice for both learner genders (the addressee form still follows the learner), or, in a `characterVoices` unit, the character's own voice (`char:<id>`, §1a). One function in core (`textVoice`, `packages/core/src/tts/ttsKey.ts`) decides it for the app (`useArabicAudio`; the lesson player gives the unit) and for `tools/tts-azure/walk.mjs`. A text without `speaker` keeps its key.
 - **New keys.** A text that gets a `speaker` gets a new key, so its line needs an ElevenLabs take Ben approves like any new line (nothing new ships on Azure).
 - **No schema bump.** An older app ignores the field and plays the old key: its bundled clip where it has one, else nothing for that one clip until it updates. A handful of clips does not justify blocking every pack for older apps (§1a did, for whole units).
+
+### 1c. Character voices before u27 too (amendment, 2026-11-21)
+
+Ben's report on u18.l6, 2026-11-19: "הקול של שתי הדמויות זהה. צריך לתקן". Before u27 Samira and Judy (or Karim and Abu Samir) still share the gender voice, so a story of two women sounds like one. Ben, 2026-11-21, on whether this needs a new ADR: no, go ahead now. This replaces the last sentence of §1a's first paragraph ("Units already released or recorded keep their audio") for the units that opt in.
+
+- **Any unit may opt in.** The validator allows `characterVoices: true` on every unit (it still requires it from u27 on). Opting in re-keys that unit's character and narrator lines (`char:<id>`, §1a) and nothing else, so its other clips keep their keys.
+- **One unit at a time, with its takes.** A unit is switched on in the same PR as the ElevenLabs takes Ben picked for all its `char:` lines (§4, §5b; ADR 0031 once its tooling exists): until then the lines would be silent and the audio gate fails, so nothing ships half-voiced. First u18 (the reported story), then the other units in path order. About 650 lines in u01–u26 (2026-11-21); the progress is open item A6.
+- **No schema bump.** The packs are at schema 7 already, so every app that downloads them plays `char:` keys (schema 5); an older bundled copy of the unit keeps its old clips until the unit's new pack arrives. The old gender clips of re-keyed lines stay wherever another unit still plays them, and an Azure one leaves `azure-legacy.json` once no line uses it.
 
 ### 2. Clips keep their keys
 

@@ -1,6 +1,6 @@
 # 06 · Roadmap
 
-> **Status: checked against the code on 2026-10-28.** The table says what has shipped and what is still planned; counts are left out on purpose (the course is `content/course.yaml`, the version `expo.version` in `apps/mobile/app.json`, the changes `apps/mobile/src/data/changelog.ts`). Scope decisions live in [adr/](adr/README.md).
+> **Status: checked against the code on 2026-10-28.** The table says what has shipped and what is still planned; counts are left out on purpose (the course is `content/course.yaml`, the version `expo.version` in `apps/mobile/app.json`, the changes [changelog.md](changelog.md)). Scope decisions live in [adr/](adr/README.md).
 
 | Phase | Scope | State |
 |---|---|---|
@@ -15,7 +15,7 @@
 ## Content production pipeline per unit (steady state)
 1. T2 writes unit spec from template → T1 spot-check.
 2. T2/T3 author lesson YAML → validator → T2 review.
-3. Native reviewer approves (target 2 units/week/reviewer). **Not yet running:** no item is `native_approved`.
+3. Native reviewer approves (target 2 units/week/reviewer). **Not yet running** (ADR 0024); the items whose form is recorded from Ben's teacher are `native_approved` (ADR 0030).
 4. Audio: every new or changed line gets an ElevenLabs clip Ben picks (`tools/tts-eleven`; no new Azure clip, ever: ADR 0015 §5b); the remaining Azure clips are frozen legacy (`tools/tts-azure/azure-legacy.json`) and are revoiced unit by unit; a recording session with native speakers (batch 4 units, loudness normalization -16 LUFS) is still the plan.
 5. `pnpm build-content` rebuilds the bundled JSON and the content packs → internal play-test → release (an APK on the phone today; EAS Update or a store release later).
 

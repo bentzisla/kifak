@@ -1,0 +1,1542 @@
+[
+ {
+  "key": "d21ba8f068b75f16",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عيادة",
+  "sent": "عيادِهْ"
+ },
+ {
+  "key": "a9f0727b3051035f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "استقبال",
+  "sent": "استأبال"
+ },
+ {
+  "key": "af8107ea75f9b756",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هويّة",
+  "sent": "هويِّهْ"
+ },
+ {
+  "key": "62b118d925a7221b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إجا دورك",
+  "sent": "إجا دورك"
+ },
+ {
+  "key": "2313c9461eb13aea",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إجا دورِك",
+  "sent": "إجا دورِك"
+ },
+ {
+  "key": "4d5f34c0029f3cc5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أوّل مرّة",
+  "sent": "أوّل مرّة"
+ },
+ {
+  "key": "be5a5bcd6ab219df",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طوارئ",
+  "sent": "طوارئ"
+ },
+ {
+  "key": "271b042524205f35",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي موعد عند الدكتورة نادية.",
+  "sent": "عندي مَوْعِدْ عِنْدْ الدكتورة نادْيَه."
+ },
+ {
+  "key": "15777cc0a1b99953",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الهويّة، لو سمحت.",
+  "sent": "الهويِّهْ، لو سمحت."
+ },
+ {
+  "key": "268d0e1854260011",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين الصيدلية؟",
+  "sent": "وين الصيدليِهْ؟"
+ },
+ {
+  "key": "3b9719057830ed1b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العيادة، لو سمحت.",
+  "sent": "العيادِهْ، لو سمحت."
+ },
+ {
+  "key": "7a5e8412d38d2cfd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الحساب، لو سمحت.",
+  "sent": "الحساب، لو سمحت."
+ },
+ {
+  "key": "11a6a2f4aba5234b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التذكرة، لو سمحت.",
+  "sent": "التزكرة، لو سمحت."
+ },
+ {
+  "key": "be0cb2b5b9e195c2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا، عندي موعد عند الدكتورة. هاي أوّل مرّة.",
+  "sent": "مرحبى، عندي موعد عند الدكتورة. هاي أوّل مرّة."
+ },
+ {
+  "key": "f3f8df4bcb2196cd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين الطوارئ، لو سمحت؟",
+  "sent": "وين الطوارئ، لو سمحت؟"
+ },
+ {
+  "key": "2ee4f1dbf8165d7c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا، عندي موعد عند الدكتورة نادية.",
+  "sent": "مرحبى، عندي مَوْعِدْ عِنْدْ الدكتورة نادْيَه."
+ },
+ {
+  "key": "7c9fe7bd1720b905",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين بوجعِك؟",
+  "sent": "وين بوجعِك؟"
+ },
+ {
+  "key": "e87f3c83f865c89e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "من إيمتى؟",
+  "sent": "من إيمتى؟"
+ },
+ {
+  "key": "56279bf027bfafc3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وجع",
+  "sent": "وجع"
+ },
+ {
+  "key": "a40ae36e9751baa4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حرارة",
+  "sent": "حرارة"
+ },
+ {
+  "key": "582fbada6c3a0155",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قحّة",
+  "sent": "أحّة"
+ },
+ {
+  "key": "896ae5b6040cdce2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دايخ",
+  "sent": "دايخ"
+ },
+ {
+  "key": "be5ac622ee2a8fba",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دايخة",
+  "sent": "دايخة"
+ },
+ {
+  "key": "e1c7581337f3d803",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "من مبارح.",
+  "sent": "من مبارح."
+ },
+ {
+  "key": "e7e87fa2801e230c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي وجع راس.",
+  "sent": "عندي وجع راس."
+ },
+ {
+  "key": "c17fba5ff22303d7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي حرارة وقحّة.",
+  "sent": "عندي حرارة وأحّة."
+ },
+ {
+  "key": "a61788dc3c150e81",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي حرارة.",
+  "sent": "عندي حرارة."
+ },
+ {
+  "key": "349fb19e6d31ad38",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي حرارة وقحّة من يومين.",
+  "sent": "عندي حرارة وأحّة من يومين."
+ },
+ {
+  "key": "e795f812f46fe796",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي وجع راس، وأنا دايخ.",
+  "sent": "عندي وجع راس، وأنا دايخ."
+ },
+ {
+  "key": "67139b84aef13d7a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي وجع راس، وأنا دايخة.",
+  "sent": "عندي وجع راس، وأنا دايخة."
+ },
+ {
+  "key": "b46c75f272e408a0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راسي بوجعني. عندي سخونة. أنا تعبان.",
+  "sent": "راسي بوجعني. عندي سُخونِهْ. أنا تعبان."
+ },
+ {
+  "key": "4658dde14f77d45e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راسي بوجعني. عندي سخونة. أنا تعبانة.",
+  "sent": "راسي بوجعني. عندي سُخونِهْ. أنا تعبانِهْ."
+ },
+ {
+  "key": "a504f95236aa9444",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سلامتك! من إيمتى؟",
+  "sent": "سلامتك! من إيمتى؟"
+ },
+ {
+  "key": "f441659587ef8071",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سلامتكِ! من إيمتى؟",
+  "sent": "سلامتِك! من إيمتى؟"
+ },
+ {
+  "key": "118df5aac64d7993",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلمِك. من يومين.",
+  "sent": "الله يسلمِك. من يومين."
+ },
+ {
+  "key": "4569ec31feb1af35",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلمَك. من يومين.",
+  "sent": "الله يسلمَك. من يومين."
+ },
+ {
+  "key": "41372758d695fd68",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "من يومين.",
+  "sent": "من يومين."
+ },
+ {
+  "key": "6bf43efa2eabfbe0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلمِك. من مبارح.",
+  "sent": "الله يسلمِك. من مبارح."
+ },
+ {
+  "key": "3bb15f92975bb4a7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فحص",
+  "sent": "فحص"
+ },
+ {
+  "key": "ed7e81950f643cb7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خود",
+  "sent": "خود"
+ },
+ {
+  "key": "7e515d5b874581a5",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خدي",
+  "sent": "خدي"
+ },
+ {
+  "key": "526694971a4db3c4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ضغط",
+  "sent": "ضغط"
+ },
+ {
+  "key": "bded4695b3b893c7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تحاليل",
+  "sent": "تحاليل"
+ },
+ {
+  "key": "c89db242aea32358",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خطير",
+  "sent": "خطير"
+ },
+ {
+  "key": "ccb4cbebe051b6fe",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خطيرة",
+  "sent": "خطيرة"
+ },
+ {
+  "key": "da67d40a155cce9f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خدي نفس.",
+  "sent": "خدي نفس."
+ },
+ {
+  "key": "1258a38d39bad013",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خدي نفس، لو سمحتِ.",
+  "sent": "خدي نفس، لو سمحتِ."
+ },
+ {
+  "key": "6db802dbae3d45f4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الضغط منيح، وما في إشي خطير.",
+  "sent": "الضغط منيح، وما في إشي خطير."
+ },
+ {
+  "key": "6aef45eae58ee7c2",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سلامتك! من إيمتى؟",
+  "sent": "سلامتك! من إيمتى؟"
+ },
+ {
+  "key": "9259f6f27b2fc6b0",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سلامتكِ! من إيمتى؟",
+  "sent": "سلامتِك! من إيمتى؟"
+ },
+ {
+  "key": "1fdbd37f11695fea",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على قلبك. من يومين.",
+  "sent": "على أَلْبَك. من يومين."
+ },
+ {
+  "key": "d43b98003c4a1ae5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلمِك. بعد يومين.",
+  "sent": "الله يسلمِك. بَعْدْ يُومِينْ."
+ },
+ {
+  "key": "f1af493faa88915b",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خود نفس. تمام، الضغط منيح، وما في إشي خطير.",
+  "sent": "خود نفس. تمام، الضغط منيح، وما في إشي خطير."
+ },
+ {
+  "key": "f05b028b67f6f060",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خدي نفس. تمام، الضغط منيح، وما في إشي خطير.",
+  "sent": "خدي نفس. تمام، الضغط منيح، وما في إشي خطير."
+ },
+ {
+  "key": "88b200c20fedda72",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الحمد لله! لازم أعمل تحاليل؟",
+  "sent": "الحمد لله! لازم أعمل تحاليل؟"
+ },
+ {
+  "key": "ddfc0ed1faab6e23",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، لازم تعمل تحاليل بكرا الصبح.",
+  "sent": "آه، لازم تيعمل تحاليل بكرا الصبح."
+ },
+ {
+  "key": "2579e6147a71368b",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، لازم تعملي تحاليل بكرا الصبح.",
+  "sent": "آه، لازم تِعِمْلي تحاليل بكرا الصبح."
+ },
+ {
+  "key": "1361a7827e9bee19",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. شكرا يا دكتورة، يعطيكِ العافية!",
+  "sent": "تمام. شكرا يا دكتورة، يعطيكِ العافيِهْ!"
+ },
+ {
+  "key": "a7f29eb6506cb320",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يعافيك! سلامتك.",
+  "sent": "الله يعافيك! سلامتك."
+ },
+ {
+  "key": "364cb4b4c9c1d785",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يعافيكِ! سلامتكِ.",
+  "sent": "الله يعافيكِ! سلامتِك."
+ },
+ {
+  "key": "37304d5850852d56",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلمِك.",
+  "sent": "الله يسلمِك."
+ },
+ {
+  "key": "64313e4d692ee634",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في إشي خطير.",
+  "sent": "ما في إشي خطير."
+ },
+ {
+  "key": "9f050c7e703724df",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بفكّر إنّو مش خطير.",
+  "sent": "بفكّر إنّو مش خطير."
+ },
+ {
+  "key": "0311a7f7bac58c90",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دوا",
+  "sent": "دوا"
+ },
+ {
+  "key": "6c847f396ee7e0e6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "باليوم",
+  "sent": "باليوم"
+ },
+ {
+  "key": "4f136e6930bd2629",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قبل الأكل",
+  "sent": "أَبْل الأكل"
+ },
+ {
+  "key": "daed05243928f153",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعد الأكل",
+  "sent": "بَعْدْ الأكل"
+ },
+ {
+  "key": "dee0334f0bb2b9d0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خود حبّة مرّتين باليوم.",
+  "sent": "خود حبِّهْ مرّتين باليوم."
+ },
+ {
+  "key": "af7b3c9287bb983b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما عندي دوا.",
+  "sent": "لأ، ما عندي دوا."
+ },
+ {
+  "key": "74cd68e38f30455f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما عندي حساسية.",
+  "sent": "لأ، ما عندي حساسيِهْ."
+ },
+ {
+  "key": "876fc1b5055da550",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي حساسية من الحليب.",
+  "sent": "عندي حساسيِهْ من الحليب."
+ },
+ {
+  "key": "80b4ac0ac8adabdf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرّتين باليوم، قبل الأكل.",
+  "sent": "مرّتين باليوم، أَبْل الأكل."
+ },
+ {
+  "key": "58245206d08a7a2a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندك حساسية من دوا؟",
+  "sent": "عِنْدَكْ حساسيِهْ من دوا؟"
+ },
+ {
+  "key": "bf3f1890d99aa443",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندِك حساسية من دوا؟",
+  "sent": "عندِكْ حساسيِهْ من دوا؟"
+ },
+ {
+  "key": "c11b9470ae3cee34",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما عندي.",
+  "sent": "لأ، ما عندي."
+ },
+ {
+  "key": "05c4e06ada11f49f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما عندي حساسية.",
+  "sent": "ما عندي حساسيِهْ."
+ },
+ {
+  "key": "62676ee179fa2c0e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنتيبيوتيك",
+  "sent": "أنتيبيوتيك"
+ },
+ {
+  "key": "ae0b7339c693c18b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شراب",
+  "sent": "شراب"
+ },
+ {
+  "key": "7b63b84264c45cc8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إبرة",
+  "sent": "إبرة"
+ },
+ {
+  "key": "042fe26b2035f5b8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اشرب",
+  "sent": "اشرب"
+ },
+ {
+  "key": "7e0fa26576a1dcc1",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اشربي",
+  "sent": "اشربي"
+ },
+ {
+  "key": "0f03939d571aa004",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ارتاح",
+  "sent": "ارتاح"
+ },
+ {
+  "key": "b8e5a9d600fdaf9b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ارتاحي",
+  "sent": "ارتاحي"
+ },
+ {
+  "key": "853b7a3c15196cc1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد أنتيبيوتيك.",
+  "sent": "هاد أنتيبيوتيك."
+ },
+ {
+  "key": "ac768876f05e57b0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في شراب للقحّة؟",
+  "sent": "في شراب للأحّة؟"
+ },
+ {
+  "key": "dcd96c9690f28d8e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أرتاح",
+  "sent": "بدّي أرتاح"
+ },
+ {
+  "key": "d87bbc88dd00a442",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خود الدوا بعد الأكل.",
+  "sent": "خود الدوا بَعْدْ الأكل."
+ },
+ {
+  "key": "4bcc7d8bf0af5a50",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خدي الدوا بعد الأكل.",
+  "sent": "خدي الدوا بَعْدْ الأكل."
+ },
+ {
+  "key": "ad250d236862c0f3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، تفضّلي.",
+  "sent": "آه، تفضّلي."
+ },
+ {
+  "key": "50d190bb6f400943",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وعندي قحّة كمان. في شراب للقحّة؟",
+  "sent": "وعندي أحّة كمان. في شراب للأحّة؟"
+ },
+ {
+  "key": "0670de25e3070879",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم إبرة كمان؟",
+  "sent": "لازم إبرة كمان؟"
+ },
+ {
+  "key": "f5c8dd7067bcec36",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، رح أرتاح بالبيت. شكرا كتير!",
+  "sent": "تمام، رح أرتاح بالبيت. شكرا كتير!"
+ },
+ {
+  "key": "ad379c7480b854f1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على قلبك.",
+  "sent": "على أَلْبَك."
+ },
+ {
+  "key": "39b955be8760236f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو قالت الممرّضة؟",
+  "sent": "شو أالت الممرّضة؟"
+ },
+ {
+  "key": "8a348db4ece34642",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم أرتاح.",
+  "sent": "لازم أرتاح."
+ },
+ {
+  "key": "553dca4c83c5814e",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبو سمير في المستشفى في حيفا، عند الدكتورة نادية.",
+  "sent": "أبو سمير في المستشفى في حيفا، عند الدكتورة ناديِهْ."
+ },
+ {
+  "key": "edf81d6c34170960",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا يا أبو سمير! تفضّل اقعد. شو مالك؟",
+  "sent": "أهلا يا أبو سمير! تفضّل اُؤْعُد. شو مالك؟"
+ },
+ {
+  "key": "5fe5ec2bae956a74",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ضهري بوجعني كتير، وأنا دايخ شوي.",
+  "sent": "ضهري بوجعني كتير، وأنا دايخ شوي."
+ },
+ {
+  "key": "8d26409333c00b6c",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلمِك. من أسبوع. بشتغل كتير بالدكّان.",
+  "sent": "الله يسلمِك. من أسبوع. بَشْتْغِل كتير بالدكّان."
+ },
+ {
+  "key": "6f54ef57e8e7d2f7",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على قلبك. من أسبوع.",
+  "sent": "على أَلْبَك. من أسبوع."
+ },
+ {
+  "key": "640414e7b4f1bb98",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منوّر بأهله.",
+  "sent": "منوَّرْ بأهْلو."
+ },
+ {
+  "key": "1c710bfb4276728c",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الدكتورة عملت فحص.",
+  "sent": "الدكتورة عملت فحص."
+ },
+ {
+  "key": "fb77bfdb1159d8c3",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الضغط منيح، وما في إشي خطير. بس لازم ترتاح أسبوع.",
+  "sent": "الضغط منيح، وما في إشي خطير. بس لازم ترتاح أسبوع."
+ },
+ {
+  "key": "2215031f7ca751fa",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أسبوع؟ مش معقول! مين رح يشتغل بالدكّان؟",
+  "sent": "أسبوع؟ مش مَعْءول! مين رح يشتغل بالدكّان؟"
+ },
+ {
+  "key": "368939d1d5e26f86",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بصير يا أبو سمير! خود الدوا مرّتين باليوم، وارتاح.",
+  "sent": "ما بصير يا أبو سمير! خود الدوا مرّتين باليوم، وارتاح."
+ },
+ {
+  "key": "1a129ea92f81d20e",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بحبّ الدوا، بس ماشي.",
+  "sent": "ما بحبّ الدوا، بس ماشي."
+ },
+ {
+  "key": "d9d544ae8212b4f2",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام! سلامتك يا أبو سمير، الله يشفيك.",
+  "sent": "تمام! سلامتك يا أبو سمير، الله يشفيك."
+ },
+ {
+  "key": "6bfe1e35bc43b712",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلمِك. يعطيكِ العافية يا دكتورة!",
+  "sent": "الله يسلمِك. يعطيكِ العافيِهْ يا دكتورة!"
+ },
+ {
+  "key": "0449b875c7846091",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو قالت الدكتورة لأبو سمير؟",
+  "sent": "شو أالت الدكتورة لأبو سمير؟"
+ },
+ {
+  "key": "b2100205baf5f509",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو صار مع أبو سمير؟",
+  "sent": "شو صار مع أبو سمير؟"
+ },
+ {
+  "key": "fc99548d413303f5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبو سمير راح عند الدكتورة، ولازم يرتاح أسبوع.",
+  "sent": "أبو سمير راح عند الدكتورة، ولازم يرتاح أسبوع."
+ },
+ {
+  "key": "cad90ec05078995f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في إشي خطير، بس لازم يرتاح.",
+  "sent": "ما في إشي خطير، بس لازم يرتاح."
+ },
+ {
+  "key": "2fa325cc1cddb82d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم يرتاح أسبوع.",
+  "sent": "لازم يرتاح أسبوع."
+ },
+ {
+  "key": "0f13c630abec3d7a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش مشكلة، عادي.",
+  "sent": "مش مشكلِهْ، عادي."
+ },
+ {
+  "key": "75311d4d13f75fc6",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّل اقعد. شو مالك؟",
+  "sent": "تفضّل اُؤْعُد. شو مالك؟"
+ },
+ {
+  "key": "5226d349f8d0e2cc",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّلي اقعدي. شو مالكِ؟",
+  "sent": "تفضّلي اُؤْعُدي. شو مالِك؟"
+ },
+ {
+  "key": "943c82d2b41b500c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي حرارة وقحّة، وراسي بوجعني.",
+  "sent": "عندي حرارة وأحّة، وراسي بوجعني."
+ },
+ {
+  "key": "51fe0855b72f5cb3",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الضغط منيح، وما في إشي خطير. عندك حساسية من دوا؟",
+  "sent": "الضغط منيح، وما في إشي خطير. عِنْدَكْ حساسيِهْ من دوا؟"
+ },
+ {
+  "key": "17d88b1c7a44aed5",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الضغط منيح، وما في إشي خطير. عندِك حساسية من دوا؟",
+  "sent": "الضغط منيح، وما في إشي خطير. عندِكْ حساسيِهْ من دوا؟"
+ },
+ {
+  "key": "87c5202dba692823",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. خود الدوا مرّتين باليوم، بعد الأكل.",
+  "sent": "تمام. خود الدوا مرّتين باليوم، بَعْدْ الأكل."
+ },
+ {
+  "key": "9e71f47252b4a4e0",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. خدي الدوا مرّتين باليوم، بعد الأكل.",
+  "sent": "تمام. خدي الدوا مرّتين باليوم، بَعْدْ الأكل."
+ },
+ {
+  "key": "75f3504ac2e0ce8b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو سمحتِ، ممكن وصفة؟",
+  "sent": "لو سمحتِ، ممكن وصفِهْ؟"
+ },
+ {
+  "key": "332cf5cd649fcb0e",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكيد، تفضّل. وشو رأيك؟ ترتاح بالبيت، ولّا تروح على الشغل؟",
+  "sent": "أكيد، تفضّل. وشو رأيك؟ ترتاح بالبيت، ولّا تروح على الشغل؟"
+ },
+ {
+  "key": "afe1242be8ed307e",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكيد، تفضّلي. وشو رأيكِ؟ ترتاحي بالبيت، ولّا تروحي على الشغل؟",
+  "sent": "أكيد، تفضّلي. وشو رأيِك؟ ترتاحي بالبيت، ولّا تروحي على الشغل؟"
+ },
+ {
+  "key": "5ca6c264c7d921f3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بفكّر إنّو أحسن أرتاح بالبيت يومين، لأنّو عندي حرارة.",
+  "sent": "بفكّر إنّو أحسن أرتاح بالبيت يومين، لأنّو عندي حرارة."
+ },
+ {
+  "key": "85af3241c3776ada",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معك حق. والعيادة الجديدة؟ بتفكّر إنّو أحسن من القديمة؟",
+  "sent": "معك حأ. والعيادِهْ الجديدِهْ؟ بتفكّر إنّو أحسن من الأديمِهْ؟"
+ },
+ {
+  "key": "76787da9fde23f54",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معكِ حق. والعيادة الجديدة؟ بتفكّري إنّو أحسن من القديمة؟",
+  "sent": "معِك حأ. والعيادِهْ الجديدِهْ؟ بتفكّري إنّو أحسن من الأديمِهْ؟"
+ },
+ {
+  "key": "c2ac439839f39e78",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، برأيي أحسن كتير، لأنّو قريبة من البيت.",
+  "sent": "آه، برأيي أحسن كتير، لأنّو أريبِهْ من البيت."
+ },
+ {
+  "key": "a90b9fddd8f8b632",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منيح! الله يشفيك. وكلّ عام وإنتو بخير، بكرا العيد!",
+  "sent": "منيح! الله يشفيك. وكول عام وإنتو بخير، بكرا العيد!"
+ },
+ {
+  "key": "29daa860d9403813",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منيح! الله يشفيكِ. وكلّ عام وإنتو بخير، بكرا العيد!",
+  "sent": "منيح! الله يشفيكِ. وكول عام وإنتو بخير، بكرا العيد!"
+ },
+ {
+  "key": "c27a2860e6ed14e9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإنتِ بخير! يعطيكِ العافية يا دكتورة.",
+  "sent": "وإنتِ بخير! يعطيكِ العافيِهْ يا دكتورة."
+ },
+ {
+  "key": "90040e03e8d1979c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وين بوجعك؟",
+  "sent": "وين بُوجَعَكْ؟"
+ },
+ {
+  "key": "6b0f793835d622d3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راسي بوجعني من يومين.",
+  "sent": "راسي بُوجَعْني مِن يومين."
+ },
+ {
+  "key": "6bb9aa11cbcb2628",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راسي بوجعني.",
+  "sent": "راسي بوجَعْنِي."
+ },
+ {
+  "key": "37e2a8edfee27961",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ضهري بوجعني.",
+  "sent": "ضهري بُوجَعْني."
+ },
+ {
+  "key": "a00584026d815ebd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نفس",
+  "sent": "نَفَسْ"
+ },
+ {
+  "key": "b08789ae4d6c4a0d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خود نفس.",
+  "sent": "خود نَفَسْ."
+ },
+ {
+  "key": "d41fe941c75c2340",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا وسهلا! تفضّل اقعد. وين بوجعك؟",
+  "sent": "أهلا وسهلا! تفضّل اُؤْعُد. وين بُوجَعَكْ؟"
+ },
+ {
+  "key": "db0d570fcedde1de",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا وسهلا! تفضّلي اقعدي. وين بوجعِك؟",
+  "sent": "أهلا وسهلا! تفضّلي اُؤْعُدي. وين بُوجَعِكْ؟"
+ },
+ {
+  "key": "617e3894b1bafd90",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بطني بوجعني، وعندي حرارة.",
+  "sent": "بطني بُوجَعْني، وعندي حرارة."
+ },
+ {
+  "key": "70a4286d7e79565c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الضغط منيح، بس لازم تعمل تحاليل.",
+  "sent": "الضغط منيح، بس لازم تِعْمَل تحاليل."
+ },
+ {
+  "key": "12f52174d91d7f00",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وصفة",
+  "sent": "وَصْفِهْ"
+ },
+ {
+  "key": "04f4c260e9b36ff8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حساسية",
+  "sent": "حَسّاسِيِّهْ"
+ },
+ {
+  "key": "81f8c87aaee25add",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، عندي حساسية.",
+  "sent": "آه، عندي حَسّاسِيِّهْ."
+ },
+ {
+  "key": "c3bbe81eb00a17f4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خود الدوا مرّتين باليوم، بعد الأكل.",
+  "sent": "خود الدوا مَرّْتين باليوم، بَعْدْ الأكل."
+ },
+ {
+  "key": "e09fe4f3a294fe5f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اشرب مي كتير، وارتاح.",
+  "sent": "اشرب مَيْ كتير، وإرْتاح."
+ },
+ {
+  "key": "7befb3b89943bd11",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ارتاحي، واشربي مي كتير.",
+  "sent": "ارْتَاحِي، واشربي مَيْ كتير."
+ },
+ {
+  "key": "fd86e25e12dacd3d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "لازم إبرة؟",
+  "sent": "لازم إبْرِة؟"
+ },
+ {
+  "key": "bfea49f23f0fc112",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! أنا الممرّضة. معكِ الوصفة؟",
+  "sent": "أهلين! أنا الممرّضة. معِك الوصفِهْ؟"
+ },
+ {
+  "key": "2be815498eac1f9c",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد أنتيبيوتيك. خود حبّة مرّتين باليوم، بعد الأكل.",
+  "sent": "هاد أنتيبيوتيك. خود حبِّهْ مَرّتِين باليوم، بَعْدْ الأكل."
+ },
+ {
+  "key": "7620359e9faa3783",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد أنتيبيوتيك. خدي حبّة مرّتين باليوم، بعد الأكل.",
+  "sent": "هاد أنتيبيوتيك. خُدي حبِّة مَرّتِين باليوم، بَعْدْ الأكل."
+ },
+ {
+  "key": "ec4e0d65c648e047",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، في. خود الشراب قبل النوم.",
+  "sent": "آه، في. خود الشراب أَبْل النوم."
+ },
+ {
+  "key": "7acaec27e3b65080",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، في. خدي الشراب قبل النوم.",
+  "sent": "آه، في. خُدِي الشراب أَبْل النوم."
+ },
+ {
+  "key": "48e8f8cd8efb7434",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم أروح على الشغل؟",
+  "sent": "لازم أروح على الشغل؟؟"
+ },
+ {
+  "key": "934c123a4bbf57d5",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما في داعي. بس اشرب مي كتير، وارتاح.",
+  "sent": "لأ، ما في داعي. بس اشرب مَيّْ كتير، وارتاح."
+ },
+ {
+  "key": "204a0284b19503cb",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما في داعي. بس اشربي مي كتير، وارتاحي.",
+  "sent": "لأ، ما في داعي. بس اشربي مَيّْ كتير، وإرْتاحي."
+ },
+ {
+  "key": "4c1213bf2789f634",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العفو! سلامتك.",
+  "sent": "العَفُوءْ! سلامْتَكْ."
+ },
+ {
+  "key": "8868f01282b42aae",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العفو! سلامتكِ.",
+  "sent": "العَفُوءْ! سَلامِتِكْ."
+ },
+ {
+  "key": "8789fbe9a82e1b42",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قالت لازم أرتاح، وأشرب مي كتير.",
+  "sent": "آلَت لازم أرتاح، وَأَشْرَبْ مَيّْ كتير."
+ },
+ {
+  "key": "f07fb5637feadd9f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم أرتاح، وأشرب مي كتير.",
+  "sent": "لازم أرتاح، وَأَشْرَبْ مَيّْ كتير."
+ },
+ {
+  "key": "5ecaaa248032af3c",
+  "gender": "f",
+  "speaker": "dr_nadia",
+  "voice": "Haneen",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا وسهلا! بعتذر، في ناس كتير اليوم.",
+  "sent": "أهلا وسهلا! بَعْتَزِر، في ناس كْتِيرْ اليوم."
+ },
+ {
+  "key": "acc2ac31f6abec87",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خدي حبّة مرّتين باليوم، بعد الأكل.",
+  "sent": "خُدِيْ حَبِّه مَرّْتين باليوم، بَعْدْ الأكل."
+ },
+ {
+  "key": "f8019ef9a4feeba7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندك حساسية؟",
+  "sent": "عِنْدَكْ حَسّاسِيِّهْ؟؟"
+ },
+ {
+  "key": "8797cf3b2b019a87",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خدي حبّة قبل الأكل.",
+  "sent": "خُدِي حَبِّهْ أَبْل الأكل."
+ },
+ {
+  "key": "f4373e518c1f1bd8",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "اشربي مي كتير، وارتاحي.",
+  "sent": "اشربي مي كتير، وارتاحي."
+ },
+ {
+  "key": "b717d4c7bdeac7c4",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! أنا الممرّضة. معك الوصفة؟",
+  "sent": "أهلين! أنا إلْمُمَرّْضَة. مَعَكْ الوَصْفِهْ؟"
+ }
+]

@@ -109,14 +109,7 @@ exercises:
     heTranslit: אִסְמְהַא לֵילַא
   promptHe: "{אמור|אמרי}: שמה לילא"
 - kind: say_he_to_ar
-  promptHe: מה {שִׁמְךָ|שְׁמֵךְ}?
+  promptHe: '{שאל|שאלי} את הילד: מה שמך?'
   target:
-    ar: شو اسمَك؟ / شو اسمِك؟
-    heTranslit: שוּ אִסְמַכּ? / שוּ אִסְמִכּ?
-    byGender:
-      m:
-        ar: شو اسمَك؟
-        heTranslit: שוּ אִסְמַכּ?
-      f:
-        ar: شو اسمِك؟
-        heTranslit: שוּ אִסְמִכּ?
+    ar: شو اسمَك؟
+    heTranslit: שוּ אִסְמַכּ?

@@ -14,7 +14,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Animated, ScrollView, View, type LayoutRectangle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { getLesson, getUnit, lexicon, useAppStore, wordCatchUpLessons } from '@/data';
+import { getLesson, getUnit, lexicon, useAppStore, openCatchUpLessons } from '@/data';
 import { useSaveProgressOffer } from '@/features/account/useSaveProgressOffer';
 import {
   CheckpointRetryButtons,
@@ -107,14 +107,14 @@ export default function LessonCompleteScreen() {
   }, [offerAllowed, last]);
 
   // ADR 0023: after a catch-up lesson (one behind the frontier, which a played path lesson is not: completing it moved the
-  // frontier just past it), the next catch-up lesson that teaches words comes first, with "סיום" under it (Ben, 2026-10-24).
+  // frontier just past it), the next catch-up lesson comes first, with "סיום" under it (Ben, 2026-10-24).
   const steps = useAppStore((s) => s.steps);
   const path = useAppStore((s) => s.path);
   const nextCatchUp = useMemo(() => {
     if (lessonId === undefined || isReviewLessonId(lessonId) || isCheckpointLessonId(lessonId)) return undefined;
     const at = steps.findIndex((st) => st.kind === 'lesson' && st.lessonId === lessonId);
     if (at < 0 || at >= path.nextIndex - 1) return undefined;
-    const next = wordCatchUpLessons(steps, path).find((id) => id !== lessonId);
+    const next = openCatchUpLessons(steps, path).find((id) => id !== lessonId);
     if (next === undefined) return undefined;
     return { lessonId: next, index: steps.findIndex((st) => st.kind === 'lesson' && st.lessonId === next) };
   }, [lessonId, steps, path]);

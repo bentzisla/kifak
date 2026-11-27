@@ -17,7 +17,8 @@ items:
     introducedIn: u07.l1
     tags:
       - u07
-    reviewStatus: draft
+    reviewStatus: native_approved
+    reviewedBy: teacher-galilee
   - id: w.hay
     kind: word
     importance: 1
@@ -34,7 +35,8 @@ items:
     introducedIn: u07.l1
     tags:
       - u07
-    reviewStatus: draft
+    reviewStatus: native_approved
+    reviewedBy: teacher-galilee
   - id: f.hada_X
     kind: frame
     importance: 3
@@ -461,7 +463,8 @@ items:
     introducedIn: u07.l6
     tags:
       - u07
-    reviewStatus: draft
+    reviewStatus: native_approved
+    reviewedBy: teacher-galilee
   - id: w.hadak
     kind: word
     importance: 3
@@ -478,7 +481,8 @@ items:
     introducedIn: u07.l6
     tags:
       - u07
-    reviewStatus: draft
+    reviewStatus: native_approved
+    reviewedBy: teacher-galilee
   - id: w.hadeek
     kind: word
     importance: 3
@@ -495,7 +499,8 @@ items:
     introducedIn: u07.l6
     tags:
       - u07
-    reviewStatus: draft
+    reviewStatus: native_approved
+    reviewedBy: teacher-galilee
   - id: w.hadok
     kind: word
     importance: 3
@@ -520,7 +525,8 @@ items:
     introducedIn: u07.l6
     tags:
       - u07
-    reviewStatus: draft
+    reviewStatus: native_approved
+    reviewedBy: teacher-galilee
   - id: w.zalame
     kind: word
     importance: 2
@@ -761,6 +767,24 @@ items:
     pos: phrase
     audio: []
     introducedIn: u07.l8
+    tags:
+      - u07
+    reviewStatus: draft
+  # TODO(native): ADR 0023 catch-up (u07.l9). صاحبتي (צַאחְבְּתִי) for "my (female) friend": the everyday form, and does it also mean "my girlfriend"?
+  - id: w.sahbti
+    kind: word
+    importance: 2
+    text:
+      ar: صاحبتي
+      heTranslit: צַאחְבְּתִי
+    he:
+      - החברה שלי
+    pos: noun
+    msaContrast:
+      ar: صديقتي
+      note: "{ar:صديقتي} נשמע רשמי; בדיבור: {ar:صاحبتي}"
+    audio: []
+    introducedIn: u07.l9
     tags:
       - u07
     reviewStatus: draft

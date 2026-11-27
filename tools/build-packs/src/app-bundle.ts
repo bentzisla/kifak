@@ -12,9 +12,12 @@ import { unitOfSource, type TtsManifestRow } from "./packs";
  *             arrive as downloaded packs. Needs `extra.apiBaseUrl` in apps/mobile/app.json, or those units are lost.
  *
  * `generated/content/course.json` and the packs are always the FULL course (core tests, tools and the backend read
- * them). The app reads the two files this module writes next to them:
+ * them). The app reads the files this module writes next to them:
  *
- *   app-course.json      the course the app imports (apps/mobile/src/data/content.ts)
+ *   app-course.json      the course the iOS / Android app imports (apps/mobile/src/data/bundledCourse.ts)
+ *   web-course.json      the course the web app imports (bundledCourse.web.ts): always the `section1` scope, whatever
+ *                        APP_BUNDLE says. The web app fetches every later unit from the packs it is deployed with
+ *                        (packs/store.web.ts), so its entry JS does not carry the whole course.
  *   app-tts-assets.ts    one static `require` per bundled mp3 (re-exported by apps/mobile/src/features/audio/ttsAssets.ts)
  */
 export type BundleScope = "full" | "section1";
@@ -25,6 +28,7 @@ export const BUNDLE_SCOPES: readonly BundleScope[] = ["full", "section1"];
 export const SECTION1_MAX_SECTION_ID = 1;
 
 export const APP_COURSE_FILE = "app-course.json";
+export const WEB_COURSE_FILE = "web-course.json";
 export const APP_TTS_ASSETS_FILE = "app-tts-assets.ts";
 
 /** The scope named by `APP_BUNDLE` (unset or empty = `full`). Anything else is an error: a typo must not widen or shrink the app. */
@@ -118,7 +122,7 @@ export interface AppBundleSummary {
   clips: number;
 }
 
-/** Writes app-course.json and app-tts-assets.ts into `outDir`. */
+/** Writes app-course.json, web-course.json and app-tts-assets.ts into `outDir`. */
 export function writeAppBundle(input: WriteAppBundleInput): AppBundleSummary {
   const { bundle, courseJson, scope } = input;
   const outDir = resolve(input.outDir);
@@ -126,7 +130,9 @@ export function writeAppBundle(input: WriteAppBundleInput): AppBundleSummary {
   const keys = appClipKeys(input);
   const requireDir = relative(outDir, resolve(input.ttsDir)).split(sep).join("/");
   mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, APP_COURSE_FILE), scope === "full" ? courseJson : JSON.stringify(course));
+  const section1Json = JSON.stringify(appCourse(bundle, "section1"));
+  writeFileSync(join(outDir, APP_COURSE_FILE), scope === "full" ? courseJson : section1Json);
+  writeFileSync(join(outDir, WEB_COURSE_FILE), section1Json);
   writeFileSync(join(outDir, APP_TTS_ASSETS_FILE), ttsAssetsModule(keys, scope, requireDir));
   return { scope, unitIds: course.units.map((u) => u.id), clips: keys.length };
 }

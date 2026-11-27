@@ -601,3 +601,209 @@ items:
   tags:
   - u13
   reviewStatus: draft
+- id: w.itaar
+  kind: word
+  importance: 3
+  text:
+    ar: قطار
+    heTranslit: אִטַאר
+  he:
+  - רכבת
+  pos: noun
+  hearAlso:
+  - ar: ترين
+    heTranslit: תְרֵין
+    region: נשמע בארץ; התשובה הנדרשת قطار
+  audio: []
+  introducedIn: u13.l7
+  tags:
+  - u13
+  reviewStatus: draft
+- id: w.tayyaara
+  kind: word
+  importance: 3
+  text:
+    ar: طيّارة
+    heTranslit: טַיַּארַה
+  he:
+  - מטוס
+  pos: noun
+  msaContrast:
+    ar: طائرة
+    note: שלטים וחדשות; אומרים {ar:طيّارة}
+  audio: []
+  introducedIn: u13.l7
+  tags:
+  - u13
+  reviewStatus: draft
+- id: w.mataar
+  kind: word
+  importance: 3
+  text:
+    ar: مطار
+    heTranslit: מַטַאר
+  he:
+  - שדה תעופה
+  pos: noun
+  audio: []
+  introducedIn: u13.l7
+  tags:
+  - u13
+  reviewStatus: draft
+- id: w.biskleet
+  kind: word
+  importance: 4
+  text:
+    ar: بسكليت
+    heTranslit: בִּסְכְּלֵית
+  he:
+  - אופניים
+  pos: noun
+  msaContrast:
+    ar: درّاجة
+    note: ספר הלימוד; אומרים {ar:بسكليت}
+  acceptedVariants:
+  - بيسكليت
+  audio: []
+  introducedIn: u13.l7
+  tags:
+  - u13
+  reviewStatus: draft
+- id: c.barkab
+  kind: chunk
+  importance: 3
+  text:
+    ar: بركب
+    heTranslit: בַּרְכַּבּ
+  he:
+  - אני {רוכב|רוכבת}
+  pos: verb
+  audio: []
+  introducedIn: u13.l7
+  tags:
+  - u13
+  reviewStatus: draft
+- id: w.laween
+  kind: word
+  importance: 2
+  text:
+    ar: لوين
+    heTranslit: לְוֵין
+  he:
+  - לאן
+  pos: adv
+  msaContrast:
+    ar: إلى أين
+    note: "{ar:إلى} ו-{ar:أين}; אומרים {ar:لوين} או {ar:وين}"
+  audio: []
+  introducedIn: u13.l7
+  tags:
+  - u13
+  reviewStatus: draft
+- id: w.taree2
+  kind: word
+  importance: 2
+  text:
+    ar: طريق
+    heTranslit: טַרִיא
+  he:
+  - דרך
+  - כביש
+  pos: noun
+  audio: []
+  introducedIn: u13.l8
+  tags:
+  - u13
+  reviewStatus: draft
+- id: w.zahme
+  kind: word
+  importance: 2
+  text:
+    ar: زحمة
+    heTranslit: זַחְמֶה
+  he:
+  - עומס
+  - צפוף
+  pos: noun
+  audio: []
+  introducedIn: u13.l8
+  tags:
+  - u13
+  reviewStatus: draft
+- id: w.azme
+  kind: word
+  importance: 3
+  text:
+    ar: أزمة
+    heTranslit: אַזְמֶה
+  he:
+  - פקק
+  pos: noun
+  hearAlso:
+  - ar: أزمة سير
+    heTranslit: אַזְמֶת סֵיר
+    region: הצירוף המלא
+  audio: []
+  introducedIn: u13.l8
+  tags:
+  - u13
+  reviewStatus: draft
+- id: c.bamshi
+  kind: chunk
+  importance: 2
+  text:
+    ar: بمشي
+    heTranslit: בַּמְשִי
+  he:
+  - אני {הולך|הולכת} ברגל
+  pos: verb
+  audio: []
+  introducedIn: u13.l8
+  tags:
+  - u13
+  reviewStatus: draft
+- id: c.bsoo2
+  kind: chunk
+  importance: 3
+  text:
+    ar: بسوق
+    heTranslit: בְּסוּא
+  he:
+  - אני {נוהג|נוהגת}
+  pos: verb
+  audio: []
+  introducedIn: u13.l8
+  tags:
+  - u13
+  reviewStatus: draft
+# ADR 0023 catch-up (u13.l9): بيروح, مشوار.
+- id: c.byrooh
+  kind: chunk
+  importance: 2
+  text:
+    ar: بيروح
+    heTranslit: בִּירוּח
+  he:
+  - הוא הולך
+  pos: verb
+  audio: []
+  introducedIn: u13.l9
+  tags:
+  - u13
+  reviewStatus: draft
+# TODO(native): مشوار "an errand, a short trip": عندي مشوار natural for "I have somewhere to be"?
+- id: w.mishwaar
+  kind: word
+  importance: 2
+  text:
+    ar: مشوار
+    heTranslit: מִשְוַאר
+  he:
+  - סידור
+  - סיבוב, נסיעה קצרה
+  pos: noun
+  audio: []
+  introducedIn: u13.l9
+  tags:
+  - u13
+  reviewStatus: draft

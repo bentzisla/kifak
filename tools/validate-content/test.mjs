@@ -5,7 +5,9 @@ import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { parse, stringify } from 'yaml';
-import { validate, EXERCISE_KINDS as ALL_KINDS } from './index.mjs';
+import { validate, EXERCISE_KINDS as ALL_KINDS, MSA_CONTRAST_CUE } from './index.mjs';
+import { checkTranslitTree } from './translit-check.mjs';
+import { tokenKnown } from './tokens.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const indexPath = path.join(here, 'index.mjs');
@@ -43,6 +45,7 @@ function mutated(mutate, options) {
   try { return runInProcess(tmp, options); } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
+const isPlainText = (t) => t && typeof t === 'object' && typeof t.ar === 'string';
 let passed = 0, failed = 0;
 function check(name, cond, detail) {
   if (cond) { passed++; console.log(`  ok   ${name}`); }
@@ -72,7 +75,7 @@ check('duplicate ids across lexicon files are errors', hasErr(dupe, /Duplicate i
 const unknownFrame = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.frames = ['f.nope']; }));
 check('unknown frame is an error', hasErr(unknownFrame, /unknown frame: f\.nope/));
 const cvEarly = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.characterVoices = true; }));
-check('characterVoices before u25 is an error (ADR 0015 §1a)', hasErr(cvEarly, /characterVoices is only for units from u25/));
+check('characterVoices before u27 is accepted (ADR 0015 §1c)', !hasErr(cvEarly, /characterVoices/), JSON.stringify(cvEarly.json?.errors));
 const cvNotBool = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.characterVoices = 'yes'; }));
 check('characterVoices must be a boolean', hasErr(cvNotBool, /characterVoices must be true or false/));
 const cvMissing = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.id = 'u27'; }));
@@ -717,6 +720,15 @@ console.log('T13: the exercise-kind lists agree (validator, Zod schema, course.y
   check('the test fixture kind list above equals the validator list', same(KINDS, EXERCISE_KINDS));
 }
 
+console.log('ADR 0031 §4: audio: none only on a tile_build answer or a say_he_to_ar target');
+const noAudioErr = (r) => r.json.errors.filter((e) => /audio: none is only for|can only be "none"/.test(e.message));
+const firstOf = (d, kind) => d.exercises.find((e) => e.kind === kind);
+check('audio: none on a tile_build answer passes', noAudioErr(mutated((edit) => edit(L1, (d) => { firstOf(d, 'tile_build').answer.audio = 'none'; }))).length === 0);
+check('audio: none on a prompt is an error', noAudioErr(mutated((edit) => edit(L1, (d) => { const e = d.exercises.find((x) => isPlainText(x.prompt)); e.prompt.audio = 'none'; }))).length === 1);
+check('audio: none on a tile_build alsoAccept is an error', noAudioErr(mutated((edit) => edit(L1, (d) => { const e = firstOf(d, 'tile_build'); e.alsoAccept = [{ ...e.answer, audio: 'none' }]; }))).length === 1);
+check('another audio value on a text is an error', noAudioErr(mutated((edit) => edit(L1, (d) => { firstOf(d, 'tile_build').answer.audio = 'later'; }))).length === 1);
+check('audio: none on a lexicon item text is an error', noAudioErr(mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items[0].text.audio = 'none'; }))).length === 1);
+check('a listen_type audio text is not taken for the mark', noAudioErr(mutated(() => {})).length === 0);
 console.log('T-new-1: a tile distractor that normalises to an answer word');
 const tileMut = (fix) => mutated((edit) => edit(L1, (d) => { fix(d.exercises.find((e) => e.kind === 'tile_build')); }));
 const tileSame = tileMut((ex) => { ex.distractors = ['و', 'مَرحبا']; });
@@ -1214,6 +1226,36 @@ const full = formTip('{ar:ـي} ו-{ar:ـو}', [mine, his]);
 check('a form card that shows every form with its meaning passes clean', full.code === 0 && !hasWarn(full, /tip_card/), JSON.stringify(full.json?.warnings));
 check('a card that explains no form needs no examples', !hasWarn(mutated((edit) => edit(L1, (d) => { d.exercises.push({ kind: 'tip_card', titleHe: 'טיפ', bodyHe: 'אומרים {ar:مرحبا}' }); })), /tip_card/));
 check('an empty meaningHe is an error', hasErr(formTip('{ar:ـي} ו-{ar:ـو}', [mine, { ...his, meaningHe: ' ' }]), /meaningHe must be a non-empty string/));
+
+console.log('E4: spoken spellings the transliteration check accepts, and slips it still catches');
+const translitWarns = (ar, heTranslit, extra = {}) => {
+  let warned = false;
+  checkTranslitTree({ ar, heTranslit, ...extra }, '', () => { warned = true; });
+  return warned;
+};
+for (const [ar, he, why] of [
+  ['لو سمحتِ', 'לוֹ סַמַחְתִי', 'the feminine -i of a final kasra'],
+  ['غرفة النوم', 'ע׳ֻרְפֶת אִנּוֹם', 'ة read t in a construct'],
+  ['منوّر بأهله.', 'מְנַוַּר בְּאַהְלוֹ', 'a pronoun ـه read -o'],
+  ['راحوا', 'רַאחוּ', 'the silent alif of ـوا'],
+  ['طبعا', 'טַבְּעַן', 'a final alif read -an'],
+  ['إذا بدّك', 'אִזַא בִּדַּכּ', 'ذ read z'],
+  ['بالآخر', 'בִּלְאַאכִר', 'آ as אא'],
+  ['رح أجي، إن شاء الله.', 'רַח אַגִ׳י, אִנְשַאללַה', 'spacing in a set phrase'],
+  ['والله ما بعرف.', 'וַלְלַה מַא בַּעְרַף', 'a word said otherwise than spelled'],
+  ['ع الوقت', 'עַ לְוַאאְת', 'the article after a vowel'],
+  ['كيفك؟', 'כִּיפַכּ / כִּיפִכּ', 'both address forms for one spelling'],
+  ['الله يسلمك!', 'אַלְלַה יְסַלְמַכּ / יְסַלְמִכּ!', 'a later form giving only the changed word'],
+  ['كيفِك؟', 'כִּיפִכּ? (לאישה)', 'a note in brackets'],
+]) check(`heTranslit: ${why} is accepted`, !translitWarns(ar, he));
+check('heTranslit: a variant list (hearAlso) is not compared', !translitWarns('قهوة', 'אַהְוֶה', { hearAlso: [{ ar: 'قهوة', heTranslit: 'גַהְוֶה' }] }));
+check('heTranslit: a wrong letter still warns', translitWarns('مرحبا', 'מַרְחַבַּת'));
+check('heTranslit: a missing word still warns', translitWarns('أنا من حيفا', 'אַנַא חֵיפַא'));
+check('heTranslit: ת for a ة that is not there still warns', translitWarns('بيت', 'בֵּית בֵּית'));
+check('MSA in Hebrew copy that names it as book Arabic is a declared contrast', MSA_CONTRAST_CUE.test('בספרים כותבים {ar:هذا}, אבל בדיבור לא אומרים אותו.'));
+check('MSA in Hebrew copy with no such words is not', !MSA_CONTRAST_CUE.test('אומרים {ar:أريد} קפה.'));
+check('a possessive on a word listed with "my" is the same word', tokenKnown('أختها', new Set(['اختي'])) && tokenKnown('بدّك', new Set(['بدي'])));
+check('the feminine of a listed adjective is the same word', tokenKnown('قريبة', new Set(['قريب'])));
 
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

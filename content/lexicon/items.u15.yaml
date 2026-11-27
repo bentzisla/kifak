@@ -465,9 +465,9 @@ items:
     heTranslit: עַלַא מַהְלַכּ
     region: לאט; התשובה הנדרשת احكي شوي شوي
   audio: []
-  introducedIn: u15.l4
+  introducedIn: u01.l8
   tags:
-  - u15
+  - u01
   reviewStatus: draft
 - id: w.dawsha
   kind: word
@@ -620,6 +620,43 @@ items:
     note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:مش هلّق}"
   audio: []
   introducedIn: u15.l5
+  tags:
+  - u15
+  reviewStatus: draft
+- id: w.faadi
+  kind: word
+  importance: 2
+  text:
+    ar: فاضي / فاضية
+    heTranslit: פַאצִ'י / פַאצְ'יֶה
+    byGender:
+      m:
+        ar: فاضي
+        heTranslit: פַאצִ'י
+      f:
+        ar: فاضية
+        heTranslit: פַאצְ'יֶה
+  he:
+  - פנוי / פנויה
+  - ריק
+  pos: adj
+  audio: []
+  introducedIn: u15.l7
+  tags:
+  - u15
+  reviewStatus: draft
+# TODO(native): عن שו — عن شو بتحكي؟ ו-الاجتماع عن شو؟ שתי הצורות טבעיות?
+- id: w.3an
+  kind: word
+  importance: 2
+  text:
+    ar: عن
+    heTranslit: עַן
+  he:
+  - על (נושא)
+  pos: prep
+  audio: []
+  introducedIn: u15.l7
   tags:
   - u15
   reviewStatus: draft

@@ -34,6 +34,7 @@ const SHORT_TERM = { enable_short_term: false } as const;
 const scheduler = fsrs(generatorParameters(SHORT_TERM));
 /** One scheduler per importance tier (ADR 0008 §2), built on first use. Tier 3 is the stock scheduler. */
 const tierSchedulers = new Map<Importance, FSRS>([[DEFAULT_IMPORTANCE, scheduler]]);
+const DAY_MS = 86_400_000;
 const RATINGS = { again: Rating.Again, hard: Rating.Hard, good: Rating.Good, easy: Rating.Easy } as const;
 
 function toJson(card: Card): CardJson {
@@ -74,7 +75,7 @@ function schedulerFor(importance: number | undefined): FSRS {
   return s;
 }
 
-export interface ReviewOptions {
+export interface ReviewOptions extends GradeContext {
   /**
    * The item's importance tier (ADR 0008 §2): schedules towards that tier's target retention
    * (0.95 ... 0.85). Omitted or invalid = tier 3 = the stock scheduler (retention 0.9).
@@ -82,8 +83,39 @@ export interface ReviewOptions {
   importance?: Importance;
 }
 
+/** What a grade carries besides its rating, the same for a live grade and a replayed one (`ReviewFn`). */
+export interface GradeContext {
+  /**
+   * ADR 0019 §3 as amended by decision D10 (audit SRS-01): the item was only recognised, never recalled. It is weak evidence:
+   * it never changes the card's difficulty, and it moves the schedule only on a card that is due (`isDue`), by FSRS's `hard`
+   * stability step. Before then it changes nothing, so recognising a word in three lessons a day no longer marks it hard.
+   */
+  recognitionOnly?: boolean;
+  /**
+   * Decision D10 (audit SRS-04): the card's last review was on the same local day as this one. FSRS counts days, so a second
+   * grade on one day is not a spaced review: it changes nothing, except that an `again` pulls the card's due date forward
+   * to a day from now at the latest (the first grade of the day stays the card's review; `reps` counts days).
+   */
+  sameDay?: boolean;
+}
+
 export function review(card: CardJson, grade: Grade, now: Date, opts: ReviewOptions = {}): CardJson {
-  const s = opts.importance === undefined ? scheduler : schedulerFor(opts.importance);
+  const reviewed = card.state !== State.New && card.last_review !== null;
+  if (opts.sameDay && reviewed) {
+    if (grade !== 'again' || opts.recognitionOnly) return card;
+    const tomorrow = now.getTime() + DAY_MS;
+    return Date.parse(card.due) > tomorrow ? { ...card, due: new Date(tomorrow).toISOString() } : card;
+  }
+  if (opts.recognitionOnly && grade === 'hard' && reviewed) {
+    if (!isDue(card, now)) return card;
+    return { ...scheduleOf(card, 'hard', now, opts.importance), difficulty: card.difficulty };
+  }
+  return scheduleOf(card, grade, now, opts.importance);
+}
+
+/** The plain FSRS step (with the SRS-02 lapse rule): what `review` applies to a grade that counts. */
+function scheduleOf(card: CardJson, grade: Grade, now: Date, importance: Importance | undefined): CardJson {
+  const s = importance === undefined ? scheduler : schedulerFor(importance);
   // ts-fsrs throws when `now` is a day or more before the last review (a device clock moved back, or a synced
   // review from a device whose clock was ahead). Review at the last-review time instead of losing the session.
   const last = card.last_review ? Date.parse(card.last_review) : NaN;
@@ -101,11 +133,9 @@ export function review(card: CardJson, grade: Grade, now: Date, opts: ReviewOpti
  * `review` bound to one importance tier: fits `replayCard` / `deriveCards` `review` (a `ReviewFn`), so a card
  * replayed from the event log gets the same schedule as one reviewed live.
  */
-export function reviewFor(importance?: Importance): (card: CardJson, grade: Grade, now: Date) => CardJson {
-  return (card, grade, now) => review(card, grade, now, { importance });
+export function reviewFor(importance?: Importance): (card: CardJson, grade: Grade, now: Date, ctx?: GradeContext) => CardJson {
+  return (card, grade, now, ctx = {}) => review(card, grade, now, { ...ctx, importance });
 }
-
-const DAY_MS = 86_400_000;
 
 /**
  * ADR 0009: an item the learner has not reviewed for this many days is due, whatever FSRS scheduled. FSRS
@@ -134,11 +164,10 @@ export function retrievability(card: CardJson, now: Date): number {
 }
 
 /**
- * ADR 0019 §3: a grade that is `hard` only because the item was recognised (never recalled) applies as `hard` to a card in
- * FSRS's review state, and as `good` to a new or learning card: `hard` repeats a learning step, so a weak item that is only
- * ever asked in recognition (generated reviews below 7 days of stability are) would never graduate.
- * Since decision D1 (no short-term steps) every reviewed card is in the review state, so in practice only a new card turns
- * `hard` into `good` (`hard` no longer repeats a step, so the reason above is gone; the rule stays for cards stored earlier).
+ * ADR 0019 §3: a recognition-only `hard` that creates a card (or meets one that was never reviewed) is applied as `good`: the
+ * card has to start somewhere, and its intro card was the first exposure. On a reviewed card it stays `hard`, and `review`
+ * with `recognitionOnly` decides what it does (decision D10: nothing before the card is due, then a `hard` step that keeps
+ * the difficulty).
  */
 export function settleRecognitionGrade(grade: Grade, recognitionOnly: boolean | undefined, card: CardJson | undefined): Grade {
   if (!recognitionOnly || grade !== 'hard') return grade;

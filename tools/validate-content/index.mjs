@@ -172,10 +172,14 @@ function lintTree(node, where, file, bl, report) {
 /**
  * TCP-06: Arabic inside `{ar:…}` markup in Hebrew copy (tip cards, explainHe, hintHe, canDoHe, culture cards) is shown to the
  * learner as course Arabic, so it gets the MSA lint too, except under `msaContrast`. A WARNING: Hebrew copy may name an MSA
- * form on purpose to contrast it (u19's culture card: "מי שלמד {ar:لم} או {ar:لن} בבית הספר ישמע פורמלי מדי").
+ * form on purpose to contrast it (u19's culture card: "מי שלמד {ar:لم} או {ar:لن} בבית הספר ישמע פורמלי מדי"). Copy that
+ * says so in so many words (MSA_CONTRAST_CUE: books, literary or formal Arabic, school, "in speech we say …") is that
+ * deliberate contrast and is not warned about.
  */
+export const MSA_CONTRAST_CUE = /ספרותי|בספרים|בספרי |בבית הספר|פורמלי|רשמי|פוּ?צְ?חַ?א|MSA|בדיבור (?:היומיומי )?אומרים|בשיחה (?:נשארים|אומרים)/;
 function lintArMarkup(node, where, file, bl, report) {
   if (typeof node === 'string') {
+    if (MSA_CONTRAST_CUE.test(node)) return;
     for (const [tok, inner] of node.matchAll(/\{ar:([^}]*)\}/g)) {
       for (const msg of msaHits(inner, bl)) report.warn(file, where, `${msg} in Arabic markup "${tok}" (fine only as a deliberate contrast that says it is MSA; otherwise write the spoken form)`);
     }
@@ -348,6 +352,7 @@ function validateLexiconItem(item, file, idx, ctx) {
   const where = `items[${idx}]${item && item.id ? ` (${item.id})` : ''}`;
   if (!isObj(item)) return report.error(file, where, 'Lexicon item is not an object');
   if (!isStr(item.id)) { report.error(file, where, 'LexiconItem missing id'); return; }
+  checkNoAudio(report, file, item.text, `${where}.text`);
   if (ctx.lexicon.has(item.id)) report.error(file, where, `Duplicate item id ${item.id} (also in ${ctx.lexicon.get(item.id).file})`);
   else ctx.lexicon.set(item.id, { item, file });
   if (!LEXICON_KINDS.includes(item.kind)) report.error(file, where, `Invalid kind "${item.kind}"`);
@@ -483,17 +488,15 @@ function validateUnit(ctx, file, unit) {
       if (typeof l !== 'string' || [...l].length !== 1 || !isReadingLetter(l)) report.error(file, `newLetters[${i}]`, `not a letter the reading track teaches: ${JSON.stringify(l)}`);
     });
   }
-  // ADR 0015 §1a: per-character voices are ElevenLabs only (char:<id> keys), so only a unit from u25 on (§5a) may opt in,
-  // and every unit from u27 on (the first new units after Ben's request) must. Section 0 (u00, all ElevenLabs, a third voice
-  // for its minimal pairs) may too.
+  // ADR 0015 §1a: per-character voices (char:<id> keys, ElevenLabs only): every unit from u27 on must have them. An
+  // earlier unit may opt in (§1c, 2026-11-21), in the PR that brings the takes Ben picked for its character lines.
   const unitNo = Number(/^u(\d+)$/.exec(String(unit.id))?.[1]);
   if (unit.characterVoices !== undefined && typeof unit.characterVoices !== 'boolean') {
     report.error(file, 'characterVoices', 'Unit.characterVoices must be true or false');
-  } else if (unit.characterVoices && !(unitNo >= 25) && unit.section !== 0) {
-    report.error(file, 'characterVoices', 'characterVoices is only for units from u25 on (ADR 0015 §1a, §5a: their audio is ElevenLabs only)');
   } else if (!unit.characterVoices && unitNo >= 27) {
     report.error(file, 'characterVoices', 'a unit from u27 on sets characterVoices: true (ADR 0015 §1a: each character has its own voice)');
   }
+  checkNoAudio(report, file, [unit.grammarTip, unit.checkpoint], 'unit');
   if (unit.grammarTip) {
     const words = String(unit.grammarTip.bodyHe || '').trim().split(/\s+/).filter(Boolean).length;
     if (words > 40) report.error(file, 'grammarTip.bodyHe', `grammarTip body has ${words} words (max 40)`);
@@ -524,6 +527,10 @@ function validateDialogueLine(ctx, file, line, where) {
   // only the Arabic options or the line itself and has no task in Hebrew.
   if (line.speaker === 'user' && line.userTask !== 'say' && !(isStr(line.hintHe) && line.hintHe.trim() !== '')) {
     report.error(file, `${where}.hintHe`, 'a learner turn (speaker: user) needs a non-empty hintHe: what to say, in Hebrew meaning (docs/05 §2)');
+  }
+  // I44: `open` (an unscripted turn) only on a checkpoint's learner `speak` line; validateCheckpoint checks the rest.
+  if (line.open !== undefined && (line.open !== true || !/^checkpoint\./.test(where))) {
+    report.error(file, `${where}.open`, 'open is "true" or absent, and only on a learner turn of a unit checkpoint (an unscripted turn, I44)');
   }
   if (line.userTask === 'say') validateSayLine(ctx, file, line, where);
   else if (line.userTask === 'tile_build' && line.alsoAccept !== undefined) validateTileLineAlternatives(report, file, line, where);
@@ -865,10 +872,26 @@ function validateRemedyFor(ctx, file, ex, where) {
   if (!has('items') && !has('mistakes')) report.error(file, at, 'remedyFor needs a non-empty items and/or mistakes list');
 }
 
+/**
+ * ADR 0031 §4: `audio: none` marks an Arabic text that ships without a clip, and only the answer of a new combination may:
+ * a `tile_build` answer or a `say_he_to_ar` target (`allowed` = that text). Anywhere else a text needs its clip, so the
+ * mark is an error (the audio gate would otherwise pass a silent line).
+ */
+function checkNoAudio(report, file, node, where, allowed) {
+  if (Array.isArray(node)) return node.forEach((x, i) => checkNoAudio(report, file, x, `${where}[${i}]`, allowed));
+  if (!isObj(node)) return;
+  if (isStr(node.ar) && 'audio' in node) {
+    if (node.audio !== 'none') report.error(file, `${where}.audio`, `audio on an Arabic text can only be "none" (ADR 0031 §4), got ${JSON.stringify(node.audio)}`);
+    else if (node !== allowed) report.error(file, `${where}.audio`, 'audio: none is only for a tile_build answer or a say_he_to_ar target (ADR 0031 §4): every other Arabic text needs its clip');
+  }
+  for (const [k, v] of Object.entries(node)) if (isObj(v) || Array.isArray(v)) checkNoAudio(report, file, v, where ? `${where}.${k}` : k, allowed);
+}
+
 function validateExercise(ctx, file, ex, where) {
   const { report } = ctx;
   if (!isObj(ex)) return report.error(file, where, 'Exercise is not an object');
   if (!EXERCISE_KINDS.includes(ex.kind)) return report.error(file, where, `Unknown exercise kind "${ex.kind}"`);
+  checkNoAudio(report, file, ex, where, ex.kind === 'tile_build' ? ex.answer : ex.kind === 'say_he_to_ar' ? ex.target : undefined);
   if (ctx.enabledKinds && !ctx.enabledKinds.has(ex.kind)) report.error(file, where, `Exercise kind "${ex.kind}" is not enabled in course.yaml enabledExerciseKinds`);
   const needAnswerIdx = (opts) => {
     if (!Array.isArray(opts) || opts.length < 2) return report.error(file, where, `${ex.kind} needs options (at least 2)`);
@@ -1338,7 +1361,18 @@ function validateCheckpoint(ctx, file, unit) {
   cp.turns.forEach((t, i) => {
     validateDialogueLine(ctx, file, t, `checkpoint.turns[${i}]`);
     if (isObj(t) && t.userTask === 'say') ctx.report.error(file, `checkpoint.turns[${i}].userTask`, 'userTask "say" is not allowed in a checkpoint: its rubric is open speech (ADR 0021 §4)');
+    if (isObj(t) && t.open === true) {
+      // An unscripted turn (I44): the learner answers the hint's open question in their own words; `text` is a model answer.
+      if (t.speaker !== 'user' || (t.userTask ?? 'speak') !== 'speak') ctx.report.error(file, `checkpoint.turns[${i}].open`, 'an open turn is a learner line (speaker: user) with userTask "speak"');
+      if (t.alsoAccept !== undefined) ctx.report.error(file, `checkpoint.turns[${i}].alsoAccept`, 'an open turn takes any answer: it has no alsoAccept');
+      if (isObj(t.text) && isStr(t.text.ar) && t.text.ar.trim().split(/\s+/).length < 3) ctx.report.error(file, `checkpoint.turns[${i}].text`, 'the model answer of an open turn has at least 3 words (core OPEN_MIN_WORDS), or it would not pass itself');
+    }
   });
+  // ADR 0027 recommendation 6: a section checkpoint has one unscripted turn, judged leniently; another checkpoint at most one.
+  const openTurns = cp.turns.filter((t) => isObj(t) && t.open === true).length;
+  if (openTurns > 1 || (openTurns === 0 && ctx.sectionCheckpointUnits?.has(unit.id))) {
+    ctx.report.warn(file, 'checkpoint.turns', 'a section checkpoint has exactly one unscripted learner turn (open: true), any other checkpoint at most one: an open question answered in the learner\'s own words (I44)');
+  }
   validateSpeakerCap(ctx, file, cp.turns, 'checkpoint.turns');
 }
 
@@ -1533,6 +1567,10 @@ export function validate(contentDir, options = {}) {
     try {
       course = loadYaml(coursePath);
       if (course && Array.isArray(course.enabledExerciseKinds)) ctx.enabledKinds = new Set(course.enabledExerciseKinds);
+      // The last unit of each section that has a section checkpoint (cp1..): its own checkpoint is that section's (I44).
+      if (course && Array.isArray(course.sections)) {
+        ctx.sectionCheckpointUnits = new Set(course.sections.filter((sec) => isObj(sec) && isObj(sec.checkpoint) && Array.isArray(sec.units) && sec.units.length > 0).map((sec) => sec.units[sec.units.length - 1]?.id));
+      }
       hebrewCopy.push({ file: 'course.yaml', data: course });
     } catch (e) {
       report.error('course.yaml', '', `YAML parse error: ${e.message}`);

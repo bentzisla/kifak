@@ -142,7 +142,7 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
   ) {
     const day = dayOf(now);
     streak = recordActivity(streak, day);
-    return writeTestOut(on, { kind, unitId, result, now, day, newEventId: () => idN(++counter), streak, bundle: course, steps, includeSection0: true, ...extra });
+    return writeTestOut(on, { kind, unitId, result, now, day, dayOf, newEventId: () => idN(++counter), streak, bundle: course, steps, includeSection0: true, ...extra });
   }
 
   /** The learner has played the first `n` lessons of unit 1. */

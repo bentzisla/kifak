@@ -27,9 +27,9 @@ items:
   pos: particle
   msaContrast:
     ar: حسنا
-    note: נשמע כמו ספר; בדיבור אומרים طيّب או ماشي
+    note: "נשמע כמו ספר; בדיבור אומרים {ar:طيّب} או {ar:ماشي}"
   audio: []
-  introducedIn: u30.l1
+  introducedIn: u03.l6
   tags:
   - u30
   reviewStatus: draft
@@ -82,7 +82,7 @@ items:
   importance: 2
   pos: phrase
   audio: []
-  introducedIn: u30.l1
+  introducedIn: u03.l6
   tags:
   - u30
   reviewStatus: draft
@@ -126,7 +126,7 @@ items:
   importance: 2
   pos: adj
   audio: []
-  introducedIn: u30.l2
+  introducedIn: u03.l6
   tags:
   - u30
   reviewStatus: draft
@@ -135,15 +135,8 @@ items:
   text:
     ar: برافو عليك / برافو عليكِ
     heTranslit: בְּרַאפוֹ עַלֵיכּ / בְּרַאפוֹ עַלֵיכִּ
-    byGender:
-      m:
-        ar: برافو عليك
-        heTranslit: בְּרַאפוֹ עַלֵיכּ
-      f:
-        ar: برافو عليكِ
-        heTranslit: בְּרַאפוֹ עַלֵיכִּ
   he:
-  - כל הכבוד!
+  - כל הכבוד! (לגבר) / כל הכבוד! (לאישה)
   importance: 2
   pos: phrase
   audio: []
@@ -178,7 +171,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لا مشكلة
-    note: נשמע כמו ספר; בדיבור مش مشكلة
+    note: "נשמע כמו ספר; בדיבור {ar:مش مشكلة}"
   hearAlso:
   - ar: مش مشكلة
     heTranslit: מִש מִשְכְּלֶה
@@ -187,7 +180,8 @@ items:
   introducedIn: u30.l3
   tags:
   - u30
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.3aadi
   kind: word
   text:
@@ -258,7 +252,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ماذا نفعل؟
-    note: ماذا ספרותי; בדיבור شو
+    note: "{ar:ماذا} ספרותי; בדיבור {ar:شو}"
   audio: []
   introducedIn: u30.l3
   tags:
@@ -313,15 +307,8 @@ items:
     ar: على كيفك / على كيفِك
     heTranslit: עַלַא כֵּיפַכּ / עַלַא כֵּיפִכּ
     translitOverride: true
-    byGender:
-      m:
-        ar: على كيفك
-        heTranslit: עַלַא כֵּיפַכּ
-      f:
-        ar: على كيفِك
-        heTranslit: עַלַא כֵּיפִכּ
   he:
-  - איך שנוח לך
+  - איך שנוח לך (לגבר) / איך שנוח לך (לאישה)
   - בקצב שלך
   importance: 3
   pos: phrase
@@ -407,15 +394,8 @@ items:
   text:
     ar: الله يعينك / الله يعينِك
     heTranslit: אַלְלַה יְעִינַכּ / אַלְלַה יְעִינִכּ
-    byGender:
-      m:
-        ar: الله يعينك
-        heTranslit: אַלְלַה יְעִינַכּ
-      f:
-        ar: الله يعينِك
-        heTranslit: אַלְלַה יְעִינִכּ
   he:
-  - שאלוהים יעזור לך
+  - שאלוהים יעזור לך (לגבר) / שאלוהים יעזור לך (לאישה)
   - בהצלחה עם זה (השתתפות)
   importance: 3
   pos: phrase
@@ -443,15 +423,8 @@ items:
   text:
     ar: الله معك / الله معكِ
     heTranslit: אַלְלַה מַעַכּ / אַלְלַה מַעִכּ
-    byGender:
-      m:
-        ar: الله معك
-        heTranslit: אַלְלַה מַעַכּ
-      f:
-        ar: الله معكِ
-        heTranslit: אַלְלַה מַעִכּ
   he:
-  - שלום
+  - שלום, בפרידה (לגבר) / שלום, בפרידה (לאישה)
   - שיהיה לך טוב (בפרידה)
   importance: 3
   pos: phrase

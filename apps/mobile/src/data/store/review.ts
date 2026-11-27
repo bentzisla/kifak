@@ -15,6 +15,7 @@ import type { StateCreator } from 'zustand';
 import { importanceOfId } from '../importance';
 import { newId } from '../ids';
 import { writeSession } from '../persist';
+import { noteUsage } from '../usage';
 import { buildReview, buildReviewOfFirst } from './buildReview';
 import { afterSaved, getRepo, goalFor, loadRecentXpDays, loadXpHistory, reviewStatesOf, snapshotOf, today } from './helpers';
 import { outcomeOf, type SessionOutcome } from './outcome';
@@ -166,6 +167,7 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
       target: { kind: 'review', ...(refreshOf ? { sectionRefreshOf: refreshOf } : {}) },
       result,
       now,
+      dayOf: today,
       day,
       eventId: newId(),
       streak,
@@ -191,6 +193,8 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
       ]);
       set({ todayXp, totalXp, recentXpDays, xpHistory, goalXp });
     });
+    // ADR 0029 §2: the day's review count, in the anonymous usage log (a no-op unless the build sends and the switch is on).
+    await noteUsage(r, day, { type: 'review' }, get().todayXp >= get().goalXp);
     get().scheduleSync();
     return outcome;
   },

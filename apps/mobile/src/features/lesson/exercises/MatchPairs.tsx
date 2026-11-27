@@ -1,11 +1,11 @@
 import { bothGenders, heG } from '@app/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
 import { AppText, FocusPressable, Icon, fonts, mk, useTheme } from '@/ui';
 
-import { rowFromRight } from '../components/layout';
+import { endEdge, rowFromRight } from '../components/layout';
 import { Prompt } from '../components/Prompt';
 import { correctHaptic, wrongHaptic } from '../haptics';
 import { seededShuffle } from '../text';
@@ -164,7 +164,9 @@ function PairArabic({ text, showTranslit, color, translitColor }: { text: Parame
   const ar = showTranslit && t.arVocalized ? t.arVocalized : t.ar;
   return (
     <View style={{ alignItems: 'center', alignSelf: 'stretch' }}>
-      <Text accessibilityLanguage="ar" numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75} style={[styles.ar, { color }]}>
+      {/* No shrink-to-fit on Android: there it laid عيد الفطر out on two lines and clipped the second, so the tile read
+          only عيد (Ben's report, 2026-11-13). Two lines at the full size fit the tile, which grows with its row. */}
+      <Text accessibilityLanguage="ar" numberOfLines={2} adjustsFontSizeToFit={Platform.OS === 'ios'} minimumFontScale={0.75} style={[styles.ar, { color }]}>
         {ar}
       </Text>
       {showTranslit && t.heTranslit ? (
@@ -187,7 +189,7 @@ const styles = StyleSheet.create({
   card: { flex: 1, minHeight: CARD_MIN_HEIGHT, borderWidth: 1.5, borderBottomWidth: 3.5, borderRadius: mk(14), paddingHorizontal: mk(8), paddingVertical: mk(4), alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   marked: { borderWidth: 2, borderBottomWidth: 2 },
   content: { alignSelf: 'stretch', alignItems: 'center' },
-  badge: { position: 'absolute', top: 4, end: 6 },
+  badge: { position: 'absolute', top: 4, [endEdge]: 6 },
   ar: { fontFamily: 'NotoNaskhArabic_500Medium', fontSize: mk(20), lineHeight: mk(30), textAlign: 'center', writingDirection: 'rtl' },
   tr: { fontFamily: fonts.fontUi[500], fontSize: mk(11), lineHeight: mk(14), textAlign: 'center' },
 });

@@ -169,5 +169,122 @@
   "take": "t2",
   "ar": "المكتبة فوق، مش هون",
   "sent": "المكتبِهْ فوءْ، مش هون"
+ },
+ {
+  "key": "7576147f4fec011d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مركز",
+  "sent": "مركز"
+ },
+ {
+  "key": "04f9a11a0a0d5eb2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جنوب",
+  "sent": "جنوب"
+ },
+ {
+  "key": "ef69979107744377",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مركز المدينة",
+  "sent": "مركز المدينِهْ"
+ },
+ {
+  "key": "bada6845e958a236",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t6",
+  "ar": "جنوب المدينة",
+  "sent": "جْنُوبِلْمَدِينِهْ"
+ },
+ {
+  "key": "a0a05d3ab57d78ba",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المحطّة في مركز المدينة.",
+  "sent": "المحطّة في مركز المدينِهْ."
+ },
+ {
+  "key": "3b243e875984c569",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السوق في جنوب المدينة.",
+  "sent": "إسُّوءْ في جنوب المدينِهْ."
+ },
+ {
+  "key": "ffe8d9cd5e7050ac",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "البنك في مركز المدينة.",
+  "sent": "اِلْبَنْك في مركز المدينِهْ."
+ },
+ {
+  "key": "ff0a8c1ade8c245c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين مركز المدينة؟",
+  "sent": "وين مركز المدينِهْ؟"
+ },
+ {
+  "key": "da03e398efab9366",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المطعم في مركز المدينة.",
+  "sent": "المطعم في مركز المدينِهْ."
+ },
+ {
+  "key": "2262623ed984e72e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين البيت؟ في مركز المدينة؟",
+  "sent": "وين البيت؟ في مركز المدينِهْ؟"
+ },
+ {
+  "key": "0d30d72bb88a21be",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، في جنوب المدينة.",
+  "sent": "لأ، في جنوب المدينِهْ."
+ },
+ {
+  "key": "57f513f2ed9a5906",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "بعيد؟",
+  "sent": "بعيد؟"
+ },
+ {
+  "key": "e46e024ebb00b4e9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش بعيد. قريب من المحطّة.",
+  "sent": "مش بعيد. أَرِيب من المحطّة."
  }
 ]

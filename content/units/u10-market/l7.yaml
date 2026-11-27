@@ -95,13 +95,16 @@ exercises:
       heTranslit: תֻלְת
     he: שליש
 - kind: listen_select
-  prompt: w.burtaan
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.burtaan
+  prompt:
+    ar: أعطيني كيلو برتقان، لو سمحت.
+    heTranslit: אַעְטִינִי כִּילוֹ בֻּרְתְאַאן, לַו סַמַחְתּ.
   options:
-  - תפוחים
-  - בננות
-  - תפוזים
-  - לימון
-  answer: 2
+  - אני רוצה לאכול סלט וחומוס
+  - תן לי קילו תפוזים, בבקשה.
+  - האבטיח יקר. יש יותר זול?
+  - יש סופרמרקט קרוב לכאן?
+  answer: 1
 - kind: tile_build
   promptHe: "{תן|תני} לי שליש קילו גבינה"
   answer:

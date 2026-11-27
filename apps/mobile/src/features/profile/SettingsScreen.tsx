@@ -1,9 +1,9 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Platform, Pressable, View } from 'react-native';
+import { Linking, Platform, Pressable, View } from 'react-native';
 
 import { heG } from '@app/core';
-import { appVersion, changelog, contentDownloadsEnabled, useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
+import { appVersion, contentDownloadsEnabled, whatsNew, WHATS_NEW_SETTINGS_VERSIONS, useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
 import type { AudioSpeed } from '@/data/deviceState';
 import { voiceStore } from '@/data/voice';
 import { AppText, Button, Icon, Screen, SegmentedControl, mk, useTheme } from '@/ui';
@@ -11,6 +11,7 @@ import { AppText, Button, Icon, Screen, SegmentedControl, mk, useTheme } from '@
 import { AccountCard } from '@/features/account/AccountCard';
 
 import { useAccountStore } from '@/features/account';
+import { privacyPolicyUrl, termsUrl } from '@/features/account/runtime';
 import { CollapseControl } from '@/features/whatsNew/CollapseControl';
 import { useSessionOpen } from '@/features/whatsNew/sessionOpen';
 
@@ -21,8 +22,11 @@ import { downloadArabicModel, getSpeechStatus, resolveEngine, type SpeechStatus 
 import { lightHaptic } from '@/features/lesson/haptics';
 import { showToast, ToastHost } from '@/features/friends/toast';
 import { copy as reportCopy } from '@/features/reports/copy';
+import { GoalPaceNote } from '@/features/learn/GoalPaceNote';
 import { openSettingsScreenReport } from '@/features/reports/store';
 import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
+import { usageCopy } from '@/features/usage/copy';
+import { usageSendingAvailable } from '@/features/usage/usage';
 
 import { EGG_HINT_COUNTS, initialTapState, nextProverbIndex, registerTap, type TapState } from './egg';
 import { DisclosureRow, Divider, Group, SegmentedRow, SwitchRow } from './parts';
@@ -80,7 +84,7 @@ function DeleteRecordingsRow() {
 }
 
 function ChangelogEntry({ version, date, items }: { version: string; date: string; items: string[] }) {
-  const [open, toggle] = useSessionOpen(`whats-new-${version}`, true);
+  const [open, toggle] = useSessionOpen(`whats-new-${version}`, false);
   const gender = useAppStore((s) => s.prefs.addressGender);
   return (
     <View style={{ gap: 8 }} testID={`whats-new-entry-${version}`}>
@@ -115,13 +119,13 @@ function ChangelogEntry({ version, date, items }: { version: string; date: strin
   );
 }
 
-/** "מה חדש" as a row of the "עוד" group, the version beside it; the entries open under it. */
+/** "מה חדש" as a row of the "עוד" group, the version beside it; the last five learner-facing entries open under it, collapsed (D9). */
 function WhatsNewRow() {
   const [open, toggle] = useSessionOpen('whats-new-list', false);
   return (
     <DisclosureRow testID="whats-new-list-toggle" title="מה חדש" value={appVersion.split('.').slice(0, 2).join('.')} open={open} onPress={toggle}>
       <View style={{ gap: 16, paddingTop: 4 }} testID="whats-new-list">
-        {changelog.map((entry) => (
+        {whatsNew.slice(0, WHATS_NEW_SETTINGS_VERSIONS).map((entry) => (
           <ChangelogEntry key={entry.version} version={entry.version} date={entry.date} items={entry.items} />
         ))}
       </View>
@@ -155,6 +159,10 @@ export function SettingsScreen() {
   const updatePrefs = useAppStore((s) => s.updatePrefs);
   const audioSpeed = useAppStore((s) => s.audioSpeed);
   const setAudioSpeed = useAppStore((s) => s.setAudioSpeed);
+  // ADR 0029 §4: the switch exists only in a build that sends usage data (a release build with a backend).
+  const usageOn = usageSendingAvailable();
+  const usageConsent = useAppStore((s) => s.usageConsent);
+  const setUsageConsent = useAppStore((s) => s.setUsageConsent);
   const todayXp = useAppStore((s) => s.todayXp);
   const goalXp = useAppStore((s) => s.goalXp);
   const [reminderDenied, setReminderDenied] = useState(false);
@@ -268,6 +276,7 @@ export function SettingsScreen() {
                 onChange={(v) => void updatePrefs({ dailyGoalMinutes: v as DailyGoalMinutes })}
                 options={GOALS.map((n) => ({ value: n, label: String(n), testID: `settings-goal-${n}` }))}
               />
+              <GoalPaceNote testID="settings-goal-pace" minutes={prefs.dailyGoalMinutes} />
               <AppText testID="settings-goal-today" variant="heSmall" color="textSecondary">
                 {`היעד מתעדכן לפי הקצב שלך בימים האחרונים. היום: ${goalXp} XP`}
               </AppText>
@@ -393,15 +402,31 @@ export function SettingsScreen() {
               </>
             ) : null}
             <WhatsNewRow />
+            {usageOn ? (
+              <>
+                <Divider />
+                <SwitchRow testID="settings-usage" title={usageCopy.settingsTitle} note={usageCopy.settingsNote} value={usageConsent} onChange={(v) => void setUsageConsent(v)} />
+              </>
+            ) : null}
             <DeleteRecordingsRow />
           </Group>
 
           <Group title="אודות">
             <AppText variant="heSmall" color="textSecondary" style={{ paddingVertical: 12 }}>
-              {signedIn
-                ? 'ההתקדמות נשמרת במכשיר ומגובה בחשבון שלך. לא נאספים נתוני שימוש.'
-                : 'ההתקדמות נשמרת רק במכשיר הזה. החשבון אופציונלי, ולא נאספים נתוני שימוש.'}
+              {`${signedIn ? 'ההתקדמות נשמרת במכשיר ומגובה בחשבון שלך.' : 'ההתקדמות נשמרת רק במכשיר הזה, והחשבון אופציונלי.'} ${usageCopy.about(usageOn && usageConsent)}`}
             </AppText>
+            {privacyPolicyUrl ? (
+              <>
+                <Divider />
+                <DisclosureRow testID="settings-privacy" title="מדיניות פרטיות" onPress={() => void Linking.openURL(privacyPolicyUrl)} />
+              </>
+            ) : null}
+            {termsUrl ? (
+              <>
+                <Divider />
+                <DisclosureRow testID="settings-terms" title="תנאי שימוש" onPress={() => void Linking.openURL(termsUrl)} />
+              </>
+            ) : null}
           </Group>
 
           <ResetProgress />

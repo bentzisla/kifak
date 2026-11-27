@@ -9,7 +9,7 @@ import type { CourseBundle } from '@app/content-schema';
  */
 
 /** The `schemaVersion` of the manifest (shape of the `CourseBundle` inside the packs) this app understands. */
-export const SUPPORTED_SCHEMA_VERSION = 7; // 7: Unit.readingDrill + newLetters (ADR 0025); 6: dialogue userTask "say" (ADR 0021); 5: Unit.characterVoices (ADR 0015 §1a)
+export const SUPPORTED_SCHEMA_VERSION = 8; // 8: dialogue line `open` (an unscripted checkpoint turn, I44); 7: Unit.readingDrill + newLetters (ADR 0025); 6: dialogue userTask "say" (ADR 0021); 5: Unit.characterVoices (ADR 0015 §1a)
 /** The `packVersion` (pack file wrappers and manifest) this app understands. */
 export const SUPPORTED_PACK_VERSION = 1;
 
@@ -126,7 +126,7 @@ export interface UpdateSummary {
   serverUnits?: string[];
   /** Files and clips deleted by the garbage collection. */
   removed: number;
-  /** The manifest was built for an older app than this one, so nothing was downloaded from it. */
+  /** The manifest was built for an older app than this one: only the units the app does not bundle were taken from it. */
   ignoredOlder?: boolean;
 }
 

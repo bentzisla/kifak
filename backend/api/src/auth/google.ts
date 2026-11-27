@@ -25,6 +25,27 @@ export type GoogleVerdict =
       why?: string;
     };
 
+/** An OAuth client id of a Google Cloud project: `<project number>-<random>.apps.googleusercontent.com`. */
+const GOOGLE_CLIENT_ID = /^(\d+)-[a-z0-9]+\.apps\.googleusercontent\.com$/;
+
+/** The Google Cloud project number of an OAuth client id, or null when it is not shaped like one. */
+export function projectNumberOf(clientId: string): string | null {
+  return GOOGLE_CLIENT_ID.exec(clientId)?.[1] ?? null;
+}
+
+/**
+ * Whether a token's `azp` (the client it was issued to) is ours: one of the configured ids, or another OAuth client of
+ * the same Google Cloud project as one of them. The second case is every Android client (one per signing key: the
+ * release key, the debug key, Google Play's app signing key), so a new signing key needs only its client in the Cloud
+ * Console, not a Worker deploy (2026-11-14: Play testers could not sign in). It is safe because the audience check has
+ * already passed: Google issues a token for our Web client id only to clients of the Web client's own project.
+ */
+export function azpAllowed(azp: string, clientIds: readonly string[]): boolean {
+  if (clientIds.includes(azp)) return true;
+  const project = projectNumberOf(azp);
+  return project !== null && clientIds.some((id) => projectNumberOf(id) === project);
+}
+
 /** Google's two documented spellings of the issuer. */
 const GOOGLE_ISSUERS = ["accounts.google.com", "https://accounts.google.com"];
 
@@ -41,7 +62,7 @@ export function parseClientIds(raw: string | undefined): string[] {
 
 /**
  * Verifies a Google OpenID Connect ID token (ADR 0007 §1): signature against Google's keys (RS256 only), `iss`,
- * `aud` is one of our client ids, `azp` (when present) is one of our client ids, `exp` is present and in the future, and
+ * `aud` is one of our client ids, `azp` (when present) is one of our clients (`azpAllowed`), `exp` is present and in the future, and
  * the email is verified. That a token is used only once is decided by the caller (`consumeGoogleToken`), after this passes.
  *
  * `code` of a failure is deliberately coarse: a token that fails any check of where it comes from (signature, issuer,
@@ -76,7 +97,7 @@ export async function verifyGoogleIdToken(
     // is our configuration problem, not the learner's: `unknown_client`, so the app can say so and report it (2026-11-04:
     // every Android sign-in was refused for 10 days because one Android client was missing from GOOGLE_CLIENT_IDS).
     if (azp !== undefined && typeof azp !== "string") return invalid("azp not a string");
-    if (azp !== undefined && !clientIds.includes(azp)) return unknownClient(`azp ${azp.slice(0, 120)}`);
+    if (azp !== undefined && !azpAllowed(azp, clientIds)) return unknownClient(`azp ${azp.slice(0, 120)}`);
     return { ok: true, identity: { expiresAtSec: payload.exp!, sub: payload.sub, email, givenName: payload["given_name"], name: payload["name"], picture: payload["picture"] } };
   } catch (err) {
     // A token problem is the client's (401). Google's key endpoint being unreachable or answering badly is ours (503).

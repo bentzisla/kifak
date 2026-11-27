@@ -71,6 +71,10 @@ export function glossHintable(kind: Exercise['kind'] | undefined, answered: bool
   return glossHintMode(kind, answered) !== 'none';
 }
 
+/** Hebrew preposition letters (ב ל מ) and the Arabic prepositions written as a word of their own that they stand for. */
+const HE_PREP = /^[בלמ]/;
+const AR_PREPS: ReadonlySet<string> = new Set(['من', 'ل', 'في', 'ع', 'على', 'عن', 'مع', 'الى', 'لل']);
+
 /** Hebrew letters a word may carry in front (ו ה ב ל מ ש כ): "ופתאום" is "פתאום" after ו, "השעה" is "שעה" after ה. */
 const HE_PREFIX = /^[והבלמשכ]/;
 
@@ -335,12 +339,12 @@ export function hebrewTapGloss(
   const same = (promptWord: string | undefined, formWord: string | undefined): boolean =>
     promptWord !== undefined && formWord !== undefined && hebrewVariants(promptWord).includes(formWord);
   const keys = hebrewVariants(key);
-  type Cand = { item: LexiconItem; ar: string; arWords: number; score: number; from: number; to: number };
+  type Cand = { item: LexiconItem; ar: string; arWords: number; score: number; from: number; to: number; exact: boolean; before?: string };
   const cands: Cand[] = [];
   for (const answer of args.answerArabic) {
     const arWords = answer.split(/\s+/).filter(Boolean);
     for (const run of lexiconRuns(arWords, args, WORDS_AND_CHUNKS)) {
-      let best: { score: number; from: number; to: number } | undefined;
+      let best: { score: number; from: number; to: number; exact: boolean } | undefined;
       for (const h of run.item.he) {
         const form = normalizeGlossHe(heG(h, gender)).split(' ').filter(Boolean);
         form.forEach((w, k) => {
@@ -351,12 +355,13 @@ export function hebrewTapGloss(
           let right = 0;
           while (k + right + 1 < form.length && same(prompt[args.index + right + 1], form[k + right + 1])) right++;
           const score = 2 * (left + right + 1) + (w === key ? 1 : 0);
-          if (!best || score > best.score) best = { score, from: args.index - left, to: args.index + right };
+          if (!best || score > best.score) best = { score, from: args.index - left, to: args.index + right, exact: w === key };
         });
       }
       if (best) {
         const ar = arWords.slice(run.from, run.to + 1).join(' ').replace(/[.,!?؟،]+$/u, '');
-        cands.push({ item: run.item, ar, arWords: run.to - run.from + 1, ...best });
+        const before = run.from > 0 ? arWords[run.from - 1] : undefined;
+        cands.push({ item: run.item, ar, arWords: run.to - run.from + 1, ...best, ...(before ? { before } : {}) });
       }
     }
   }
@@ -367,8 +372,15 @@ export function hebrewTapGloss(
   const pick = best.find((c) => c.item.kind === 'chunk') ?? best[0]!;
   const he = heG(pick.item.he[0] ?? '', gender).trim();
   if (!he) return undefined;
-  const gloss: WordGloss = { itemId: pick.item.id, he, ar: pick.ar, heTranslit: translitOf(pick.item, pick.ar, gender) };
-  const isPhrase = pick.arWords > 1;
+  // A Hebrew preposition letter (לחלב) that the Arabic says as its own word (من الحليب) comes with the hint, or the
+  // hint leaves the preposition out (report u32.l4, 2026-11-20: "אלרגיה לחלב" showed only الحليب).
+  const prep = !pick.exact && pick.arWords === 1 && HE_PREP.test(token) && pick.before !== undefined
+    && AR_PREPS.has(normalizeArabic(pick.before)) ? pick.before : undefined;
+  const ar = prep ? `${prep} ${pick.ar}` : pick.ar;
+  const gloss: WordGloss = prep
+    ? { itemId: pick.item.id, he: key, ar }
+    : { itemId: pick.item.id, he, ar, heTranslit: translitOf(pick.item, pick.ar, gender) };
+  const isPhrase = pick.arWords > 1 || prep !== undefined;
   const concealed = reveals(gloss, conceal, gender);
   if (!hintable && concealed) return undefined;
   const shown = hintable ? gloss : withoutConcealedTranslit(gloss, conceal, gender);

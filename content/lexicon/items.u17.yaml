@@ -380,7 +380,8 @@ items:
   introducedIn: u17.l3
   tags:
   - u17
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.3mil
   kind: chunk
   importance: 3

@@ -1,0 +1,163 @@
+# Catch-up lesson (ADR 0023): بارد, شوربة, عسل, نبيذ, وجبة, أكلة. Uses only u01-u09.
+# TODO(native): بدّي شاي مع عسل (or شاي بعسل?), الفلافل أكلة زاكية and الأكل بارد!: natural?
+id: u09.l10
+type: intro
+titleHe: "מרק, דבש ויין"
+newItems:
+- w.baared
+- w.shorba
+- w.3asal
+- w.nbeed
+- w.wajbe
+- w.akle
+reviewItems:
+- w.hami
+- w.shay
+- w.mayy
+- w.akel
+- w.zaaki
+- w.falafel
+- w.maa
+- f.biddi_X
+- c.biddak_tishrab
+- c.biddak_takol
+- w.ghada
+- w.asha
+exercises:
+- kind: intro_card
+  item: w.baared
+- kind: intro_card
+  item: w.shorba
+- kind: listen_select
+  prompt: w.baared
+  options:
+  - קר
+  - חם
+  - מתוק
+  - טעים
+  answer: 0
+- kind: intro_card
+  item: w.3asal
+- kind: intro_card
+  item: w.nbeed
+- kind: tile_build
+  promptHe: התה קר.
+  answer:
+    ar: الشاي بارد.
+    heTranslit: אִשַּאי בַּארֶד.
+  distractors:
+  - حامي
+  - قهوة
+  - زاكي
+- kind: intro_card
+  item: w.wajbe
+- kind: intro_card
+  item: w.akle
+- kind: tip_card
+  titleHe: "אוכל, מאכל, ארוחה"
+  bodyHe: "{ar:أكل} = אוכל באופן כללי. {ar:أكلة} = מאכל אחד, כמו פלאפל או חומוס. {ar:وجبة} = ארוחה או מנה. וכמו {ar:حامي} = חם, {ar:بارد} = קר."
+  examples:
+  - ar: الأكل بارد
+    heTranslit: אִלְאַכֶל בַּארֶד
+  - ar: الفلافل أكلة زاكية
+    heTranslit: אִלְפַלַאפֶל אַכְּלֶה זַאכְיֶה
+- kind: listen_select
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.shorba
+  prompt:
+    ar: آه، بدّي شوربة.
+    heTranslit: אַהּ, בִּדִּי שוֹרְבַּה.
+  options:
+  - כן, אני רוצה מרק.
+  - כן, אני רוצה קצת.
+  - אני רוצה לאכול דג
+  - אני לא רוצה סוכר
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: אני רוצה מרק.
+  target:
+    ar: بدّي شوربة.
+    heTranslit: בִּדִּי שוֹרְבַּה.
+- kind: fill_gap
+  meaningHe: אני רוצה תה עם דבש.
+  sentence:
+    ar: بدّي شاي مع عسل.
+    heTranslit: בִּדִּי שַאי מַע עַסַל.
+  gapIndex: 3
+  options:
+  - عسل
+  - نبيذ
+  - شوربة
+  answer: 0
+  explainHe: "{ar:عسل} = דבש."
+- kind: type_ar
+  promptHe: "{כתוב|כתבי}: מרק"
+  answers:
+  - شوربة
+  - شوربه
+  answersTranslit:
+  - שוֹרְבַּה
+  - שורבה
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: عسل
+      heTranslit: עַסַל
+    he: דבש
+  - ar:
+      ar: نبيذ
+      heTranslit: נְבִּיד
+    he: יין
+  - ar:
+      ar: وجبة
+      heTranslit: וַגְ'בֶּה
+    he: ארוחה
+  - ar:
+      ar: أكلة
+      heTranslit: אַכְּלֶה
+    he: מאכל
+- kind: say_he_to_ar
+  promptHe: פלאפל זה מאכל טעים.
+  target:
+    ar: الفلافل أكلة زاكية.
+    heTranslit: אִלְפַלַאפֶל אַכְּלֶה זַאכְיֶה.
+- kind: speak
+  target:
+    ar: الأكل بارد!
+    heTranslit: אִלְאַכֶל בַּארֶד!
+  promptHe: "{אמור|אמרי} בקול: האוכל קר!"
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: بدّك تشرب؟ / بدِّك تشربي؟
+      heTranslit: בִּדַּכּ תִשְרַבּ? / בִּדִּכּ תִשְרְבִּי?
+      byGender:
+        m:
+          ar: بدّك تشرب؟
+          heTranslit: בִּדַּכּ תִשְרַבּ?
+        f:
+          ar: بدِّك تشربي؟
+          heTranslit: בִּדִּכּ תִשְרְבִּי?
+  - speaker: user
+    text:
+      ar: آه، بدّي شاي مع عسل.
+      heTranslit: אַהּ, בִּדִּי שַאי מַע עַסַל.
+    userTask: say
+    hintHe: 'כן, אני רוצה תה עם דבש.'
+  - speaker: abu_samir
+    text:
+      ar: بدّك تاكل؟ / بدِّك تاكلي؟
+      heTranslit: בִּדַּכּ תַאכוֹל? / בִּדִּכּ תַאכְלִי?
+      byGender:
+        m:
+          ar: بدّك تاكل؟
+          heTranslit: בִּדַּכּ תַאכוֹל?
+        f:
+          ar: بدِّك تاكلي؟
+          heTranslit: בִּדִּכּ תַאכְלִי?
+  - speaker: user
+    text:
+      ar: آه، بدّي شوربة.
+      heTranslit: אַהּ, בִּדִּי שוֹרְבַּה.
+    userTask: speak
+    hintHe: 'כן, אני רוצה מרק.'

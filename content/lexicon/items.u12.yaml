@@ -231,7 +231,8 @@ items:
   introducedIn: u12.l2
   tags:
   - u12
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.inglizi
   kind: word
   importance: 3
@@ -613,7 +614,8 @@ items:
   introducedIn: u12.l7
   tags:
   - u12
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): تلميذ tilmīz (תִלְמִיז, ذ as z) or tilmīd? Fem تلميذة tilmīze.
 - id: w.tilmeez
   kind: word
@@ -657,7 +659,8 @@ items:
   introducedIn: u12.l7
   tags:
   - u12
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): وظيفة for homework (the teacher's word) said waẓīfe (וַטִ'יפֶה) or wazīfe? It also means a job; the lessons use only homework.
 - id: w.wazeefe
   kind: word
@@ -673,7 +676,8 @@ items:
   introducedIn: u12.l7
   tags:
   - u12
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.lugha
   kind: word
   importance: 3
@@ -1180,3 +1184,117 @@ items:
   tags:
   - u12
   reviewStatus: draft
+# ADR 0023 catch-up (u12.l12): بقول, متقاعد, لغتي الأم, مسلسل, دراسة, ضغط, بيانو.
+# TODO(native): بقول (ba'ūl) "I say": בַּאוּל as written?
+- id: c.ba2ool
+  kind: chunk
+  importance: 2
+  text:
+    ar: بقول
+    heTranslit: בַּאוּל
+  he:
+  - "אני {אומר|אומרת}"
+  pos: verb
+  audio: []
+  introducedIn: u12.l12
+  tags:
+  - u12
+  reviewStatus: draft
+# TODO(native): متقاعد / متقاعدة (mit'ā'id / mit'ā'de): ق as a glottal stop, as written?
+- id: w.mit2aa3ed
+  kind: word
+  importance: 3
+  text:
+    ar: متقاعد / متقاعدة
+    heTranslit: מִתְאַאעֶד / מִתְאַאעְדֶה
+    byGender:
+      m:
+        ar: متقاعد
+        heTranslit: מִתְאַאעֶד
+      f:
+        ar: متقاعدة
+        heTranslit: מִתְאַאעְדֶה
+  he:
+  - "{גמלאי|גמלאית}"
+  pos: adj
+  audio: []
+  introducedIn: u12.l12
+  tags:
+  - u12
+  reviewStatus: draft
+# TODO(native): لغتي الأم "my mother tongue": everyday, or is لغة الأم mostly written?
+- id: c.lughti_il2umm
+  kind: chunk
+  importance: 3
+  text:
+    ar: لغتي الأم
+    heTranslit: לֻע'ְתִי אִלְאֻם
+  he:
+  - שפת האם שלי
+  pos: phrase
+  audio: []
+  introducedIn: u12.l12
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.musalsal
+  kind: word
+  importance: 3
+  text:
+    ar: مسلسل
+    heTranslit: מֻסַלְסַל
+  he:
+  - סדרה (בטלוויזיה)
+  pos: noun
+  audio: []
+  introducedIn: u12.l12
+  tags:
+  - u12
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
+- id: w.diraase
+  kind: word
+  importance: 3
+  text:
+    ar: دراسة
+    heTranslit: דִּרַאסֶה
+  he:
+  - לימודים
+  pos: noun
+  audio: []
+  introducedIn: u12.l12
+  tags:
+  - u12
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
+# TODO(native): ضغط (ḍaġeṭ) "pressure, a lot on my plate": צַ'ע'ֶט as written? عندي ضغط كتير بالشغل natural?
+- id: w.daghet
+  kind: word
+  importance: 3
+  text:
+    ar: ضغط
+    heTranslit: צַ'ע'ֶט
+  he:
+  - לחץ
+  - עומס
+  pos: noun
+  audio: []
+  introducedIn: u12.l12
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.piano
+  kind: word
+  importance: 3
+  text:
+    ar: بيانو
+    heTranslit: בְּיַאנוֹ
+  he:
+  - פסנתר
+  pos: noun
+  audio: []
+  introducedIn: u12.l12
+  tags:
+  - u12
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee

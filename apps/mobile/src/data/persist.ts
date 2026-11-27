@@ -13,6 +13,7 @@ import {
   derivePath,
   deriveCompletedSteps,
   deriveSectionRefreshes,
+  LESSON_TIMES_KEPT,
   lessonXpV2,
   lessonRunOf,
   newCard,
@@ -58,6 +59,12 @@ export interface GradeOptions {
   existingOnly?: boolean;
   /** The tier of an item (ADR 0008 §2): each card is scheduled towards its tier's target retention. Default: the course lexicon. */
   importanceOf?: ImportanceOf;
+  /**
+   * Decision D10 (audit SRS-04): the session's local day and the device's day of an instant. With both, a card whose last
+   * review was on this same local day is graded `sameDay` (only the first grade of a day counts), as the replay does.
+   */
+  day?: LocalDay;
+  dayOf?: (at: Date) => LocalDay;
 }
 
 /**
@@ -72,22 +79,42 @@ export async function gradeItemsDetailed(
   r: ProgressRepo,
   result: SessionSummary,
   now: Date,
-  { existingOnly = false, importanceOf = importanceOfId }: GradeOptions = {},
+  { existingOnly = false, importanceOf = importanceOfId, day, dayOf }: GradeOptions = {},
 ): Promise<{ applied: AppliedGrade[]; created: string[] }> {
   if (result.itemGrades.length === 0) return { applied: [], created: [] };
   const cards = await r.getCards([...new Set(result.itemGrades.map((g) => g.itemId))]);
   const warmupOnly = new Set(result.warmupItems ?? []);
-  // ADR 0019 §3: a recognition-only `hard` is `good` for a card still in its learning steps (`settleRecognitionGrade`).
+  // ADR 0019 §3: a recognition-only `hard` is `good` for a card that does not exist yet (`settleRecognitionGrade`); on a
+  // reviewed card it stays `hard` with `recognitionOnly`, which `review` applies only when the card is due (decision D10).
   const grades = result.itemGrades
     .filter(({ itemId }) => cards[itemId] || !(existingOnly || warmupOnly.has(itemId)))
-    .map((g) => ({ ...g, grade: settleRecognitionGrade(g.grade, g.recognitionOnly, cards[g.itemId]) }));
-  const updates = grades.map(({ itemId, grade }) => {
+    .map((g) => {
+      const grade = settleRecognitionGrade(g.grade, g.recognitionOnly, cards[g.itemId]);
+      return { ...g, grade, recognitionOnly: g.recognitionOnly === true && grade === 'hard' };
+    });
+  const sameDayAs = (card: CardJson | undefined): boolean =>
+    day !== undefined && dayOf !== undefined && card?.last_review != null && dayOf(new Date(card.last_review)) === day;
+  const updates = grades.map(({ itemId, grade, recognitionOnly }) => {
     const base: CardJson = cards[itemId] ?? newCard(now);
-    return { itemId, card: review(base, grade, now, { importance: importanceOf(itemId) }) };
+    return {
+      itemId,
+      card: review(base, grade, now, {
+        importance: importanceOf(itemId),
+        ...(recognitionOnly ? { recognitionOnly: true } : {}),
+        ...(sameDayAs(cards[itemId]) ? { sameDay: true } : {}),
+      }),
+    };
   });
   if (updates.length > 0) await r.upsertCards(updates);
   return {
-    applied: grades.map(({ itemId, grade, mistake, contrast }) => ({ itemId, grade, ...(mistake ? { mistake } : {}), ...(contrast !== undefined ? { contrast } : {}) })),
+    applied: grades.map(({ itemId, grade, mistake, contrast, recognitionOnly, spoken }) => ({
+      itemId,
+      grade,
+      ...(mistake ? { mistake } : {}),
+      ...(contrast !== undefined ? { contrast } : {}),
+      ...(recognitionOnly ? { recognitionOnly: true as const } : {}),
+      ...(spoken && (grade === 'good' || grade === 'easy') ? { spoken: true as const } : {}),
+    })),
     created: [...new Set(grades.filter(({ itemId }) => !cards[itemId]).map(({ itemId }) => itemId))],
   };
 }
@@ -134,6 +161,32 @@ export async function loadLessonRuns(r: ProgressRepo): Promise<LessonRun[]> {
 async function appendLessonRun(r: ProgressRepo, run: LessonRun): Promise<LessonRun[]> {
   const next = [...(await loadLessonRuns(r)), run].slice(-TESTOUT_RUNS_KEPT);
   await r.setKv(TESTOUT_RUNS_KEY, JSON.stringify(next));
+  return next;
+}
+
+/** `kv` key of the learner's last measured lesson times in seconds, oldest first (ADR 0029 §1). Device-local, per store. */
+export const LESSON_SECONDS_KEY = 'lesson_seconds';
+
+/** The stored lesson times; a missing, corrupt or hand-edited value never throws, bad entries are dropped. */
+export function parseLessonSeconds(raw: string | null): number[] {
+  if (raw === null) return [];
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(parsed)) return [];
+  return parsed.filter((x): x is number => typeof x === 'number' && Number.isFinite(x) && x >= 0).slice(-LESSON_TIMES_KEPT);
+}
+
+export async function loadLessonSeconds(r: ProgressRepo): Promise<number[]> {
+  return parseLessonSeconds(await r.getKv(LESSON_SECONDS_KEY));
+}
+
+async function appendLessonSeconds(r: ProgressRepo, seconds: number): Promise<number[]> {
+  const next = [...(await loadLessonSeconds(r)), seconds].slice(-LESSON_TIMES_KEPT);
+  await r.setKv(LESSON_SECONDS_KEY, JSON.stringify(next));
   return next;
 }
 
@@ -201,11 +254,19 @@ export type SessionWrite = {
   challengeMode?: ChallengeMode;
   /** The tier of an item, for scheduling. Default: the course lexicon (`importanceOfId`). */
   importanceOf?: ImportanceOf;
+  /** The device's local day of an instant (`today`): a card already reviewed on `day` grades `sameDay` (decision D10). */
+  dayOf?: (at: Date) => LocalDay;
   /**
    * Lessons only. `false`: the session grades, earns XP and counts as a play of the lesson but completes no path step:
    * a deep-lesson chapter that was not passed (ADR 0026 §4). Default true.
    */
   completes?: boolean;
+  /**
+   * ADR 0029 §1: the session's active time in seconds, pauses cut (`activeSecondsOf`). Written into the event; the
+   * first play of a path lesson also appends it to the stored lesson times the level estimate averages (a replay is
+   * faster and would pull the average down). Leave out when the session was not measured from its start.
+   */
+  activeSeconds?: number;
 };
 
 export type SessionWritten = {
@@ -228,6 +289,8 @@ export type SessionWritten = {
   latencyHistory?: LatencySample[];
   /** Lessons only: the last lesson plays (this one included, oldest first) that the test-out offer reads. */
   lessonRuns?: LessonRun[];
+  /** Only when this session added a lesson time: the stored times after appending it (ADR 0029 §1). */
+  lessonSeconds?: number[];
 };
 
 /**
@@ -262,6 +325,7 @@ export async function writeSession(r: ProgressRepo, w: SessionWrite): Promise<Se
     const frontier = derivePath(completed, w.steps).nextIndex;
     const index = step === undefined ? -1 : w.steps.findIndex((s) => stepIdOf(s) === stepId);
     const completedStep = index >= 0 && index <= frontier && (checkpoint ? checkpoint.passed : true) && w.completes !== false;
+    const firstPlay = completedStep && stepId !== undefined && !completed.has(stepId);
 
     // Decided before this session's own event exists, so it can never match itself (nor a refresh anchored to the step).
     const replayOfRecentPerfect =
@@ -273,6 +337,8 @@ export async function writeSession(r: ProgressRepo, w: SessionWrite): Promise<Se
     // Grade first: a review's XP counts the items that were actually graded.
     const { applied, created } = await gradeItemsDetailed(r, result, now, {
       existingOnly: target.kind === 'review',
+      day,
+      ...(w.dayOf ? { dayOf: w.dayOf } : {}),
       ...(w.importanceOf ? { importanceOf: w.importanceOf } : {}),
     });
     const gradedIds = new Set(applied.map((a) => a.itemId));
@@ -310,8 +376,11 @@ export async function writeSession(r: ProgressRepo, w: SessionWrite): Promise<Se
       accuracy: result.accuracy,
       applied,
       newItems: result.newItemsLearned,
+      activeSeconds: w.activeSeconds,
     });
     await r.appendEvent(event);
+    const lessonSeconds =
+      target.kind === 'lesson' && firstPlay && event.activeSeconds !== undefined ? await appendLessonSeconds(r, event.activeSeconds) : undefined;
 
     if (completedStep && stepId !== undefined) {
       await r.upsertCompletedStep(stepId, event.createdAt, event.accuracy);
@@ -330,6 +399,7 @@ export async function writeSession(r: ProgressRepo, w: SessionWrite): Promise<Se
       ...(challenge ? { challenge } : {}),
       ...(latencyHistory ? { latencyHistory } : {}),
       ...(lessonRuns ? { lessonRuns } : {}),
+      ...(lessonSeconds ? { lessonSeconds } : {}),
     };
   });
 }
@@ -353,6 +423,8 @@ export type TestOutWrite = {
   includeSection0: boolean;
   /** The tier of an item, for scheduling. Default: the course lexicon (`importanceOfId`). */
   importanceOf?: ImportanceOf;
+  /** The device's local day of an instant: a card already reviewed on `day` grades `sameDay` (decision D10). */
+  dayOf?: (at: Date) => LocalDay;
 };
 
 export type TestOutWritten = SessionWritten & {
@@ -388,7 +460,7 @@ export async function writeTestOut(r: ProgressRepo, w: TestOutWrite): Promise<Te
   // A checkpoint skips lessons only when its speaking was checked: an unassessed pass (mic off, every line skipped) is
   // still an ordinary checkpoint try below, but jumping ahead needs evidence, or test-out would reward skipping.
   const passed = checkpoint ? checkpoint.passed && checkpoint.assessed : passesUnitTest(result.accuracy);
-  const importance = w.importanceOf ? { importanceOf: w.importanceOf } : {};
+  const importance = { ...(w.importanceOf ? { importanceOf: w.importanceOf } : {}), day, ...(w.dayOf ? { dayOf: w.dayOf } : {}) };
   const lessonsById = new Map(w.bundle.units.flatMap((u) => u.lessonsData).map((l) => [l.id, l]));
 
   return r.transaction(async () => {

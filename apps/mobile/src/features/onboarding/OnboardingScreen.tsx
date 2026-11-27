@@ -1,3 +1,4 @@
+import { rowFromRight } from '@/features/lesson/components/layout';
 import { heG } from "@app/core";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
@@ -6,7 +7,13 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } fr
 
 import { appVersion, defaultPrefs, useAppStore, type UserPrefs } from "@/data";
 import { AppText, Button, Icon, Screen, fonts, mk, mockBg2, useTheme } from "@/ui";
+import { usageCopy } from "@/features/usage/copy";
+import { usageSendingAvailable } from "@/features/usage/usage";
+import { accountAvailable, useAccountStore } from "@/features/account";
+import { copy as accountCopy } from "@/features/account/copy";
 import { characterImages } from "@/features/characters/art";
+import { GoalPaceNote } from "@/features/learn/GoalPaceNote";
+import { RECOMMENDED_GOAL_MINUTES } from "@/features/learn/levelFormat";
 import { DisclosureRow, Divider, Group, SwitchRow } from "@/features/profile/parts";
 import { scheduleDailyReminder } from "@/features/reminder/reminder";
 import { REMINDER_TIMES, reminderPrefsAfterAsk } from "@/features/reminder/reminderLogic";
@@ -44,13 +51,19 @@ export default function OnboardingScreen() {
   const [name, setName] = useState("");
   const [gender, setGender] = useState<"m" | "f" | null>(null);
   const [reading, setReading] = useState<Reading | null>(null);
-  const [goal, setGoal] = useState<UserPrefs["dailyGoalMinutes"]>(10);
+  const [goal, setGoal] = useState<UserPrefs["dailyGoalMinutes"]>(RECOMMENDED_GOAL_MINUTES);
   const [remind, setRemind] = useState(true);
   const [timesOpen, setTimesOpen] = useState(false);
   const [reminderTime, setReminderTime] = useState(defaultPrefs.reminderTime);
   const [whichOpen, setWhichOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  // "יש לי כבר חשבון" (audit UX-09): a returning learner signs in before the questions and gets their own path back.
+  // Hidden in a build without accounts; once signed in (a new account came back here) a line says so instead.
+  const accountStatus = useAccountStore((s) => s.status);
+  const accountReady = useAccountStore((s) => s.initialized);
+  const signedIn = accountStatus === "signed-in";
+  const offerSignIn = accountAvailable && accountReady && accountStatus !== "unavailable" && !signedIn;
 
   const canNext = step === 1 ? gender !== null : step === 2 ? reading !== null : true;
   const last = step === STEP_COUNT - 1;
@@ -140,6 +153,11 @@ export default function OnboardingScreen() {
                 ערבית מדוברת, כמו שמדברים בגליל ובעיר. כמה שאלות קצרות ואנחנו כבר בשיעור הראשון. בלי הרשמה.
               </AppText>
             ) : null}
+            {signedIn ? (
+              <AppText variant="heSmall" color="textSecondary" style={{ textAlign: "center" }} testID="onb-signed-in">
+                {accountCopy.onboarding.newAccount}
+              </AppText>
+            ) : null}
           </View>
         )}
 
@@ -199,6 +217,7 @@ export default function OnboardingScreen() {
               })}
             </View>
             <Text style={[styles.sub, { color: c.textSecondary, textAlign: "center" }]}>דקות. אפשר לשנות בכל רגע.</Text>
+            <GoalPaceNote testID="onb-goal-pace" minutes={goal} center />
             <Group>
               <SwitchRow testID="onb-reminder" title="תזכורת יומית" value={remind} onChange={setRemind} />
               {remind ? (
@@ -229,6 +248,12 @@ export default function OnboardingScreen() {
                 </>
               ) : null}
             </Group>
+            {usageSendingAvailable() ? (
+              // ADR 0029 §4: on by default, said in plain words before the first lesson; the switch is in Settings.
+              <AppText testID="onb-usage-note" variant="heSmall" color="textSecondary" style={{ textAlign: "center" }}>
+                {usageCopy.onboarding}
+              </AppText>
+            ) : null}
           </View>
         )}
       </ScrollView>
@@ -240,6 +265,17 @@ export default function OnboardingScreen() {
           </AppText>
         )}
         <Button testID="onb-next" title={last ? "יאללה, מתחילים" : "המשך"} onPress={next} disabled={!canNext} loading={busy} fullWidth />
+        {step === 0 && offerSignIn && (
+          <Pressable
+            testID="onb-sign-in"
+            accessibilityRole="button"
+            onPress={() => router.replace({ pathname: "/account", params: { from: "onboarding" } })}
+            hitSlop={6}
+            style={styles.skip}
+          >
+            <Text style={[styles.skipText, { color: c.textSecondary }]}>{accountCopy.onboarding.link}</Text>
+          </Pressable>
+        )}
         {last && (
           <Pressable testID="onb-skip-reminder" accessibilityRole="button" onPress={() => void finish(false)} disabled={busy} hitSlop={6} style={styles.skip}>
             <Text style={[styles.skipText, { color: c.textSecondary }]}>לא עכשיו</Text>
@@ -301,7 +337,8 @@ function StepSegments({ step, count }: { step: number; count: number }) {
 const styles = StyleSheet.create({
   top: { flexDirection: "row-reverse", alignItems: "center", gap: mk(10), paddingTop: mk(8), minHeight: mk(28) },
   back: { paddingVertical: 4 },
-  segs: { flex: 1, flexDirection: "row-reverse", gap: mk(3) },
+  // The first step at the start (right), as the lesson's progress bar fills.
+  segs: { flex: 1, flexDirection: rowFromRight, gap: mk(3) },
   seg: { flex: 1, height: mk(4), borderRadius: mk(2) },
   h: { fontFamily: fonts.fontUi[900], fontSize: mk(19), lineHeight: Math.round(mk(19) * 1.3), textAlign: "auto" },
   sub: { fontFamily: fonts.fontUi[400], fontSize: mk(12.5), lineHeight: Math.round(mk(12.5) * 1.5), textAlign: "auto" },

@@ -176,15 +176,8 @@ items:
   text:
     ar: البيت بيتك / البيت بيتِك
     heTranslit: אִלְבֵּית בֵּיתַכּ / אִלְבֵּית בֵּיתִכּ
-    byGender:
-      m:
-        ar: البيت بيتك
-        heTranslit: אִלְבֵּית בֵּיתַכּ
-      f:
-        ar: البيت بيتِك
-        heTranslit: אִלְבֵּית בֵּיתִכּ
   he:
-  - "{תרגיש|תרגישי} בבית"
+  - תרגיש בבית (לגבר) / תרגישי בבית (לאישה)
   importance: 3
   pos: phrase
   audio: []
@@ -197,15 +190,8 @@ items:
   text:
     ar: نوّرت / نوّرتي
     heTranslit: נַוַּרְת / נַוַּרְתִי
-    byGender:
-      m:
-        ar: نوّرت
-        heTranslit: נַוַּרְת
-      f:
-        ar: نوّرتي
-        heTranslit: נַוַּרְתִי
   he:
-  - כמה טוב שבאת (מילולית "הארת את הבית")
+  - כמה טוב שבאת (לגבר) / כמה טוב שבאת (לאישה)
   importance: 2
   pos: phrase
   audio: []
@@ -429,23 +415,17 @@ items:
   text:
     ar: ولا يهمّك / ولا يهمِّك
     heTranslit: וַלַא יְהִמַּכּ / וַלַא יְהִמִּכּ
-    byGender:
-      m:
-        ar: ولا يهمّك
-        heTranslit: וַלַא יְהִמַּכּ
-      f:
-        ar: ولا يهمِّك
-        heTranslit: וַלַא יְהִמִּכּ
   he:
-  - אין בעיה
-  - אל {תדאג|תדאגי}
+  - אין בעיה (לגבר) / אין בעיה (לאישה)
+  - אל תדאג / אל תדאגי
   importance: 2
   pos: phrase
   audio: []
   introducedIn: u26.l4
   tags:
   - u26
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.shbi3t
   kind: chunk
   text:
@@ -515,15 +495,8 @@ items:
   text:
     ar: شرّفتنا / شرّفتينا
     heTranslit: שַׁרַּפְתְנַא / שַׁרַּפְתִינַא
-    byGender:
-      m:
-        ar: شرّفتنا
-        heTranslit: שַׁרַּפְתְנַא
-      f:
-        ar: شرّفتينا
-        heTranslit: שַׁרַּפְתִינַא
   he:
-  - תודה שבאת (מילולית "כיבדת אותנו")
+  - תודה שבאת (לגבר) / תודה שבאת (לאישה)
   importance: 3
   pos: phrase
   hearAlso:

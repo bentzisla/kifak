@@ -72,7 +72,8 @@ export function createWalker(course, emit) {
       return node.forEach((x) => walk(x, source));
     }
     if (!node || typeof node !== 'object') return;
-    if (isArText(node)) return add(node, source);
+    // `audio: none` (ADR 0031 §4): an answer that ships without a clip is not an utterance to make.
+    if (isArText(node)) return node.audio === 'none' ? undefined : add(node, source);
     if (typeof node.speaker === 'string' && isArText(node.text)) {
       // A lone line outside a dialogue array (none in the course today): its speaker's gender voice.
       const voice = { speakerGender: genderOf(node.speaker), dialogueJiimVoice: false };

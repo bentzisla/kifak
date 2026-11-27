@@ -197,13 +197,48 @@ exercises:
     ar: خلص. يسلمو.
     heTranslit: חַ'לַצ. יִסְלַמוּ.
 - kind: listen_select
-  prompt: w.battikh
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.battikh
+  prompt:
+    ar: البطّيخ غالي. في أرخص؟
+    heTranslit: אִלְבַּטִּיח' ע'ַאלִי. פִי אַרְחַ'צ?
   options:
-  - תפוחים
-  - בננות
-  - אבטיח
-  - גזר
+  - האבטיח יקר. יש יותר זול?
+  - אני רוצה לאכול סלט וחומוס
+  - זה יקר. יש יותר זול?
+  - חצי קילו מלפפונים. כמה הקילו?
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: القهوة ثلطعش شيكل
+    heTranslit: אִלְאַהְוֶה תְלַטַּעְש שֵיכֶּל
+  options:
+  - '3 ₪'
+  - '13 ₪'
+  - '30 ₪'
+  - '16 ₪'
+  answer: 1
+  explainHe: "{ar:ثلطعش} = 13. הסיומת {ar:ـطعش} מוסיפה עשר למספר."
+- kind: listen_select
+  prompt:
+    ar: عندي أربعطعش شيكل
+    heTranslit: עִנְדִי אַרְבַּעְטַעְש שֵיכֶּל
+  options:
+  - '40 ₪'
+  - '4 ₪'
+  - '14 ₪'
+  - '17 ₪'
   answer: 2
+  explainHe: "{ar:أربعطعش} = 14. שומעים {ar:ـطعش} בסוף, אז זה 14 ולא 4."
+- kind: listen_select
+  prompt:
+    ar: العصير ثمنطعش شيكل.
+    heTranslit: אִלְעַצִיר תְמַנְטַעְש שֵיכֶּל.
+  options:
+  - '18 ₪'
+  - '8 ₪'
+  - '80 ₪'
+  - '13 ₪'
+  answer: 0
 - kind: match_pairs
   pairs:
   - ar:

@@ -25,7 +25,7 @@ export function heroMinutes(step: HeroStep): number {
 
 /**
  * The card's headline: the lesson's own name ("בבית הקפה", else "שיעור 3", a story "סיפור"), "נקודת ביקורת",
- * "שיעור השלמה" (a catch-up lesson the next lesson needs, ADR 0023 §4), "רענון סוף החלק" (the `refresh` action, or `opts.refresh` for a caller that decided the refresh comes first itself)
+ * a catch-up lesson's own name too (ADR 0023 §4, its caption says "שיעור השלמה"), "רענון סוף החלק" (the `refresh` action, or `opts.refresh` for a caller that decided the refresh comes first itself)
  * or "חזרה קצרה".
  */
 export function heroTitle(action: ContinueAction, opts: { refresh?: boolean; lessonType?: LessonTypeHe; lessonTitle?: string } = {}): string {
@@ -34,7 +34,7 @@ export function heroTitle(action: ContinueAction, opts: { refresh?: boolean; les
     case 'lesson':
       return opts.lessonTitle?.trim() || lessonNameHe(action.lessonId, opts.lessonType);
     case 'catchUp':
-      return 'שיעור השלמה';
+      return opts.lessonTitle?.trim() || lessonNameHe(action.lessonId, opts.lessonType);
     case 'checkpoint':
       return 'נקודת ביקורת';
     case 'refresh':
@@ -53,7 +53,7 @@ export function heroSubtitle(step: HeroStep, opts: { refreshCount?: number }): s
     const words = opts.refreshCount === 1 ? 'מילה אחת לרענון' : `${opts.refreshCount} מילים לרענון`;
     return `${words}, ${minutes}`;
   }
-  const what = step === 'checkpoint' ? 'סוף היחידה' : step === 'lesson' ? 'השיעור הבא' : step === 'catchUp' ? 'קודם השלמה קצרה' : undefined;
+  const what = step === 'checkpoint' ? 'סוף היחידה' : step === 'lesson' ? 'השיעור הבא' : step === 'catchUp' ? 'קודם שיעור השלמה' : undefined;
   return what ? `${what}, ${minutes}` : minutes;
 }
 
@@ -62,7 +62,8 @@ export function heroSubtitle(step: HeroStep, opts: { refreshCount?: number }): s
  * ("השיעור הבא · יחידה 3 · 6 דק׳"). The long sentence (`heroSubtitle`) stays the accessibility label.
  */
 export function heroDetail(step: HeroStep, opts: { refreshCount?: number; unitLabel?: string }): string {
-  const minutes = `${heroMinutes(step)} דק׳`;
+  // A no-break space: "5" and "דק׳" never part across lines (Ben's report, 2026-11-16).
+  const minutes = `${heroMinutes(step)}\u00A0דק׳`;
   const what =
     (step === 'review' || step === 'refresh') && opts.refreshCount !== undefined
       ? opts.refreshCount === 1
@@ -73,7 +74,7 @@ export function heroDetail(step: HeroStep, opts: { refreshCount?: number; unitLa
         : step === 'lesson'
           ? 'השיעור הבא'
           : step === 'catchUp'
-            ? 'קודם השלמה קצרה'
+            ? 'שיעור השלמה'
             : undefined;
   return [what, opts.unitLabel, minutes].filter(Boolean).join(' · ');
 }
@@ -85,6 +86,15 @@ export function heroDetail(step: HeroStep, opts: { refreshCount?: number; unitLa
 export function waitingLine(step: HeroStep, dueCount: number): string | null {
   if (step === 'finished' || dueCount <= 0) return null;
   return dueCount === 1 ? 'מילה אחת מחכה לחזרה בתרגול' : `${dueCount} מילים מחכות לחזרה בתרגול`;
+}
+
+/**
+ * The line under a catch-up lesson's name (ADR 0023 §3 as amended 2026-11-15): how many are left and where Continue
+ * goes after them. `left` counts this one; `nextUnitLabel` is the unit of the path's next new step ("יחידה 31").
+ */
+export function catchUpLine(left: number, nextUnitLabel: string | undefined): string {
+  const count = left === 1 ? 'זה שיעור ההשלמה האחרון' : `נשארו ${left} שיעורי השלמה`;
+  return nextUnitLabel ? `${count}, ואז ממשיכים ב${nextUnitLabel}` : count;
 }
 
 /** The goal ring: the filled share (0..1) and whether the goal is reached. */

@@ -14,7 +14,9 @@ export type StepId = string;
  * One graded item inside a finished session. `at` is when it was answered (ISO UTC).
  * `latencyMs`, `kind` and `skill` are part of the wire format (`@app/sync-protocol`) but the app does not write them:
  * a session grades an item once, from every exercise that touched it, so there is no single kind, skill or time to
- * report (audit C6). `replayCard` reads `latencyMs` only to order reviews that share an instant.
+ * report (audit C6). `replayCard` reads `latencyMs` only to order reviews that share an instant. The one exception
+ * (ADR 0027 §2a): `skill: 'speaking'` on a `good` or `easy` entry means the item was said aloud from
+ * memory in the session and the recognizer heard it (`spokenItems`).
  */
 export type ReviewEntry = {
   itemId: string;
@@ -30,6 +32,11 @@ export type ReviewEntry = {
   mistake?: { type: MistakeType; otherItemId?: string };
   /** ADR 0018 §3: a first-try correct choice in the session put this item next to its confusion partner `contrast`. */
   contrast?: string;
+  /**
+   * ADR 0019 §3 as amended by decision D10: the `hard` came only from recognition, which moves a card only when it is due and
+   * never changes its difficulty (`GradeContext.recognitionOnly`). An older client reads the entry as a plain `hard`.
+   */
+  recognitionOnly?: true;
 };
 
 /** A finished lesson, review, checkpoint, warm-up or unit test. Immutable once written. */
@@ -45,6 +52,8 @@ export type SessionEvent = {
   accuracy: number;
   reviews: ReviewEntry[];
   newItems?: string[];
+  /** ADR 0029 §1: how long the session took, pauses cut (`activeSecondsOf`); absent when it was not measured. */
+  activeSeconds?: number;
 };
 
 /** Snapshot of everything a device knew before it started syncing (written once by the migration). */

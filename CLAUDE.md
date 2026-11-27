@@ -5,11 +5,11 @@ rules and pointers; the detail lives in the docs it links (audit DOC-17: keep it
 
 ## What this is
 
-**כיפכ** (Kifak; bundle id `com.bentzisla.kifak`, scheme `kifak://`), a short-lesson app (iOS, Android, web) teaching
+**כיפכ** (Kifak; package and bundle id `app.kifak`, scheme `kifak://`), a short-lesson app (iOS, Android, web) teaching
 **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, built to get learners speaking everyday sentences as
 fast as possible. The spec phase is closed: scope changes go through a new ADR (`docs/adr/README.md` is the index). The
-app plays Units 1–29 (u30–u32 wait on the `section4` branch for Ben's listening); the syllabus runs to U82 (docs/07): B2 at U62, then deepening with no C1/C2 claim (ADR 0027 §6).
-Nothing in the lexicon is native-approved, and no native reviewer is available for now (ADR 0024).
+app plays Units 1–33 (u34 onward are titles only in `content/course.yaml`); the syllabus runs to U82 (docs/07): B2 at U62, then deepening with no C1/C2 claim (ADR 0027 §6).
+No native reviewer is available for now (ADR 0024); the only native-approved items are the forms recorded from Ben's teacher (ADR 0030, `docs/curriculum/native-approved.md`).
 
 ## Commands
 
@@ -48,7 +48,7 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 2. Default pronunciation: ق = glottal stop (transliterated א), ث = t, ذ = d, ج = ž (ג'). Variants only in `hearAlso` / `acceptedVariants`.
 3. Every Arabic string carries `heTranslit` per docs/04 §4 (Hebrew letters + partial niqqud). Addressee-gendered text uses `byGender: {m, f}`.
 4. ≤ 7 new items per lesson; 12–16 exercises (`real_life` 8–16; `story`: [`tip_card`] + `story` + 1 comprehension + 1 `speak_respond`, ADR 0014); ≥ 50% production exercises from lesson 2 on (not in `story`).
-5. Never set `reviewStatus: native_approved`: only a human native reviewer does. Write `draft`, put doubts in `# TODO(native): …`. While ADR 0024 is in force: no taught form is replaced on a model's opinion (an attested alternative may be accepted), fixes reuse taught Arabic, and every native question goes to `docs/native-review-backlog.md`.
+5. Never set `reviewStatus: native_approved` on your own judgment: only a human native reviewer does. The one exception is ADR 0030: an item whose `text.ar` is a form recorded in the teacher's notes (`docs/curriculum/audit/native-teacher-*.md`) is `native_approved`, `reviewedBy: teacher-galilee`, and listed in `docs/curriculum/native-approved.md`; editing its Arabic returns it to `draft`. Otherwise write `draft`, put doubts in `# TODO(native): …`. While ADR 0024 is in force: no taught form is replaced on a model's opinion (an attested alternative may be accepted), fixes reuse taught Arabic, and every native question goes to `docs/native-review-backlog.md`.
 
 **Content:**
 - Content is data: YAML in `content/` → validator → JSON bundled in the app and hashed per-unit packs the Worker serves.
@@ -58,14 +58,14 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 - Hebrew copy marks Arabic as `{ar:يا}` and emphasis as `{b:שם}` (rendered by `AppText`); never « » (the validator rejects them).
 
 **Audio** (ADR 0015, docs/02 §1 "Audio"):
-- **No new Azure clip, ever** (§5b): every new or changed clip key (a line's text, `heTranslit`, `speaker` or voice) gets an ElevenLabs take Ben picked (`tools/tts-eleven/README.md`). The remaining Azure clips are frozen in `tools/tts-azure/azure-legacy.json`, which may only shrink. Until Ben picks a take the line is silent and the audio gate fails.
+- **No new Azure clip, ever** (§5b): every new or changed clip key (a line's text, `heTranslit`, `speaker` or voice) gets an ElevenLabs take Ben picked (`tools/tts-eleven/README.md`). The remaining Azure clips are frozen in `tools/tts-azure/azure-legacy.json`, which may only shrink. Until then the line is silent and the audio gate fails. For a whole new unit ADR 0031 lets a random half of the low-risk clips ship unheard: only through `sample.mjs` (the README's sampling flow: Gemini first, a recorded seed, Ben hears the risky clips and the sample), never picked by hand. A `tile_build` answer or `say_he_to_ar` target of a new combination may carry `audio: none`.
 - **No device-voice fallback**: a missing clip is silent (the phone's Arabic voice reads script as MSA).
-- From u27 each character has its own voice (`characterVoices: true`, `char:<id>` keys, `tools/tts-eleven/voices.json`).
+- From u27 each character has its own voice (`characterVoices: true`, `char:<id>` keys, `tools/tts-eleven/voices.json`); an earlier unit opts in with its picked takes (ADR 0015 §1c).
 - One shared `expo-audio` player (a player per clip leaks native AudioTracks).
 
 **Code:**
 - All learning logic lives in pure-TS `packages/core` (engine, answer matching, FSRS, XP/streak, the lesson's gloss and hint policy); the Expo app is a rendering shell. Time is always passed in: never `Date.now()` inside core.
-- Offline-first, accounts optional (ADR 0007): the device store is the source of truth; progress is immutable events, everything else is derived. Guests never touch the network for progress. No payments, hearts, usage limits or analytics (ADR 0001). Vendor keys never go in the app.
+- Offline-first, accounts optional (ADR 0007): the device store is the source of truth; progress is immutable events, everything else is derived. Guests never touch the network for progress. No payments, hearts or usage limits (ADR 0001), and no analytics SDK or third party: usage measurement is ADR 0029 only: lesson time measured on the device, and an anonymous daily batch to our own Worker (`POST /v1/usage`, a random id, no account, a Settings switch; `packages/core/src/usage`, `apps/mobile/src/data/usage.ts`). A new field in that batch changes `/privacy` and the Play Data safety answers in the same PR. Vendor keys never go in the app.
 - `src/data` never imports `src/features/account` (the transport is injected in `_layout.tsx`).
 - Relative imports are extensionless (Metro bundles the packages from source).
 - Don't build anything ADR 0002 still lists as cut, or change a 🔒 decision of docs/02, without a new ADR.
@@ -73,7 +73,7 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 ## Where things are
 
 - `packages/content-schema`: Zod mirror of docs/05 §2, the compiled `CourseBundle`, `lessonOrder()`.
-- `packages/core`: `engine/` (lesson session, kind traits, checkpoint, story), `lesson/` (glosses and hints), `answer-match/`, `progress/` (XP, streak, guided path and Continue, test-out, refresh, level), `srs/`, `practice/`, `challenge/`, `sync/`, `signals/` (ADR 0018), `text/`, `tts/` (clip keys).
+- `packages/core`: `engine/` (lesson session, kind traits, checkpoint, story), `lesson/` (glosses and hints), `answer-match/`, `progress/` (XP, streak, guided path and Continue, test-out, refresh, level), `srs/`, `practice/`, `challenge/`, `sync/`, `signals/` (ADR 0018), `usage/` (ADR 0029's usage log), `text/`, `tts/` (clip keys).
 - `packages/sync-protocol`: the wire format shared by the app and the Worker.
 - `backend/api`: the Cloudflare Worker (Hono + Drizzle on D1): auth, sync, friends, reports, content packs, the web app. Hand-written migrations. Its README has setup, deploy, limits and costs.
 - `apps/mobile`: the Expo Router app: `src/ui` (design tokens, primitives), `src/data` (content access, `ProgressRepo`, zustand store, sync, packs, `changelog.ts`), `src/features/*` (one folder per screen or concern; the lesson player is `features/lesson`).

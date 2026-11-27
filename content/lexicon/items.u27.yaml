@@ -12,7 +12,8 @@ items:
   introducedIn: u27.l1
   tags:
   - u27
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.kull_3aam_w_intu_bkheer
   kind: chunk
   text:
@@ -52,21 +53,15 @@ items:
   introducedIn: u27.l1
   tags:
   - u27
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.w_inta_bkheer
   kind: chunk
   text:
     ar: وإنتَ بخير / وإنتِ بخير
     heTranslit: וּאִנְתֶה בִּח'ֵיר / וּאִנְתִ בִּח'ֵיר
-    byGender:
-      m:
-        ar: وإنتَ بخير
-        heTranslit: וּאִנְתֶה בִּח'ֵיר
-      f:
-        ar: وإنتِ بخير
-        heTranslit: וּאִנְתִ בִּח'ֵיר
   he:
-  - גם לך (תשובה ל"חג שמח")
+  - גם לך, תשובה ל"חג שמח" (לגבר) / גם לך, תשובה ל"חג שמח" (לאישה)
   importance: 3
   pos: phrase
   acceptedVariants:
@@ -218,22 +213,16 @@ items:
   text:
     ar: الله يبارك فيك / الله يبارك فيكِ
     heTranslit: אַלְלַה יְבַּארִכּ פִיכּ / אַלְלַה יְבַּארִכּ פִיכִּ
-    byGender:
-      m:
-        ar: الله يبارك فيك
-        heTranslit: אַלְלַה יְבַּארִכּ פִיכּ
-      f:
-        ar: الله يبارك فيكِ
-        heTranslit: אַלְלַה יְבַּארִכּ פִיכִּ
   he:
-  - תודה (תשובה ל"מזל טוב" ול"חג מבורך")
+  - תודה, תשובה ל"מזל טוב" (לגבר) / תודה, תשובה ל"מזל טוב" (לאישה)
   importance: 3
   pos: phrase
   audio: []
   introducedIn: u27.l2
   tags:
   - u27
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.3eed_elmilad
   kind: chunk
   text:
@@ -265,7 +254,8 @@ items:
   introducedIn: u27.l3
   tags:
   - u27
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.3eed_elfis7
   kind: chunk
   text:
@@ -358,7 +348,8 @@ items:
   introducedIn: u27.l4
   tags:
   - u27
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: f.mabrook_X
   kind: frame
   text:
@@ -377,15 +368,8 @@ items:
   text:
     ar: عقبال عندك / عقبال عندِك
     heTranslit: עֻאְבַּאל עִנְדַכּ / עֻאְבַּאל עִנְדִכּ
-    byGender:
-      m:
-        ar: عقبال عندك
-        heTranslit: עֻאְבַּאל עִנְדַכּ
-      f:
-        ar: عقبال عندِك
-        heTranslit: עֻאְבַּאל עִנְדִכּ
   he:
-  - בקרוב אצלך (שיגיע גם אליך)
+  - בקרוב אצלך (לגבר) / בקרוב אצלך (לאישה)
   importance: 3
   pos: phrase
   hearAlso:
@@ -491,15 +475,8 @@ items:
   text:
     ar: حياتك الباقية / حياتِك الباقية
     heTranslit: חַיַאתַכּ אִלְבַּאאְיֶה / חַיַאתִכּ אִלְבַּאאְיֶה
-    byGender:
-      m:
-        ar: حياتك الباقية
-        heTranslit: חַיַאתַכּ אִלְבַּאאְיֶה
-      f:
-        ar: حياتِك الباقية
-        heTranslit: חַיַאתִכּ אִלְבַּאאְיֶה
   he:
-  - תודה (תשובה ל"משתתף בצערך")
+  - תודה, תשובה ל"משתתף בצערך" (לגבר) / תודה, תשובה ל"משתתף בצערך" (לאישה)
   importance: 3
   pos: phrase
   audio: []

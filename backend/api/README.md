@@ -5,7 +5,7 @@ The backend of the app: one Cloudflare Worker (Hono router, Drizzle on D1) that 
 It has Sign in with Google, the sync endpoint, the profile endpoints, the friends endpoints (follows, blocks, search, invites, reports), the invite landing page and the account deletion page. It also serves the web app at `/` and the content packs at `/content/`. The wire format shared with the app lives in `packages/sync-protocol`.
 
 ```
-src/index.ts          the deployed Worker: createApp() with the real dependencies, and scheduled() for the daily Cron Trigger (four sweeps: auth sessions, nudges, follow requests, problem reports)
+src/index.ts          the deployed Worker: createApp() with the real dependencies, and scheduled() for the daily Cron Trigger (five sweeps: auth sessions, nudges, follow requests, problem reports, usage days)
 src/app.ts            createApp(deps): request id, /v1 router, /account, asset fallthrough, error handler
 src/deps.ts           AppDeps (Google key set, clock): what tests replace; defaultDeps() is production
 src/routes/v1.ts      everything under /v1 (mount new routers above the 404 catch-all)
@@ -21,6 +21,8 @@ src/routes/problemReports.ts /v1/problem-reports (a learner's report of an exerc
 src/routes/invitePage.ts GET /i/:code, the public landing page of a shared invite link
 src/routes/account.ts GET /account/delete (static Hebrew/English page)
 src/routes/clientErrors.ts POST /v1/client-errors (the app's error reports; public, mounted in app.ts before the auth gate, no D1)
+src/routes/usage.ts   POST /v1/usage (the anonymous daily usage batch, ADR 0029; public, mounted before the auth gate, writes usage_days)
+src/usage/            sweep.ts (the daily fold of usage days older than 180 days into monthly totals, then their deletion)
 src/auth/             gate.ts (the auth middleware), google.ts (ID token check), tokens.ts (access/refresh tokens), sweep.ts (the daily cleanup of dead sessions), view.ts
 src/sync/             screen.ts (per-event checks), plan.ts (duplicates, caps, quota), counting.ts (does a session count for friends), activity.ts + stats.ts (user_stats), limits.ts
 src/friends/          relations.ts (relation + block checks), follow.ts and block.ts (the atomic writes), views.ts (friend rows and their order),
@@ -34,6 +36,7 @@ src/db/schema.ts      Drizzle tables; migrations/*.sql are the hand-written twin
 src/db/client.ts      db(env): the only D1-specific file besides env.ts
 scripts/assemble-public.mjs   builds the static assets dir (see "Static assets" below)
 scripts/quota-check.mjs       the free-tier quota alert (see "Monitoring"); quota.mjs is its pure part, quota.d.mts its types
+scripts/usage.mjs             prints the usage report through wrangler (see "Usage data"); usageLib.mjs is its pure part (SQL, medians, Markdown)
 scripts/reports.mjs           reads and handles problem reports through wrangler (see "Problem reports"); reportsLib.mjs is its pure part (SQL, Markdown), reportsLib.d.mts its types
 public-placeholder/   the page served at / when there is no web export yet
 dist-public/          the assembled static assets (build artefact, git-ignored)
@@ -41,7 +44,7 @@ dist-public/          the assembled static assets (build artefact, git-ignored)
 
 ## Endpoints
 
-Every non-2xx body is `{"error": {"code", "message"}}` (`ApiError`). Everything under `/v1` needs `Authorization: Bearer <access token>` **except** `GET /v1/health`, `POST /v1/auth/google`, `POST /v1/auth/google/web-callback` and `POST /v1/auth/refresh` (the list is `PUBLIC_ROUTES` in `src/auth/gate.ts`; a route that is not on it is private by default, unknown paths included). The one other public route is `POST /v1/client-errors`: it is mounted in `src/app.ts` **before** the `/v1` router, so the gate never sees the request (a stolen or garbage `Authorization` header is not even read), and it is not in `PUBLIC_ROUTES`. Its `GET` and every other method fall through to the gate and answer 401.
+Every non-2xx body is `{"error": {"code", "message"}}` (`ApiError`). Everything under `/v1` needs `Authorization: Bearer <access token>` **except** `GET /v1/health`, `POST /v1/auth/google`, `POST /v1/auth/google/web-callback` and `POST /v1/auth/refresh` (the list is `PUBLIC_ROUTES` in `src/auth/gate.ts`; a route that is not on it is private by default, unknown paths included). The two other public routes are `POST /v1/client-errors` and `POST /v1/usage`: they are mounted in `src/app.ts` **before** the `/v1` router, so the gate never sees the request (a stolen or garbage `Authorization` header is not even read), and they are not in `PUBLIC_ROUTES`. Their `GET` and every other method fall through to the gate and answer 401.
 
 | Route | Body → response |
 |---|---|
@@ -54,6 +57,7 @@ Every non-2xx body is `{"error": {"code", "message"}}` (`ApiError`). Everything 
 | `DELETE /v1/me` | → 204; deletes the user row, the foreign keys cascade to events, sessions, prefs and stats |
 | `POST /v1/sync` | `SyncRequest` (`{deviceId, schemaVersion, cursor, push[≤200], clientStats?}`) → `SyncResponse` (`{accepted, rejected[{id, reason}], pull, cursor, hasMore, stats}`). 409 `upgrade_required`, 413 over 1 MB, 429 beyond 10 sync requests a minute per user |
 | `POST /v1/client-errors` | `ClientErrorReport {appVersion, platform, kind, name, message, stack?, route?, at}` → 204, no sign-in. 400 for a body the strict schema refuses, 413 over 8 KB, 429 beyond 10 reports a minute from one `cf-connecting-ip` or 30 in all, both counted per isolate (not logged). Written to Workers Logs only, never to D1 (see "Monitoring") |
+| `POST /v1/usage` | `UsageBatch {analyticsId, appVersion, platform, contentSchemaVersion, days[1..7]}` → 204, no sign-in (see "Usage data"). 400 for a body the strict schema refuses, 413 over 48 KB, 429 beyond 5 batches a minute from one `cf-connecting-ip`, 30 a minute in all or 5,000 a day in all, counted per isolate |
 | `POST /v1/problem-reports` | `ProblemReport {id, source, reason, note?, at, appVersion, platform, contentVersion?, route?, lessonId?, exerciseId?, exerciseKind?, prompt?, answer?, verdict?, screenshot?}` (strict; ADR 0011; `screenshot` is base64 of a JPEG, at most 400 KB decoded, §4a) → 200 `{ok: true}`, or `{ok: true, duplicate: true}` when this user already stored that `id` (a retry; nothing is written, also at the daily limit), or `{ok: true, screenshotDropped: true}` when the report was stored without its screenshot (the screenshot limits below). Signed in only: 401 without a valid access token. 400 for a body the schema refuses (a `reason` that is not in its `source`'s list, an exercise report without `lessonId`, `exerciseKind` or `verdict`, an id, kind or version outside the plain code alphabet, a screenshot that is not base64 of a JPEG or is over 400 KB), 413 over about 550 KB (a maximal report with a maximal screenshot; a report without one stays under 4 KB by its field limits), 429 `rate_limited` beyond 5 a minute per user (before the body is read, so invalid bodies count; `Retry-After`), 429 `report_limit` at 30 stored reports in the last 24 hours. Mounted at `/v1/problem-reports` because `/v1/reports` is the friends feature's report of a handle (below). See "Problem reports" |
 | `GET /account/delete` | static page (Hebrew RTL, with an English part) on how to delete the account; no sign-in |
 | `GET /i/:code` | the landing page of a shared invite link (Hebrew RTL HTML, strict CSP, no sign-in): the inviter's display name and handle, a button to `kifak://add/<code>` and a link to `/add/<code>`. An unknown or malformed code gets the same page without the inviter. 60 views a minute per IP |
@@ -247,7 +251,7 @@ Which responses get them: `_headers` is applied by Workers Static Assets to resp
 
 ### The web app on iPhone
 
-The web app is served from the Worker's own URL (`https://arabic-api.<account>.workers.dev/`, or a custom domain later), one origin with the API, so there is no CORS. On an iPhone, open that URL in Safari, tap Share, then **Add to Home Screen**: it installs as a standalone, full-screen app named "כיפכ". What makes that work lives in `apps/mobile`: `src/app/+html.tsx` (the root HTML of the export: `lang="he" dir="rtl"`, `viewport-fit=cover`, the `apple-mobile-web-app-*` meta tags, the touch icon and manifest links), `public/manifest.webmanifest` and `public/icons/` (Expo copies `public/` to the export root). The web app needs the network on first load; a service worker for full offline use is a later work package (W-03).
+The web app is served from the Worker's own URL (`https://arabic-api.<account>.workers.dev/`, or a custom domain later), one origin with the API, so there is no CORS. On an iPhone, open that URL in Safari, tap Share, then **Add to Home Screen**: it installs as a standalone, full-screen app named "כיפכ". What makes that work lives in `apps/mobile`: `src/app/+html.tsx` (the root HTML of the export: `lang="he" dir="rtl"`, `viewport-fit=cover`, the `apple-mobile-web-app-*` meta tags, the touch icon and manifest links), `public/manifest.webmanifest` and `public/icons/` (Expo copies `public/` to the export root). The web app needs the network on first load; a service worker for full offline use is a later work package (W-03). It bundles the text of Sections 0–1 only and, at startup, fetches every later unit's pack from `/content/units/` (immutable, so the browser keeps each one until its content changes); a unit that cannot be fetched reads "soon" on the path until the next load.
 
 ## One-time setup (Ben)
 
@@ -292,11 +296,31 @@ Migrations are append-only: add `migrations/0002_<name>.sql`, never edit one tha
 
 ## Free tier
 
-Workers: 100,000 requests/day, 5 cron triggers (one is used: the daily sweep of dead sessions, old nudges, stale follow requests and old problem reports, under "Security notes" and "Problem reports"). D1: 100,000 rows written and 5 million rows read per day, 5 GB. Static assets: unlimited requests. Since 2026-09-01 D1 queries fail once a daily free limit is exceeded; the app is offline-first, so sync simply retries later. One finished session costs one `events` row plus one `user_stats` upsert, which D1 bills as about 6 rows written because index entries count (see the cost table above); Workers Free also allows only 10 ms of CPU per request, and validating a maximal push of 200 sessions with 30 reviews each takes about 10 ms, so a client should send at most a few dozen events per request. `/v1/health` touches no binding. See ADR 0007 section 2 for the budget and the portability rule (Hono and Drizzle run on Node, Bun and Deno; no Cloudflare-only API outside `env.ts` and `db/client.ts`).
+Workers: 100,000 requests/day, 5 cron triggers (one is used: the daily sweep of dead sessions, old nudges, stale follow requests, old problem reports and usage days over 180 days old, under "Security notes" and "Problem reports"). D1: 100,000 rows written and 5 million rows read per day, 5 GB. Static assets: unlimited requests. Since 2026-09-01 D1 queries fail once a daily free limit is exceeded; the app is offline-first, so sync simply retries later. One finished session costs one `events` row plus one `user_stats` upsert, which D1 bills as about 6 rows written because index entries count (see the cost table above); Workers Free also allows only 10 ms of CPU per request, and validating a maximal push of 200 sessions with 30 reviews each takes about 10 ms, so a client should send at most a few dozen events per request. `/v1/health` touches no binding. See ADR 0007 section 2 for the budget and the portability rule (Hono and Drizzle run on Node, Bun and Deno; no Cloudflare-only API outside `env.ts` and `db/client.ts`).
+
+## Usage data
+
+ADR 0029 §2–§5. The app sends `POST /v1/usage` at most once a day, from guests and signed-in learners alike, with no token: one `UsageBatch` (`packages/sync-protocol/src/usage.ts`) holding the finished local days of the device's usage log. Per day: the path lessons played (lesson id, played to the end or left and at which exercise, active seconds, first-try share), per exercise kind the timed first-try answers, their median seconds and how many were skipped with speaking or listening off, and the day's totals (lessons done, reviews, goal met). The schema is strict and every string is a closed pattern, so there is no field for an account, a name, a device id or free text.
+
+What is stored (migration `0012_usage.sql`): one row per (`analytics_id`, `day`) in `usage_days`, with the two lists as JSON, the app version, the platform, the content schema version and `received_on`, the server's UTC date. No IP (it is only an in-memory limiter key), no user agent, no time of day, and no column that links a row to `users`. `analytics_id` is 32 random hex characters made on the device; it changes when the learner resets progress or turns the Settings switch off and on. The first batch of an (id, day) is kept and a later one is ignored; a day in the future or more than 9 days old is dropped. The answer is always 204.
+
+Retention: the daily Cron Trigger (`src/usage/sweep.ts`) folds days older than 180 days into `usage_lesson_months` (month, lesson: plays, completions, timed completions, active seconds) and `usage_months` (month: active days, lessons done, reviews, goal days), neither of which has an analytics id, and deletes the rows, in one D1 batch. The per-kind numbers are not kept beyond the 180 days. Deleting an account does not touch these tables: nothing in them belongs to an account.
+
+Limits, per isolate and in memory like the other limiters: 5 batches a minute per IP, 30 a minute in all, 5,000 per 24 hours in all (7 rows a batch at most, so a flood cannot spend the D1 write quota of the day). A real install sends one request a day.
+
+Reading it: there is no read endpoint.
+
+```bash
+pnpm --filter @app/api usage                 # the last 180 days as Markdown: totals, a table per lesson, a table per exercise kind
+pnpm --filter @app/api usage --days 30       # a shorter period (1 to 180)
+pnpm --filter @app/api usage --json --local  # as JSON; --local reads the local D1
+```
+
+It prints the installs that sent data, lessons per active day, the share of days the goal was met, the median active time of a lesson, and per lesson: plays, the share played to the end, median minutes, median first-try share and the exercise index where it is left most often. ADR 0029 §5: docs/07 §7's hours and `LESSON_MINUTES` follow the measured median only from 20 installs; the report says so below that.
 
 ## Monitoring
 
-No third-party crash or analytics service (ADR 0001 section 7, ADR 0007 section 7). Two things are watched, both on Cloudflare's free tier.
+No third-party crash or analytics service (ADR 0001 section 7, ADR 0007 section 7; the usage data above is our own, ADR 0029). Two things are watched, both on Cloudflare's free tier.
 
 **Invocation logs are off.** `wrangler.jsonc` has `"observability": { "enabled": true, "logs": { "invocation_logs": false } }`. Cloudflare otherwise writes one automatic line per request with its full URL, and our URLs carry personal data (invite codes in `/i/<code>` and `/v1/invites/<code>`, user ids in `/v1/users/<id>/summary`). The key is `observability.logs.invocation_logs` (a boolean, "Set to false to disable invocation logs"; present in wrangler's `config-schema.json` and validated in wrangler 4.147.0's config checker). With it set, `logs.enabled` still follows the top-level `enabled`, so the Worker's own `console` lines (below) are kept. Check after the first deploy: Workers Logs should show no line per request, only the two kinds below.
 

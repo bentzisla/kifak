@@ -25,6 +25,11 @@ import {
   unitTestLessonId,
   type LessonRun,
 } from './index';
+import { voicedByAsker } from '../engine/say-he-to-ar';
+import type { Exercise as PlayedExercise } from '@app/content-schema';
+
+/** As the session plays it: a say_he_to_ar in the asker's gender (`voicedByAsker`). */
+const asPlayed = (e: PlayedExercise): PlayedExercise => (e.kind === 'say_he_to_ar' ? voicedByAsker(e) : e);
 
 // ---- a small synthetic course -------------------------------------------------------------------------
 
@@ -367,7 +372,7 @@ describe('testOutOffer on the real course', () => {
   it('offers the checkpoint of u01 and a unit test for u12 (no checkpoint)', () => {
     const u01 = testOutOffer({ bundle, steps: realSteps, completed: done(lessonStep('u01.l1'), lessonStep('u01.l2')), runs: [run('u01.l1'), run('u01.l2')] });
     expect(u01?.target).toEqual({ kind: 'checkpoint', unitId: 'u01' });
-    expect(lessonIds(u01!.skips)).toEqual(['u01.l3', 'u01.l4', 'u01.l5', 'u01.l6']); // l6: the catch-up lesson (ADR 0023)
+    expect(lessonIds(u01!.skips)).toEqual(['u01.l3', 'u01.l4', 'u01.l5', 'u01.l6', 'u01.l7', 'u01.l8']); // l6-l8: the catch-up lessons (ADR 0023)
     const u12 = testOutOffer({ bundle, steps: realSteps, completed: done(lessonStep('u12.l1'), lessonStep('u12.l2')), runs: [run('u12.l1'), run('u12.l2')] });
     expect(u12?.target).toEqual({ kind: 'unittest', unitId: 'u12' });
     expect(lessonIds(u12!.skips)).toEqual(bundle.units.find((u) => u.id === 'u12')!.lessonsData.map((l) => l.id).slice(2)); // catch-up lessons included (ADR 0023)
@@ -560,7 +565,7 @@ describe('buildUnitTest (real course)', () => {
       const test = buildUnitTest(bundle, unit.id, 'play')!;
       // Challenge level 3 everywhere would transform an ordinary lesson; a unit test runs as authored.
       const s = createSession(test, open, { levels: uniform(3), lexicon: bundle.lexicon });
-      expect(s.exercises.map((x) => x.exercise)).toEqual(test.exercises);
+      expect(s.exercises.map((x) => x.exercise)).toEqual(test.exercises.map(asPlayed));
       expect(s.exercises.every((x) => x.originalKind === undefined && x.ui === undefined)).toBe(true);
       expect(s.totalGraded).toBe(UNIT_TEST_SIZE);
       for (const g of ['m', 'f'] as const) {

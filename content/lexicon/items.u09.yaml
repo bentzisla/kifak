@@ -317,7 +317,8 @@ items:
   introducedIn: u09.l3
   tags:
   - u09
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.enab
   kind: word
   importance: 4
@@ -709,7 +710,8 @@ items:
   introducedIn: u09.l8
   tags:
   - u09
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.samak
   kind: word
   importance: 3
@@ -755,7 +757,8 @@ items:
   introducedIn: u09.l8
   tags:
   - u09
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.ajabni
   kind: chunk
   importance: 3
@@ -792,3 +795,97 @@ items:
   tags:
   - u09
   reviewStatus: draft
+# ADR 0023 catch-up (u09.l10): بارد, شوربة, عسل, نبيذ, وجبة, أكلة.
+- id: w.baared
+  kind: word
+  importance: 2
+  text:
+    ar: بارد
+    heTranslit: בַּארֶד
+  he:
+  - קר
+  pos: adj
+  audio: []
+  introducedIn: u09.l10
+  tags:
+  - u09
+  reviewStatus: draft
+# TODO(native): شوربة: שוֹרְבַּה (šōrba) or שוּרַבַּה (šūraba)?
+- id: w.shorba
+  kind: word
+  importance: 2
+  text:
+    ar: شوربة
+    heTranslit: שוֹרְבַּה
+  he:
+  - מרק
+  pos: noun
+  audio: []
+  introducedIn: u09.l10
+  tags:
+  - u09
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
+- id: w.3asal
+  kind: word
+  importance: 3
+  text:
+    ar: عسل
+    heTranslit: עַסַל
+  he:
+  - דבש
+  pos: noun
+  audio: []
+  introducedIn: u09.l10
+  tags:
+  - u09
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
+- id: w.nbeed
+  kind: word
+  importance: 3
+  text:
+    ar: نبيذ
+    heTranslit: נְבִּיד
+  he:
+  - יין
+  pos: noun
+  audio: []
+  introducedIn: u09.l10
+  tags:
+  - u09
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
+# TODO(native): وجبة "a meal" in speech, or is it mostly written?
+- id: w.wajbe
+  kind: word
+  importance: 3
+  text:
+    ar: وجبة
+    heTranslit: וַגְ'בֶּה
+  he:
+  - ארוחה
+  - מנה
+  pos: noun
+  audio: []
+  introducedIn: u09.l10
+  tags:
+  - u09
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
+# TODO(native): أكلة "a dish" (أكلة فلسطينية), beside أكل "food" (u09).
+- id: w.akle
+  kind: word
+  importance: 3
+  text:
+    ar: أكلة
+    heTranslit: אַכְּלֶה
+  he:
+  - מאכל
+  pos: noun
+  audio: []
+  introducedIn: u09.l10
+  tags:
+  - u09
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee

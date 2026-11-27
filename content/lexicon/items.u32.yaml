@@ -1,0 +1,460 @@
+items:
+- id: w.3iyade
+  kind: word
+  text:
+    ar: عيادة
+    heTranslit: עִיַאדֶה
+  he:
+  - מרפאה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u32.l1
+  tags:
+  - u32
+  reviewStatus: draft
+- id: w.istiqbal
+  kind: word
+  text:
+    ar: استقبال
+    heTranslit: אִסְתִאְבַּאל
+  he:
+  - קבלה (הדלפק בכניסה)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u32.l1
+  tags:
+  - u32
+  reviewStatus: draft
+- id: w.hawiyye
+  kind: word
+  text:
+    ar: هويّة
+    heTranslit: הַוִיֶּה
+  he:
+  - תעודת זהות
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u32.l1
+  tags:
+  - u32
+  reviewStatus: draft
+- id: c.ija_dorak
+  kind: chunk
+  text:
+    ar: إجا دورك / إجا دورِك
+    heTranslit: אִגַ'א דוֹרַכּ / אִגַ'א דוֹרִכּ
+    byGender:
+      m:
+        ar: إجا دورك
+        heTranslit: אִגַ'א דוֹרַכּ
+      f:
+        ar: إجا دورِك
+        heTranslit: אִגַ'א דוֹרִכּ
+  he:
+  - הגיע התור שלך
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u32.l1
+  tags:
+  - u32
+  reviewStatus: draft
+- id: c.awwal_marra
+  kind: chunk
+  text:
+    ar: أوّل مرّة
+    heTranslit: אַוַּל מַרַּה
+  he:
+  - פעם ראשונה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u32.l1
+  tags:
+  - u32
+  reviewStatus: draft
+- id: w.tawari
+  kind: word
+  text:
+    ar: طوارئ
+    heTranslit: טַוַארִא
+  he:
+  - מיון (חדר מיון)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u32.l1
+  tags:
+  - u32
+  reviewStatus: draft
+- id: c.ween_booja3ak
+  kind: chunk
+  text:
+    ar: وين بوجعك؟ / وين بوجعِك؟
+    heTranslit: וֵין בּוֹגַ'עַכּ? / וֵין בּוֹגַ'עִכּ?
+    byGender:
+      m:
+        ar: وين بوجعك؟
+        heTranslit: וֵין בּוֹגַ'עַכּ?
+      f:
+        ar: وين بوجعِك؟
+        heTranslit: וֵין בּוֹגַ'עִכּ?
+  he:
+  - איפה כואב לך?
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u32.l2
+  tags:
+  - u32
+  reviewStatus: draft
+- id: c.min_emta
+  kind: chunk
+  text:
+    ar: من إيمتى؟
+    heTranslit: מִן אֵימְתַא?
+  he:
+  - ממתי?
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u32.l2
+  tags:
+  - u32
+  reviewStatus: draft
+- id: f.min_X
+  kind: frame
+  text:
+    ar: من ___
+    heTranslit: מִן ___
+  he:
+  - כבר ___ (מאז)
+  importance: 2
+  audio: []
+  introducedIn: u32.l2
+  tags:
+  - u32
+  reviewStatus: draft
+- id: w.waja3
+  kind: word
+  text:
+    ar: وجع
+    heTranslit: וַגַ'ע
+  he:
+  - כאב
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u32.l2
+  tags:
+  - u32
+  reviewStatus: draft
+- id: w.harara
+  kind: word
+  text:
+    ar: حرارة
+    heTranslit: חַרַארַה
+  he:
+  - חום (של הגוף)
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u32.l2
+  tags:
+  - u32
+  reviewStatus: draft
+- id: w.dayikh
+  kind: word
+  text:
+    ar: دايخ / دايخة
+    heTranslit: דַאיִח' / דַאיְח'ַה
+    byGender:
+      m:
+        ar: دايخ
+        heTranslit: דַאיִח'
+      f:
+        ar: دايخة
+        heTranslit: דַאיְח'ַה
+  he:
+  - מסוחרר / מסוחררת
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u32.l2
+  tags:
+  - u32
+  reviewStatus: draft
+- id: w.fahs
+  kind: word
+  text:
+    ar: فحص
+    heTranslit: פַחְץ
+  he:
+  - בדיקה (אצל הרופא)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u32.l3
+  tags:
+  - u32
+  reviewStatus: draft
+- id: c.khood
+  kind: chunk
+  text:
+    ar: خود / خدي
+    heTranslit: ח'וּד / ח'ֻדִי
+    byGender:
+      m:
+        ar: خود
+        heTranslit: ח'וּד
+      f:
+        ar: خدي
+        heTranslit: ח'ֻדִי
+  he:
+  - "{קח|קחי}"
+  importance: 1
+  pos: verb
+  msaContrast:
+    ar: خذ
+    note: כתיב ספרותי; בדיבור {ar:خود}
+  audio: []
+  introducedIn: u32.l3
+  tags:
+  - u32
+  reviewStatus: draft
+- id: w.nafas
+  kind: word
+  text:
+    ar: نفس
+    heTranslit: נַפַס
+  he:
+  - נשימה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u32.l3
+  tags:
+  - u32
+  reviewStatus: draft
+- id: w.daght
+  kind: word
+  text:
+    ar: ضغط
+    heTranslit: צַ'עְ'ט
+  he:
+  - לחץ דם
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u32.l3
+  tags:
+  - u32
+  reviewStatus: draft
+- id: w.tahaleel
+  kind: word
+  text:
+    ar: تحاليل
+    heTranslit: תַחַאלִיל
+  he:
+  - בדיקות מעבדה (בדיקות דם)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u32.l3
+  tags:
+  - u32
+  reviewStatus: draft
+- id: w.khateer
+  kind: word
+  text:
+    ar: خطير / خطيرة
+    heTranslit: ח'ַטִיר / ח'ַטִירַה
+    byGender:
+      m:
+        ar: خطير
+        heTranslit: ח'ַטִיר
+      f:
+        ar: خطيرة
+        heTranslit: ח'ַטִירַה
+  he:
+  - רציני; מסוכן
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u32.l3
+  tags:
+  - u32
+  reviewStatus: draft
+- id: w.dawa
+  kind: word
+  text:
+    ar: دوا
+    heTranslit: דַוַא
+  he:
+  - תרופה
+  importance: 2
+  pos: noun
+  msaContrast:
+    ar: دواء
+    note: כתיב ספרותי עם המזה; בדיבור {ar:دوا}
+  audio: []
+  introducedIn: u32.l4
+  tags:
+  - u32
+  reviewStatus: draft
+- id: w.wasfe
+  kind: word
+  text:
+    ar: وصفة
+    heTranslit: וַצְפֶה
+  he:
+  - מרשם
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u32.l4
+  tags:
+  - u32
+  reviewStatus: draft
+- id: f.X_bilyom
+  kind: frame
+  text:
+    ar: ___ باليوم
+    heTranslit: ___ בִּלְיוֹם
+  he:
+  - ___ ביום
+  importance: 3
+  audio: []
+  introducedIn: u32.l4
+  tags:
+  - u32
+  reviewStatus: draft
+- id: c.abl_elakel
+  kind: chunk
+  text:
+    ar: قبل الأكل
+    heTranslit: אַבְּל אִלְאַכֶל
+  he:
+  - לפני האוכל
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u32.l4
+  tags:
+  - u32
+  reviewStatus: draft
+- id: c.ba3d_elakel
+  kind: chunk
+  text:
+    ar: بعد الأكل
+    heTranslit: בַּעְד אִלְאַכֶל
+  he:
+  - אחרי האוכל
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u32.l4
+  tags:
+  - u32
+  reviewStatus: draft
+- id: w.hasasiyye
+  kind: word
+  text:
+    ar: حساسية
+    heTranslit: חַסַּאסִיֶּה
+  he:
+  - אלרגיה; רגישות
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u32.l4
+  tags:
+  - u32
+  reviewStatus: draft
+- id: w.antibiyotik
+  kind: word
+  text:
+    ar: أنتيبيوتيك
+    heTranslit: אַנְתִיבְּיוֹתִיכּ
+  he:
+  - אנטיביוטיקה
+  importance: 4
+  pos: noun
+  audio: []
+  introducedIn: u32.l5
+  tags:
+  - u32
+  reviewStatus: draft
+- id: w.sharaab
+  kind: word
+  text:
+    ar: شراب
+    heTranslit: שַרַאבּ
+  he:
+  - סירופ (תרופה)
+  importance: 4
+  pos: noun
+  audio: []
+  introducedIn: u32.l5
+  tags:
+  - u32
+  reviewStatus: draft
+- id: w.ibre
+  kind: word
+  text:
+    ar: إبرة
+    heTranslit: אִבְּרַה
+  he:
+  - זריקה (מילולית "מחט")
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u32.l5
+  tags:
+  - u32
+  reviewStatus: draft
+- id: c.ishrab
+  kind: chunk
+  text:
+    ar: اشرب / اشربي
+    heTranslit: אִשְרַבּ / אִשְרְבִּי
+    byGender:
+      m:
+        ar: اشرب
+        heTranslit: אִשְרַבּ
+      f:
+        ar: اشربي
+        heTranslit: אִשְרְבִּי
+  he:
+  - "{שתה|שתי}"
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u32.l5
+  tags:
+  - u32
+  reviewStatus: draft
+- id: c.irtah
+  kind: chunk
+  text:
+    ar: ارتاح / ارتاحي
+    heTranslit: אִרְתַּאח / אִרְתַּאחִי
+    byGender:
+      m:
+        ar: ارتاح
+        heTranslit: אִרְתַּאח
+      f:
+        ar: ارتاحي
+        heTranslit: אִרְתַּאחִי
+  he:
+  - "{נוח|נוחי}"
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u32.l5
+  tags:
+  - u32
+  reviewStatus: draft

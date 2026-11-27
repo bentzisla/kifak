@@ -2,8 +2,9 @@
  * Takes the screenshot the report sheet offers (ADR 0011 §4a) with react-native-view-shot's `captureScreen`: on Android the
  * activity's content view, on iOS the key window, on the web `document.body` drawn again by html2canvas (so a web
  * screenshot can differ from the page in fonts and RTL details; the report says `platform: web`). It is taken BEFORE the
- * sheet opens, so the sheet is never in it. The module is required on first use and every failure is swallowed: a build
- * without the native module (an older dev build) simply offers no screenshot.
+ * sheet opens, so the sheet is never in it. The module is imported on first use (`import()`, so on web html2canvas is a
+ * chunk of its own, not part of the entry JS) and every failure is swallowed: a build without the native module (an
+ * older dev build) simply offers no screenshot.
  */
 import { Dimensions, PixelRatio, Platform } from 'react-native';
 
@@ -15,13 +16,13 @@ type ViewShot = typeof import('react-native-view-shot');
 export const CAPTURE_TIMEOUT_MS = Platform.OS === 'web' ? 2_500 : 1_200;
 
 let module: ViewShot | null | undefined;
-function viewShot(): ViewShot | null {
+async function viewShot(): Promise<ViewShot | null> {
   if (module !== undefined) return module;
   try {
     if (Platform.OS === 'web' && typeof document === 'undefined') {
       module = null;
     } else {
-      module = require('react-native-view-shot') as ViewShot;
+      module = await import('react-native-view-shot');
     }
   } catch {
     module = null; // not linked in this build
@@ -32,7 +33,7 @@ function viewShot(): ViewShot | null {
 /** The screen as it is now, or null (no module, an error, too large, too slow). Never rejects. */
 export async function captureScreenForReport(): Promise<ReportShot | null> {
   try {
-    const vs = viewShot();
+    const vs = await viewShot();
     if (!vs) return null;
     const platform = Platform.OS === 'ios' || Platform.OS === 'android' ? Platform.OS : 'web';
     const { width, height } = Dimensions.get('window');

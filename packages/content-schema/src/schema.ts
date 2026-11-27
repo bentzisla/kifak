@@ -27,6 +27,10 @@ export const ArText = ArTextBase.extend({
   // Who says this text outside a dialogue or story (ADR 0015 §1b): a character id, or "m" / "f" for an unnamed man or
   // woman; its clip is in that voice (core `textVoice`). Omitted: the learner-gender rule. Ignored by older apps.
   speaker: z.string().min(1).optional(),
+  // ADR 0031 §4: this text ships without a clip. Only a `tile_build` answer or a `say_he_to_ar` target (the answer of a new
+  // combination) may carry it (the validator); the clip walk skips it, and the player shows no speaker for it. Older apps
+  // ignore it: the answer is then silent, as any text with no clip.
+  audio: z.literal("none").optional(),
 });
 export type ArText = z.infer<typeof ArText>;
 
@@ -82,6 +86,10 @@ export const DialogueLine = z.strictObject({
   options: z.array(ArText).optional(),
   answer: z.number().int().optional(),
   distractors: z.array(z.string()).optional(),
+  // An unscripted checkpoint turn (I44, schema 8): a learner `speak` line with a `hintHe` that asks an open question. The
+  // learner answers in their own words; `text` is only a model answer, and any answer of a few course words passes
+  // (core `openTurnPasses`). Only in a unit's checkpoint.
+  open: z.literal(true).optional(),
 });
 export type DialogueLine = z.infer<typeof DialogueLine>;
 

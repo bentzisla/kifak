@@ -4,7 +4,7 @@ import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming, type Sh
 
 import { Icon, ProgressBar, mk, radius, space, useTheme } from '@/ui';
 
-import { rowFromRight } from './layout';
+import { endMargin, rowFromRight } from './layout';
 
 /**
  * Top bar: close icon at the start (right) edge, an optional "last explanation" lightbulb, and the lesson ProgressBar
@@ -90,5 +90,5 @@ const styles = StyleSheet.create({
   segmentFill: { height: '100%', borderRadius: radius.pill },
   row: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, height: 56, paddingHorizontal: space.gutter },
   close: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
-  bar: { flex: 1, marginEnd: space.s2 },
+  bar: { flex: 1, [endMargin]: space.s2 },
 });

@@ -72,12 +72,15 @@ exercises:
   - נעים מאוד
   answer: 0
 - kind: listen_select
-  prompt: w.nasra
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.nasra
+  prompt:
+    ar: أنا من الناصرة
+    heTranslit: אַנַא מִן אִנַּאצְרַה
   options:
-  - נצרת
-  - חיפה
-  - עכו
-  - שלום
+  - אני מנצרת
+  - אני מחיפה
+  - מאיפה אתה?
+  - קוראים לי סמירה
   answer: 0
 - kind: say_he_to_ar
   promptHe: אני {בסדר|בסדר}, ברוך השם

@@ -237,8 +237,9 @@ const arOf = (t: ArText, g: Gender): string => resolveGender(t, g).ar;
 type Line = Extract<Exercise, { kind: 'dialogue' }>['lines'][number];
 type Pair = Extract<Exercise, { kind: 'match_pairs' }>['pairs'][number];
 
-export function constituentTextOfDialogueLine(line: Pick<Line, 'text'>, g: Gender): string {
-  return arOf(line.text, g);
+export function constituentTextOfDialogueLine(line: Pick<Line, 'text' | 'open'>, g: Gender): string {
+  // An unscripted turn (I44): its `text` is only a model answer, so no word inside it is credited or blamed.
+  return line.open ? '' : arOf(line.text, g);
 }
 
 export function constituentTextOfPair(pair: Pair, g: Gender): string {
