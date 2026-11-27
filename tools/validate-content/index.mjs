@@ -17,6 +17,7 @@ import {
 } from './tokens.mjs';
 import { arabicTiles, normalizeArabic, stripHebrewForTiles } from './answer-normalize.mjs';
 import { checkTranslitTree } from './translit-check.mjs';
+import { countNewCombinations, formatNewCombinations, warnFewNewCombinations } from './new-combinations.mjs';
 import { checkLevelVocab } from './level-vocab.mjs';
 import { isReadingLetter, lettersNotIn } from './letters.mjs';
 
@@ -1605,6 +1606,7 @@ export function validate(contentDir, options = {}) {
   const unitIds = new Map(); // directory under units/ -> the id in its unit.yaml
   ctx.unitIds = unitIds;
   const recallUnits = []; // per unit in course order, for warnNoEarlierRecall
+  const comboUnits = []; // per unit in course order, for countNewCombinations (ADR 0028 §3)
   const frameItems = new Set(); // ItemIds listed in some unit's `frames`
   ctx.frameItems = frameItems;
 
@@ -1688,6 +1690,7 @@ export function validate(contentDir, options = {}) {
       }
       if (isObj(unit) && unit.section === 0 && unit.readingDrill === true) checkReadingLetters(ctx, loadedLessons, unit);
       recallUnits.push(unitRecallTexts(rel(unitFile), loadedLessons, unit));
+      comboUnits.push({ file: rel(unitFile), unitId: isObj(unit) ? unit.id : undefined, lessons: loadedLessons.map(({ lesson }) => ({ id: lesson.id, exercises: lesson.exercises })) });
 
       // Unit newItems should be covered by some lesson's newItems
       try {
@@ -1707,6 +1710,9 @@ export function validate(contentDir, options = {}) {
   checkCourseUnits(ctx, contentDir, course, unitsDir);
   checkIntroducedIn(ctx, unitLessons);
   warnNoEarlierRecall(ctx, recallUnits);
+  // ADR 0028 §3 (I46): sentences the course never showed whole. Counted for every unit, a warning from u34 on.
+  report.newCombinations = countNewCombinations(comboUnits, [...ctx.lexicon.values()].flatMap(({ item }) => practiceStrings([item.text, item.hearAlso, item.acceptedVariants])));
+  warnFewNewCombinations(report.newCombinations, report);
   warnNotRecycled(ctx, recallUnits);
   checkLevelVocab(contentDir, ctx.lexicon, new Set(unitIds.values()), report);
 
@@ -1834,6 +1840,11 @@ function main() {
     process.exit(2);
   }
   const report = validate(contentDir);
+  // `--new-combinations`: the count of ADR 0028 §3 for every unit, instead of the report.
+  if (args.includes('--new-combinations')) {
+    console.log(formatNewCombinations(report.newCombinations ?? []));
+    process.exit(report.errors.length ? 1 : 0);
+  }
   if (json) {
     console.log(JSON.stringify({
       ok: report.errors.length === 0,
