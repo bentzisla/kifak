@@ -130,3 +130,18 @@ test('--vowel: a word whose letters do not pair up stays as it was, and a table 
   // without --vowel nothing changes
   assert.equal(rt('ربحت', 'רְבִּחְת'), 'ربحتْ');
 });
+
+test('--vowel: a final ة goes out as the heTranslit sounds it, ه for -a and ت for a construct -at (u37 v6, Ben 2026-11-26)', () => {
+  assert.equal(vt('الدكتورة', 'אִדִּכְּתוֹרַה'), 'إِدِّكْتُورَه');
+  assert.equal(vt('الساعة عشرة', 'אִסַּאעַה עַשְרַה'), 'إِسَّاعَه عَشْرَه');
+  assert.equal(vt('ساعة', 'סַאעַת'), 'سَاعَت');
+  // imala words keep the -e
+  assert.equal(vt('مشكلة', 'מֻשְכְּלֶה'), 'مُشْكْلِهْ');
+});
+
+test('--rules / --vowel: آه before a comma gets a full stop (a sigh otherwise)', () => {
+  assert.equal(vt('آه، بستنّاك', 'אַהּ, בַּסְתַנַּאכּ'), 'أه. بَسْتَنَّاكْ');
+  assert.equal(rt('آه، بدّي', 'אַהּ, בִּדִּי'), 'أه. بدّي');
+  assert.equal(text('آه، بدّي', 'אַהּ, בִּדִּי'), 'آه، بدّي');
+});
+
