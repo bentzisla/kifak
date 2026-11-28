@@ -1,5 +1,5 @@
 import type { ArText, Gender, LexiconItem } from '@app/content-schema';
-import { autoTranslit, normalizeArabic } from '@app/core';
+import { autoTranslit, normalizeArabic, type RichPart } from '@app/core';
 
 import { formTranslit } from './formTranslit';
 
@@ -101,3 +101,23 @@ export function inlineTranslit(
 
 /** Sentence punctuation at the end belongs to the Hebrew around the quote, not to the transliteration. */
 const trimEnd = (s: string): string | undefined => s.replace(/[\s.,،؟?!:;]+$/u, '') || undefined;
+
+/** Hebrew vowel points (niqqud), dagesh and the shin dots: what a transliteration carries and a Hebrew meaning does not. */
+const POINTED = /[\u05B0-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/;
+
+/**
+ * Whether the copy right after the quoted Arabic run `parts[i]` already transliterates it: a bracket that opens with
+ * pointed Hebrew, for at least as many words as the run, as in `{ar:بيتي} (בֵּיתִי) = הבית שלי` or with a stressed part,
+ * `{ar:انكسر} ({b:אִנְ}כַּסַר)`. Pure. The explanation then shows its own transliteration only, not the run's beside it as
+ * well (the word was shown twice). A bracket with a Hebrew meaning, `{ar:الأحد} (ראשון)`, is not one, nor one that points
+ * a single word of a longer run, `{ar:وإنتَ بخير} (אִנְתֶה)`.
+ */
+export function translitFollows(parts: readonly RichPart[], i: number): boolean {
+  let after = '';
+  for (const p of parts.slice(i + 1)) {
+    if (p.type === 'ar') break;
+    after += p.text;
+  }
+  const first = after.match(/^\s?\(([^),،]*)/)?.[1];
+  return !!first && POINTED.test(first) && words(first).length >= words(parts[i]?.text ?? '').length;
+}

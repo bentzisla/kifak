@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import course from '../../../../../generated/content/course.json';
 import { lexicon } from '@/data/content';
 
-import { arTextsOf, inlineTranslit, wordTranslits } from './inlineTranslit';
+import { arTextsOf, inlineTranslit, translitFollows, wordTranslits } from './inlineTranslit';
 
 const bundle = course as unknown as CourseBundle;
 const words = (s: string) => s.split(/\s+/).filter(Boolean);
@@ -97,6 +97,25 @@ describe('inlineTranslit: Arabic quoted in an explanation', () => {
     };
     walk(bundle.units);
     expect(missing).toEqual([]);
+  });
+});
+
+describe('translitFollows: a transliteration the copy already gives is not added again', () => {
+  const at = (line: string) => translitFollows(splitRich(line), splitRich(line).findIndex((p) => p.type === 'ar'));
+
+  it('a pointed bracket right after the run transliterates it, a stressed part included', () => {
+    expect(at('כמו {ar:بيتي} (בֵּיתִי) = הבית שלי')).toBe(true);
+    expect(at('{ar:عندي برد} (עִנְדִי בַּרְד, יש לי צינון)')).toBe(true);
+    expect(at('{ar:رايح} (רַא{b:יֵ}ח), עם י')).toBe(true);
+    expect(at('{ar:انكسر} ({b:אִנְ}כַּסַר) = נשבר')).toBe(true);
+  });
+
+  it('a meaning, a bracket further on, or one pointed word of a longer run does not', () => {
+    expect(at('{ar:الأحد} (ראשון)')).toBe(false);
+    expect(at('{ar:بيتي} = הבית שלי (בֵּיתִי)')).toBe(false);
+    expect(at('{ar:وإنتَ بخير} (אִנְתֶה)')).toBe(false);
+    expect(at('{ar:بيتي}{ar:كتير} (כְּתִיר)')).toBe(false);
+    expect(at('סוף: {ar:بيتي}')).toBe(false);
   });
 });
 

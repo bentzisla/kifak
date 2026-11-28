@@ -6,6 +6,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useAppStore } from '@/data';
 import { AppText, fonts, inlineArabicFontSize, lineHeightWithInlineArabic, space, type, useTheme } from '@/ui';
 
+import { translitFollows } from '../inlineTranslit';
 import { explanationTranslit } from '../text';
 import { rowFromRight } from './layout';
 import { tipLines } from './tipLines';
@@ -50,7 +51,8 @@ export function markArabic(s: string): string {
 /**
  * One line of Hebrew copy with `{ar:…}` / `{b:…}` markup. `{ar:…}` words are tappable inside a lesson (elsewhere they stay
  * inline Arabic), and each Arabic run is followed by its transliteration in brackets when `translit` gives one (Ben's
- * report 2026-11-03: an explanation in Arabic alone is lost on a learner who does not read the script).
+ * report 2026-11-03: an explanation in Arabic alone is lost on a learner who does not read the script), unless the copy
+ * already gives it in brackets right after the run (`translitFollows`).
  */
 export function RichLine({
   line,
@@ -85,7 +87,8 @@ export function RichLine({
         }
         if (p.type !== 'ar') return <Text key={i}>{p.text}</Text>;
         const ws = p.text.split(/\s+/).filter(Boolean);
-        const tr = translit?.(p.text);
+        // The copy's own "(תעתיק)" right after the Arabic stands alone, so the word is not transliterated twice.
+        const tr = translitFollows(parts, i) ? undefined : translit?.(p.text);
         return (
           <Text key={i}>
             {ws.map((w, j) => (
