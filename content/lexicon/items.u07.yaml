@@ -183,7 +183,8 @@ items:
     introducedIn: u07.l2
     tags:
       - u07
-    reviewStatus: draft
+    reviewStatus: native_approved
+    reviewedBy: teacher-galilee
   - id: w.bint
     kind: word
     importance: 2
@@ -308,7 +309,8 @@ items:
     introducedIn: u07.l3
     tags:
       - u07
-    reviewStatus: draft
+    reviewStatus: native_approved
+    reviewedBy: teacher-galilee
   - id: c.mashallah
     kind: chunk
     importance: 2
@@ -543,7 +545,8 @@ items:
     introducedIn: u07.l6
     tags:
       - u07
-    reviewStatus: draft
+    reviewStatus: native_approved
+    reviewedBy: teacher-galilee
   - id: w.mara
     kind: word
     importance: 1

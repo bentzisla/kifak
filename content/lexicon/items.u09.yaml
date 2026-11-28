@@ -89,7 +89,8 @@ items:
   introducedIn: u09.l1
   tags:
   - u09
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.biddak_takol
   kind: chunk
   importance: 1
@@ -260,7 +261,8 @@ items:
   introducedIn: u09.l3
   tags:
   - u09
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.helw
   kind: word
   importance: 1
@@ -548,7 +550,8 @@ items:
   introducedIn: u09.l5
   tags:
   - u09
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.ghada
   kind: word
   importance: 1
@@ -582,7 +585,8 @@ items:
   introducedIn: u09.l5
   tags:
   - u09
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # Catch-up lessons (ADR 0023): u09.l7 (table), u09.l8 (dishes, liking).
 # TODO(native): كبّاية — kubbāye (כֻּבַּאיֶה) is the everyday "glass" here, or كاسة / كاس?
 # TODO(native): معلقة — maʕlaʔa (מַעְלַאַה) with ق as א; or maʕla'a pronounced maʕlaʔa / miʕlaʔa?

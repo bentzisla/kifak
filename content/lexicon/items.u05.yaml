@@ -16,7 +16,8 @@ items:
   introducedIn: u05.l1
   tags:
   - u05
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: f.ween_X
   kind: frame
   importance: 1
@@ -157,7 +158,8 @@ items:
   introducedIn: u05.l2
   tags:
   - u05
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.mahatta
   kind: word
   importance: 3
@@ -185,7 +187,8 @@ items:
   introducedIn: u05.l2
   tags:
   - u05
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.ween_elhammam
   kind: chunk
   importance: 2
@@ -227,7 +230,8 @@ items:
   introducedIn: u05.l3
   tags:
   - u05
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.bayt
   kind: word
   importance: 1
@@ -419,7 +423,8 @@ items:
   introducedIn: u05.l6
   tags:
   - u05
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): ADR 0023 catch-up (u05.l7). جنوب: ג'נוּבּ with ج = ž as everywhere in the course?
 - id: w.janoob
   kind: word
