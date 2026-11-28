@@ -87,6 +87,31 @@ exercises:
   target:
     ar: عندي سؤال
     heTranslit: עִנְדִי סֻאַאל
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: جواب
+      heTranslit: ג'ַוַאבּ
+    he: תשובה
+  - ar:
+      ar: سؤال
+      heTranslit: סֻאַאל
+    he: שאלה
+  - ar:
+      ar: بدّي أسألَك / بدّي أسألِك
+      heTranslit: בִּדִּי אַסְאַלַכּ / בִּדִּי אַסְאַלִכּ
+      byGender:
+        m:
+          ar: بدّي أسألَك
+          heTranslit: בִּדִּי אַסְאַלַכּ
+        f:
+          ar: بدّي أسألِك
+          heTranslit: בִּדִּי אַסְאַלִכּ
+    he: אני רוצה לשאול אותך
+  - ar:
+      ar: حدا
+      heTranslit: חַדַא
+    he: מישהו
 - kind: say_he_to_ar
   promptHe: מה התשובה?
   target:

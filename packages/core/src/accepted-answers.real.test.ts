@@ -43,15 +43,15 @@ describe('natural answers the course accepts (audit 2026-10-25)', () => {
       expect(checkAnswer(ex('u14.l4', 18, 'say_he_to_ar'), said('عندي اجتماع يوم الخميس'), ctx(g)).verdict).toBe('correct');
       expect(checkAnswer(ex('u12.l3', 14, 'say_he_to_ar'), said('بشتغل بشركة بحيفا'), ctx(g)).verdict).toBe('correct');
       expect(checkAnswer(ex('u15.l3', 16, 'say_he_to_ar'), said('عندها تلفون'), ctx(g)).verdict).toBe('correct');
-      expect(checkAnswer(ex('u04.l4', 9, 'type_ar'), typedAr('سميرة عندها موبايل'), ctx(g)).verdict).toBe('correct');
+      expect(checkAnswer(ex('u04.l4', 10, 'type_ar'), typedAr('سميرة عندها موبايل'), ctx(g)).verdict).toBe('correct');
       expect(checkAnswer(ex('u24.l3', 13, 'say_he_to_ar'), said('رحت عند الدكتور لأنّو عندي حرارة'), ctx(g)).verdict).toBe('correct');
       expect(checkAnswer(ex('u15.l3', 15, 'say_he_to_ar'), said('بحكي معك بعدين'), ctx(g)).verdict).toBe('correct');
     });
 
     it(`dialogue say lines: the obvious Arabic for the hint (CD-04, CD-08) (${g})`, () => {
       expect(checkAnswer(sayLine('u25.l3', 16, 'يسلمو يا كريم!'), said('شكرا يا كريم'), ctx(g)).verdict).toBe('correct');
-      expect(checkAnswer(sayLine('u27.l5', 13, 'بدّك إشي؟'), said('بدك شي'), ctx(g)).verdict).toBe('correct');
-      const manager = sayLine('u29.l5', 11, 'ممكن تحكي مع المدير، لو سمحت؟ ضروري!');
+      expect(checkAnswer(sayLine('u27.l5', 14, 'بدّك إشي؟'), said('بدك شي'), ctx(g)).verdict).toBe('correct');
+      const manager = sayLine('u29.l5', 12, 'ممكن تحكي مع المدير، لو سمحت؟ ضروري!');
       expect(checkAnswer(manager, said('بتقدر تحكي مع المدير لو سمحت ضروري'), ctx(g)).verdict).toBe('correct');
       expect(checkAnswer(ex('u25.l2', 14, 'say_he_to_ar'), said('يسلمو إيديك'), ctx(g)).verdict).toBe('correct');
     });
@@ -67,7 +67,7 @@ describe('natural answers the course accepts (audit 2026-10-25)', () => {
 
     it(`من فضلك wherever "please" is recalled (D17, Ben 2026-10-25) (${g})`, () => {
       expect(checkAnswer(ex('u15.l4', 16, 'say_he_to_ar'), said('بدي شاحن من فضلك'), ctx(g)).verdict).toBe('correct');
-      expect(checkAnswer(sayHeToArAsTypeAr(ex('u04.l4', 12, 'say_he_to_ar')), typedAr('بدي مي، من فضلك'), ctx(g)).verdict).toBe('correct');
+      expect(checkAnswer(sayHeToArAsTypeAr(ex('u04.l4', 13, 'say_he_to_ar')), typedAr('بدي مي، من فضلك'), ctx(g)).verdict).toBe('correct');
       expect(checkAnswer(sayLine('u03.l5', 15, 'صباح النور! بدّي قهوة، لو سمحت.'), said('صباح النور بدي قهوة من فضلك'), ctx(g)).verdict).toBe('correct');
     });
   }

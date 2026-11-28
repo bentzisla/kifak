@@ -88,6 +88,11 @@ Console still lists a foreground service or another surprise, read the merged ma
 
 Do not compare the app with another app by name in the listing (Play's metadata policy).
 
+Checked against docs/00 §1 and ADR 0028 §4 on 2026-11-28 (version 1.10.69): the copy names no level and no time to
+reach one, so it promises nothing beyond the milestones; its numbers hold (33 units, 269 lessons, 1,204 lexicon items).
+Keep it that way: a level or a pace in the listing must be one of docs/00 §1's milestones, with its 15 minutes a day
+and the conversation outside the app. Update the unit count when u34 ships.
+
 **English listing** (optional, for Play's English users):
 
 - Short: Spoken Palestinian Arabic for Hebrew speakers: short lessons, speaking from day one.

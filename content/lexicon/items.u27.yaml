@@ -302,7 +302,8 @@ items:
   introducedIn: u27.l3
   tags:
   - u27
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.3eed_eladha
   kind: chunk
   text:
@@ -394,7 +395,8 @@ items:
   introducedIn: u27.l4
   tags:
   - u27
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.itjawwaz
   kind: chunk
   text:

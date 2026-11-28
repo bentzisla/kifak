@@ -104,6 +104,52 @@ exercises:
   - معصّبة
   - مشتاقة
   answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: فرحان / فرحانة
+      heTranslit: פַרְחַאן / פַרְחַאנֶה
+      byGender:
+        m:
+          ar: فرحان
+          heTranslit: פַרְחַאן
+        f:
+          ar: فرحانة
+          heTranslit: פַרְחַאנֶה
+    he: מאושר / מאושרת
+  - ar:
+      ar: معصّب / معصّبة
+      heTranslit: מְעַצַּבּ / מְעַצְּבֶּה
+      byGender:
+        m:
+          ar: معصّب
+          heTranslit: מְעַצַּבּ
+        f:
+          ar: معصّبة
+          heTranslit: מְעַצְּבֶּה
+    he: עצבני / עצבנית
+  - ar:
+      ar: مشتاق / مشتاقة
+      heTranslit: מִשְתַּאא / מִשְתַּאאַה
+      byGender:
+        m:
+          ar: مشتاق
+          heTranslit: מִשְתַּאא
+        f:
+          ar: مشتاقة
+          heTranslit: מִשְתַּאאַה
+    he: מתגעגע / מתגעגעת
+  - ar:
+      ar: مرتاح / مرتاحة
+      heTranslit: מִרְתַּאח / מִרְתַּאחַה
+      byGender:
+        m:
+          ar: مرتاح
+          heTranslit: מִרְתַּאח
+        f:
+          ar: مرتاحة
+          heTranslit: מִרְתַּאחַה
+    he: רגוע / רגועה
 - kind: say_he_to_ar
   promptHe: סמירה מאושרת היום
   target:

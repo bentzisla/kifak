@@ -80,16 +80,24 @@ exercises:
   - أخوي
   - جوزي
   explainHe: "{ar:عمّ} הוא הדוד מצד אבא, ולכן {ar:ابن عمّي} הוא בן הדוד מצד אבא."
-- kind: listen_type
-  meaningHe: 'יש לי נכד קטן'
-  audio:
-    ar: عندي حفيد زغير
-    heTranslit: עִנְדִי חַפִיד זְע'ִיר
-  answers:
-  - عندي حفيد زغير
-  answersTranslit:
-  - עִנְדִי חַפִיד זְע'ִיר
-  - ענדי חפיד זע'יר
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: حفيد
+      heTranslit: חַפִיד
+    he: נכד
+  - ar:
+      ar: صاحبي
+      heTranslit: צַאחְבִּי
+    he: החבר שלי
+  - ar:
+      ar: مرتي
+      heTranslit: מַרְתִי
+    he: אשתי
+  - ar:
+      ar: ابن عمّي
+      heTranslit: אִבְּן עַמִּי
+    he: בן הדוד שלי (מצד אבא)
 - kind: intro_card
   item: f.3umri_X
 - kind: say_he_to_ar

@@ -123,6 +123,17 @@ exercises:
       ar: كلمة
       heTranslit: כִּלְמֶה
     he: מילה
+  - ar:
+      ar: ترجملي / ترجميلي
+      heTranslit: תַרְגִ'מְלִי / תַרְגִ'מִילִי
+      byGender:
+        m:
+          ar: ترجملي
+          heTranslit: תַרְגִ'מְלִי
+        f:
+          ar: ترجميلي
+          heTranslit: תַרְגִ'מִילִי
+    he: "{תתרגם|תתרגמי} לי"
 - kind: say_he_to_ar
   promptHe: '{בקש|בקשי} מכרים: תתרגם לי, בבקשה.'
   target:

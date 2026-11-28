@@ -101,16 +101,24 @@ exercises:
   answer: 1
   meaningHe: הוא אמר שהוא ילך מחר.
   explainHe: אחרי "אמר" באה {ar:إنّو}. את {ar:اللي} שמים אחרי שם, כמו "הבית ש...".
-- kind: read_select
-  prompt:
-    ar: سمعت إنّو المدير مش جاي اليوم.
-    heTranslit: סְמִעְת אִנּוּ אִלְמֻדִיר מִש גַ'אי אִלְיוֹם.
-  options:
-  - שמעתי שהמנהל לא בא היום.
-  - המנהל שמע שאני לא בא היום.
-  - שמעתי שהמנהל בא היום.
-  - שמעתי את המנהל היום.
-  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: نسيت
+      heTranslit: נְסִית
+    he: שכחתי
+  - ar:
+      ar: هاد رأيي
+      heTranslit: הַאד רַאְיִי
+    he: זאת הדעה שלי
+  - ar:
+      ar: فكّرت
+      heTranslit: פַכַּרְת
+    he: חשבתי (וטעיתי)
+  - ar:
+      ar: ما كنت بعرف
+      heTranslit: מַא כֻּנְת בַּעְרֵף
+    he: לא ידעתי
 - kind: tile_build
   promptHe: הוא אמר שהוא בא מחר
   answer:

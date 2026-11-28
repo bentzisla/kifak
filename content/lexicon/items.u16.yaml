@@ -75,7 +75,8 @@ items:
   introducedIn: u16.l1
   tags:
   - u16
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.ijr
   kind: word
   importance: 3
@@ -281,7 +282,8 @@ items:
   introducedIn: u16.l3
   tags:
   - u16
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.mabsoot
   kind: word
   importance: 1
@@ -306,7 +308,8 @@ items:
   introducedIn: u16.l3
   tags:
   - u16
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.za3laan
   kind: word
   importance: 3
@@ -358,7 +361,8 @@ items:
   introducedIn: u16.l3
   tags:
   - u16
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.khaayef
   kind: word
   importance: 5
@@ -931,4 +935,5 @@ items:
   introducedIn: u16.l11
   tags:
   - u16
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee

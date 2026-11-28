@@ -71,6 +71,17 @@ exercises:
       ar: غرب
       heTranslit: ע'ַרְבּ
     he: מערב
+  - ar:
+      ar: اطلع / اطلعي
+      heTranslit: אִטְלַע / אִטְלַעִי
+      byGender:
+        m:
+          ar: اطلع
+          heTranslit: אִטְלַע
+        f:
+          ar: اطلعي
+          heTranslit: אִטְלַעִי
+    he: "{עלה|עלי}"
 - kind: listen_type
   meaningHe: 'תעלה לאוטובוס.'
   audio:

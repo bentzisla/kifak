@@ -85,6 +85,24 @@ exercises:
   - عمّي
   - أخوي
   - جوزي
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: عمّي
+      heTranslit: עַמִּי
+    he: הדוד שלי (אח של אבא)
+  - ar:
+      ar: خالي
+      heTranslit: ח'ַאלִי
+    he: הדוד שלי (אח של אמא)
+  - ar:
+      ar: عمّتي
+      heTranslit: עַמַּתִי
+    he: הדודה שלי (אחות של אבא)
+  - ar:
+      ar: خالتي
+      heTranslit: ח'ַאלְתִי
+    he: הדודה שלי (אחות של אמא)
 - kind: say_he_to_ar
   promptHe: הדוד שלי (אח של אבא) נשוי
   target:

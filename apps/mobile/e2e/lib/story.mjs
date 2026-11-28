@@ -53,20 +53,32 @@ export async function playStory({ p, ex, click, pause, tiles, rg, shot = async (
   await p.locator(sel('story-intro')).first().waitFor({ timeout: 8000 });
   const heard = await p.evaluate(() => (window.__audioTrace || []).length);
   await shot('story-1-intro');
-  const questionsOnly = storiesPlayed++ === 1 && (await p.locator(sel('story-listen-first')).count()) > 0;
+  // A `listen` story (ADR 0032): the bottom button plays it with no text, and its next press goes to the questions.
+  const listenStory = ex.listen === true;
+  const questionsOnly = listenStory || (storiesPlayed++ === 1 && (await p.locator(sel('story-listen-first')).count()) > 0);
   if (questionsOnly) {
-    // The whole pass plays; then "ישר לשאלות" asks only the checks, each under its hidden line.
-    await click('story-listen-first');
-    await p.locator(sel('story-questions-only')).first().waitFor({ timeout: 180000 });
-    await shot('story-6-heard');
-    await click('story-questions-only');
+    if (listenStory) {
+      if (await p.locator(sel('story-listen-first')).count()) throw new Error('listen story: reading or listening again is offered before the first listen');
+      await click('story-start');
+      await p.locator(sel('story-read-text')).first().waitFor({ timeout: 300000 });
+      await shot('story-6-heard');
+      await click('story-start');
+    } else {
+      // The whole pass plays; then "ישר לשאלות" asks only the checks, each under its hidden line.
+      await click('story-listen-first');
+      await p.locator(sel('story-questions-only')).first().waitFor({ timeout: 180000 });
+      await shot('story-6-heard');
+      await click('story-questions-only');
+    }
     for (const [i, line] of ex.lines.entries()) {
       const check = line.check;
       if (!check) continue;
       for (let k = 0; k < 5 && !(await vis(`story-check-${i}`)); k++) await clickNext();
       await p.locator(sel(`story-check-${i}`)).first().waitFor({ timeout: 5000 });
       const hiddenAt = check.kind === 'reply' ? i - 1 : i;
-      if (hiddenAt >= 0 && !(await vis(`story-hidden-${hiddenAt}`))) throw new Error(`story questions: line ${hiddenAt} is not hidden while check ${i} is open`);
+      // The line a reply answers is already readable when it had a check of its own (answered just before).
+      const shownByOwnCheck = check.kind === 'reply' && ex.lines[hiddenAt]?.check !== undefined;
+      if (hiddenAt >= 0 && !shownByOwnCheck && !(await vis(`story-hidden-${hiddenAt}`))) throw new Error(`story questions: line ${hiddenAt} is not hidden while check ${i} is open`);
       if (check.kind === 'reply') {
         const want = flat(line.text.ar);
         const idx = await p.evaluate(({ i, want }) => {

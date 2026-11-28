@@ -502,6 +502,23 @@ check('story lesson without the question is an error', hasErr(lessonShape((s) =>
 check('story lesson in the wrong order is an error', hasErr(lessonShape((s) => [rs(), s, sp()]), /story lesson must hold exactly/));
 check('story lesson with an extra exercise is an error', hasErr(lessonShape((s) => [s, rs(), rs(), sp()]), /story lesson must hold exactly/));
 check('story lesson with a speak instead of speak_respond is an error', hasErr(lessonShape((s) => [s, rs(), { kind: 'speak', target: ST('مرحبا') }]), /story lesson must hold exactly/));
+// ADR 0032: long input from Section 5.
+const sec5 = (edit) => edit('units/u01-test/unit.yaml', (d) => { d.section = 5; });
+const longStory = (fix) => storyLesson(fix, sec5);
+check('listen: true is an error before Section 5', hasErr(storyLesson((s) => { s.listen = true; }), /is for Section 5 on/));
+check('listen: true passes in Section 5', longStory((s) => { s.listen = true; }).code === 0, JSON.stringify(longStory((s) => { s.listen = true; }).json.errors));
+check('a Section 5 story lesson may ask two questions', longStory((s, d) => { d.exercises.splice(2, 0, rs()); }).code === 0);
+check('a Section 5 story lesson may not ask four questions', hasErr(longStory((s, d) => { d.exercises.splice(2, 0, rs(), rs(), rs()); }), /story lesson must hold exactly/));
+check('a Section 5 story may have 20 lines and three speakers', (() => {
+  const r = longStory((s) => { for (let i = 0; i < 11; i++) s.lines.push(sline(i % 2 ? 'sara' : 'omar', 'مرحبا')); s.lines[10].speaker = 'narrator'; });
+  return r.code === 0 || !hasErr(r, /lines \(must be|speakers besides/);
+})());
+check('a Section 5 story of 41 lines is an error', hasErr(longStory((s) => { for (let i = 0; i < 32; i++) s.lines.push(sline('sara', 'مرحبا')); }), /lines \(must be 8-40\)/));
+check('a long story needs a check for every 10 lines', hasErr(longStory((s) => { for (let i = 0; i < 26; i++) s.lines.push(sline('sara', 'مرحبا')); }), /checks \(must be 4-8\)/));
+check('a monologue of one speaker passes in Section 5', (() => {
+  const r = longStory((s) => { for (const l of s.lines) if (l.speaker === 'omar') { l.speaker = 'sara'; if (l.check?.kind === 'reply') l.check = { kind: 'meaning', optionsHe: ['a', 'b', 'c'], answer: 0 }; } });
+  return !hasErr(r, /speakers besides|must have exactly 2/);
+})());
 check('story lesson with newItems is an error', hasErr(storyLesson((s, d) => { d.newItems = ['w.salam']; }), /story lesson must have empty newItems/));
 check('story lesson with an intro_card is an error', hasErr(storyLesson((s, d) => d.exercises.push({ kind: 'intro_card', item: 'w.salam' })), /must not contain intro_card/));
 check('story exercise is not allowed when course.yaml does not enable it', hasErr(storyLesson(() => {}, (e, tmp) => fs.writeFileSync(path.join(tmp, 'course.yaml'), stringify({ enabledExerciseKinds: ['read_select', 'translate_select', 'speak_respond', 'listen_select', 'tile_build', 'type_ar', 'listen_type', 'intro_card', 'speak', 'dialogue', 'fill_gap', 'match_pairs', 'what_would_you_say', 'tile_build_he', 'type_translit', 'grammar_tip', 'tip_card'] }))), /Exercise kind "story" is not enabled/));
@@ -1264,6 +1281,56 @@ check('MSA in Hebrew copy that names it as book Arabic is a declared contrast', 
 check('MSA in Hebrew copy with no such words is not', !MSA_CONTRAST_CUE.test('אומרים {ar:أريد} קפה.'));
 check('a possessive on a word listed with "my" is the same word', tokenKnown('أختها', new Set(['اختي'])) && tokenKnown('بدّك', new Set(['بدي'])));
 check('the feminine of a listed adjective is the same word', tokenKnown('قريبة', new Set(['قريب'])));
+
+console.log('Pick before recall (Ben, 2026-11-27)');
+const PICK_FIRST = /from memory before any exercise where the learner picks it/;
+/** L1 with exercise kind `kind` moved to just after the intro card of w.marhaba (optionally after `after` too). */
+const pickMut = (kind, after = []) => mutated((edit) => edit(L1, (d) => {
+  const intro = d.exercises.findIndex((e) => e.kind === 'intro_card');
+  const take = (k) => d.exercises.splice(d.exercises.findIndex((e) => e.kind === k), 1)[0];
+  const moved = [...after.map(take), take(kind)];
+  d.exercises.splice(intro + 1, 0, ...moved);
+}));
+check('the valid fixture picks before it types', !hasErr(v, PICK_FIRST));
+const typedFirst = pickMut('type_ar');
+check('a new item typed (type_ar) before any pick of it is an error', hasErr(typedFirst, PICK_FIRST) && typedFirst.json.errors.some((e) => PICK_FIRST.test(e.message) && e.message.includes('w.marhaba')));
+check('...so is a dictation (listen_type)', hasErr(pickMut('listen_type'), PICK_FIRST));
+check('...and a match_pairs before it is a pick', !hasErr(pickMut('type_ar', ['match_pairs']), PICK_FIRST));
+check('...and so is a tile_build (picks tiles)', !hasErr(pickMut('type_ar', ['tile_build']), PICK_FIRST));
+check('...but a speak (repeats what is on screen) is not', hasErr(pickMut('type_ar', ['speak']), PICK_FIRST));
+const sayFirst = mutated((edit) => edit(L1, (d) => {
+  const intro = d.exercises.findIndex((e) => e.kind === 'intro_card');
+  d.exercises.splice(intro + 1, 0, { kind: 'say_he_to_ar', promptHe: 'שלום', target: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' } });
+}));
+check('a say_he_to_ar of a new item before any pick of it is an error (it is typed when speaking is off)', hasErr(sayFirst, PICK_FIRST));
+const reviewTyped = mutated((edit) => edit(L2, (d) => {
+  d.exercises.unshift({ kind: 'type_ar', promptHe: 'שלום', answers: ['مرحبا'] });
+}));
+check('an item of an earlier lesson may be typed at once', !hasErr(reviewTyped, PICK_FIRST));
+
+// ADR 0028 §3 (I46): new combinations.
+{
+  const { countNewCombinations, warnFewNewCombinations } = await import('./new-combinations.mjs');
+  const T = (ar) => ({ ar, heTranslit: 'x' });
+  const say = (ar) => ({ kind: 'say_he_to_ar', promptHe: 'p', target: T(ar) });
+  const units = (unitId) => [
+    { file: 'a/unit.yaml', unitId: 'u01', lessons: [{ id: 'u01.l1', exercises: [{ kind: 'speak', target: T('بدّي قهوة.') }, { kind: 'dialogue', lines: [{ speaker: 'sara', text: T('وين البيت؟') }] }] }] },
+    { file: 'b/unit.yaml', unitId, lessons: [{ id: `${unitId}.l1`, exercises: [
+      say('بدّي قهوة'), // shown whole in u01 (punctuation ignored)
+      say('مرحبا'), // a lexicon item's own text
+      say('بدّي بيت'), // new
+      say('بدّي بيت'), // the same target again: no longer new
+      { kind: 'tile_build', promptHe: 'p', answer: T('وين القهوة؟'), distractors: ['بيت'] }, // new; a distractor is not a line
+      { kind: 'type_ar', promptHe: 'p', answers: ['وين البيت'] }, // a dialogue line of u01
+    ] }] },
+  ];
+  const stats = countNewCombinations(units('u02'), ['مرحبا', 'بيت']);
+  check('new combinations: a target shown whole earlier, an item text and a repeat are not new', stats[1].say.total === 4 && stats[1].say.fresh === 1, JSON.stringify(stats[1]));
+  check('new combinations: tile_build and type_ar are counted apart', stats[1].build.total === 2 && stats[1].build.fresh === 1, JSON.stringify(stats[1]));
+  const warned = (unitId) => { const w = []; warnFewNewCombinations(countNewCombinations(units(unitId), ['مرحبا', 'بيت']), { warn: (...a) => w.push(a) }); return w; };
+  check('new combinations: no warning before u34', warned('u02').length === 0);
+  check('new combinations: under a third warns from u34', warned('u34').length === 1 && /1 of 4 say_he_to_ar/.test(warned('u34')[0][2]), JSON.stringify(warned('u34')));
+}
 
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

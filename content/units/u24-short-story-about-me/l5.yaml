@@ -30,6 +30,24 @@ exercises:
   examples:
   - ar: آخر الأسبوع رحت على حيفا.
     heTranslit: אַאח'ִר אִלְאֻסְבּוּע רֻחְת עַלַא חֵיפַא.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: آخر الأسبوع
+      heTranslit: אַאח'ִר אִלְאֻסְבּוּע
+    he: סוף שבוע
+  - ar:
+      ar: قصّة
+      heTranslit: אִצַּה
+    he: סיפור
+  - ar:
+      ar: رجعت
+      heTranslit: רְגִ'עְת
+    he: חזרתי
+  - ar:
+      ar: قبل شوي
+      heTranslit: אַבְּל שְוַיּ
+    he: לפני רגע
 - kind: listen_type
   audio: c.akher_usbu3
   answers:

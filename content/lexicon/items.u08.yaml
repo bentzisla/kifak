@@ -20,7 +20,8 @@ items:
   introducedIn: u08.l1
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: f.shu_X
   kind: frame
   importance: 2
@@ -68,7 +69,8 @@ items:
   introducedIn: u08.l1
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.meen_hada
   kind: chunk
   importance: 3
@@ -126,7 +128,8 @@ items:
   introducedIn: u08.l1
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.leesh
   kind: word
   importance: 1
@@ -143,7 +146,8 @@ items:
   introducedIn: u08.l2
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: f.leesh_X
   kind: frame
   importance: 2
@@ -210,7 +214,8 @@ items:
   introducedIn: u08.l2
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): شو في ما في؟ — confirm very common spoken Palestinian greeting between friends, understood everywhere (spec §11 q3).
 - id: c.shu_fi_ma_fi
   kind: chunk
@@ -278,7 +283,8 @@ items:
   introducedIn: u08.l3
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.maa_meen
   kind: chunk
   importance: 2
@@ -292,7 +298,8 @@ items:
   introducedIn: u08.l3
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.yaani
   kind: word
   importance: 2
@@ -340,7 +347,8 @@ items:
   introducedIn: u02.l8
   tags:
     - u02
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): ما فهمت — same form for male/female speaker about themselves; frozen past, no ما…ش (spec §11 q5).
 - id: c.ma_fhimt
   kind: chunk
@@ -428,7 +436,8 @@ items:
   introducedIn: u08.l6
   tags:
     - u08
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.kaman_marra
   kind: chunk
   importance: 2

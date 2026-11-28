@@ -84,6 +84,24 @@ exercises:
   - המזגן תוקן היום. זה לא דחוף.
   - אתה יכול לבוא מחר? זה לא דחוף.
   answer: 1
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مقطوع / مقطوعة
+      heTranslit: מַאְטוּע / מַאְטוּעַה
+    he: מנותק, לא זורם (מים, חשמל) / מנותקת, לא זורמת (מים, חשמל)
+  - ar:
+      ar: فنّي
+      heTranslit: פַנִּי
+    he: טכנאי
+  - ar:
+      ar: رح ييجي
+      heTranslit: רַח יִיגִ'י
+    he: הוא יבוא
+  - ar:
+      ar: تصليح
+      heTranslit: תַצְלִיח
+    he: תיקון
 - kind: listen_type
   meaningHe: 'אין מים מהבוקר.'
   audio:

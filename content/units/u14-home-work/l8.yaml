@@ -93,6 +93,28 @@ exercises:
   - على
   - ثلّاجة
   - ضو
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: تلفزيون
+      heTranslit: תִלְפִזְיוֹן
+    he: טלוויזיה
+  - ar:
+      ar: أوضة نوم
+      heTranslit: אוֹצ'ִת נוֹם
+    he: חדר שינה
+  - ar:
+      ar: ثلّاجة
+      heTranslit: תַלַּאגֶ'ה
+    he: מקרר
+  - ar:
+      ar: ضو
+      heTranslit: צַ'ו
+    he: אור
+  - ar:
+      ar: طفّي
+      heTranslit: טַפִּי
+    he: כבה
 - kind: say_he_to_ar
   promptHe: הטלוויזיה בסלון
   target:
@@ -168,11 +190,14 @@ exercises:
         ar: طفّي الضو، لو سمحتِ.
         heTranslit: טַפִּי אִצַּ'ו, לַו סַמַחְתִּי.
         translitOverride: true
-- kind: listen_type
-  audio:
+- kind: listen_select
+  prompt:
     ar: المفتاح تحت التخت.
     heTranslit: אִלְמִפְתַאח תַחְת אִתַּחְ'תּ.
-  answers:
-  - المفتاح تحت التخت.
+  options:
+  - המפתח מתחת למיטה.
+  - חדר שינה
+  - מקרר
+  - טלוויזיה
+  answer: 0
   explainHe: "{ar:تحت التخت} = מתחת למיטה."
-  meaningHe: המפתח מתחת למיטה.

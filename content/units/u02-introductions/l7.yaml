@@ -64,6 +64,24 @@ exercises:
   - وين
   answer: 0
   explainHe: "{ar:أصلي من} = במקור אני מ-."
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: من وين أصلَك؟
+      heTranslit: מִן וֵין אַצְלַכּ?
+    he: מאיפה אתה במקור?
+  - ar:
+      ar: أصل
+      heTranslit: אַצְל
+    he: מקור
+  - ar:
+      ar: حيفا
+      heTranslit: חֵיפַא
+    he: חיפה
+  - ar:
+      ar: عكّا
+      heTranslit: עַכַּא
+    he: עכו
 - kind: say_he_to_ar
   promptHe: "{שאל|שאלי} את כרים: מאיפה אתה במקור?"
   target:

@@ -76,6 +76,28 @@ exercises:
   explainHe: "הגבר רחוק, ולכן {ar:هداك} ולא {ar:هاد}."
 - kind: intro_card
   item: w.hadok
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: هدوك
+      heTranslit: הַדוֹכּ
+    he: ההם
+  - ar:
+      ar: زلمة
+      heTranslit: זַלַמֶה
+    he: גבר
+  - ar:
+      ar: مرة
+      heTranslit: מַרַה
+    he: אישה
+  - ar:
+      ar: بيبي
+      heTranslit: בֵּיבִּי
+    he: תינוק
+  - ar:
+      ar: هديك
+      heTranslit: הַדִיכּ
+    he: ההיא
 - kind: listen_type
   meaningHe: 'ההם הילדים של אחי'
   audio:
