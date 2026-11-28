@@ -25,12 +25,12 @@ repository (it holds Ben's own sentences).
 
 ## 2. Where her notebook differs from the course
 
-Nothing here was changed (ADR 0024: no taught form is replaced without a decision). Each row is also in
+Nothing here was changed in this pass (ADR 0024: no taught form is replaced without a decision). Ben decided on 2026-11-28: T1 accepted, T2–T4 stay as they are. Each row is also in
 [the native backlog](../../native-review-backlog.md) §4 or was already decided.
 
 | Id | Her notebook | The course | Status |
 |---|---|---|---|
-| T1 | "When" is وينتا; لحدّ وينتا "until when" | `w.emta` إيمتى, with متى as hear-also; وينتا is nowhere | New. Proposed: accept وينتا as a typed and spoken answer and add it as hear-also on `w.emta` (an attested form may be accepted). Backlog N11 |
+| T1 | "When" is وينتا; لحدّ وينتا "until when" | `w.emta` إيمتى, with متى as hear-also; وينتا is nowhere | Ben, 2026-11-28: accepted. وينتا counts in every typed and spoken answer and is hear-also on `w.emta` (1.10.71, DL-33); إيمتى stays the taught form. Backlog N11 |
 | T2 | ممتاز as an answer to "how are you" is marked "no inflection" | `w.mumtaaz` ممتاز / ممتازة | New. Probably about the answer only (she writes جواب ممتاز for a noun). Backlog N12 |
 | T3 | "Finger" is vocalized أُصْبَع | `w.isba3` إصبع, אִצְבַּע | New. Backlog N12 |
 | T4 | مشوار for a three-week trip abroad | `w.mishwaar` glossed "errand; a short ride" | New. Backlog N12 |
