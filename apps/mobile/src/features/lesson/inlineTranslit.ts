@@ -78,6 +78,8 @@ export function arTextsOf(o: unknown, out: ArText[] = []): ArText[] {
 }
 
 const key = (s: string): string[] => words(normalizeArabic(s));
+/** The words of `s` as written, vowels kept, without the punctuation they carry. */
+const exactKey = (s: string): string[] => words(s.normalize('NFC')).map(bareWord).filter(Boolean);
 
 /** A context text written as two forms («سكّر / سكّري», «סַכֵּר / סַכְּרִי»), as each form on its own, so that one lines up. */
 const slashSplit = (t: ArText): ArText[] => {
@@ -86,8 +88,16 @@ const slashSplit = (t: ArText): ArText[] => {
   return ars.length >= 2 && ars.length === trs.length ? ars.map((ar, i) => ({ ar, heTranslit: trs[i]! })) : [t];
 };
 
-/** The transliteration of `run` taken from a context text that contains it word for word, if any. */
+/**
+ * The transliteration of `run` taken from a context text that contains it word for word, if any: first one written as
+ * the run is, its vowels included (بحكيكِ is the f form of «بحكيك / بحكيكِ», not the first form that matches without
+ * them), then one that matches with the vowels and the hamza forms left out.
+ */
 function fromContext(run: string, context: readonly ArText[]): string | undefined {
+  return matchIn(run, context, exactKey) ?? matchIn(run, context, key);
+}
+
+function matchIn(run: string, context: readonly ArText[], key: (s: string) => string[]): string | undefined {
   const want = key(run);
   if (!want.length) return undefined;
   for (const t of context) {

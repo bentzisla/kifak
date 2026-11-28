@@ -118,6 +118,12 @@ describe('inlineTranslit reads a run as the course does (Ben\'s review 2026-11-2
     expect(nfc(inlineTranslit('السوق', 'm', lexicon))).toBe(nfc('אִסּוּא'));
   });
 
+  it('a run with its vowels written reads as the example written the same: بحكيكِ is the f form, not the first form', () => {
+    const examples = [{ ar: 'بحكيك بعدين. / بحكيكِ بعدين.', heTranslit: 'בַּחְכִּיכּ בַּעְדֵין. / בַּחְכִּיכִּ בַּעְדֵין.' }];
+    expect(inlineTranslit('بحكيكِ', 'm', lexicon, examples)).toBe('בַּחְכִּיכִּ');
+    expect(inlineTranslit('بحكيك', 'f', lexicon, examples)).toBe('בַּחְכִּיכּ');
+  });
+
   it("a homograph reads as the card's own text has it: سكّر الباب is close the door, not sugar", () => {
     const examples = [{ ar: 'سكّر / سكّري', heTranslit: 'סַכֵּר / סַכְּרִי' }];
     expect(inlineTranslit('سكّر الباب', 'm', lexicon, examples)).toBe('סַכֵּר אִלְבַּאבּ');
