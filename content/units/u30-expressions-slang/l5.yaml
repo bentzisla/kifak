@@ -98,7 +98,7 @@ exercises:
     text:
       ar: إن شاء الله خير؟ شو صار؟
       heTranslit: אִנְשַאלְלַה ח'ֵיר? שוּ צַאר?
-    userTask: say
+    userTask: speak
     hintHe: 'מקווה שהכול בסדר? מה קרה?'
   - speaker: majd
     text:
@@ -140,7 +140,7 @@ exercises:
     text:
       ar: الساعة عشرة الصبح، ماشي؟
       heTranslit: אִסַּאעַה עַשְׁרַה אִצֻּבְּח, מַאשִי?
-    userTask: speak
+    userTask: say
     hintHe: 'בעשר בבוקר, בסדר?'
   - speaker: majd
     text:
