@@ -118,14 +118,17 @@ export function TipBody({
   variant = 'heBody',
   color,
   relaxed,
+  context,
 }: {
   text: string;
   variant?: 'heBody' | 'heSmall';
   color?: string;
   /** More air between lines, for a full-screen card. */
   relaxed?: boolean;
+  /** The card's own Arabic (its examples), whose transliteration wins for the Arabic quoted in the text. Memoized. */
+  context?: readonly ArText[];
 }) {
-  const translit = useRunTranslit();
+  const translit = useRunTranslit(undefined, context);
   return (
     <View style={[styles.wrap, relaxed && styles.relaxed]}>
       {tipLines(text).map((raw, i) => {

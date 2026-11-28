@@ -100,6 +100,56 @@ describe('inlineTranslit: Arabic quoted in an explanation', () => {
   });
 });
 
+describe('inlineTranslit reads a run as the course does (Ben\'s review 2026-11-28)', () => {
+  const nfc = (s: string | undefined) => s?.normalize('NFC');
+
+  it('one form of an item written as two, not both: «נְצ\'ִיפֶה», not «נְצ\'ִיף / נְצ\'ִיפֶה»', () => {
+    expect(nfc(inlineTranslit('الطاولة نضيفة', 'm', lexicon))).toBe(nfc("אִטַּאוְלֶה נְצ'ִיפֶה"));
+    expect(inlineTranslit('فيه', 'm', lexicon)).toBe('פִיה');
+  });
+
+  it("a chunk across words, with the run's own comma and not the source's question mark", () => {
+    expect(inlineTranslit('لو سمحت، في حمّام؟', 'm', lexicon)).toBe('לַו סַמַחְתּ, פִי חַמַּאם');
+    expect(inlineTranslit('ليش بتحكي معي عربيّ؟', 'm', lexicon)).toBe('לֵיש בְּתִחְכִּי מַעִי עַרַבִּי');
+  });
+
+  it('ال before a word the lexicon knows: אִלְ, or the sun letter doubled', () => {
+    expect(nfc(inlineTranslit('البنك', 'm', lexicon))).toBe(nfc('אִלְבַּנְכּ'));
+    expect(nfc(inlineTranslit('السوق', 'm', lexicon))).toBe(nfc('אִסּוּא'));
+  });
+
+  it("a homograph reads as the card's own text has it: سكّر الباب is close the door, not sugar", () => {
+    const examples = [{ ar: 'سكّر / سكّري', heTranslit: 'סַכֵּר / סַכְּרִי' }];
+    expect(inlineTranslit('سكّر الباب', 'm', lexicon, examples)).toBe('סַכֵּר אִלְבַּאבּ');
+    expect(inlineTranslit('ما بدّي سكّر', 'm', lexicon)).toBe('מַא בִּדִּי סֻכַּר');
+  });
+
+  it('no explanation of the course shows two forms beside one form, or punctuation inside a word', () => {
+    const bad: string[] = [];
+    const walk = (o: unknown): void => {
+      if (!o || typeof o !== 'object') return;
+      if (Array.isArray(o)) return o.forEach(walk);
+      const r = o as Record<string, any>;
+      for (const k of ['explainHe', 'bodyHe']) {
+        if (typeof r[k] !== 'string') continue;
+        const ctx = k === 'explainHe' ? arTextsOf(r) : arTextsOf(r.examples ?? []);
+        for (const p of splitRich(r[k] as string)) {
+          if (p.type !== 'ar') continue;
+          for (const g of ['m', 'f'] as const) {
+            const tr = inlineTranslit(p.text, g, lexicon, ctx) ?? '';
+            const twoForms = tr.includes(' / ') && !p.text.includes('/');
+            const strayMark = /[،؟]/.test(tr) || (/\?\s*\S/.test(tr) && !/[؟?]\s*\S/.test(p.text));
+            if (twoForms || strayMark) bad.push(`${p.text} => ${tr}`);
+          }
+        }
+      }
+      Object.values(r).forEach(walk);
+    };
+    walk(bundle.units);
+    expect(bad).toEqual([]);
+  });
+});
+
 describe('translitFollows: a transliteration the copy already gives is not added again', () => {
   const at = (line: string) => translitFollows(splitRich(line), splitRich(line).findIndex((p) => p.type === 'ar'));
 
