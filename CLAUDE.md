@@ -18,7 +18,7 @@ pnpm install                 # pnpm workspace: packages/*, tools/*, apps/*, back
 pnpm check                   # THE gate: validate-content, build-content, typecheck, test, lint, through Turborepo (`pnpm check:force` reruns all)
 pnpm lint                    # ESLint alone (eslint.config.mjs: bugs and React hook deps, no formatting rules)
 node --test tools/tts-eleven # the audio gate (also inside pnpm test); see tools/tts-eleven/README.md
-pnpm validate-content        # content rules (exit 0 ok, 1 errors); --json via node tools/validate-content/index.mjs content --json
+pnpm validate-content        # content rules (exit 0 ok, 1 errors); --json via node tools/validate-content/index.mjs content --json; --new-combinations prints ADR 0028 §3's count per unit
 node tools/doc-lint/index.mjs   # docs: links, backticked repo paths, pnpm scripts, ADR amendments (also in pnpm test)
 pnpm build-content           # YAML -> generated/content/course.json (core tests and the app read it); APP_BUNDLE=section1 bundles Sections 0-1 only
 pnpm --filter @app/core exec vitest run src/engine   # one area of core

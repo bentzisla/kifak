@@ -1274,5 +1274,29 @@ check('MSA in Hebrew copy with no such words is not', !MSA_CONTRAST_CUE.test('א
 check('a possessive on a word listed with "my" is the same word', tokenKnown('أختها', new Set(['اختي'])) && tokenKnown('بدّك', new Set(['بدي'])));
 check('the feminine of a listed adjective is the same word', tokenKnown('قريبة', new Set(['قريب'])));
 
+// ADR 0028 §3 (I46): new combinations.
+{
+  const { countNewCombinations, warnFewNewCombinations } = await import('./new-combinations.mjs');
+  const T = (ar) => ({ ar, heTranslit: 'x' });
+  const say = (ar) => ({ kind: 'say_he_to_ar', promptHe: 'p', target: T(ar) });
+  const units = (unitId) => [
+    { file: 'a/unit.yaml', unitId: 'u01', lessons: [{ id: 'u01.l1', exercises: [{ kind: 'speak', target: T('بدّي قهوة.') }, { kind: 'dialogue', lines: [{ speaker: 'sara', text: T('وين البيت؟') }] }] }] },
+    { file: 'b/unit.yaml', unitId, lessons: [{ id: `${unitId}.l1`, exercises: [
+      say('بدّي قهوة'), // shown whole in u01 (punctuation ignored)
+      say('مرحبا'), // a lexicon item's own text
+      say('بدّي بيت'), // new
+      say('بدّي بيت'), // the same target again: no longer new
+      { kind: 'tile_build', promptHe: 'p', answer: T('وين القهوة؟'), distractors: ['بيت'] }, // new; a distractor is not a line
+      { kind: 'type_ar', promptHe: 'p', answers: ['وين البيت'] }, // a dialogue line of u01
+    ] }] },
+  ];
+  const stats = countNewCombinations(units('u02'), ['مرحبا', 'بيت']);
+  check('new combinations: a target shown whole earlier, an item text and a repeat are not new', stats[1].say.total === 4 && stats[1].say.fresh === 1, JSON.stringify(stats[1]));
+  check('new combinations: tile_build and type_ar are counted apart', stats[1].build.total === 2 && stats[1].build.fresh === 1, JSON.stringify(stats[1]));
+  const warned = (unitId) => { const w = []; warnFewNewCombinations(countNewCombinations(units(unitId), ['مرحبا', 'بيت']), { warn: (...a) => w.push(a) }); return w; };
+  check('new combinations: no warning before u34', warned('u02').length === 0);
+  check('new combinations: under a third warns from u34', warned('u34').length === 1 && /1 of 4 say_he_to_ar/.test(warned('u34')[0][2]), JSON.stringify(warned('u34')));
+}
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

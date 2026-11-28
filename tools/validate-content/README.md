@@ -10,6 +10,7 @@ Validates `content/` against `docs/05-content-schema.md` §2 (types) and §3 (va
 # from the repo root
 pnpm validate-content                              # node tools/validate-content/index.mjs content
 node tools/validate-content/index.mjs content --json   # machine-readable, for CI and agents
+node tools/validate-content/index.mjs content --new-combinations   # ADR 0028 §3: per unit, how many say_he_to_ar / tile_build / type_ar answers no earlier line shows whole
 
 # self-tests (about 380 checks; each one validates a one-defect copy of a fixture)
 pnpm --filter validate-content test                # node tools/validate-content/test.mjs
@@ -74,6 +75,8 @@ Everything is an error unless it is listed under "Warnings".
 - An MSA blocklist hit inside `{ar:…}` in Hebrew copy, outside `msaContrast` (TCP-06; a deliberate contrast such as u19's culture card is allowed to stay); a `fill_gap` sentence whose Arabic and `heTranslit` word counts differ (the transliteration row is hidden).
 - `match_pairs` with fewer than 4 or more than 5 pairs; a `read_select` / `listen_select` fragment prompt (two sentences, every option 3 words or fewer); a grammar item with an examples list and no `heExamples`; a lesson file not listed in `unit.lessons`; a unit `newItem` that is no lesson's `newItem`; a missing `lint/msa-blocklist.yaml` or `units/`.
 - Not implemented: docs/05's "audio manifest covers every `native_approved` item". The clip map is built from the clip manifest instead (`tools/tts-azure`), audio coverage is `tools/tts-eleven/azure-legacy.test.mjs`, and there are no `native_approved` items yet.
+
+- New combinations (ADR 0028 §3, `new-combinations.mjs`): in a unit from u34 on, a lesson where fewer than a third of the `say_he_to_ar` targets are new. A target is new when its Arabic (punctuation and marks ignored, every address form) is not a lexicon item's text and not any Arabic of an earlier unit, lesson or exercise (wrong tiles and `explainHe` are not lines). `--new-combinations` prints the count for every unit.
 
 ## Fixtures and self-tests
 
