@@ -143,6 +143,8 @@ grep -rn "TODO(native" content
 
 Per unit on 2026-10-28, before the 2026-11 catch-up lessons (unit files and lessons): u01 3 · u02 8 · u03 7 · u04 5 · u05 8 · u06 5 · u07 10 · u08 9 · u09 36 · u10 36 · u11 23 · u12 26 · u13 33 · u14 35 · u15 34 · u16 36 · u17 28 · u18 30 · u19 31 · u20 30 · u21 33 · u22 35 · u23 42 · u24 31 · u25 14 · u26 20 · u27 17 · u28 23 · u29 23. Lexicon: items.yaml 3 and items.u02–u12 89.
 
+u34 (written 2026-11-22) keeps its questions the same way: 5 `# TODO(native)` lines at the top of its `unit.yaml` (ما تخاف or لا تخاف, the spelling of كول, قلّب and اقلب, زهرة for cauliflower, على نار هادية).
+
 Many duplicate a spec question (§6) or a row above, and some are already answered by the teacher's notes (for u17–u24: رحت ruḥt, نمت nimt, حكت, ما رح also used, لسّا needs ما). They have no ids and no ranking (SRC-11). When a reviewer is available, close the answered ones first and fold the rest into the review batches.
 
 ## 8. When a native is available

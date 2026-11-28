@@ -1,0 +1,155 @@
+id: u34.l2
+type: frame
+titleHe: אל תלך
+newItems:
+- g.neg_imperative
+- c.la_trooh
+- c.la_trouhu
+- c.ma_tkhaaf
+- c.la_tinsa
+- c.la_tihki
+- c.deer_baalak
+reviewItems:
+- c.ta3al
+- w.hallaq
+- w.soo
+- w.bukra
+exercises:
+- kind: intro_card
+  item: g.neg_imperative
+- kind: tip_card
+  titleHe: אל תלך, כמו בעברית
+  bodyHe: |-
+    בעברית "אל" בא לפני "תלך", צורת העתיד.
+    בערבית {ar:لا} בא לפני צורת ה"אתה", בלי {ar:ب}:
+    - {ar:بتروح} = אתה הולך
+    - {ar:لا تروح} = אל תלך
+    - {ar:لا تروحي} = אל תלכי
+    - {ar:لا تروحوا} = אל תלכו
+  examples:
+  - ar: لا تروح هلّق!
+    heTranslit: לַא תְרוּח הַלַּא!
+    meaningHe: אל תלך עכשיו!
+    speaker: karim
+  - ar: لا تروحي على السوق اليوم.
+    heTranslit: לַא תְרוּחִי עַלַא אִסּוּא אִלְיוֹם.
+    meaningHe: אל תלכי לשוק היום.
+    speaker: samira
+- kind: intro_card
+  item: c.la_trooh
+- kind: intro_card
+  item: c.la_trouhu
+- kind: listen_select
+  prompt:
+    ar: لا تروحوا هلّق، الأكل جاي!
+    heTranslit: לַא תְרוּחוּ הַלַּא, אִלְאַכֶל גַ'אי!
+    speaker: abu_samir
+  options:
+  - אל תלכו עכשיו, האוכל בדרך!
+  - לכו עכשיו, האוכל מוכן!
+  - אל תלך עכשיו, האוכל קר!
+  - בואו עכשיו, האוכל טעים!
+  answer: 0
+- kind: tile_build
+  promptHe: אל תלכי לשוק היום (אומרים לסמירה)
+  answer:
+    ar: لا تروحي على السوق اليوم.
+    heTranslit: לַא תְרוּחִי עַלַא אִסּוּא אִלְיוֹם.
+  distractors:
+  - بكرا
+  - روحوا
+- kind: intro_card
+  item: c.ma_tkhaaf
+- kind: intro_card
+  item: c.la_tinsa
+- kind: intro_card
+  item: c.la_tihki
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: لا تروح
+      heTranslit: לַא תְרוּח
+    he: אל תלך
+  - ar:
+      ar: ما تخاف
+      heTranslit: מַא תְח'ַאף
+    he: אל תפחד
+  - ar:
+      ar: لا تنسى
+      heTranslit: לַא תִנְסַא
+    he: אל תשכח
+  - ar:
+      ar: لا تحكي
+      heTranslit: לַא תִחְכִּי
+    he: אל תספר
+  - ar:
+      ar: لا تروحوا
+      heTranslit: לַא תְרוּחוּ
+    he: אל תלכו
+- kind: fill_gap
+  sentence:
+    ar: ما تخافي يا جودي، أنا هون.
+    heTranslit: מַא תְח'ַאפִי יַא ג'וּדִי, אַנַא הוֹן.
+    speaker: karim
+  gapIndex: 1
+  options:
+  - تخاف
+  - تخافي
+  - تروحي
+  answer: 1
+  meaningHe: אל תפחדי, ג'ודי, אני כאן.
+  explainHe: כרים מדבר לג'ודי, ילדה, ולכן {ar:ما تخافي} עם {ar:ي}.
+- kind: intro_card
+  item: c.deer_baalak
+- kind: what_would_you_say
+  situationHe: ג'ודי רצה לכביש בלי להסתכל. מה {תגיד|תגידי} לה?
+  options:
+  - ar: ديري بالِك يا جودي!
+    heTranslit: דִירִי בַּאלִכּ יַא ג'וּדִי!
+  - ar: لا تنسي يا جودي!
+    heTranslit: לַא תִנְסִי יַא ג'וּדִי!
+  - ar: كولي يا جودي!
+    heTranslit: כוּלִי יַא ג'וּדִי!
+  - ar: تعالوا يا ولاد!
+    heTranslit: תַעַאלוּ יַא וְלַאד!
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: אל {תלך|תלכי} עכשיו!
+  target:
+    ar: لا تروح هلّق! / لا تروحي هلّق!
+    heTranslit: לַא תְרוּח הַלַּא! / לַא תְרוּחִי הַלַּא!
+    byGender:
+      m:
+        ar: لا تروح هلّق!
+        heTranslit: לַא תְרוּח הַלַּא!
+      f:
+        ar: لا تروحي هلّق!
+        heTranslit: לַא תְרוּחִי הַלַּא!
+- kind: say_he_to_ar
+  promptHe: '{בוא|בואי} מחר בבוקר'
+  target:
+    ar: تعال بكرا الصبح. / تعالي بكرا الصبح.
+    heTranslit: תַעַאל בֻּכְּרַא אִצֻּבְּח. / תַעַאלִי בֻּכְּרַא אִצֻּבְּח.
+    byGender:
+      m:
+        ar: تعال بكرا الصبح.
+        heTranslit: תַעַאל בֻּכְּרַא אִצֻּבְּח.
+      f:
+        ar: تعالي بكرا الصبح.
+        heTranslit: תַעַאלִי בֻּכְּרַא אִצֻּבְּח.
+- kind: speak
+  target:
+    ar: لا تنسى، الاجتماع بكرا الصبح!
+    heTranslit: לַא תִנְסַא, אִלְאִגְ'תִמַאע בֻּכְּרַא אִצֻּבְּח!
+  promptHe: 'אמרו בקול לכרים: אל תשכח, הישיבה מחר בבוקר!'
+- kind: speak_respond
+  questionAudio:
+    ar: بدّي أروح على البحر هلّق، بالليل.
+    heTranslit: בִּדִּי אַרוּח עַלַא אִלְבַּחְר הַלַּא, בִּלֵּיל.
+    speaker: majd
+  expected:
+  - ar: لا تروح هلّق!
+    heTranslit: לַא תְרוּח הַלַּא!
+  - ar: لا تروح بالليل، دير بالك!
+    heTranslit: לַא תְרוּח בִּלֵּיל, דִיר בַּאלַכּ!
+  promptHe: מג'ד רוצה ללכת לים עכשיו, בלילה. {אמור|אמרי} לו לא ללכת עכשיו.

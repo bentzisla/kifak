@@ -1,0 +1,147 @@
+id: u34.l1
+type: frame
+titleHe: בואו, שבו, תאכלו
+newItems:
+- g.imperative_plural
+- c.rooh
+- c.roohu
+- c.ta3alu
+- c.uq3odu
+- c.kool
+- c.kulu
+reviewItems:
+- c.ta3al
+- c.uq3od
+- w.wlad
+- w.bayt
+- w.akel
+- w.jahez
+- c.tfaddal
+- w.zaaki
+exercises:
+- kind: intro_card
+  item: g.imperative_plural
+- kind: tip_card
+  titleHe: לך, לכי, לכו
+  bodyHe: |-
+    כבר מכירים {ar:تعال} ו-{ar:تعالي}.
+    לכמה אנשים מוסיפים {ar:وا} בסוף:
+    - {ar:روح} = לך
+    - {ar:روحي} = לכי
+    - {ar:روحوا} = לכו
+    כמו בעברית: לך, לכי, לכו.
+  examples:
+  - ar: تعالوا يا ولاد!
+    heTranslit: תַעַאלוּ יַא וְלַאד!
+    meaningHe: בואו, ילדים!
+    speaker: umm_samir
+  - ar: روحي على البيت.
+    heTranslit: רוּחִי עַלַא אִלְבֵּית.
+    meaningHe: לכי הביתה.
+    speaker: samira
+- kind: intro_card
+  item: c.rooh
+- kind: intro_card
+  item: c.roohu
+- kind: listen_select
+  prompt:
+    ar: روحوا على البيت، الساعة عشرة.
+    heTranslit: רוּחוּ עַלַא אִלְבֵּית, אִסַּאעַה עַשְׁרַה.
+    speaker: abu_samir
+  options:
+  - לכו הביתה, השעה עשר.
+  - לך הביתה, השעה עשר.
+  - בואו הביתה, השעה עשר.
+  - לכי הביתה, השעה עשר.
+  answer: 0
+  explainHe: '{ar:روحوا} עם {ar:وا} בסוף: אבו סמיר מדבר לכמה אנשים.'
+- kind: intro_card
+  item: c.ta3alu
+- kind: intro_card
+  item: c.uq3odu
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: روح
+      heTranslit: רוּח
+    he: לך
+  - ar:
+      ar: روحي
+      heTranslit: רוּחִי
+    he: לכי
+  - ar:
+      ar: روحوا
+      heTranslit: רוּחוּ
+    he: לכו
+  - ar:
+      ar: تعالوا
+      heTranslit: תַעַאלוּ
+    he: בואו
+  - ar:
+      ar: اقعدوا
+      heTranslit: אֻאְעֹדוּ
+    he: שבו
+- kind: fill_gap
+  sentence:
+    ar: اقعدوا يا ولاد، الأكل جاهز.
+    heTranslit: אֻאְעֹדוּ יַא וְלַאד, אִלְאַכֶל גַ'אהֵז.
+    speaker: umm_samir
+  gapIndex: 0
+  options:
+  - اقعد
+  - اقعدي
+  - اقعدوا
+  answer: 2
+  meaningHe: שבו, ילדים, האוכל מוכן.
+  explainHe: אום סמיר מדברת לכמה ילדים, ולכן {ar:اقعدوا} עם {ar:وا}.
+- kind: intro_card
+  item: c.kool
+- kind: intro_card
+  item: c.kulu
+- kind: listen_select
+  prompt:
+    ar: كولي يا جودي، الأكل زاكي.
+    heTranslit: כוּלִי יַא ג'וּדִי, אִלְאַכֶל זַאכִּי.
+    speaker: umm_samir
+  options:
+  - תאכלי, ג'ודי, האוכל טעים.
+  - שבי, ג'ודי, האוכל מוכן.
+  - ג'ודי אכלה, האוכל טעים.
+  - לכי, ג'ודי, האוכל קר.
+  answer: 0
+- kind: translate_select
+  promptHe: תאכלו! (אום סמיר אומרת לאורחים)
+  options:
+  - ar: كولوا!
+    heTranslit: כוּלוּ!
+  - ar: كول!
+    heTranslit: כוּל!
+  - ar: كولي!
+    heTranslit: כוּלִי!
+  - ar: اقعدوا!
+    heTranslit: אֻאְעֹדוּ!
+  answer: 0
+- kind: tile_build
+  promptHe: בואו, שבו ותאכלו!
+  answer:
+    ar: تعالوا، اقعدوا وكولوا!
+    heTranslit: תַעַאלוּ, אֻאְעֹדוּ וּכוּלוּ!
+  distractors:
+  - روحي
+  - هلّق
+- kind: speak
+  target:
+    ar: تعالوا يا ولاد!
+    heTranslit: תַעַאלוּ יַא וְלַאד!
+  promptHe: 'אמרו בקול: בואו, ילדים!'
+- kind: speak_respond
+  questionAudio:
+    ar: الأكل جاهز! وين الولاد؟
+    heTranslit: אִלְאַכֶל גַ'אהֵז! וֵין אִלְוְלַאד?
+    speaker: umm_samir
+  expected:
+  - ar: تعالوا يا ولاد، اقعدوا!
+    heTranslit: תַעַאלוּ יַא וְלַאד, אֻאְעֹדוּ!
+  - ar: تعالوا يا ولاد!
+    heTranslit: תַעַאלוּ יַא וְלַאד!
+  promptHe: 'האוכל מוכן, והילדים בחדר. {קרא|קראי} להם: בואו, ילדים, שבו!'
