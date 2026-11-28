@@ -528,6 +528,12 @@ function validateDialogueLine(ctx, file, line, where) {
   if (line.speaker === 'user' && line.userTask !== 'say' && !(isStr(line.hintHe) && line.hintHe.trim() !== '')) {
     report.error(file, `${where}.hintHe`, 'a learner turn (speaker: user) needs a non-empty hintHe: what to say, in Hebrew meaning (docs/05 §2)');
   }
+  // Ben, 2026-11-28: every learner turn's hintHe is the meaning of the line in direct speech ("תודה רבה, כרים!"), as a
+  // `say` line's is (ADR 0021 §4), not an instruction ("{הודה|הודי} לכרים", "אמרו לו ש…"). Only an `open` checkpoint turn
+  // asks a question in its own words. A warning (released content follows it; open branches may not yet).
+  if (line.speaker === 'user' && line.open !== true && isStr(line.hintHe) && !(line.userTask === 'say' && SAY_LINE_PREFIX_RE.test(line.hintHe)) && HINT_INSTRUCTION_RE.test(line.hintHe)) {
+    report.warn(file, `${where}.hintHe`, `a learner turn's hintHe is the line's meaning in direct speech ("תודה רבה, כרים!"), not an instruction ("${line.hintHe}"): write what the learner says, with {m|f} where the Hebrew differs (docs/05 §2)`);
+  }
   // I44: `open` (an unscripted turn) only on a checkpoint's learner `speak` line; validateCheckpoint checks the rest.
   if (line.open !== undefined && (line.open !== true || !/^checkpoint\./.test(where))) {
     report.error(file, `${where}.open`, 'open is "true" or absent, and only on a learner turn of a unit checkpoint (an unscripted turn, I44)');
@@ -592,6 +598,11 @@ function validateTileLineAlternatives(report, file, line, where) {
  * meaning in direct speech (the learner says exactly that), ArText `alsoAccept`, and `{m|f}` markup when `text` has byGender.
  */
 const SAY_LINE_PREFIX_RE = /^\s*(?:אמרו|שאלו|ענו|תגידו)(?![א-ת])/;
+/** An instruction at the start of a learner turn's hintHe: a plural imperative, or a {m|f} imperative pair ("{שאל|שאלי}"). */
+const HINT_INSTRUCTION_RE = new RegExp(
+  '^\\s*(?:(?:אמרו|שאלו|ענו|תגידו|ספרו|הודו|בקשו|הציעו|הסכימו|היפרדו|ברכו|הביעו|הגיבו|סרבו|הזמינו|הציגו|תארו|קבלו|הסבירו|הרגיעו|התנצלו|עודדו|אחלו|חזרו)' +
+  '|\\{\\s*(?:אמור|שאל|ענה|ספר|הודה|בקש|הצע|הסכם|היפרד|ברך|הגב|סרב|הזמן|הצג|תאר|קבל|הסבר|הרגע|התנצל|אחל|חזור|תן))(?![א-ת])',
+);
 function validateSayLine(ctx, file, line, where) {
   const { report } = ctx;
   if (line.speaker !== 'user') report.error(file, `${where}.userTask`, 'userTask "say" is only for a learner line (speaker: user)');

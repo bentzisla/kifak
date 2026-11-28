@@ -122,7 +122,7 @@ exercises:
       - ar: كنت بتشتغل
         he: היית עובד (כרגיל)
     userTask: tile_build
-    hintHe: "{שאל|שאלי} אם הוא עבד כאן כל יום"
+    hintHe: 'עבדת כאן כל יום?'
     distractors:
     - كانت
     - بشتغل
@@ -136,7 +136,7 @@ exercises:
       ar: كيف كان الشغل؟
       heTranslit: כִּיף כַּאן אִשֻּׁע'וֹל?
     userTask: speak
-    hintHe: "{שאל|שאלי} איך הייתה העבודה"
+    hintHe: 'איך הייתה העבודה?'
   - speaker: abu_samir
     text:
       ar: كان منيح، الحمد لله. كنت مبسوط، ومرتي كمان. هلّق ولادي كبار.
@@ -166,7 +166,7 @@ exercises:
       ar: شكرا! رح أشرب قهوة.
       heTranslit: שֻכְּרַן! רַח אַשְרַבּ אַהְוֶה.
     userTask: speak
-    hintHe: '{הודה|הודי} ו{אמור|אמרי} ש{תשתה|תשתי} קפה'
+    hintHe: 'תודה! אני אשתה קפה.'
 - kind: say_he_to_ar
   promptHe: פעם הייתה באר בכפר
   target:

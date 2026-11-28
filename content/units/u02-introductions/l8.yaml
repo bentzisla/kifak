@@ -145,7 +145,7 @@ exercises:
       ar: أهلين. شو يعني؟
       heTranslit: אַהְלֵין. שוּ יַעְנִי?
     userTask: speak
-    hintHe: 'לא הבנת את המילה. {שאל|שאלי} מה זה אומר'
+    hintHe: '"אהלין"? מה זה אומר?'
   - speaker: samira
     text:
       ar: أهلين يعني مرحبا.
@@ -179,7 +179,7 @@ exercises:
           ar: أنا اسمي دانيالا
           heTranslit: אַנַא אִסְמִי דַּנְיַאלַה
     userTask: speak
-    hintHe: '{אמור|אמרי} לה שקוראים לך {דניאל|דניאלה}'
+    hintHe: 'השם שלי {דניאל|דניאלה}.'
   - speaker: samira
     text:
       ar: تشرّفنا!
@@ -189,4 +189,4 @@ exercises:
       ar: الشرف إلنا!
       heTranslit: אִשַּׁרַף אִלְנַא!
     userTask: speak
-    hintHe: '{ענה|עני} לה בנימוס'
+    hintHe: 'הכבוד שלנו!'

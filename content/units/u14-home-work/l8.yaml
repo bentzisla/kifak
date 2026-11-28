@@ -145,7 +145,7 @@ exercises:
       ar: تمام. والضو كمان؟
       heTranslit: תַמַאם. וּאִצַּ'ו כַּמַאן?
     userTask: tile_build
-    hintHe: "{שאל|שאלי} אם גם את האור"
+    hintHe: 'בסדר. וגם את האור?'
     distractors:
     - ثلّاجة
     - أرض

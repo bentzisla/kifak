@@ -152,7 +152,7 @@ exercises:
           ar: آه، هاد جوزي.
           heTranslit: אַהּ, הַאד ג'וֹזִי.
     userTask: speak
-    hintHe: '{ענה|עני} שכן, ו{הצג|הציגי} את {אשתך|בעלך}'
+    hintHe: 'כן, {זאת אשתי|זה בעלי}.'
   - speaker: abu_samir
     text:
       ar: ما شاء الله! قدّيش عمرَك؟ / ما شاء الله! قدّيش عمرِك؟
@@ -179,4 +179,4 @@ exercises:
       ar: ما شاء الله!
       heTranslit: מַאשַאלְלַה!
     userTask: speak
-    hintHe: '{הגב|הגיבי} במחמאה'
+    hintHe: 'מאשאללה!'

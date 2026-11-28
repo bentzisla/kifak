@@ -103,7 +103,7 @@ exercises:
           heTranslit: צַחְתֵין! עַג'ַבִּכּ אִסַּמַכּ?
   - speaker: user
     userTask: tile_build
-    hintHe: "{אמור|אמרי} שכן, הדג מצא חן בעיניך מאוד"
+    hintHe: 'כן, מאוד אהבתי!'
     text:
       ar: آه، عجبني كتير!
       heTranslit: אַהּ, עַג'ַבְּנִי כְּתִיר!
@@ -144,7 +144,7 @@ exercises:
           heTranslit: תְפַצַּ'לִי, צַחְתֵין!
   - speaker: user
     userTask: speak
-    hintHe: '{שאל|שאלי} את אבו סמיר מי זה'
+    hintHe: 'מי זה, אבו סמיר?'
     text:
       ar: مين هاد يا أبو سمير؟
       heTranslit: מִין הַאד יַא אַבּוּ סַמִיר?

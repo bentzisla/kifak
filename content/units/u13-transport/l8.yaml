@@ -145,7 +145,7 @@ exercises:
       ar: تمام. مع السلامة!
       heTranslit: תַמַאם. מַע אִסַּלַאמֶה!
     userTask: speak
-    hintHe: "{אמור|אמרי} בסדר ו{היפרד|היפרדי}"
+    hintHe: 'בסדר. להתראות!'
 - kind: say_he_to_ar
   promptHe: אני {נוהג|נוהגת} עד חיפה
   target:

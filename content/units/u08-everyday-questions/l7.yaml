@@ -161,7 +161,7 @@ exercises:
       ar: في حدا هون من حيفا؟
       heTranslit: פִי חַדַא הוֹן מִן חֵיפַא?
     userTask: tile_build
-    hintHe: '{שאל|שאלי} אם יש פה מישהו מחיפה'
+    hintHe: 'יש פה מישהו מחיפה?'
     # Other orders of the same tiles (learner report 2026-10-25). TODO(native): are both natural?
     alsoAccept:
     - ar: في حدا من حيفا هون؟
@@ -190,7 +190,7 @@ exercises:
       ar: في حدا هون من حيفا؟
       heTranslit: פִי חַדַא הוֹן מִן חֵיפַא?
     userTask: speak
-    hintHe: '{שאל|שאלי} שוב אם יש פה מישהו מחיפה'
+    hintHe: 'יש פה מישהו מחיפה?'
   - speaker: samira
     text:
       ar: آه، في! كريم من حيفا.
