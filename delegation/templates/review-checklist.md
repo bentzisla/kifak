@@ -12,6 +12,7 @@
 
 ## Pedagogical (blocking)
 - [ ] Nothing tested before introduced; ≤ 7 new items per lesson.
+- [ ] Pick before recall (an error): in its lesson, a new item is picked (choice, match, tiles) before it is typed or said from memory.
 - [ ] Production ≥ 50% from L2 (not applied to a `story` lesson); ends with speaking.
 - [ ] Recall: `say_he_to_ar` ≥ 1 in l2 and ≥ 2 later (about a third on earlier units); dialogues from l3 have `say` lines (at most half of the learner lines, `hintHe` in direct speech, `alsoAccept` where Hebrew allows several answers).
 - [ ] Typing exercises (`type_ar`, `listen_type`) can be answered in transliteration mode for a male and a female learner (`answersTranslit`, or the answer is a lexicon item).

@@ -85,6 +85,31 @@ exercises:
   - جاهز
   - مبارح
   - ولّا
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بدّها تعديل
+      heTranslit: בִּדְּהַא תַעְדִיל
+    he: צריך לתקן אותה (מילולית "היא רוצה תיקון")
+  - ar:
+      ar: ملاحظات
+      heTranslit: מֻלַאחַטַ'את
+    he: הערות
+  - ar:
+      ar: صفحة
+      heTranslit: צַפְחַה
+    he: עמוד
+  - ar:
+      ar: زبّط / زبّطي
+      heTranslit: זַבֵּט / זַבְּטִי
+      byGender:
+        m:
+          ar: زبّط
+          heTranslit: זַבֵּט
+        f:
+          ar: زبّطي
+          heTranslit: זַבְּטִי
+    he: "{תסדר|תסדרי}"
 - kind: listen_type
   audio: c.bidha_ta3deel
   answers:

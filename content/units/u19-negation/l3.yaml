@@ -112,6 +112,31 @@ exercises:
   item: c.mish_mneeh
 - kind: intro_card
   item: g.negation
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مش جاي / مش جايّة
+      heTranslit: מִש גַ'אי / מִש גַ'איֶּה
+    he: לא בא (עכשיו) / לא באה (עכשיו)
+  - ar:
+      ar: مش رح
+      heTranslit: מִש רַח
+    he: לא אעשה (שלילת העתיד, לפני פועל)
+  - ar:
+      ar: مش رايح / مش رايحة
+      heTranslit: מִש רַאיֵח / מִש רַאיְחַה
+      byGender:
+        m:
+          ar: مش رايح
+          heTranslit: מִש רַאיֵח
+        f:
+          ar: مش رايحة
+          heTranslit: מִש רַאיְחַה
+    he: "{אני לא הולך (עכשיו)|אני לא הולכת (עכשיו)}"
+  - ar:
+      ar: مش منيح / مش منيحة
+      heTranslit: מִש מְנִיח / מִש מְנִיחַה
+    he: לא טוב / לא טובה
 - kind: listen_type
   meaningHe: 'האוטובוס לא מגיע.'
   audio:
@@ -156,11 +181,6 @@ exercises:
   - رايح
   - أجي
   - رحت
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: אני לא אלך."
-  target:
-    ar: مش رح أروح.
-    heTranslit: מִש רַח אַרוּח.
 - kind: type_ar
   promptHe: אני לא אלך
   answers:

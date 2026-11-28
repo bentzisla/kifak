@@ -54,6 +54,28 @@ exercises:
   - صحن
   - معلقة
   - شاي
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: صحن
+      heTranslit: צַחְן
+    he: צלחת
+  - ar:
+      ar: كبّاية
+      heTranslit: כֻּבַּאיֶה
+    he: כוס
+  - ar:
+      ar: معلقة
+      heTranslit: מַעְלַאַה
+    he: כף
+  - ar:
+      ar: شوكة
+      heTranslit: שוֹכֶּה
+    he: מזלג
+  - ar:
+      ar: سكّينة
+      heTranslit: סִכִּינֶה
+    he: סכין
 - kind: listen_type
   meaningHe: 'איפה הכפית?'
   audio:
@@ -82,33 +104,6 @@ exercises:
   - אני רוצה כוס מים
   - יש מזלג וסכין?
   answer: 3
-- kind: match_pairs
-  pairs:
-  - ar:
-      ar: صحن
-      heTranslit: צַחְן
-    he: צלחת
-  - ar:
-      ar: كبّاية
-      heTranslit: כֻּבַּאיֶה
-    he: כוס
-  - ar:
-      ar: معلقة
-      heTranslit: מַעְלַאַה
-    he: כף
-  - ar:
-      ar: شوكة
-      heTranslit: שוֹכֶּה
-    he: מזלג
-  - ar:
-      ar: سكّينة
-      heTranslit: סִכִּינֶה
-    he: סכין
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: הצלחת חמה"
-  target:
-    ar: الصحن حامي
-    heTranslit: אִצַּחְן חַאמִי
 - kind: tile_build
   promptHe: יש מזלג וסכין?
   answer:
@@ -171,6 +166,24 @@ exercises:
     alsoAccept:
     - ar: شكرا!
       heTranslit: שֻכְּרַן!
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: حامي
+      heTranslit: חַאמִי
+    he: חם (למגע)
+  - ar:
+      ar: صحن
+      heTranslit: צַחְן
+    he: צלחת
+  - ar:
+      ar: كبّاية
+      heTranslit: כֻּבַּאיֶה
+    he: כוס
+  - ar:
+      ar: معلقة
+      heTranslit: מַעְלַאַה
+    he: כף
 - kind: say_he_to_ar
   promptHe: התה חם מאוד
   target:

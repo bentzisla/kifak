@@ -88,6 +88,28 @@ exercises:
   - وحدة
   - اثنين
   answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: الجمعة
+      heTranslit: אִלְג'ֻמְעַה
+    he: יום שישי
+  - ar:
+      ar: السبت
+      heTranslit: אִסַּבְּת
+    he: שבת
+  - ar:
+      ar: يومين
+      heTranslit: יוֹמֵין
+    he: יומיים
+  - ar:
+      ar: ساعتين
+      heTranslit: סַאעְתֵין
+    he: שעתיים
+  - ar:
+      ar: رح أجي
+      heTranslit: רַח אַגִ'י
+    he: אני אבוא
 - kind: listen_type
   meaningHe: 'אני אבוא ביום שישי'
   audio:
@@ -95,11 +117,6 @@ exercises:
     heTranslit: רַח אַגִ'י יוֹם אִלְג'ֻמְעַה
   answers:
   - رح أجي يوم الجمعة
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: אני אבוא בשלוש"
-  target:
-    ar: رح أجي الساعة ثلاثة
-    heTranslit: רַח אַגִ'י אִסַּאעַה תַלַאתֶה
 - kind: type_ar
   promptHe: אני אבוא
   answers:

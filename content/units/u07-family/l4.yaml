@@ -84,6 +84,31 @@ exercises:
   - أختها
   - أختي
   - هاد
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: أخوها
+      heTranslit: אַח'וּהַא
+    he: אחיה
+  - ar:
+      ar: أخوك / أخوكِ
+      heTranslit: אַח'וּכּ / אַח'וּכִּי
+      byGender:
+        m:
+          ar: أخوك
+          heTranslit: אַח'וּכּ
+        f:
+          ar: أخوكِ
+          heTranslit: אַח'וּכִּי
+    he: אחיך
+  - ar:
+      ar: أخوه
+      heTranslit: אַח'וּה
+    he: אחיו
+  - ar:
+      ar: أخوي
+      heTranslit: אַח'וּי
+    he: אחי
 - kind: say_he_to_ar
   promptHe: זה אחיה
   target:

@@ -44,6 +44,18 @@ exercises:
     heTranslit: אִנְשַאלְלַה
   - ar: بوعدك
     heTranslit: בּוּעְדַכּ
+- kind: translate_select
+  promptHe: "{אני מבטיח|אני מבטיחה} לך שאבוא (מדברים עם גבר)"
+  options:
+  - ar: رح أجي، إن شاء الله.
+    heTranslit: רַח אַגִ'י, אִנְשַאלְלַה.
+  - ar: بوعدك رح أجي.
+    heTranslit: בּוּעְדַכּ רַח אַגִ'י.
+  - ar: الأسبوع الجاي رح أجي.
+    heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי רַח אַגִ'י.
+  - ar: بعد بكرا رح أجي.
+    heTranslit: בַּעְד בֻּכְּרַא רַח אַגִ'י.
+  answer: 1
 - kind: listen_type
   meaningHe: 'אני אבוא מחרתיים.'
   audio:
@@ -66,6 +78,16 @@ exercises:
   item: f.X_inshallah
 - kind: intro_card
   item: c.boo3dak
+- kind: what_would_you_say
+  situationHe: "אומרים לך לבוא מחר, ו{אתה|את} רוצה לענות: אבוא, בעזרת השם."
+  options:
+  - ar: رح أجي بكرا.
+    heTranslit: רַח אַגִ'י בֻּכְּרַא.
+  - ar: رح أجي، إن شاء الله.
+    heTranslit: רַח אַגִ'י, אִנְשַאלְלַה.
+  - ar: رحت، إن شاء الله.
+    heTranslit: רֻחְת, אִנְשַאלְלַה.
+  answer: 1
 - kind: type_translit
   prompt:
     ar: إن شاء الله
@@ -75,18 +97,6 @@ exercises:
   - אנשאלה
   - אינשאללה
   - אינשאלה
-- kind: translate_select
-  promptHe: "{אני מבטיח|אני מבטיחה} לך שאבוא (מדברים עם גבר)"
-  options:
-  - ar: رح أجي، إن شاء الله.
-    heTranslit: רַח אַגִ'י, אִנְשַאלְלַה.
-  - ar: بوعدك رح أجي.
-    heTranslit: בּוּעְדַכּ רַח אַגִ'י.
-  - ar: الأسبوع الجاي رح أجي.
-    heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי רַח אַגִ'י.
-  - ar: بعد بكرا رح أجي.
-    heTranslit: בַּעְד בֻּכְּרַא רַח אַגִ'י.
-  answer: 1
 - kind: say_he_to_ar
   promptHe: אני רוצה לקנות ירקות מהשוק
   target:
@@ -136,13 +146,3 @@ exercises:
   target:
     ar: بعد بكرا رح أجي.
     heTranslit: בַּעְד בֻּכְּרַא רַח אַגִ'י.
-- kind: what_would_you_say
-  situationHe: "אומרים לך לבוא מחר, ו{אתה|את} רוצה לענות: אבוא, בעזרת השם."
-  options:
-  - ar: رح أجي بكرا.
-    heTranslit: רַח אַגִ'י בֻּכְּרַא.
-  - ar: رح أجي، إن شاء الله.
-    heTranslit: רַח אַגִ'י, אִנְשַאלְלַה.
-  - ar: رحت، إن شاء الله.
-    heTranslit: רֻחְת, אִנְשַאלְלַה.
-  answer: 1

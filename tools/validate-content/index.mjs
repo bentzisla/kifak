@@ -1205,6 +1205,57 @@ function warnUngradedNewItems(ctx, loadedLessons, unit) {
   }
 }
 
+// Ben, 2026-11-27: in the lesson that teaches a word, the learner first recognizes or picks it and only then types or says
+// it from memory. SELECTION_KINDS have the learner pick the Arabic or its meaning among what is on screen: the kinds whose
+// evidence is `recognition` in core's KIND_TRAITS, and `tile_build` (picks word tiles); a dialogue counts by its `select`
+// and `tile_build` lines. RECALL_KINDS have a text input or ask for the Arabic from memory: type_ar, type_translit,
+// listen_type, and say_he_to_ar (played as type_ar when speaking is off), and a dialogue's `say` lines.
+const SELECTION_KINDS = new Set(['listen_select', 'read_select', 'translate_select', 'what_would_you_say', 'fill_gap', 'match_pairs', 'tile_build_he', 'tile_build']);
+const RECALL_KINDS = new Set(['type_ar', 'type_translit', 'listen_type', 'say_he_to_ar']);
+
+/** The part of `ex` where the learner picks (`select`) or recalls (`recall`), or undefined. */
+function exercisePart(ex, part) {
+  if (ex.kind === 'dialogue') {
+    const tasks = part === 'select' ? ['select', 'tile_build'] : ['say'];
+    const lines = Array.isArray(ex.lines) ? ex.lines.filter((l) => isObj(l) && tasks.includes(l.userTask)) : [];
+    return lines.length ? lines : undefined;
+  }
+  return (part === 'select' ? SELECTION_KINDS : RECALL_KINDS).has(ex.kind) ? ex : undefined;
+}
+
+/** The newItems (words and chunks) that `node` (an exercise or some of its lines) has: by id, or a form of the item. */
+function nodeNewItems(ctx, node, ids) {
+  const refs = isObj(node) ? itemRefs(node) : [];
+  const tokens = practiceStrings(node).map(tokenizeArabic);
+  return ids.filter((id) => refs.includes(id) || itemFormTokens(ctx.lexicon.get(id)?.item).some((f) => tokens.some((t) => containsForm(t, f))));
+}
+
+/**
+ * Pick before recall (Ben, 2026-11-27): a word or chunk of `newItems` may be in a RECALL_KINDS exercise (or a dialogue
+ * `say` line) only after a SELECTION_KINDS exercise (or a dialogue `select` / `tile_build` line) that has it, both after its
+ * intro_card. `exercises` is in the order the learner meets them. Grammar items and frames are not checked (patterns,
+ * not something to pick).
+ */
+function checkPickedBeforeRecalled(ctx, file, exercises, newItems, whereOf) {
+  const ids = newItems.filter((id) => typeof id === 'string' && !id.startsWith('g.') && !id.startsWith('f.') && itemFormTokens(ctx.lexicon.get(id)?.item).length > 0);
+  if (ids.length === 0) return;
+  const introduced = new Set(), picked = new Set();
+  exercises.forEach((ex, i) => {
+    if (!isObj(ex)) return;
+    if (ex.kind === 'intro_card') { if (ids.includes(ex.item)) introduced.add(ex.item); return; }
+    const recall = exercisePart(ex, 'recall');
+    if (recall) {
+      for (const id of nodeNewItems(ctx, recall, ids)) {
+        if (!introduced.has(id) || picked.has(id)) continue;
+        ctx.report.error(file, whereOf(i), `${ex.kind} asks to type or say the new item ${id} from memory before any exercise where the learner picks it (${[...SELECTION_KINDS].join(', ')}, a dialogue select or tile_build line) in this lesson: in the lesson that teaches a word, the learner recognizes it first (Ben, 2026-11-27)`);
+        picked.add(id); // one error per item
+      }
+    }
+    const select = exercisePart(ex, 'select');
+    if (select) nodeNewItems(ctx, select, ids).forEach((id) => { if (introduced.has(id)) picked.add(id); });
+  });
+}
+
 function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
   ctx.unitSection = isObj(unit) && typeof unit.section === 'number' ? unit.section : undefined;
   const { report } = ctx;
@@ -1322,6 +1373,7 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
   for (const id of newItems) {
     if (!allIntros.has(id)) report.error(file, 'newItems', `newItem ${id} has no intro_card in this lesson`);
   }
+  if (!isStoryLesson) checkPickedBeforeRecalled(ctx, file, exercises, newItems, (i) => `exercises[${i}]`);
 
   // Production ratio (L2 onward); denominator excludes intro_card and grammar_tip.
   const num = Number((/l(\d+)$/.exec(fileLessonKey) || [])[1] || (/\.l(\d+)$/.exec(lesson.id || '') || [])[1] || 1);
@@ -1564,6 +1616,11 @@ function validateDeep(ctx, file, data, unit, loadedLessons) {
     if (lesson) for (const id of lesson.newItems) if (!intros.has(id)) report.error(file, `${at}.steps`, `No intro_card for ${id}, a new item of ${ch.covers}`);
     const check = Array.isArray(ch.check) ? ch.check : [];
     if (check.length < 3) report.error(file, `${at}.check`, 'check needs at least 3 exercises');
+    // Pick before recall holds in a chapter too: its steps, then its check, are what the learner meets in order.
+    if (lesson) {
+      const seq = [...steps.map((st, i) => ({ ex: isObj(st) && st.kind === 'exercise' ? st.exercise : null, where: `${at}.steps[${i}].exercise` })), ...check.map((ex, i) => ({ ex, where: `${at}.check[${i}]` }))];
+      checkPickedBeforeRecalled(ctx, file, seq.map((s) => s.ex), lesson.newItems, (i) => seq[i].where);
+    }
     check.forEach((ex, i) => {
       validateExercise(ctx, file, ex, `${at}.check[${i}]`);
       if (isObj(ex) && DEEP_CHECK_EXCLUDED.has(ex.kind)) report.error(file, `${at}.check[${i}]`, `${ex.kind} is not a graded check exercise`);

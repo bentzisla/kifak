@@ -1274,6 +1274,32 @@ check('MSA in Hebrew copy with no such words is not', !MSA_CONTRAST_CUE.test('א
 check('a possessive on a word listed with "my" is the same word', tokenKnown('أختها', new Set(['اختي'])) && tokenKnown('بدّك', new Set(['بدي'])));
 check('the feminine of a listed adjective is the same word', tokenKnown('قريبة', new Set(['قريب'])));
 
+console.log('Pick before recall (Ben, 2026-11-27)');
+const PICK_FIRST = /from memory before any exercise where the learner picks it/;
+/** L1 with exercise kind `kind` moved to just after the intro card of w.marhaba (optionally after `after` too). */
+const pickMut = (kind, after = []) => mutated((edit) => edit(L1, (d) => {
+  const intro = d.exercises.findIndex((e) => e.kind === 'intro_card');
+  const take = (k) => d.exercises.splice(d.exercises.findIndex((e) => e.kind === k), 1)[0];
+  const moved = [...after.map(take), take(kind)];
+  d.exercises.splice(intro + 1, 0, ...moved);
+}));
+check('the valid fixture picks before it types', !hasErr(v, PICK_FIRST));
+const typedFirst = pickMut('type_ar');
+check('a new item typed (type_ar) before any pick of it is an error', hasErr(typedFirst, PICK_FIRST) && typedFirst.json.errors.some((e) => PICK_FIRST.test(e.message) && e.message.includes('w.marhaba')));
+check('...so is a dictation (listen_type)', hasErr(pickMut('listen_type'), PICK_FIRST));
+check('...and a match_pairs before it is a pick', !hasErr(pickMut('type_ar', ['match_pairs']), PICK_FIRST));
+check('...and so is a tile_build (picks tiles)', !hasErr(pickMut('type_ar', ['tile_build']), PICK_FIRST));
+check('...but a speak (repeats what is on screen) is not', hasErr(pickMut('type_ar', ['speak']), PICK_FIRST));
+const sayFirst = mutated((edit) => edit(L1, (d) => {
+  const intro = d.exercises.findIndex((e) => e.kind === 'intro_card');
+  d.exercises.splice(intro + 1, 0, { kind: 'say_he_to_ar', promptHe: 'שלום', target: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' } });
+}));
+check('a say_he_to_ar of a new item before any pick of it is an error (it is typed when speaking is off)', hasErr(sayFirst, PICK_FIRST));
+const reviewTyped = mutated((edit) => edit(L2, (d) => {
+  d.exercises.unshift({ kind: 'type_ar', promptHe: 'שלום', answers: ['مرحبا'] });
+}));
+check('an item of an earlier lesson may be typed at once', !hasErr(reviewTyped, PICK_FIRST));
+
 // ADR 0028 §3 (I46): new combinations.
 {
   const { countNewCombinations, warnFewNewCombinations } = await import('./new-combinations.mjs');

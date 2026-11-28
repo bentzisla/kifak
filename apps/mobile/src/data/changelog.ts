@@ -12,6 +12,11 @@ export type WhatsNewEntry = { version: string; date: string; items: string[] };
  */
 export const whatsNew: WhatsNewEntry[] = [
   {
+    version: '1.10.70',
+    date: '2026-11-28',
+    items: ['מילה חדשה מתרגלים קודם בבחירה ובהתאמה, ורק אחר כך מקלידים או אומרים אותה מהזיכרון'],
+  },
+  {
     version: '1.10.69',
     date: '2026-11-27',
     items: ['הסיפור של יחידה 33 הוא עכשיו סיפור להאזנה: קודם שומעים אותו בלי טקסט, אחר כך עונים על השאלות, ורק אז אפשר לקרוא אותו'],

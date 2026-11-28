@@ -73,14 +73,24 @@ exercises:
 - kind: grammar_tip
 - kind: intro_card
   item: w.hafle
-- kind: tile_build
-  promptHe: אחי התחתן, והייתה מסיבה גדולה.
-  answer:
-    ar: أخوي اتجوّز، وكان في حفلة كبيرة.
-    heTranslit: אַח'וּי אִתְג'ַוַּז, וְכַּאן פִי חַפְלֶה כְּבִּירֶה.
-  distractors:
-  - عيد
-  - صايم
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: عرس
+      heTranslit: עֻרְס
+    he: חתונה
+  - ar:
+      ar: عقبال عندك / عقبال عندِك
+      heTranslit: עֻאְבַּאל עִנְדַכּ / עֻאְבַּאל עִנְדִכּ
+    he: בקרוב אצלך (לגבר) / בקרוב אצלך (לאישה)
+  - ar:
+      ar: مبروك
+      heTranslit: מַבְּרוּכּ
+    he: מזל טוב
+  - ar:
+      ar: حفلة
+      heTranslit: חַפְלֶה
+    he: מסיבה
 - kind: fill_gap
   sentence:
     ar: مبروك! الله يبارك فيك.

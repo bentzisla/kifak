@@ -49,6 +49,24 @@ exercises:
   item: c.badrus
 - kind: intro_card
   item: w.riyaada
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بدرس
+      heTranslit: בַּדְרֻס
+    he: אני {לומד|לומדת}
+  - ar:
+      ar: بلعب
+      heTranslit: בִּלְעַבּ
+    he: אני {משחק|משחקת}
+  - ar:
+      ar: بطبخ
+      heTranslit: בַּטְבֻּח'
+    he: אני {מבשל|מבשלת}
+  - ar:
+      ar: بسبح
+      heTranslit: בִּסְבַּח
+    he: אני שוחה
 - kind: listen_type
   meaningHe: 'אני {לומד|לומדת} כל יום'
   audio:
@@ -56,11 +74,6 @@ exercises:
     heTranslit: בַּדְרֻס כֻּלּ יוֹם
   answers:
   - بدرس كلّ يوم
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: אני עושה ספורט."
-  target:
-    ar: بلعب رياضة
-    heTranslit: בִּלְעַבּ רִיַאצַ'ה
 - kind: intro_card
   item: w.aghani
 - kind: tile_build

@@ -94,6 +94,24 @@ exercises:
   - بيتنا
   - هون
   - شو
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بيتهن
+      heTranslit: בֵּיתְהֹן
+    he: הבית שלהם
+  - ar:
+      ar: بيتنا
+      heTranslit: בֵּיתְנַא
+    he: הבית שלנו
+  - ar:
+      ar: بيتكو
+      heTranslit: בֵּיתְכּוֹ
+    he: הבית שלכם
+  - ar:
+      ar: عيلتنا
+      heTranslit: עֵילִתְנַא
+    he: המשפחה שלנו
 - kind: type_ar
   promptHe: איך אומרים {b:הבית שלהם}?
   answers:
