@@ -110,6 +110,12 @@ describe('translitFollows: a transliteration the copy already gives is not added
     expect(at('{ar:انكسر} ({b:אִנְ}כַּסַר) = נשבר')).toBe(true);
   });
 
+  it('a sentence with a comma keeps its comma in the transliteration', () => {
+    expect(at('{ar:لو بعرف، كان قلتلّك} (לַו בַּעְרֵף, כַּאן אֻלְתִלַּכּ) = לו ידעתי, הייתי אומר לך')).toBe(true);
+    expect(at('{ar:لو بعرف، كان قلتلّك} (לַו בַּעְרֵף) = לו ידעתי')).toBe(false);
+    expect(at('{ar:لا، شكرًا} (לא, תודה)')).toBe(false);
+  });
+
   it('a meaning, a bracket further on, or one pointed word of a longer run does not', () => {
     expect(at('{ar:الأحد} (ראשון)')).toBe(false);
     expect(at('{ar:بيتي} = הבית שלי (בֵּיתִי)')).toBe(false);

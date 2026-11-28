@@ -110,7 +110,8 @@ const POINTED = /[\u05B0-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/;
  * pointed Hebrew, for at least as many words as the run, as in `{ar:بيتي} (בֵּיתִי) = הבית שלי` or with a stressed part,
  * `{ar:انكسر} ({b:אִנְ}כַּסַר)`. Pure. The explanation then shows its own transliteration only, not the run's beside it as
  * well (the word was shown twice). A bracket with a Hebrew meaning, `{ar:الأحد} (ראשון)`, is not one, nor one that points
- * a single word of a longer run, `{ar:وإنتَ بخير} (אִנְתֶה)`.
+ * a single word of a longer run, `{ar:وإنتَ بخير} (אִנְתֶה)`. A comma ends the transliteration (`(עִנְדִי בַּרְד, יש לי
+ * צינון)`), except the ones the run has itself: `{ar:لو بعرف، كان قلتلّك} (לַו בַּעְרֵף, כַּאן אֻלְתִלַּכּ)`.
  */
 export function translitFollows(parts: readonly RichPart[], i: number): boolean {
   let after = '';
@@ -118,6 +119,10 @@ export function translitFollows(parts: readonly RichPart[], i: number): boolean 
     if (p.type === 'ar') break;
     after += p.text;
   }
-  const first = after.match(/^\s?\(([^),،]*)/)?.[1];
-  return !!first && POINTED.test(first) && words(first).length >= words(parts[i]?.text ?? '').length;
+  const inner = after.match(/^\s?\(([^)]*)/)?.[1];
+  if (!inner) return false;
+  const run = parts[i]?.text ?? '';
+  const pieces = (run.match(/[،,]/g)?.length ?? 0) + 1;
+  const first = inner.split(/[,،]/).slice(0, pieces).join(' ');
+  return POINTED.test(first) && words(first).length >= words(run).length;
 }
