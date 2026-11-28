@@ -18,7 +18,7 @@ pnpm install                 # pnpm workspace: packages/*, tools/*, apps/*, back
 pnpm check                   # THE gate: validate-content, build-content, typecheck, test, lint, through Turborepo (`pnpm check:force` reruns all)
 pnpm lint                    # ESLint alone (eslint.config.mjs: bugs and React hook deps, no formatting rules)
 node --test tools/tts-eleven # the audio gate (also inside pnpm test); see tools/tts-eleven/README.md
-pnpm validate-content        # content rules (exit 0 ok, 1 errors); --json via node tools/validate-content/index.mjs content --json
+pnpm validate-content        # content rules (exit 0 ok, 1 errors); --json via node tools/validate-content/index.mjs content --json; --new-combinations prints ADR 0028 §3's count per unit
 node tools/doc-lint/index.mjs   # docs: links, backticked repo paths, pnpm scripts, ADR amendments (also in pnpm test)
 pnpm build-content           # YAML -> generated/content/course.json (core tests and the app read it); APP_BUNDLE=section1 bundles Sections 0-1 only
 pnpm --filter @app/core exec vitest run src/engine   # one area of core
@@ -47,7 +47,7 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 1. **No Modern Standard Arabic** outside `msaContrast` fields (`docs/04-curriculum.md` §3, `content/lint/msa-blocklist.yaml`). No Egyptian or Gulf forms either.
 2. Default pronunciation: ق = glottal stop (transliterated א), ث = t, ذ = d, ج = ž (ג'). Variants only in `hearAlso` / `acceptedVariants`.
 3. Every Arabic string carries `heTranslit` per docs/04 §4 (Hebrew letters + partial niqqud). Addressee-gendered text uses `byGender: {m, f}`.
-4. ≤ 7 new items per lesson; 12–16 exercises (`real_life` 8–16; `story`: [`tip_card`] + `story` + 1 comprehension + 1 `speak_respond`, ADR 0014); ≥ 50% production exercises from lesson 2 on (not in `story`). In the lesson that introduces a word, the learner picks it (choice, match, tiles) before typing or saying it from memory (Ben, 2026-11-27; a validator error, docs/05 §3).
+4. ≤ 7 new items per lesson; 12–16 exercises (`real_life` 8–16; `story`: [`tip_card`] + `story` + 1 comprehension + 1 `speak_respond`, ADR 0014; from Section 5 a story may be long or heard without text and take 1–3 questions, ADR 0032); ≥ 50% production exercises from lesson 2 on (not in `story`). In the lesson that introduces a word, the learner picks it (choice, match, tiles) before typing or saying it from memory (Ben, 2026-11-27; a validator error, docs/05 §3).
 5. Never set `reviewStatus: native_approved` on your own judgment: only a human native reviewer does. The one exception is ADR 0030: an item whose `text.ar` is a form recorded in the teacher's notes (`docs/curriculum/audit/native-teacher-*.md`) is `native_approved`, `reviewedBy: teacher-galilee`, and listed in `docs/curriculum/native-approved.md`; editing its Arabic returns it to `draft`. Otherwise write `draft`, put doubts in `# TODO(native): …`. While ADR 0024 is in force: no taught form is replaced on a model's opinion (an attested alternative may be accepted), fixes reuse taught Arabic, and every native question goes to `docs/native-review-backlog.md`.
 
 **Content:**

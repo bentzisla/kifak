@@ -17,6 +17,7 @@ import {
 } from './tokens.mjs';
 import { arabicTiles, normalizeArabic, stripHebrewForTiles } from './answer-normalize.mjs';
 import { checkTranslitTree } from './translit-check.mjs';
+import { countNewCombinations, formatNewCombinations, warnFewNewCombinations } from './new-combinations.mjs';
 import { checkLevelVocab } from './level-vocab.mjs';
 import { isReadingLetter, lettersNotIn } from './letters.mjs';
 
@@ -655,6 +656,15 @@ const STORY_REPLY_DISTRACTORS = [2, 3];
 const STORY_BUILD_WORDS = [3, 8];
 const STORY_PHRASES = [1, 3];
 const inRange = (n, [lo, hi]) => n >= lo && n <= hi;
+// ADR 0032: from Section 5 a story may be long input: up to 40 lines, one to four characters (or a narrator alone), heard
+// without its text (`listen: true`), with one check for every 10 lines at least.
+const LONG_INPUT_FROM_SECTION = 5;
+const LONG_STORY_LINES = [8, 40];
+const LONG_STORY_SPEAKERS = [0, 4];
+const LONG_STORY_CHECKS = [2, 8];
+const LONG_STORY_LINES_PER_CHECK = 10;
+const LONG_STORY_QUESTIONS = [1, 3];
+const isLongInputSection = (ctx) => typeof ctx.unitSection === 'number' && ctx.unitSection >= LONG_INPUT_FROM_SECTION;
 
 function validateStory(ctx, file, ex, where) {
   const { report } = ctx;
@@ -663,7 +673,13 @@ function validateStory(ctx, file, ex, where) {
   }
   if (!Array.isArray(ex.lines)) return report.error(file, where, 'story needs lines');
   const n = ex.lines.length;
-  if (!inRange(n, STORY_LINES)) report.error(file, where, `story has ${n} lines (must be ${STORY_LINES[0]}-${STORY_LINES[1]})`);
+  const long = isLongInputSection(ctx);
+  const lineRange = long ? LONG_STORY_LINES : STORY_LINES;
+  if (!inRange(n, lineRange)) report.error(file, where, `story has ${n} lines (must be ${lineRange[0]}-${lineRange[1]})`);
+  if (ex.listen !== undefined) {
+    if (ex.listen !== true) report.error(file, `${where}.listen`, 'listen is true or absent');
+    else if (!long) report.error(file, `${where}.listen`, `a story heard without its text (listen: true) is for Section ${LONG_INPUT_FROM_SECTION} on (ADR 0032)`);
+  }
   const speakers = [];
   let narrators = 0;
   const checks = [];
@@ -691,10 +707,14 @@ function validateStory(ctx, file, ex, where) {
     }
     if (l.check !== undefined) checks.push({ line: l, i, lw });
   });
-  if (narrators > STORY_MAX_NARRATOR) report.error(file, where, `story has ${narrators} narrator lines (max ${STORY_MAX_NARRATOR})`);
-  if (speakers.length !== 2) report.error(file, where, `story must have exactly 2 speakers besides narrator (has ${speakers.length}: ${speakers.join(', ') || 'none'})`);
+  // A monologue (one character, or the narrator alone) is narration all the way; a scene of several keeps narration short.
+  if (narrators > STORY_MAX_NARRATOR && !(long && speakers.length <= 1)) report.error(file, where, `story has ${narrators} narrator lines (max ${STORY_MAX_NARRATOR})`);
+  if (long) {
+    if (!inRange(speakers.length, LONG_STORY_SPEAKERS)) report.error(file, where, `story has ${speakers.length} speakers besides narrator (at most ${LONG_STORY_SPEAKERS[1]}: ${speakers.join(', ')})`);
+  } else if (speakers.length !== 2) report.error(file, where, `story must have exactly 2 speakers besides narrator (has ${speakers.length}: ${speakers.join(', ') || 'none'})`);
 
-  if (!inRange(checks.length, STORY_CHECKS)) report.error(file, where, `story has ${checks.length} checks (must be ${STORY_CHECKS[0]}-${STORY_CHECKS[1]})`);
+  const checkRange = long ? [Math.max(LONG_STORY_CHECKS[0], Math.ceil(n / LONG_STORY_LINES_PER_CHECK)), LONG_STORY_CHECKS[1]] : STORY_CHECKS;
+  if (!inRange(checks.length, checkRange)) report.error(file, where, `story has ${checks.length} checks (must be ${checkRange[0]}-${checkRange[1]})`);
   const notBuild = checks.filter((c) => !(isObj(c.line.check) && c.line.check.kind === 'build')).length;
   if (checks.length > 0 && notBuild < STORY_MIN_NOT_BUILD) {
     report.error(file, where, `story needs at least ${STORY_MIN_NOT_BUILD} checks that are not build (has ${notBuild}), so a learner with sound off still has them`);
@@ -1064,9 +1084,12 @@ const STORY_QUESTION_KINDS = ['translate_select', 'read_select', 'listen_select'
 function validateStoryLessonShape(ctx, file, exercises) {
   const kinds = exercises.map((e) => (isObj(e) ? e.kind : '?'));
   const body = kinds[0] === 'tip_card' ? kinds.slice(1) : kinds;
-  const ok = body.length === 3 && body[0] === 'story' && STORY_QUESTION_KINDS.includes(body[1]) && body[2] === 'speak_respond';
+  // ADR 0032: from Section 5 a story lesson may ask up to three questions about the story as a whole.
+  const maxQuestions = isLongInputSection(ctx) ? LONG_STORY_QUESTIONS[1] : 1;
+  const questions = body.slice(1, -1);
+  const ok = body.length >= 3 && body[0] === 'story' && questions.length >= 1 && questions.length <= maxQuestions && questions.every((k) => STORY_QUESTION_KINDS.includes(k)) && body[body.length - 1] === 'speak_respond';
   if (!ok) {
-    ctx.report.error(file, 'exercises', `story lesson must hold exactly: [tip_card], story, one of ${STORY_QUESTION_KINDS.join('/')}, speak_respond (has ${kinds.join(', ')})`);
+    ctx.report.error(file, 'exercises', `story lesson must hold exactly: [tip_card], story, ${maxQuestions === 1 ? 'one' : `1-${maxQuestions}`} of ${STORY_QUESTION_KINDS.join('/')}, speak_respond (has ${kinds.join(', ')})`);
   }
 }
 
@@ -1234,6 +1257,7 @@ function checkPickedBeforeRecalled(ctx, file, exercises, newItems, whereOf) {
 }
 
 function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
+  ctx.unitSection = isObj(unit) && typeof unit.section === 'number' ? unit.section : undefined;
   const { report } = ctx;
   if (!isObj(lesson)) return report.error(file, '', 'Lesson file is not an object');
   if (!isStr(lesson.id)) report.error(file, '', 'Lesson missing id');
@@ -1639,6 +1663,7 @@ export function validate(contentDir, options = {}) {
   const unitIds = new Map(); // directory under units/ -> the id in its unit.yaml
   ctx.unitIds = unitIds;
   const recallUnits = []; // per unit in course order, for warnNoEarlierRecall
+  const comboUnits = []; // per unit in course order, for countNewCombinations (ADR 0028 §3)
   const frameItems = new Set(); // ItemIds listed in some unit's `frames`
   ctx.frameItems = frameItems;
 
@@ -1722,6 +1747,7 @@ export function validate(contentDir, options = {}) {
       }
       if (isObj(unit) && unit.section === 0 && unit.readingDrill === true) checkReadingLetters(ctx, loadedLessons, unit);
       recallUnits.push(unitRecallTexts(rel(unitFile), loadedLessons, unit));
+      comboUnits.push({ file: rel(unitFile), unitId: isObj(unit) ? unit.id : undefined, lessons: loadedLessons.map(({ lesson }) => ({ id: lesson.id, exercises: lesson.exercises })) });
 
       // Unit newItems should be covered by some lesson's newItems
       try {
@@ -1741,6 +1767,9 @@ export function validate(contentDir, options = {}) {
   checkCourseUnits(ctx, contentDir, course, unitsDir);
   checkIntroducedIn(ctx, unitLessons);
   warnNoEarlierRecall(ctx, recallUnits);
+  // ADR 0028 §3 (I46): sentences the course never showed whole. Counted for every unit, a warning from u34 on.
+  report.newCombinations = countNewCombinations(comboUnits, [...ctx.lexicon.values()].flatMap(({ item }) => practiceStrings([item.text, item.hearAlso, item.acceptedVariants])));
+  warnFewNewCombinations(report.newCombinations, report);
   warnNotRecycled(ctx, recallUnits);
   checkLevelVocab(contentDir, ctx.lexicon, new Set(unitIds.values()), report);
 
@@ -1868,6 +1897,11 @@ function main() {
     process.exit(2);
   }
   const report = validate(contentDir);
+  // `--new-combinations`: the count of ADR 0028 §3 for every unit, instead of the report.
+  if (args.includes('--new-combinations')) {
+    console.log(formatNewCombinations(report.newCombinations ?? []));
+    process.exit(report.errors.length ? 1 : 0);
+  }
   if (json) {
     console.log(JSON.stringify({
       ok: report.errors.length === 0,
