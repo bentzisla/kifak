@@ -116,6 +116,15 @@ describe('translitFollows: a transliteration the copy already gives is not added
     expect(at('{ar:لا، شكرًا} (לא, תודה)')).toBe(false);
   });
 
+  it('a reading card writes it right after the run, with no bracket: every word pointed', () => {
+    expect(at('ב-{ar:باب} בַּאבּ, ה-{ar:ب} האחרונה')).toBe(true);
+    expect(at('{ar:حال} חַאל (מצב)')).toBe(true);
+    expect(at('נסו לזהות כל אות ב-{ar:توت} תוּת: {ar:ت}')).toBe(true);
+    expect(at('{ar:قال} היא "אַאל"')).toBe(false);
+    expect(at('{ar:بيتي} בבית')).toBe(false);
+    expect(at('{ar:وإنتَ بخير} אִנְתֶה')).toBe(false);
+  });
+
   it('a meaning, a bracket further on, or one pointed word of a longer run does not', () => {
     expect(at('{ar:الأحد} (ראשון)')).toBe(false);
     expect(at('{ar:بيتي} = הבית שלי (בֵּיתִי)')).toBe(false);
