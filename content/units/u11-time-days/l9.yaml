@@ -93,14 +93,24 @@ exercises:
   item: w.nuss_elleil
 - kind: intro_card
   item: w.elmaghrib
-- kind: listen_select
-  prompt: w.elmaghrib
-  options:
-  - בערב (בשקיעה)
-  - בבוקר
-  - בחצות
-  - אחר הצהריים
-  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: سنتين
+      heTranslit: סִנְתֵין
+    he: שנתיים
+  - ar:
+      ar: نصّ الليل
+      heTranslit: נֻצּ אִלֵּיל
+    he: חצות
+  - ar:
+      ar: المغرب
+      heTranslit: אִלְמַע'ְרִבּ
+    he: בערב (בשקיעה)
+  - ar:
+      ar: شهرين
+      heTranslit: שַהְרֵין
+    he: חודשיים
 - kind: type_ar
   promptHe: איך אומרים {b:שנתיים}?
   answers:

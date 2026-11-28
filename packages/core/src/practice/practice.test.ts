@@ -15,6 +15,7 @@ import {
   testedItems,
 } from '../engine';
 import { testedItemsOfEveryAnswer } from '../engine/constituents';
+import { kindsWhere } from '../engine/kinds';
 import { isMastered, newCard } from '../srs';
 import { REVIEW_MAX_EXERCISES, REVIEW_MAX_INTRO_CARDS, buildReviewLesson, isReviewLessonId, pickExtraPracticeItems } from './index';
 
@@ -23,6 +24,7 @@ const lessons: Lesson[] = bundle.units.flatMap((u) => u.lessonsData);
 const u01 = bundle.units.filter((u) => u.id === 'u01').flatMap((u) => u.lessonsData);
 const u01Items = [...new Set(u01.flatMap((l) => l.newItems))];
 const lexicon = bundle.lexicon;
+const LEECH_START = kindsWhere('leechStart');
 
 const build = (items: string[], seed: string | Date = '2026-01-01') =>
   buildReviewLesson({ items, lessons, lexicon, seedOrNow: seed });
@@ -396,7 +398,14 @@ describe('buildReviewLesson with leeches', () => {
     let changed = 0;
     for (let s = 0; s < 40; s++) {
       const plain = buildReviewLesson({ ...base, seedOrNow: `leech${s}`, generate });
-      const withLeeches = buildReviewLesson({ ...base, seedOrNow: `leech${s}`, generate, leeches: leechSet });
+      // Leeches whose first exercise here is not one a leech may start with (most lessons now pick a new word before
+      // typing it, so a fixed set of leeches often starts easy already and nothing has to change).
+      const hard = items.filter((id) => {
+        const first = plain.exercises.find((e) => testedItems(e, lexicon).includes(id));
+        return first && !LEECH_START.has(first.kind);
+      });
+      if (hard.length === 0) continue;
+      const withLeeches = buildReviewLesson({ ...base, seedOrNow: `leech${s}`, generate, leeches: new Set(hard.slice(0, 4)), maxIntroCards: Infinity });
       const real = withLeeches.exercises.filter((e) => !isIntro(e));
       expect(real.length).toBe(plain.exercises.length);
       if (JSON.stringify(plain.exercises) !== JSON.stringify(real)) changed++;
@@ -419,7 +428,7 @@ describe('buildReviewLesson with leeches', () => {
 
   it('works without generate: the intro card is still placed before the leech\'s first exercise', () => {
     for (let s = 0; s < 10; s++) {
-      const lesson = buildReviewLesson({ ...base, seedOrNow: `ng${s}`, leeches: leechSet });
+      const lesson = buildReviewLesson({ ...base, seedOrNow: `ng${s}`, leeches: leechSet, maxIntroCards: Infinity });
       const plain = buildReviewLesson({ ...base, seedOrNow: `ng${s}` });
       expect(lesson.exercises.filter((e) => !isIntro(e)).length).toBe(plain.exercises.length);
       for (const id of leechSet) {

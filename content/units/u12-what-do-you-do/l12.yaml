@@ -64,6 +64,24 @@ exercises:
     heTranslit: עִנְדִי צַ'ע'ֶט כְּתִיר בִּשֻּׁע'וֹל
   - ar: لغتي الأم عبراني
     heTranslit: לֻע'ְתִי אִלְאֻם עִבְּרַאנִי
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: لغتي الأم
+      heTranslit: לֻע'ְתִי אִלְאֻם
+    he: שפת האם שלי
+  - ar:
+      ar: بقول
+      heTranslit: בַּאוּל
+    he: אני {אומר|אומרת}
+  - ar:
+      ar: مسلسل
+      heTranslit: מֻסַלְסַל
+    he: סדרה (בטלוויזיה)
+  - ar:
+      ar: بيانو
+      heTranslit: בְּיַאנוֹ
+    he: פסנתר
 - kind: say_he_to_ar
   promptHe: שפת האם שלי עברית.
   target:
@@ -111,11 +129,6 @@ exercises:
       ar: بيانو
       heTranslit: בְּיַאנוֹ
     he: פסנתר
-- kind: speak
-  target:
-    ar: بحبّ هاد المسلسل.
-    heTranslit: בַּחִבּ הַאד אִלְמֻסַלְסַל.
-  promptHe: "{אמור|אמרי} בקול: אני {אוהב|אוהבת} את הסדרה הזאת."
 - kind: dialogue
   lines:
   - speaker: karim

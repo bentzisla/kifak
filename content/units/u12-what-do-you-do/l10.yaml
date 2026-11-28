@@ -163,6 +163,24 @@ exercises:
   target:
     ar: بركض كلّ يوم الصبح
     heTranslit: בַּרְכֻּצ' כֻּלּ יוֹם אִצֻּבְּח
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: كورة
+      heTranslit: כּוֹרַה
+    he: כדורגל
+  - ar:
+      ar: لعبة
+      heTranslit: לִעְבֶּה
+    he: משחק
+  - ar:
+      ar: ملعب
+      heTranslit: מַלְעַבּ
+    he: מגרש
+  - ar:
+      ar: بركض
+      heTranslit: בַּרְכֻּצ'
+    he: אני {רץ|רצה}
 - kind: say_he_to_ar
   promptHe: אני צופה בכדורגל עם אבא שלי
   target:

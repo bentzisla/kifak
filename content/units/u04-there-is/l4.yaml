@@ -68,6 +68,24 @@ exercises:
   - عندي
   - في
   - وقت
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: عندها
+      heTranslit: עִנְדְהַא
+    he: יש לה
+  - ar:
+      ar: عنده
+      heTranslit: עִנְדוֹ
+    he: יש לו
+  - ar:
+      ar: في
+      heTranslit: פִי
+    he: יש
+  - ar:
+      ar: ما في
+      heTranslit: מַא פִי
+    he: אין
 - kind: listen_type
   meaningHe: 'יש לה עודף'
   audio:
@@ -170,8 +188,3 @@ exercises:
   - ar: بدّي شاي
     heTranslit: בִּדִּי שַאי
   promptHe: 'ביקשת קפה, ואבו סמיר אומר: "{ar:ما في قهوة، في شاي}". {בקש|בקשי} תה.'
-- kind: speak
-  target:
-    ar: عندها جوّال
-    heTranslit: עִנְדְהַא ג'ַוַּאל
-  promptHe: '{אמור|אמרי}: יש לה נייד'

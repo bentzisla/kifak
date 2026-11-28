@@ -104,6 +104,24 @@ exercises:
   target:
     ar: عندك حساسية؟
     heTranslit: עִנְדַכּ חַסַּאסִיֶּה?
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: قبل الأكل
+      heTranslit: אַבְּל אִלְאַכֶל
+    he: לפני האוכל
+  - ar:
+      ar: دوا
+      heTranslit: דַוַא
+    he: תרופה
+  - ar:
+      ar: وصفة
+      heTranslit: וַצְפֶה
+    he: מרשם
+  - ar:
+      ar: بعد الأكل
+      heTranslit: בַּעְד אִלְאַכֶל
+    he: אחרי האוכל
 - kind: say_he_to_ar
   promptHe: פעמיים ביום, לפני האוכל
   target:

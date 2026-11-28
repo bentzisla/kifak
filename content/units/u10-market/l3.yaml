@@ -40,6 +40,24 @@ exercises:
     heTranslit: יַלַּא, בִּכַּפִּי
   - ar: في أرخص؟
     heTranslit: פִי אַרְחַ'צ?
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: أرخص
+      heTranslit: אַרְחַ'צ
+    he: יותר זול
+  - ar:
+      ar: في أرخص؟
+      heTranslit: פִי אַרְחַ'צ?
+    he: יש יותר זול?
+  - ar:
+      ar: بكفّي
+      heTranslit: בִּכַּפִּי
+    he: מספיק, די
+  - ar:
+      ar: كيلو
+      heTranslit: כִּילוֹ
+    he: קילו
 - kind: listen_type
   audio: c.fi_arkhas
   answers:
@@ -112,11 +130,6 @@ exercises:
   target:
     ar: أعطيني حبّة ليمون.
     heTranslit: אַעְטִינִי חַבֵּה לֵימוּן.
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: יש יותר זול?"
-  target:
-    ar: في أرخص؟
-    heTranslit: פִי אַרְחַ'צ?
 - kind: speak_respond
   questionAudio:
     ar: الخيار عشرة شيكل.

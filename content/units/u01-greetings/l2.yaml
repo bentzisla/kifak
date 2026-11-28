@@ -43,11 +43,6 @@ exercises:
     - לא
     - היי
   answer: 0
-- kind: speak
-  target:
-    ar: كيفِك؟
-    heTranslit: כִּיפִכּ
-  promptHe: '{שאל|שאלי} את סמירה: מה שלומך?'
 - kind: tile_build
   explainHe: "השם בא אחרי {ar:يا}: {ar:يا سميرة}. וסמירה אישה, לכן {ar:كيفِك} עם {ar:ـِك}."
   promptHe: מה שלומך, סמירה?
@@ -75,6 +70,20 @@ exercises:
   - لأ
   - مرحبا
   - يا
+- kind: what_would_you_say
+  situationHe: חבר שואל אותך מה שלומך, ו{אתה|את} בסדר.
+  options:
+  - *id002
+  - ar: مع السلامة
+    arVocalized: مَعَ السَّلامَة
+    heTranslit: מַע אִסַּלַאמֶה
+  - ar: لأ
+    arVocalized: لَأ
+    heTranslit: לַאא
+  - ar: أهلا وسهلا
+    arVocalized: أَهْلا وَسَهْلا
+    heTranslit: אַהְלַן וּסַהְלַן
+  answer: 0
 - kind: type_translit
   prompt:
     ar: الحمد لله
@@ -101,20 +110,6 @@ exercises:
   - لأ
   - يا
 - kind: what_would_you_say
-  situationHe: חבר שואל אותך מה שלומך, ו{אתה|את} בסדר.
-  options:
-  - *id002
-  - ar: مع السلامة
-    arVocalized: مَعَ السَّلامَة
-    heTranslit: מַע אִסַּלַאמֶה
-  - ar: لأ
-    arVocalized: لَأ
-    heTranslit: לַאא
-  - ar: أهلا وسهلا
-    arVocalized: أَهْلا وَسَهْلا
-    heTranslit: אַהְלַן וּסַהְלַן
-  answer: 0
-- kind: what_would_you_say
   situationHe: "{אתה|את} פונה לסמירה ורוצה לשאול מה שלומה."
   options:
   - *id004
@@ -123,6 +118,34 @@ exercises:
   - ar: لأ يا سميرة
     heTranslit: לַאא יַא סַמִירַה
   answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: تمام
+      arVocalized: تَمام
+      heTranslit: תַמַאם
+    he: מצוין
+  - ar:
+      ar: كيفَك؟ / كيفِك؟
+      heTranslit: כִּיפַכּ / כִּיפִכּ
+    he: מה שלומך? (לגבר) / מה שלומך? (לאישה)
+  - ar:
+      ar: منيح / منيحة
+      arVocalized: مْنيح / مْنيحة
+      heTranslit: מְנִיח / מְנִיחַה
+      byGender:
+        m:
+          ar: منيح
+          heTranslit: מְנִיח
+        f:
+          ar: منيحة
+          heTranslit: מְנִיחַה
+    he: טוב
+  - ar:
+      ar: الحمد لله
+      arVocalized: الحَمْد لِله
+      heTranslit: אִלְחַמְדִלְלַה
+    he: ברוך השם
 - kind: say_he_to_ar
   promptHe: מצוין, ברוך השם
   target:

@@ -73,9 +73,9 @@ exercises:
 - kind: match_pairs
   pairs:
   - ar:
-      ar: عيد الفطر
-      heTranslit: עִיד אִלְפִטְר
-    he: החג בסוף רמדאן
+      ar: معمول
+      heTranslit: מַעְמוּל
+    he: מעמול (עוגיות החג)
   - ar:
       ar: عيد الأضحى
       heTranslit: עִיד אִלְאַצְ'חַא
@@ -89,9 +89,9 @@ exercises:
       heTranslit: עִיד אִלְפִצְח
     he: פסחא
   - ar:
-      ar: عيد ميلاد
-      heTranslit: עִיד מִילַאד
-    he: יום הולדת
+      ar: جامع
+      heTranslit: גַ'אמֵע
+    he: מסגד
   explainHe: '{ar:فصح} הוא אותו שורש כמו "פסח": גם פסח היהודי נקרא בערבית {ar:عيد الفصح}.'
 - kind: listen_type
   meaningHe: 'יום הולדת שמח!'

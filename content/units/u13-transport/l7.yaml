@@ -176,6 +176,28 @@ exercises:
       heTranslit: יִסְלַמוּ! מַע אִסַּלַאמֶה.
     userTask: speak
     hintHe: "{הודה|הודי} ו{היפרד|היפרדי}"
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: لوين
+      heTranslit: לְוֵין
+    he: לאן
+  - ar:
+      ar: قطار
+      heTranslit: אִטַאר
+    he: רכבת
+  - ar:
+      ar: طيّارة
+      heTranslit: טַיַּארַה
+    he: מטוס
+  - ar:
+      ar: مطار
+      heTranslit: מַטַאר
+    he: שדה תעופה
+  - ar:
+      ar: بسرعة
+      heTranslit: בְּסֻרְעַה
+    he: מהר
 - kind: say_he_to_ar
   promptHe: "{לאן אתה נוסע|לאן את נוסעת}?"
   target:

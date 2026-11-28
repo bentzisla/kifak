@@ -429,6 +429,33 @@ chapters:
       answer: 2
   - kind: exercise
     exercise:
+      kind: match_pairs
+      pairs:
+      - ar:
+          ar: معلش
+          heTranslit: מַעְלֵש
+        he: לא נורא, לא משנה
+      - ar:
+          ar: آسف / آسفة
+          heTranslit: אַסֵף / אַסְפֶה
+          byGender:
+            m:
+              ar: آسف
+              heTranslit: אַסֵף
+            f:
+              ar: آسفة
+              heTranslit: אַסְפֶה
+        he: סליחה, אני {מצטער|מצטערת}
+      - ar:
+          ar: بعتذر
+          heTranslit: בַּעְתַזֵר
+        he: אני {מתנצל|מתנצלת}
+      - ar:
+          ar: مشكلة
+          heTranslit: מֻשְכְּלֶה
+        he: בעיה
+  - kind: exercise
+    exercise:
       kind: listen_type
       audio: c.ma3lesh
       answers:
@@ -1014,6 +1041,24 @@ chapters:
     - המזגן תוקן היום. זה לא דחוף.
     - אתה יכול לבוא מחר? זה לא דחוף.
     answer: 1
+  - kind: match_pairs
+    pairs:
+    - ar:
+        ar: مقطوع / مقطوعة
+        heTranslit: מַאְטוּע / מַאְטוּעַה
+      he: מנותק, לא זורם (מים, חשמל) / מנותקת, לא זורמת (מים, חשמל)
+    - ar:
+        ar: فنّي
+        heTranslit: פַנִּי
+      he: טכנאי
+    - ar:
+        ar: تصليح
+        heTranslit: תַצְלִיח
+      he: תיקון
+    - ar:
+        ar: رح ييجي
+        heTranslit: רַח יִיגִ'י
+      he: הוא יבוא
   - kind: listen_type
     meaningHe: אין מים מהבוקר.
     audio:

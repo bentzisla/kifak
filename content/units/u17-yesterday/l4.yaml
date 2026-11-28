@@ -38,6 +38,24 @@ exercises:
     heTranslit: כַּרִים אַכַל חֻמֻּצ
   - ar: إحنا أكلنا حمص
     heTranslit: אִחְנַא אַכַלְנַא חֻמֻּצ
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: اشتغل
+      heTranslit: אִשְׁתַעַ'ל
+    he: הוא עבד
+  - ar:
+      ar: عمل
+      heTranslit: עִמִל
+    he: הוא עשה
+  - ar:
+      ar: أكل
+      heTranslit: אַכַל
+    he: הוא אכל
+  - ar:
+      ar: حمّص
+      heTranslit: חֻמֻּצ
+    he: חומוס
 - kind: listen_type
   meaningHe: 'כרים עבד בחיפה.'
   audio:
@@ -90,11 +108,6 @@ exercises:
   - كتب
 - kind: intro_card
   item: c.abl_shway
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: כרים אכל חומוס."
-  target:
-    ar: كريم أكل حمص
-    heTranslit: כַּרִים אַכַל חֻמֻּצ
 - kind: say_he_to_ar
   promptHe: הם כתבו
   target:

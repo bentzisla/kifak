@@ -72,6 +72,28 @@ exercises:
   - تسعمية
   - ستّمية
   - غالي
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: سبعمية
+      heTranslit: סַבַּעְמִיֶּה
+    he: שבע מאות (700)
+  - ar:
+      ar: مليون
+      heTranslit: מַלְיוֹן
+    he: מיליון
+  - ar:
+      ar: ثمنمية
+      heTranslit: תְמַנְמִיֶּה
+    he: שמונה מאות (800)
+  - ar:
+      ar: تسعمية
+      heTranslit: תִסְעַמִיֶּה
+    he: תשע מאות (900)
+  - ar:
+      ar: ألفين
+      heTranslit: אַלְפֵין
+    he: אלפיים (2000)
 - kind: say_he_to_ar
   promptHe: הכיסא שבע מאות שקל
   target:
