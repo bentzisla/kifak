@@ -262,7 +262,8 @@ items:
   introducedIn: u11.l3
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: f.yom_X
   kind: frame
   importance: 3
@@ -296,7 +297,8 @@ items:
   introducedIn: u11.l3
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.elitnen
   kind: word
   importance: 2
@@ -310,7 +312,8 @@ items:
   introducedIn: u11.l3
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.eltalat
   kind: word
   importance: 2
@@ -378,7 +381,8 @@ items:
   introducedIn: u11.l3
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.eljum3a
   kind: word
   importance: 1
@@ -407,7 +411,8 @@ items:
   introducedIn: u11.l4
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.yomeen
   kind: word
   importance: 3
@@ -516,7 +521,8 @@ items:
   introducedIn: u11.l5
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.abl
   kind: word
   importance: 1
@@ -530,7 +536,8 @@ items:
   introducedIn: u11.l5
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.usbu3
   kind: word
   importance: 2
@@ -544,7 +551,8 @@ items:
   introducedIn: u11.l5
   tags:
   - u11
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # Catch-up lessons (ADR 0023): u11.l7, u11.l8.
 - id: w.tlateen
   kind: word

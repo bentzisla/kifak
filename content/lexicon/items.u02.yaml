@@ -28,7 +28,8 @@ items:
   introducedIn: u02.l1
   tags:
   - u02
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: f.ana_ismi_X
   kind: frame
   importance: 2
@@ -79,7 +80,8 @@ items:
   introducedIn: u02.l1
   tags:
   - u02
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.min
   kind: word
   importance: 1
@@ -292,7 +294,8 @@ items:
   introducedIn: u02.l3
   tags:
   - u02
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.yafa
   kind: word
   importance: 3
@@ -410,7 +413,8 @@ items:
   introducedIn: u02.l3
   tags:
   - u02
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.talib
   kind: word
   importance: 3
@@ -443,7 +447,8 @@ items:
   introducedIn: u02.l3
   tags:
   - u02
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.muallim
   kind: word
   importance: 3
@@ -631,7 +636,8 @@ items:
   introducedIn: u02.l6
   tags:
   - u02
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): بلاد / البلاد as "the country" (בארץ = بالبلاد) vs بلد (town, home village); is من وين إنتَ بالبلاد؟ natural inside Israel?
 - id: w.blaad
   kind: word
