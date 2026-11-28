@@ -77,7 +77,16 @@ export function arTextsOf(o: unknown, out: ArText[] = []): ArText[] {
   return out;
 }
 
-const key = (s: string): string[] => words(normalizeArabic(s));
+/** Fatha, damma, kasra: the marks a course text writes to tell one form from another (the f of سمحتِ, عندِك, وصلكِ). */
+const SHORT_VOWELS = /[َ-ِ]/g;
+/**
+ * The words of `s` normalized (hamza forms, shadda and the other marks left out), each with the short vowels written on
+ * it: «لو سمحت», the m form, is not the «لو سمحتِ» of an f example, nor وصلكِ the وصلك of an m one.
+ */
+const key = (s: string): string[] =>
+  words(s.normalize('NFC').replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' '))
+    .map((w) => normalizeArabic(w) + (w.match(SHORT_VOWELS) ?? []).join(''))
+    .filter(Boolean);
 /** The words of `s` as written, vowels kept, without the punctuation they carry. */
 const exactKey = (s: string): string[] => words(s.normalize('NFC')).map(bareWord).filter(Boolean);
 
@@ -91,7 +100,8 @@ const slashSplit = (t: ArText): ArText[] => {
 /**
  * The transliteration of `run` taken from a context text that contains it word for word, if any: first one written as
  * the run is, its vowels included (بحكيكِ is the f form of «بحكيك / بحكيكِ», not the first form that matches without
- * them), then one that matches with the vowels and the hamza forms left out.
+ * them), then one that matches with the hamza forms and the shadda left out, but not a short vowel written on one word
+ * and not on the other (`key`).
  */
 function fromContext(run: string, context: readonly ArText[]): string | undefined {
   return matchIn(run, context, exactKey) ?? matchIn(run, context, key);

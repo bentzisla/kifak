@@ -124,6 +124,17 @@ describe('inlineTranslit reads a run as the course does (Ben\'s review 2026-11-2
     expect(inlineTranslit('بحكيك', 'f', lexicon, examples)).toBe('בַּחְכִּיכּ');
   });
 
+  it('a short vowel written on one word and not on the other makes two forms: «לגבר היינו אומרים اسمَك» is אִסְמַכּ', () => {
+    // u02.l1: the exercise's own text is the f form, and the explanation quotes the m one.
+    expect(inlineTranslit('اسمَك', 'f', lexicon, [{ ar: 'شو اسمِك؟', heTranslit: 'שוּ אִסְמִכּ?' }])).toBe('אִסְמַכּ');
+    // u29 grammar tip: «لو سمحت», with no vowel, is the m form, not the f example's «لو سمحتِ».
+    const f = [{ ar: 'لو سمحتِ، ممكن تسكّري الشبّاك؟', heTranslit: 'לַו סַמַחְתִּי, מֻמְכִּן תְסַכְּרִי אִשֻּׁבַּאכּ?' }];
+    expect(inlineTranslit('لو سمحت، ممكن تسكّر؟', 'm', lexicon, f)).toBe('לַו סַמַחְתּ, מֻמְכִּן תְסַכֵּר');
+    // u31.l5: and the other way round, وصلكِ is not the وصلك of the m example.
+    const m = [{ ar: 'وصلك الإيميل؟ آه، وصلني.', heTranslit: 'וִצְלַכּ אִלְאִימֵיל? אַהּ, וִצִלְנִי.' }];
+    expect(inlineTranslit('وصلكِ الإيميل؟', 'm', lexicon, m)).toBe('וִצְלִכּ אִלְאִימֵיל');
+  });
+
   it("a homograph reads as the card's own text has it: سكّر الباب is close the door, not sugar", () => {
     const examples = [{ ar: 'سكّر / سكّري', heTranslit: 'סַכֵּר / סַכְּרִי' }];
     expect(inlineTranslit('سكّر الباب', 'm', lexicon, examples)).toBe('סַכֵּר אִלְבַּאבּ');
