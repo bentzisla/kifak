@@ -58,18 +58,52 @@ exercises:
       f:
         ar: سلامتكِ
         heTranslit: סַלַאמִתִכּ
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: אני {עייף|עייפה}."
-  target:
-    ar: أنا تعبان. / أنا تعبانة.
-    heTranslit: אַנַא תַּעְבַּאן. / אַנַא תַּעְבַּאנֶה.
-    byGender:
-      m:
-        ar: أنا تعبان.
-        heTranslit: אַנַא תַּעְבַּאן.
-      f:
-        ar: أنا تعبانة.
-        heTranslit: אַנַא תַּעְבַּאנֶה.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: زعلان / زعلانة
+      heTranslit: זַעְלַאן / זַעְלַאנֶה
+      byGender:
+        m:
+          ar: زعلان
+          heTranslit: זַעְלַאן
+        f:
+          ar: زعلانة
+          heTranslit: זַעְלַאנֶה
+    he: מוטרד / מוטרדת
+  - ar:
+      ar: تعبان / تعبانة
+      heTranslit: תַּעְבַּאן / תַּעְבַּאנֶה
+      byGender:
+        m:
+          ar: تعبان
+          heTranslit: תַּעְבַּאן
+        f:
+          ar: تعبانة
+          heTranslit: תַּעְבַּאנֶה
+    he: עייף / עייפה
+  - ar:
+      ar: مبسوط / مبسوطة
+      heTranslit: מַבְּסוּט / מַבְּסוּטַה
+      byGender:
+        m:
+          ar: مبسوط
+          heTranslit: מַבְּסוּט
+        f:
+          ar: مبسوطة
+          heTranslit: מַבְּסוּטַה
+    he: שמח / שמחה
+  - ar:
+      ar: جوعان / جوعانة
+      heTranslit: ג'וּעַאן / ג'וּעַאנֶה
+      byGender:
+        m:
+          ar: جوعان
+          heTranslit: ג'וּעַאן
+        f:
+          ar: جوعانة
+          heTranslit: ג'וּעַאנֶה
+    he: רעב / רעבה
 - kind: listen_type
   meaningHe: 'אני {מוטרד|מוטרדת}.'
   audio:

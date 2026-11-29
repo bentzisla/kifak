@@ -492,3 +492,143 @@ items:
   tags:
   - u34
   reviewStatus: draft
+- id: c.dooq
+  kind: chunk
+  text:
+    ar: دوق / دوقي
+    heTranslit: דוּא / דוּאִי
+    byGender:
+      m:
+        ar: دوق
+        heTranslit: דוּא
+      f:
+        ar: دوقي
+        heTranslit: דוּאִי
+  he:
+  - '{טעם|טעמי}'
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u34.l6
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.sheel
+  kind: chunk
+  text:
+    ar: شيل / شيلي
+    heTranslit: שִיל / שִילִי
+    byGender:
+      m:
+        ar: شيل
+        heTranslit: שִיל
+      f:
+        ar: شيلي
+        heTranslit: שִילִי
+  he:
+  - '{הורד|הורידי}, {הרם|הרימי}'
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u34.l6
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.intibeh
+  kind: chunk
+  text:
+    ar: انتبه / انتبهي
+    heTranslit: אִנְתַבִּה / אִנְתַבְּהִי
+    byGender:
+      m:
+        ar: انتبه
+        heTranslit: אִנְתַבִּה
+      f:
+        ar: انتبهي
+        heTranslit: אִנְתַבְּהִי
+  he:
+  - '{שים|שימי} לב'
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u34.l6
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.la_tista3jil
+  kind: chunk
+  text:
+    ar: لا تستعجل / لا تستعجلي
+    heTranslit: לַא תִסְתַעְגִ'ל / לַא תִסְתַעְגְ'לִי
+    byGender:
+      m:
+        ar: لا تستعجل
+        heTranslit: לַא תִסְתַעְגִ'ל
+      f:
+        ar: لا تستعجلي
+        heTranslit: לַא תִסְתַעְגְ'לִי
+  he:
+  - '{אל תמהר|אל תמהרי}'
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u34.l6
+  tags:
+  - u34
+  reviewStatus: draft
+- id: w.bilraa7a
+  kind: word
+  text:
+    ar: بالراحة
+    heTranslit: בִּרַּאחַה
+  he:
+  - 'לאט, בעדינות'
+  importance: 2
+  pos: adv
+  audio: []
+  introducedIn: u34.l6
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.iwa
+  kind: chunk
+  text:
+    ar: اوعى / اوعي
+    heTranslit: אִוְעַא / אִוְעִי
+    byGender:
+      m:
+        ar: اوعى
+        heTranslit: אִוְעַא
+      f:
+        ar: اوعي
+        heTranslit: אִוְעִי
+  he:
+  - '{היזהר|היזהרי}!; לפני פועל: "שלא..."'
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u34.l6
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.isma3
+  kind: chunk
+  text:
+    ar: اسمع / اسمعي
+    heTranslit: אִסְמַע / אִסְמַעִי
+    byGender:
+      m:
+        ar: اسمع
+        heTranslit: אִסְמַע
+      f:
+        ar: اسمعي
+        heTranslit: אִסְמַעִי
+  he:
+  - '{שמע|שמעי}, {תקשיב|תקשיבי}'
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u34.l6
+  tags:
+  - u34
+  reviewStatus: draft

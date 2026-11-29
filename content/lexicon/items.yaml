@@ -87,7 +87,8 @@ items:
   introducedIn: u01.l1
   tags:
   - u01
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.ahlan_feek
   kind: chunk
   importance: 2
@@ -276,7 +277,8 @@ items:
   introducedIn: u01.l2
   tags:
   - u01
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.alhamdulillah
   kind: chunk
   importance: 1
@@ -335,7 +337,8 @@ items:
   introducedIn: u01.l2
   tags:
   - u01
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.ya
   kind: word
   importance: 3
@@ -390,7 +393,8 @@ items:
   introducedIn: u01.l3
   tags:
   - u01
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.sabah_ennoor
   kind: chunk
   importance: 1
@@ -417,7 +421,8 @@ items:
   introducedIn: u01.l3
   tags:
   - u01
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.masa_elkheer
   kind: chunk
   importance: 2
@@ -444,7 +449,8 @@ items:
   introducedIn: u01.l3
   tags:
   - u01
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.masa_ennoor
   kind: chunk
   importance: 2
@@ -471,7 +477,8 @@ items:
   introducedIn: u01.l3
   tags:
   - u01
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.mashi_elhal
   kind: chunk
   importance: 3
@@ -526,7 +533,8 @@ items:
   introducedIn: u01.l4
   tags:
   - u01
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # Native 2026-10-23: the masculine pronoun is said inte (אִנְתֶה), spelled إنتَ; Ben's teacher (Galilee) says inti to a man too, and inta is common elsewhere (hearAlso). Ben 2026-10-23: inte for a man, inti for a woman only.
 - id: w.inta
   kind: word

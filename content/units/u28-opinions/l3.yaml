@@ -72,27 +72,40 @@ exercises:
   - אני לא בטוחה.
   - אני לא מסכימה.
   answer: 2
-- kind: listen_type
-  meaningHe: 'באמת? אולי הוא לא בא.'
-  audio:
+- kind: listen_select
+  prompt:
     ar: عن جدّ؟ يمكن مش جاي.
     heTranslit: עַן גַ'ד? יִמְכִּן מִש גַ'אי.
-  answers:
-  - عن جدّ؟ يمكن مش جاي
+  options:
+  - באמת? אולי הוא לא בא.
+  - אולי
+  - אני לא {בטוח|בטוחה}
+  - באמת? ברצינות?
+  answer: 0
 - kind: intro_card
   item: c.mish_daroori
 - kind: intro_card
   item: f.btfakker_innu_X
 - kind: intro_card
   item: c.ma_bfakker_hek
-- kind: listen_select
-  prompt: c.mish_daroori
-  options:
-  - לא נכון
-  - לא בהכרח
-  - אסור
-  - להפך
-  answer: 1
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مش ضروري
+      heTranslit: מִש צַ'רוּרִי
+    he: לא בהכרח
+  - ar:
+      ar: ما بفكّر هيك
+      heTranslit: מַא בְּפַכֵּר הֵיכּ
+    he: אני לא {חושב|חושבת} כך
+  - ar:
+      ar: يمكن
+      heTranslit: יִמְכִּן
+    he: אולי
+  - ar:
+      ar: عن جدّ؟
+      heTranslit: עַן גַ'ד?
+    he: באמת? ברצינות?
 - kind: dialogue
   lines:
   - speaker: karim
@@ -119,7 +132,7 @@ exercises:
     - ar: لسّا ما شفت الفيلم.
       heTranslit: לִסַּא מַא שֻפְת אִלְפִילְם.
     answer: 0
-    hintHe: ענו שראיתם, ושלדעתכם הסרט לא כל כך טוב
+    hintHe: 'כן. לדעתי הסרט לא כל כך טוב.'
   - speaker: karim
     text:
       ar: عن جدّ؟ أنا بفكّر إنّو حلو كتير!
@@ -133,7 +146,7 @@ exercises:
     - قصير
     - مبارح
     - رح
-    hintHe: "הסכימו רק בחלק: נכון, הסיפור יפה, אבל הסרט ארוך מדי"
+    hintHe: 'נכון, הסיפור יפה, אבל הסרט ארוך מאוד.'
   - speaker: karim
     text:
       ar: معك حق، طويل شوي. / معكِ حق، طويل شوي.
@@ -150,7 +163,7 @@ exercises:
       ar: يمكن نشوف فيلم ثاني الأسبوع الجاي؟
       heTranslit: יִמְכִּן נְשׁוּף פִילְם תַאנִי אִלְאֻסְבּוּע אִלְגַ'אי?
     userTask: speak
-    hintHe: "הציעו לכרים: אולי נראה סרט אחר בשבוע הבא?"
+    hintHe: 'אולי נראה סרט אחר בשבוע הבא?'
   - speaker: karim
     text:
       ar: فكرة حلوة! بس آخر الأسبوع مش متأكّد إنّو بقدر.
@@ -168,7 +181,7 @@ exercises:
     - ar: لأ، مش هيك.
       heTranslit: לַאא, מִש הֵיכּ.
     answer: 1
-    hintHe: אמרו לכרים שאין בעיה, פעם אחרת
+    hintHe: 'אין בעיה, פעם אחרת.'
 - kind: say_he_to_ar
   promptHe: עוד לא ראיתי את הסרט
   target:

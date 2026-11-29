@@ -145,7 +145,7 @@ exercises:
       ar: خمسمية؟ غالي!
       heTranslit: ח'ַמְסְמִיֶּה? ע'ַאלִי!
     userTask: speak
-    hintHe: '{הגב|הגיבי}: חמש מאות? יקר!'
+    hintHe: 'חמש מאות? יקר!'
   - speaker: abu_samir
     text:
       ar: لأ، مش غالي! كم كرسي بدّك؟ / لأ، مش غالي! كم كرسي بدِّك؟
@@ -162,7 +162,7 @@ exercises:
       ar: بدّي اثنين، لو سمحت
       heTranslit: בִּדִּי אִתְנֵין, לַו סַמַחְתּ
     userTask: tile_build
-    hintHe: '{ענה|עני}: אני רוצה שניים, בבקשה'
+    hintHe: 'אני רוצה שניים, בבקשה.'
     distractors:
     - أربعة
     - كم

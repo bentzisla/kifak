@@ -125,7 +125,7 @@ lessons:
     - speaker: user
       text: {ar: أهلين, heTranslit: אַהְלֵין}
       userTask: speak               # speak | select | tile_build | say; every user line needs hintHe (validator error)
-      hintHe: 'ענו לברכה של אבו סמיר'
+      hintHe: 'ועליכם השלום!'       # the meaning in direct speech, on every learner line (never "ענו לברכה")
     - speaker: abu_samir
       text: {ar: شو بدّك؟ / شو بدِّك؟, heTranslit: שוּ בִּדַּכּ? / שוּ בִּדִּכּ?, byGender: {m: {ar: شو بدّك؟, heTranslit: שוּ בִּדַּכּ?}, f: {ar: شو بدِّك؟, heTranslit: שוּ בִּדִּכּ?}}}
     - speaker: user

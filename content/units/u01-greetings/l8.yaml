@@ -40,30 +40,6 @@ exercises:
   - בוקר טוב
   - מה שלומך?
   answer: 1
-- kind: speak
-  target:
-    ar: بتعلّم عربيّ
-    heTranslit: בִּתְעַלַּם עַרַבִּי
-  promptHe: "{אמור|אמרי} בקול: אני {לומד|לומדת} ערבית"
-- kind: say_he_to_ar
-  promptHe: אני {מדבר|מדברת} קצת ערבית
-  target:
-    ar: بحكي عربيّ شوي
-    heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
-- kind: intro_card
-  item: c.ihki_shway_shway
-- kind: intro_card
-  item: c.kaman_marra
-- kind: intro_card
-  item: c.ma_fhimt
-- kind: tip_card
-  titleHe: "כשעונים לך מהר"
-  bodyHe: "ברגע ש{תפתח|תפתחי} בערבית, יענו לך בערבית, ומהר. שלושה משפטים מחזירים את השיחה לקצב שלך: {ar:احكي شوي شوي} ({דבר|דברי} לאט, אותה צורה לגבר ולאישה), {ar:كمان مرّة} (עוד פעם) ו{ar:ما فهمت} (לא הבנתי). לא צריך להתבייש בהם: כך לומדים."
-  examples:
-  - ar: احكي شوي شوي.
-    heTranslit: אִחְכִּי שְוַיּ שְוַיּ.
-  - ar: ما فهمت. كمان مرّة
-    heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה
 - kind: match_pairs
   pairs:
   - ar:
@@ -86,6 +62,25 @@ exercises:
       ar: ما فهمت
       heTranslit: מַא פְהִמְת
     he: לא הבנתי
+- kind: say_he_to_ar
+  promptHe: אני {מדבר|מדברת} קצת ערבית
+  target:
+    ar: بحكي عربيّ شوي
+    heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
+- kind: intro_card
+  item: c.ihki_shway_shway
+- kind: intro_card
+  item: c.kaman_marra
+- kind: intro_card
+  item: c.ma_fhimt
+- kind: tip_card
+  titleHe: "כשעונים לך מהר"
+  bodyHe: "ברגע ש{תפתח|תפתחי} בערבית, יענו לך בערבית, ומהר. שלושה משפטים מחזירים את השיחה לקצב שלך: {ar:احكي شوي شوي} ({דבר|דברי} לאט, אותה צורה לגבר ולאישה), {ar:كمان مرّة} (עוד פעם) ו{ar:ما فهمت} (לא הבנתי). לא צריך להתבייש בהם: כך לומדים."
+  examples:
+  - ar: احكي شوي شوي.
+    heTranslit: אִחְכִּי שְוַיּ שְוַיּ.
+  - ar: ما فهمت. كمان مرّة
+    heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה
 - kind: tile_build
   promptHe: אני {מדבר|מדברת} קצת ערבית
   answer:
@@ -110,6 +105,28 @@ exercises:
     heTranslit: אַהְלַן וּסַהְלַן
   answer: 1
   explainHe: "{ar:احكي شوي شوي} = {דבר|דברי} לאט."
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: كمان مرّة
+      heTranslit: כַּמַאן מַרַּה
+    he: עוד פעם
+  - ar:
+      ar: بتعلّم عربيّ
+      heTranslit: בִּתְעַלַּם עַרַבִּי
+    he: אני {לומד|לומדת} ערבית
+  - ar:
+      ar: بحكي عربيّ شوي
+      heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
+    he: אני {מדבר|מדברת} קצת ערבית
+  - ar:
+      ar: احكي شوي شوي
+      heTranslit: אִחְכִּי שְוַיּ שְוַיּ
+    he: דבר לאט
+  - ar:
+      ar: ما فهمت
+      heTranslit: מַא פְהִמְת
+    he: לא הבנתי
 - kind: say_he_to_ar
   promptHe: לא הבנתי. עוד פעם
   target:
@@ -144,7 +161,7 @@ exercises:
       ar: صباح النور!
       heTranslit: צַבַּאח אִנּוּר!
     userTask: speak
-    hintHe: '{ענה|עני} לאבו סמיר: בוקר אור'
+    hintHe: 'בוקר אור!'
   - speaker: user
     text:
       ar: بتعلّم عربيّ
@@ -170,4 +187,4 @@ exercises:
       ar: احكي شوي شوي.
       heTranslit: אִחְכִּי שְוַיּ שְוַיּ.
     userTask: speak
-    hintHe: '{בקש|בקשי} מאבו סמיר לדבר לאט'
+    hintHe: 'דבר לאט-לאט.'

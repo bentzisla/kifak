@@ -46,6 +46,25 @@ exercises:
   examples:
   - ar: الجمعة اللي فاتت اشتغلت
     heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת אִשְׁתַעַ'לְת
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: درست / درس
+      heTranslit: דַרַסְת / דַרַס
+    he: למדתי / הוא למד
+  - ar:
+      ar: كتبت
+      heTranslit: כַּתַבְּת
+    he: כתבתי
+  - ar:
+      ar: أنا
+      arVocalized: أَنا
+      heTranslit: אַנַא
+    he: אני
+  - ar:
+      ar: إيميل
+      heTranslit: אִימֵיל
+    he: אימייל
 - kind: type_translit
   prompt:
     ar: أنا درست مبارح
@@ -111,11 +130,6 @@ exercises:
   answer: 1
   meaningHe: אני אכלתי חומוס.
   explainHe: כשאוכלים חומוס אומרים {ar:أكلت}.
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: כתבתי אימייל."
-  target:
-    ar: أنا كتبت إيميل
-    heTranslit: אַנַא כַּתַבְּת אִימֵיל
 - kind: say_he_to_ar
   promptHe: אני אכלתי חומוס
   target:

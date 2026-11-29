@@ -578,7 +578,7 @@ describe('contentStatus', () => {
   it('lists every unit of the course: the bundled ones as bundled, the rest as missing', async () => {
     await store().init();
     const status = store().contentStatus;
-    expect(Object.keys(status)).toHaveLength(89); // u00, r01-r06, u01..u82
+    expect(Object.keys(status)).toHaveLength(86); // u00, r01-r06, u01..u79
     expect(status.u00).toEqual({ state: 'bundled' }); // Section 0 (צלילים), off the path
     expect(status.u01).toEqual({ state: 'bundled' });
     expect(Object.values(status).filter((s) => s.state === 'bundled')).toHaveLength(ALL_BUNDLED.length + 7); // + u00 and r01-r06, off the default path

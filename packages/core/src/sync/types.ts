@@ -14,7 +14,9 @@ export type StepId = string;
  * One graded item inside a finished session. `at` is when it was answered (ISO UTC).
  * `latencyMs`, `kind` and `skill` are part of the wire format (`@app/sync-protocol`) but the app does not write them:
  * a session grades an item once, from every exercise that touched it, so there is no single kind, skill or time to
- * report (audit C6). `replayCard` reads `latencyMs` only to order reviews that share an instant.
+ * report (audit C6). `replayCard` reads `latencyMs` only to order reviews that share an instant. The one exception
+ * (ADR 0027 §2a): `skill: 'speaking'` on a `good` or `easy` entry means the item was said aloud from
+ * memory in the session and the recognizer heard it (`spokenItems`).
  */
 export type ReviewEntry = {
   itemId: string;

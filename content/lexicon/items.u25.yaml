@@ -271,7 +271,8 @@ items:
   introducedIn: u25.l3
   tags:
   - u25
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.saafart
   kind: chunk
   text:

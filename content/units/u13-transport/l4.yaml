@@ -79,11 +79,31 @@ exercises:
   item: w.sharq
 - kind: intro_card
   item: w.dawwar
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: סמירה מאחרת."
-  target:
-    ar: سميرة متأخّرة.
-    heTranslit: סַמִירַה מִתְאַחַּ'רַה.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: شرق
+      heTranslit: שַרְא
+    he: מזרח
+  - ar:
+      ar: بروح
+      heTranslit: בְּרוּח
+    he: אני {הולך|הולכת} (הרגל)
+  - ar:
+      ar: بيجي
+      heTranslit: בִּיגִ'י
+    he: הוא בא
+  - ar:
+      ar: بتروح / بتروحي
+      heTranslit: בִּתְרוּח / בִּתְרוּחִי
+      byGender:
+        m:
+          ar: بتروح
+          heTranslit: בִּתְרוּח
+        f:
+          ar: بتروحي
+          heTranslit: בִּתְרוּחִי
+    he: "{אתה הולך|את הולכת}"
 - kind: listen_type
   meaningHe: 'חיפה מערבית לנצרת. נצרת מזרחית לחיפה. עכו צפונית לחיפה.'
   audio:

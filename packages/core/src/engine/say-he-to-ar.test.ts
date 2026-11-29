@@ -313,3 +313,20 @@ describe('speaking off: played as type_ar (ADR 0017 decision 4)', () => {
     });
   });
 });
+
+describe('said aloud from memory (ADR 0027 §2a)', () => {
+  const spoken = (summary: ReturnType<typeof finishSession>) => summary.itemGrades.filter((g) => g.spoken).map((g) => g.itemId).sort();
+
+  it('a transcript the recognizer passed on a first try marks the items spoken', () => {
+    expect(spoken(play(stt('شكرا كتير')).summary)).toEqual(['c.shukran_katir', 'w.katir', 'w.shukran']);
+  });
+
+  it('"I said it right", a miss then a pass on the retry, and a typed answer with speaking off mark nothing', () => {
+    expect(spoken(play(self(true)).summary)).toEqual([]);
+    expect(spoken(play(stt('أنا')).summary)).toEqual([]);
+    const lesson = lessonOf([say()]);
+    let s = createSession(lesson, mute, {});
+    s = advance(submit(s, { kind: 'typed', mode: 'ar', text: 'شكرا كتير' }, ctx).state);
+    expect(spoken(finishSession(s, lesson))).toEqual([]);
+  });
+});

@@ -61,6 +61,24 @@ exercises:
   - هناك
   - بعيد
   - يمين
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بوسطة
+      heTranslit: בּוֹסְטַה
+    he: דואר
+  - ar:
+      ar: بين
+      heTranslit: בֵּין
+    he: בין
+  - ar:
+      ar: فوق
+      heTranslit: פוֹא
+    he: מעל
+  - ar:
+      ar: وين
+      heTranslit: וֵין
+    he: איפה
 - kind: listen_type
   meaningHe: 'איפה הדואר?'
   audio:
@@ -122,7 +140,7 @@ exercises:
       ar: والمكتبة؟
       heTranslit: וּאִלְמַכְּתַבֶּה?
     userTask: speak
-    hintHe: '{שאל|שאלי} את כרים: והספרייה?'
+    hintHe: 'והספרייה?'
   - speaker: karim
     text:
       ar: المكتبة فوق البوسطة.
@@ -132,7 +150,7 @@ exercises:
       ar: شكرا كتير يا كريم!
       heTranslit: שֻכְּרַן כְּתִיר יַא כַּרִים!
     userTask: tile_build
-    hintHe: '{הודה|הודי} לכרים: תודה רבה, כרים'
+    hintHe: 'תודה רבה, כרים!'
     distractors:
     - العفو
     - هون

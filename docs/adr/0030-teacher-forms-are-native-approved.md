@@ -20,5 +20,5 @@ ADR 0024 recorded that 0 of the lexicon's items were native-approved, although s
 ## Consequences
 
 - The course can state how much of its lexicon a native speaker stands behind, and the number grows with every lesson Ben has with her.
-- The first pass over the two notes files marks the items they name ([native-approved.md](../curriculum/native-approved.md)). Her whole notebook holds more of the course's words than the two notes files record; matching it word by word needs the notebook itself (open item I51).
+- The first pass over the two notes files marks the items they name ([native-approved.md](../curriculum/native-approved.md)). Her whole notebook holds more of the course's words than the two notes files record; matching it word by word needs the notebook itself (open item I51; done 2026-11-28, [record](../curriculum/audit/native-teacher-notebook-2026-11-28.md): 93 more items).
 - ADR 0024's other rules stand: no taught form changes on a model's opinion, fixes reuse taught Arabic, native questions go to the backlog.

@@ -55,6 +55,24 @@ exercises:
   - בשר
   - אורז
   answer: 1
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: فلافل
+      heTranslit: פַלַאפֶל
+    he: פלאפל
+  - ar:
+      ar: جاج
+      heTranslit: ג'ַאג'
+    he: עוף
+  - ar:
+      ar: سمك
+      heTranslit: סַמַכּ
+    he: דג / דגים
+  - ar:
+      ar: ما بحبّ ___
+      heTranslit: מַא בַּחִבּ ___
+    he: אני לא {אוהב|אוהבת} ___
 - kind: listen_type
   meaningHe: 'אני רוצה להזמין פלאפל וסלט'
   audio:
@@ -103,7 +121,7 @@ exercises:
           heTranslit: צַחְתֵין! עַג'ַבִּכּ אִסַּמַכּ?
   - speaker: user
     userTask: tile_build
-    hintHe: "{אמור|אמרי} שכן, הדג מצא חן בעיניך מאוד"
+    hintHe: 'כן, מאוד אהבתי!'
     text:
       ar: آه، عجبني كتير!
       heTranslit: אַהּ, עַג'ַבְּנִי כְּתִיר!
@@ -144,7 +162,7 @@ exercises:
           heTranslit: תְפַצַּ'לִי, צַחְתֵין!
   - speaker: user
     userTask: speak
-    hintHe: '{שאל|שאלי} את אבו סמיר מי זה'
+    hintHe: 'מי זה, אבו סמיר?'
     text:
       ar: مين هاد يا أبو سمير؟
       heTranslit: מִין הַאד יַא אַבּוּ סַמִיר?
@@ -187,12 +205,11 @@ exercises:
     heTranslit: עַג'ַבְּנִי כְּתִיר
   - ar: الأكل عجبني كتير
     heTranslit: אִלְאַכֶל עַג'ַבְּנִי כְּתִיר
-- kind: type_ar
-  promptHe: עוגה
-  answers:
-  - كعكة
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: אני רוצה לאכול דג"
-  target:
-    ar: بدّي آكل سمك
-    heTranslit: בִּדִּי אַאכוֹל סַמַכּ
+- kind: listen_select
+  prompt: w.ka3ke
+  options:
+  - עוגה
+  - עוף
+  - דג / דגים
+  - פלאפל
+  answer: 0

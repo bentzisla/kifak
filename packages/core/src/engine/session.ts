@@ -253,6 +253,11 @@ export interface ItemOutcome {
   recall?: boolean;
   /** ADR 0019 §3: a recognition exercise (a choice, a match, a gap) answered the item right; `hard` unless recall evidence exists. */
   recognized?: boolean;
+  /**
+   * ADR 0027 §2a: the item was said aloud from memory and the recognizer heard it, on a first try with no hint (a
+   * `say_he_to_ar`, or a dialogue `say` line). "I said it right" does not set it: the app did not hear the answer.
+   */
+  spoken?: boolean;
   /** ADR 0018 §2: why the item's first wrong first try was wrong. Absent when it was never wrong on a first try (or no reason could be told). */
   mistake?: Mistake;
   /** ADR 0018 §3: a first-try correct choice whose wrong options held this confusion partner of the item. */
@@ -482,6 +487,12 @@ function markEvidence(outcomes: Record<ItemId, ItemOutcome>, ids: readonly ItemI
   return next;
 }
 
+function markSpoken(outcomes: Record<ItemId, ItemOutcome>, ids: readonly ItemId[]): Record<ItemId, ItemOutcome> {
+  const next = { ...outcomes };
+  for (const id of ids) next[id] = { ...(next[id] ?? NO_OUTCOME), spoken: true };
+  return next;
+}
+
 function markItems(
   outcomes: Record<ItemId, ItemOutcome>,
   ids: readonly ItemId[],
@@ -543,6 +554,7 @@ function markExercise(
   revealed: ReadonlySet<ItemId> = NONE_REVEALED,
   requireAll = false,
   hintedAll = false,
+  spoken = false,
 ): Record<ItemId, ItemOutcome> {
   // A clean pass of a repetition kind proves nothing; `almost` (a pass only after a recognizer miss, a typo) still grades `hard`.
   if (evidence === 'repetition' && result.verdict === 'correct') return outcomes;
@@ -561,6 +573,7 @@ function markExercise(
   const own = shown.length > 0 ? credited.filter((id) => !shown.includes(id)) : credited;
   if (shown.length > 0) marked = markHinted(marked, shown);
   marked = markEvidence(marked, own, evidence);
+  if (spoken && evidence === 'recall') marked = markSpoken(marked, own);
   return latency ? markLatency(marked, own, latency) : marked;
 }
 
@@ -608,6 +621,9 @@ function recordItems(
         undefined,
         evidenceOf(LINE_EVIDENCE[line.userTask ?? ''] ?? 'recall'),
         revealed,
+        false,
+        false,
+        !retry && isSayLine(line) && heardFirstTry(lineAnswer, lineResult),
       );
     });
     return out;
@@ -640,7 +656,13 @@ function recordItems(
     revealed,
     scope.requireAll,
     hintedAll,
+    !retry && !hinted && exercise.kind === 'say_he_to_ar' && heardFirstTry(answer, result),
   );
+}
+
+/** The recognizer heard the answer and passed it, with no miss before it (ADR 0027 §2a). */
+function heardFirstTry(answer: Answer | SimpleAnswer | undefined, result: CheckResult): boolean {
+  return answer?.kind === 'stt' && result.verdict === 'correct' && result.retried !== true;
 }
 
 /** The items an answer is credited to: whole-text items, the texts whose constituents count, and how (see `creditScope`). */

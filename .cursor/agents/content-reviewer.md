@@ -1,7 +1,7 @@
 ---
 name: content-reviewer
-description: T2 reviewer for Arabic course content. Reviews one unit (spec + pack + imported content) against the review checklist, the dialect constitution and the syllabus, and returns approve / fix / escalate. Read-only. Use proactively after pack-formatter finishes a unit.
-model: claude-sonnet-5-5-high
+description: Content-tier reviewer for Arabic course content. Reviews one unit (spec + pack + imported content) against the review checklist, the dialect constitution and the syllabus, and returns approve / fix / escalate. Read-only. Use proactively after pack-formatter finishes a unit.
+model: inherit
 readonly: true
 ---
 

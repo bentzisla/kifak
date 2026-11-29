@@ -133,18 +133,31 @@ exercises:
   answersTranslit:
   - מַמְנוּע תְּדַח'ֵּן הוֹן
   - מַמְנוּע תְּדַח'ֵּנִי הוֹן
-- kind: speak
-  target:
-    ar: مضطرّ أروح / مضطرّة أروح
-    heTranslit: מֻצְ'טַר אַרוּח / מֻצְ'טַרַּה אַרוּח
-    byGender:
-      m:
-        ar: مضطرّ أروح
-        heTranslit: מֻצְ'טַר אַרוּח
-      f:
-        ar: مضطرّة أروح
-        heTranslit: מֻצְ'טַרַּה אַרוּח
-  promptHe: "{אמור|אמרי} בקול: אני {נאלץ|נאלצת} ללכת."
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ممنوع تاكل
+      heTranslit: מַמְנוּע תַאכוֹל
+    he: אסור לאכול
+  - ar:
+      ar: ممنوع
+      heTranslit: מַמְנוּע
+    he: אסור
+  - ar:
+      ar: ممنوع تدخّن
+      heTranslit: מַמְנוּע תְּדַח'ֵּן
+    he: אסור לעשן
+  - ar:
+      ar: مضطرّ / مضطرّة
+      heTranslit: מֻצְ'טַר / מֻצְ'טַרַּה
+      byGender:
+        m:
+          ar: مضطرّ
+          heTranslit: מֻצְ'טַר
+        f:
+          ar: مضطرّة
+          heTranslit: מֻצְ'טַרַּה
+    he: "{נאלץ|נאלצת}"
 - kind: listen_type
   audio: c.mamnoo3_takol
   answers:

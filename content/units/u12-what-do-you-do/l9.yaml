@@ -81,6 +81,24 @@ exercises:
   - بكرا
   - مبارح
   answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بغنّي
+      heTranslit: בַּע'ַנִּי
+    he: אני {שר|שרה}
+  - ar:
+      ar: بصحى
+      heTranslit: בַּצְחַא
+    he: אני {מתעורר|מתעוררת}
+  - ar:
+      ar: بقوم
+      heTranslit: בְּאוּם
+    he: אני {קם|קמה}
+  - ar:
+      ar: بقرا
+      heTranslit: בַּאְרַא
+    he: אני {קורא|קוראת}
 - kind: listen_type
   meaningHe: 'לפעמים אני {שר|שרה}'
   audio:
@@ -124,7 +142,7 @@ exercises:
       ar: بقرا إيميل وبسمع موسيقى.
       heTranslit: בַּאְרַא אִימֵיל וּבִּסְמַע מוּסִיאַא.
     userTask: tile_build
-    hintHe: "{אמור|אמרי} ש{אתה קורא|את קוראת} אימייל ו{שומע|שומעת} מוזיקה"
+    hintHe: 'אני {קורא|קוראת} אימייל {ושומע|ושומעת} מוזיקה.'
     distractors:
     - بغنّي
     - أحيانا
@@ -139,7 +157,7 @@ exercises:
       heTranslit: דַּאיְמַן?
       translitOverride: true
     userTask: select
-    hintHe: "{שאל|שאלי} אם היא שרה תמיד"
+    hintHe: 'תמיד?'
     options:
     - ar: دايما؟
       heTranslit: דַּאיְמַן?

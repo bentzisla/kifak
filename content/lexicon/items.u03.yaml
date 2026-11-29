@@ -46,7 +46,8 @@ items:
   introducedIn: u03.l1
   tags:
   - u03
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.shay
   kind: word
   importance: 1
@@ -159,7 +160,8 @@ items:
   introducedIn: u03.l1
   tags:
   - u03
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: f.biddak_X
   kind: frame
   importance: 1

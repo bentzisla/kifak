@@ -4,7 +4,7 @@
 
 One YAML file = one complete unit: vocabulary with translations and transliteration, explanation cards, five lessons of exercises (plus, from u09 on, a short story lesson `l6`), a dialogue and a checkpoint. The repo's importer turns it into the real content files (`node tools/unit-pack/index.mjs import pack.yaml`), so **you write only the pack**, never `content/` files.
 
-You are an authoring model. Hand back **one file**: `<unitId>.pack.yaml`. Start from `TEMPLATE.yaml` (every field, with comments); `example-u03.pack.yaml` is a real, valid, complete unit (exported from the app) to copy style from.
+You are an authoring model: the most capable one available, at maximum effort (ADR 0033; a pack is new content and its explanations). Hand back **one file**: `<unitId>.pack.yaml`. Start from `TEMPLATE.yaml` (every field, with comments); `example-u03.pack.yaml` is a real, valid, complete unit (exported from the app) to copy style from.
 
 ## 0. Read first
 - `docs/04-curriculum.md` §2 (dialect), §3 (MSA guard), §4 (Hebrew transliteration) are binding.
@@ -76,6 +76,7 @@ Rules the validator enforces:
 - Only items from this unit, earlier units and character names should appear in Arabic. No new Arabic outside `vocab`. (The validator only **warns** about a sentence made of unknown words, and warnings still have to be read: they usually mean an unlisted word.)
 - Gender: text addressed to the learner uses `byGender`; the learner's gender is unknown. (Not checked by the validator; the review checks it.)
 - **Recall from meaning** (ADR 0017 §5, ADR 0019 §1, a validator **error**): every non-story lesson from l2 on has at least 1 `say_he_to_ar`, from l3 on at least 2. Aim for about a third of them recalling items of earlier units. Every word of a `say_he_to_ar` target (and of each `alsoAccept`) must be taught in an earlier lesson, or by an `intro_card` at least 3 exercises earlier in this lesson (error).
+- **Pick before recall** (Ben, 2026-11-27, a validator **error**): in the lesson that introduces a word or chunk, the learner first picks it (`listen_select`, `read_select`, `translate_select`, `what_would_you_say`, `fill_gap`, `match_pairs`, `tile_build_he`, `tile_build`, or a dialogue `select` / `tile_build` line) and only then types or says it from memory (`type_ar`, `type_translit`, `listen_type`, `say_he_to_ar`, a dialogue `say` line). The cheapest fix is a `match_pairs` of the lesson's new items right after their intro cards.
 - **Dialogue recall lines** (ADR 0021): from l3 on, a learner `speak` line made only of items of earlier lessons should become a `userTask: say` line (a validator warning when a lesson's dialogue has such a line and no `say` at all). Convert at most half of the learner lines of a dialogue (at most two), so it stays a conversation. Not in checkpoints (error) or stories. Shape in §5.
 - Every learner turn of a dialogue or checkpoint (`speaker: user`) has a non-empty `hintHe` (error).
 - **Intro cards in batches** (audit PED-02, warning): at most 3 `intro_card`s in a row; after each group, an exercise on those items before the next cards.
@@ -160,7 +161,7 @@ Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…
   - speaker: user
     text: ArText
     userTask: speak          # speak | select | tile_build | say
-    hintHe: אמרו לאבו סמיר שאתם רוצים קפה, בבקשה   # REQUIRED on every user turn (validator error): what to say, in meaning
+    hintHe: אני רוצה קפה, בבקשה   # REQUIRED on every user turn (validator error): the line's meaning in DIRECT speech, as on a say line; an instruction ("אמרו ש...", "{שאל|שאלי}") warns, except on an `open` checkpoint turn
     # select:     options: [ArText...] (at least 2), answer: 0; `text` is still required and options[answer] must be the same Arabic (error: the transcript and the clip show `text`)
     # tile_build: distractors: [word, word]
   - speaker: user            # a recall line (ADR 0021): the learner sees only "איך אומרים בערבית?" and hintHe, and says the line from memory
@@ -193,16 +194,17 @@ Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…
     # kind: build     the line is played with its text hidden and built from tiles; the line must have 3-8 words; distractors: [word, ...] optional
 ```
 Story rules in short: two characters who talk **to each other** (not to the learner), a small goal, something in the way, an ending; short lines the learner could say themselves; narration only sets the scene or bridges time. Arabic follows every rule of §7, uses only items introduced earlier, and every doubt goes to `unit.openQuestions`. Characters outside `content/characters.yaml` go in the pack's `characters` list.
-Every exercise may carry `explainHe`: one short sentence shown after answering ("why").
+Every exercise may carry `explainHe`, shown after answering ("למה?"): why this is the answer, and what makes the other options wrong. It follows §6 rule 2 like the cards: one line or several, a list one `- ` line per item.
 Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_samir` (f), `karim` (m), `judy` (f), `sawwaq` (m, bus driver), `shir` (f), `gilad` (m), `dr_nadia` (f), `majd` (m), `rana` (f) or `user` (a `dialogue` or checkpoint line only; `narrator` exists only in a `story`). Check `content/characters.yaml` (descriptions and who knows whom). **Max two unique speakers per dialogue** (learner + one character). A new character also needs an ElevenLabs voice in `tools/tts-eleven/voices.json`, chosen by Ben (until then it is `pending` and its lines are not voiced).
 
 ## 6. Writing for the learner (the part models get wrong)
 1. **Every instruction says exactly what to do and with whom.** Name the intended answer in meaning ("סרבו בנימוס", "מדברים עם אישה: סמירה"). Never leave open whether the learner should accept or refuse, or whether the address is to a man or a woman. When the answer depends on a gender, the instruction states who is addressed; do not hide it in a name alone.
-2. **Explanations (`tip_card`, `grammarTip`, `cultureCards`) must be instantly intuitive.** Maximum 40 words in `grammarTip.bodyHe`; tip cards ≤ 60. Rules:
+2. **Explanations (`tip_card`, `grammarTip`, `cultureCards`, `explainHe`) must be instantly intuitive.** Maximum 40 words in `grammarTip.bodyHe`; tip cards ≤ 60. Rules:
+   - **Clear before short** (Ben's review of the explanations, 1.10.73): open with what the learner is trying to say or find; say plainly what is confusing, and why a wrong option looks right; translate the Arabic word by word, with a parallel Hebrew example where there is one; give Arabic its pointed transliteration in brackets right after it (`{ar:بيتي} (בֵּיתִי)`); assume nothing that was not taught; address the learners in the plural (שמעתם, תלמדו).
    - One idea per card. Start from something the learner already knows (Hebrew, or an earlier item), then show the new thing with 2-3 **concrete** Arabic examples, not an abstract formula.
    - Layout is by lines: one sentence per line, written with `|-` and real line breaks. A list of forms is one `- ` line per form (`- {ar:بدّي} = אני רוצה`). Never one long paragraph.
    - Arabic inside Hebrew text is always `{ar:…}`. No raw Arabic in Hebrew prose.
-   - If you doubt a card is clear, shorten it and add a concrete example instead of more text.
+   - If you doubt a card is clear, add the missing step or a concrete example; never cut context the learner needs.
    - Never mention internal codes in learner-facing text (`U14`, `L3`, item ids, "שאלה 5"). Say "כבר למדנו" instead.
    - Write full natural Hebrew sentences, also in `explainHe`: `{ar:تمّ} פירושה "פה", ולא "נגמר".`, not telegraphic `{ar:تمّ} = פה. לא נגמר.`
    - A `dialogue` has at most two speakers (validator error), the learner included; a `story` has exactly two characters besides the narrator. A character talking about someone else uses the third person.

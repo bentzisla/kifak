@@ -53,6 +53,31 @@ exercises:
   - אני מאוד מצטערת!
   - תודה רבה!
   answer: 2
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: معلش
+      heTranslit: מַעְלֵש
+    he: לא נורא, לא משנה
+  - ar:
+      ar: بعتذر
+      heTranslit: בַּעְתַזֵר
+    he: אני {מתנצל|מתנצלת}
+  - ar:
+      ar: آسف / آسفة
+      heTranslit: אַסֵף / אַסְפֶה
+      byGender:
+        m:
+          ar: آسف
+          heTranslit: אַסֵף
+        f:
+          ar: آسفة
+          heTranslit: אַסְפֶה
+    he: סליחה, אני {מצטער|מצטערת}
+  - ar:
+      ar: دوشة
+      heTranslit: דּוֹשֶה
+    he: רעש
 - kind: listen_type
   audio: c.ma3lesh
   answers:
@@ -106,7 +131,7 @@ exercises:
       ar: مسا النور. بعتذر، بس في دوشة كتير.
       heTranslit: מַסַא אִנּוּר. בַּעְתַזֵר, בַּס פִי דּוֹשֶה כְּתִיר.
     userTask: speak
-    hintHe: ענו לברכת הערב, התנצלו, ואמרו לה שיש הרבה רעש
+    hintHe: 'ערב אור. אני {מתנצל|מתנצלת}, אבל יש הרבה רעש.'
   - speaker: samira
     text:
       ar: دوشة؟ من عندي؟
@@ -120,7 +145,7 @@ exercises:
     - بكرا
     - رحت
     - هون
-    hintHe: אמרו בכנות שכן, ובקשו ממנה בנימוס להנמיך את הקול (מדברים עם אישה)
+    hintHe: 'בכנות, כן. את יכולה להנמיך את הקול, בבקשה?'
   - speaker: samira
     text:
       ar: آسفة كتير! سامحني، مش قصدي. / آسفة كتير! سامحيني، مش قصدي.
@@ -145,7 +170,7 @@ exercises:
     - ar: مش قصدي.
       heTranslit: מִש אַצְדִי.
     answer: 1
-    hintHe: קבלו את ההתנצלות שלה בנימוס (מדברים עם אישה)
+    hintHe: 'לא נורא, אל תדאגי.'
   - speaker: samira
     text:
       ar: من عيوني، هلّق.
