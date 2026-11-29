@@ -161,7 +161,7 @@ exercises:
       ar: صباح النور!
       heTranslit: צַבַּאח אִנּוּר!
     userTask: speak
-    hintHe: '{ענה|עני} לאבו סמיר: בוקר אור'
+    hintHe: 'בוקר אור!'
   - speaker: user
     text:
       ar: بتعلّم عربيّ
@@ -187,4 +187,4 @@ exercises:
       ar: احكي شوي شوي.
       heTranslit: אִחְכִּי שְוַיּ שְוַיּ.
     userTask: speak
-    hintHe: '{בקש|בקשי} מאבו סמיר לדבר לאט'
+    hintHe: 'דבר לאט-לאט.'

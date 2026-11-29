@@ -160,7 +160,7 @@ exercises:
       ar: رح أجي بعد عشرين دقيقة.
       heTranslit: רַח אַגִ'י בַּעְד עִשְׁרִין דְאִיאַה.
     userTask: speak
-    hintHe: "{אמור|אמרי} ש{תבוא|תבואי} בעוד עשרים דקות"
+    hintHe: 'אני אגיע בעוד עשרים דקות.'
   - speaker: samira
     text:
       ar: عشرين دقيقة؟ الموعد الساعة ثلاثة!
@@ -171,7 +171,7 @@ exercises:
       heTranslit: אַהּ. הַלַּא אִסַּאעַה תַאְרִיבַּן תִנְתֵין וּנֻצּ.
       translitOverride: true
     userTask: tile_build
-    hintHe: "{הסכם|הסכימי} ו{אמור|אמרי} שעכשיו השעה בערך שתיים וחצי"
+    hintHe: 'כן. עכשיו השעה בערך שתיים וחצי.'
     distractors:
     - ثلاثين
     - مرّتين
@@ -195,7 +195,7 @@ exercises:
       ar: مع السلامة!
       heTranslit: מַע אִסַּלַאמֶה!
     userTask: speak
-    hintHe: "{היפרד|היפרדי}"
+    hintHe: 'להתראות!'
 - kind: say_he_to_ar
   promptHe: שלושים דקות
   target:

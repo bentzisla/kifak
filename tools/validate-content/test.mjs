@@ -959,6 +959,14 @@ check('a missing hintHe is an error', hasErr(sayLineAt({ hintHe: undefined }), /
 check('an empty hintHe is an error', hasErr(sayLineAt({ hintHe: ' ' }), /a "say" line needs a non-empty hintHe/));
 for (const word of ['אמרו', 'שאלו', 'ענו', 'תגידו']) check(`hintHe starting with "${word}" is an error`, hasErr(sayLineAt({ hintHe: `${word}: שלום` }), /must not start with/));
 check('hintHe that only contains such a word later passes', sayLineAt({ hintHe: 'מה ענו לך?' }).code === 0);
+// Ben, 2026-11-28: every learner turn's hintHe is its meaning in direct speech (a warning), except an open checkpoint turn.
+const hintWarn = (r) => r.json.warnings.some((w) => /not an instruction/.test(w.message));
+const speakHint = (hintHe) => mutated((edit) => edit(L2, (d) => { d.exercises[DLG_AT].lines[1].hintHe = hintHe; }));
+check('a speak line hint in direct speech has no instruction warning', !hintWarn(speakHint('שלום!')));
+check('a speak line hint "אמרו לו שלום" warns', hintWarn(speakHint('אמרו לו שלום')));
+check('a speak line hint "{שאל|שאלי} מה שלומו" warns', hintWarn(speakHint('{שאל|שאלי} מה שלומו')));
+check('a {m|f} pair that is not an instruction does not warn', !hintWarn(speakHint('אני {לומד|לומדת} ערבית')));
+check('a say line hint "{אמור|אמרי}: שלום" warns', hintWarn(sayLineAt({ hintHe: '{אמור|אמרי}: שלום' })));
 check('a word that is not taught is an error', hasErr(sayLineAt({ text: { ar: 'زرقطيس', heTranslit: 'זַרַקְטִיס' } }), LINE_TAUGHT));
 check('an item of this lesson whose intro_card is 2 exercises behind is an error', hasErr(sayLineAt({ text: SALAM }, 2), LINE_TAUGHT));
 check('... at 3 exercises behind it is taught', !hasErr(sayLineAt({ text: SALAM }, 3), LINE_TAUGHT), JSON.stringify(sayLineAt({ text: SALAM }, 3).json.errors));
