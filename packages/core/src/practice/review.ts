@@ -2,11 +2,11 @@ import { compareText } from '../sync/order';
 import type { Exercise, ItemId, Lesson, LexiconItem } from '@app/content-schema';
 import { introducedByLesson, testedItems } from '../engine/answers';
 import { testedItemsOfEveryAnswer } from '../engine/constituents';
-import { kindsWhere } from '../engine/kinds';
+import { kindTraits, kindsWhere } from '../engine/kinds';
 import type { ImportanceOf } from '../srs/importance';
 import { isMastered } from '../srs/mastery';
 import { PRACTICE_MAX_ITEMS, rankByPriority, type ItemState } from '../srs/practice';
-import { generateContrastExercise, generateItemExercise } from './generate';
+import { GENERATE_PRODUCTION_STABILITY_DAYS, generateContrastExercise, generateItemExercise } from './generate';
 import { hash, rng, shuffle } from './rng';
 
 /**
@@ -165,13 +165,30 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
       for (const t of hits) (byItem.get(t) ?? byItem.set(t, []).get(t)!).push(cand);
     });
   }
-  // Per item: shuffled, then home-lesson exercises first, then the ones that test fewer items that were not picked
-  // (stable sort keeps the shuffle inside each group). A match_pairs of five items chosen for one of them grades the
-  // other four too, before they are due, so they keep coming back (report u12.l12, 2026-11-10: "the same words again
-  // and again").
+  // ADR 0019 §2: a review asks "recognition and production by stability". A strong item (stability of at least
+  // `GENERATE_PRODUCTION_STABILITY_DAYS`, not re-taught here) is asked by recall: an authored recall exercise, else a
+  // generated production one, and an authored recognition exercise only when neither exists. Before this, any authored
+  // exercise came first, and a lesson's choices and matches grade a strong item `hard` (recognition only) every time, so
+  // it was never graded `good` again and never counted as proven (ADR 0027 §2; Ben's A1 marker stuck at 137 of 184
+  // words, 2026-11-29: about 9 in 10 of his review grades since 2026-11-13 were recognition only).
+  const strong = (id: ItemId): boolean => {
+    const s = generate?.stabilityOf?.(id);
+    return s !== undefined && s >= GENERATE_PRODUCTION_STABILITY_DAYS && !reteach.has(id);
+  };
+  const isRecall = (c: Candidate): boolean => kindTraits(c.exercise.kind).evidence === 'recall';
+  // Per item: shuffled, then (a strong item) recall exercises first, then home-lesson exercises, then the ones that test
+  // fewer items that were not picked (stable sort keeps the shuffle inside each group). A match_pairs of five items
+  // chosen for one of them grades the other four too, before they are due, so they keep coming back (report u12.l12,
+  // 2026-11-10: "the same words again and again").
   const unpicked = (c: Candidate) => c.tested.filter((t) => !picked.has(t)).length;
   for (const [id, cs] of byItem) {
-    byItem.set(id, shuffle(cs, rand).sort((a, b) => Number(b.home) - Number(a.home) || unpicked(a) - unpicked(b)));
+    const recallFirst = strong(id);
+    byItem.set(
+      id,
+      shuffle(cs, rand).sort(
+        (a, b) => (recallFirst ? Number(isRecall(b)) - Number(isRecall(a)) : 0) || Number(b.home) - Number(a.home) || unpicked(a) - unpicked(b),
+      ),
+    );
   }
 
   const chosen: Candidate[] = [];
@@ -242,6 +259,18 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
   // Round 1: every item not yet covered gets one authored exercise. Then every item still without any gets a
   // generated one, before rounds 2+ top up to 2 per item, so a second authored exercise never crowds out the
   // only exercise an item would get. All rounds stop at the cap.
+  // A strong item whose best authored exercise is only a recognition one gets its generated production exercise first.
+  for (const id of items) {
+    if (chosen.length >= REVIEW_MAX_EXERCISES) break;
+    if ((count.get(id) ?? 0) > 0 || !strong(id)) continue;
+    const best = (byItem.get(id) ?? []).find((c) => !chosenKeys.has(c.key));
+    if (best && isRecall(best)) continue;
+    const cand = generated(id);
+    if (!cand || !isRecall(cand)) continue;
+    chosen.push(cand);
+    chosenKeys.add(cand.key);
+    count.set(id, 1);
+  }
   round(1);
   for (const id of items) {
     if (chosen.length >= REVIEW_MAX_EXERCISES) break;
