@@ -135,7 +135,7 @@ They are in `docs/curriculum/uNN.md` §11. Close a question in the spec when its
 
 ## 7. `# TODO(native)` comments in the content
 
-935 comments on 2026-11-23: 800 in `content/units/` and 135 in `content/lexicon/` (the catch-up lessons added most of the growth). List them with:
+944 comments on 2026-11-29: 806 in `content/units/` and 138 in `content/lexicon/` (the catch-up lessons added most of the growth). List them with:
 
 ```bash
 grep -rn "TODO(native" content
