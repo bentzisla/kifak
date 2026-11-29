@@ -1,0 +1,344 @@
+[
+ {
+  "key": "5c9abd8a74305f9a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "انبسطت",
+  "sent": "انبسطت"
+ },
+ {
+  "key": "9b128245eb3301b1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمشّيت",
+  "sent": "تمشّيت"
+ },
+ {
+  "key": "9e356a2d5e76ad62",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "انبسطت كتير.",
+  "sent": "انبسطت كتير."
+ },
+ {
+  "key": "0870b79981b5e03a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمشّينا بالسوق.",
+  "sent": "تمشّينا بالسّوءْ."
+ },
+ {
+  "key": "5ead322f1769a63e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "انبسطت كتير مبارح.",
+  "sent": "انبسطت كتير مبارح."
+ },
+ {
+  "key": "8f7f9354382459ce",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الجمعة اللي فاتت انبسطنا كتير.",
+  "sent": "الجمعة اللي فاتت انبسطنا كتير."
+ },
+ {
+  "key": "fb86cb6d396d254b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "مبارح المسا تمشّيت بالسوق",
+  "sent": "مبارح إلْمَسَاءْ، تْمشّيتْ بالسّوءْ"
+ },
+ {
+  "key": "9a79e81094bf9241",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "شو عملت الجمعة اللي فاتت؟",
+  "sent": "شو عْمِلْتْ الجمعة اللي فاتت؟"
+ },
+ {
+  "key": "54887d460e911b9f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو عملتي الجمعة اللي فاتت؟",
+  "sent": "شو عملتي الجمعة اللي فاتت؟"
+ },
+ {
+  "key": "2bab17f829873cee",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t5",
+  "ar": "رحت على حيفا وتمشّيت بالسوق.",
+  "sent": "رُوحْتْ على حيفا وتمَشّيْتْ بالسّوءْ."
+ },
+ {
+  "key": "557249a9d3897e2c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "انبسطت؟",
+  "sent": "انبسطت؟"
+ },
+ {
+  "key": "0ec7fcea4de4a2c2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "انبسطتي؟",
+  "sent": "انبسطتي؟"
+ },
+ {
+  "key": "3cd709dc88f016f3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، انبسطت كتير!",
+  "sent": "آه، انبسطت كتير!"
+ },
+ {
+  "key": "891760f513049267",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا اشتغلت كلّ يوم.",
+  "sent": "أنا اشتغلت كول يوم."
+ },
+ {
+  "key": "2122eb411917515c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمشّينا سوا بعكّا.",
+  "sent": "تمشّينا سوا بعكّا."
+ },
+ {
+  "key": "3be48a9f00a0fd82",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مبارح الصبح تمشّيت.",
+  "sent": "مبارح الصبح تمشّيت."
+ },
+ {
+  "key": "e35652da5e3719f3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم انبسط بحيفا.",
+  "sent": "كريم انبسط بحيفا."
+ },
+ {
+  "key": "37512a1e348fd251",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم اشتغل بحيفا.",
+  "sent": "كريم اشتغل بحيفا."
+ },
+ {
+  "key": "51aedf9502a4e905",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم أكل بحيفا.",
+  "sent": "كريم أكل بحيفا."
+ },
+ {
+  "key": "9f4048b320da33ab",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم لعب بحيفا.",
+  "sent": "كريم لعب بحيفا."
+ },
+ {
+  "key": "b7084b9554e1c9d8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمشّينا بالسوق وانبسطنا.",
+  "sent": "تمشّينا بالسّوءْ وانبسطنا."
+ },
+ {
+  "key": "ff5576142eb16601",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "انبسطتي؟",
+  "sent": "انبسطتي؟"
+ },
+ {
+  "key": "e9a9e7943ebbc15b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "انبسطت؟",
+  "sent": "انبسطت؟"
+ },
+ {
+  "key": "9ad21226e83e3d9c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمشّيت؟",
+  "sent": "تمشّيت؟"
+ },
+ {
+  "key": "f17cb48bd6b73427",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وصلت",
+  "sent": "وصلت"
+ },
+ {
+  "key": "99a506c1e4311e9b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قعدت",
+  "sent": "أعدت"
+ },
+ {
+  "key": "f83d5ac93b5cda60",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اتّصلت",
+  "sent": "اتّصلت"
+ },
+ {
+  "key": "fa1b002f2d3e01ca",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t7",
+  "ar": "قعدت بالبيت",
+  "sent": "أَعَدْتْ بالبيت."
+ },
+ {
+  "key": "03041a91b57b3d0d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t5",
+  "ar": "اتّصلت بكريم",
+  "sent": "اِتَّصَلْتْ بكريم"
+ },
+ {
+  "key": "e28cf8b3bd7ffce5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وصلت على حيفا مبارح.",
+  "sent": "وصلت على حيفا مبارح."
+ },
+ {
+  "key": "9b3648976068e279",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "اتّصلت بكريم.",
+  "sent": "إتّصَلْتْ بكريم."
+ },
+ {
+  "key": "ad4a72af45c78fa4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قعدت بالبيت مبارح.",
+  "sent": "أَعَدْتْ بالبيت مبارح."
+ },
+ {
+  "key": "78e8ac3a454c96b4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قعدت بالبيت اليوم.",
+  "sent": "أَعَدْتْ بالبيت اليوم."
+ },
+ {
+  "key": "65014ae7e7c578b4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "وصلت على البيت.",
+  "sent": "وْصِلْتْ على البيت."
+ },
+ {
+  "key": "5c381bd566dc39bf",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "شو عملت مبارح؟",
+  "sent": "شو عِمِلْتْ مبارح؟"
+ },
+ {
+  "key": "5f15b1c0f6740058",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "قعدت بالبيت واتّصلت بكريم.",
+  "sent": "أَعَدْتْ بالبيت وإتّصَلْتْ بكريم."
+ },
+ {
+  "key": "5191ade4fd206b88",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منيح!",
+  "sent": "منيح!"
+ },
+ {
+  "key": "5811b4cd9bfea8b6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "واليوم وصلت على الشغل.",
+  "sent": "واليوم وصلت على الشغل."
+ }
+]
