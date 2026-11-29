@@ -85,6 +85,32 @@ exercises:
     heTranslit: מַעַכּ חַא, מַזְבּוּט!
 - kind: intro_card
   item: c.saddi2ni
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: "صدّقني / صدّقيني"
+      heTranslit: "צַדְּאְנִי / צַדְּאִינִי"
+      byGender:
+        m:
+          ar: "صدّقني"
+          heTranslit: "צַדְּאְנִי"
+        f:
+          ar: "صدّقيني"
+          heTranslit: "צַדְּאִינִי"
+    he: "תאמין לי"
+  - ar:
+      ar: "مثلا"
+      heTranslit: "מַסַלַן"
+      translitOverride: true
+    he: "למשל"
+  - ar:
+      ar: "مزبوط"
+      heTranslit: "מַזְבּוּט"
+    he: "בדיוק"
+  - ar:
+      ar: "بصراحة"
+      heTranslit: "בְּצַרַאחַה"
+    he: "בכנות"
 - kind: type_ar
   promptHe: "{תגיד|תגידי} לסמירה: תאמיני לי, זה רעיון טוב!"
   answers:

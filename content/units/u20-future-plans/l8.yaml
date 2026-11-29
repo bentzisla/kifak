@@ -129,6 +129,24 @@ exercises:
   target:
     ar: كيف الطقس اليوم؟
     heTranslit: כִּיף אִטַּאְס אִלְיוֹם?
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: "الطقس"
+      heTranslit: "אִטַּאְס"
+    he: "מזג האוויר"
+  - ar:
+      ar: "رح تشتّي"
+      heTranslit: "רַח תְשַתִּי"
+    he: "ירד גשם"
+  - ar:
+      ar: "شتا"
+      heTranslit: "שִתַא"
+    he: "גשם"
+  - ar:
+      ar: "هوا"
+      heTranslit: "הַוַא"
+    he: "רוח"
 - kind: dialogue
   lines:
   - speaker: samira

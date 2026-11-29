@@ -83,6 +83,52 @@ exercises:
   - אמא שלי חלשה
   - אחותי חזקה מאוד
   answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: "ضعيف / ضعيفة"
+      heTranslit: "צ'עִיף / צ'עִיפֶה"
+      byGender:
+        m:
+          ar: "ضعيف"
+          heTranslit: "צ'עִיף"
+        f:
+          ar: "ضعيفة"
+          heTranslit: "צ'עִיפֶה"
+    he: "חלש"
+  - ar:
+      ar: "فقير / فقيرة"
+      heTranslit: "פַאִיר / פַאִירֶה"
+      byGender:
+        m:
+          ar: "فقير"
+          heTranslit: "פַאִיר"
+        f:
+          ar: "فقيرة"
+          heTranslit: "פַאִירֶה"
+    he: "עני"
+  - ar:
+      ar: "غني / غنية"
+      heTranslit: "ע'ַנִי / ע'ַנִיֶּה"
+      byGender:
+        m:
+          ar: "غني"
+          heTranslit: "ע'ַנִי"
+        f:
+          ar: "غنية"
+          heTranslit: "ע'ַנִיֶּה"
+    he: "עשיר"
+  - ar:
+      ar: "قوي / قوية"
+      heTranslit: "אַוִי / אַוִיֶּה"
+      byGender:
+        m:
+          ar: "قوي"
+          heTranslit: "אַוִי"
+        f:
+          ar: "قوية"
+          heTranslit: "אַוִיֶּה"
+    he: "חזק"
 - kind: say_he_to_ar
   promptHe: היום אני {חלש|חלשה}, אני חולה
   target:

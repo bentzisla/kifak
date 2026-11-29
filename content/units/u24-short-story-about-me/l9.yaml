@@ -89,6 +89,24 @@ exercises:
   - حتّى
   answer: 0
   meaningHe: "{הייתי עייף|הייתי עייפה}, לכן לא הלכתי לים"
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: "مشان"
+      heTranslit: "מִשַּאן"
+    he: "בשביל"
+  - ar:
+      ar: "لهيك"
+      heTranslit: "לְהֵיכּ"
+    he: "לכן"
+  - ar:
+      ar: "حتّى"
+      heTranslit: "חַתַּא"
+    he: "אפילו"
+  - ar:
+      ar: "بدال"
+      heTranslit: "בְּדַאל"
+    he: "במקום"
 - kind: type_ar
   promptHe: הלכתי לחיפה כדי לראות את אחי
   answers:

@@ -88,6 +88,45 @@ exercises:
   item: w.saree3
 - kind: intro_card
   item: w.bate2
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: "حوالين"
+      heTranslit: "חַוַאלֵין"
+    he: "מסביב"
+  - ar:
+      ar: "بطيء / بطيئة"
+      heTranslit: "בַּטִיא / בַּטִיאַה"
+      byGender:
+        m:
+          ar: "بطيء"
+          heTranslit: "בַּטִיא"
+        f:
+          ar: "بطيئة"
+          heTranslit: "בַּטִיאַה"
+    he: "איטי"
+  - ar:
+      ar: "سريع / سريعة"
+      heTranslit: "סַרִיע / סַרִיעַה"
+      byGender:
+        m:
+          ar: "سريع"
+          heTranslit: "סַרִיע"
+        f:
+          ar: "سريعة"
+          heTranslit: "סַרִיעַה"
+    he: "מהיר"
+  - ar:
+      ar: "خفيف / خفيفة"
+      heTranslit: "ח'ַפִיף / ח'ַפִיפֶה"
+      byGender:
+        m:
+          ar: "خفيف"
+          heTranslit: "ח'ַפִיף"
+        f:
+          ar: "خفيفة"
+          heTranslit: "ח'ַפִיפֶה"
+    he: "קל (במשקל)"
 - kind: say_he_to_ar
   promptHe: מסביב לבניין יש מכולת ומסעדה
   target:

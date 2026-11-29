@@ -78,6 +78,24 @@ exercises:
   target:
     ar: راس السنة، كلّ عام وإنتو بخير!
     heTranslit: רַאס אִסַּנֶה, כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר!
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: "معايدة"
+      heTranslit: "מְעַאיְדֶה"
+    he: "ברכה לחג"
+  - ar:
+      ar: "عيد العرش"
+      heTranslit: "עִיד אִלְעַרְש"
+    he: "סוכות"
+  - ar:
+      ar: "يوم الغفران"
+      heTranslit: "יוֹם אִלְע'ֻפְרַאן"
+    he: "יום כיפור"
+  - ar:
+      ar: "راس السنة"
+      heTranslit: "רַאס אִסַּנֶה"
+    he: "ראש השנה"
 - kind: say_he_to_ar
   promptHe: זאת ברכה לחג מהשכנים שלי.
   target:

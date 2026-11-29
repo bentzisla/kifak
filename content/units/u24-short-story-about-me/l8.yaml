@@ -78,6 +78,24 @@ exercises:
   alsoAccept:
   - ar: بلّشت أشتغل بحيفا.
     heTranslit: בַּלַּשְׁת אַשְׁתְעֵ'ל בְּחֵיפַא.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: "عاشر"
+      heTranslit: "עַאשֵר"
+    he: "עשירי"
+  - ar:
+      ar: "تاسع"
+      heTranslit: "תַאסֵע"
+    he: "תשיעי"
+  - ar:
+      ar: "ثامن"
+      heTranslit: "תַאמֵן"
+    he: "שמיני"
+  - ar:
+      ar: "كمّلت / كمّل"
+      heTranslit: "כַּמַּלְת / כַּמַּל"
+    he: "המשכתי / הוא המשיך"
 - kind: type_ar
   promptHe: היום העשירי
   answers:

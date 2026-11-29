@@ -57,6 +57,24 @@ exercises:
   item: w.taaiyye
 - kind: intro_card
   item: w.naddaraat
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: "كنزة"
+      heTranslit: "כַּנְזֶה"
+    he: "סוודר"
+  - ar:
+      ar: "نظّارات"
+      heTranslit: "נַטּ'ַארַאת"
+    he: "משקפיים"
+  - ar:
+      ar: "طاقية"
+      heTranslit: "טַאאִיֶּה"
+    he: "כובע"
+  - ar:
+      ar: "جرابات"
+      heTranslit: "ג'רַאבַּאת"
+    he: "גרביים"
 - kind: say_he_to_ar
   promptHe: הסוודר אדום
   target:

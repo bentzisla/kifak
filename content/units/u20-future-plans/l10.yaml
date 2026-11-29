@@ -72,6 +72,24 @@ exercises:
   alsoAccept:
   - ar: رحت على الشغل أوّل مبارح.
     heTranslit: רֻחְת עַלַא אִשֻּׁע'וֹל אַוַּל מְבַּארֵח.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: "علطول"
+      heTranslit: "עַלַטּוּל"
+    he: "מיד"
+  - ar:
+      ar: "يا ريت"
+      heTranslit: "יַא רֵית"
+    he: "הלוואי!"
+  - ar:
+      ar: "قرّرت"
+      heTranslit: "אַרַּרְת"
+    he: "החלטתי"
+  - ar:
+      ar: "أوّل مبارح"
+      heTranslit: "אַוַּל מְבַּארֵח"
+    he: "שלשום"
 - kind: listen_type
   audio:
     ar: رح أجي علطول.

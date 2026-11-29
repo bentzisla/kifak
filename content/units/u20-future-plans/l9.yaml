@@ -104,6 +104,24 @@ exercises:
   distractors:
   - الصيف
   - البحر
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: "فندق"
+      heTranslit: "פֻנְדֻא"
+    he: "מלון"
+  - ar:
+      ar: "ثلج"
+      heTranslit: "תַלְג'"
+    he: "שלג"
+  - ar:
+      ar: "جبل"
+      heTranslit: "גַ'בַּל"
+    he: "הר"
+  - ar:
+      ar: "خريف"
+      heTranslit: "ח'ַרִיף"
+    he: "סתיו"
 - kind: type_ar
   promptHe: איך אומרים "מלון"?
   answers:

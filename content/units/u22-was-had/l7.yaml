@@ -81,6 +81,24 @@ exercises:
   item: c.la7aali
 - kind: intro_card
   item: c.kullhum
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: "عشت / عاش"
+      heTranslit: "עִשְׁת / עַאש"
+    he: "חייתי / הוא חי (בעבר)"
+  - ar:
+      ar: "لحالي"
+      heTranslit: "לַחַאלִי"
+    he: "לבד"
+  - ar:
+      ar: "كلّهم"
+      heTranslit: "כֻּלְּהֻם"
+    he: "כולם"
+  - ar:
+      ar: "انولدت / انولد"
+      heTranslit: "אִנְוַלַדְת / אִנְוַלַד"
+    he: "נולדתי / הוא נולד"
 - kind: say_he_to_ar
   promptHe: סבי חי בכפר עשרים שנה
   target:
@@ -89,15 +107,6 @@ exercises:
   alsoAccept:
   - ar: جدّي عاش عشرين سنة في القرية.
     heTranslit: ג'ִדִּי עַאש עִשְׁרִין סִנֶה פִי אִלְאַרְיֶה.
-- kind: tile_build
-  promptHe: כל הילדים היו בבית
-  answer:
-    ar: الولاد كلّهم كانوا في البيت.
-    heTranslit: אִלְוְלַאד כֻּלְּהֻם כַּאנוּ פִי אִלְבֵּית.
-  distractors:
-  - كان
-  - لحالي
-  - هناك
 - kind: intro_card
   item: w.ba3dh
 - kind: intro_card

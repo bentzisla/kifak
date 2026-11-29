@@ -67,6 +67,24 @@ exercises:
   item: w.saades
 - kind: intro_card
   item: w.saabe3
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: "رابع"
+      heTranslit: "רַאבֵּע"
+    he: "רביעי"
+  - ar:
+      ar: "سابع"
+      heTranslit: "סַאבֵּע"
+    he: "שביעי"
+  - ar:
+      ar: "سادس"
+      heTranslit: "סַאדֵס"
+    he: "שישי"
+  - ar:
+      ar: "خامس"
+      heTranslit: "ח'ַאמֵס"
+    he: "חמישי"
 - kind: say_he_to_ar
   promptHe: הבית הרביעי מימין
   target:

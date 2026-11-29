@@ -97,6 +97,31 @@ exercises:
   - شربنا
   answer: 0
   meaningHe: אם סמיר הזמינה אותנו לארוחת ערב
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: "ضلّ / ضلّي"
+      heTranslit: "צַ'ל / צַ'לִּי"
+      byGender:
+        m:
+          ar: "ضلّ"
+          heTranslit: "צַ'ל"
+        f:
+          ar: "ضلّي"
+          heTranslit: "צַ'לִּי"
+    he: "{תישאר|תישארי}"
+  - ar:
+      ar: "عزمت / عزم"
+      heTranslit: "עַזַמְת / עַזַם"
+    he: "הזמנתי / הוא הזמין (אורח)"
+  - ar:
+      ar: "ضيف / ضيوف"
+      heTranslit: "צֵ'יף / צְ'יוּף"
+    he: "אורח / אורחים"
+  - ar:
+      ar: "نوّرت / نوّرتي"
+      heTranslit: "נַוַּרְת / נַוַּרְתִי"
+    he: "כמה טוב שבאת (לגבר) / כמה טוב שבאת (לאישה)"
 - kind: type_ar
   promptHe: "{תגיד|תגידי} לכרים: תישאר אצלנו לארוחת ערב!"
   answers:

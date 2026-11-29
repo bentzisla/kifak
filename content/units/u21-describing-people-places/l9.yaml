@@ -68,6 +68,31 @@ exercises:
   item: w.mukhtalif
 - kind: intro_card
   item: w.3aadi
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: "أقلّ"
+      heTranslit: "אַאַלּ"
+    he: "פחות"
+  - ar:
+      ar: "مختلف / مختلفة"
+      heTranslit: "מִח'ְתִלִף / מִח'ְתִלְפֶה"
+      byGender:
+        m:
+          ar: "مختلف"
+          heTranslit: "מִח'ְתִלִף"
+        f:
+          ar: "مختلفة"
+          heTranslit: "מִח'ְתִלְפֶה"
+    he: "שונה"
+  - ar:
+      ar: "عادي"
+      heTranslit: "עַאדִי"
+    he: "רגיל"
+  - ar:
+      ar: "نفس"
+      heTranslit: "נַפְס"
+    he: "אותו"
 - kind: say_he_to_ar
   promptHe: זה פחות מעשרים שקל
   target:

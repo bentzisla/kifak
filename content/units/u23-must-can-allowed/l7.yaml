@@ -67,18 +67,6 @@ exercises:
   target:
     ar: العربي مش صعب.
     heTranslit: אִלְעַרַבִּי מִש צַעְבּ.
-- kind: translate_select
-  promptHe: אפשר להשתמש בטלפון?
-  options:
-  - ar: ممكن أستعمل التلفون؟
-    heTranslit: מֻמְכִּן אַסְתַעְמֵל אִתִּלִפוֹן?
-  - ar: ممكن أدخل؟
-    heTranslit: מֻמְכִּן אַדְח'ֻל?
-  - ar: عندك تلفون؟
-    heTranslit: עִנְדַכּ תִלִפוֹן?
-  - ar: وين التلفون؟
-    heTranslit: וֵין אִתִּלִפוֹן?
-  answer: 0
 - kind: intro_card
   item: w.mi7taaj
 - kind: intro_card
@@ -95,6 +83,38 @@ exercises:
     heTranslit: אַנַא מִחְתַאג' דֻכְּתוֹר.
   - ar: مفروض أروح على الدكتور بكرا.
     heTranslit: מַפְרוּץ' אַרוּח עַלַא אִדֻּכְּתוֹר בֻּכְּרַא.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: "محتاج / محتاجة"
+      heTranslit: "מִחְתַאג' / מִחְתַאגֶ'ה"
+      byGender:
+        m:
+          ar: "محتاج"
+          heTranslit: "מִחְתַאג'"
+        f:
+          ar: "محتاجة"
+          heTranslit: "מִחְתַאגֶ'ה"
+    he: "צריך (זקוק ל-)"
+  - ar:
+      ar: "لازم تجرّب / لازم تجرّبي"
+      heTranslit: "לַאזִם תְגַ'רֵּבּ / לַאזִם תְגַ'רְּבִּי"
+      byGender:
+        m:
+          ar: "لازم تجرّب"
+          heTranslit: "לַאזִם תְגַ'רֵּבּ"
+        f:
+          ar: "لازم تجرّبي"
+          heTranslit: "לַאזִם תְגַ'רְּבִּי"
+    he: "אתה חייב לנסות"
+  - ar:
+      ar: "مفروض"
+      heTranslit: "מַפְרוּץ'"
+    he: "אמור"
+  - ar:
+      ar: "ممكن أستعمل؟"
+      heTranslit: "מֻמְכִּן אַסְתַעְמֵל?"
+    he: "אפשר להשתמש?"
 - kind: type_ar
   promptHe: "{אני צריך|אני צריכה} רופא"
   answers:

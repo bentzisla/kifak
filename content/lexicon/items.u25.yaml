@@ -548,28 +548,6 @@ items:
   tags:
   - u25
   reviewStatus: draft
-- id: c.deer_baalak
-  kind: chunk
-  importance: 2
-  text:
-    ar: دير بالك / ديري بالِك
-    heTranslit: דִיר בַּאלַכּ / דִירִי בַּאלִכּ
-    byGender:
-      m:
-        ar: دير بالك
-        heTranslit: דִיר בַּאלַכּ
-      f:
-        ar: ديري بالِك
-        heTranslit: דִירִי בַּאלִכּ
-  he:
-  - "{שמור|שמרי} על עצמך"
-  - "{תיזהר|תיזהרי}"
-  pos: phrase
-  audio: []
-  introducedIn: u25.l7
-  tags:
-  - u25
-  reviewStatus: draft
 # ADR 0023 catch-up (u25.l8): متأسف, ما صار إشي, بتعمل معروف, نشكر الله.
 # TODO(native): متأسف / متأسفة beside آسف (u29): both everyday?
 - id: w.mit2asef
