@@ -1,7 +1,7 @@
 # ADR 0006 · Full syllabus to C2, Hebrew bridge, and a three-tier content pipeline with Cursor subagents
 
 - Status: **accepted** (Ben, 2026-10-02)
-- Amended by: [ADR 0027](0027-cefr-levels-two-markers.md), [ADR 0028](0028-volume-input-and-pace-to-b2.md), [ADR 0034](0034-conversation-first-order.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
+- Amended by: [ADR 0027](0027-cefr-levels-two-markers.md), [ADR 0028](0028-volume-input-and-pace-to-b2.md), [ADR 0033](0033-content-by-the-most-capable-model.md), [ADR 0034](0034-conversation-first-order.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
 - Builds on: ADR 0002 (stories with karaoke stay cut), ADR 0005 (level map Pre-A1 → B2)
 - Amends: `docs/04-curriculum.md` §5 (Sections 5+), `docs/06-roadmap.md` "Later" row
 

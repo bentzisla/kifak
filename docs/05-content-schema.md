@@ -96,7 +96,7 @@ interface Lesson {             // content/units/<dir>/<key>.yaml
   exercises: Exercise[];       // 12–16 (real_life 8–16; story: the exact list in §3, ADR 0014 §2); app may inject SRS reviews at runtime
 }
 
-/** Every exercise kind below also carries `explainHe?: string`: one short Hebrew sentence ("why"), shown in the feedback sheet after answering (ADR 0005). */
+/** Every exercise kind below also carries `explainHe?: string`: Hebrew ("why"; one line or several, a `- ` line is a list item; how to write it: `delegation/unit-pack/FORMAT.md` §6), shown in the feedback sheet after answering (ADR 0005). */
 /** ADR 0018 §4, tip_card / grammar_tip only: the card explains these items / mistake types; the app shows it first in the next lesson when a listed item becomes a leech or is in an active confusion pair, or after 3 mistakes of a listed type in the section. */
 type RemedyFor = { items?: ItemId[]; mistakes?: ("gender" | "msa" | "order")[] };
 

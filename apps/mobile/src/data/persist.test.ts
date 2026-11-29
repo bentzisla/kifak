@@ -827,12 +827,19 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
       expect(sameDay['w.a']).toEqual(first['w.a']);
       expect(sameDay['w.b']!.reps).toBe(first['w.b']!.reps);
       expect(sameDay['w.b']!.due).toBe(new Date(at(6, 10)).toISOString());
-      // A recognition-only `hard` the next day, before the card is due, changes nothing but is logged as such.
+      // A recognition-only `hard` on a card whose only grade is its intro is its first graded answer: applied and logged as `good`.
       await play({ kind: 'review' }, summary({ itemGrades: [{ itemId: 'w.a', grade: 'hard', recognitionOnly: true }] }), at(6, 8));
-      expect((await repo.getCards(['w.a']))['w.a']).toEqual(first['w.a']);
-      const events = await repo.listEvents();
-      const last = events[events.length - 1]!;
-      expect(last.type === 'session' && last.reviews).toEqual([{ itemId: 'w.a', grade: 'hard', at: at(6, 8).toISOString(), recognitionOnly: true }]);
+      const firstGraded = (await repo.getCards(['w.a']))['w.a']!;
+      expect(firstGraded.reps).toBe(first['w.a']!.reps + 1);
+      let events = await repo.listEvents();
+      let last = events[events.length - 1]!;
+      expect(last.type === 'session' && last.reviews).toEqual([{ itemId: 'w.a', grade: 'good', at: at(6, 8).toISOString() }]);
+      // A recognition-only `hard` the next day, before that card is due, changes nothing but is logged as such.
+      await play({ kind: 'review' }, summary({ itemGrades: [{ itemId: 'w.a', grade: 'hard', recognitionOnly: true }] }), at(7, 8));
+      expect((await repo.getCards(['w.a']))['w.a']).toEqual(firstGraded);
+      events = await repo.listEvents();
+      last = events[events.length - 1]!;
+      expect(last.type === 'session' && last.reviews).toEqual([{ itemId: 'w.a', grade: 'hard', at: at(7, 8).toISOString(), recognitionOnly: true }]);
       for (const e of events) expect(SyncEvent.safeParse(e).success).toBe(true);
       expect(deriveCards(events)).toEqual(await repo.getCards());
     });
