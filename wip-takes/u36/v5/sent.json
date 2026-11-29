@@ -100,9 +100,10 @@
   "voice": "IYnFszSKzmym2OstwHS0"
  },
  "c3ebf1c33b3207fd": {
-  "text": "لو كنتْ محلِّك",
-  "model": "eleven_v4",
-  "voice": "a1KZUXKFVFDOb33I1uqr"
+  "text": "لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "note": "gap after كنت trimmed to 90 ms, 8 ms crossfade, re-encoded with the Windows MP3 encoder (64 kbps, 44.1 kHz mono)"
  },
  "f48e2c9bca606a73": {
   "text": "لو بعرف، كانْ أُلْتِلَّكْ.",
