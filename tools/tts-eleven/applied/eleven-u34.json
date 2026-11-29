@@ -2283,16 +2283,6 @@
   "passed": "sampled"
  },
  {
-  "key": "1dce61ca31518438",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "وين الصيدلية؟",
-  "sent": "وين الصيدليِهْ؟",
-  "passed": "unheard"
- },
- {
   "key": "ef72a9430f82c268",
   "gender": "m",
   "voice": "Hadi N",
@@ -2817,5 +2807,188 @@
   "ar": "عمل مقلوبة مع زهرة.",
   "sent": "عِمِل مألوبِهْ مع زهرة.",
   "passed": "heard"
+ },
+ {
+  "key": "08fe6a5728d225bb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t1",
+  "ar": "اسمع",
+  "sent": "اسمع"
+ },
+ {
+  "key": "4ed0d0eb5c087efc",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t3",
+  "ar": "اسمعي",
+  "sent": "إسْمَعي!"
+ },
+ {
+  "key": "b19740bd326dd8a8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t1",
+  "ar": "دوق",
+  "sent": "دوق"
+ },
+ {
+  "key": "db5f60ac37ae8c01",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "دوقي",
+  "sent": "دُوئِي"
+ },
+ {
+  "key": "f516fa5cdd0a0392",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t1",
+  "ar": "شيل",
+  "sent": "شيل"
+ },
+ {
+  "key": "4547eefe58b69239",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t1",
+  "ar": "شيلي",
+  "sent": "شيلي"
+ },
+ {
+  "key": "8caa7735af926b3b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t1",
+  "ar": "انتبه",
+  "sent": "انتبه"
+ },
+ {
+  "key": "ddf5c2a9e8a9009e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "انتبهي",
+  "sent": "اِنْتَبْهِي"
+ },
+ {
+  "key": "1096b46d716ede9a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t1",
+  "ar": "لا تستعجل",
+  "sent": "لا تستعجل"
+ },
+ {
+  "key": "aecee803ca20c19f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "لا تستعجلي",
+  "sent": "لَا تِسْتَعْجْلِي"
+ },
+ {
+  "key": "d15563860c6d14ef",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t1",
+  "ar": "بالراحة",
+  "sent": "بالراحة"
+ },
+ {
+  "key": "a7ed2e2a3da944a4",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "انتبهي، النار حامية!",
+  "sent": "اِنْتَبْهِي، إِنَّارْ حَامْيِهْ!"
+ },
+ {
+  "key": "7e034f9190f6b535",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لا تستعجلي، قلّبي بالراحة.",
+  "sent": "لَا تِسْتَعْجْلِي، أَلّْبِي بِرَّاحَه."
+ },
+ {
+  "key": "e0285b2d53c5a742",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t3",
+  "ar": "شيلي الطنجرة عن النار، بالراحة.",
+  "sent": "شيلي إطّنجرة عن إنّار، بِرّاحة."
+ },
+ {
+  "key": "fa84c9bd7e9f79ee",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لا تستعجل، انتبه.",
+  "sent": "لَا تِسْتَعْجِلْ، اِنْتَبِهْ."
+ },
+ {
+  "key": "5a654defeb53a79d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "اوعى تنسى الملح!",
+  "sent": "اِوْعَى تِنْسَى اِلْمِلْحْ!"
+ },
+ {
+  "key": "7449669a85a7b154",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "اوعى",
+  "sent": "إوْعَا"
+ },
+ {
+  "key": "8af660ab7b43cb65",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "اوعي",
+  "sent": "اِوْعِي!"
+ },
+ {
+  "key": "4cd5d865086b7904",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "اسمعي، دوقي الرز، يا سميرة.",
+  "sent": "إسْمَعي، دُوئي الرُّزّ، يا سميرة."
+ },
+ {
+  "key": "572388a97f30965e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t3",
+  "ar": "دوق الرز!",
+  "sent": "دوق الرز!"
  }
 ]

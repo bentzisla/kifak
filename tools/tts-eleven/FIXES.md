@@ -61,6 +61,11 @@ document how ElevenLabs sound problems were solved").
 | الشغل wrong in every spelling in Karim's `أنا بحبّ الشغل معك!` | `مِشْ مشكلِهْ. أنا بَحِبّ الشُّغُل مَعَك!` (the article written, بَحِبّ and مَعَك vowelled; 3f2c4f0f5eaa50ce.t2, v4) | `إشُّغُلْ`, `إشّغول`, `إشّغُلْ`, `إشّغُول`, `إشْشُغُل` | u36 round 2, Ben 2026-11-27 |
 | A per-voice spelling? | Not needed so far: in u36 the same spelling won and lost within one voice depending on the line (`كُنْتْ` in Hadi N won in long lines, lost in short ones), and the winners above won across voices. The rows stay voice-free | | u36 round 1, Ben 2026-11-26 |
 | A question on v3 marked (u36 `بكرا عندك وقت؟`) | Make it on v4 too: the same spelling won on v4 (3c7ef42f260b0e0b.t1), while its f twin won on v3 (d176a67a68880695.t2). Keep making both | | u36 round 1, Ben 2026-11-26 |
+| ما شاء الله said wrong (מַאשַאלְלַה) | `مَا شَاءْ الله`, v4 alone and v3 before a question (4 of 5 lines; in the fifth the plain take was kept) | `ماشالله`, `مَاشَالله`, `ماشاالله` were offered and not picked | u07/u08 round 2, Ben 2026-11-29 |
+| فهمت said fahimt in ما فهمت، شو يعني؟ | v3 with `فهِمْت` (7961f13cca774375); in 466f4bb2c1b07cf9 Ben picked v3 with `فْهِمْت` | | u07/u08 round 2, Ben 2026-11-29 |
+| شو في ما في؟ | v3 with the vowels: `شو فِي ما فِي؟` | v4 with `؟؟`, `شو في، ما في؟` | u07/u08 round 2, Ben 2026-11-29 |
+| فهمت alone, heard fahimt | v4 `فِهِمْت` (4261db03a23d376e) | v4 `فْهِمْت`, `فْهِمْتْ`, `فهِمْت` | u07/u08 round 3, Ben 2026-11-29 |
+| A gap between two words (كريم منيح.) | The plain text on v3 (d3d44edb1bf21e31) | v4 `كريم مْنِيح.`, `كَرِيم مْنِيحْ.`, `كريم منيح`; a linking vowel and the fully vowelled phrase were offered and not picked | u07/u08 round 3, Ben 2026-11-29 |
 
 ## Open
 
@@ -77,6 +82,7 @@ document how ElevenLabs sound problems were solved").
 | u36 `لو كنت محلّك` (Hadi N, Salma), `لولاك، ما كنت عرفت.` (Hadi N, Karim) | كنت said with a vowel after it (kuntu, kunta, kunti) in every take Ben heard, though `كُنْتْ` won in the longer lines and on v3 in `ما كنت عرفت` and `لولا سميرة، ما كنت عرفت.` (33af666c2eab76cc.t3, bc879240ea6ab649.t3; Ben 2026-11-27) | v4: `كنتْ`, `كُنْتْ`, `كونتْ` (kawwant), `كُنِتْ`, `كِنِتْ`; v3: `كُنْتْ` in `لو كنت محلّك` | Round 3 (u36 pick-r3): v3 plain, v3 and v4 `كُنْت` without the final sukun; Gemini still heard kunta in all but the plain v3 take of `لو كنت محلّك` |
 | u36 `لولاك` | Stress on the first syllable (Hadi N), a doubling heard (Karim) | `لَوْلَاكْ،`, `لو لاكْ،`, `لَولاك،` (v4, round 2: none picked) | Round 3 kept the plain `لولاك` on v3 and v4 |
 | u36 `إذا في وقت` (alone, Hadi N) | Rejected in four v4 spellings | `إِزَا في وَءْتْ`, `إزا في وَئْت`, `إِزَا فِي وَءِتْ`, `إزا في وَأتْ` | Round 3 on v3: `إِزَا فِي وَءْتْ`, `إزا في وأت` (both passed Gemini) |
+| u07 آه at the start of a line | Ben: still sometimes a sigh (ahh). `أه.` won in one line (9fc6bbeaa6c1d118); in four others he kept the plain `آه،` take | `أهْ.` | `أه. أنا مِتْجَوِّزِهْ` (v4) won in 7325e6cd86ffe4be; no round is planned |
 
 ## Candidates (not yet heard by Ben)
 

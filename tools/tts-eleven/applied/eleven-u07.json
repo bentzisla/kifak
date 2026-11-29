@@ -1,0 +1,632 @@
+[
+ {
+  "key": "5219634a82ef98e7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أخوي",
+  "sent": "أخوي"
+ },
+ {
+  "key": "a3e33968313eaca5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أختي",
+  "sent": "أختي"
+ },
+ {
+  "key": "8bb7fd94b878f5bd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبوي",
+  "sent": "أبوي"
+ },
+ {
+  "key": "e6d33efc45097891",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إمّي",
+  "sent": "إمّي"
+ },
+ {
+  "key": "18736fae84589050",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد أخوي",
+  "sent": "هاد أخوي"
+ },
+ {
+  "key": "722103335710cfb4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي أختي",
+  "sent": "هاي أختي"
+ },
+ {
+  "key": "63ceef0cad217902",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي أخوي",
+  "sent": "هاي أخوي"
+ },
+ {
+  "key": "ac5cd1ac4d30d726",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد أختي",
+  "sent": "هاد أختي"
+ },
+ {
+  "key": "e48fe3560da6f596",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد أبوي",
+  "sent": "هاد أبوي"
+ },
+ {
+  "key": "477e6c43965ad1e0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي إمّي",
+  "sent": "هاي إمّي"
+ },
+ {
+  "key": "226fccef555afa5f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو اسم ؟",
+  "sent": "شو اسم ؟"
+ },
+ {
+  "key": "13c34e572f83a15a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اسمو",
+  "sent": "اسمو"
+ },
+ {
+  "key": "082d170d93a3ead8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اسمها",
+  "sent": "اسمها"
+ },
+ {
+  "key": "2ef8c4404701d258",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عيلة",
+  "sent": "عيلِهْ"
+ },
+ {
+  "key": "1be6ca439827d50e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو اسمو؟",
+  "sent": "شو اسمو؟"
+ },
+ {
+  "key": "fbed690dd9d59d3c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو اسمها؟",
+  "sent": "شو اسمها؟"
+ },
+ {
+  "key": "5683d1bd247424e8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اسمها ليلى",
+  "sent": "اسمها ليلى"
+ },
+ {
+  "key": "ff77a61d97b2afc3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ولاد",
+  "sent": "ولاد"
+ },
+ {
+  "key": "3e66c71526d44134",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "عندَك ولاد؟",
+  "sent": "عِنْدَكْ ولاد؟"
+ },
+ {
+  "key": "7eae3f5bdf27c7ed",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "عندِك ولاد؟",
+  "sent": "عندِكْ وْلاد؟"
+ },
+ {
+  "key": "7e2da51fe16dd861",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جدّي",
+  "sent": "جدّي"
+ },
+ {
+  "key": "9d98ac59a94a4637",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ستّي",
+  "sent": "ستّي"
+ },
+ {
+  "key": "7e949e76653cfb20",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بنتي",
+  "sent": "بنتي"
+ },
+ {
+  "key": "06f3d279b1c44f36",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي ولاد",
+  "sent": "عندي ولاد"
+ },
+ {
+  "key": "c3f49da1ddc57246",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد ابني",
+  "sent": "هاد ابني"
+ },
+ {
+  "key": "1b56f8f0d1552faa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي ستّي",
+  "sent": "هاي ستّي"
+ },
+ {
+  "key": "ff5ee69b253b9058",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما عندي ولاد",
+  "sent": "ما عندي ولاد"
+ },
+ {
+  "key": "d7e0ea5e4d7341aa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي ولد وبنت",
+  "sent": "عندي ولد وبنت"
+ },
+ {
+  "key": "3c7df828e4050398",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما عندي ولاد",
+  "sent": "لأ، ما عندي ولاد"
+ },
+ {
+  "key": "ce99ada022aee3f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "ـي · ـك",
+  "sent": "ـِي · ـَكْ"
+ },
+ {
+  "key": "52195a4a82ef899c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أخوك",
+  "sent": "أخوك"
+ },
+ {
+  "key": "79fe50df876de4e3",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أخوكِ",
+  "sent": "أخوكِ"
+ },
+ {
+  "key": "5219564a82ef82d0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أخوه",
+  "sent": "أخوه"
+ },
+ {
+  "key": "b76070eb54969546",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أخوها",
+  "sent": "أخوها"
+ },
+ {
+  "key": "0b9e5454e35383a5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو اسم أخوك يا كريم؟",
+  "sent": "شو اسم أخوك يا كريم؟"
+ },
+ {
+  "key": "1a07c155d7918471",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد أخوها",
+  "sent": "هاد أخوها"
+ },
+ {
+  "key": "e81370339b632b2b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي أختو",
+  "sent": "هاي أختو"
+ },
+ {
+  "key": "9d64cc86dbadf5dd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اسمو سامر",
+  "sent": "اسمو سامر"
+ },
+ {
+  "key": "7360796985dacdb5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد أخوي وهاي أختي",
+  "sent": "هاد أخوي وهاي أختي"
+ },
+ {
+  "key": "1c368ccbdf344f1a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو اسم أخوك؟",
+  "sent": "شو اسم أخوك؟"
+ },
+ {
+  "key": "f337146c2cc09410",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "متجوّز",
+  "sent": "مِتْجَوِّز"
+ },
+ {
+  "key": "5b1436e4d1993c2d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "متجوّزة",
+  "sent": "متجوّزِهْ"
+ },
+ {
+  "key": "666c3aa969b82d61",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كبير",
+  "sent": "كبير"
+ },
+ {
+  "key": "d23ac44e8c06a5f5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زغير",
+  "sent": "زْغيرْ"
+ },
+ {
+  "key": "e6283376f980faed",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "أخوي كبير",
+  "sent": "أخويْ كبير"
+ },
+ {
+  "key": "07dc8822a8fd6e76",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أختي زغيرة",
+  "sent": "أختي زغيرِهْ"
+ },
+ {
+  "key": "928941767abfd114",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أخوي متجوّز",
+  "sent": "أخوي متجوّز"
+ },
+ {
+  "key": "6035f5025ca575d1",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو اسم أخوكِ؟",
+  "sent": "شو اسم أخوكِ؟"
+ },
+ {
+  "key": "e1667b7efa6fc1ca",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أخوي كبير. اسمو داني",
+  "sent": "أَخُويْ كبير. اسمو داني"
+ },
+ {
+  "key": "725d5763e58c07d3",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "إنتِ متجوّزة؟",
+  "sent": "إنتِ متجوّزِهْ؟"
+ },
+ {
+  "key": "19deb785c5eab8b7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "عندك ولاد يا أبو سمير؟",
+  "sent": "عِنْدَكْ ولاد يا أبو سمير؟"
+ },
+ {
+  "key": "5c4d78889ad4c50d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اسمها ليلى. بنتي زغيرة، وابني كبير.",
+  "sent": "اسمها ليلى. بنتي زغيرِهْ، وابني كبير."
+ },
+ {
+  "key": "561db1dfe8de6f9d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "اسمو سامر. أخوي كبير. وأخوك؟ شو اسمو؟",
+  "sent": "اسمو سامر. أخوي كبير. وأخوك؟ شو اسمو؟"
+ },
+ {
+  "key": "d85c47e72ad3941f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "اسمو سامر. أخوي كبير. وأخوكِ؟ شو اسمو؟",
+  "sent": "اسمو سامر. أخوي كبير. وأخوكِ؟ شو اسمو؟"
+ },
+ {
+  "key": "70e5bcc38be6766c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أخوي كبير. اسمو داني.",
+  "sent": "أَخُويْ كبير. اسمو داني."
+ },
+ {
+  "key": "82fafa68af02487c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أختك",
+  "sent": "أختك"
+ },
+ {
+  "key": "2947b56d04caebdd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي صورة عيلتي. هاد ابني سمير، وهاي بنتي ليلى.",
+  "sent": "هاي صورة عيلتي. هاد ابني سمير، وهاي بنتي ليلى."
+ },
+ {
+  "key": "fe9f71aad254a1a9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "اسمها ليلى. وإنتِ؟ عندِك ولاد؟",
+  "sent": "اسمها ليلى. وإنتِ؟ عندِكْ ولاد؟"
+ },
+ {
+  "key": "b18b6b61a115e41e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما عندي ولاد. هاد أخوي وهاي أختي.",
+  "sent": "لأ، ما عندي ولاد. هاد أخوي وهاي أختي."
+ },
+ {
+  "key": "55210350254486bf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t4",
+  "ar": "ما شاء الله",
+  "sent": "مَا شَاءْ الله"
+ },
+ {
+  "key": "eb9f3f2f5370be7a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما شاء الله!",
+  "sent": "ما شاء الله!"
+ },
+ {
+  "key": "6914dafe14267bb2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، عندي ولد وبنت",
+  "sent": "آه، عندي ولد وبنت"
+ },
+ {
+  "key": "507abbe41abdf87e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، عندي ولاد",
+  "sent": "آه، عندي ولاد"
+ },
+ {
+  "key": "3dab414e25947b7f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، أنا متجوّز",
+  "sent": "آه، أنا متجوّز"
+ },
+ {
+  "key": "9fc6bbeaa6c1d118",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آه، هاد أخوي",
+  "sent": "أه. هاد أخوي"
+ },
+ {
+  "key": "2f191bbb3ce25250",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، أنا متجوّز. عندي ولد وبنت. هاد ابني سمير.",
+  "sent": "آه، أنا متجوّز. عندي ولد وبنت. هاد ابني سمير."
+ },
+ {
+  "key": "d88f0cc95f5a85cc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t7",
+  "ar": "ما شاء الله! شو اسم بنتك؟",
+  "sent": "مَا شَاءْ الله! شو اسم بِنْتَكْ؟"
+ },
+ {
+  "key": "526d29bc26e0157f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t4",
+  "ar": "ما شاء الله!",
+  "sent": "مَا شَاءْ الله!"
+ },
+ {
+  "key": "d01767100c78e90d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "ما شاء الله! شو اسمها؟",
+  "sent": "مَا شَاءْ الله! شو اسمها؟"
+ },
+ {
+  "key": "7325e6cd86ffe4be",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t6",
+  "ar": "آه، أنا متجوّزة",
+  "sent": "أه. أنا مِتْجَوِّزِهْ"
+ }
+]

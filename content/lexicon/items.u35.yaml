@@ -535,7 +535,6 @@ items:
       f:
         ar: ذكّريني
         heTranslit: זַכְּרִינִי
-  translitOverride: true
   he:
   - '{תזכיר|תזכירי} לי'
   importance: 2
