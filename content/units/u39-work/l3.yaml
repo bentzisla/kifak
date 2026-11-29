@@ -22,6 +22,8 @@ exercises:
   item: g.work_change
 - kind: intro_card
   item: c.la2eet_shughol
+- kind: intro_card
+  item: c.tarakt_eshshughol
 - kind: listen_select
   prompt:
     ar: لقيت شغل عند أبو سمير!
@@ -57,8 +59,10 @@ exercises:
       ar: معاش
       heTranslit: מַעַאש
     he: משכורת
-- kind: intro_card
-  item: c.tarakt_eshshughol
+  - ar:
+      ar: تركت الشغل
+      heTranslit: תַרַכְּת אִשֻּׁע'וֹל
+    he: עזבתי את העבודה
 - kind: intro_card
   item: c.bissaa3a
 - kind: fill_gap

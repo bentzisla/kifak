@@ -61,6 +61,10 @@ exercises:
       ar: اجتمعنا
       heTranslit: אִגְ'תַמַעְנַא
     he: התאספנו
+  - ar:
+      ar: بستعمل
+      heTranslit: בַּסְתַעְמֵל
+    he: אני {משתמש|משתמשת}
 - kind: intro_card
   item: w.sham3a
 - kind: translate_select

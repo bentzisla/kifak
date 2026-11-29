@@ -55,6 +55,10 @@ exercises:
       ar: إجازة
       heTranslit: אִגַ'אזֶה
     he: חופשה
+  - ar:
+      ar: بدّي أحجز
+      heTranslit: בִּדִּי אַחְגִ'ז
+    he: אני רוצה להזמין (מקום)
 - kind: intro_card
   item: w.leile
 - kind: intro_card

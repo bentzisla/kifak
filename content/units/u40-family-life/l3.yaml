@@ -36,6 +36,8 @@ exercises:
   item: c.jaabat_bint
 - kind: intro_card
   item: c.jaabat_walad
+- kind: intro_card
+  item: c.mabrook_ma_ijaakum
 - kind: match_pairs
   pairs:
   - ar:
@@ -54,8 +56,10 @@ exercises:
       ar: بيبي
       heTranslit: בֵּיבִּי
     he: תינוק
-- kind: intro_card
-  item: c.mabrook_ma_ijaakum
+  - ar:
+      ar: مبروك ما إجاكم
+      heTranslit: מַבְּרוּכּ מַא אִגַ'אכֻּם
+    he: מזל טוב על התינוק
 - kind: intro_card
   item: c.yitrabba_b3izzkum
 - kind: fill_gap

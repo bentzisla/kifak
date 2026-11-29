@@ -53,6 +53,8 @@ exercises:
   item: c.kull_ma
 - kind: intro_card
   item: c.shu_ma_kaan
+- kind: intro_card
+  item: c.bakoon
 - kind: match_pairs
   pairs:
   - ar:
@@ -72,9 +74,9 @@ exercises:
       heTranslit: שוּ מַא כַּאן
     he: מה שלא יהיה
   - ar:
-      ar: إذا بدّك
-      heTranslit: אִזַא בִּדַּכּ
-    he: אם אתה רוצה
+      ar: بكون
+      heTranslit: בַּכּוּן
+    he: אני (בדרך כלל)
 - kind: tile_build
   promptHe: מה {שאתה רוצה|שאת רוצה}, נעשה
   answer:
@@ -90,8 +92,6 @@ exercises:
   distractors:
   - وين
   - إذا
-- kind: intro_card
-  item: c.bakoon
 - kind: listen_type
   audio:
     ar: كلّ ما بروح على البحر، بكون مبسوطة.
