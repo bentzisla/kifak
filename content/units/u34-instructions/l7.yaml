@@ -1,110 +1,181 @@
 id: u34.l7
-type: intro
-titleHe: על הגז ובתנור
-newItems:
-- w.ghaaz
-- w.miqlaaye
-- c.i2li
-- w.furn
-- c.ishwi
-- c.sakhkhen
+type: story
+titleHe: המקלובה של שיר
+newItems: []
 reviewItems:
-- c.hutt
-- w.zeit
-- w.basal
-- w.jaaj
-- w.khubz
-- w.mayy
-- w.shway
+- w.maqloobe
+- w.beitinjan
+- w.tanjara
+- w.naar
+- w.siniyye
+- c.ighsil
+- c.qatte3
+- c.iqlib
+- c.deer_baalak
+- c.ma_tkhaaf
+- c.khalleeni_ashoof
+- w.jahez
+- c.mish_ma3ool
+- c.sahhteen
 exercises:
-- kind: intro_card
-  item: w.ghaaz
-- kind: intro_card
-  item: w.miqlaaye
-- kind: listen_select
-  prompt:
-    ar: حطّي المقلاية على الغاز.
-    heTranslit: חֻטִּי אִלְמִאְלַאיֶה עַלַא אִלְע'ַאז.
-    speaker: umm_samir
+- kind: story
+  titleHe: המקלובה של שיר
+  sceneHe: שיר, החברה של סמירה מהלימודים, מבשלת בפעם הראשונה מקלובה, במטבח של אום סמיר בעכו.
+  lines:
+  - speaker: narrator
+    text:
+      ar: شير عند أم سمير بالمطبخ، واليوم في مقلوبة.
+      heTranslit: שִיר עִנְד אֻמּ סַמִיר בִּלְמַטְבַּח', וּאִלְיוֹם פִי מַאְלוּבֶּה.
+    phrases:
+    - ar: شير عند أم سمير بالمطبخ،
+      he: שיר אצל אום סמיר במטבח,
+    - ar: واليوم في مقلوبة.
+      he: והיום יש מקלובה.
+  - speaker: umm_samir
+    text:
+      ar: تعالي يا شير، ساعديني. أوّل شي اغسلي البيتنجان.
+      heTranslit: תַעַאלִי יַא שִיר, סַאעְדִינִי. אַוַּל שִי אִע'ְסְלִי אִלְבֵּיתִנְגַ'אן.
+    phrases:
+    - ar: تعالي يا شير، ساعديني.
+      he: בואי, שיר, עזרי לי.
+    - ar: أوّل شي اغسلي البيتنجان.
+      he: קודם כול תשטפי את החצילים.
+  - speaker: shir
+    text:
+      ar: حاضر. وبعدين شو؟
+      heTranslit: חַאצֵ'ר. וּבַּעְדֵין שוּ?
+    phrases:
+    - ar: حاضر. وبعدين شو؟
+      he: בסדר. ואחר כך מה?
+  - speaker: umm_samir
+    text:
+      ar: قطّعي البيتنجان، وحطّي الطنجرة على النار.
+      heTranslit: אַטְּעִי אִלְבֵּיתִנְגַ'אן, וּחֻטִּי אִטַּנְגַ'רַה עַלַא אִנַּאר.
+    phrases:
+    - ar: قطّعي البيتنجان،
+      he: תחתכי את החצילים,
+    - ar: وحطّي الطنجرة على النار.
+      he: ותשימי את הסיר על האש.
+    check:
+      kind: meaning
+      promptHe: מה שיר צריכה לעשות עכשיו?
+      optionsHe:
+      - לחתוך את החצילים ולשים את הסיר על האש
+      - לשטוף את הכרובית
+      - להפוך את הסיר על המגש
+      - ללכת לשוק
+      answer: 0
+  - speaker: shir
+    text:
+      ar: خلّيني أشوف... هيك منيح؟
+      heTranslit: ח'ַלִּינִי אַשׁוּף... הֵיכּ מְנִיח?
+    phrases:
+    - ar: خلّيني أشوف...
+      he: תני לי לראות...
+    - ar: هيك منيح؟
+      he: ככה טוב?
+    check:
+      kind: reply
+      distractors:
+      - ar: أنا مش جوعانة.
+        heTranslit: אַנַא מִש ג'וּעַאנֶה.
+      - ar: وين السوق؟
+        heTranslit: וֵין אִסּוּא?
+  - speaker: umm_samir
+    text:
+      ar: منيح كتير! بس ديري بالِك من النار.
+      heTranslit: מְנִיח כְּתִיר! בַּס דִירִי בַּאלִכּ מִן אִנַּאר.
+    phrases:
+    - ar: منيح كتير!
+      he: טוב מאוד!
+    - ar: بس ديري بالِك من النار.
+      he: אבל תיזהרי מהאש.
+    check:
+      kind: meaning
+      promptHe: ממה אום סמיר מזהירה את שיר?
+      optionsHe:
+      - מהאש
+      - מהסכין
+      - מהמלח
+      - מהילדים
+      answer: 0
+  - speaker: narrator
+    text:
+      ar: بعد ساعة، المقلوبة جاهزة.
+      heTranslit: בַּעְד סַאעַה, אִלְמַאְלוּבֶּה גַ'אהְזֶה.
+    phrases:
+    - ar: بعد ساعة، المقلوبة جاهزة.
+      he: אחרי שעה, המקלובה מוכנה.
+  - speaker: umm_samir
+    text:
+      ar: هلّق اقلبي الطنجرة على الصينية. ما تخافي!
+      heTranslit: הַלַּא אִאְלְבִּי אִטַּנְגַ'רַה עַלַא אִצֵּינִיֶּה. מַא תְח'ַאפִי!
+    phrases:
+    - ar: هلّق اقلبي الطنجرة على الصينية.
+      he: עכשיו הפכי את הסיר על המגש.
+    - ar: ما تخافي!
+      he: אל תפחדי!
+    check:
+      kind: build
+      distractors:
+      - قلّبي
+      - النار
+  - speaker: shir
+    text:
+      ar: أنا خايفة! يلّا... واحد، اثنين، ثلاثة!
+      heTranslit: אַנַא ח'ַאיְפֶה! יַלַּא... וַאחַד, אִתְנֵין, תַלַאתֶה!
+    phrases:
+    - ar: أنا خايفة!
+      he: אני מפחדת!
+    - ar: يلّا... واحد، اثنين، ثلاثة!
+      he: יאללה... אחת, שתיים, שלוש!
+  - speaker: umm_samir
+    text:
+      ar: شوفي! أحلى مقلوبة!
+      heTranslit: שוּפִי! אַחְלַא מַאְלוּבֶּה!
+    phrases:
+    - ar: شوفي!
+      he: תראי!
+    - ar: أحلى مقلوبة!
+      he: המקלובה הכי יפה!
+  - speaker: shir
+    text:
+      ar: مش معقول! أنا عملت مقلوبة!
+      heTranslit: מִש מַעְאוּל! אַנַא עְמִלְת מַאְלוּבֶּה!
+    phrases:
+    - ar: مش معقول!
+      he: לא ייאמן!
+    - ar: أنا عملت مقلوبة!
+      he: אני הכנתי מקלובה!
+  - speaker: umm_samir
+    text:
+      ar: شاطرة! يلّا، صحّتين.
+      heTranslit: שַאטְרֶה! יַלַּא, צַחְתֵין.
+    phrases:
+    - ar: شاطرة!
+      he: כל הכבוד!
+    - ar: يلّا، صحّتين.
+      he: יאללה, בתיאבון.
+- kind: translate_select
+  promptHe: איך נגמר הסיפור?
   options:
-  - שימי את המחבת על הכיריים.
-  - שימי את הסיר על הכיריים.
-  - שימי את המחבת בתנור.
-  - שטפי את המחבת.
+  - ar: المقلوبة حلوة، وشير مبسوطة.
+    heTranslit: אִלְמַאְלוּבֶּה חִלְוֶה, וּשִיר מַבְּסוּטַה.
+  - ar: شير خايفة، وما في مقلوبة.
+    heTranslit: שִיר ח'ַאיְפֶה, וּמַא פִי מַאְלוּבֶּה.
+  - ar: أم سمير راحت على السوق.
+    heTranslit: אֻמּ סַמִיר רַאחַת עַלַא אִסּוּא.
+  - ar: المقلوبة مش جاهزة.
+    heTranslit: אִלְמַאְלוּבֶּה מִש גַ'אהְזֶה.
   answer: 0
-- kind: intro_card
-  item: c.i2li
-- kind: intro_card
-  item: w.furn
-- kind: tip_card
-  titleHe: לטגן, לצלות, לחמם
-  bodyHe: |-
-    - {ar:اقلي} = טגן או טגני (במחבת, עם שמן)
-    - {ar:اشوي} = צלה או צלי (על האש או בתנור)
-    - {ar:سخّن} = חמם, ולאישה {ar:سخّني}
-    ב-{ar:اقلي} וב-{ar:اشوي} אומרים לגבר ולאישה אותו דבר.
-  examples:
-  - ar: اقلي البصل بشوي زيت.
-    heTranslit: אִאְלִי אִלְבַּצַל בְּשְוַיּ זֵית.
-    meaningHe: טגני את הבצל בקצת שמן.
+- kind: speak_respond
+  questionAudio:
+    ar: شو عملت شير اليوم؟
+    heTranslit: שוּ עִמְלַת שִיר אִלְיוֹם?
     speaker: umm_samir
-- kind: intro_card
-  item: c.ishwi
-- kind: intro_card
-  item: c.sakhkhen
-- kind: match_pairs
-  pairs:
-  - ar:
-      ar: غاز
-      heTranslit: ע'ַאז
-    he: כיריים
-  - ar:
-      ar: مقلاية
-      heTranslit: מִאְלַאיֶה
-    he: מחבת
-  - ar:
-      ar: فرن
-      heTranslit: פֻרְן
-    he: תנור
-  - ar:
-      ar: اشوي
-      heTranslit: אִשְוִי
-    he: צלה
-  - ar:
-      ar: سخّن
-      heTranslit: סַח'ֵּן
-    he: חמם
-- kind: fill_gap
-  sentence:
-    ar: اقلي البصل بالمقلاية.
-    heTranslit: אִאְלִי אִלְבַּצַל בִּלְמִאְלַאיֶה.
-    speaker: umm_samir
-  gapIndex: 0
-  options:
-  - اقلي
-  - اشوي
-  - قشّري
-  answer: 0
-  meaningHe: (אום סמיר לסמירה) טגני את הבצל במחבת.
-- kind: tile_build
-  promptHe: חממי את הלחם בתנור
-  answer:
-    ar: سخّني الخبز بالفرن.
-    heTranslit: סַח'ְּנִי אִלְח'ֻבְּז בִּלְפֻרְן.
-  distractors:
-  - المقلاية
-  - اقلي
-- kind: type_ar
-  promptHe: מחבת
-  answers:
-  - مقلاية
-- kind: say_he_to_ar
-  promptHe: צלה את העוף בתנור (אומרים לכרים)
-  target:
-    ar: اشوي الجاج بالفرن.
-    heTranslit: אִשְוִי אִלְגַ'אג' בִּלְפֻרְן.
-- kind: say_he_to_ar
-  promptHe: חמם את המים (אומרים לכרים)
-  target:
-    ar: سخّن المي.
-    heTranslit: סַח'ֵּן אִלְמַיּ.
+  expected:
+  - ar: شير عملت مقلوبة.
+    heTranslit: שִיר עִמְלַת מַאְלוּבֶּה.
+  - ar: عملت مقلوبة مع أم سمير.
+    heTranslit: עִמְלַת מַאְלוּבֶּה מַע אֻמּ סַמִיר.
+  promptHe: '{ענה|עני} במשפט אחד: מה שיר עשתה היום? (שיר הכינה…)'

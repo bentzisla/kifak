@@ -1,109 +1,122 @@
 id: u34.l6
 type: intro
-titleHe: מכינים את הירקות
+titleHe: לאט, בלי למהר
 newItems:
-- c.ashsher
-- c.uss
-- c.ikhlot
-- w.bharaat
-- w.t7een
+- c.isma3
+- c.dooq
+- c.sheel
+- c.intibeh
+- c.la_tista3jil
+- w.bilraa7a
+- c.iwa
 reviewItems:
-- w.toom
-- c.qatte3
-- w.basal
-- w.bandora
+- c.la_tinsa
+- w.ruzz
 - w.milh
-- w.zeit
-- c.zeed
-- w.shway
+- w.tanjara
+- w.naar
+- w.3an
+- c.qalleb
+- w.hami
+- w.bisur3a
+- w.kteer
 exercises:
 - kind: intro_card
-  item: c.ashsher
+  item: c.isma3
+- kind: intro_card
+  item: c.dooq
 - kind: listen_select
   prompt:
-    ar: قشّري الثوم، يا شير.
-    heTranslit: אַשְּרִי אִתּוּם, יַא שִיר.
+    ar: اسمعي، دوقي الرز، يا سميرة.
+    heTranslit: אִסְמַעִי, דוּאִי אִרֻּזּ, יַא סַמִירַה.
     speaker: umm_samir
   options:
-  - קלפי את השום, שיר.
-  - חתכי את השום, שיר.
-  - קלפי את הבצל, שיר.
-  - תוסיפי שום, שיר.
+  - תקשיבי, טעמי את האורז, סמירה.
+  - תקשיבי, תוסיפי מלח לאורז, סמירה.
+  - תקשיבי, כסי את האורז, סמירה.
+  - תקשיבי, טעמי את העוף, סמירה.
   answer: 0
 - kind: intro_card
-  item: c.uss
+  item: c.sheel
 - kind: intro_card
-  item: c.ikhlot
+  item: c.intibeh
 - kind: tip_card
-  titleHe: לחתוך, לגזור, לקלף
+  titleHe: לאט לאט במטבח
   bodyHe: |-
-    שלושה פעלים לירקות, בציווי:
-    - {ar:قطّع} = חתוך לחתיכות
-    - {ar:قصّ} = גזור (במספריים, או חתיכה אחת בסכין)
-    - {ar:قشّر} = קלף
-    ולערבב: {ar:قلّب} = ערבב בכף בתוך הסיר, {ar:اخلط} = ערבב שני דברים יחד.
+    - {ar:شيل} = הורד או הרם: {ar:شيلي الطنجرة عن النار} = הורידי את הסיר מהאש.
+    - {ar:انتبه} = שים לב, כמו {ar:دير بالك}.
+    - {ar:لا تستعجل} = אל תמהר. ו-{ar:بالراحة} = לאט, בעדינות.
+    - {ar:اوعى} = היזהר, ולפני פועל: "שלא". {ar:اوعى تنسى!} = שלא תשכח!
+    - {ar:اسمع} = שמע, תקשיב. ככה מתחילים להסביר משהו.
   examples:
-  - ar: اخلط البصل مع البندورة.
-    heTranslit: אִחְ'לֻט אִלְבַּצַל מַע אִלְבַּנְדוֹרַה.
-    meaningHe: ערבב את הבצל עם העגבניות.
+  - ar: انتبهي، النار حامية!
+    heTranslit: אִנְתַבְּהִי, אִנַּאר חַאמְיֶה!
+    meaningHe: שימי לב, האש חמה!
     speaker: umm_samir
 - kind: intro_card
-  item: w.bharaat
+  item: c.la_tista3jil
 - kind: intro_card
-  item: w.t7een
+  item: w.bilraa7a
+- kind: intro_card
+  item: c.iwa
 - kind: match_pairs
   pairs:
   - ar:
-      ar: ثوم
-      heTranslit: תוּם
-    he: שום
+      ar: اسمع
+      heTranslit: אִסְמַע
+    he: שמע
   - ar:
-      ar: طحين
-      heTranslit: טְחִין
-    he: קמח
+      ar: دوق
+      heTranslit: דוּא
+    he: טעם
   - ar:
-      ar: قشّر
-      heTranslit: אַשֵּר
-    he: קלף
+      ar: اوعى
+      heTranslit: אִוְעַא
+    he: היזהר
   - ar:
-      ar: اخلط
-      heTranslit: אִחְ'לֻט
-    he: ערבב יחד
+      ar: انتبه
+      heTranslit: אִנְתַבִּה
+    he: שים לב
   - ar:
-      ar: قصّ
-      heTranslit: אֻץ
-    he: גזור
+      ar: لا تستعجل
+      heTranslit: לַא תִסְתַעְגִ'ל
+    he: אל תמהר
 - kind: fill_gap
   sentence:
-    ar: زيدي شوي بهارات.
-    heTranslit: זִידִי שְוַיּ בְּהַארַאת.
+    ar: لا تستعجلي، قلّبي بالراحة.
+    heTranslit: לַא תִסְתַעְגְ'לִי, אַלְּבִּי בִּרַּאחַה.
     speaker: umm_samir
-  gapIndex: 2
+  gapIndex: 3
   options:
-  - بهارات
-  - طحين
-  - ثوم
+  - بالراحة
+  - بسرعة
+  - كتير
   answer: 0
-  meaningHe: (אום סמיר לסמירה) תוסיפי קצת תבלינים.
+  meaningHe: (אום סמיר לשיר) אל תמהרי, ערבבי לאט.
 - kind: tile_build
-  promptHe: קלפי את השום, וחתכי את הבצל
+  promptHe: הורידי את הסיר מהאש, בעדינות
   answer:
-    ar: قشّري الثوم، وقطّعي البصل.
-    heTranslit: אַשְּרִי אִתּוּם, וּאַטְּעִי אִלְבַּצַל.
+    ar: شيلي الطنجرة عن النار، بالراحة.
+    heTranslit: שִילִי אִטַּנְגַ'רַה עַן אִנַּאר, בִּרַּאחַה.
   distractors:
-  - الطحين
-  - اخلطي
+  - زيدي
+  - بسرعة
 - kind: type_ar
-  promptHe: שום
+  promptHe: שמע! (אומרים לכרים)
   answers:
-  - ثوم
+  - اسمع
 - kind: say_he_to_ar
-  promptHe: ערבב את הקמח עם השמן (אומרים לכרים)
+  promptHe: טעם את האורז! (אומרים לכרים)
   target:
-    ar: اخلط الطحين مع الزيت.
-    heTranslit: אִחְ'לֻט אִטְּחִין מַע אִזֵּית.
+    ar: دوق الرز!
+    heTranslit: דוּא אִרֻּזּ!
 - kind: say_he_to_ar
-  promptHe: קלפי את הבצל (אומרים לשיר)
+  promptHe: אל תמהר, שים לב (אומרים לכרים)
   target:
-    ar: قشّري البصل.
-    heTranslit: אַשְּרִי אִלְבַּצַל.
+    ar: لا تستعجل، انتبه.
+    heTranslit: לַא תִסְתַעְגִ'ל, אִנְתַבִּה.
+- kind: say_he_to_ar
+  promptHe: שלא תשכח את המלח! (אומרים לכרים)
+  target:
+    ar: اوعى تنسى الملح!
+    heTranslit: אִוְעַא תִנְסַא אִלְמִלְח!

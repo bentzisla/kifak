@@ -492,300 +492,6 @@ items:
   tags:
   - u34
   reviewStatus: draft
-- id: c.ashsher
-  kind: chunk
-  text:
-    ar: قشّر / قشّري
-    heTranslit: אַשֵּר / אַשְּרִי
-    byGender:
-      m:
-        ar: قشّر
-        heTranslit: אַשֵּר
-      f:
-        ar: قشّري
-        heTranslit: אַשְּרִי
-  he:
-  - '{קלף|קלפי}'
-  importance: 2
-  pos: verb
-  audio: []
-  introducedIn: u34.l6
-  tags:
-  - u34
-  reviewStatus: draft
-- id: c.uss
-  kind: chunk
-  text:
-    ar: قصّ / قصّي
-    heTranslit: אֻץ / אֻצִּי
-    byGender:
-      m:
-        ar: قصّ
-        heTranslit: אֻץ
-      f:
-        ar: قصّي
-        heTranslit: אֻצִּי
-  he:
-  - '{גזור|גזרי}'
-  importance: 2
-  pos: verb
-  audio: []
-  introducedIn: u34.l6
-  tags:
-  - u34
-  reviewStatus: draft
-- id: c.ikhlot
-  kind: chunk
-  text:
-    ar: اخلط / اخلطي
-    heTranslit: אִחְ'לֻט / אִחְ'לְטִי
-    byGender:
-      m:
-        ar: اخلط
-        heTranslit: אִחְ'לֻט
-      f:
-        ar: اخلطي
-        heTranslit: אִחְ'לְטִי
-  he:
-  - '{ערבב|ערבבי} יחד'
-  importance: 2
-  pos: verb
-  audio: []
-  introducedIn: u34.l6
-  tags:
-  - u34
-  reviewStatus: draft
-- id: w.bharaat
-  kind: word
-  text:
-    ar: بهارات
-    heTranslit: בְּהַארַאת
-  he:
-  - 'תבלינים'
-  importance: 2
-  pos: noun
-  audio: []
-  introducedIn: u34.l6
-  tags:
-  - u34
-  reviewStatus: draft
-- id: w.t7een
-  kind: word
-  text:
-    ar: طحين
-    heTranslit: טְחִין
-  he:
-  - 'קמח'
-  importance: 2
-  pos: noun
-  audio: []
-  introducedIn: u34.l6
-  tags:
-  - u34
-  reviewStatus: draft
-- id: w.ghaaz
-  kind: word
-  text:
-    ar: غاز
-    heTranslit: ע'ַאז
-  he:
-  - 'כיריים, גז'
-  importance: 2
-  pos: noun
-  audio: []
-  introducedIn: u34.l7
-  tags:
-  - u34
-  reviewStatus: draft
-- id: w.miqlaaye
-  kind: word
-  text:
-    ar: مقلاية
-    heTranslit: מִאְלַאיֶה
-  he:
-  - 'מחבת'
-  importance: 2
-  pos: noun
-  audio: []
-  introducedIn: u34.l7
-  tags:
-  - u34
-  reviewStatus: draft
-- id: c.i2li
-  kind: chunk
-  text:
-    ar: اقلي
-    heTranslit: אִאְלִי
-  he:
-  - '{טגן|טגני}'
-  importance: 2
-  pos: verb
-  audio: []
-  introducedIn: u34.l7
-  tags:
-  - u34
-  reviewStatus: draft
-- id: w.furn
-  kind: word
-  text:
-    ar: فرن
-    heTranslit: פֻרְן
-  he:
-  - 'תנור'
-  importance: 2
-  pos: noun
-  audio: []
-  introducedIn: u34.l7
-  tags:
-  - u34
-  reviewStatus: draft
-- id: c.ishwi
-  kind: chunk
-  text:
-    ar: اشوي
-    heTranslit: אִשְוִי
-  he:
-  - '{צלה|צלי}'
-  importance: 2
-  pos: verb
-  audio: []
-  introducedIn: u34.l7
-  tags:
-  - u34
-  reviewStatus: draft
-- id: c.sakhkhen
-  kind: chunk
-  text:
-    ar: سخّن / سخّني
-    heTranslit: סַח'ֵּן / סַח'ְּנִי
-    byGender:
-      m:
-        ar: سخّن
-        heTranslit: סַח'ֵּן
-      f:
-        ar: سخّني
-        heTranslit: סַח'ְּנִי
-  he:
-  - '{חמם|חממי}'
-  importance: 2
-  pos: verb
-  audio: []
-  introducedIn: u34.l7
-  tags:
-  - u34
-  reviewStatus: draft
-- id: c.btighli
-  kind: chunk
-  text:
-    ar: المي بتغلي
-    heTranslit: אִלְמַיּ בְּתִע'ְלִי
-  he:
-  - 'המים רותחים'
-  importance: 2
-  pos: phrase
-  audio: []
-  introducedIn: u34.l8
-  tags:
-  - u34
-  reviewStatus: draft
-- id: c.ghatti
-  kind: chunk
-  text:
-    ar: غطّي
-    heTranslit: ע'ַטִּי
-  he:
-  - '{כסה|כסי}'
-  importance: 2
-  pos: verb
-  audio: []
-  introducedIn: u34.l8
-  tags:
-  - u34
-  reviewStatus: draft
-- id: c.subb
-  kind: chunk
-  text:
-    ar: صبّ / صبّي
-    heTranslit: צֻבּ / צֻבִּי
-    byGender:
-      m:
-        ar: صبّ
-        heTranslit: צֻבּ
-      f:
-        ar: صبّي
-        heTranslit: צֻבִּי
-  he:
-  - '{שפוך|שפכי}'
-  importance: 2
-  pos: verb
-  audio: []
-  introducedIn: u34.l8
-  tags:
-  - u34
-  reviewStatus: draft
-- id: c.barred
-  kind: chunk
-  text:
-    ar: برّد / برّدي
-    heTranslit: בַּרֵּד / בַּרְּדִי
-    byGender:
-      m:
-        ar: برّد
-        heTranslit: בַּרֵּד
-      f:
-        ar: برّدي
-        heTranslit: בַּרְּדִי
-  he:
-  - '{קרר|קררי}'
-  importance: 2
-  pos: verb
-  audio: []
-  introducedIn: u34.l8
-  tags:
-  - u34
-  reviewStatus: draft
-- id: w.mistwi
-  kind: word
-  text:
-    ar: مستوي
-    heTranslit: מִסְתְוִי
-  he:
-  - 'מבושל, מוכן (אוכל)'
-  importance: 2
-  pos: adj
-  audio: []
-  introducedIn: u34.l8
-  tags:
-  - u34
-  reviewStatus: draft
-- id: w.nayy
-  kind: word
-  text:
-    ar: نيّ
-    heTranslit: נַיּ
-  he:
-  - 'נא, לא מבושל'
-  importance: 2
-  pos: adj
-  audio: []
-  introducedIn: u34.l8
-  tags:
-  - u34
-  reviewStatus: draft
-- id: w.tabkha
-  kind: word
-  text:
-    ar: طبخة
-    heTranslit: טַבְּח'ַה
-  he:
-  - 'תבשיל, מה שמבשלים היום'
-  importance: 2
-  pos: noun
-  audio: []
-  introducedIn: u34.l9
-  tags:
-  - u34
-  reviewStatus: draft
 - id: c.dooq
   kind: chunk
   text:
@@ -803,7 +509,7 @@ items:
   importance: 2
   pos: verb
   audio: []
-  introducedIn: u34.l9
+  introducedIn: u34.l6
   tags:
   - u34
   reviewStatus: draft
@@ -824,7 +530,7 @@ items:
   importance: 2
   pos: verb
   audio: []
-  introducedIn: u34.l9
+  introducedIn: u34.l6
   tags:
   - u34
   reviewStatus: draft
@@ -845,7 +551,7 @@ items:
   importance: 2
   pos: verb
   audio: []
-  introducedIn: u34.l9
+  introducedIn: u34.l6
   tags:
   - u34
   reviewStatus: draft
@@ -866,7 +572,7 @@ items:
   importance: 2
   pos: phrase
   audio: []
-  introducedIn: u34.l9
+  introducedIn: u34.l6
   tags:
   - u34
   reviewStatus: draft
@@ -880,7 +586,49 @@ items:
   importance: 2
   pos: adv
   audio: []
-  introducedIn: u34.l9
+  introducedIn: u34.l6
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.iwa
+  kind: chunk
+  text:
+    ar: اوعى / اوعي
+    heTranslit: אִוְעַא / אִוְעִי
+    byGender:
+      m:
+        ar: اوعى
+        heTranslit: אִוְעַא
+      f:
+        ar: اوعي
+        heTranslit: אִוְעִי
+  he:
+  - '{היזהר|היזהרי}!; לפני פועל: "שלא..."'
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u34.l6
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.isma3
+  kind: chunk
+  text:
+    ar: اسمع / اسمعي
+    heTranslit: אִסְמַע / אִסְמַעִי
+    byGender:
+      m:
+        ar: اسمع
+        heTranslit: אִסְמַע
+      f:
+        ar: اسمعي
+        heTranslit: אִסְמַעִי
+  he:
+  - '{שמע|שמעי}, {תקשיב|תקשיבי}'
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u34.l6
   tags:
   - u34
   reviewStatus: draft

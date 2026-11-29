@@ -777,40 +777,43 @@ words:
   - { level: B1, ar: عنوان, he: כתובת, items: [w.3unwaan] }
   - { level: B1, ar: برد, he: קור, items: [w.bard] }
   - { level: B1, ar: صيف, he: קיץ, items: [w.seef] }
-  # Taught by u34 (הוראות ואיסורים, docs/07 §5); its lessons l6-l9 were added for the planned kitchen words (Ben, 2026-11-29)
+  # Taught by u34 (הוראות ואיסורים, docs/07 §5). The kitchen words planned for it move to U61 (תהליכים, מתכונים ומטבח,
+  # ADR 0034, Ben 2026-11-29): level B2, plan u61.
+  - { level: B1, ar: اوعى, he: "היזהר, שלא...", items: [c.iwa] }
+  - { level: B1, ar: اسمع, he: "שמע, תקשיב", items: [c.isma3] }
   - { level: B1, ar: بيتنجان, he: חציל, items: [w.beitinjan] }
   - { level: B1, ar: زهرة, he: כרובית, items: [w.zahra] }
   - { level: B1, ar: صينيّة, he: מגש, items: [w.siniyye] }
   - { level: B1, ar: شال, he: "הרים, הוריד", items: [c.sheel], lemma: true }
   - { level: B1, ar: قلّب, he: "הפך, ערבב (בסיר)", items: [c.qalleb] }
-  - { level: B1, ar: خلط, he: ערבב, items: [c.ikhlot], lemma: true }
+  - { level: B2, ar: خلط, he: ערבב, plan: u61 }
   - { level: B1, ar: قطّع, he: חתך לחתיכות, items: [c.qatte3] }
-  - { level: B1, ar: قصّ, he: "גזר, חתך", items: [c.uss] }
-  - { level: B1, ar: قشّر, he: קילף, items: [c.ashsher] }
-  - { level: B1, ar: غلى, he: "הרתיח, רתח", items: [c.btighli], lemma: true }
-  - { level: B1, ar: قلى, he: טיגן, items: [c.i2li], lemma: true }
-  - { level: B1, ar: شوى, he: צלה, items: [c.ishwi], lemma: true }
-  - { level: B1, ar: سخّن, he: חימם, items: [c.sakhkhen] }
-  - { level: B1, ar: برّد, he: קירר, items: [c.barred] }
-  - { level: B1, ar: غطّى, he: כיסה, items: [c.ghatti], lemma: true }
-  - { level: B1, ar: صبّ, he: מזג, items: [c.subb] }
+  - { level: B2, ar: قصّ, he: "גזר, חתך", plan: u61 }
+  - { level: B2, ar: قشّر, he: קילף, plan: u61 }
+  - { level: B2, ar: غلى, he: "הרתיח, רתח", plan: u61 }
+  - { level: B2, ar: قلى, he: טיגן, plan: u61 }
+  - { level: B2, ar: شوى, he: צלה, plan: u61 }
+  - { level: B2, ar: سخّن, he: חימם, plan: u61 }
+  - { level: B2, ar: برّد, he: קירר, plan: u61 }
+  - { level: B2, ar: غطّى, he: כיסה, plan: u61 }
+  - { level: B2, ar: صبّ, he: מזג, plan: u61 }
   - { level: B1, ar: زاد, he: הוסיף, items: [c.zeed], lemma: true }
   - { level: B1, ar: داق, he: טעם, items: [c.dooq], lemma: true }
   - { level: B1, ar: خلّى, he: "השאיר, נתן ל-", items: [f.khalleeni_X, f.khalleena_X, c.khalleeni_ashoof], lemma: true }
   - { level: B1, ar: انتبه, he: שם לב, items: [c.intibeh] }
   - { level: B1, ar: استعجل, he: מיהר, items: [c.la_tista3jil], lemma: true }
   - { level: B1, ar: طنجرة, he: סיר, items: [w.tanjara] }
-  - { level: B1, ar: مقلاية, he: מחבת, items: [w.miqlaaye] }
-  - { level: B1, ar: فرن, he: תנור, items: [w.furn] }
-  - { level: B1, ar: غاز, he: "כיריים, גז", items: [w.ghaaz] }
+  - { level: B2, ar: مقلاية, he: מחבת, plan: u61 }
+  - { level: B2, ar: فرن, he: תנור, plan: u61 }
+  - { level: B2, ar: غاز, he: "כיריים, גז", plan: u61 }
   - { level: B1, ar: نار, he: אש, items: [w.naar] }
-  - { level: B1, ar: بهارات, he: תבלינים, items: [w.bharaat] }
+  - { level: B2, ar: بهارات, he: תבלינים, plan: u61 }
   - { level: B1, ar: توم, he: שום, items: [w.toom], lemma: true }
-  - { level: B1, ar: طحين, he: קמח, items: [w.t7een] }
-  - { level: B1, ar: طبخة, he: תבשיל, items: [w.tabkha] }
+  - { level: B2, ar: طحين, he: קמח, plan: u61 }
+  - { level: B2, ar: طبخة, he: תבשיל, plan: u61 }
   - { level: B1, ar: مقلوبة, he: מקלובה, items: [w.maqloobe] }
-  - { level: B1, ar: مستوي, he: "מבושל, מוכן", items: [w.mistwi] }
-  - { level: B1, ar: نيّ, he: "נא, לא מבושל", items: [w.nayy] }
+  - { level: B2, ar: مستوي, he: "מבושל, מוכן", plan: u61 }
+  - { level: B2, ar: نيّ, he: "נא, לא מבושל", plan: u61 }
   - { level: B1, ar: بالراحة, he: "בעדינות, בלי למהר", items: [w.bilraa7a] }
   # Planned: u35 (אותו, לו, לי, docs/07 §5)
   - { level: B1, ar: ورجى, he: הראה, plan: u35 }
