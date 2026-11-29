@@ -57,6 +57,8 @@ document how ElevenLabs sound problems were solved").
 | ما شاء الله said wrong (מַאשַאלְלַה) | `مَا شَاءْ الله`, v4 alone and v3 before a question (4 of 5 lines; in the fifth the plain take was kept) | `ماشالله`, `مَاشَالله`, `ماشاالله` were offered and not picked | u07/u08 round 2, Ben 2026-11-29 |
 | فهمت said fahimt in ما فهمت، شو يعني؟ | v3 with `فهِمْت` (7961f13cca774375); in 466f4bb2c1b07cf9 Ben picked v3 with `فْهِمْت` | | u07/u08 round 2, Ben 2026-11-29 |
 | شو في ما في؟ | v3 with the vowels: `شو فِي ما فِي؟` | v4 with `؟؟`, `شو في، ما في؟` | u07/u08 round 2, Ben 2026-11-29 |
+| فهمت alone, heard fahimt | v4 `فِهِمْت` (4261db03a23d376e) | v4 `فْهِمْت`, `فْهِمْتْ`, `فهِمْت` | u07/u08 round 3, Ben 2026-11-29 |
+| A gap between two words (كريم منيح.) | The plain text on v3 (d3d44edb1bf21e31) | v4 `كريم مْنِيح.`, `كَرِيم مْنِيحْ.`, `كريم منيح`; a linking vowel and the fully vowelled phrase were offered and not picked | u07/u08 round 3, Ben 2026-11-29 |
 
 ## Open
 
@@ -68,9 +70,7 @@ document how ElevenLabs sound problems were solved").
 | u33 `ساكنة` | The best take still sounds saakine (the `ساكْنِهْ` row) | | Another spelling |
 | u33 `بعد خمس دقايق` | Heard "ba'deh, khamsi" | | |
 | u33 `شايفة` inside a question | Wrong | | |
-| u07 آه at the start of a line | Ben: still sometimes a sigh (ahh). `أه.` won in one line (9fc6bbeaa6c1d118); in four others he kept the plain `آه،` take | `أهْ.` | Round 3 for 7325e6cd86ffe4be |
-| u08 `فهمت` alone (4261db03a23d376e) | Heard fahimt | v4 `فْهِمْت`, `فْهِمْتْ`, `فهِمْت` | Round 3: v3, and v4 `فِهِمْت` |
-| u08 `كريم منيح.` (d3d44edb1bf21e31) | A gap between the words | `كريم مْنِيح.`, `كَرِيم مْنِيحْ.`, `كريم منيح` | Round 3: a linking vowel, v3 |
+| u07 آه at the start of a line | Ben: still sometimes a sigh (ahh). `أه.` won in one line (9fc6bbeaa6c1d118); in four others he kept the plain `آه،` take | `أهْ.` | `أه. أنا مِتْجَوِّزِهْ` (v4) won in 7325e6cd86ffe4be; no round is planned |
 
 ## Candidates (not yet heard by Ben)
 

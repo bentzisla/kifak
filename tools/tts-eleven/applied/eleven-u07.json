@@ -529,5 +529,104 @@
   "take": "t0",
   "ar": "لأ، ما عندي ولاد. هاد أخوي وهاي أختي.",
   "sent": "لأ، ما عندي ولاد. هاد أخوي وهاي أختي."
+ },
+ {
+  "key": "55210350254486bf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t4",
+  "ar": "ما شاء الله",
+  "sent": "مَا شَاءْ الله"
+ },
+ {
+  "key": "eb9f3f2f5370be7a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما شاء الله!",
+  "sent": "ما شاء الله!"
+ },
+ {
+  "key": "6914dafe14267bb2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، عندي ولد وبنت",
+  "sent": "آه، عندي ولد وبنت"
+ },
+ {
+  "key": "507abbe41abdf87e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، عندي ولاد",
+  "sent": "آه، عندي ولاد"
+ },
+ {
+  "key": "3dab414e25947b7f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، أنا متجوّز",
+  "sent": "آه، أنا متجوّز"
+ },
+ {
+  "key": "9fc6bbeaa6c1d118",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آه، هاد أخوي",
+  "sent": "أه. هاد أخوي"
+ },
+ {
+  "key": "2f191bbb3ce25250",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، أنا متجوّز. عندي ولد وبنت. هاد ابني سمير.",
+  "sent": "آه، أنا متجوّز. عندي ولد وبنت. هاد ابني سمير."
+ },
+ {
+  "key": "d88f0cc95f5a85cc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t7",
+  "ar": "ما شاء الله! شو اسم بنتك؟",
+  "sent": "مَا شَاءْ الله! شو اسم بِنْتَكْ؟"
+ },
+ {
+  "key": "526d29bc26e0157f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t4",
+  "ar": "ما شاء الله!",
+  "sent": "مَا شَاءْ الله!"
+ },
+ {
+  "key": "d01767100c78e90d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "ما شاء الله! شو اسمها؟",
+  "sent": "مَا شَاءْ الله! شو اسمها؟"
+ },
+ {
+  "key": "7325e6cd86ffe4be",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t6",
+  "ar": "آه، أنا متجوّزة",
+  "sent": "أه. أنا مِتْجَوِّزِهْ"
  }
 ]

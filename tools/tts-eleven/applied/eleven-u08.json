@@ -412,5 +412,50 @@
   "take": "t0",
   "ar": "ليش هلّق؟",
   "sent": "ليش هلّأ؟"
+ },
+ {
+  "key": "eac74483975697e5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "شو في ما في؟",
+  "sent": "شو فِي ما فِي؟"
+ },
+ {
+  "key": "7961f13cca774375",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t3",
+  "ar": "ما فهمت، شو يعني؟",
+  "sent": "ما فهِمْت، شو يَعْني؟"
+ },
+ {
+  "key": "466f4bb2c1b07cf9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "ما فهمت. شو يعني؟",
+  "sent": "ما فْهِمْت. شو يعني؟"
+ },
+ {
+  "key": "4261db03a23d376e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t4",
+  "ar": "فهمت",
+  "sent": "فِهِمْت"
+ },
+ {
+  "key": "d3d44edb1bf21e31",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t7",
+  "ar": "كريم منيح.",
+  "sent": "كريم منيح."
  }
 ]
