@@ -1,0 +1,98 @@
+[
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 4,
+  "file": "c3ebf1c33b3207fd.t4a.mp3",
+  "text": "t4a · רווח 40ms · v3 · لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 4,
+  "file": "c3ebf1c33b3207fd.t4b.mp3",
+  "text": "t4b · רווח 90ms · v3 · لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 5,
+  "file": "c3ebf1c33b3207fd.t5a.mp3",
+  "text": "t5a · רווח 40ms · v3 · لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 5,
+  "file": "c3ebf1c33b3207fd.t5b.mp3",
+  "text": "t5b · רווח 90ms · v3 · لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 8,
+  "file": "c3ebf1c33b3207fd.t8a.mp3",
+  "text": "t8a · רווח 40ms · v3 · لو كُنتْ... محلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 8,
+  "file": "c3ebf1c33b3207fd.t8b.mp3",
+  "text": "t8b · רווח 90ms · v3 · لو كُنتْ... محلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 9,
+  "file": "c3ebf1c33b3207fd.t9a.mp3",
+  "text": "t9a · רווח 40ms · v3 · لو كُنتْ... محلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 9,
+  "file": "c3ebf1c33b3207fd.t9b.mp3",
+  "text": "t9b · רווח 90ms · v3 · لو كُنتْ... محلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 10,
+  "file": "c3ebf1c33b3207fd.t10a.mp3",
+  "text": "t10a · רווח 40ms · v4 · لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 10,
+  "file": "c3ebf1c33b3207fd.t10b.mp3",
+  "text": "t10b · רווח 90ms · v4 · لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 11,
+  "file": "c3ebf1c33b3207fd.t11a.mp3",
+  "text": "t11a · רווח 40ms · v4 · لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 11,
+  "file": "c3ebf1c33b3207fd.t11b.mp3",
+  "text": "t11b · רווח 90ms · v4 · لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ }
+]

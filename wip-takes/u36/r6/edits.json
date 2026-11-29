@@ -1,0 +1,122 @@
+[
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": "4a",
+  "file": "c3ebf1c33b3207fd.t4a.mp3",
+  "text": "لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "source": "c3ebf1c33b3207fd.t4.mp3",
+  "note": "gap after كنت trimmed to 40 ms, 8 ms crossfade, re-encoded with the Windows MP3 encoder (64 kbps, 44.1 kHz mono)"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": "4b",
+  "file": "c3ebf1c33b3207fd.t4b.mp3",
+  "text": "لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "source": "c3ebf1c33b3207fd.t4.mp3",
+  "note": "gap after كنت trimmed to 90 ms, 8 ms crossfade, re-encoded with the Windows MP3 encoder (64 kbps, 44.1 kHz mono)"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": "5a",
+  "file": "c3ebf1c33b3207fd.t5a.mp3",
+  "text": "لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "source": "c3ebf1c33b3207fd.t5.mp3",
+  "note": "gap after كنت trimmed to 40 ms, 8 ms crossfade, re-encoded with the Windows MP3 encoder (64 kbps, 44.1 kHz mono)"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": "5b",
+  "file": "c3ebf1c33b3207fd.t5b.mp3",
+  "text": "لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "source": "c3ebf1c33b3207fd.t5.mp3",
+  "note": "gap after كنت trimmed to 90 ms, 8 ms crossfade, re-encoded with the Windows MP3 encoder (64 kbps, 44.1 kHz mono)"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": "8a",
+  "file": "c3ebf1c33b3207fd.t8a.mp3",
+  "text": "لو كُنتْ... محلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "source": "c3ebf1c33b3207fd.t8.mp3",
+  "note": "gap after كنت trimmed to 40 ms, 8 ms crossfade, re-encoded with the Windows MP3 encoder (64 kbps, 44.1 kHz mono)"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": "8b",
+  "file": "c3ebf1c33b3207fd.t8b.mp3",
+  "text": "لو كُنتْ... محلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "source": "c3ebf1c33b3207fd.t8.mp3",
+  "note": "gap after كنت trimmed to 90 ms, 8 ms crossfade, re-encoded with the Windows MP3 encoder (64 kbps, 44.1 kHz mono)"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": "9a",
+  "file": "c3ebf1c33b3207fd.t9a.mp3",
+  "text": "لو كُنتْ... محلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "source": "c3ebf1c33b3207fd.t9.mp3",
+  "note": "gap after كنت trimmed to 40 ms, 8 ms crossfade, re-encoded with the Windows MP3 encoder (64 kbps, 44.1 kHz mono)"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": "9b",
+  "file": "c3ebf1c33b3207fd.t9b.mp3",
+  "text": "لو كُنتْ... محلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "source": "c3ebf1c33b3207fd.t9.mp3",
+  "note": "gap after كنت trimmed to 90 ms, 8 ms crossfade, re-encoded with the Windows MP3 encoder (64 kbps, 44.1 kHz mono)"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": "10a",
+  "file": "c3ebf1c33b3207fd.t10a.mp3",
+  "text": "لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "source": "c3ebf1c33b3207fd.t10.mp3",
+  "note": "gap after كنت trimmed to 40 ms, 8 ms crossfade, re-encoded with the Windows MP3 encoder (64 kbps, 44.1 kHz mono)"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": "10b",
+  "file": "c3ebf1c33b3207fd.t10b.mp3",
+  "text": "لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "source": "c3ebf1c33b3207fd.t10.mp3",
+  "note": "gap after كنت trimmed to 90 ms, 8 ms crossfade, re-encoded with the Windows MP3 encoder (64 kbps, 44.1 kHz mono)"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": "11a",
+  "file": "c3ebf1c33b3207fd.t11a.mp3",
+  "text": "لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "source": "c3ebf1c33b3207fd.t11.mp3",
+  "note": "gap after كنت trimmed to 40 ms, 8 ms crossfade, re-encoded with the Windows MP3 encoder (64 kbps, 44.1 kHz mono)"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": "11b",
+  "file": "c3ebf1c33b3207fd.t11b.mp3",
+  "text": "لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "source": "c3ebf1c33b3207fd.t11.mp3",
+  "note": "gap after كنت trimmed to 90 ms, 8 ms crossfade, re-encoded with the Windows MP3 encoder (64 kbps, 44.1 kHz mono)"
+ }
+]
