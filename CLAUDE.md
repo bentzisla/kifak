@@ -51,6 +51,7 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 5. Never set `reviewStatus: native_approved` on your own judgment: only a human native reviewer does. The one exception is ADR 0030: an item whose `text.ar` is a form recorded in the teacher's notes (`docs/curriculum/audit/native-teacher-*.md`) is `native_approved`, `reviewedBy: teacher-galilee`, and listed in `docs/curriculum/native-approved.md`; editing its Arabic returns it to `draft`. Otherwise write `draft`, put doubts in `# TODO(native): …`. While ADR 0024 is in force: no taught form is replaced on a model's opinion (an attested alternative may be accepted), fixes reuse taught Arabic, and every native question goes to `docs/native-review-backlog.md`.
 
 **Content:**
+- **The most capable model, at maximum effort** (ADR 0033, Ben 2026-11-29): explanations of every kind, new or rewritten (`explainHe`, tip cards, grammar tips, intro notes, culture cards, deep-lesson beats), all content written from scratch (specs, packs, lessons, exercises, distractors, dialogues, stories, translations, transliterations), and the review of both, are done by the most capable model available at the maximum effort setting. Never hand them to a cheaper model or a lower effort. A session that is not on that model at that effort says so and asks to switch before it writes; a subagent for this work runs on the session's model at maximum effort (`model: inherit` in `.cursor/agents/`).
 - Content is data: YAML in `content/` → validator → JSON bundled in the app and hashed per-unit packs the Worker serves.
 - `content/lexicon/` is the only registry of learnable items (`w.` word, `c.` chunk, `f.` frame, `g.` grammar). New Arabic in a lesson must be in the lexicon and introduced (`intro_card`) before it is tested.
 - A change an older app cannot show (a new exercise kind, a new required field) raises `CONTENT_SCHEMA_VERSION` and `SUPPORTED_SCHEMA_VERSION` (6 since ADR 0021); content edits do not.
@@ -101,8 +102,9 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 ## Working with delegation
 
 Unit specs follow `delegation/templates/unit-spec.md` (exemplar `docs/curriculum/u01.md`; for a written unit its content YAML wins over its spec, whose banner lists the known drift); lesson YAML follows
-`delegation/templates/lesson-content.md` (exemplar `content/units/u01-greetings/`). When delegating to a cheaper model,
-hand it a filled template with exact file paths and acceptance checks; don't ask it to explore. Review its output with
+`delegation/templates/lesson-content.md` (exemplar `content/units/u01-greetings/`). Content and explanations are never
+delegated to a cheaper model (ADR 0033). When delegating code or mechanical work to a cheaper model, hand it a filled
+template with exact file paths and acceptance checks; don't ask it to explore. Review content with
 `delegation/templates/review-checklist.md`. A whole unit in one file: `delegation/unit-pack/FORMAT.md` + `TEMPLATE.yaml`,
 imported with `node tools/unit-pack/index.mjs import <file>` (`export <unitId>` goes the other way), then `pnpm validate-content`.
 
