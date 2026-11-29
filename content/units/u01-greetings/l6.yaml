@@ -162,7 +162,7 @@ exercises:
       heTranslit: אִסַּלַאמוּ עַלֵיכֻּם!
       translitOverride: true
     userTask: speak
-    hintHe: '{ברך|ברכי} את אבו סמיר כש{אתה נכנס|את נכנסת}: שלום עליכם'
+    hintHe: 'שלום עליכם!'
   - speaker: abu_samir
     text:
       ar: وعليكم السلام! أهلا وسهلا!
@@ -192,7 +192,7 @@ exercises:
       ar: كلّه تمام، الحمد لله
       heTranslit: כֻּלּוֹ תַמַאם, אִלְחַמְדִלְלַה
     userTask: tile_build
-    hintHe: '{ענה|עני}: הכל בסדר, ברוך השם'
+    hintHe: 'הכול בסדר, ברוך השם.'
     distractors:
     - مش
     - لأ

@@ -39,7 +39,7 @@ exercises:
 - kind: intro_card
   item: w.alam
 - kind: tip_card
-  titleHe: ה-ق נשמעת א
+  titleHe: ה-{ar:ق} נשמעת א
   bodyHe: |-
     כמו ב-{ar:قدّيش}: {ar:قلم} (אַלַם, עט) ו-{ar:ورقة} (וַרַאַה, דף).
     {ar:كتاب} (כְּתַאבּ) הוא ספר, ו-{ar:دفتر} שלמדת הוא מחברת.
@@ -160,7 +160,7 @@ exercises:
       ar: الورقة على الطاولة، جنب الكتاب.
       heTranslit: אִלְוַרַאַה עַלַא אִטַּאוְלֶה, גַ'נְבּ אִלְכְּתַאבּ.
     userTask: tile_build
-    hintHe: "{אמור|אמרי} שהדף על השולחן, ליד הספר"
+    hintHe: 'הדף על השולחן, ליד הספר.'
     distractors:
     - تحت
     - قلم
@@ -181,7 +181,7 @@ exercises:
       ar: لأ، مش إلي.
       heTranslit: לַאא, מִש אִלִי.
     userTask: speak
-    hintHe: "{אמור|אמרי} שזה לא שלך"
+    hintHe: 'לא, זה לא שלי.'
 - kind: say_he_to_ar
   promptHe: "{שים|שימי} את המפתח בארון"
   target:

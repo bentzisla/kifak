@@ -8,7 +8,7 @@
 
 ADR 0006 §6 and `delegation/README.md` split the work by cost: expensive models make the few decisions that matter and cheaper ones do the volume. For content that meant unit specs and lesson YAML at T2, exercise variants, distractors and transliterations at T3, and a T3 subagent (`pack-formatter`) that builds every exercise of a unit, explanations included.
 
-From 2026-11-28 the course's explanations were rated and rewritten with Ben, who chose the new wording of 30 of them (1.10.72); the rating passes also found content errors. On 2026-11-29 he made the rule above.
+From 2026-11-28 the course's explanations were rated and rewritten with Ben, who chose the new wording of 30 of them (1.10.73); the rating passes also found content errors. On 2026-11-29 he made the rule above.
 
 ## Decision
 

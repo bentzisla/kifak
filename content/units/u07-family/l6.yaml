@@ -157,7 +157,7 @@ exercises:
       ar: وهدول ولادها؟
       heTranslit: וּהַדוֹל וְלַאדְהַא?
     userTask: tile_build
-    hintHe: '{שאל|שאלי} אם אלה הילדים שלה'
+    hintHe: 'ואלה הילדים שלה?'
     distractors:
     - هدوك
     - ولد
@@ -171,7 +171,7 @@ exercises:
       ar: ما شاء الله! البيبي زغير كتير.
       heTranslit: מַאשַאלְלַה! אִלְבֵּיבִּי זְע'ִיר כְּתִיר.
     userTask: speak
-    hintHe: '{הגב|הגיבי} מאשאללה ו{אמור|אמרי} שהתינוק קטן מאוד'
+    hintHe: 'מאשאללה! התינוק קטן מאוד.'
   - speaker: abu_samir
     text:
       ar: آه، زغير كتير!

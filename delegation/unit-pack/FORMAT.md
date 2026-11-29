@@ -161,7 +161,7 @@ Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…
   - speaker: user
     text: ArText
     userTask: speak          # speak | select | tile_build | say
-    hintHe: אמרו לאבו סמיר שאתם רוצים קפה, בבקשה   # REQUIRED on every user turn (validator error): what to say, in meaning
+    hintHe: אני רוצה קפה, בבקשה   # REQUIRED on every user turn (validator error): the line's meaning in DIRECT speech, as on a say line; an instruction ("אמרו ש...", "{שאל|שאלי}") warns, except on an `open` checkpoint turn
     # select:     options: [ArText...] (at least 2), answer: 0; `text` is still required and options[answer] must be the same Arabic (error: the transcript and the clip show `text`)
     # tile_build: distractors: [word, word]
   - speaker: user            # a recall line (ADR 0021): the learner sees only "איך אומרים בערבית?" and hintHe, and says the line from memory
@@ -200,7 +200,7 @@ Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_
 ## 6. Writing for the learner (the part models get wrong)
 1. **Every instruction says exactly what to do and with whom.** Name the intended answer in meaning ("סרבו בנימוס", "מדברים עם אישה: סמירה"). Never leave open whether the learner should accept or refuse, or whether the address is to a man or a woman. When the answer depends on a gender, the instruction states who is addressed; do not hide it in a name alone.
 2. **Explanations (`tip_card`, `grammarTip`, `cultureCards`, `explainHe`) must be instantly intuitive.** Maximum 40 words in `grammarTip.bodyHe`; tip cards ≤ 60. Rules:
-   - **Clear before short** (Ben's review of the explanations, 1.10.72): open with what the learner is trying to say or find; say plainly what is confusing, and why a wrong option looks right; translate the Arabic word by word, with a parallel Hebrew example where there is one; give Arabic its pointed transliteration in brackets right after it (`{ar:بيتي} (בֵּיתִי)`); assume nothing that was not taught; address the learners in the plural (שמעתם, תלמדו).
+   - **Clear before short** (Ben's review of the explanations, 1.10.73): open with what the learner is trying to say or find; say plainly what is confusing, and why a wrong option looks right; translate the Arabic word by word, with a parallel Hebrew example where there is one; give Arabic its pointed transliteration in brackets right after it (`{ar:بيتي} (בֵּיתִי)`); assume nothing that was not taught; address the learners in the plural (שמעתם, תלמדו).
    - One idea per card. Start from something the learner already knows (Hebrew, or an earlier item), then show the new thing with 2-3 **concrete** Arabic examples, not an abstract formula.
    - Layout is by lines: one sentence per line, written with `|-` and real line breaks. A list of forms is one `- ` line per form (`- {ar:بدّي} = אני רוצה`). Never one long paragraph.
    - Arabic inside Hebrew text is always `{ar:…}`. No raw Arabic in Hebrew prose.

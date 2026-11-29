@@ -72,13 +72,13 @@ exercises:
           ar: وعليكم السلام
           heTranslit: וע לייכום אלסלאם
         userTask: speak
-        hintHe: ענו לברכה
+        hintHe: ועליכם השלום
       - speaker: user
         text:
           ar: مرحبا
           heTranslit: מַרְחַבַּא
         userTask: select
-        hintHe: אמרו שלום
+        hintHe: שלום!
         answer: 1
         options:
           - ar: السلام
