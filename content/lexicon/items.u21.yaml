@@ -96,7 +96,8 @@ items:
   introducedIn: u21.l1
   tags:
   - u21
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.shu_shaklo
   kind: chunk
   importance: 3
@@ -199,7 +200,8 @@ items:
   introducedIn: u21.l2
   tags:
   - u21
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.kbaar
   kind: word
   importance: 2
@@ -387,7 +389,8 @@ items:
   introducedIn: u21.l4
   tags:
   - u21
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.azghar
   kind: word
   importance: 5
@@ -454,7 +457,8 @@ items:
   introducedIn: u21.l4
   tags:
   - u21
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.shaqqa
   kind: word
   importance: 2
@@ -528,7 +532,8 @@ items:
   introducedIn: u21.l5
   tags:
   - u21
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: f.zayy_X
   kind: frame
   importance: 2
@@ -570,4 +575,5 @@ items:
   introducedIn: u21.l5
   tags:
   - u21
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee

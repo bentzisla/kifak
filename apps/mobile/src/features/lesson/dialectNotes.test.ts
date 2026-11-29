@@ -5,7 +5,7 @@ import { DIALECT_NOTES, dialectNoteLines } from './dialectNotes';
 
 describe('dialectNoteLines', () => {
   it('has a note for every rule core can report', () => {
-    const rules: DialectRule[] = ['future', 'negation', 'last', 'keefHaal', 'pluralSuffix'];
+    const rules: DialectRule[] = ['future', 'negation', 'last', 'keefHaal', 'pluralSuffix', 'when'];
     for (const r of rules) expect(DIALECT_NOTES[r]).toMatch(/\{ar:/);
   });
 

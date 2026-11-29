@@ -2,6 +2,7 @@
 
 - Status: **accepted** (Ben, 2026-11-07, project thread "Align the app's levels with CEFR": "מקבל את ההמלצות שלך לחלוטין", with a double scale and a can-do description per level added; §6 the same day, on the decision card "מה לעשות עם מקטעים 8 ו-9 שמסומנים C1 ו-C2?": "עד B2, ואז העמקה").
 - Amends: [ADR 0006](0006-full-syllabus-to-c2.md) (§6: the syllabus past B2 is deepening, not C1–C2), [ADR 0005](0005-learner-feedback-explanations-levels.md) (the level map: two markers, no hours), [ADR 0022](0022-level-vocabulary-standard.md) (`verifiable` in the level list; its section deadlines become the app's level boundaries), [ADR 0023](0023-catch-up-lessons.md) §5 (the cap now uses the same boundaries as the scale).
+- Amended by: [ADR 0034](0034-conversation-first-order.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
 - Builds on: the CEFR review of 2026-11-07 ([report](https://claude.ai/artifact/HC5n2XfkKvVuimkaFuXF1q)): the content of U01–U16 covers A1 and U17–U24 covers A2 in speech, but the app showed each level one boundary early, counted 60 hours for what the path teaches in about 4, and measured nothing.
 
 ## Decision
@@ -15,9 +16,25 @@ A learner reaches a level when the course has taught the section that completes 
 The level map (`/level`, `LevelCard`) draws one Pre-A1 → B2 scale with two markers, one inside the other:
 
 - **The material** (`levelEstimate`): how far the lessons the learner finished reach on the scale, held back by unplayed catch-up lessons as before. Shown with the number of words and phrases learned. Where the level's word list still has words no lesson teaches yet (`catchUp` or a late `plan`), the map says how many.
-- **Proven** (`provenLevel`, `packages/core/src/progress/proven.ts`): what the app can vouch for. A level's word from `content/reference/level-vocab.yaml` is proven when one of its items was graded `good` or `easy` (first try, no hint, no lenient pass: ADR 0019 §3, ADR 0020 §3) in any session after the one that introduced it (a lesson, a review, a warm-up, a unit test or a checkpoint; the unit test is the in-app test), and its card is not fading now (retrievability at least `CORE_AT_RISK_R`). A card carried in by a baseline in the Review state counts as graded. A level is proven when 90% of its words are; between levels the marker moves with the share. Words no lesson teaches yet count against the level, so a gap in the course is never proven. Only levels listed under `verifiable` in the level file (their list is complete: A1 and A2 today) can be proven; the marker stops at the first level without one.
+- **Proven** (`provenLevel`, `packages/core/src/progress/proven.ts`): what the app can vouch for. A level's word from `content/reference/level-vocab.yaml` is proven when one of its items was graded `good` or `easy` (first try, no hint, no lenient pass: ADR 0019 §3, ADR 0020 §3) in any session after the one that introduced it (a lesson, a review, a warm-up, a unit test or a checkpoint; the unit test is the in-app test), and its card is not fading now (retrievability at least `CORE_AT_RISK_R`). A card carried in by a baseline in the Review state counts as graded. A level is proven when 90% of its words are; between levels the marker moves with the share. Words no lesson teaches yet count against the level, so a gap in the course is never proven. Only levels listed under `verifiable` in the level file (their list is complete: A1, A2 and, since 2026-11-26, B1) can be proven; the marker stops at the first level without one.
 
 The level label at the top is the material's level; the proven level is shown beside it with its own words ("מוכח"). Friends keep seeing the material's level (the server has no grades).
+
+### 2a. The speaking part of the proven marker (amendment, 2026-11-26; [ADR 0028](0028-volume-input-and-pace-to-b2.md) §5)
+
+Words answered are not words said. From B1 on a level is proven only when all three hold:
+
+- 90% of its words are proven as in §2;
+- half of its words (`PROVEN_SPOKEN_SHARE`) were **said aloud from memory**: a `say_he_to_ar` exercise or a dialogue `say` line, heard by the device recognizer and passed on a first try with no hint, in a session after the one that introduced the item, on a card that is not fading (`spokenItems`). "I said it right" does not count (it already grades `hard`, ADR 0017 decision 1), and neither does the typed answer that replaces the exercise when speaking is off;
+- the checkpoint of the section that completes the level (U42 for B1, U62 for B2) is behind the learner on the path.
+
+The marker moves toward the level with the smaller of the two shares, and stops at 95% of the way while only the checkpoint is missing.
+
+A1 and A2 ask for neither (`PROVEN_SPEECH_FROM = 'B1'`): the app recorded nothing about what was said before this amendment, so asking there would take the marker from every learner without their having forgotten anything. The level map shows the count of words said aloud at every level (`level-spoken`), so the learner sees it grow before B1 asks for it. Which levels ask is Ben's choice (2026-11-26: B1 and up only).
+
+How it is recorded: the session's review entry of such an item carries `skill: 'speaking'`, a field the wire format already had and the app did not write. No schema change; an older app ignores it.
+
+Known limit: a learner whose device has no recognizer (the web app, a denied microphone) cannot be proven at B1. That is what "the app can vouch for" means; the map says what is missing.
 
 ### 3. What a level means
 
@@ -43,6 +60,6 @@ C1 and C2 are near-native command: effortless understanding of almost anything h
 
 - A learner's displayed level drops by up to one boundary on update (a learner at U20 goes from A2 to A1). The "What's new" entry says why.
 - The proven marker is honest only as far as the level list is: it is a draft until a native teacher checks it (K36).
-- `verifiable` must be added for B1 when its list is complete (open item A5). Until then no learner can be proven past A2.
+- B1 is `verifiable` since 2026-11-26: its list holds the words u25–u33 already teach and the words planned for u34–u42 (docs/07 §5). The planned words count against B1 until their units are written, so no learner is proven at B1 before then; the marker now moves past A2 with the share of B1 words proven.
 - Recommendation 6 is built (2026-11-11, 1.10.28): Section 4's checkpoint is u32's, and each section checkpoint (u08, u16, u24, u32) has one unscripted turn (`open`, schema 8, docs/05 §2), answered in the learner's own words and judged leniently. The turns reuse lines that already had clips, so no new take was needed.
 - The bundle carries the level list (`levelVocab` in `generated/content/course.json`, optional); content packs do not, so a catch-up lesson that arrives by pack is counted as taught only after the next app update.

@@ -59,7 +59,7 @@ exercises:
           ar: أنا بالباص، جايّة.
           heTranslit: אַנַא בִּלְבַּאס, גַ'איֶּה.
     userTask: speak
-    hintHe: אמרו לו {שאתה|שאת} באוטובוס, בדרך אליו
+    hintHe: 'אני באוטובוס, {מגיע|מגיעה}.'
   - speaker: karim
     text:
       ar: أنا قاعد عند أبو سمير ومستنّي. شو عم بصير؟
@@ -122,7 +122,7 @@ exercises:
           ar: آه، أنا مسافرة.
           heTranslit: אַהּ, אַנַא מְסַאפְרַה.
     answer: 0
-    hintHe: אמרו לו שעכשיו {אתה שומע|את שומעת} טוב
+    hintHe: 'כן, עכשיו אני {שומע|שומעת} טוב.'
   - speaker: karim
     text:
       ar: منيح. إيمتى جاي؟ / منيح. إيمتى جايّة؟
@@ -143,7 +143,7 @@ exercises:
     - مبارح
     - قاعد
     - ساعة
-    hintHe: אמרו לו שתגיעו בעוד חמש דקות, בעזרת השם
+    hintHe: 'בעוד חמש דקות, בעזרת השם.'
   - speaker: karim
     text:
       ar: تمام، أنا مستنّي. مع السلامة!
@@ -154,6 +154,24 @@ exercises:
       heTranslit: אַלְלַה יְסַלְמַכּ!
     userTask: say
     hintHe: שאלוהים ישמור עליך! (התשובה להתראות)
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: شو عم بصير؟
+      heTranslit: שוּ עַם בְּצִיר?
+    he: מה קורה (עכשיו)?
+  - ar:
+      ar: بعد خمس دقايق
+      heTranslit: בַּעְד ח'ַמְס דַאאַיֶא
+    he: בעוד חמש דקות
+  - ar:
+      ar: باص
+      heTranslit: בַּאס
+    he: אוטובוס
+  - ar:
+      ar: دوشة
+      heTranslit: דּוֹשֶה
+    he: רעש
 - kind: say_he_to_ar
   promptHe: מה קורה עכשיו?
   target:

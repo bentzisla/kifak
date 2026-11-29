@@ -76,6 +76,31 @@ exercises:
   - كتير
   answer: 0
   explainHe: "{ar:طيّب} = טוב, בסדר."
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: حبيبي / حبيبتي
+      heTranslit: חַבִּיבִּי / חַבִּיבְּתִי
+      byGender:
+        m:
+          ar: حبيبي
+          heTranslit: חַבִּיבִּי
+        f:
+          ar: حبيبتي
+          heTranslit: חַבִּיבְּתִי
+    he: "{חביבי|חביבתי}"
+  - ar:
+      ar: طيّب
+      heTranslit: טַיֵּבּ
+    he: טוב, אז…
+  - ar:
+      ar: ممتاز / ممتازة
+      heTranslit: מֻמְתַאז / מֻמְתַאזֶה
+    he: מצוין / מצוינת
+  - ar:
+      ar: قهوة
+      heTranslit: אַהְוֶה
+    he: קפה
 - kind: say_he_to_ar
   promptHe: "(לחבר) תודה, חביבי!"
   target:

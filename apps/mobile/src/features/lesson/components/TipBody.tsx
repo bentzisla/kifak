@@ -6,6 +6,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useAppStore } from '@/data';
 import { AppText, fonts, inlineArabicFontSize, lineHeightWithInlineArabic, space, type, useTheme } from '@/ui';
 
+import { translitFollows } from '../inlineTranslit';
 import { explanationTranslit } from '../text';
 import { rowFromRight } from './layout';
 import { tipLines } from './tipLines';
@@ -50,7 +51,8 @@ export function markArabic(s: string): string {
 /**
  * One line of Hebrew copy with `{ar:…}` / `{b:…}` markup. `{ar:…}` words are tappable inside a lesson (elsewhere they stay
  * inline Arabic), and each Arabic run is followed by its transliteration in brackets when `translit` gives one (Ben's
- * report 2026-11-03: an explanation in Arabic alone is lost on a learner who does not read the script).
+ * report 2026-11-03: an explanation in Arabic alone is lost on a learner who does not read the script), unless the copy
+ * already gives it in brackets right after the run (`translitFollows`).
  */
 export function RichLine({
   line,
@@ -85,7 +87,8 @@ export function RichLine({
         }
         if (p.type !== 'ar') return <Text key={i}>{p.text}</Text>;
         const ws = p.text.split(/\s+/).filter(Boolean);
-        const tr = translit?.(p.text);
+        // The copy's own "(תעתיק)" right after the Arabic stands alone, so the word is not transliterated twice.
+        const tr = translitFollows(parts, i) ? undefined : translit?.(p.text);
         return (
           <Text key={i}>
             {ws.map((w, j) => (
@@ -115,32 +118,60 @@ export function TipBody({
   variant = 'heBody',
   color,
   relaxed,
+  context,
 }: {
   text: string;
   variant?: 'heBody' | 'heSmall';
   color?: string;
   /** More air between lines, for a full-screen card. */
   relaxed?: boolean;
+  /** The card's own Arabic (its examples), whose transliteration wins for the Arabic quoted in the text. Memoized. */
+  context?: readonly ArText[];
 }) {
-  const translit = useRunTranslit();
+  const translit = useRunTranslit(undefined, context);
   return (
     <View style={[styles.wrap, relaxed && styles.relaxed]}>
-      {tipLines(text).map((raw, i) => {
+      <RichLines lines={tipLines(text)} variant={variant} color={color} translit={translit} />
+    </View>
+  );
+}
+
+/**
+ * Lines of Hebrew copy, one `RichLine` each, as children of the caller's view: a line starting with "- " is a list item
+ * (bullet on the right edge), the same in a tip card and in the "למה?" note after an answer.
+ */
+export function RichLines({
+  lines,
+  variant,
+  color,
+  translit,
+  style,
+}: {
+  lines: readonly string[];
+  variant: 'heBody' | 'heSmall';
+  color?: string;
+  translit?: RunTranslit;
+  /** The type in place of the variant's, for every line and its bullet (the deep lesson's tutor text). */
+  style?: { fontFamily: string; fontSize: number; lineHeight: number };
+}) {
+  return (
+    <>
+      {lines.map((raw, i) => {
         const item = raw.startsWith('- ');
         const line = RLM + markArabic(item ? raw.slice(2) : raw);
-        if (!item) return <RichLine key={i} line={line} variant={variant} color={color} translit={translit} />;
+        if (!item) return <RichLine key={i} line={line} variant={variant} color={color} translit={translit} style={style} />;
         return (
           <View key={i} style={styles.item}>
-            <AppText variant={variant} color="primary">
+            <AppText variant={variant} color="primary" style={style && { fontSize: style.fontSize, lineHeight: style.lineHeight }}>
               •
             </AppText>
             <View style={{ flex: 1 }}>
-              <RichLine line={line} variant={variant} color={color} translit={translit} />
+              <RichLine line={line} variant={variant} color={color} translit={translit} style={style} />
             </View>
           </View>
         );
       })}
-    </View>
+    </>
   );
 }
 

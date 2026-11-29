@@ -68,6 +68,24 @@ exercises:
   - ar: قبل شهر
     heTranslit: אַבְּל שַהְר
   answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: تاريخ
+      heTranslit: תַארִיח'
+    he: תאריך
+  - ar:
+      ar: شهر
+      heTranslit: שַהְר
+    he: חודש
+  - ar:
+      ar: بكرا
+      heTranslit: בֻּכְּרַא
+    he: מחר
+  - ar:
+      ar: أسبوع
+      heTranslit: אֻסְבּוּע
+    he: שבוע
 - kind: listen_type
   meaningHe: 'מה התאריך היום?'
   audio:
@@ -110,16 +128,13 @@ exercises:
   - '2:30'
   answer: 1
   explainHe: "{ar:و نص} = וחצי."
-- kind: listen_select
-  prompt:
+- kind: listen_type
+  meaningHe: 'השעה עשר (10:00)'
+  audio:
     ar: الساعة عشرة
     heTranslit: אִסַּאעַה עַשְׁרַה
-  options:
-  - '10:00'
-  - '2:00'
-  - '10:30'
-  - '12:00'
-  answer: 0
+  answers:
+  - الساعة عشرة
 - kind: match_pairs
   pairs:
   - ar:
@@ -160,7 +175,7 @@ exercises:
       ar: اليوم عشرة أيار.
       heTranslit: אִלְיוֹם עַשְׁרַה אַיַּאר.
     userTask: speak
-    hintHe: "{אמור|אמרי} שהיום עשרה במאי"
+    hintHe: 'היום עשרה במאי.'
   - speaker: judy
     text:
       ar: جواب منيح! وبكرا؟
@@ -188,7 +203,7 @@ exercises:
       ar: آه، مع كريم. بكرا العصر، الساعة خمسة.
       heTranslit: אַהּ, מַע כַּרִים. בֻּכְּרַא אִלְעַצְר, אִסַּאעַה ח'ַמְסֶה.
     userTask: tile_build
-    hintHe: '{אמור|אמרי} שכן, עם כרים, מחר אחר הצהריים בחמש'
+    hintHe: 'כן, עם כרים. מחר אחר הצהריים, בחמש.'
     distractors:
     - الصبح
     - شهر
@@ -202,7 +217,7 @@ exercises:
       ar: تمام. رح أجي قبل العصر.
       heTranslit: תַמַאם. רַח אַגִ'י אַבְּל אִלְעַצְר.
     userTask: select
-    hintHe: "{הסכם|הסכימי} ו{אמור|אמרי} ש{תבוא|תבואי} לפני אחר הצהריים"
+    hintHe: 'בסדר. אני אבוא לפני אחר הצהריים.'
     options:
     - ar: تمام. رح أجي قبل العصر.
       heTranslit: תַמַאם. רַח אַגִ'י אַבְּל אִלְעַצְר.
@@ -215,11 +230,6 @@ exercises:
     text:
       ar: يلّا! مع السلامة!
       heTranslit: יַלַּא! מַע אִסַּלַאמֶה!
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: היום עשרים באפריל"
-  target:
-    ar: اليوم عشرين نيسان
-    heTranslit: אִלְיוֹם עִשְׁרִין נִיסַאן
 - kind: say_he_to_ar
   promptHe: אני אבוא בעוד חודש
   target:

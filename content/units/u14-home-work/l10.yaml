@@ -140,7 +140,7 @@ exercises:
       ar: خلّصت! المطبخ نضيف.
       heTranslit: ח'ַלַּצְת! אִלְמַטְבַּח' נְצ'ִיף.
     userTask: tile_build
-    hintHe: "{אמור|אמרי} שסיימת ושהמטבח נקי"
+    hintHe: 'סיימתי! המטבח נקי.'
     distractors:
     - وسخ
     - ثلّاجة
@@ -149,6 +149,35 @@ exercises:
     text:
       ar: حلو! شكرا كتير.
       heTranslit: חִלוּ! שֻכְּרַן כְּתִיר.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: خلّصت
+      heTranslit: ח'ַלַּצְת
+    he: סיימתי
+  - ar:
+      ar: نضيف / نضيفة
+      heTranslit: נְצ'ִיף / נְצ'ִיפֶה
+    he: נקי
+  - ar:
+      ar: وسخ / وسخة
+      heTranslit: וִסִח' / וִסְחַ'ה
+    he: מלוכלך
+  - ar:
+      ar: صابون
+      heTranslit: צַאבּוּן
+    he: סבון
+  - ar:
+      ar: اغسل / اغسلي
+      heTranslit: אִע'ְסִל / אִע'ְסְלִי
+      byGender:
+        m:
+          ar: اغسل
+          heTranslit: אִע'ְסִל
+        f:
+          ar: اغسلي
+          heTranslit: אִע'ְסְלִי
+    he: שטוף
 - kind: say_he_to_ar
   promptHe: סיימתי את העבודה
   target:

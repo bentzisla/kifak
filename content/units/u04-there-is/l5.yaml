@@ -199,7 +199,7 @@ exercises:
       ar: في واي فاي؟
       heTranslit: פִי וַאי פַאי?
     userTask: tile_build
-    hintHe: '{שאל|שאלי} אם יש ויי-פיי'
+    hintHe: 'יש וויי-פיי?'
     distractors:
     - عندك
     - كرسي
@@ -223,7 +223,7 @@ exercises:
       ar: شكرا كتير يا أبو سمير!
       heTranslit: שֻכְּרַן כְּתִיר יַא אַבּוּ סַמִיר!
     userTask: select
-    hintHe: '{הודה|הודי} לאבו סמיר: תודה רבה, אבו סמיר'
+    hintHe: 'תודה רבה, אבו סמיר!'
     options:
     - ar: ما عندي شاحن
       heTranslit: מַא עִנְדִי שַאחֶן

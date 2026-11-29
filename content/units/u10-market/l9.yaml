@@ -36,6 +36,28 @@ exercises:
   item: w.amees
 - kind: intro_card
   item: w.kundara
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: أواعي
+      heTranslit: אַוַאעִי
+    he: בגדים
+  - ar:
+      ar: قميص
+      heTranslit: אַמִיצ
+    he: חולצה
+  - ar:
+      ar: كندرة
+      heTranslit: כֻּנְדַרַה
+    he: נעליים
+  - ar:
+      ar: شنطة
+      heTranslit: שַנְטַה
+    he: תיק
+  - ar:
+      ar: ببلاش
+      heTranslit: בִּבַּלַאש
+    he: בחינם
 - kind: listen_type
   meaningHe: 'הבגדים בשוק יותר זולים'
   audio:
@@ -88,11 +110,6 @@ exercises:
   - كندرة
   - قميص
   - كيس
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול לכרים: תסחוב את השקית"
-  target:
-    ar: احمل الكيس
-    heTranslit: אִחְמִל אִלְכִּיס
 - kind: tile_build
   promptHe: כמה עולה החולצה?
   answer:
@@ -102,6 +119,35 @@ exercises:
   - كندرة
   - شنطة
   - أواعي
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: شنطة
+      heTranslit: שַנְטַה
+    he: תיק
+  - ar:
+      ar: أواعي
+      heTranslit: אַוַאעִי
+    he: בגדים
+  - ar:
+      ar: قميص
+      heTranslit: אַמִיצ
+    he: חולצה
+  - ar:
+      ar: كندرة
+      heTranslit: כֻּנְדַרַה
+    he: נעליים
+  - ar:
+      ar: احمل / احملي
+      heTranslit: אִחְמִל / אִחְמְלִי
+      byGender:
+        m:
+          ar: احمل
+          heTranslit: אִחְמִל
+        f:
+          ar: احملي
+          heTranslit: אִחְמְלִי
+    he: תסחוב / תסחבי
 - kind: dialogue
   lines:
   - speaker: samira
@@ -117,7 +163,7 @@ exercises:
           heTranslit: אַהְלֵין! שוּ פִי מַא פִי? שוּ בִּדִּכּ?
   - speaker: user
     userTask: tile_build
-    hintHe: "{אמור|אמרי} לסמירה ש{אתה רוצה|את רוצה} לקנות חולצה ונעליים"
+    hintHe: 'אני רוצה לקנות חולצה ונעליים.'
     text:
       ar: بدّي أشتري قميص وكندرة.
       heTranslit: בִּדִּי אַשְתְרִי אַמִיצ וּכֻּנְדַרַה.
@@ -157,7 +203,7 @@ exercises:
           heTranslit: תַמַאם. וּאִנְתִ ג'ִיבִּי אִלְכִּיס! עַג'ַבִּכּ אִלְאַמִיצ?
   - speaker: user
     userTask: speak
-    hintHe: '{אמור|אמרי} שהחולצה מצאה חן בעיניך מאוד, ו{הודה|הודי}'
+    hintHe: 'כן, מאוד אהבתי! תודה!'
     text:
       ar: آه، عجبني كتير! يسلمو!
       heTranslit: אַהּ, עַג'ַבְּנִי כְּתִיר! יִסְלַמוּ!
@@ -166,28 +212,6 @@ exercises:
   target:
     ar: بدّي أشتري قميص وكندرة
     heTranslit: בִּדִּי אַשְתְרִי אַמִיצ וּכֻּנְדַרַה
-- kind: match_pairs
-  pairs:
-  - ar:
-      ar: أواعي
-      heTranslit: אַוַאעִי
-    he: בגדים
-  - ar:
-      ar: قميص
-      heTranslit: אַמִיצ
-    he: חולצה
-  - ar:
-      ar: كندرة
-      heTranslit: כֻּנְדַרַה
-    he: נעליים
-  - ar:
-      ar: شنطة
-      heTranslit: שַנְטַה
-    he: תיק
-  - ar:
-      ar: ببلاش
-      heTranslit: בִּבַּלַאש
-    he: בחינם
 - kind: say_he_to_ar
   promptHe: "תסחבי את התיק (לסמירה)"
   target:

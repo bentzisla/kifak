@@ -17,7 +17,8 @@ import { AudioButton } from './AudioButton';
 import { ExplainFeedbackIcons } from './CardFeedback';
 import { alignStart, rowFromRight } from './layout';
 import { StreakBurst } from './StreakBurst';
-import { markArabic, RichLine, RLM, useRunTranslit } from './TipBody';
+import { RichLine, RichLines, RLM, useRunTranslit } from './TipBody';
+import { noteLines } from './tipLines';
 import { useSectionTranslit } from './useTranslitFade';
 
 const CORRECT_TITLES = ['נכון!', 'בול!', 'מצוין!', 'יפה מאוד!'];
@@ -273,7 +274,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
               </AppText>
               {explainRef ? <ExplainFeedbackIcons cardRef={explainRef} /> : null}
             </View>
-            <RichLine line={RLM + markArabic(heG(exercise.explainHe, gender))} variant="heSmall" translit={explainTranslit} />
+            <RichLines lines={noteLines(heG(exercise.explainHe, gender))} variant="heSmall" translit={explainTranslit} />
           </View>
         )}
         {requeued && (

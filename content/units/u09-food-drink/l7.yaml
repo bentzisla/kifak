@@ -54,6 +54,28 @@ exercises:
   - صحن
   - معلقة
   - شاي
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: صحن
+      heTranslit: צַחְן
+    he: צלחת
+  - ar:
+      ar: كبّاية
+      heTranslit: כֻּבַּאיֶה
+    he: כוס
+  - ar:
+      ar: معلقة
+      heTranslit: מַעְלַאַה
+    he: כף
+  - ar:
+      ar: شوكة
+      heTranslit: שוֹכֶּה
+    he: מזלג
+  - ar:
+      ar: سكّينة
+      heTranslit: סִכִּינֶה
+    he: סכין
 - kind: listen_type
   meaningHe: 'איפה הכפית?'
   audio:
@@ -82,33 +104,6 @@ exercises:
   - אני רוצה כוס מים
   - יש מזלג וסכין?
   answer: 3
-- kind: match_pairs
-  pairs:
-  - ar:
-      ar: صحن
-      heTranslit: צַחְן
-    he: צלחת
-  - ar:
-      ar: كبّاية
-      heTranslit: כֻּבַּאיֶה
-    he: כוס
-  - ar:
-      ar: معلقة
-      heTranslit: מַעְלַאַה
-    he: כף
-  - ar:
-      ar: شوكة
-      heTranslit: שוֹכֶּה
-    he: מזלג
-  - ar:
-      ar: سكّينة
-      heTranslit: סִכִּינֶה
-    he: סכין
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: הצלחת חמה"
-  target:
-    ar: الصحن حامي
-    heTranslit: אִצַּחְן חַאמִי
 - kind: tile_build
   promptHe: יש מזלג וסכין?
   answer:
@@ -133,7 +128,7 @@ exercises:
           heTranslit: תְפַצַּ'לִי, הַאד אִלְחֻמֻּצ.
   - speaker: user
     userTask: tile_build
-    hintHe: "{שאל|שאלי} את אבו סמיר בנימוס אם יש כף"
+    hintHe: 'בבקשה, יש כף?'
     text:
       ar: لو سمحت، في معلقة؟
       heTranslit: לַו סַמַחְתּ, פִי מַעְלַאַה?
@@ -164,13 +159,31 @@ exercises:
       heTranslit: אִלְחַמַּאם הֻנַאכּ, שְמַאל. וּאִשָּאי? אִשָּאי חַאמִי כְּתִיר!
   - speaker: user
     userTask: speak
-    hintHe: "{הודה|הודי} לאבו סמיר"
+    hintHe: 'תודה!'
     text:
       ar: يسلمو!
       heTranslit: יִסְלַמוּ!
     alsoAccept:
     - ar: شكرا!
       heTranslit: שֻכְּרַן!
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: حامي
+      heTranslit: חַאמִי
+    he: חם (למגע)
+  - ar:
+      ar: صحن
+      heTranslit: צַחְן
+    he: צלחת
+  - ar:
+      ar: كبّاية
+      heTranslit: כֻּבַּאיֶה
+    he: כוס
+  - ar:
+      ar: معلقة
+      heTranslit: מַעְלַאַה
+    he: כף
 - kind: say_he_to_ar
   promptHe: התה חם מאוד
   target:

@@ -62,13 +62,30 @@ exercises:
   - الأحد
   - الثلاثا
   - الأربعا
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: יום שלישי"
-  target:
-    ar: يوم الثلاثا
-    heTranslit: יוֹם אִתַּלַאתַא
 - kind: intro_card
   item: w.elkhamis
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: يوم
+      heTranslit: יוֹם
+    he: יום
+  - ar:
+      ar: الأحد
+      heTranslit: אִלְאַחַד
+    he: יום ראשון
+  - ar:
+      ar: الأربعا
+      heTranslit: אִלְאַרְבַּעַא
+    he: יום רביעי
+  - ar:
+      ar: الثلاثا
+      heTranslit: אִתַּלַאתַא
+    he: יום שלישי
+  - ar:
+      ar: الخميس
+      heTranslit: אִלְח'ַמִיס
+    he: יום חמישי
 - kind: listen_type
   meaningHe: 'יום חמישי'
   audio:

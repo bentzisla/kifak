@@ -57,21 +57,6 @@ exercises:
   - بعيد
   - خضرة
   - فواكه
-- kind: listen_type
-  meaningHe: 'הירקות בשוק יותר זולים'
-  audio:
-    ar: الخضرة في السوق أرخص
-    heTranslit: אִלְח'ֻצְ'רַה פִי אִסּוּא אַרְחַ'צ
-  answers:
-  - الخضرة في السوق أرخص
-  answersTranslit:
-  - אִלְח'ֻצְ'רַה פִי אִסּוּא אַרְחַ'צ
-- kind: intro_card
-  item: w.burtaan
-- kind: intro_card
-  item: w.tult
-- kind: intro_card
-  item: c.btbee3
 - kind: match_pairs
   pairs:
   - ar:
@@ -94,6 +79,21 @@ exercises:
       ar: تلت
       heTranslit: תֻלְת
     he: שליש
+- kind: listen_type
+  meaningHe: 'הירקות בשוק יותר זולים'
+  audio:
+    ar: الخضرة في السوق أرخص
+    heTranslit: אִלְח'ֻצְ'רַה פִי אִסּוּא אַרְחַ'צ
+  answers:
+  - الخضرة في السوق أرخص
+  answersTranslit:
+  - אִלְח'ֻצְ'רַה פִי אִסּוּא אַרְחַ'צ
+- kind: intro_card
+  item: w.burtaan
+- kind: intro_card
+  item: w.tult
+- kind: intro_card
+  item: c.btbee3
 - kind: listen_select
   # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.burtaan
   prompt:
@@ -118,7 +118,7 @@ exercises:
   lines:
   - speaker: user
     userTask: tile_build
-    hintHe: '{שאל|שאלי} מה זה, ואיך אומרים את זה בערבית'
+    hintHe: 'מה זה? איך אומרים את זה בערבית?'
     text:
       ar: شو هاد؟ كيف بقولو بالعربي؟
       heTranslit: שוּ הַאד? כִּיף בִּאוּלוּ בִּלְעַרַבִּי?
@@ -161,7 +161,7 @@ exercises:
           heTranslit: תְפַצַּ'לִי. בִּדִּכּ שִי כַּמַאן?
   - speaker: user
     userTask: speak
-    hintHe: '{אמור|אמרי} שכן, {אתה רוצה|את רוצה} גם אורז וירקות'
+    hintHe: 'כן, אני רוצה גם אורז וירקות.'
     text:
       ar: آه، بدّي رز وخضرة كمان.
       heTranslit: אַהּ, בִּדִּי רֻזּ וּח'ֻצְ'רַה כַּמַאן.
@@ -178,7 +178,7 @@ exercises:
           heTranslit: תְפַצַּ'לִי. בִּדִּכּ כַּמַאן צַחְן וּכֻּבַּאיֶה?
   - speaker: user
     userTask: speak
-    hintHe: '{אמור|אמרי} שלא, רק סכין, מזלג וכף. ומלח, בבקשה'
+    hintHe: 'לא, רק סכין, מזלג וכף. ומלח, בבקשה.'
     text:
       ar: لأ، بس سكّينة وشوكة ومعلقة. وملح، لو سمحت.
       heTranslit: לַאא, בַּס סִכִּינֶה וּשוֹכֶּה וּמַעְלַאַה. וּמִלְח, לַו סַמַחְתּ.
@@ -187,6 +187,31 @@ exercises:
   target:
     ar: بدّي خضرة وفواكه
     heTranslit: בִּדִּי ח'ֻצְ'רַה וּפַוַאכֶּה
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بتبيع؟ / بتبيعي؟
+      heTranslit: בִּתְבִּיע? / בִּתְבִּיעִי?
+      byGender:
+        m:
+          ar: بتبيع؟
+          heTranslit: בִּתְבִּיע?
+        f:
+          ar: بتبيعي؟
+          heTranslit: בִּתְבִּיעִי?
+    he: אתה מוכר? / את מוכרת?
+  - ar:
+      ar: سوبرماركت
+      heTranslit: סוּבֶּרְמַארְכֶּת
+    he: סופרמרקט
+  - ar:
+      ar: خضرة
+      heTranslit: ח'ֻצְ'רַה
+    he: ירקות
+  - ar:
+      ar: فواكه
+      heTranslit: פַוַאכֶּה
+    he: פירות
 - kind: say_he_to_ar
   promptHe: "אתה מוכר תפוזים? (לאבו סמיר)"
   target:
@@ -196,8 +221,3 @@ exercises:
   promptHe: תפוזים
   answers:
   - برتقان
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: הסופרמרקט רחוק"
-  target:
-    ar: السوبرماركت بعيد
-    heTranslit: אִסּוּבֶּרְמַארְכֶּת בַּעִיד

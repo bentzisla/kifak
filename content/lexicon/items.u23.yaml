@@ -248,7 +248,8 @@ items:
   introducedIn: u02.l8
   tags:
   - u02
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: f.mumkin_X
   kind: frame
   importance: 3

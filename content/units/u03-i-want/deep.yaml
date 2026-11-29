@@ -958,7 +958,7 @@ chapters:
           ar: لأ، شكرا. ما بدّي سكّر.
           heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי סֻכַּר.
         userTask: tile_build
-        hintHe: '{סרב|סרבי} להצעת הסוכר: לא, תודה, אני לא רוצה סוכר'
+        hintHe: 'לא, תודה. אני לא רוצה סוכר.'
         distractors:
         - شوي
         - كتير
@@ -979,7 +979,7 @@ chapters:
           ar: شكرا كتير!
           heTranslit: שֻכְּרַן כְּתִיר!
         userTask: speak
-        hintHe: '{הודה|הודי} לאבו סמיר: תודה רבה'
+        hintHe: 'תודה רבה!'
       - speaker: abu_samir
         text:
           ar: العفو!

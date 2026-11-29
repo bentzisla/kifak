@@ -30,7 +30,8 @@ items:
   introducedIn: u14.l1
   tags:
   - u14
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.nom
   kind: word
   importance: 5
@@ -80,7 +81,8 @@ items:
   introducedIn: u14.l1
   tags:
   - u14
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.madrase
   kind: word
   importance: 2
@@ -94,7 +96,8 @@ items:
   introducedIn: u14.l1
   tags:
   - u14
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.bab
   kind: word
   importance: 2
@@ -249,7 +252,8 @@ items:
   introducedIn: u14.l3
   tags:
   - u14
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.ma3ak
   kind: chunk
   importance: 1
@@ -406,7 +410,8 @@ items:
   introducedIn: u14.l4
   tags:
   - u14
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.biddi_arawweh
   kind: chunk
   importance: 1
@@ -521,7 +526,8 @@ items:
   introducedIn: u14.l5
   tags:
   - u14
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.fiha
   kind: chunk
   importance: 2
@@ -723,7 +729,8 @@ items:
   introducedIn: u14.l8
   tags:
   - u14
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.taffi
   kind: chunk
   importance: 2
@@ -782,7 +789,8 @@ items:
   introducedIn: u14.l9
   tags:
   - u14
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.wara2a
   kind: word
   importance: 3
@@ -1123,4 +1131,5 @@ items:
   introducedIn: u14.l12
   tags:
   - u14
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee

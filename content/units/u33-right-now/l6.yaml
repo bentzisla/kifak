@@ -18,6 +18,7 @@ reviewItems:
 exercises:
 - kind: story
   titleHe: איפה הדגים?
+  listen: true
   sceneHe: כרים מחכה לסמירה במסעדה של אבו סמיר בעכו, והיא עדיין בשוק. הוא מתקשר אליה.
   lines:
   - speaker: narrator

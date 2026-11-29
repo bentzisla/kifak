@@ -7,7 +7,7 @@ import { AppText, FocusPressable, fonts, mk, mockBg2, useTheme } from '@/ui';
 import { rowFromRight } from '../components/layout';
 import { Prompt } from '../components/Prompt';
 import { GlossableHebrew, GlossWord } from '../components/WordGloss';
-import { gapTranslit } from '../gapTranslit';
+import { gapTranslit, sentenceWordTranslit } from '../gapTranslit';
 import { lexiconTranslit, words } from '../text';
 import type { ExerciseProps } from '../types';
 import { useSectionTranslit } from '../components/useTranslitFade';
@@ -26,6 +26,9 @@ export function FillGap({ exercise, gender, showTranslit, onAnswerChange, disabl
   const pickedText = picked !== undefined ? exercise.options[picked] : undefined;
   const tilesTranslit = useSectionTranslit(showTranslit);
   const translit = tilesTranslit ? gapTranslit(sentence.ar, sentence.heTranslit, exercise.gapIndex) : undefined;
+  // The word that fills the gap reads as the sentence's own transliteration has it (سكّر of «سكّر الباب» is סַכֵּר, close!,
+  // where the lexicon reads سكّر as sugar too); the other options as the lexicon does.
+  const gapOwn = sentenceWordTranslit(sentence, exercise.gapIndex);
   const verdictLine = result ? (result.verdict === 'correct' ? c.success : c.error) : c.primary;
   const choose = (i: number) => {
     if (disabled) return;
@@ -78,7 +81,7 @@ export function FillGap({ exercise, gender, showTranslit, onAnswerChange, disabl
       <View style={styles.bank} accessibilityRole="radiogroup">
         {exercise.options.map((o, i) => {
           const used = picked === i;
-          const tr = tilesTranslit ? lexiconTranslit(o, gender) : undefined;
+          const tr = tilesTranslit ? (gapOwn && bare(o) === bare(ws[exercise.gapIndex] ?? '') ? gapOwn : lexiconTranslit(o, gender)) : undefined;
           return (
             <FocusPressable
               key={i}
@@ -103,6 +106,9 @@ export function FillGap({ exercise, gender, showTranslit, onAnswerChange, disabl
     </View>
   );
 }
+
+/** A word without the punctuation it carries. */
+const bare = (w: string): string => w.replace(/[^\p{L}\p{M}]/gu, '');
 
 const styles = StyleSheet.create({
   wrap: { gap: mk(22), alignSelf: 'stretch' },

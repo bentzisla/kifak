@@ -50,6 +50,8 @@ type Line = ExerciseProps<'story'>['exercise']['lines'][number];
  * Once a pass has reached the end, "ישר לשאלות" (Ben 2026-10-28) skips the reading: only the checks are asked, each under
  * its line kept hidden with its clip to play again (a `reply` check under the line it answers); a check's line shows once
  * it is answered. The same first attempts are graded; "המשך" goes on to the next check.
+ * A `listen` story (ADR 0032, Section 5 on) turns that around: the bottom button plays the whole story with no text and
+ * then goes to the questions; reading the text is offered only after one full listen. With sound off it is read like any story.
  */
 export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraProgress, setFooter, scrollToEnd, skipListening, onCantListen, lessonId }: ExerciseProps<'story'>) {
   const { theme } = useTheme();
@@ -60,6 +62,8 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
   /** Sound is off (the preference, or "I can't listen now"): no playback, no replay, no `build` check. */
   const silent = !!skipListening;
   const audioOn = useAppStore((st) => st.prefs.audioOn);
+  /** ADR 0032: the story is heard first, with no text, and then its checks are asked. */
+  const listenMode = exercise.listen === true && !silent && audioOn;
 
   const [started, setStarted] = useState(false);
   /** "ישר לשאלות": the lines are not read one by one, only the checks are asked. */
@@ -89,16 +93,17 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     [lines, gender, characterVoices],
   );
 
-  // The two characters, in order of appearance: each has a colour of its own (neither is "you").
+  // The characters (two; up to four in a long story, ADR 0032), in order of appearance: each has a colour of its own
+  // (neither is "you") and they alternate sides.
   const cast = useMemo<StoryCast[]>(() => {
     const ids: string[] = [];
     for (const l of lines) if (l.speaker !== 'narrator' && !ids.includes(l.speaker)) ids.push(l.speaker);
-    const tints = [c.lapis, c.primary];
-    return ids.slice(0, 2).map((id, i) => {
+    const tints = [c.lapis, c.primary, c.streakText, c.warning];
+    return ids.slice(0, tints.length).map((id, i) => {
       const ch = course.characters.find((x) => x.id === id);
-      return { id, nameHe: ch?.nameHe ?? id, descriptionHe: ch?.descriptionHe ?? '', gender: ch?.gender ?? 'm', tint: tints[i]!, atEnd: i === 1 };
+      return { id, nameHe: ch?.nameHe ?? id, descriptionHe: ch?.descriptionHe ?? '', gender: ch?.gender ?? 'm', tint: tints[i]!, atEnd: i % 2 === 1 };
     });
-  }, [lines, c.lapis, c.primary]);
+  }, [lines, c.lapis, c.primary, c.streakText, c.warning]);
   const castOf = (speaker: string) => cast.find((x) => x.id === speaker);
 
   // ---- stepping ---------------------------------------------------------------------------------------
@@ -129,11 +134,23 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     stop();
   };
 
+  /** Reading from the first line (the only way in for a story that is not `listen`). */
+  const startReading = () => {
+    if (listening !== null) stopListening();
+    setStarted(true);
+    setFlow(stepForward(lines, INITIAL_FLOW, silent).flow);
+  };
+
   const onContinue = () => {
-    if (!started) {
+    if (!started && listenMode) {
+      // ADR 0032: listen to the end, then the questions. A press while it plays stops it.
       if (listening !== null) stopListening();
-      setStarted(true);
-      setFlow(stepForward(lines, INITIAL_FLOW, silent).flow);
+      else if (!heard) listenFrom(0);
+      else startQuestions();
+      return;
+    }
+    if (!started) {
+      startReading();
       return;
     }
     if (open) return;
@@ -154,9 +171,10 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
   };
 
   const button = bottomButton(started, !!open);
+  const startLabel = listenMode ? (listening !== null ? 'עצירה' : heard ? 'לשאלות' : 'האזנה') : button.label;
   useExerciseFooter(
     setFooter,
-    done ? null : { label: button.label, disabled: button.disabled, testID: started ? 'story-next' : 'story-start' },
+    done ? null : { label: started ? button.label : startLabel, disabled: button.disabled, testID: started ? 'story-next' : 'story-start' },
     onContinue,
   );
 
@@ -243,6 +261,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
 
   // ---- render -----------------------------------------------------------------------------------------
   const nameOf = (speaker: string) => castOf(speaker)?.nameHe ?? speaker;
+  const speakerLabel = (speaker: string) => (speaker === 'narrator' ? 'קריין' : nameOf(speaker));
 
   const meaningOrReply = (i: number, line: Line) => {
     const ch = line.check!;
@@ -373,7 +392,24 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
   return (
     <View style={styles.wrap}>
       {started ? <StoryChatHeader titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} cast={cast} /> : <StoryIntro titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} cast={cast} />}
-      {!started && !silent && audioOn ? (
+      {!started && listenMode ? (
+        <View style={{ gap: space.s2 }}>
+          <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }} testID="story-listen-status">
+            {listening !== null
+              ? `${speakerLabel(lines[listening]!.speaker)} · ${listening + 1} מתוך ${lines.length}`
+              : heard
+                ? heG('שמעת הכול. עכשיו לשאלות. אם היה קשה, אפשר להאזין שוב או לקרוא את הטקסט', gender)
+                : heG('הסיפור הזה להאזנה, בלי טקסט. {הקשב|הקשיבי} עד הסוף, ואז יבואו השאלות', gender)}
+          </AppText>
+          {heard && listening === null ? (
+            <>
+              <Button testID="story-listen-first" title="להאזין שוב" variant="secondary" onPress={() => listenFrom(0)} fullWidth />
+              <Button testID="story-read-text" title="לקרוא את הטקסט" variant="ghost" size="sm" onPress={startReading} fullWidth />
+            </>
+          ) : null}
+        </View>
+      ) : null}
+      {!started && !listenMode && !silent && audioOn ? (
         <View style={{ gap: space.s2 }}>
           <Button
             testID="story-listen-first"

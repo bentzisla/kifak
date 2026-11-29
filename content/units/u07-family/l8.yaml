@@ -85,6 +85,24 @@ exercises:
   - عمّي
   - أخوي
   - جوزي
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: عمّي
+      heTranslit: עַמִּי
+    he: הדוד שלי (אח של אבא)
+  - ar:
+      ar: خالي
+      heTranslit: ח'ַאלִי
+    he: הדוד שלי (אח של אמא)
+  - ar:
+      ar: عمّتي
+      heTranslit: עַמַּתִי
+    he: הדודה שלי (אחות של אבא)
+  - ar:
+      ar: خالتي
+      heTranslit: ח'ַאלְתִי
+    he: הדודה שלי (אחות של אמא)
 - kind: say_he_to_ar
   promptHe: הדוד שלי (אח של אבא) נשוי
   target:
@@ -157,7 +175,7 @@ exercises:
       ar: هديك عمّتي، وهدول ولادها.
       heTranslit: הַדִיכּ עַמַּתִי, וּהַדוֹל וְלַאדְהַא.
     userTask: speak
-    hintHe: '{ספר|ספרי} שההיא הדודה שלך (אחות של אבא), ואלה הילדים שלה'
+    hintHe: 'ההיא הדודה שלי (אחות של אבא), ואלה הילדים שלה.'
   - speaker: abu_samir
     text:
       ar: ما شاء الله! عيلة كبيرة!

@@ -92,6 +92,31 @@ exercises:
       ar: لغة
       heTranslit: לֻע'ַה
     he: שפה
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بتعلّم
+      heTranslit: בִּתְעַלַּם
+    he: אני {לומד|לומדת} (שפה, משהו חדש)
+  - ar:
+      ar: جامعة
+      heTranslit: גַ'אמְעַה
+    he: אוניברסיטה
+  - ar:
+      ar: تلميذ / تلميذة
+      heTranslit: תִלְמִיז / תִלְמִיזֶה
+      byGender:
+        m:
+          ar: تلميذ
+          heTranslit: תִלְמִיז
+        f:
+          ar: تلميذة
+          heTranslit: תִלְמִיזֶה
+    he: "{תלמיד|תלמידה}"
+  - ar:
+      ar: امتحان
+      heTranslit: אִמְתִחַאן
+    he: מבחן
 - kind: listen_type
   meaningHe: 'אני {לומד|לומדת} ערבית'
   audio:
@@ -136,14 +161,14 @@ exercises:
       ar: بتعلّم عربيّ من سنتين.
       heTranslit: בִּתְעַלַּם עַרַבִּי מִן סִנְתֵין.
     userTask: speak
-    hintHe: '{אמור שאתה לומד|אמרי שאת לומדת} ערבית כבר שנתיים'
+    hintHe: 'אני {לומד|לומדת} ערבית כבר שנתיים.'
   - speaker: samira
     text:
       ar: منيح! العربيّ لغة حلوة.
       heTranslit: מְנִיח! אִלְעַרַבִּי לֻע'ַה חִלְוֶה.
   - speaker: user
     userTask: speak
-    hintHe: '{בקש|בקשי} מסמירה שתסביר לך את המשפט הזה'
+    hintHe: 'תסבירי לי את המשפט הזה, בבקשה.'
     text:
       ar: اشرحيلي هاي الجملة، لو سمحتِ.
       heTranslit: אִשְרַחִילִי הַאי אִלְג'ֻמְלֶה, לַו סַמַחְתִּי.
@@ -156,7 +181,7 @@ exercises:
       ar: وإنتِ؟ بتشتغلي؟
       heTranslit: וּאִנְתִ? בְּתִשְתְע'ִלִי?
     userTask: tile_build
-    hintHe: "{שאל|שאלי} את סמירה אם היא עובדת"
+    hintHe: 'ואת? את עובדת?'
     distractors:
     - بتعلّم
     - امتحان
@@ -170,7 +195,7 @@ exercises:
       ar: أنا كمان عندي وظيفة.
       heTranslit: אַנַא כַּמַאן עִנְדִי וַטִ'יפֶה.
     userTask: select
-    hintHe: "{אמור|אמרי} שגם לך יש שיעורי בית"
+    hintHe: 'גם לי יש שיעורי בית.'
     options:
     - ar: أنا كمان عندي وظيفة.
       heTranslit: אַנַא כַּמַאן עִנְדִי וַטִ'יפֶה.

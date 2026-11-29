@@ -38,6 +38,24 @@ exercises:
     heTranslit: כַּרִים אַכַל חֻמֻּצ
   - ar: إحنا أكلنا حمص
     heTranslit: אִחְנַא אַכַלְנַא חֻמֻּצ
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: اشتغل
+      heTranslit: אִשְׁתַעַ'ל
+    he: הוא עבד
+  - ar:
+      ar: عمل
+      heTranslit: עִמִל
+    he: הוא עשה
+  - ar:
+      ar: أكل
+      heTranslit: אַכַל
+    he: הוא אכל
+  - ar:
+      ar: حمّص
+      heTranslit: חֻמֻּצ
+    he: חומוס
 - kind: listen_type
   meaningHe: 'כרים עבד בחיפה.'
   audio:
@@ -54,7 +72,12 @@ exercises:
   - הוא בישל
   - הוא עבד
   answer: 1
-  explainHe: "כשיש אחריו חומוס, זה פועל: הוא אכל."
+  explainHe: |-
+    {ar:أكل} יכולה להיות שתי מילים, שנכתבות אותו דבר:
+    - אַכַל, ששתי התנועות בה הן אַ = הוא אכל.
+    - אַכֶל, שהתנועה השנייה בה היא אֶ = אוכל.
+    בהקלטה שומעים אַכַל, ולכן התשובה היא "הוא אכל".
+    גם בעברית זה כך: "אָכַל" ו"אֹכֶל" נכתבות אותו דבר, ורק התנועות מבדילות ביניהן.
 - kind: intro_card
   item: c.tabakh
 - kind: intro_card
@@ -90,11 +113,6 @@ exercises:
   - كتب
 - kind: intro_card
   item: c.abl_shway
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: כרים אכל חומוס."
-  target:
-    ar: كريم أكل حمص
-    heTranslit: כַּרִים אַכַל חֻמֻּצ
 - kind: say_he_to_ar
   promptHe: הם כתבו
   target:

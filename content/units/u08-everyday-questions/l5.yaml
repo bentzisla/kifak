@@ -194,7 +194,7 @@ exercises:
       ar: أنا كمان بدّي قهوة هلّق!
       heTranslit: אַנַא כַּמַאן בִּדִּי אַהְוֶה הַלַּא!
     userTask: tile_build
-    hintHe: '{אמור|אמרי} שגם {אתה|את} רוצה קפה עכשיו'
+    hintHe: 'גם אני רוצה קפה עכשיו!'
     distractors:
     - ليش
     - مين
@@ -209,7 +209,7 @@ exercises:
       ar: مين هاي يا سميرة؟
       heTranslit: מִין הַאי יַא סַמִירַה?
     userTask: speak
-    hintHe: '{שאל|שאלי} את סמירה מי זאת (ג׳ודי ליד השולחן)'
+    hintHe: 'מי זאת, סמירה?'
   - speaker: samira
     text:
       ar: اسمها جودي، بنت أختي. وإنتَ، عندَك ولاد؟ / اسمها جودي، بنت أختي. وإنتِ، عندِك ولاد؟
@@ -226,7 +226,7 @@ exercises:
       ar: آه، عندي ولد وبنت.
       heTranslit: אַהּ, עִנְדִי וַלַד וּבִּנְת.
     userTask: speak
-    hintHe: '{אמור|אמרי} שיש לך בן ובת'
+    hintHe: 'כן, יש לי בן ובת.'
   - speaker: samira
     text:
       ar: ما شاء الله! قدّيش عمرَك؟ / ما شاء الله! قدّيش عمرِك؟
@@ -241,7 +241,7 @@ exercises:
 
   - speaker: user
     userTask: speak
-    hintHe: '{אמור שאתה בן|אמרי שאת בת} עשרים'
+    hintHe: 'אני {בן|בת} עשרים.'
     text:
       ar: عمري عشرين.
       heTranslit: עֻמְרִי עִשְׁרִין.

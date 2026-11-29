@@ -44,6 +44,24 @@ exercises:
   - אני {מדבר|מדברת} קצת ערבית
   - '{דבר|דברי} לאט'
   answer: 1
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ممكن
+      heTranslit: מֻמְכִּן
+    he: אפשר
+  - ar:
+      ar: بدّي أحكي عربيّ
+      heTranslit: בִּדִּי אַחְכִּי עַרַבִּי
+    he: אני רוצה לדבר ערבית
+  - ar:
+      ar: بتعلّم عربيّ
+      heTranslit: בִּתְעַלַּם עַרַבִּי
+    he: אני {לומד|לומדת} ערבית
+  - ar:
+      ar: بحكي عربيّ شوي
+      heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
+    he: אני {מדבר|מדברת} קצת ערבית
 - kind: say_he_to_ar
   promptHe: אני רוצה לדבר ערבית. אפשר?
   target:
@@ -145,7 +163,7 @@ exercises:
       ar: أهلين. شو يعني؟
       heTranslit: אַהְלֵין. שוּ יַעְנִי?
     userTask: speak
-    hintHe: 'לא הבנת את המילה. {שאל|שאלי} מה זה אומר'
+    hintHe: '"אהלין"? מה זה אומר?'
   - speaker: samira
     text:
       ar: أهلين يعني مرحبا.
@@ -179,7 +197,7 @@ exercises:
           ar: أنا اسمي دانيالا
           heTranslit: אַנַא אִסְמִי דַּנְיַאלַה
     userTask: speak
-    hintHe: '{אמור|אמרי} לה שקוראים לך {דניאל|דניאלה}'
+    hintHe: 'השם שלי {דניאל|דניאלה}.'
   - speaker: samira
     text:
       ar: تشرّفنا!
@@ -189,4 +207,4 @@ exercises:
       ar: الشرف إلنا!
       heTranslit: אִשַּׁרַף אִלְנַא!
     userTask: speak
-    hintHe: '{ענה|עני} לה בנימוס'
+    hintHe: 'הכבוד שלנו!'

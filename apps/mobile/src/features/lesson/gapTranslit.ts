@@ -14,3 +14,14 @@ export function gapTranslit(ar: string, heTranslit: string, gapIndex: number): s
   const tail = trWords[gapIndex]!.match(/[.,!?;:،؟]+$/)?.[0] ?? '';
   return trWords.map((w, i) => (i === gapIndex ? TRANSLIT_GAP + tail : w)).join(' ');
 }
+
+/**
+ * The sentence's own transliteration of its word at `i`, without the punctuation after it, when the sentence's words and
+ * its transliteration's line up one to one; else undefined. Pure.
+ */
+export function sentenceWordTranslit(sentence: { ar: string; heTranslit: string }, i: number): string | undefined {
+  const ar = sentence.ar.split(/\s+/).filter(Boolean);
+  const tr = sentence.heTranslit.split(/\s+/).filter(Boolean);
+  if (ar.length !== tr.length) return undefined;
+  return tr[i]?.replace(/[\s.,،؟?!:;…]+$/u, '') || undefined;
+}

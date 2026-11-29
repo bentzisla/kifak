@@ -55,6 +55,24 @@ exercises:
   item: c.3ind_doktor
 - kind: intro_card
   item: g.feel_agree
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: برد
+      heTranslit: בַּרְד
+    he: צינון
+  - ar:
+      ar: سخونة
+      heTranslit: סֻח'וּנֶה
+    he: חום
+  - ar:
+      ar: عندي سخونة
+      heTranslit: עִנְדִי סֻח'וּנֶה
+    he: יש לי חום
+  - ar:
+      ar: عندي برد
+      heTranslit: עִנְדִי בַּרְד
+    he: יש לי צינון
 - kind: listen_type
   meaningHe: 'יש לי צינון'
   audio:
@@ -122,11 +140,6 @@ exercises:
       f:
         ar: أنا مريضة.
         heTranslit: אַנַא מַרִיצַ'ה.
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: יש לי חום."
-  target:
-    ar: عندي سخونة
-    heTranslit: עִנְדִי סֻח'וּנֶה
 - kind: say_he_to_ar
   promptHe: איפה בית המרקחת?
   target:

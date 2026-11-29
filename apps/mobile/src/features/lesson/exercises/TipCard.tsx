@@ -1,4 +1,5 @@
 import { letterForms, letterOfCardTitle } from '@app/core';
+import { useMemo } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AppText, space, useTheme } from '@/ui';
@@ -8,6 +9,7 @@ import { ExampleRows } from '../components/ExampleRows';
 import { rowFromRight } from '../components/layout';
 import { TipBody } from '../components/TipBody';
 import { TipBox } from '../components/TipBox';
+import { arTextsOf } from '../inlineTranslit';
 import type { ExerciseProps } from '../types';
 
 /**
@@ -17,11 +19,13 @@ import type { ExerciseProps } from '../types';
  */
 export function TipCard({ exercise, gender, cardRef, readingDrill }: ExerciseProps<'tip_card'>) {
   const letter = readingDrill ? letterOfCardTitle(exercise.titleHe) : undefined;
+  // The examples' own transliteration wins for the Arabic the text quotes (سكّر of the card that teaches سكّر = close!).
+  const examples = useMemo(() => arTextsOf(exercise.examples ?? []), [exercise]);
   return (
     <ScrollView contentContainerStyle={styles.wrap} testID="tip-card">
       {letter ? <LetterShapes letter={letter} /> : null}
       <TipBox tag={letter ? 'אות חדשה' : 'כדאי לדעת'} title={exercise.titleHe}>
-        <TipBody text={exercise.bodyHe} color="textSecondary" />
+        <TipBody text={exercise.bodyHe} color="textSecondary" context={examples} />
         <ExampleRows examples={exercise.examples ?? []} gender={gender} />
       </TipBox>
       {cardRef ? <CardFeedbackButtons cardRef={cardRef} /> : null}

@@ -2,7 +2,7 @@
 
 > **נבדק מול הקוד ב-2026-10-23** (`apps/mobile/src/features/lesson/exercises/Story.tsx`, `exercises/story/StoryParts.tsx`, `exercises/story/StoryText.tsx`, `features/lesson/storyFlow.ts`, `packages/core/src/engine`). הקוד הוא המקור. ההחלטות, סכמת התרגיל וכללי הוולידטור: [ADR 0014](../adr/0014-story-player.md); מקומו של הסיפור בשיעור: [ADR 0013](../adr/0013-story-lessons.md); פירוט קצר בתוך נגן השיעור: [lesson-player.md](lesson-player.md) §3 J. כאן המסך עצמו.
 
-**Tier:** T2 · **מקורות:** [ADR 0014](../adr/0014-story-player.md), [ADR 0013](../adr/0013-story-lessons.md), [ADR 0015](../adr/0015-elevenlabs-audio.md), [ADR 0020](../adr/0020-contextual-glosses-and-hints.md), [03-design-system.md](../03-design-system.md)
+**Tier:** T2 · **מקורות:** [ADR 0014](../adr/0014-story-player.md), [ADR 0032](../adr/0032-long-input.md) (סיפור ארוך וסיפור להאזנה, עד ארבע דמויות), [ADR 0013](../adr/0013-story-lessons.md), [ADR 0015](../adr/0015-elevenlabs-audio.md), [ADR 0020](../adr/0020-contextual-glosses-and-hints.md), [03-design-system.md](../03-design-system.md)
 
 ## 1. Purpose
 סצנה קצרה של שתי דמויות (8–12 שורות), שהלומד קורא ושומע שורה אחר שורה כמו שיחה באפליקציית מסרים, עם 2–4 בדיקות הבנה בתוך הסיפור. אין כאן תרגיל "לענות על שאלות על טקסט שנעלם": הכול קורה במקום, והסיפור אף פעם לא מתחיל מחדש.
@@ -41,6 +41,7 @@
 | מצב | התנהגות |
 |---|---|
 | כרטיס פתיחה | "התחלה" פעיל; שמע רק מ"להאזין קודם" |
+| כרטיס פתיחה של סיפור להאזנה (`listen: true`, [ADR 0032](../adr/0032-long-input.md), מ-Section 5) | הכפתור התחתון "האזנה" משמיע את כל השורות בלי טקסט (`story-listen-status`: שם הדובר ומספר השורה; לחיצה בזמן ההשמעה עוצרת). אחרי האזנה מלאה הכפתור הוא "לשאלות", ומופיעים "להאזין שוב" (`story-listen-first`) ו"לקרוא את הטקסט" (`story-read-text`). בלי קול: כמו סיפור רגיל |
 | שורה מוצגת | "המשך" פעיל |
 | בדיקה פתוחה | "המשך" מושבת; הבדיקה בתוך הזרם |
 | שמע כבוי | בלי כפתורי השמעה; אין בדיקות `build` (נשארות לפחות שתיים אחרות) |
