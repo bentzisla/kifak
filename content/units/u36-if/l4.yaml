@@ -39,6 +39,8 @@ exercises:
     speaker: karim
 - kind: intro_card
   item: c.rbiht
+- kind: intro_card
+  item: c.bashtri
 - kind: listen_select
   prompt:
     ar: لو ربحت باللوتو، بشتري سيّارة جديدة.
@@ -76,8 +78,6 @@ exercises:
       ar: مليون
       heTranslit: מַלְיוֹן
     he: מיליון
-- kind: intro_card
-  item: c.bashtri
 - kind: intro_card
   item: c.batruk
 - kind: read_select

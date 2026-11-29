@@ -113,10 +113,10 @@ exercises:
   answersTranslit:
   - ואלא
 - kind: say_he_to_ar
-  promptHe: לא ייאמן! אני {מחכה|מחכה} כבר שעה
+  promptHe: מהר, אחרת נאחר לפגישה!
   target:
-    ar: مش معقول! صارلي ساعة بستنّى.
-    heTranslit: מִש מַעְאוּל! צַארְלִי סַאעַה בַּסְתַנַּא.
+    ar: بسرعة، وإلّا منتأخّر على الاجتماع!
+    heTranslit: בְּסֻרְעַה, וּאִלַּא מְנִתְאַחַּ'ר עַלַא אִלְאִגְ'תִמַאע!
 - kind: speak_respond
   questionAudio:
     ar: منروح هلّق؟

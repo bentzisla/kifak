@@ -461,3 +461,362 @@ items:
   tags:
   - u36
   reviewStatus: draft
+- id: w.ihtimaal
+  kind: word
+  text:
+    ar: احتمال
+    heTranslit: אִחְתִמַאל
+  he:
+  - סיכוי
+  - אפשרות
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u36.l6
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.mustahiil
+  kind: word
+  text:
+    ar: مستحيل
+    heTranslit: מֻסְתַחִיל
+  he:
+  - בלתי אפשרי
+  - אין מצב
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u36.l6
+  tags:
+  - u36
+  reviewStatus: draft
+# TODO(native): حظّ (מזל): ẓ or ḍ in the Galilee? The heTranslit writes ظ as ט' (لحظة לַחְטַ'ה); حظّك حلو / حظِّك حلو ("you're lucky"), or عندك حظّ?
+- id: w.hazz
+  kind: word
+  text:
+    ar: حظّ
+    heTranslit: חַטּ'
+  he:
+  - מזל
+  importance: 2
+  pos: noun
+  msaContrast:
+    ar: حظّ سعيد
+    note: תרגום של "בהצלחה" ונשמע ספרותי; מאחלים {ar:بالتوفيق}
+  audio: []
+  introducedIn: u36.l6
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.fursa
+  kind: word
+  text:
+    ar: فرصة
+    heTranslit: פֻרְצַה
+  he:
+  - הזדמנות
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u36.l6
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.jaayze
+  kind: word
+  text:
+    ar: جايزة
+    heTranslit: גַ'איְזֶה
+  he:
+  - פרס
+  importance: 3
+  pos: noun
+  msaContrast:
+    ar: جائزة
+    note: הכתיב והצורה של הספרות
+  audio: []
+  introducedIn: u36.l6
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.twa22a3t
+  kind: chunk
+  text:
+    ar: توقّعت
+    heTranslit: תְוַאְאַעְת
+  he:
+  - ציפיתי
+  - חשבתי שיקרה
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u36.l6
+  tags:
+  - u36
+  reviewStatus: draft
+# TODO(native): حلم (חלום): ḥilm, ḥilim or ḥulum in the Galilee?
+- id: w.hilim
+  kind: word
+  text:
+    ar: حلم
+    heTranslit: חִלְם
+  he:
+  - חלום
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u36.l7
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.hlimt
+  kind: chunk
+  text:
+    ar: حلمت
+    heTranslit: חְלִמְת
+  he:
+  - חלמתי
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u36.l7
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.batmanna
+  kind: chunk
+  text:
+    ar: بتمنّى
+    heTranslit: בַּתְמַנַּא
+  he:
+  - אני מקווה
+  - הלוואי ש-
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u36.l7
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.amal
+  kind: word
+  text:
+    ar: أمل
+    heTranslit: אַמַל
+  he:
+  - תקווה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u36.l7
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.fa2iir
+  kind: word
+  text:
+    ar: فقير
+    heTranslit: פַאִיר
+  he:
+  - עני
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u36.l7
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.elmuhimm
+  kind: chunk
+  text:
+    ar: المهمّ
+    heTranslit: אִלְמֻהִם
+  he:
+  - העיקר
+  - הדבר החשוב
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l7
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.khitta
+  kind: word
+  text:
+    ar: خطّة
+    heTranslit: ח'ִטַּה
+  he:
+  - תוכנית
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u36.l8
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.akhadt_araar
+  kind: chunk
+  text:
+    ar: أخدت قرار
+    heTranslit: אַחַ'דְת אַרַאר
+  he:
+  - החלטתי
+  - קיבלתי החלטה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l8
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.sabab
+  kind: word
+  text:
+    ar: سبب
+    heTranslit: סַבַּבּ
+  he:
+  - סיבה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u36.l8
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.3ala_hasab_ezzuroof
+  kind: chunk
+  text:
+    ar: على حسب الظروف
+    heTranslit: עַלַא חַסַבּ אִטּ'ֻרוּף
+  he:
+  - תלוי בנסיבות
+  - תלוי איך יהיה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l8
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.bhay_elhaale
+  kind: chunk
+  text:
+    ar: بهاي الحالة
+    heTranslit: בְּהַאי אִלְחַאלֶה
+  he:
+  - במקרה כזה
+  - אם כך
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l8
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.badal_ma
+  kind: chunk
+  text:
+    ar: بدل ما
+    heTranslit: בַּדַל מַא
+  he:
+  - במקום ש-
+  - במקום ל-
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l8
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.natiije
+  kind: word
+  text:
+    ar: نتيجة
+    heTranslit: נַתִיגֶ'ה
+  he:
+  - תוצאה
+  - ציון (של מבחן)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u36.l9
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.nji7t
+  kind: chunk
+  text:
+    ar: نجحت
+    heTranslit: נְג'ִחְת
+  he:
+  - הצלחתי
+  - עברתי (מבחן)
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u36.l9
+  tags:
+  - u36
+  reviewStatus: draft
+# TODO(native): فشلت (נכשלתי) for an exam: فشلت بالامتحان, or سقطت بالامتحان?
+- id: c.fshilt
+  kind: chunk
+  text:
+    ar: فشلت
+    heTranslit: פְשִלְת
+  he:
+  - נכשלתי
+  - לא הצלחתי
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u36.l9
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.ndimt
+  kind: chunk
+  text:
+    ar: ندمت
+    heTranslit: נְדִמְת
+  he:
+  - התחרטתי
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u36.l9
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.hatta_law
+  kind: chunk
+  text:
+    ar: حتّى لو
+    heTranslit: חַתַּא לַו
+  he:
+  - אפילו אם
+  - גם אם
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l9
+  tags:
+  - u36
+  reviewStatus: draft
+# TODO(native): على شرط ("בתנאי ש"): على شرط تيجي, على شرط إنّك تيجي, or بشرط?
+- id: c.3ala_shart
+  kind: chunk
+  text:
+    ar: على شرط
+    heTranslit: עַלַא שַרְט
+  he:
+  - בתנאי ש-
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l9
+  tags:
+  - u36
+  reviewStatus: draft

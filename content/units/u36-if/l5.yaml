@@ -52,7 +52,7 @@ exercises:
     - ar: لو ربحت، بسافر.
       heTranslit: לַו רְבִּחְת, בְּסַאפֵר.
     answer: 0
-    hintHe: '{אמור|אמרי}: תלוי. אם יש שמש, נלך לים.'
+    hintHe: תלוי. אם יש שמש, נלך לים.
   - speaker: samira
     text:
       ar: وإذا شتّت؟
@@ -62,7 +62,7 @@ exercises:
       ar: إذا شتّت، منضلّ بالبيت.
       heTranslit: אִזַא שַתַּת, מִנְצַ'ל בִּלְבֵּית.
     userTask: speak
-    hintHe: '{אמור|אמרי}: אם ירד גשם, נישאר בבית.'
+    hintHe: אם ירד גשם, נישאר בבית.
   - speaker: samira
     text:
       ar: يا ريت في شمس! بدّي أروح على البحر.
@@ -123,10 +123,10 @@ exercises:
   answers:
   - شمس
 - kind: say_he_to_ar
-  promptHe: מה נעשה מחר?
+  promptHe: מה נעשה אם ירד גשם מחר?
   target:
-    ar: شو منعمل بكرا؟
-    heTranslit: שוּ מְנִעְמַל בֻּכְּרַא?
+    ar: شو منعمل إذا شتّت بكرا؟
+    heTranslit: שוּ מְנִעְמַל אִזַא שַתַּת בֻּכְּרַא?
 - kind: speak_respond
   questionAudio:
     ar: منروح على البحر بكرا؟

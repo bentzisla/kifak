@@ -1,180 +1,162 @@
 id: u36.l6
-type: story
-titleHe: לו זכיתי בלוטו
-newItems: []
+type: intro
+titleHe: יש סיכוי?
+newItems:
+- w.jaayze
+- w.hazz
+- c.twa22a3t
+- w.ihtimaal
+- w.mustahiil
+- w.fursa
 reviewItems:
-- w.lotto
 - c.rbiht
-- c.batruk
+- g.law_cond
+- g.iza_cond
 - c.bsaafer
 - c.barra_lblaad
-- c.bashtri
-- w.istiraha
-- w.malyoon
-- w.shekel
-- w.eljum3a
-- w.sayyaara
-- c.mish_mushkile
+- w.madrase
+- w.shughol
+- w.elyom
+- w.bukra
+- w.kbeer
+- w.wallah
+- w.hek
+- w.helw
+- c.mabrook
 exercises:
-- kind: story
-  titleHe: לו זכיתי בלוטו
-  sceneHe: הפסקת צהריים בעבודה בחיפה. גלעד מראה לכרים כרטיס לוטו.
-  lines:
-  - speaker: narrator
-    text:
-      ar: كريم وجلعاد بالشغل. هلّق استراحة.
-      heTranslit: כַּרִים וּג'ַלְעַאד בִּשֻּׁע'וֹל. הַלַּא אִסְתִרַאחַה.
-    phrases:
-    - ar: كريم وجلعاد بالشغل.
-      he: כרים וגלעד בעבודה.
-    - ar: هلّق استراحة.
-      he: עכשיו הפסקה.
-  - speaker: gilad
-    text:
-      ar: شوف! اشتريت لوتو. يوم الجمعة في مليون شيكل!
-      heTranslit: שוּף! אִשְתַרֵית לוֹתוֹ. יוֹם אִלְג'ֻמְעַה פִי מַלְיוֹן שֵׁיכֶּל!
-    phrases:
-    - ar: شوف! اشتريت لوتو.
-      he: תראה! קניתי לוטו.
-    - ar: يوم الجمعة في مليون شيكل!
-      he: ביום שישי יש מיליון שקל!
-  - speaker: karim
-    text:
-      ar: واو! ولو ربحت، شو بتعمل؟
-      heTranslit: וַאוּ! וּלַו רְבִּחְת, שוּ בְּתִעְמַל?
-    phrases:
-    - ar: واو!
-      he: וואו!
-    - ar: ولو ربحت، شو بتعمل؟
-      he: ואם תזכה, מה תעשה?
-  - speaker: gilad
-    text:
-      ar: لو ربحت، بترك الشغل أوّل إشي!
-      heTranslit: לַו רְבִּחְת, בַּתְרֻכּ אִשֻּׁע'וֹל אַוַּל אִשִי!
-    phrases:
-    - ar: لو ربحت،
-      he: לו זכיתי,
-    - ar: بترك الشغل أوّل إشي!
-      he: הייתי עוזב את העבודה קודם כול!
-    check:
-      kind: meaning
-      promptHe: מה גלעד יעשה קודם כול אם יזכה?
-      optionsHe:
-      - יעזוב את העבודה
-      - יקנה מכונית
-      - ייסע לחו"ל
-      - ייתן כסף לכרים
-      answer: 0
-  - speaker: karim
-    text:
-      ar: وبعدين؟
-      heTranslit: וּבַּעְדֵין?
-    phrases:
-    - ar: وبعدين؟
-      he: ואחר כך?
-  - speaker: gilad
-    text:
-      ar: بسافر برّا البلاد، وبشتري بيت كبير على البحر.
-      heTranslit: בְּסַאפֵר בַּרַּא אִלְבְּלַאד, וּבַּשְתְרִי בֵּית כְּבִּיר עַלַא אִלְבַּחְר.
-    phrases:
-    - ar: بسافر برّا البلاد،
-      he: הייתי נוסע לחו"ל,
-    - ar: وبشتري بيت كبير على البحر.
-      he: וקונה בית גדול על הים.
-    check:
-      kind: build
-      distractors:
-      - بترك
-      - إذا
-  - speaker: karim
-    text:
-      ar: وأنا؟ شو إلي؟
-      heTranslit: וּאַנַא? שוּ אִלִי?
-    phrases:
-    - ar: وأنا؟
-      he: ואני?
-    - ar: شو إلي؟
-      he: מה בשבילי?
-  - speaker: gilad
-    text:
-      ar: إلك سيّارة جديدة!
-      heTranslit: אִלַכּ סַיַּארַה ג'דִידֶה!
-    phrases:
-    - ar: إلك سيّارة جديدة!
-      he: בשבילך מכונית חדשה!
-    check:
-      kind: reply
-      distractors:
-      - ar: يلّا، وإلّا منتأخّر.
-        heTranslit: יַלַּא, וּאִלַּא מְנִתְאַחַּ'ר.
-      - ar: إذا شتّت، منضلّ بالبيت.
-        heTranslit: אִזַא שַתַּת, מִנְצַ'ל בִּלְבֵּית.
-  - speaker: narrator
-    text:
-      ar: يوم الأحد، بالشغل.
-      heTranslit: יוֹם אִלְאַחַד, בִּשֻּׁע'וֹל.
-    phrases:
-    - ar: يوم الأحد، بالشغل.
-      he: ביום ראשון, בעבודה.
-  - speaker: karim
-    text:
-      ar: شو؟ ربحت؟
-      heTranslit: שוּ? רְבִּחְת?
-    phrases:
-    - ar: شو؟ ربحت؟
-      he: נו? זכית?
-  - speaker: gilad
-    text:
-      ar: لا، ما ربحت ولا شيكل!
-      heTranslit: לַא, מַא רְבִּחְת וַלַא שֵׁיכֶּל!
-    phrases:
-    - ar: لا، ما ربحت ولا شيكل!
-      he: לא, לא זכיתי אפילו בשקל!
-    check:
-      kind: meaning
-      promptHe: כמה גלעד זכה?
-      optionsHe:
-      - כלום
-      - מיליון שקל
-      - מאה שקל
-      - מכונית
-      answer: 0
-  - speaker: karim
-    text:
-      ar: مش مشكلة. أنا بحبّ الشغل معك!
-      heTranslit: מִש מֻשְכְּלֶה. אַנַא בַּחִבּ אִשֻּׁע'וֹל מַעַכּ!
-    phrases:
-    - ar: مش مشكلة.
-      he: לא נורא.
-    - ar: أنا بحبّ الشغل معك!
-      he: אני אוהב לעבוד איתך!
-- kind: translate_select
-  promptHe: מה גלעד היה קונה לכרים?
+- kind: intro_card
+  item: w.jaayze
+- kind: intro_card
+  item: w.hazz
+- kind: listen_select
+  prompt:
+    ar: ربحت جايزة بالمدرسة! حظّي حلو اليوم.
+    heTranslit: רְבִּחְת גַ'איְזֶה בִּלְמַדְרַסֶה! חַטִּ'י חִלוּ אִלְיוֹם.
+    speaker: judy
   options:
-  - ar: سيّارة جديدة.
-    heTranslit: סַיַּארַה ג'דִידֶה.
-  - ar: بيت على البحر.
-    heTranslit: בֵּית עַלַא אִלְבַּחְר.
-  - ar: لوتو.
-    heTranslit: לוֹתוֹ.
-  - ar: ولا إشي.
-    heTranslit: וַלַא אִשִי.
-  answer: 0
+  - קיבלתי מתנה בבית הספר! יש לי מזל היום.
+  - זכיתי בפרס בבית הספר! יש לי מזל היום.
+  - זכיתי בפרס בבית הספר! אין לי מזל היום.
+  - זכיתי בלוטו! יש לי מזל השבוע.
+  answer: 1
+  explainHe: '{ar:جايزة} = פרס, ו-{ar:حظّي حلو} = יש לי מזל, מילה במילה "המזל שלי מתוק".'
+- kind: intro_card
+  item: c.twa22a3t
+- kind: tip_card
+  titleHe: מזל מתוק
+  bodyHe: |-
+    בערבית המזל "מתוק" או לא:
+    - {ar:حظّي حلو} (חַטִּ'י חִלוּ) = יש לי מזל, מילה במילה "המזל שלי מתוק"
+    - {ar:حظّك حلو!} (חַטַּ'כּ חִלוּ) = יש לך מזל! (לאישה {ar:حظِّك حلو}, חַטִּ'כּ חִלוּ)
+    - {ar:ما عندي حظّ} (מַא עִנְדִי חַטּ') = אין לי מזל
+    וכשקורה משהו שלא חשבתם שיקרה: {ar:ما توقّعت!} (מַא תְוַאְאַעְת) = לא ציפיתי!
+  examples:
+  - ar: ربحت جايزة؟ والله حظّك حلو!
+    heTranslit: רְבִּחְת גַ'איְזֶה? וַלְלַה חַטַּ'כּ חִלוּ!
+    meaningHe: זכית בפרס? וואלה, יש לך מזל!
+    speaker: karim
+  - ar: أنا؟ ربحت؟ والله ما توقّعت!
+    heTranslit: אַנַא? רְבִּחְת? וַלְלַה מַא תְוַאְאַעְת!
+    meaningHe: אני? זכיתי? באמת שלא ציפיתי!
+    speaker: gilad
+- kind: intro_card
+  item: w.ihtimaal
+- kind: intro_card
+  item: w.mustahiil
+- kind: read_select
+  prompt:
+    ar: في احتمال كبير إنّو كريم ييجي بكرا.
+    heTranslit: פִי אִחְתִמַאל כְּבִּיר אִנּוּ כַּרִים יִיגִ'י בֻּכְּרַא.
+    speaker: samira
+  options:
+  - אין שום סיכוי שכרים יבוא מחר.
+  - כרים בא מחר, בטוח.
+  - יש סיכוי גדול שכרים יבוא מחר.
+  - יש סיכוי גדול שכרים יבוא היום.
+  answer: 2
+  explainHe: '{ar:في احتمال} = יש סיכוי, ו-{ar:إنّو} = ש-. כשאין שום סיכוי אומרים {ar:مستحيل} (בלתי אפשרי).'
+- kind: intro_card
+  item: w.fursa
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: جايزة
+      heTranslit: גַ'איְזֶה
+    he: פרס
+  - ar:
+      ar: حظّ
+      heTranslit: חַטּ'
+    he: מזל
+  - ar:
+      ar: احتمال
+      heTranslit: אִחְתִמַאל
+    he: סיכוי
+  - ar:
+      ar: مستحيل
+      heTranslit: מֻסְתַחִיל
+    he: בלתי אפשרי
+  - ar:
+      ar: فرصة
+      heTranslit: פֻרְצַה
+    he: הזדמנות
+- kind: fill_gap
+  sentence:
+    ar: ربحت الجايزة الأولى؟ والله ما توقّعت!
+    heTranslit: רְבִּחְת אִלְגַ'איְזֶה אִלְאוּלַא? וַלְלַה מַא תְוַאְאַעְת!
+    speaker: samira
+  gapIndex: 5
+  options:
+  - رحت
+  - توقّعت
+  - ربحت
+  answer: 1
+  meaningHe: (סמירה) זכיתי בפרס הראשון? באמת שלא ציפיתי!
+  explainHe: '{ar:ما توقّعت} = לא ציפיתי. {ar:ما رحت} היא "לא הלכתי", ו-{ar:ما ربحت} היא "לא זכיתי", וזה לא מסתדר עם הפרס.'
+- kind: tile_build
+  promptHe: לו היה לי מזל, הייתי זוכה בפרס
+  answer:
+    ar: لو عندي حظّ، كان ربحت الجايزة.
+    heTranslit: לַו עִנְדִי חַטּ', כַּאן רְבִּחְת אִלְגַ'איְזֶה.
+  distractors:
+  - إذا
+  - فرصة
+- kind: type_ar
+  promptHe: בלתי אפשרי!
+  answers:
+  - مستحيل
+  answersTranslit:
+  - מסתחיל
+- kind: listen_type
+  audio:
+    ar: إذا في فرصة، بسافر برّا البلاد.
+    heTranslit: אִזַא פִי פֻרְצַה, בְּסַאפֵר בַּרַּא אִלְבְּלַאד.
+    speaker: gilad
+  answers:
+  - إذا في فرصة بسافر برّا البلاد
+  meaningHe: אם תהיה הזדמנות, אני אסע לחו"ל.
+- kind: say_he_to_ar
+  promptHe: אין לי מזל היום
+  target:
+    ar: ما عندي حظّ اليوم.
+    heTranslit: מַא עִנְדִי חַטּ' אִלְיוֹם.
+  alsoAccept:
+  - ar: اليوم ما عندي حظّ.
+    heTranslit: אִלְיוֹם מַא עִנְדִי חַטּ'.
+- kind: say_he_to_ar
+  promptHe: אין מצב! לא ציפיתי לזה
+  target:
+    ar: مستحيل! ما توقّعت هيك.
+    heTranslit: מֻסְתַחִיל! מַא תְוַאְאַעְת הֵיכּ.
 - kind: speak_respond
   questionAudio:
-    ar: وإنتَ، لو ربحت باللوتو، شو بتعمل؟ / وإنتِ، لو ربحتي باللوتو، شو بتعملي؟
-    heTranslit: וּאִנְתֶה, לַו רְבִּחְת בִּלּוֹתוֹ, שוּ בְּתִעְמַל? / וּאִנְתִ, לַו רְבִּחְתִי בִּלּוֹתוֹ, שוּ בְּתִעְמְלִי?
+    ar: 'ربحت جايزة بالشغل: سفرة برّا البلاد!'
+    heTranslit: 'רְבִּחְת גַ''איְזֶה בִּשֻּׁע''וֹל: סֻפְרַה בַּרַּא אִלְבְּלַאד!'
     speaker: gilad
-    byGender:
-      m:
-        ar: وإنتَ، لو ربحت باللوتو، شو بتعمل؟
-        heTranslit: וּאִנְתֶה, לַו רְבִּחְת בִּלּוֹתוֹ, שוּ בְּתִעְמַל?
-      f:
-        ar: وإنتِ، لو ربحتي باللوتو، شو بتعملي؟
-        heTranslit: וּאִנְתִ, לַו רְבִּחְתִי בִּלּוֹתוֹ, שוּ בְּתִעְמְלִי?
   expected:
-  - ar: لو ربحت، بسافر برّا البلاد.
-    heTranslit: לַו רְבִּחְת, בְּסַאפֵר בַּרַּא אִלְבְּלַאד.
-  - ar: لو ربحت، بشتري بيت كبير.
-    heTranslit: לַו רְבִּחְת, בַּשְתְרִי בֵּית כְּבִּיר.
-  promptHe: 'גלעד שואל מה {היית עושה|היית עושה} לו {זכית|זכית} בלוטו. {ענה|עני} במשפט: לו זכיתי, הייתי...'
+  - ar: واو، حظّك حلو!
+    heTranslit: וַאוּ, חַטַּ'כּ חִלוּ!
+  - ar: حظّك حلو!
+    heTranslit: חַטַּ'כּ חִלוּ!
+  - ar: مبروك! حظّك حلو!
+    heTranslit: מַבְּרוּכּ! חַטַּ'כּ חִלוּ!
+  promptHe: 'גלעד זכה בפרס בעבודה: טיול לחו"ל. {תגיד|תגידי} לו שיש לו מזל.'

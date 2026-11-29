@@ -1,177 +1,159 @@
 id: u36.l9
-type: story
-titleHe: מג'ד רוצה לים
-newItems: []
+type: frame
+titleHe: עברתי את המבחן
+newItems:
+- w.natiije
+- c.nji7t
+- c.fshilt
+- c.ndimt
+- c.hatta_law
+- c.3ala_shart
 reviewItems:
+- c.ijat
+- w.imti7aan
+- c.ruht
+- w.hafle
+- w.kteer
 - c.iza_shattat
-- c.mndall
 - c.mnrooh
+- w.ba7r
+- w.jaam3a
+- c.brooh
+- w.bakeer
+- w.maashi
+- c.ma3i
 - c.3ala_hasab
-- w.shams
-- w.shita
-- c.ya_reet
-- c.law_ba3ref
-- c.kaan_ruht
-- c.shu_mni3mal
-- w.ka3ke
-- c.mish_mushkile
+- c.badal_ma
 exercises:
 - kind: tip_card
-  titleHe: תוכנית עם תנאי
+  titleHe: אפילו אם, בתנאי ש
   bodyHe: |-
-    בסיפור מג'ד וסמירה מתכננים את השבת:
-    - {ar:إذا في شمس، منروح} = אם יש שמש, נלך
-    - {ar:إذا شتّت، منضلّ بالبيت} = אם ירד גשם, נישאר בבית
-- kind: story
-  titleHe: מג'ד רוצה לים
-  sceneHe: יום שישי בנצרת. מג'ד רוצה ללכת מחר לים, וסמירה מסתכלת על השמיים.
-  lines:
-  - speaker: narrator
-    text:
-      ar: يوم الجمعة. مجد بدّو يروح على البحر.
-      heTranslit: יוֹם אִלְג'ֻמְעַה. מַג'ְד בִּדּוֹ יְרוּח עַלַא אִלְבַּחְר.
-    phrases:
-    - ar: يوم الجمعة.
-      he: יום שישי.
-    - ar: مجد بدّو يروح على البحر.
-      he: מג'ד רוצה ללכת לים.
-  - speaker: majd
-    text:
-      ar: سميرة! بكرا منروح على البحر؟
-      heTranslit: סַמִירַה! בֻּכְּרַא מִנְרוּח עַלַא אִלְבַּחְר?
-    phrases:
-    - ar: سميرة!
-      he: סמירה!
-    - ar: بكرا منروح على البحر؟
-      he: מחר נלך לים?
-  - speaker: samira
-    text:
-      ar: على حسب. إذا في شمس، منروح.
-      heTranslit: עַלַא חַסַבּ. אִזַא פִי שַמְס, מִנְרוּח.
-    phrases:
-    - ar: على حسب.
-      he: תלוי.
-    - ar: إذا في شمس، منروح.
-      he: אם יש שמש, נלך.
-    check:
-      kind: meaning
-      promptHe: מתי ילכו לים?
-      optionsHe:
-      - אם תהיה שמש
-      - בכל מקרה
-      - אם ירד גשם
-      - ביום ראשון
-      answer: 0
-  - speaker: majd
-    text:
-      ar: وإذا شتّت؟
-      heTranslit: וּאִזַא שַתַּת?
-    phrases:
-    - ar: وإذا شتّت؟
-      he: ואם ירד גשם?
-  - speaker: samira
-    text:
-      ar: إذا شتّت، منضلّ بالبيت.
-      heTranslit: אִזַא שַתַּת, מִנְצַ'ל בִּלְבֵּית.
-    phrases:
-    - ar: إذا شتّت،
-      he: אם ירד גשם,
-    - ar: منضلّ بالبيت.
-      he: נישאר בבית.
-    check:
-      kind: build
-      distractors:
-      - منروح
-      - لو
-  - speaker: majd
-    text:
-      ar: لا! يا ريت في شمس بكرا!
-      heTranslit: לַא! יַא רֵית פִי שַמְס בֻּכְּרַא!
-    phrases:
-    - ar: لا!
-      he: לא!
-    - ar: يا ريت في شمس بكرا!
-      he: הלוואי שתהיה שמש מחר!
-  - speaker: narrator
-    text:
-      ar: ثاني يوم الصبح، في شتا كتير.
-      heTranslit: תַאנִי יוֹם אִצֻּבְּח, פִי שִתַא כְּתִיר.
-    phrases:
-    - ar: ثاني يوم الصبح،
-      he: למחרת בבוקר,
-    - ar: في شتا كتير.
-      he: יורד הרבה גשם.
-  - speaker: majd
-    text:
-      ar: لا! لو بعرف، كان رحت مبارح.
-      heTranslit: לַא! לַו בַּעְרֵף, כַּאן רֻחְת מְבַּארֵח.
-    phrases:
-    - ar: لا!
-      he: לא!
-    - ar: لو بعرف، كان رحت مبارح.
-      he: לו ידעתי, הייתי הולך אתמול.
-    check:
-      kind: meaning
-      promptHe: מה מג'ד אומר?
-      optionsHe:
-      - לו ידע, היה הולך אתמול
-      - הוא הולך לים בגשם
-      - הוא שמח שיורד גשם
-      - הוא היה בים אתמול
-      answer: 0
-  - speaker: samira
-    text:
-      ar: مش مشكلة. منضلّ بالبيت، ومنعمل كعكة.
-      heTranslit: מִש מֻשְכְּלֶה. מִנְצַ'ל בִּלְבֵּית, וּמְנִעְמַל כַּעְכֶּה.
-    phrases:
-    - ar: مش مشكلة.
-      he: לא נורא.
-    - ar: منضلّ بالبيت، ومنعمل كعكة.
-      he: נישאר בבית, ונכין עוגה.
-  - speaker: majd
-    text:
-      ar: كعكة؟ ماشي! بس إذا في شمس السبت الجاي، منروح على البحر!
-      heTranslit: כַּעְכֶּה? מַאשִי! בַּס אִזַא פִי שַמְס אִסַּבְּת אִלְג'אי, מִנְרוּח עַלַא אִלְבַּחְר!
-    phrases:
-    - ar: كعكة؟ ماشي!
-      he: עוגה? בסדר!
-    - ar: بس إذا في شمس السبت الجاي،
-      he: אבל אם תהיה שמש בשבת הבאה,
-    - ar: منروح على البحر!
-      he: נלך לים!
-  - speaker: samira
-    text:
-      ar: أكيد، إن شاء الله!
-      heTranslit: אַכִּיד, אִנְשַאלְלַה!
-    phrases:
-    - ar: أكيد، إن شاء الله!
-      he: בטח, אם ירצה השם!
-    check:
-      kind: reply
-      distractors:
-      - ar: لو ربحت، بسافر.
-        heTranslit: לַו רְבִּחְת, בְּסַאפֵר.
-      - ar: لولاك، ما كنت عرفت.
-        heTranslit: לַוְלַאכּ, מַא כֻּנְת עְרִפְת.
+    עוד שתי דרכים לשים תנאי:
+    - {ar:حتّى لو} (חַתַּא לַו) = אפילו אם, גם אם: {ar:حتّى لو شتّت، منروح} = גם אם ירד גשם, נלך
+    - {ar:على شرط} (עַלַא שַרְט) = בתנאי ש-: {ar:على شرط تيجي معي} = בתנאי {שתבוא|שתבואי} איתי
+    מה שמבלבל: אחרי {ar:حتّى لو} בא פועל בעבר, כמו אחרי {ar:لو} ו-{ar:إذا}, גם כשמדברים על מחר. {ar:شتّت} הוא מילה במילה "ירד גשם".
+  examples:
+  - ar: حتّى لو شتّت، منروح على البحر.
+    heTranslit: חַתַּא לַו שַתַּת, מִנְרוּח עַלַא אִלְבַּחְר.
+    meaningHe: גם אם ירד גשם, נלך לים.
+    speaker: majd
+  - ar: ماشي، على شرط تيجي معي.
+    heTranslit: מַאשִי, עַלַא שַרְט תִּיגִ'י מַעִי.
+    meaningHe: בסדר, בתנאי {שתבוא|שתבואי} איתי.
+    speaker: samira
+- kind: intro_card
+  item: w.natiije
+- kind: intro_card
+  item: c.nji7t
 - kind: listen_select
   prompt:
-    ar: شتّت كتير، وعملنا كعكة بالبيت.
-    heTranslit: שַתַּת כְּתִיר, וּעְמִלְנַא כַּעְכֶּה בִּלְבֵּית.
+    ar: 'إجت النتيجة: نجحت بالامتحان!'
+    heTranslit: 'אִגַ''ת אִנַּתִיגֶ''ה: נְג''ִחְת בִּלְאִמְתִחַאן!'
     speaker: samira
   options:
-  - ירד הרבה גשם, והכנו עוגה בבית.
-  - הייתה שמש, אז הלכנו לים.
-  - ירד גשם, אבל הלכנו לים.
-  - נשארנו בבית, כי מג'ד היה חולה.
-  answer: 0
+  - 'התוצאה הגיעה: נכשלתי במבחן.'
+  - המבחן מחר, ואני מקווה לעבור.
+  - 'התוצאה הגיעה: עברתי את המבחן!'
+  - התוצאה עוד לא הגיעה.
+  answer: 2
+  explainHe: '{ar:النتيجة} = התוצאה, ו-{ar:نجحت بالامتحان} = עברתי את המבחן, מילה במילה "הצלחתי במבחן".'
+- kind: intro_card
+  item: c.fshilt
+- kind: intro_card
+  item: c.ndimt
+- kind: read_select
+  prompt:
+    ar: ما رحت على الحفلة، وندمت كتير.
+    heTranslit: מַא רֻחְת עַלַא אִלְחַפְלֶה, וּנְדִמְת כְּתִיר.
+    speaker: karim
+  options:
+  - הלכתי למסיבה, ומאוד התחרטתי.
+  - לא הלכתי למסיבה, ומאוד התחרטתי.
+  - לא הלכתי למסיבה, ושמחתי מאוד.
+  - לא הלכתי למסיבה, כי הייתי עייף.
+  answer: 1
+  explainHe: '{ar:ندمت} = התחרטתי, ו-{ar:ما رحت} = לא הלכתי.'
+- kind: intro_card
+  item: c.hatta_law
+- kind: intro_card
+  item: c.3ala_shart
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: نتيجة
+      heTranslit: נַתִיגֶ'ה
+    he: תוצאה
+  - ar:
+      ar: نجحت
+      heTranslit: נְג'ִחְת
+    he: הצלחתי
+  - ar:
+      ar: فشلت
+      heTranslit: פְשִלְת
+    he: נכשלתי
+  - ar:
+      ar: ندمت
+      heTranslit: נְדִמְת
+    he: התחרטתי
+  - ar:
+      ar: حتّى لو
+      heTranslit: חַתַּא לַו
+    he: אפילו אם
+- kind: fill_gap
+  sentence:
+    ar: ماشي، على شرط تيجي بكّير.
+    heTranslit: מַאשִי, עַלַא שַרְט תִּיגִ'י בַּכִּיר.
+    speaker: umm_samir
+  gapIndex: 2
+  options:
+  - حسب
+  - شرط
+  - بدل
+  answer: 1
+  meaningHe: (אום סמיר) בסדר, בתנאי {שתבוא|שתבואי} מוקדם.
+  explainHe: '{ar:على شرط} = בתנאי ש-. {ar:على حسب} היא "תלוי", ו-{ar:بدل ما} היא "במקום ש-".'
+- kind: tile_build
+  promptHe: התחרטתי שלא הלכתי איתכם
+  answer:
+    ar: ندمت إنّي ما رحت معكم.
+    heTranslit: נְדִמְת אִנִּי מַא רֻחְת מַעְכֻּם.
+  distractors:
+  - فشلت
+  - معي
+- kind: type_ar
+  promptHe: הצלחתי!
+  answers:
+  - نجحت
+  answersTranslit:
+  - נג'חת
+- kind: listen_type
+  audio:
+    ar: حتّى لو شتّت بكرا، بروح على الجامعة.
+    heTranslit: חַתַּא לַו שַתַּת בֻּכְּרַא, בְּרוּח עַלַא אִלְגַ'אמְעַה.
+    speaker: shir
+  answers:
+  - حتّى لو شتّت بكرا بروح على الجامعة
+  meaningHe: גם אם ירד גשם מחר, אני אלך לאוניברסיטה.
+- kind: say_he_to_ar
+  promptHe: נכשלתי, אבל לא התחרטתי
+  target:
+    ar: فشلت، بس ما ندمت.
+    heTranslit: פְשִלְת, בַּס מַא נְדִמְת.
+- kind: say_he_to_ar
+  promptHe: אני אלך, בתנאי שתבוא איתי (אומרים לכרים)
+  target:
+    ar: بروح، على شرط تيجي معي.
+    heTranslit: בְּרוּח, עַלַא שַרְט תִּיגִ'י מַעִי.
 - kind: speak_respond
   questionAudio:
-    ar: شو عملنا لمّا شتّت؟
-    heTranslit: שוּ עְמִלְנַא לַמַּא שַתַּת?
-    speaker: majd
+    ar: إجت نتيجة الامتحان؟
+    heTranslit: אִגַ'ת נַתִיגֶ'ת אִלְאִמְתִחַאן?
+    speaker: samira
   expected:
-  - ar: عملنا كعكة بالبيت.
-    heTranslit: עְמִלְנַא כַּעְכֶּה בִּלְבֵּית.
-  - ar: عملنا كعكة.
-    heTranslit: עְמִלְנַא כַּעְכֶּה.
-  promptHe: '{ענה|עני} במשפט קצר: מה עשו כשירד גשם? (נשארו בבית והכינו עוגה)'
+  - ar: آه! نجحت!
+    heTranslit: אַהּ! נְג'ִחְת!
+  - ar: آه، نجحت بالامتحان!
+    heTranslit: אַהּ, נְג'ִחְת בִּלְאִמְתִחַאן!
+  - ar: نجحت بالامتحان!
+    heTranslit: נְג'ִחְת בִּלְאִמְתִחַאן!
+  promptHe: 'סמירה שואלת אם הגיעה התוצאה של המבחן שלך. {ספר|ספרי} לה שעברת.'
