@@ -28,6 +28,11 @@ describe('provenItems (ADR 0027 §2)', () => {
     expect(provenItems(events, { 'w.a': fresh() }, t0).size).toBe(0);
   });
 
+  it('a good settled from a recognition-only answer (settleRecognitionGrade) never proves', () => {
+    const events = [session({ sessionKind: 'review', reviews: [{ ...r('w.a', 'good'), recognitionOnly: true }, r('w.b', 'good')] })];
+    expect([...provenItems(events, { 'w.a': fresh(), 'w.b': fresh() }, t0)]).toEqual(['w.b']);
+  });
+
   it('a unit test counts like any session', () => {
     const events = [session({ sessionKind: 'unittest', completedStep: false, reviews: [r('w.a', 'good')] })];
     expect(provenItems(events, { 'w.a': fresh() }, t0).has('w.a')).toBe(true);

@@ -39,7 +39,8 @@ export type LevelVocab = {
 };
 
 /**
- * Items the learner has proven: graded `good` or `easy` (first try, no hint, no lenient pass) in a session other than the
+ * Items the learner has proven: graded `good` or `easy` by recall (first try, no hint, no lenient pass; not a recognition-only
+ * answer that `settleRecognitionGrade` made a `good`) in a session other than the
  * one that introduced them, or carried in by a baseline in FSRS's review state; and not fading now (retrievability at
  * least `CORE_AT_RISK_R`). An item without a card is not proven (it was reset or never learned on this store).
  */
@@ -50,7 +51,8 @@ export function provenItems(events: readonly SyncEvent[], cards: Readonly<Record
       for (const [itemId, card] of Object.entries(e.cards)) if (card.state === REVIEW_STATE) graded.add(itemId);
     } else if (e.type === 'session') {
       const introduced = new Set(e.newItems ?? []);
-      for (const r of e.reviews) if ((r.grade === 'good' || r.grade === 'easy') && !introduced.has(r.itemId)) graded.add(r.itemId);
+      // A `good` settled from a recognition (`recognitionOnly`, `settleRecognitionGrade`) is no recall: it proves nothing.
+      for (const r of e.reviews) if ((r.grade === 'good' || r.grade === 'easy') && !r.recognitionOnly && !introduced.has(r.itemId)) graded.add(r.itemId);
     }
   }
   return notFading(graded, cards, now);

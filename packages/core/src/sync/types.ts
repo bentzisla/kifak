@@ -33,8 +33,10 @@ export type ReviewEntry = {
   /** ADR 0018 §3: a first-try correct choice in the session put this item next to its confusion partner `contrast`. */
   contrast?: string;
   /**
-   * ADR 0019 §3 as amended by decision D10: the `hard` came only from recognition, which moves a card only when it is due and
-   * never changes its difficulty (`GradeContext.recognitionOnly`). An older client reads the entry as a plain `hard`.
+   * ADR 0019 §3 as amended by decision D10: the grade came only from recognition. On a `hard` it moves a card only when it is
+   * due and never changes its difficulty (`GradeContext.recognitionOnly`); an older client reads the entry as a plain `hard`.
+   * On a `good` (a card's first graded answer, `settleRecognitionGrade`, since 1.10.82) it schedules as a plain `good`, and only
+   * tells the proven level (`provenItems`) that it was no recall.
    */
   recognitionOnly?: true;
 };

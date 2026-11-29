@@ -84,14 +84,14 @@ export async function gradeItemsDetailed(
   if (result.itemGrades.length === 0) return { applied: [], created: [] };
   const cards = await r.getCards([...new Set(result.itemGrades.map((g) => g.itemId))]);
   const warmupOnly = new Set(result.warmupItems ?? []);
-  // ADR 0019 §3: a recognition-only `hard` is `good` for a card that does not exist yet (`settleRecognitionGrade`); on a
-  // reviewed card it stays `hard` with `recognitionOnly`, which `review` applies only when the card is due (decision D10).
+  // ADR 0019 §3: a recognition-only `hard` is `good` for a card that does not exist yet or was never graded
+  // (`settleRecognitionGrade`); on a reviewed card it stays `hard`, which `review` applies only when the card is due
+  // (decision D10). Either way the grade keeps `recognitionOnly`: a settled `good` schedules the card as a `good` (live and in
+  // `replayCard`, which reads the same entry), but it is still no recall, so the proven level never counts it (ADR 0027 §2;
+  // since 1.10.74 a choice or a match right after the intro was written as a plain `good` and counted as proven).
   const grades = result.itemGrades
     .filter(({ itemId }) => cards[itemId] || !(existingOnly || warmupOnly.has(itemId)))
-    .map((g) => {
-      const grade = settleRecognitionGrade(g.grade, g.recognitionOnly, cards[g.itemId]);
-      return { ...g, grade, recognitionOnly: g.recognitionOnly === true && grade === 'hard' };
-    });
+    .map((g) => ({ ...g, grade: settleRecognitionGrade(g.grade, g.recognitionOnly, cards[g.itemId]), recognitionOnly: g.recognitionOnly === true }));
   const sameDayAs = (card: CardJson | undefined): boolean =>
     day !== undefined && dayOf !== undefined && card?.last_review != null && dayOf(new Date(card.last_review)) === day;
   const updates = grades.map(({ itemId, grade, recognitionOnly }) => {

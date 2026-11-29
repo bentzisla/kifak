@@ -11,6 +11,7 @@ import {
   lessonXpV2,
   newCard,
   recordActivity,
+  provenItems,
   review,
   reviewFor,
   toLocalDay,
@@ -827,13 +828,16 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
       expect(sameDay['w.a']).toEqual(first['w.a']);
       expect(sameDay['w.b']!.reps).toBe(first['w.b']!.reps);
       expect(sameDay['w.b']!.due).toBe(new Date(at(6, 10)).toISOString());
-      // A recognition-only `hard` on a card whose only grade is its intro is its first graded answer: applied and logged as `good`.
+      // A recognition-only `hard` on a card whose only grade is its intro is its first graded answer: applied and logged as
+      // `good`, still marked `recognitionOnly` so the proven level does not count it (ADR 0027 §2).
       await play({ kind: 'review' }, summary({ itemGrades: [{ itemId: 'w.a', grade: 'hard', recognitionOnly: true }] }), at(6, 8));
       const firstGraded = (await repo.getCards(['w.a']))['w.a']!;
       expect(firstGraded.reps).toBe(first['w.a']!.reps + 1);
+      expect(firstGraded).toEqual(review(first['w.a']!, 'good', at(6, 8)));
       let events = await repo.listEvents();
       let last = events[events.length - 1]!;
-      expect(last.type === 'session' && last.reviews).toEqual([{ itemId: 'w.a', grade: 'good', at: at(6, 8).toISOString() }]);
+      expect(last.type === 'session' && last.reviews).toEqual([{ itemId: 'w.a', grade: 'good', at: at(6, 8).toISOString(), recognitionOnly: true }]);
+      expect(provenItems([last], await repo.getCards(), at(6, 9)).has('w.a')).toBe(false);
       // A recognition-only `hard` the next day, before that card is due, changes nothing but is logged as such.
       await play({ kind: 'review' }, summary({ itemGrades: [{ itemId: 'w.a', grade: 'hard', recognitionOnly: true }] }), at(7, 8));
       expect((await repo.getCards(['w.a']))['w.a']).toEqual(firstGraded);
