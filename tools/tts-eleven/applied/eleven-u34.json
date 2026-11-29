@@ -2963,5 +2963,42 @@
   "take": "t1",
   "ar": "اوعى تنسى الملح!",
   "sent": "اِوْعَى تِنْسَى اِلْمِلْحْ!"
+ },
+ {
+  "key": "7449669a85a7b154",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "اوعى",
+  "sent": "إوْعَا"
+ },
+ {
+  "key": "8af660ab7b43cb65",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "اوعي",
+  "sent": "اِوْعِي!"
+ },
+ {
+  "key": "4cd5d865086b7904",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "اسمعي، دوقي الرز، يا سميرة.",
+  "sent": "إسْمَعي، دُوئي الرُّزّ، يا سميرة."
+ },
+ {
+  "key": "572388a97f30965e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t3",
+  "ar": "دوق الرز!",
+  "sent": "دوق الرز!"
  }
 ]
