@@ -1,5 +1,5 @@
 import { compareText } from '../sync/order';
-import { isDue, retrievability, type CardJson } from './fsrs';
+import { DAY_MS, isDue, retrievability, type CardJson } from './fsrs';
 import { PRIORITY_WEIGHT, priorityWeight, type Importance, type ImportanceOf } from './importance';
 import { isMastered } from './mastery';
 import { PRACTICE_MAX_ITEMS, type ItemState } from './practice';
@@ -74,7 +74,7 @@ export interface WarmupPickOptions {
 /**
  * The items a lesson warm-up reviews (ADR 0012 §4), at most `limit` (never above 15), most neglected first:
  *  - eligible: an item that is due (`isDue`, FSRS date or the 60-day rule), or one never graded since its introduction
- *    (`reps === 1`) that `WARMUP_UNTESTED_AFTER_LESSONS` or more lessons were completed after;
+ *    (`reps === 1`) that `WARMUP_UNTESTED_AFTER_LESSONS` or more lessons were completed after, at least a day ago;
  *  - a mastered item (`isMastered`) is never picked; a due one is not mastered, so a well-known word still comes back at
  *    its FSRS interval, just never in between;
  *  - ranked by `neglectScore` with `WARMUP_PRIORITY_WEIGHT`.
@@ -85,7 +85,13 @@ export function pickWarmupItems(states: readonly ItemState[], now: Date, limit: 
   const untested = (card: CardJson): boolean => {
     if (gradedReviews(card) !== 0 || !opts.lessonCompletedAt) return false;
     const last = card.last_review ? Date.parse(card.last_review) : NaN;
-    return Number.isFinite(last) && lessonsCompletedAfter(opts.lessonCompletedAt, last) >= WARMUP_UNTESTED_AFTER_LESSONS;
+    // A grade on the intro's own day changes nothing (decision D10, `sameDay`), so the item would be picked again in
+    // every warm-up that day: wait a full day since the intro.
+    return (
+      Number.isFinite(last) &&
+      now.getTime() - last >= DAY_MS &&
+      lessonsCompletedAfter(opts.lessonCompletedAt, last) >= WARMUP_UNTESTED_AFTER_LESSONS
+    );
   };
   const eligible = states.filter((s) => !isMastered(s.card, now) && (isDue(s.card, now) || untested(s.card)));
   return rankByNeglect(eligible, now, opts.importanceOf, WARMUP_PRIORITY_WEIGHT).slice(0, cap);

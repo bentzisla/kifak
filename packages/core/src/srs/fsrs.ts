@@ -34,7 +34,7 @@ const SHORT_TERM = { enable_short_term: false } as const;
 const scheduler = fsrs(generatorParameters(SHORT_TERM));
 /** One scheduler per importance tier (ADR 0008 §2), built on first use. Tier 3 is the stock scheduler. */
 const tierSchedulers = new Map<Importance, FSRS>([[DEFAULT_IMPORTANCE, scheduler]]);
-const DAY_MS = 86_400_000;
+export const DAY_MS = 86_400_000;
 const RATINGS = { again: Rating.Again, hard: Rating.Hard, good: Rating.Good, easy: Rating.Easy } as const;
 
 function toJson(card: Card): CardJson {
@@ -168,8 +168,13 @@ export function retrievability(card: CardJson, now: Date): number {
  * card has to start somewhere, and its intro card was the first exposure. On a reviewed card it stays `hard`, and `review`
  * with `recognitionOnly` decides what it does (decision D10: nothing before the card is due, then a `hard` step that keeps
  * the difficulty).
+ *
+ * "Never reviewed" includes a card whose only grade is its first exposure (`reps <= 1`): without learning steps (D1) that
+ * card is already in `Review`, but no answer has been graded on it yet. Kept `hard`, the grade changed nothing on it before
+ * its due date, so the lesson warm-up's "never graded since its intro" rule (ADR 0012 §4, `pickWarmupItems`) kept picking
+ * the same words lesson after lesson however often the learner got them right.
  */
 export function settleRecognitionGrade(grade: Grade, recognitionOnly: boolean | undefined, card: CardJson | undefined): Grade {
   if (!recognitionOnly || grade !== 'hard') return grade;
-  return card && card.state === State.Review ? 'hard' : 'good';
+  return card && card.state === State.Review && card.reps > 1 ? 'hard' : 'good';
 }
