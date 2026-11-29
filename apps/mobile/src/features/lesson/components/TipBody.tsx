@@ -145,25 +145,28 @@ export function RichLines({
   variant,
   color,
   translit,
+  style,
 }: {
   lines: readonly string[];
   variant: 'heBody' | 'heSmall';
   color?: string;
   translit?: RunTranslit;
+  /** The type in place of the variant's, for every line and its bullet (the deep lesson's tutor text). */
+  style?: { fontFamily: string; fontSize: number; lineHeight: number };
 }) {
   return (
     <>
       {lines.map((raw, i) => {
         const item = raw.startsWith('- ');
         const line = RLM + markArabic(item ? raw.slice(2) : raw);
-        if (!item) return <RichLine key={i} line={line} variant={variant} color={color} translit={translit} />;
+        if (!item) return <RichLine key={i} line={line} variant={variant} color={color} translit={translit} style={style} />;
         return (
           <View key={i} style={styles.item}>
-            <AppText variant={variant} color="primary">
+            <AppText variant={variant} color="primary" style={style && { fontSize: style.fontSize, lineHeight: style.lineHeight }}>
               •
             </AppText>
             <View style={{ flex: 1 }}>
-              <RichLine line={line} variant={variant} color={color} translit={translit} />
+              <RichLine line={line} variant={variant} color={color} translit={translit} style={style} />
             </View>
           </View>
         );

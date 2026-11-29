@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { noteLines, tipLines } from './tipLines';
+import { hasListItems, noteLines, tipLines } from './tipLines';
 
 describe('tipLines', () => {
   it('puts each sentence of a one-paragraph body on its own line', () => {
@@ -18,6 +18,15 @@ describe('tipLines', () => {
   });
   it('splits right after a span that ends a sentence', () => {
     expect(tipLines('אומרים {ar:شو؟} ואז. {b:כן}. שתיים')).toEqual(['אומרים {ar:شو؟} ואז.', '{b:כן}.', 'שתיים']);
+  });
+});
+
+describe('hasListItems', () => {
+  it('finds a line that starts with "- ", and only at the start of a line', () => {
+    expect(hasListItems('שלוש מילים:\n- {ar:زبّط} = תסדר!\n- {ar:انزبط} = הסתדר')).toBe(true);
+    expect(hasListItems('- רק פריט אחד')).toBe(true);
+    expect(hasListItems('ז-ב-ט, שורש אחד.\nבלי רשימה - רק מקף באמצע.')).toBe(false);
+    expect(hasListItems('שורה אחת')).toBe(false);
   });
 });
 

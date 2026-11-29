@@ -29,3 +29,8 @@ export function noteLines(text: string): string[] {
     .map((l) => l.trim())
     .filter(Boolean);
 }
+
+/** True when one of the author's lines is a list item ("- "), which is drawn with a bullet. */
+export function hasListItems(text: string): boolean {
+  return noteLines(text).some((l) => l.startsWith('- '));
+}
