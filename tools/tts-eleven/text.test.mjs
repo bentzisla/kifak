@@ -123,6 +123,11 @@ test('--vowel: the article ا the heTranslit leaves out, a long vowel the Arabic
   // before ش the article stays written (PR 350: إشّغُل broke الشغل; Ben picked الشُّغُل, u36 round 2)
   assert.equal(vt('بترك الشغل', "בַּתְרֻכּ אִשֻּׁע'וֹל"), 'بَتْرُكْ الشُّغُلْ');
   assert.equal(vt('مش مشكلة', 'מִש מֻשְכְּלֶה'), 'مِشْ مُشْكْلِهْ');
+  // after a prefix too: the prefix keeps its vowel, the article is written after it (u36 l16 بالسيّارة, 2026-11-29)
+  assert.equal(vt('منروح بالسيّارة', 'מִנְרוּח בִּסַּיַּארַה'), 'مِنْرُوحْ بِالسَّيَّارَه');
+  assert.equal(vt('بالشغل', "בִּשֻּׁע'וֹל"), 'بِالشُّغُلْ');
+  // ل is not rewritten: الليل already writes both ل, and the word goes out as it was
+  assert.equal(vt('بالليل', 'בִּלֵּיל'), 'بالليل');
 });
 
 test('--vowel: a word whose letters do not pair up stays as it was, and a table row still wins', () => {

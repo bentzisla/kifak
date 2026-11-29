@@ -109,6 +109,11 @@ export function vowelize(arWord, heWord) {
 //     assimilated: the article stays written and the rest is vowelled with the sun letter doubled (الشغل אִשֻּׁע'וֹל →
 //     الشُّغُلْ). Ben picked الشُّغُل for Karim's أنا بحبّ الشغل معك, where every إ spelling failed (3f2c4f0f5eaa50ce.t2,
 //     u36 round 2, 2026-11-27); without it the word would go out bare and lose its ة (الدكتورة read -at, u37 v6).
+//     The same after a one-letter prefix (بالسيّارة בִּסַּיַּארַה → بِالسَّيَّارَه): the prefix keeps its vowel and the article
+//     is written after it. Without this, vowelize paired the article's ل with the sun letter's point and sent بِالَسَيارَه
+//     (u36 l16, 2026-11-29), or left the word bare (بالشغل).
+const prefixAssimilated = /^[א-ת][ְ-ׇֻׁׂ]*([א-ת])[ְ-ׇֻׁׂ]*ּ/;
+const sunHe = { س: 'ס', ش: 'ש', ص: 'צ', ض: 'צ', ز: 'ז', ر: 'ר', د: 'ד', ذ: 'דז', ن: 'נ', ظ: 'טז', ت: 'ת', ث: 'ת', ط: 'ט' };
 export function vowelizeWord(arWord, heWord) {
   const sun = heWord.match(startsAssimilated);
   const art = arWord.match(/^ال([^\sً-ْ])/);
@@ -116,6 +121,13 @@ export function vowelizeWord(arWord, heWord) {
     const stem = arWord.slice(2).replace(/^([^\sً-ْ])ّ?/, '$1ّ');
     const out = vowelize(stem, heWord.replace(/^אִ/, ''));
     if (out !== stem) return `ال${out}`;
+  }
+  const pre = arWord.match(/^([وبلفك])ال([^\sً-ْ])/);
+  const preSun = heWord.match(prefixAssimilated);
+  if (pre && preSun && sunHe[pre[2]]?.includes(preSun[1])) {
+    const stem = pre[1] + arWord.slice(3).replace(/^([^\sً-ْ])ّ?/, '$1ّ');
+    const out = vowelize(stem, heWord);
+    if (out !== stem) return out.replace(/^([^\sً-ْ][ً-ْ]*)/, '$1ال');
   }
   return vowelize(arWord, heWord);
 }
