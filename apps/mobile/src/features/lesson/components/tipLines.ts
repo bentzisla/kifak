@@ -6,7 +6,7 @@ const MARKER = /(\{(?:ar|b):[^}]*\})/;
  * the split left both halves as raw markup).
  */
 export function tipLines(text: string): string[] {
-  if (text.includes('\n')) return text.split('\n').map((l) => l.trim()).filter(Boolean);
+  if (text.includes('\n')) return noteLines(text);
   const lines: string[] = [''];
   for (const part of text.split(MARKER)) {
     if (MARKER.test(part) && part.startsWith('{')) {
@@ -20,4 +20,12 @@ export function tipLines(text: string): string[] {
     if (/[.?!]\s+$/.test(part)) lines.push('');
   }
   return lines.map((l) => l.trim()).filter(Boolean);
+}
+
+/** The author's own lines and no more: the "למה?" note after an answer keeps a one-paragraph text as one line. */
+export function noteLines(text: string): string[] {
+  return text
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
 }

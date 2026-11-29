@@ -131,7 +131,29 @@ export function TipBody({
   const translit = useRunTranslit(undefined, context);
   return (
     <View style={[styles.wrap, relaxed && styles.relaxed]}>
-      {tipLines(text).map((raw, i) => {
+      <RichLines lines={tipLines(text)} variant={variant} color={color} translit={translit} />
+    </View>
+  );
+}
+
+/**
+ * Lines of Hebrew copy, one `RichLine` each, as children of the caller's view: a line starting with "- " is a list item
+ * (bullet on the right edge), the same in a tip card and in the "למה?" note after an answer.
+ */
+export function RichLines({
+  lines,
+  variant,
+  color,
+  translit,
+}: {
+  lines: readonly string[];
+  variant: 'heBody' | 'heSmall';
+  color?: string;
+  translit?: RunTranslit;
+}) {
+  return (
+    <>
+      {lines.map((raw, i) => {
         const item = raw.startsWith('- ');
         const line = RLM + markArabic(item ? raw.slice(2) : raw);
         if (!item) return <RichLine key={i} line={line} variant={variant} color={color} translit={translit} />;
@@ -146,7 +168,7 @@ export function TipBody({
           </View>
         );
       })}
-    </View>
+    </>
   );
 }
 

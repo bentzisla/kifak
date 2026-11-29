@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { tipLines } from './tipLines';
+import { noteLines, tipLines } from './tipLines';
 
 describe('tipLines', () => {
   it('puts each sentence of a one-paragraph body on its own line', () => {
@@ -18,5 +18,18 @@ describe('tipLines', () => {
   });
   it('splits right after a span that ends a sentence', () => {
     expect(tipLines('אומרים {ar:شو؟} ואז. {b:כן}. שתיים')).toEqual(['אומרים {ar:شو؟} ואז.', '{b:כן}.', 'שתיים']);
+  });
+});
+
+describe('noteLines', () => {
+  it('keeps a one-paragraph note as one line', () => {
+    expect(noteLines('אחת. שתיים? שלוש!')).toEqual(['אחת. שתיים? שלוש!']);
+  });
+  it('splits only where the author broke the line, list items included', () => {
+    expect(noteLines('המשפטים האחרים:\n- {ar:بالآخر نمت} = בסוף ישנתי.\n\n  סוף.  ')).toEqual([
+      'המשפטים האחרים:',
+      '- {ar:بالآخر نمت} = בסוף ישנתי.',
+      'סוף.',
+    ]);
   });
 });
