@@ -815,36 +815,36 @@ words:
   - { level: B2, ar: مستوي, he: "מבושל, מוכן", plan: u61 }
   - { level: B2, ar: نيّ, he: "נא, לא מבושל", plan: u61 }
   - { level: B1, ar: بالراحة, he: "בעדינות, בלי למהר", items: [w.bilraa7a] }
-  # Planned: u35 (אותו, לו, לי, docs/07 §5)
-  - { level: B1, ar: ورجى, he: הראה, plan: u35 }
-  - { level: B1, ar: خبّر, he: "סיפר, הודיע", plan: u35 }
-  - { level: B1, ar: ردّ, he: "השיב, ענה", plan: u35 }
-  - { level: B1, ar: رجّع, he: החזיר, plan: u35 }
-  - { level: B1, ar: وصّل, he: "הסיע, העביר", plan: u35 }
-  - { level: B1, ar: استلف, he: לווה, plan: u35 }
-  - { level: B1, ar: ديّن, he: הלווה, plan: u35 }
-  - { level: B1, ar: هدى, he: נתן במתנה, plan: u35 }
-  - { level: B1, ar: فهّم, he: "הסביר, הבהיר", plan: u35 }
-  - { level: B1, ar: وعد, he: הבטיח, plan: u35 }
-  - { level: B1, ar: سامح, he: סלח, plan: u35 }
-  - { level: B1, ar: شكر, he: הודה, plan: u35 }
-  - { level: B1, ar: سلّم على, he: "בירך לשלום, מסר ד\"ש", plan: u35 }
-  - { level: B1, ar: دقّ, he: "צלצל, דפק", plan: u35 }
-  - { level: B1, ar: ناول, he: "הגיש, העביר", plan: u35 }
+  # u35 (אותו, לו, לי, docs/07 §5): every planned word is taught (2026-11-29)
+  - { level: B1, ar: ورجى, he: הראה, items: [c.warjeeni], lemma: true }
+  - { level: B1, ar: خبّر, he: "סיפר, הודיע", items: [c.khabbirni], lemma: true }
+  - { level: B1, ar: ردّ, he: "השיב, ענה", items: [c.rudd, c.ma_radd_3alayy] }
+  - { level: B1, ar: رجّع, he: החזיר, items: [c.rajji3li_yaah, c.barajji3lak_yaah], lemma: true }
+  - { level: B1, ar: وصّل, he: "הסיע, העביר", items: [c.bwassilak], lemma: true }
+  - { level: B1, ar: استلف, he: לווה, items: [f.mumkin_astalif_X], lemma: true }
+  - { level: B1, ar: ديّن, he: הלווה, items: [f.btdayyinni_X], lemma: true }
+  - { level: B1, ar: هدى, he: נתן במתנה, items: [c.hadatni], lemma: true }
+  - { level: B1, ar: فهّم, he: "הסביר, הבהיר", items: [c.fahhimni], lemma: true }
+  - { level: B1, ar: وعد, he: הבטיח, items: [c.boo3dak], lemma: true }
+  - { level: B1, ar: سامح, he: סלח, items: [c.samehni], lemma: true }
+  - { level: B1, ar: شكر, he: הודה, items: [c.shakart], lemma: true }
+  - { level: B1, ar: سلّم على, he: "בירך לשלום, מסר ד\"ש", items: [f.sallimli_3ala_X], lemma: true }
+  - { level: B1, ar: دقّ, he: "צלצל, דפק", items: [c.da22eetillo], lemma: true }
+  - { level: B1, ar: ناول, he: "הגיש, העביר", items: [c.naawilni], lemma: true }
   - { level: B1, ar: ضيّع, he: איבד, items: [c.dayya3t], lemma: true }
-  - { level: B1, ar: لاقى, he: מצא, plan: u35 }
-  - { level: B1, ar: مسك, he: "תפס, החזיק", plan: u35 }
-  - { level: B1, ar: كبّ, he: "זרק, שפך", plan: u35 }
-  - { level: B1, ar: خبّى, he: החביא, plan: u35 }
-  - { level: B1, ar: فتّش على, he: חיפש, plan: u35 }
-  - { level: B1, ar: ذكّر, he: הזכיר ל-, plan: u35 }
+  - { level: B1, ar: لاقى, he: מצא, items: [c.la2eet], lemma: true }
+  - { level: B1, ar: مسك, he: "תפס, החזיק", items: [c.imsik], lemma: true }
+  - { level: B1, ar: كبّ, he: "זרק, שפך", items: [c.kabbeet], lemma: true }
+  - { level: B1, ar: خبّى, he: החביא, items: [c.khabbeet], lemma: true }
+  - { level: B1, ar: فتّش على, he: חיפש, items: [c.bdawwer_3ala, c.dawwart], lemma: true, note: "taught as دوّر على; فتّشت is c.dawwart's hearAlso" }
+  - { level: B1, ar: ذكّر, he: הזכיר ל-, items: [c.zakkirni], lemma: true }
   - { level: B1, ar: مفاجأة, he: הפתעה, items: [w.mfaaja2a] }
   - { level: B1, ar: شمعة, he: נר, items: [w.sham3a] }
   - { level: B1, ar: سرّ, he: סוד, items: [w.sirr] }
-  - { level: B1, ar: خبر, he: "ידיעה, חדשה", plan: u35 }
+  - { level: B1, ar: خبر, he: "ידיעה, חדשה", items: [w.khabar] }
   - { level: B1, ar: ياه, he: "אותו (אחרי \"לי\", \"לך\")", items: [g.yaah, c.aateeni_yaah], lemma: true }
-  - { level: B1, ar: ياها, he: "אותה (אחרי \"לי\", \"לך\")", plan: u35 }
-  - { level: B1, ar: علبة, he: קופסה, plan: u35 }
+  - { level: B1, ar: ياها, he: "אותה (אחרי \"לי\", \"לך\")", items: [g.yaah] }
+  - { level: B1, ar: علبة, he: קופסה, items: [w.3ilbe] }
   # Planned: u36 (אם ולו, docs/07 §5)
   - { level: B1, ar: لولا, he: לולא, items: [c.lawlaak, f.lawla_X], lemma: true }
   - { level: B1, ar: وإلّا, he: "אחרת, או ש-", items: [c.willa] }

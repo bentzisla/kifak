@@ -1,0 +1,143 @@
+id: u35.l17
+type: grammar
+titleHe: לי, לו, לה, לך
+newItems: []
+reviewItems:
+- c.ultillo
+- c.jibtillak
+- c.ba3atatli
+- c.ishtareetilha
+- c.shu_ajeeblha
+- c.jeebli
+- c.ulli
+- c.ihkeeli
+- c.ba3attlak
+exercises:
+- kind: tip_card
+  titleHe: למי?
+  bodyHe: |-
+    אותו פועל, וסיומת שמשנה למי:
+    - {ar:جيبلي} = תביא לי
+    - {ar:جبتلّو} = הבאתי לו
+    - {ar:جبتلها} = הבאתי לה
+    - {ar:جبتلّك} = הבאתי לך
+    אותו דבר עם {ar:قلت}, {ar:بعتت} ו-{ar:اشتريت}.
+  examples:
+  - ar: جبتلّو هديّة.
+    heTranslit: ג'ִבְּתִלּוֹ הַדִיֶּה.
+    meaningHe: הבאתי לו מתנה.
+    speaker: karim
+  - ar: جبتلها فستان.
+    heTranslit: ג'ִבְּתִלְהַא פֻסְתַאן.
+    meaningHe: הבאתי לה שמלה.
+    speaker: samira
+- kind: fill_gap
+  sentence:
+    ar: عيد ميلاد جودي، جبتلها فستان.
+    heTranslit: עִיד מִילַאד ג'וּדִי, ג'ִבְּתִלְהַא פֻסְתַאן.
+    speaker: samira
+  gapIndex: 3
+  options:
+  - جبتلّو
+  - جبتلها
+  - جبتلّك
+  answer: 1
+  meaningHe: יום ההולדת של ג'ודי, הבאתי לה שמלה.
+  explainHe: ג'ודי היא בת, ולכן "לה" = {ar:لها}.
+- kind: fill_gap
+  sentence:
+    ar: 'قلتلّو لمجد: الحفلة بكرا.'
+    heTranslit: 'אֻלְתִלּוֹ לְמַג''ְד: אִלְחַפְלֶה בֻּכְּרַא.'
+    speaker: karim
+  gapIndex: 0
+  options:
+  - قلتلّو
+  - قلتلها
+  - قلّي
+  answer: 0
+  meaningHe: 'אמרתי למג''ד: המסיבה מחר.'
+  explainHe: מג'ד הוא בן, ולכן "לו" = {ar:لّو}.
+- kind: tile_build
+  promptHe: מה להביא לה? אולי שמלה
+  answer:
+    ar: شو أجيبلها؟ يمكن فستان.
+    heTranslit: שוּ אַג'ִיבְּלְהַא? יִמְכִּן פֻסְתַאן.
+  distractors:
+  - جيبلي
+  - ياه
+- kind: say_he_to_ar
+  promptHe: קניתי לה שמלה
+  target:
+    ar: اشتريتلها فستان.
+    heTranslit: אִשְתַרֵיתִלְהַא פֻסְתַאן.
+- kind: say_he_to_ar
+  promptHe: '{תביא לי|תביאי לי} את הטלפון, בבקשה'
+  target:
+    ar: جيبلي التلفون، لو سمحت. / جيبيلي التلفون، لو سمحتِ.
+    heTranslit: ג'ִיבְּלִי אִתִּלִפוֹן, לַו סַמַחְת. / ג'ִיבִּילִי אִתִּלִפוֹן, לַו סַמַחְתִי.
+    byGender:
+      m:
+        ar: جيبلي التلفون، لو سمحت.
+        heTranslit: ג'ִיבְּלִי אִתִּלִפוֹן, לַו סַמַחְת.
+      f:
+        ar: جيبيلي التلفون، لو سمحتِ.
+        heTranslit: ג'ִיבִּילִי אִתִּלִפוֹן, לַו סַמַחְתִי.
+- kind: what_would_you_say
+  situationHe: סמירה שואלת מה אמרת לכרים על המסיבה. מה {תענה|תעני}?
+  options:
+  - ar: قلتلّو يوم السبت.
+    heTranslit: אֻלְתִלּוֹ יוֹם אִסַּבְּת.
+  - ar: قلتلها يوم السبت.
+    heTranslit: אֻלְתִלְהַא יוֹם אִסַּבְּת.
+  - ar: قلّي يوم السبت.
+    heTranslit: אֻלִּי יוֹם אִסַּבְּת.
+  - ar: بعتتلي يوم السبت.
+    heTranslit: בַּעַתַתְלִי יוֹם אִסַּבְּת.
+  answer: 0
+- kind: type_ar
+  promptHe: '{ספר לי|ספרי לי}'
+  answers:
+  - احكيلي
+  answersTranslit:
+  - אחכילי
+- kind: tile_build_he
+  prompt:
+    ar: سميرة بعتتلي رسالة، وقلتلها آه.
+    heTranslit: סַמִירַה בַּעַתַתְלִי רִסַאלֶה, וּאֻלְתִלְהַא אַהּ.
+    speaker: shir
+  answerHe: סמירה שלחה לי הודעה, ואמרתי לה כן
+  distractorsHe:
+  - לו
+  - שלחתי
+- kind: say_he_to_ar
+  promptHe: סמירה שלחה לי תמונה
+  target:
+    ar: سميرة بعتتلي صورة.
+    heTranslit: סַמִירַה בַּעַתַתְלִי צוּרַה.
+- kind: listen_select
+  prompt:
+    ar: جبتلّو هديّة، بس نسيتها بالبيت.
+    heTranslit: ג'ִבְּתִלּוֹ הַדִיֶּה, בַּס נְסִיתְהַא בִּלְבֵּית.
+    speaker: karim
+  options:
+  - הבאתי לו מתנה, אבל שכחתי אותה בבית.
+  - הבאתי לה מתנה, והיא בבית.
+  - הוא הביא לי מתנה, אבל שכחתי אותה.
+  - לא הבאתי לו מתנה.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: אמרתי לו את זה אתמול
+  target:
+    ar: قلتلّو مبارح.
+    heTranslit: אֻלְתִלּוֹ מְבַּארֵח.
+- kind: speak_respond
+  questionAudio:
+    ar: بكرا عيد ميلاد جودي. شو أجيبلها؟
+    heTranslit: בֻּכְּרַא עִיד מִילַאד ג'וּדִי. שוּ אַג'ִיבְּלְהַא?
+    speaker: samira
+  expected:
+  - ar: جيبيلها فستان!
+    heTranslit: ג'ִיבִּילְהַא פֻסְתַאן!
+  - ar: شو رأيك بفستان؟
+    heTranslit: שוּ רַאְיִכּ בִּפֻסְתַאן?
+  promptHe: 'סמירה שואלת מה הבאת לג''ודי. {ענה|עני}: הבאתי לה משחק, או: קניתי לה שמלה.'

@@ -1,163 +1,143 @@
 id: u35.l12
-type: story
-titleHe: כרים מספר לגלעד
+type: grammar
+titleHe: בונים משפטים עם אותו ולו
 newItems: []
 reviewItems:
-- c.ihkeeli
-- c.ba3atatli
 - c.shufto
+- c.jibto
+- c.nseeto
 - c.ultillo
-- c.bahibbha
-- c.3ajabha
-- w.fustaan
-- w.hafle
-- c.bta3rifni
-- c.ba3rfo
+- c.jibtillak
+- c.ihkeeli
+- c.ulli
+- c.bshoofak
+- c.yalla
+- w.bukra
+- w.hdiyye
 exercises:
-- kind: story
-  titleHe: כרים מספר לגלעד
-  sceneHe: יום ראשון בבוקר, בעבודה בחיפה. גלעד שואל את כרים איך היה בסוף השבוע.
-  lines:
-  - speaker: gilad
-    text:
-      ar: صباح الخير يا كريم! كيف كانت الحفلة؟ احكيلي!
-      heTranslit: צַבַּאח אִלְח'ֵיר יַא כַּרִים! כִּיף כַּאנַת אִלְחַפְלֶה? אִחְכִּילִי!
-    phrases:
-    - ar: صباح الخير يا كريم!
-      he: בוקר טוב, כרים!
-    - ar: كيف كانت الحفلة؟ احكيلي!
-      he: איך היה במסיבה? ספר לי!
-  - speaker: karim
-    text:
-      ar: كانت حلوة كتير. جودي كانت مبسوطة.
-      heTranslit: כַּאנַת חִלְוֶה כְּתִיר. ג'וּדִי כַּאנַת מַבְּסוּטַה.
-    phrases:
-    - ar: كانت حلوة كتير.
-      he: היה מאוד נחמד.
-    - ar: جودي كانت مبسوطة.
-      he: ג'ודי הייתה מרוצה.
-  - speaker: gilad
-    text:
-      ar: وشو جبتلها؟
-      heTranslit: וּשוּ ג'ִבְּתִלְהַא?
-    phrases:
-    - ar: وشو جبتلها؟
-      he: ומה הבאת לה?
-    check:
-      kind: reply
-      distractors:
-      - ar: بشوفك بكرا.
-        heTranslit: בְּשׁוּפַכּ בֻּכְּרַא.
-      - ar: ما تخاف.
-        heTranslit: מַא תְח'ַאף.
-  - speaker: karim
-    text:
-      ar: اشتريتلها فستان مع سميرة، وعجبها كتير.
-      heTranslit: אִשְתַרֵיתִלְהַא פֻסְתַאן מַע סַמִירַה, וּעַג'ַבְּהַא כְּתִיר.
-    phrases:
-    - ar: اشتريتلها فستان مع سميرة،
-      he: קניתי לה שמלה עם סמירה,
-    - ar: وعجبها كتير.
-      he: והיא אהבה אותה מאוד.
-    check:
-      kind: meaning
-      promptHe: עם מי כרים קנה את השמלה?
-      optionsHe:
-      - עם סמירה
-      - עם גלעד
-      - עם מג'ד
-      - לבד
-      answer: 0
-  - speaker: gilad
-    text:
-      ar: حلو! بعرف جودي؟
-      heTranslit: חִלוּ! בַּעְרֵף ג'וּדִי?
-    phrases:
-    - ar: حلو!
-      he: יפה!
-    - ar: بعرف جودي؟
-      he: אני מכיר את ג'ודי?
-  - speaker: karim
-    text:
-      ar: آه! شفتها عندي بالبيت.
-      heTranslit: אַהּ! שֻפְתְהַא עִנְדִי בִּלְבֵּית.
-    phrases:
-    - ar: آه!
-      he: כן!
-    - ar: شفتها عندي بالبيت.
-      he: ראית אותה אצלי בבית.
-    check:
-      kind: meaning
-      promptHe: איפה גלעד ראה את ג'ודי?
-      optionsHe:
-      - אצל כרים בבית
-      - במסיבה
-      - בעבודה
-      - בשוק
-      answer: 0
-  - speaker: gilad
-    text:
-      ar: آه! البنت الزغيرة؟ هي كمان بتعرفني!
-      heTranslit: אַהּ! אִלְבִּנְת אִזְּע'ִירֶה? הִיֶּה כַּמַאן בְּתַעְרְפְנִי!
-    phrases:
-    - ar: آه! البنت الزغيرة؟
-      he: אה! הילדה הקטנה?
-    - ar: هي كمان بتعرفني!
-      he: גם היא מכירה אותי!
-  - speaker: karim
-    text:
-      ar: أكيد! وسميرة بعتتلي صورة من الحفلة. شوف!
-      heTranslit: אַכִּיד! וּסַמִירַה בַּעַתַתְלִי צוּרַה מִן אִלְחַפְלֶה. שוּף!
-    phrases:
-    - ar: أكيد!
-      he: בטח!
-    - ar: وسميرة بعتتلي صورة من الحفلة.
-      he: וסמירה שלחה לי תמונה מהמסיבה.
-    - ar: شوف!
-      he: תראה!
-    check:
-      kind: build
-      distractors:
-      - بعتّلك
-      - رسالة
-  - speaker: gilad
-    text:
-      ar: يا سلام! الفستان بجنّن.
-      heTranslit: יַא סַלַאם! אִלְפֻסְתַאן בִּג'ַנֵּן.
-    phrases:
-    - ar: يا سلام!
-      he: וואו!
-    - ar: الفستان بجنّن.
-      he: השמלה מהממת.
-  - speaker: karim
-    text:
-      ar: صح؟ يلّا، بعتّلك ياها على الواتساب.
-      heTranslit: צַח? יַלַּא, בַּעַתְּלַכּ יַאהַא עַלַא אִלְוַאתְסַאפּ.
-    phrases:
-    - ar: صح؟
-      he: נכון?
-    - ar: يلّا، بعتّلك ياها على الواتساب.
-      he: הנה, שלחתי לך אותה בוואטסאפ.
-- kind: translate_select
-  promptHe: מה סמירה שלחה לכרים?
+- kind: tip_card
+  titleHe: משפטים חדשים מחלקים מוכרים
+  bodyHe: |-
+    יש לך את הסיומות, ויש לך הרבה פעלים.
+    מחברים אותם למשפטים שעוד לא שמעת:
+    - {ar:بعرف} + {ar:ها} = {ar:بعرفها} (אני מכיר אותה)
+    - {ar:اشتريت} + {ar:و} = {ar:اشتريتو} (קניתי אותו)
+    - {ar:قلّي} + {ar:شو صار} = {ar:قلّي شو صار} (תגיד לי מה קרה)
+  examples:
+  - ar: بعرفها منيح.
+    heTranslit: בַּעְרְפְהַא מְנִיח.
+    meaningHe: אני מכיר אותה טוב.
+    speaker: karim
+  - ar: اشتريتو مبارح.
+    heTranslit: אִשְתַרֵיתוֹ מְבַּארֵח.
+    meaningHe: קניתי אותו אתמול.
+    speaker: samira
+- kind: listen_select
+  prompt:
+    ar: اشتريتو مبارح، بس نسيتو بالشغل.
+    heTranslit: אִשְתַרֵיתוֹ מְבַּארֵח, בַּס נְסִיתוֹ בִּשֻּׁע'וֹל.
+    speaker: karim
   options:
-  - ar: بعتتلو صورة من الحفلة.
-    heTranslit: בַּעַתַתְלוֹ צוּרַה מִן אִלְחַפְלֶה.
-  - ar: بعتتلو فستان.
-    heTranslit: בַּעַתַתְלוֹ פֻסְתַאן.
-  - ar: بعتتلو كعكة.
-    heTranslit: בַּעַתַתְלוֹ כַּעְכֶּה.
-  - ar: ما بعتتلو إشي.
-    heTranslit: מַא בַּעַתַתְלוֹ אִשִי.
+  - קניתי אותו אתמול, אבל שכחתי אותו בעבודה.
+  - קניתי אותה אתמול, אבל שכחתי אותה בבית.
+  - ראיתי אותו אתמול בעבודה.
+  - הבאתי אותו אתמול לעבודה.
   answer: 0
+- kind: tile_build
+  promptHe: אני {מכיר|מכירה} אותה, היא החברה שלי
+  answer:
+    ar: بعرفها، هي صاحبتي.
+    heTranslit: בַּעְרְפְהַא, הִיֶּה צַאחְבְּתִי.
+  distractors:
+  - بعرفو
+  - هو
+- kind: say_he_to_ar
+  promptHe: '{תגיד לי|תגידי לי}, מה קרה?'
+  target:
+    ar: قلّي، شو صار؟ / قوليلي، شو صار؟
+    heTranslit: אֻלִּי, שוּ צַאר? / אוּלִילִי, שוּ צַאר?
+    byGender:
+      m:
+        ar: قلّي، شو صار؟
+        heTranslit: אֻלִּי, שוּ צַאר?
+      f:
+        ar: قوليلي، شو صار؟
+        heTranslit: אוּלִילִי, שוּ צַאר?
+- kind: say_he_to_ar
+  promptHe: קניתי אותו אתמול
+  target:
+    ar: اشتريتو مبارح.
+    heTranslit: אִשְתַרֵיתוֹ מְבַּארֵח.
+- kind: fill_gap
+  sentence:
+    ar: جودي؟ شفتها اليوم الصبح.
+    heTranslit: ג'וּדִי? שֻפְתְהַא אִלְיוֹם אִצֻּבְּח.
+    speaker: samira
+  gapIndex: 1
+  options:
+  - شفتو
+  - شفتها
+  - شفتهم
+  answer: 1
+  meaningHe: ג'ודי? ראיתי אותה היום בבוקר.
+  explainHe: ג'ודי היא בת, ולכן {ar:شفتها}.
+- kind: type_ar
+  promptHe: ראיתי אותו
+  answers:
+  - شفتو
+  answersTranslit:
+  - שפתו
+- kind: tile_build_he
+  prompt:
+    ar: جبت المفتاح، بس نسيتو بالسيّارة.
+    heTranslit: ג'ִבְּת אִלְמִפְתַאח, בַּס נְסִיתוֹ בִּסַּיַּארַה.
+    speaker: karim
+  answerHe: הבאתי את המפתח, אבל שכחתי אותו באוטו
+  distractorsHe:
+  - אותה
+  - בבית
+- kind: say_he_to_ar
+  promptHe: ראיתי אותו, ואמרתי לו
+  target:
+    ar: شفتو، وقلتلّو.
+    heTranslit: שֻפְתוֹ, וּאֻלְתִלּוֹ.
+- kind: say_he_to_ar
+  promptHe: יאללה, נתראה מחר! (אומרים לכרים)
+  target:
+    ar: يلّا، بشوفك بكرا!
+    heTranslit: יַלַּא, בְּשׁוּפַכּ בֻּכְּרַא!
+- kind: what_would_you_say
+  situationHe: כרים מספר שקרה לו משהו מצחיק בעבודה, ו{אתה רוצה|את רוצה} לשמוע הכול. מה {תגיד|תגידי}?
+  options:
+  - ar: احكيلي!
+    heTranslit: אִחְכִּילִי!
+  - ar: قلتلّو.
+    heTranslit: אֻלְתִלּוֹ.
+  - ar: نسيتو.
+    heTranslit: נְסִיתוֹ.
+  - ar: بعتتلي.
+    heTranslit: בַּעַתַתְלִי.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: הבאתי לך מתנה! (אומרים לכרים)
+  target:
+    ar: جبتلّك هديّة!
+    heTranslit: ג'ִבְּתִלַּכּ הַדִיֶּה!
 - kind: speak_respond
   questionAudio:
-    ar: شو اشترى كريم لجودي؟
-    heTranslit: שוּ אִשְתַרַא כַּרִים לְג'וּדִי?
-    speaker: gilad
+    ar: وين الشنطة؟ جبتها؟ / وين الشنطة؟ جبتيها؟
+    heTranslit: וֵין אִשַּנְטַה? ג'ִבְּתְהַא? / וֵין אִשַּנְטַה? ג'ִבְּתִיהַא?
+    speaker: karim
+    byGender:
+      m:
+        ar: وين الشنطة؟ جبتها؟
+        heTranslit: וֵין אִשַּנְטַה? ג'ִבְּתְהַא?
+      f:
+        ar: وين الشنطة؟ جبتيها؟
+        heTranslit: וֵין אִשַּנְטַה? ג'ִבְּתִיהַא?
   expected:
-  - ar: فستان، وعجبها كتير.
-    heTranslit: פֻסְתַאן, וּעַג'ַבְּהַא כְּתִיר.
-  - ar: فستان.
-    heTranslit: פֻסְתַאן.
-  promptHe: '{ענה|עני} במשפט קצר: מה כרים קנה לג''ודי?'
+  - ar: آه، جبتها.
+    heTranslit: אַהּ, ג'ִבְּתְהַא.
+  - ar: لا، نسيتها بالبيت.
+    heTranslit: לַא, נְסִיתְהַא בִּלְבֵּית.
+  promptHe: 'כרים שואל אם הבאת את התיק. {ענה|עני}: כן, הבאתי אותו, או: לא, שכחתי אותו בבית.'

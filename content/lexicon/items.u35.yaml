@@ -477,3 +477,411 @@ items:
   tags:
   - u35
   reviewStatus: draft
+- id: c.warjeeni
+  kind: chunk
+  text:
+    ar: ورجيني
+    heTranslit: וַרְג'ִינִי
+  he:
+  - '{תראה|תראי} לי'
+  importance: 2
+  pos: phrase
+  msaContrast:
+    ar: أرني
+    note: כך כתוב בספרים; בדיבור אומרים {ar:ورجيني}
+  hearAlso:
+  - ar: فرجيني
+    heTranslit: פַרְג'ִינִי
+    region: גם כך אומרים, כמו {ar:بفرجيك}
+  audio: []
+  introducedIn: u35.l6
+  tags:
+  - u35
+  reviewStatus: draft
+- id: c.khabbirni
+  kind: chunk
+  text:
+    ar: خبّرني / خبّريني
+    heTranslit: ח'ַבִּרְנִי / ח'ַבְּרִינִי
+    byGender:
+      m:
+        ar: خبّرني
+        heTranslit: ח'ַבִּרְנִי
+      f:
+        ar: خبّريني
+        heTranslit: ח'ַבְּרִינִי
+  he:
+  - '{תודיע|תודיעי} לי'
+  - '{ספר|ספרי} לי'
+  importance: 2
+  pos: phrase
+  msaContrast:
+    ar: أخبرني
+    note: כך כתוב בספרים; בדיבור אומרים {ar:خبّرني}
+  audio: []
+  introducedIn: u35.l6
+  tags:
+  - u35
+  reviewStatus: draft
+- id: c.zakkirni
+  kind: chunk
+  text:
+    ar: ذكّرني / ذكّريني
+    heTranslit: זַכִּרְנִי / זַכְּרִינִי
+    byGender:
+      m:
+        ar: ذكّرني
+        heTranslit: זַכִּרְנִי
+      f:
+        ar: ذكّريني
+        heTranslit: זַכְּרִינִי
+  translitOverride: true
+  he:
+  - '{תזכיר|תזכירי} לי'
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u35.l6
+  tags:
+  - u35
+  reviewStatus: draft
+- id: c.fahhimni
+  kind: chunk
+  text:
+    ar: فهّمني / فهّميني
+    heTranslit: פַהִּמְנִי / פַהְּמִינִי
+    byGender:
+      m:
+        ar: فهّمني
+        heTranslit: פַהִּמְנִי
+      f:
+        ar: فهّميني
+        heTranslit: פַהְּמִינִי
+  he:
+  - '{תסביר|תסבירי} לי'
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u35.l6
+  tags:
+  - u35
+  reviewStatus: draft
+- id: c.naawilni
+  kind: chunk
+  text:
+    ar: ناولني / ناوليني
+    heTranslit: נַאוִלְנִי / נַאוְלִינִי
+    byGender:
+      m:
+        ar: ناولني
+        heTranslit: נַאוִלְנִי
+      f:
+        ar: ناوليني
+        heTranslit: נַאוְלִינִי
+  he:
+  - '{תעביר|תעבירי} לי'
+  - '{תגיש|תגישי} לי'
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u35.l6
+  tags:
+  - u35
+  reviewStatus: draft
+- id: c.imsik
+  kind: chunk
+  text:
+    ar: امسك / امسكي
+    heTranslit: אִמְסִכּ / אִמְסְכִּי
+    byGender:
+      m:
+        ar: امسك
+        heTranslit: אִמְסִכּ
+      f:
+        ar: امسكي
+        heTranslit: אִמְסְכִּי
+  he:
+  - '{תחזיק|תחזיקי}'
+  - '{תתפוס|תתפסי}'
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u35.l6
+  tags:
+  - u35
+  reviewStatus: draft
+- id: f.mumkin_astalif_X
+  kind: frame
+  text:
+    ar: ممكن أستلف ___؟
+    heTranslit: מֻמְכִּן אַסְתַלִף ___?
+  he:
+  - אפשר לשאול ___? (לקחת בהשאלה)
+  importance: 2
+  pos: phrase
+  msaContrast:
+    ar: هل يمكن أن أستعير ___؟
+    note: כך כתוב בספרים; בדיבור אומרים {ar:ممكن أستلف}
+  audio: []
+  introducedIn: u35.l7
+  tags:
+  - u35
+  reviewStatus: draft
+- id: f.btdayyinni_X
+  kind: frame
+  text:
+    ar: بتديّنّي ___؟ / بتديّنيني ___؟
+    heTranslit: בִּתְדַיִּנִּי ___? / בִּתְדַיְּנִינִי ___?
+    byGender:
+      m:
+        ar: بتديّنّي ___؟
+        heTranslit: בִּתְדַיִּנִּי ___?
+      f:
+        ar: بتديّنيني ___؟
+        heTranslit: בִּתְדַיְּנִינִי ___?
+  he:
+  - '{תלווה|תלווי} לי ___?'
+  importance: 3
+  pos: phrase
+  msaContrast:
+    ar: هل تقرضني ___؟
+    note: כך כתוב בספרים; בדיבור אומרים {ar:بتديّنّي}
+  audio: []
+  introducedIn: u35.l7
+  tags:
+  - u35
+  reviewStatus: draft
+- id: c.rajji3li_yaah
+  kind: chunk
+  text:
+    ar: رجّعلي ياه / رجّعيلي ياه
+    heTranslit: רַגִּ'עְלִי יַאה / רַגְּ'עִילִי יַאה
+  he:
+  - תחזיר לי אותו (לגבר) / תחזירי לי אותו (לאישה)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u35.l7
+  tags:
+  - u35
+  reviewStatus: draft
+- id: c.barajji3lak_yaah
+  kind: chunk
+  text:
+    ar: برجّعلك ياه / برجّعلِك ياه
+    heTranslit: בַּרַגִּ'עְלַכּ יַאה / בַּרַגִּ'עְלִכּ יַאה
+  he:
+  - אני אחזיר לך אותו (לגבר) / אני אחזיר לך אותו (לאישה)
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u35.l7
+  tags:
+  - u35
+  reviewStatus: draft
+- id: c.bwassilak
+  kind: chunk
+  text:
+    ar: بوصّلك / بوصّلِك
+    heTranslit: בַּוַצְּלַכּ / בַּוַצְּלִכּ
+    byGender:
+      m:
+        ar: بوصّلك
+        heTranslit: בַּוַצְּלַכּ
+      f:
+        ar: بوصّلِك
+        heTranslit: בַּוַצְּלִכּ
+  he:
+  - אני אסיע אותך
+  - אני אקפיץ אותך
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u35.l7
+  tags:
+  - u35
+  reviewStatus: draft
+- id: c.khabbeet
+  kind: chunk
+  text:
+    ar: خبّيت
+    heTranslit: ח'ַבֵּית
+  he:
+  - החבאתי
+  - החבאת (לגבר)
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u35.l8
+  tags:
+  - u35
+  reviewStatus: draft
+- id: w.3ilbe
+  kind: word
+  text:
+    ar: علبة
+    heTranslit: עִלְבֶּה
+  he:
+  - קופסה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u35.l8
+  tags:
+  - u35
+  reviewStatus: draft
+- id: c.dawwart
+  kind: chunk
+  text:
+    ar: دوّرت
+    heTranslit: דַוַּרְת
+  he:
+  - חיפשתי
+  - חיפשת (לגבר)
+  importance: 2
+  pos: verb
+  msaContrast:
+    ar: بحثت عن
+    note: נשמע כמו חדשות; אומרים {ar:دوّرت على}
+  hearAlso:
+  - ar: فتّشت
+    heTranslit: פַתַּשְׁת
+    region: גם כך אומרים "חיפשתי"
+  audio: []
+  introducedIn: u35.l8
+  tags:
+  - u35
+  reviewStatus: draft
+- id: c.kabbeet
+  kind: chunk
+  text:
+    ar: كبّيت
+    heTranslit: כַּבֵּית
+  he:
+  - זרקתי
+  - שפכתי
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u35.l8
+  tags:
+  - u35
+  reviewStatus: draft
+- id: c.hadatni
+  kind: chunk
+  text:
+    ar: هدتني
+    heTranslit: הַדַתְנִי
+  he:
+  - היא נתנה לי במתנה
+  importance: 4
+  pos: verb
+  msaContrast:
+    ar: أهدتني
+    note: כך כתוב בספרים; בדיבור אומרים {ar:هدتني}
+  audio: []
+  introducedIn: u35.l8
+  tags:
+  - u35
+  reviewStatus: draft
+- id: w.khabar
+  kind: word
+  text:
+    ar: خبر
+    heTranslit: ח'ַבַּר
+  he:
+  - חדשה
+  - ידיעה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u35.l9
+  tags:
+  - u35
+  reviewStatus: draft
+- id: f.sallimli_3ala_X
+  kind: frame
+  text:
+    ar: سلّملي على ___ / سلّميلي على ___
+    heTranslit: סַלִּמְלִי עַלַא ___ / סַלְּמִילִי עַלַא ___
+    byGender:
+      m:
+        ar: سلّملي على ___
+        heTranslit: סַלִּמְלִי עַלַא ___
+      f:
+        ar: سلّميلي على ___
+        heTranslit: סַלְּמִילִי עַלַא ___
+  he:
+  - '{תמסור|תמסרי} ד״ש ל___'
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u35.l9
+  tags:
+  - u35
+  reviewStatus: draft
+- id: c.allah_ysallmak
+  kind: chunk
+  text:
+    ar: الله يسلّمك / الله يسلّمِك
+    heTranslit: אַלְלַה יְסַלְּמַכּ / אַלְלַה יְסַלְּמִכּ
+    byGender:
+      m:
+        ar: الله يسلّمك
+        heTranslit: אַלְלַה יְסַלְּמַכּ
+      f:
+        ar: الله يسلّمِك
+        heTranslit: אַלְלַה יְסַלְּמִכּ
+  he:
+  - תודה (כשמוסרים לך ד״ש)
+  - שאלוהים ישמור עליך
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u35.l9
+  tags:
+  - u35
+  reviewStatus: draft
+- id: c.da22eetillo
+  kind: chunk
+  text:
+    ar: دقّيتلّو
+    heTranslit: דַאְאֵיתִלּוֹ
+  he:
+  - התקשרתי אליו
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u35.l9
+  tags:
+  - u35
+  reviewStatus: draft
+- id: c.ma_radd_3alayy
+  kind: chunk
+  text:
+    ar: ما ردّ عليّ
+    heTranslit: מַא רַדּ עַלַיּ
+  he:
+  - הוא לא ענה לי
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u35.l9
+  tags:
+  - u35
+  reviewStatus: draft
+- id: c.shakart
+  kind: chunk
+  text:
+    ar: شكرت
+    heTranslit: שַכַּרְת
+  he:
+  - הודיתי
+  - הודית (לגבר)
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u35.l9
+  tags:
+  - u35
+  reviewStatus: draft

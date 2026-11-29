@@ -1,163 +1,164 @@
 id: u35.l6
-type: story
-titleHe: מתנה לג'ודי
-newItems: []
+type: frame
+titleHe: תראה לי, תזכיר לי
+newItems:
+- c.warjeeni
+- c.khabbirni
+- c.zakkirni
+- c.fahhimni
+- c.naawilni
+- c.imsik
 reviewItems:
-- w.fustaan
-- w.mfaaja2a
-- c.shu_ajeeblha
-- c.aateeni_yaah
-- c.ba3teek_yaah
-- c.ishtareet
-- c.3ajabha
-- c.jibtillak
-- c.khalleeni_ashoof
-- c.kull_3aam_w_intu_bkheer
-- w.miyye
-- w.shekel
+- c.aateeni
+- c.bta3rifni
+- w.hdiyye
+- w.sura
+- c.ma_fhimt
+- c.kaman_marra
+- w.emta
+- w.jaay
+- w.bukra
+- w.issobh
+- c.shu_saar
+- w.milh
+- c.law_samaht
+- w.shante
+- w.shway
 exercises:
-- kind: story
-  titleHe: מתנה לג'ודי
-  sceneHe: מחר יום ההולדת של ג'ודי. סמירה וכרים מסתובבים בשוק בנצרת ומחפשים לה מתנה.
-  lines:
-  - speaker: narrator
-    text:
-      ar: سميرة وكريم بالسوق. بكرا عيد ميلاد جودي.
-      heTranslit: סַמִירַה וּכַּרִים בִּסּוּא. בֻּכְּרַא עִיד מִילַאד ג'וּדִי.
-    phrases:
-    - ar: سميرة وكريم بالسوق.
-      he: סמירה וכרים בשוק.
-    - ar: بكرا عيد ميلاد جودي.
-      he: מחר יום ההולדת של ג'ודי.
-  - speaker: karim
-    text:
-      ar: شو أجيبلها؟ أنا ما بعرف.
-      heTranslit: שוּ אַג'ִיבְּלְהַא? אַנַא מַא בַּעְרֵף.
-    phrases:
-    - ar: شو أجيبلها؟
-      he: מה להביא לה?
-    - ar: أنا ما بعرف.
-      he: אני לא יודע.
-  - speaker: samira
-    text:
-      ar: مبارح شفت فستان حلو كتير هون.
-      heTranslit: מְבַּארֵח שֻפְת פֻסְתַאן חִלוּ כְּתִיר הוֹן.
-    phrases:
-    - ar: مبارح شفت فستان
-      he: אתמול ראיתי שמלה
-    - ar: حلو كتير هون.
-      he: יפה מאוד כאן.
-    check:
-      kind: meaning
-      promptHe: מה סמירה ראתה אתמול בשוק?
-      optionsHe:
-      - שמלה יפה מאוד
-      - משחק חדש
-      - עוגה גדולה
-      - תיק יפה
-      answer: 0
-  - speaker: karim
-    text:
-      ar: وينو؟ أعطيني ياه، خلّيني أشوف.
-      heTranslit: וֵינוֹ? אַעְטִינִי יַאה, ח'ַלִּינִי אַשׁוּף.
-    phrases:
-    - ar: وينو؟
-      he: איפה היא?
-    - ar: أعطيني ياه، خلّيني أشوف.
-      he: תני לי אותה, תני לי לראות.
-    check:
-      kind: build
-      distractors:
-      - جيبلي
-      - ياها
-  - speaker: samira
-    text:
-      ar: هاد هو! بجنّن، صح؟
-      heTranslit: הַאד הֻוֶּה! בִּג'ַנֵּן, צַח?
-    phrases:
-    - ar: هاد هو!
-      he: הנה היא!
-    - ar: بجنّن، صح؟
-      he: מהממת, נכון?
-  - speaker: karim
-    text:
-      ar: حلو كتير! بس قدّيش؟
-      heTranslit: חִלוּ כְּתִיר! בַּס אַדֵּיש?
-    phrases:
-    - ar: حلو كتير!
-      he: יפה מאוד!
-    - ar: بس قدّيش؟
-      he: אבל כמה?
-  - speaker: samira
-    text:
-      ar: مية شيكل. ما تخاف، بعطيك النصّ.
-      heTranslit: מִיֶּה שֵׁיכֶּל. מַא תְח'ַאף, בַּעְטִיכּ אִנֻּצּ.
-    phrases:
-    - ar: مية شيكل.
-      he: מאה שקל.
-    - ar: ما تخاف، بعطيك النصّ.
-      he: אל תדאג, אני אתן לך חצי.
-    check:
-      kind: meaning
-      promptHe: כמה סמירה משלמת?
-      optionsHe:
-      - חצי
-      - הכול
-      - כלום
-      - עשרה שקלים
-      answer: 0
-  - speaker: karim
-    text:
-      ar: تمام! يلّا، اشتريتو.
-      heTranslit: תַמַאם! יַלַּא, אִשְתַרֵיתוֹ.
-    phrases:
-    - ar: تمام! يلّا، اشتريتو.
-      he: בסדר! יאללה, קניתי אותה.
-  - speaker: narrator
-    text:
-      ar: ثاني يوم، بالحفلة.
-      heTranslit: תַאנִי יוֹם, בִּלְחַפְלֶה.
-    phrases:
-    - ar: ثاني يوم، بالحفلة.
-      he: למחרת, במסיבה.
-  - speaker: karim
-    text:
-      ar: كلّ عام وإنتِ بخير يا جودي! جبتلِّك مفاجأة.
-      heTranslit: כֻּלּ עַאם וּאִנְתִ בִּח'ֵיר יַא ג'וּדִי! ג'ִבְּתִלִּכּ מְפַאגַ'אַה.
-    phrases:
-    - ar: كلّ عام وإنتِ بخير يا جودي!
-      he: מזל טוב, ג'ודי!
-    - ar: جبتلِّك مفاجأة.
-      he: הבאתי לך הפתעה.
-  - speaker: samira
-    text:
-      ar: شوف! عجبها كتير.
-      heTranslit: שוּף! עַג'ַבְּהַא כְּתִיר.
-    phrases:
-    - ar: شوف!
-      he: תראה!
-    - ar: عجبها كتير.
-      he: היא אהבה אותה מאוד.
-- kind: translate_select
-  promptHe: מה כרים אומר לג'ודי במסיבה?
+- kind: tip_card
+  titleHe: תראה לי, תזכיר לי
+  bodyHe: |-
+    רוצים לבקש ממישהו לעשות משהו בשבילכם: להראות לכם, להזכיר לכם, להסביר לכם.
+    מוסיפים לבקשה {ar:ني} (נִי), כמו ב-{ar:أعطيني} (אַעְטִינִי) = תן לי, שכבר למדתם:
+    - {ar:ورجيني} (וַרְג'ִינִי) = תראה לי
+    - {ar:خبّرني} (ח'ַבִּרְנִי) = תודיע לי
+    - {ar:ذكّرني} (זַכִּרְנִי) = תזכיר לי
+    - {ar:فهّمني} (פַהִּמְנִי) = תסביר לי
+    - {ar:ناولني} (נַאוִלְנִי) = תעביר לי
+    מה שמבלבל: מילה במילה {ar:ني} היא "אותי", כמו ב-{ar:بتعرفني} (אתה מכיר אותי?). {ar:ذكّرني} הוא "תזכיר אותי", ובעברית אומרים "תזכיר לי".
+    לאישה מוסיפים {ar:ي} לפני ה-{ar:ني}: {ar:ذكّريني} (זַכְּרִינִי). רק {ar:ورجيني} לא משתנה.
+  examples:
+  - ar: ورجيني الصورة.
+    heTranslit: וַרְג'ִינִי אִצּוּרַה.
+    meaningHe: תראה לי את התמונה.
+    speaker: samira
+  - ar: ذكّريني بكرا الصبح.
+    heTranslit: זַכְּרִינִי בֻּכְּרַא אִצֻּבְּח.
+    meaningHe: תזכירי לי מחר בבוקר.
+    speaker: karim
+- kind: intro_card
+  item: c.warjeeni
+- kind: intro_card
+  item: c.khabbirni
+- kind: listen_select
+  prompt:
+    ar: ورجيني الهديّة! بدّي أشوفها هلّق.
+    heTranslit: וַרְג'ִינִי אִלְהַדִיֶּה! בִּדִּי אַשוּפְהַא הַלַּא.
+    speaker: judy
   options:
-  - ar: جبتلِّك مفاجأة.
-    heTranslit: ג'ִבְּתִלִּכּ מְפַאגַ'אַה.
-  - ar: جيبيلي مفاجأة.
-    heTranslit: ג'ִיבִּילִי מְפַאגַ'אַה.
-  - ar: بعطيكِ ياه بكرا.
-    heTranslit: בַּעְטִיכִּ יַאה בֻּכְּרַא.
-  - ar: شو أجيبلها؟
-    heTranslit: שוּ אַג'ִיבְּלְהַא?
-  answer: 0
+  - '{תביא|תביאי} לי את המתנה! אני רוצה אותה עכשיו.'
+  - '{תראה|תראי} לי את המתנה! אני רוצה לראות אותה עכשיו.'
+  - '{תן|תני} לי את המתנה! אני רוצה לפתוח אותה עכשיו.'
+  - '{ספר|ספרי} לי על המתנה! אני רוצה לדעת עכשיו.'
+  answer: 1
+  explainHe: '{ar:ورجيني} פירושה "{תראה|תראי} לי", לגבר ולאישה באותה צורה. {ar:بدّي أشوفها} = אני רוצה לראות אותה, ו-{ar:هلّق} = עכשיו.'
+- kind: intro_card
+  item: c.zakkirni
+- kind: intro_card
+  item: c.fahhimni
+- kind: read_select
+  prompt:
+    ar: ما فهمت. فهّمني كمان مرّة.
+    heTranslit: מַא פְהִמְת. פַהִּמְנִי כַּמַאן מַרַּה.
+    speaker: karim
+  options:
+  - לא הבנתי. תזכיר לי מחר.
+  - לא שמעתי. תגיד לי עוד פעם.
+  - לא הבנתי. תסביר לי עוד פעם.
+  - הבנתי. תודה רבה.
+  answer: 2
+- kind: intro_card
+  item: c.naawilni
+- kind: intro_card
+  item: c.imsik
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ورجيني
+      heTranslit: וַרְג'ִינִי
+    he: תראה לי
+  - ar:
+      ar: خبّرني
+      heTranslit: ח'ַבִּרְנִי
+    he: תודיע לי
+  - ar:
+      ar: ذكّرني
+      heTranslit: זַכִּרְנִי
+    he: תזכיר לי
+  - ar:
+      ar: ناولني
+      heTranslit: נַאוִלְנִי
+    he: תעביר לי
+  - ar:
+      ar: امسك
+      heTranslit: אִמְסִכּ
+    he: תחזיק
+- kind: fill_gap
+  sentence:
+    ar: خبّريني إيمتى جايّة.
+    heTranslit: ח'ַבְּרִינִי אֵימְתַא גַ'איֶּה.
+    speaker: umm_samir
+  gapIndex: 0
+  options:
+  - ذكّريني
+  - خبّريني
+  - ورجيني
+  answer: 1
+  meaningHe: (אום סמיר לסמירה) תודיעי לי מתי את באה.
+  explainHe: '{ar:خبّريني} פירושה "תודיעי לי". {ar:ذكّريني} היא "תזכירי לי", ו-{ar:ورجيني} היא "תראי לי".'
+- kind: tile_build
+  promptHe: תזכיר לי מחר בבוקר (אומרים לכרים)
+  answer:
+    ar: ذكّرني بكرا الصبح.
+    heTranslit: זַכִּרְנִי בֻּכְּרַא אִצֻּבְּח.
+  distractors:
+  - ورجيني
+  - المسا
+- kind: type_ar
+  promptHe: תראה לי! (אומרים לכרים)
+  answers:
+  - ورجيني
+- kind: listen_type
+  audio:
+    ar: فهّمني شو صار مبارح بالشغل.
+    heTranslit: פַהִּמְנִי שוּ צַאר מְבַּארֵח בִּשֻּׁע'וֹל.
+    speaker: karim
+  answers:
+  - فهّمني شو صار مبارح بالشغل
+  meaningHe: תסביר לי מה קרה אתמול בעבודה.
+- kind: say_he_to_ar
+  promptHe: תעביר לי את המלח, בבקשה (אומרים לכרים)
+  target:
+    ar: ناولني الملح، لو سمحت.
+    heTranslit: נַאוִלְנִי אִלְמִלְח, לַו סַמַחְתּ.
+  alsoAccept:
+  - ar: ناولني الملح.
+    heTranslit: נַאוִלְנִי אִלְמִלְח.
+- kind: say_he_to_ar
+  promptHe: תחזיקי רגע את התיק (אומרים לסמירה)
+  target:
+    ar: امسكي الشنطة شوي.
+    heTranslit: אִמְסְכִּי אִשַּנְטַה שְוַיּ.
 - kind: speak_respond
   questionAudio:
-    ar: شو اشترى كريم لجودي؟
-    heTranslit: שוּ אִשְתַרַא כַּרִים לְג'וּדִי?
+    ar: عندي صورة حلوة من عيد ميلاد جودي!
+    heTranslit: עִנְדִי צוּרַה חִלְוֶה מִן עִיד מִילַאד ג'וּדִי!
     speaker: samira
   expected:
-  - ar: فستان حلو كتير.
-    heTranslit: פֻסְתַאן חִלוּ כְּתִיר.
-  - ar: فستان.
-    heTranslit: פֻסְתַאן.
-  promptHe: '{ענה|עני} במשפט קצר: מה כרים קנה לג''ודי? (שמלה)'
+  - ar: ورجيني الصورة.
+    heTranslit: וַרְג'ִינִי אִצּוּרַה.
+  - ar: ورجيني ياها.
+    heTranslit: וַרְג'ִינִי יַאהַא.
+  - ar: ورجيني الصورة، لو سمحتِ.
+    heTranslit: וַרְג'ִינִי אִצּוּרַה, לַו סַמַחְתִּי.
+  promptHe: 'לסמירה יש תמונה יפה מיום ההולדת של ג''ודי. {בקש|בקשי} ממנה שתראה לך אותה.'

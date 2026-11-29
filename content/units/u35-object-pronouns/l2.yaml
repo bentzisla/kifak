@@ -87,12 +87,12 @@ exercises:
   - البيت
 - kind: listen_type
   audio:
-    ar: نسيتو بالبيت.
-    heTranslit: נְסִיתוֹ בִּלְבֵּית.
+    ar: الكتاب؟ نسيتو بالبيت مبارح.
+    heTranslit: אִלְכְּתַאבּ? נְסִיתוֹ בִּלְבֵּית מְבַּארֵח.
     speaker: karim
   answers:
-  - نسيتو بالبيت
-  meaningHe: שכחתי אותו בבית.
+  - الكتاب نسيتو بالبيت مبارح
+  meaningHe: הספר? שכחתי אותו בבית אתמול.
 - kind: type_ar
   promptHe: הבאתי אותו
   answers:
@@ -109,10 +109,10 @@ exercises:
   - שכחתי
   - בבית
 - kind: say_he_to_ar
-  promptHe: ראיתי אותו אתמול
+  promptHe: ראיתי אותו אתמול בשוק
   target:
-    ar: شفتو مبارح.
-    heTranslit: שֻפְתוֹ מְבַּארֵח.
+    ar: شفتو مبارح بالسوق.
+    heTranslit: שֻפְתוֹ מְבַּארֵח בִּסּוּא.
 - kind: say_he_to_ar
   promptHe: עוד לא ראיתי את הסרט
   target:
