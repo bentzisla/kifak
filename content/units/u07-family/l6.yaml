@@ -76,6 +76,28 @@ exercises:
   explainHe: "הגבר רחוק, ולכן {ar:هداك} ולא {ar:هاد}."
 - kind: intro_card
   item: w.hadok
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: هدوك
+      heTranslit: הַדוֹכּ
+    he: ההם
+  - ar:
+      ar: زلمة
+      heTranslit: זַלַמֶה
+    he: גבר
+  - ar:
+      ar: مرة
+      heTranslit: מַרַה
+    he: אישה
+  - ar:
+      ar: بيبي
+      heTranslit: בֵּיבִּי
+    he: תינוק
+  - ar:
+      ar: هديك
+      heTranslit: הַדִיכּ
+    he: ההיא
 - kind: listen_type
   meaningHe: 'ההם הילדים של אחי'
   audio:
@@ -127,7 +149,7 @@ exercises:
       ar: وهدول ولادها؟
       heTranslit: וּהַדוֹל וְלַאדְהַא?
     userTask: tile_build
-    hintHe: '{שאל|שאלי} אם אלה הילדים שלה'
+    hintHe: 'ואלה הילדים שלה?'
     distractors:
     - هدوك
     - ولد
@@ -141,7 +163,7 @@ exercises:
       ar: ما شاء الله! البيبي زغير كتير.
       heTranslit: מַאשַאלְלַה! אִלְבֵּיבִּי זְע'ִיר כְּתִיר.
     userTask: speak
-    hintHe: '{הגב|הגיבי} מאשאללה ו{אמור|אמרי} שהתינוק קטן מאוד'
+    hintHe: 'מאשאללה! התינוק קטן מאוד.'
   - speaker: abu_samir
     text:
       ar: آه، زغير كتير!

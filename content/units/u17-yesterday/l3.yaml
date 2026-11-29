@@ -37,6 +37,18 @@ exercises:
     heTranslit: כַּתַבְּתִי אִימֵיל?
   - ar: إحنا كتبنا
     heTranslit: אִחְנַא כַּתַבְּנַא
+- kind: fill_gap
+  sentence:
+    ar: إنتِ كتبتي إيميل؟
+    heTranslit: אִנְתִ כַּתַבְּתִי אִימֵיל?
+  gapIndex: 1
+  options:
+  - كتبنا
+  - كتبتي
+  - كتب
+  answer: 1
+  meaningHe: את כתבת אימייל?
+  explainHe: "אומרים לאישה: {ar:إنتِ كتبتي}."
 - kind: listen_type
   meaningHe: 'סמירה כתבה מכתב'
   audio:
@@ -50,18 +62,6 @@ exercises:
   item: c.katabna
 - kind: intro_card
   item: c.katabu
-- kind: fill_gap
-  sentence:
-    ar: إنتِ كتبتي إيميل؟
-    heTranslit: אִנְתִ כַּתַבְּתִי אִימֵיל?
-  gapIndex: 1
-  options:
-  - كتبنا
-  - كتبتي
-  - كتب
-  answer: 1
-  meaningHe: את כתבת אימייל?
-  explainHe: "אומרים לאישה: {ar:إنتِ كتبتي}."
 - kind: tile_build
   promptHe: אנחנו כתבנו מכתב
   answer:
@@ -73,11 +73,6 @@ exercises:
   - إيميل
 - kind: intro_card
   item: w.humme
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: הם כתבו."
-  target:
-    ar: هنّي كتبوا
-    heTranslit: הֻנִּי כַּתַבּוּ
 - kind: fill_gap
   sentence:
     ar: كريم كتب إيميل
@@ -109,6 +104,24 @@ exercises:
   target:
     ar: الجمعة اللي فاتت لعبت رياضة
     heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת לְעִבְּת רִיַאצַ'ה
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: كتبنا
+      heTranslit: כַּתַבְּנַא
+    he: כתבנו
+  - ar:
+      ar: كتب
+      heTranslit: כַּתַבּ
+    he: הוא כתב
+  - ar:
+      ar: كتبت
+      heTranslit: כַּתְבַּת
+    he: היא כתבה
+  - ar:
+      ar: كتبتي
+      heTranslit: כַּתַבְּתִי
+    he: כתבת (לאישה)
 - kind: type_translit
   prompt:
     ar: إحنا كتبنا

@@ -75,7 +75,8 @@ items:
   introducedIn: u32.l1
   tags:
   - u32
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.tawari
   kind: word
   text:
@@ -151,7 +152,8 @@ items:
   introducedIn: u32.l2
   tags:
   - u32
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.harara
   kind: word
   text:

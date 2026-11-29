@@ -13,6 +13,8 @@
  *  - كيفك also as كيف حالك (and كيفكو as كيف حالكو, …).
  *  - The plural "your" / "their" endings: ـكو and ـكم, ـهن and ـهم are one person said in two ways (the teacher says
  *    ـكو / ـهن, the course wrote إلكم).
+ *  - "When": إيمتى is taught, وينتا (the teacher's form: وينتا، لحدّ وينتا; Ben, 2026-11-28) is accepted, also behind
+ *    و and ل. Only إيمتى becomes وينتا.
  *
  * Variants are built on normalized text (`normalizeArabic` / `normalizeTranslit`); matching normalizes again, so that is
  * the same as the authored spelling.
@@ -39,9 +41,9 @@ type Rewrite = (words: readonly string[]) => string[][];
 
 /**
  * The rules above, by name: `future` رح / راح, `negation` the ش forms, `last` اللي فات / الماضي / هداك, `keefHaal` كيفك /
- * كيف حالك, `pluralSuffix` ـكو / ـكم and ـهن / ـهم. The feedback sheet explains the one a correct answer used.
+ * كيف حالك, `pluralSuffix` ـكو / ـكم and ـهن / ـهم, `when` إيمتى / وينتا. The feedback sheet explains the one a correct answer used.
  */
-export type DialectRule = 'future' | 'negation' | 'last' | 'keefHaal' | 'pluralSuffix';
+export type DialectRule = 'future' | 'negation' | 'last' | 'keefHaal' | 'pluralSuffix' | 'when';
 
 /**
  * Every way to rewrite one occurrence of a rule, applied to each occurrence in turn (kept below `MAX_VARIANTS`). `forms`
@@ -116,6 +118,13 @@ const arPluralSuffix = perWord((w, i) => {
   return to ? [[x.slice(0, -2) + to]] : undefined;
 });
 
+const AR_WHEN = normalizeArabic('إيمتى');
+const arWhen = perWord((w, i) => {
+  const x = w[i]!;
+  if (x === AR_WHEN) return [['وينتا']];
+  return (x.startsWith('و') || x.startsWith('ل')) && x.slice(1) === AR_WHEN ? [[`${x[0]}وينتا`]] : undefined;
+});
+
 // ---- Transliteration ----
 
 const heFuture = perWord((w, i) => (w[i] === 'רח' ? [['ראח']] : undefined));
@@ -149,6 +158,10 @@ const heKeefHaal = perWord((w, i) => {
   return m ? [['כיפ', `חאל${m[1]}`]] : undefined;
 });
 
+const HE_WHEN = normalizeTranslit('אֵימְתַא');
+const HE_WHEN_TO = normalizeTranslit('וֵינְתַא');
+const heWhen = perWord((w, i) => (w[i] === HE_WHEN ? [[HE_WHEN_TO]] : undefined));
+
 const RULES: Partial<Record<string, [DialectRule, Rewrite][]>> = {
   ar: [
     ['future', arFuture],
@@ -156,12 +169,14 @@ const RULES: Partial<Record<string, [DialectRule, Rewrite][]>> = {
     ['last', arLast],
     ['keefHaal', arKeefHaal],
     ['pluralSuffix', arPluralSuffix],
+    ['when', arWhen],
   ],
   translit: [
     ['future', heFuture],
     ['negation', heNegation],
     ['last', heLast],
     ['keefHaal', heKeefHaal],
+    ['when', heWhen],
   ],
 };
 

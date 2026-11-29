@@ -10,6 +10,7 @@ Validates `content/` against `docs/05-content-schema.md` §2 (types) and §3 (va
 # from the repo root
 pnpm validate-content                              # node tools/validate-content/index.mjs content
 node tools/validate-content/index.mjs content --json   # machine-readable, for CI and agents
+node tools/validate-content/index.mjs content --new-combinations   # ADR 0028 §3: per unit, how many say_he_to_ar / tile_build / type_ar answers no earlier line shows whole
 
 # self-tests (about 380 checks; each one validates a one-defect copy of a fixture)
 pnpm --filter validate-content test                # node tools/validate-content/test.mjs
@@ -45,7 +46,7 @@ Everything is an error unless it is listed under "Warnings".
 
 **Exercises**
 - Known kinds only; `*_select`, `what_would_you_say` and `fill_gap` need options and an in-range `answer`; `fill_gap` needs `meaningHe`, a `gapIndex` inside every gender form's words and the right option (or a written `___`) at that word (TCP-07); `type_ar` needs `answers` or `answersByGender` (keys `m`/`f`); `type_translit`/`listen_type` need `answers`; `tip_card` needs `titleHe` and `bodyHe` (and a non-empty example `meaningHe` when one is set; a card that explains a form warns without at least 2 examples, each with `meaningHe`, covering the suffixes its title names: `checkFormTipCard`); `grammar_tip` needs `unit.grammarTip`.
-- Dialogue lines (and `checkpoint.turns`): known `speaker`, `userTask` in speak/select/tile_build/say, `select` needs options and an in-range answer whose option is the line's `text` (normalised, both genders); every learner line (`speaker: user`) has a non-empty `hintHe`; at most two speakers per dialogue (a content cap, not in docs/05).
+- Dialogue lines (and `checkpoint.turns`): known `speaker`, `userTask` in speak/select/tile_build/say, `select` needs options and an in-range answer whose option is the line's `text` (normalised, both genders); every learner line (`speaker: user`) has a non-empty `hintHe`, the line's meaning in direct speech (one that opens with an instruction, "אמרו" or "{שאל|שאלי}", is a warning, except on an `open` turn); at most two speakers per dialogue (a content cap, not in docs/05).
 - **Tile distractors (T-new-1):** a `tile_build` / `tile_build_he` distractor (also dialogue `tile_build` lines and story `build` checks) that equals a word of the answer after the matcher's normalisation is an error. Arabic uses `normalizeArabic`, Hebrew `stripHebrewForTiles`; both are ports of `packages/core/src/answer-match` in `answer-normalize.mjs`.
 - **Typing in transliteration mode (T-new-2):** a `type_ar` / `listen_type` exercise must be answerable in Hebrew letters for both learner genders: `answersTranslit`, or an answer equal to a lexicon item's Arabic (its `heTranslit` is used), or, for `listen_type`, an audio text with a `heTranslit`. A port of `translitAnswerable` in `packages/core/src/engine/answers.ts`.
 - The kind list in `index.mjs` (`EXERCISE_KINDS`) is copied by hand from the Zod schema; `test.mjs` fails if it, the Zod `Exercise` union and `course.yaml` `enabledExerciseKinds` differ. Required fields per kind beyond the checks above are only enforced by Zod in `pnpm build-content`.
@@ -74,6 +75,8 @@ Everything is an error unless it is listed under "Warnings".
 - An MSA blocklist hit inside `{ar:…}` in Hebrew copy, outside `msaContrast` (TCP-06; a deliberate contrast such as u19's culture card is allowed to stay); a `fill_gap` sentence whose Arabic and `heTranslit` word counts differ (the transliteration row is hidden).
 - `match_pairs` with fewer than 4 or more than 5 pairs; a `read_select` / `listen_select` fragment prompt (two sentences, every option 3 words or fewer); a grammar item with an examples list and no `heExamples`; a lesson file not listed in `unit.lessons`; a unit `newItem` that is no lesson's `newItem`; a missing `lint/msa-blocklist.yaml` or `units/`.
 - Not implemented: docs/05's "audio manifest covers every `native_approved` item". The clip map is built from the clip manifest instead (`tools/tts-azure`), audio coverage is `tools/tts-eleven/azure-legacy.test.mjs`, and there are no `native_approved` items yet.
+
+- New combinations (ADR 0028 §3, `new-combinations.mjs`): in a unit from u34 on, a lesson where fewer than a third of the `say_he_to_ar` targets are new. A target is new when its Arabic (punctuation and marks ignored, every address form) is not a lexicon item's text and not any Arabic of an earlier unit, lesson or exercise (wrong tiles and `explainHe` are not lines). `--new-combinations` prints the count for every unit.
 
 ## Fixtures and self-tests
 

@@ -85,6 +85,31 @@ exercises:
   - جاهز
   - مبارح
   - ولّا
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بدّها تعديل
+      heTranslit: בִּדְּהַא תַעְדִיל
+    he: צריך לתקן אותה (מילולית "היא רוצה תיקון")
+  - ar:
+      ar: ملاحظات
+      heTranslit: מֻלַאחַטַ'את
+    he: הערות
+  - ar:
+      ar: صفحة
+      heTranslit: צַפְחַה
+    he: עמוד
+  - ar:
+      ar: زبّط / زبّطي
+      heTranslit: זַבֵּט / זַבְּטִי
+      byGender:
+        m:
+          ar: زبّط
+          heTranslit: זַבֵּט
+        f:
+          ar: زبّطي
+          heTranslit: זַבְּטִי
+    he: "{תסדר|תסדרי}"
 - kind: listen_type
   audio: c.bidha_ta3deel
   answers:
@@ -121,8 +146,8 @@ exercises:
     text:
       ar: آه، شفت التقرير. منيح كتير!
       heTranslit: אַהּ, שֻפְת אִתַּאְרִיר. מְנִיח כְּתִיר!
-    userTask: speak
-    hintHe: אמרו שראיתם את הדוח, ושהוא טוב מאוד
+    userTask: say
+    hintHe: 'כן, ראיתי את הדוח. טוב מאוד!'
   - speaker: karim
     text:
       ar: يسلمو! بس شو رأيك بصراحة؟ في ملاحظات؟ / يسلمو! بس شو رأيكِ بصراحة؟ في ملاحظات؟
@@ -143,7 +168,7 @@ exercises:
     - جاهز
     - مبارح
     - ممتاز
-    hintHe: "ענו לו בכנות: העמוד הראשון צריך תיקון"
+    hintHe: 'בכנות, העמוד הראשון צריך תיקון.'
   - speaker: karim
     text:
       ar: ليش؟ شو مش زابط؟
@@ -161,7 +186,7 @@ exercises:
     - ar: ما في ملاحظات.
       heTranslit: מַא פִי מֻלַאחַטַ'את.
     answer: 0
-    hintHe: הסבירו לכרים שהעמוד ארוך מדי
+    hintHe: 'העמוד ארוך מאוד.'
   - speaker: karim
     text:
       ar: تمام، بزبّط الصفحة هلّق.
@@ -171,4 +196,4 @@ exercises:
       ar: يعطيك العافية يا كريم!
       heTranslit: יַעְטִיכּ אִלְעַאפְיֶה יַא כַּרִים!
     userTask: speak
-    hintHe: אמרו לכרים יישר כוח על העבודה
+    hintHe: 'יישר כוח, כרים!'

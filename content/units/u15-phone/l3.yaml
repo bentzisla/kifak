@@ -56,14 +56,16 @@ exercises:
   item: c.rinn_3alayy
 - kind: intro_card
   item: c.rudd
-- kind: listen_type
-  meaningHe: 'שלח לי את התמונה.'
-  audio:
+- kind: listen_select
+  prompt:
     ar: ابعتلي الصورة.
     heTranslit: אִבְּעַתְלִי אִצּוּרַה.
-  answers:
-  - ابعتلي الصورة.
-  - ابعتلي الصورة
+  options:
+  - שלח לי את התמונה.
+  - "{שלח לי|שלחי לי}"
+  - וואטסאפ
+  - תמונה
+  answer: 0
 - kind: tile_build
   promptHe: "{בקש|בקשי} מכרים לענות לטלפון."
   answer:

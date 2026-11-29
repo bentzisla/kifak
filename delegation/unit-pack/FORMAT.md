@@ -76,6 +76,7 @@ Rules the validator enforces:
 - Only items from this unit, earlier units and character names should appear in Arabic. No new Arabic outside `vocab`. (The validator only **warns** about a sentence made of unknown words, and warnings still have to be read: they usually mean an unlisted word.)
 - Gender: text addressed to the learner uses `byGender`; the learner's gender is unknown. (Not checked by the validator; the review checks it.)
 - **Recall from meaning** (ADR 0017 §5, ADR 0019 §1, a validator **error**): every non-story lesson from l2 on has at least 1 `say_he_to_ar`, from l3 on at least 2. Aim for about a third of them recalling items of earlier units. Every word of a `say_he_to_ar` target (and of each `alsoAccept`) must be taught in an earlier lesson, or by an `intro_card` at least 3 exercises earlier in this lesson (error).
+- **Pick before recall** (Ben, 2026-11-27, a validator **error**): in the lesson that introduces a word or chunk, the learner first picks it (`listen_select`, `read_select`, `translate_select`, `what_would_you_say`, `fill_gap`, `match_pairs`, `tile_build_he`, `tile_build`, or a dialogue `select` / `tile_build` line) and only then types or says it from memory (`type_ar`, `type_translit`, `listen_type`, `say_he_to_ar`, a dialogue `say` line). The cheapest fix is a `match_pairs` of the lesson's new items right after their intro cards.
 - **Dialogue recall lines** (ADR 0021): from l3 on, a learner `speak` line made only of items of earlier lessons should become a `userTask: say` line (a validator warning when a lesson's dialogue has such a line and no `say` at all). Convert at most half of the learner lines of a dialogue (at most two), so it stays a conversation. Not in checkpoints (error) or stories. Shape in §5.
 - Every learner turn of a dialogue or checkpoint (`speaker: user`) has a non-empty `hintHe` (error).
 - **Intro cards in batches** (audit PED-02, warning): at most 3 `intro_card`s in a row; after each group, an exercise on those items before the next cards.
@@ -160,7 +161,7 @@ Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…
   - speaker: user
     text: ArText
     userTask: speak          # speak | select | tile_build | say
-    hintHe: אמרו לאבו סמיר שאתם רוצים קפה, בבקשה   # REQUIRED on every user turn (validator error): what to say, in meaning
+    hintHe: אני רוצה קפה, בבקשה   # REQUIRED on every user turn (validator error): the line's meaning in DIRECT speech, as on a say line; an instruction ("אמרו ש...", "{שאל|שאלי}") warns, except on an `open` checkpoint turn
     # select:     options: [ArText...] (at least 2), answer: 0; `text` is still required and options[answer] must be the same Arabic (error: the transcript and the clip show `text`)
     # tile_build: distractors: [word, word]
   - speaker: user            # a recall line (ADR 0021): the learner sees only "איך אומרים בערבית?" and hintHe, and says the line from memory

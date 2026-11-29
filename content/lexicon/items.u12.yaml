@@ -17,7 +17,8 @@ items:
   introducedIn: u12.l1
   tags:
   - u12
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.shu_shughlak
   kind: chunk
   importance: 3
@@ -114,7 +115,8 @@ items:
   introducedIn: u12.l1
   tags:
   - u12
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.doktor
   kind: word
   importance: 2
@@ -210,7 +212,8 @@ items:
   introducedIn: u12.l2
   tags:
   - u12
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.ibri
   kind: word
   importance: 3
@@ -376,7 +379,8 @@ items:
   introducedIn: u12.l3
   tags:
   - u12
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.aghani
   kind: word
   importance: 3
@@ -438,7 +442,8 @@ items:
   introducedIn: u12.l4
   tags:
   - u12
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.hiyye
   kind: word
   importance: 1
@@ -456,7 +461,8 @@ items:
   introducedIn: u12.l4
   tags:
   - u12
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.ihna
   kind: word
   importance: 1
@@ -473,7 +479,8 @@ items:
   introducedIn: u12.l4
   tags:
   - u12
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.byishtghil
   kind: chunk
   importance: 2
@@ -691,7 +698,8 @@ items:
   introducedIn: u12.l7
   tags:
   - u12
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.bit3allam
   kind: chunk
   importance: 3
@@ -708,7 +716,8 @@ items:
   introducedIn: u12.l7
   tags:
   - u12
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.ba3allem
   kind: chunk
   importance: 3
@@ -848,7 +857,8 @@ items:
   introducedIn: u12.l8
   tags:
   - u12
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.bas7a
   kind: chunk
   importance: 3
@@ -1026,7 +1036,8 @@ items:
   introducedIn: u12.l10
   tags:
   - u12
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): بربح for winning a game, or is غلب (بغلب) the everyday verb? ربح also means to earn money.
 - id: c.barba7
   kind: chunk
@@ -1282,7 +1293,8 @@ items:
   introducedIn: u12.l12
   tags:
   - u12
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.piano
   kind: word
   importance: 3

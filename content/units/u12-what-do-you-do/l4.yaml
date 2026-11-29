@@ -50,6 +50,28 @@ exercises:
   item: c.byishtghil
 - kind: intro_card
   item: c.mnishtghil
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بيشتغل
+      heTranslit: בִּישְתְע'ֵל
+    he: הוא עובד
+  - ar:
+      ar: هو
+      heTranslit: הֻוֶּה
+    he: הוא
+  - ar:
+      ar: هي
+      heTranslit: הִיֶּה
+    he: היא
+  - ar:
+      ar: إحنا
+      heTranslit: אִחְנַא
+    he: אנחנו
+  - ar:
+      ar: منشتغل
+      heTranslit: מְנִשְתְע'ֵל
+    he: אנחנו עובדים
 - kind: listen_type
   meaningHe: 'אנחנו עובדים'
   audio:
@@ -122,21 +144,3 @@ exercises:
   target:
     ar: بسمع أغاني
     heTranslit: בִּסְמַע אַע'ַאנִי
-- kind: match_pairs
-  pairs:
-  - ar:
-      ar: أنا
-      heTranslit: אַנַא
-    he: אני
-  - ar:
-      ar: هو
-      heTranslit: הֻוֶּה
-    he: הוא
-  - ar:
-      ar: هي
-      heTranslit: הִיֶּה
-    he: היא
-  - ar:
-      ar: إحنا
-      heTranslit: אִחְנַא
-    he: אנחנו

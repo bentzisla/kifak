@@ -51,7 +51,7 @@ unit:
         ar: بدّي قهوة، لو سمحت
         heTranslit: בִּדִּי אַהְוֶה, לַו סַמַחְתּ
       userTask: speak
-      hintHe: "{הזמן|הזמיני} קפה, בבקשה"
+      hintHe: 'אני רוצה קפה, בבקשה.'
     - speaker: abu_samir
       text:
         ar: تفضّل. بدّك سكّر؟ / تفضّلي. بدِّك سكّر؟
@@ -68,7 +68,7 @@ unit:
         ar: لأ، شكرا. ما بدّي سكّر
         heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי סֻכַּר
       userTask: speak
-      hintHe: "{סרב|סרבי} להצעת הסוכר: לא, תודה, אני לא רוצה סוכר"
+      hintHe: 'לא, תודה. אני לא רוצה סוכר.'
     - speaker: abu_samir
       text:
         ar: بدّك شي كمان؟ / بدِّك شي كمان؟
@@ -85,7 +85,7 @@ unit:
         ar: لأ، شكرا
         heTranslit: לַאא, שֻכְּרַן
       userTask: speak
-      hintHe: "{סרב|סרבי} להצעה: לא, תודה"
+      hintHe: 'לא, תודה.'
     - speaker: abu_samir
       text:
         ar: تمام!
@@ -95,7 +95,7 @@ unit:
         ar: شكرا كتير!
         heTranslit: שֻכְּרַן כְּתִיר!
       userTask: speak
-      hintHe: "{הודה|הודי} לו: תודה רבה"
+      hintHe: 'תודה רבה!'
     - speaker: abu_samir
       text:
         ar: العفو!
@@ -1397,7 +1397,7 @@ lessons:
         ar: لأ، شكرا. ما بدّي سكّر.
         heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי סֻכַּר.
       userTask: tile_build
-      hintHe: "{סרב|סרבי} להצעת הסוכר: לא, תודה, אני לא רוצה סוכר"
+      hintHe: 'לא, תודה. אני לא רוצה סוכר.'
       distractors:
       - شوي
       - كتير
@@ -1418,7 +1418,7 @@ lessons:
         ar: شكرا كتير!
         heTranslit: שֻכְּרַן כְּתִיר!
       userTask: speak
-      hintHe: "{הודה|הודי} לאבו סמיר: תודה רבה"
+      hintHe: 'תודה רבה!'
     - speaker: abu_samir
       text:
         ar: العفو!

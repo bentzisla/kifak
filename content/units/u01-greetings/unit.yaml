@@ -81,7 +81,7 @@ checkpoint:
       ar: مسا الخير!
       heTranslit: מַסַא אִלְח'ֵיר!
     userTask: speak
-    hintHe: '{ברך|ברכי} את אבו סמיר בערב טוב'
+    hintHe: 'ערב טוב!'
   - speaker: abu_samir
     text:
       ar: مسا النور!
@@ -91,7 +91,7 @@ checkpoint:
       ar: كيفَك يا أبو سمير؟
       heTranslit: כִּיפַכּ יַא אַבּוּ סַמִיר?
     userTask: speak
-    hintHe: '{שאל|שאלי} את אבו סמיר מה שלומו'
+    hintHe: 'מה שלומך, אבו סמיר?'
   - speaker: abu_samir
     text:
       ar: مش بطّال، الحمد لله. وإنتَ؟ / وإنتِ؟
@@ -115,14 +115,14 @@ checkpoint:
           ar: منيحة، الحمد لله
           heTranslit: מְנִיחַה, אִלְחַמְדִלְלַה
     userTask: speak
-    hintHe: '{ענה|עני} ש{אתה|את} בסדר, ברוך השם'
+    hintHe: 'אני {טוב|טובה}, ברוך השם.'
   - speaker: user
     text:
       ar: مع السلامة
       arVocalized: مَعَ السَّلامَة
       heTranslit: מַע אִסַּלַאמֶה
     userTask: speak
-    hintHe: '{היפרד|היפרדי} ממנו: להתראות'
+    hintHe: 'להתראות!'
   - speaker: abu_samir
     text:
       ar: الله يسلمك!

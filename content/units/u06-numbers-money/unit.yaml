@@ -92,7 +92,7 @@ checkpoint:
         ar: قدّيش القهوة؟
         heTranslit: אַדֵּיש אִלְאַהְוֶה?
       userTask: speak
-      hintHe: '{שאל|שאלי} כמה עולה הקפה'
+      hintHe: 'כמה עולה הקפה?'
     - speaker: abu_samir
       text:
         ar: القهوة خمسة شيكل.
@@ -102,7 +102,7 @@ checkpoint:
         ar: وقدّيش العصير؟
         heTranslit: וּאַדֵּיש אִלְעַצִיר?
       userTask: speak
-      hintHe: '{שאל|שאלי}: ובכמה המיץ?'
+      hintHe: 'ובכמה המיץ?'
     - speaker: abu_samir
       text:
         ar: العصير سبعطعش شيكل.
@@ -112,7 +112,7 @@ checkpoint:
         ar: غالي!
         heTranslit: ע'ַאלִי!
       userTask: speak
-      hintHe: '{הגב|הגיבי} שהמיץ יקר'
+      hintHe: 'יקר!'
     - speaker: abu_samir
       text:
         ar: لأ، مش غالي!
@@ -133,7 +133,7 @@ checkpoint:
         ar: آه، عندي عشرين شيكل
         heTranslit: אַהּ, עִנְדִי עִשְׁרִין שֵיכֶּל
       userTask: speak
-      hintHe: '{ענה|עני} שכן, יש לך עשרים שקלים'
+      hintHe: 'כן, יש לי עשרים שקל.'
     - speaker: abu_samir
       text:
         ar: تمام!

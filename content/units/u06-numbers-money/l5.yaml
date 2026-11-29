@@ -75,7 +75,7 @@ exercises:
       ar: وقدّيش العصير؟
       heTranslit: וּאַדֵּיש אִלְעַצִיר?
     userTask: tile_build
-    hintHe: '{שאל|שאלי}: ובכמה המיץ?'
+    hintHe: 'ובכמה המיץ?'
     distractors:
     - القهوة
     - شيكل
@@ -106,7 +106,7 @@ exercises:
       ar: شكرا كتير.
       heTranslit: שֻכְּרַן כְּתִיר.
     userTask: select
-    hintHe: '{הודה|הודי}: תודה רבה'
+    hintHe: 'תודה רבה.'
     options:
     - ar: شكرا كتير.
       heTranslit: שֻכְּרַן כְּתִיר.

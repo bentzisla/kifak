@@ -435,7 +435,8 @@ items:
   introducedIn: u19.l5
   tags:
   - u19
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: c.ma_fi_wala_ishi
   kind: chunk
   importance: 3
