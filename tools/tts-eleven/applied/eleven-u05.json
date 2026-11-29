@@ -1,0 +1,425 @@
+[
+ {
+  "key": "e9f42160185e2d74",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "وين ؟",
+  "sent": "وين؟"
+ },
+ {
+  "key": "3ca0be38672b99d7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هون",
+  "sent": "هون"
+ },
+ {
+  "key": "4aecfba057559e18",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هناك",
+  "sent": "هناك"
+ },
+ {
+  "key": "db69fcaa170d9244",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا هون",
+  "sent": "أنا هون"
+ },
+ {
+  "key": "a7d17018f484a0d7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا هناك",
+  "sent": "أنا هناك"
+ },
+ {
+  "key": "daf7d9bc2f7143ae",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "وين تل أبيب؟",
+  "sent": "وين تل أبيب؟؟"
+ },
+ {
+  "key": "2bf0589c8c52072d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا بعيد",
+  "sent": "أنا بعيد"
+ },
+ {
+  "key": "9d56266381962c3d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تل أبيب هون",
+  "sent": "تل أبيب هون"
+ },
+ {
+  "key": "ba369ed02228226f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "وين حيفا؟",
+  "sent": "وين حيفا؟؟"
+ },
+ {
+  "key": "dcd77415796a2d03",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قريب من حيفا",
+  "sent": "أريب من حيفا"
+ },
+ {
+  "key": "5fde051faf6635ae",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ال + اسم",
+  "sent": "إلْ، اسم"
+ },
+ {
+  "key": "ce84c989666cdb40",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "محطّة",
+  "sent": "محطّة"
+ },
+ {
+  "key": "37d25860fe7b9fba",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وين الحمّام؟",
+  "sent": "وين الحمّام؟"
+ },
+ {
+  "key": "ed04f7ae6106d3d8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "السوق",
+  "sent": "إسُّوءْ"
+ },
+ {
+  "key": "e587a89bb6719352",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "البنك",
+  "sent": "البنك"
+ },
+ {
+  "key": "33ee862a8d319915",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وين البنك؟",
+  "sent": "وين البنك؟"
+ },
+ {
+  "key": "a9bead048573b8a1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "السوق هناك",
+  "sent": "إسُّوءْ هُناك"
+ },
+ {
+  "key": "f3a5e0a0f716cc3f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وين المحطّة؟",
+  "sent": "وين المحطّة؟"
+ },
+ {
+  "key": "5788abe4e82a6c47",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وين المطعم؟",
+  "sent": "وين المطعم؟"
+ },
+ {
+  "key": "6e87e1c6b15f936f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صيدلية",
+  "sent": "صيدليِهْ"
+ },
+ {
+  "key": "a7f695097fcaf959",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دغري",
+  "sent": "دغري"
+ },
+ {
+  "key": "080d4356b5d27236",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "البيت هناك، شمال",
+  "sent": "البيت هناك، شمال"
+ },
+ {
+  "key": "b0aa6af3a3cec891",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دغري، وبعدين يمين",
+  "sent": "دغري، وبعدين يمين"
+ },
+ {
+  "key": "1dce61ca31518438",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وين الصيدلية؟",
+  "sent": "وين الصيدليِهْ؟"
+ },
+ {
+  "key": "1aace845af74eade",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دغري، وبعدين شمال",
+  "sent": "دغري، وبعدين شمال"
+ },
+ {
+  "key": "1fab6a4577a0218a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هون · هناك · قريب · بعيد",
+  "sent": "هون · هناك · أريب · بعيد"
+ },
+ {
+  "key": "a7214814d90bc985",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش بعيد",
+  "sent": "مش بعيد"
+ },
+ {
+  "key": "c93d2a8340188c91",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "قريب من هون؟",
+  "sent": "أريب من هون؟"
+ },
+ {
+  "key": "562d4c4c0f3e769d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t10",
+  "ar": "البيت قريب من السوق",
+  "sent": "إلْبيتْ أَرِيب من إسُّوءْ"
+ },
+ {
+  "key": "df5f6f40b1e05333",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين البنك؟ مش بعيد",
+  "sent": "وين البنك؟ مش بعيد"
+ },
+ {
+  "key": "7f94b4fa28e034fb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشارع هناك",
+  "sent": "الشارع هناك"
+ },
+ {
+  "key": "e31250bf49237162",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الحمّام هناك",
+  "sent": "الحمّام هناك"
+ },
+ {
+  "key": "4d64fadfd2d9b624",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قريب من هون",
+  "sent": "أريب من هون"
+ },
+ {
+  "key": "5d6e6a1ecc317e65",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "لو سمحت يا كريم، وين المحطّة؟",
+  "sent": "لو سمحت يا كريم، وين المحطّة؟"
+ },
+ {
+  "key": "f1b57eb557af3772",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المطعم مش بعيد",
+  "sent": "المطعم مش بعيد"
+ },
+ {
+  "key": "1034cb115dd03847",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t5",
+  "ar": "البنك هناك",
+  "sent": "اِلْبَنْك هُناك"
+ },
+ {
+  "key": "9e32d9d9ee86a2ec",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هناك، شمال",
+  "sent": "هناك، شمال"
+ },
+ {
+  "key": "5bce3ed73d8edc9d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، مش بعيد",
+  "sent": "آه، مش بعيد"
+ },
+ {
+  "key": "0edbac297db7daf7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وين السوق؟",
+  "sent": "وين السّوءْ؟"
+ },
+ {
+  "key": "6a109cadee9c0e9a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لو سمحت يا كريم، وين الصيدلية؟",
+  "sent": "لو سمحت يا كريم، وين الصيدليِهْ؟؟"
+ },
+ {
+  "key": "185ff6d28807dc57",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قريب! دغري، وبعدين يمين.",
+  "sent": "أَرِيب! دُغْري، وبعدين يمين."
+ },
+ {
+  "key": "8e517abd99c10429",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، مش بعيد.",
+  "sent": "آه، مش بعيد."
+ },
+ {
+  "key": "f610e2cf38c772f3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "والبنك؟ وين البنك؟",
+  "sent": "والبنك؟ وين البنك؟"
+ },
+ {
+  "key": "570aef504ec68fa6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هناك، شمال.",
+  "sent": "هناك، شمال."
+ },
+ {
+  "key": "77bb4e104ce87001",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شكرا كتير يا كريم!",
+  "sent": "شكرا كتير يا كريم!"
+ },
+ {
+  "key": "31a3be40b5df4204",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t13",
+  "ar": "العفو يا كريم!",
+  "sent": "العَفُوءْ، يا كريم!"
+ },
+ {
+  "key": "76914912239f80e3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قريب! دغري، وبعدين يمين",
+  "sent": "أَرِيب! دُغْري، وبعدين يمين"
+ }
+]

@@ -829,7 +829,7 @@
   "ar": "العفو",
   "heTranslit": "אִלְעַפוּ",
   "send": "العَفُوءْ",
-  "note": "you are welcome; plain العفو and العَفُو, العْفُو, العَفْو, العَفُوّ, العَفُووْ were stressed on the ع; العَفُوءْ gave il-ʕa-FU in 2 of 2 lines (Ben, 2026-11-05, PR 236)"
+  "note": "you are welcome; plain العفو and العَفُو, العْفُو, العَفْو, العَفُوّ, العَفُووْ were stressed on the ع; العَفُوءْ gave il-ʕa-FU in 2 of 2 lines (Ben, 2026-11-05, PR 236) u05 2026-11-05: needs a comma or ! right after it in the line; العَفُوءْ، يا كريم! was picked, while plain العفو يا كريم! and eight other spellings kept the stress on the ع."
  },
  {
   "ar": "بقدر",
@@ -1596,5 +1596,17 @@
   "heTranslit": "תְמַשֵּׁית",
   "send": "تْمشّيتْ",
   "note": "I walked. Said tamashaytu (Ben and Gemini); Ben, u17 catch-up, 2026-11-26: he picked v4 تْمشّيتْ (fb86cb6d396d254b t3) and v3 وتمَشّيْتْ (2bab17f829873cee t5)."
+ },
+ {
+  "ar": "سوق",
+  "heTranslit": "סוּא",
+  "send": "سوءْ",
+  "note": "market, alone; marked (u05, Ben 2026-11-05); سُوءْ and سوء were rejected or not picked, سوءْ picked."
+ },
+ {
+  "ar": "البيت",
+  "heTranslit": "אִלְבֵּית",
+  "send": "إلْبيتْ",
+  "note": "the house; plain, إلْبيت and اِلْبيت were heard il-bētu, البيتْ was not picked; إلْبيتْ picked (u05, Ben 2026-11-05)."
  }
 ]

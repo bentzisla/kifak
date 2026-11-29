@@ -1,0 +1,443 @@
+[
+ {
+  "key": "9b27fafea8ac10f1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "واحد",
+  "sent": "واحد"
+ },
+ {
+  "key": "7b112231fb3c1cee",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قدّيش",
+  "sent": "أدّيش"
+ },
+ {
+  "key": "aaa7ee9f98b129e1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خمسة شيكل",
+  "sent": "خمسِهْ شيكل"
+ },
+ {
+  "key": "7353e13fc20fbb07",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "قدّيش ؟",
+  "sent": "أدّيش ؟"
+ },
+ {
+  "key": "ba92a8f873e6af9a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "قدّيش القهوة؟",
+  "sent": "أدّيش الأهوِهْ؟"
+ },
+ {
+  "key": "7e327f2ce1a59e61",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "قدّيش العصير؟",
+  "sent": "أدّيش العصير؟"
+ },
+ {
+  "key": "31deb72ce215a8aa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "القهوة خمسة شيكل",
+  "sent": "الأهوِهْ خمسِهْ شيكل"
+ },
+ {
+  "key": "56dc0c3d9b5f03ae",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العصير سبعة شيكل",
+  "sent": "العصير سبعة شيكل"
+ },
+ {
+  "key": "21103ec8a4f2f632",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "قدّيش الشاي؟",
+  "sent": "أَدِّيش الشّاي؟"
+ },
+ {
+  "key": "acf1aa37477c607c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رخيص",
+  "sent": "رخيص"
+ },
+ {
+  "key": "f1a52d9241a46663",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نص",
+  "sent": "نص"
+ },
+ {
+  "key": "ba33fbfe16f2752e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مية",
+  "sent": "ميِهْ"
+ },
+ {
+  "key": "8860670a658b3845",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "احدعش",
+  "sent": "احدعش"
+ },
+ {
+  "key": "20dd8980d053c5cb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اطنعش",
+  "sent": "اطنعش"
+ },
+ {
+  "key": "f3b4f5e105c1ca65",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "غالي!",
+  "sent": "غالي!"
+ },
+ {
+  "key": "b7fa9a4587915666",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي فلوس",
+  "sent": "عندي فلوس"
+ },
+ {
+  "key": "8fdf3a69745a8704",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العصير رخيص",
+  "sent": "العصير رخيص"
+ },
+ {
+  "key": "db58ffdd1593466e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العصير عشرة ونص",
+  "sent": "العصير عشرة ونص"
+ },
+ {
+  "key": "fbffe5108335b3e5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العصير احدعش شيكل",
+  "sent": "العصير احدعش شيكل"
+ },
+ {
+  "key": "8da65d9f1b200e37",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "غالي كتير!",
+  "sent": "غالي كتير!"
+ },
+ {
+  "key": "2f4b37a7fa0f64d0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ثلطعش",
+  "sent": "تلطعش"
+ },
+ {
+  "key": "573002b1fd1ee9f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أربعطعش",
+  "sent": "أربعطعش"
+ },
+ {
+  "key": "32c4ad496eed223b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خمسطعش",
+  "sent": "خمسطعش"
+ },
+ {
+  "key": "02d7cf4424ad35ea",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ستّعش",
+  "sent": "ستّعش"
+ },
+ {
+  "key": "3d35388f360baf0a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سبعطعش",
+  "sent": "سبعطعش"
+ },
+ {
+  "key": "698ab1a4a5b7cd75",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ثمنطعش",
+  "sent": "تمنطعش"
+ },
+ {
+  "key": "b8dca275ec638809",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "القهوة ثلطعش شيكل",
+  "sent": "الأهوِهْ تلطعش شيكل"
+ },
+ {
+  "key": "18a84499258be528",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العصير ستّعش شيكل",
+  "sent": "العصير ستّعش شيكل"
+ },
+ {
+  "key": "e77022a9370aa55b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي سبعطعش شيكل",
+  "sent": "عندي سبعطعش شيكل"
+ },
+ {
+  "key": "e1a55ca601109293",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي أربعطعش شيكل",
+  "sent": "عندي أربعطعش شيكل"
+ },
+ {
+  "key": "eb778a81f3dba542",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تسعطعش",
+  "sent": "تسعطعش"
+ },
+ {
+  "key": "e2f3aa9a7b92a089",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش غالي",
+  "sent": "مش غالي"
+ },
+ {
+  "key": "7425ee18cfbaceda",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّلي يا جودي",
+  "sent": "تفضّلي يا جودي"
+ },
+ {
+  "key": "9d1864a3b5f0a0cb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي تسعطعش شيكل",
+  "sent": "عندي تسعطعش شيكل"
+ },
+ {
+  "key": "4948b5f28e4c16b7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي عشرين شيكل",
+  "sent": "عندي عشرين شيكل"
+ },
+ {
+  "key": "d319c5442acd584c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "القهوة خمسة شيكل.",
+  "sent": "الأهوِهْ خمسِهْ شيكل."
+ },
+ {
+  "key": "6f8b62eaea0d14fb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وقدّيش العصير؟",
+  "sent": "وأدّيش العصير؟"
+ },
+ {
+  "key": "f6ec4caf0272f280",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العصير سبعة شيكل.",
+  "sent": "العصير سبعة شيكل."
+ },
+ {
+  "key": "1204295475d9577e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، مش غالي! تفضّل.",
+  "sent": "لأ، مش غالي! تفضّل."
+ },
+ {
+  "key": "77a27b3c8726996c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، مش غالي! تفضّلي.",
+  "sent": "لأ، مش غالي! تفضّلي."
+ },
+ {
+  "key": "76115f0985d32769",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شكرا كتير.",
+  "sent": "شكرا كتير."
+ },
+ {
+  "key": "77dd8faeb8f1f621",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العصير ثمنطعش شيكل.",
+  "sent": "العصير تمنطعش شيكل."
+ },
+ {
+  "key": "9b51830e099232b8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "عندَك فلوس؟",
+  "sent": "عِنْدَكْ فلوس؟"
+ },
+ {
+  "key": "9fb1f1d7160f0649",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "عندِك فلوس؟",
+  "sent": "عندِكْ فلوس؟"
+ },
+ {
+  "key": "a2e51c1377ed812f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، عندي عشرين شيكل",
+  "sent": "آه، عندي عشرين شيكل"
+ },
+ {
+  "key": "fd6f81030fb117af",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي عشرة شيكل",
+  "sent": "عندي عشرة شيكل"
+ },
+ {
+  "key": "c5a205abcf431cb2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العصير سبعطعش شيكل.",
+  "sent": "العصير سبعطعش شيكل."
+ },
+ {
+  "key": "e600448cd633fa38",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، مش غالي!",
+  "sent": "لأ، مش غالي!"
+ },
+ {
+  "key": "9c3db2ce0f0f2d12",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "عندِك فلوس؟",
+  "sent": "عندِكْ فلوس؟"
+ }
+]
