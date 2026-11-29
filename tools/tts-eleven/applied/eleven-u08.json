@@ -1,0 +1,461 @@
+[
+ {
+  "key": "bd0bcbe1c4a56030",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو",
+  "sent": "شو"
+ },
+ {
+  "key": "5bc540d1e53af9c5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو ؟",
+  "sent": "شو ؟"
+ },
+ {
+  "key": "6d644d85d9e4fd12",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو هاد؟",
+  "sent": "شو هاد؟"
+ },
+ {
+  "key": "79b8f7c15e6e2430",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "مين هاد؟",
+  "sent": "مين هاد؟"
+ },
+ {
+  "key": "9a1fb24fdadf88ef",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو بتعمل؟",
+  "sent": "شو بتعمل؟"
+ },
+ {
+  "key": "6352c2341437b098",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو بتعملي؟",
+  "sent": "شو بتعملي؟"
+ },
+ {
+  "key": "6b2b055eaafd6137",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو الأخبار؟",
+  "sent": "شو الأخبار؟"
+ },
+ {
+  "key": "090c6ea6fd8fdc2a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو بتعملي يا سميرة؟",
+  "sent": "شو بتعملي يا سميرة؟"
+ },
+ {
+  "key": "d2e6128e9f811ae4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو هاي؟",
+  "sent": "شو هاي؟"
+ },
+ {
+  "key": "df3bbcca240bf502",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "مين هاي؟",
+  "sent": "مين هاي؟"
+ },
+ {
+  "key": "be7c9a44e8e23477",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "ليش ؟",
+  "sent": "ليش ؟"
+ },
+ {
+  "key": "9431d67ee3db0c8d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "ليش لأ؟",
+  "sent": "ليش لأ؟"
+ },
+ {
+  "key": "867d14cf6b75d8b5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأنّو",
+  "sent": "لأنّو"
+ },
+ {
+  "key": "811ef9c8486b3d33",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هيك",
+  "sent": "هيك"
+ },
+ {
+  "key": "6ce01def9237363c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأنّو بدّي قهوة",
+  "sent": "لأنّو بدّي أَهْوِهْ"
+ },
+ {
+  "key": "4e11a5287620a741",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إيمتى",
+  "sent": "إيمتى"
+ },
+ {
+  "key": "f9b1980d432e2ed3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "مع مين؟",
+  "sent": "مع مين؟"
+ },
+ {
+  "key": "6af45803da956d60",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "كيف الأخبار؟",
+  "sent": "كِيفْ الأخبار؟"
+ },
+ {
+  "key": "f62a67ee7672dba7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يعني تمام",
+  "sent": "يعني تمام"
+ },
+ {
+  "key": "976bcf4ff5c0560d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "إيمتى بدِّك قهوة يا سميرة؟",
+  "sent": "إيمتى بِدِّك أَهْوِهْ يا سميرة؟"
+ },
+ {
+  "key": "8a615ee4ebd33be4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي قهوة هلّق",
+  "sent": "بدّي أَهْوِهْ هلّأ"
+ },
+ {
+  "key": "4aabf1d4edd6a35e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "مع مين يا سميرة؟",
+  "sent": "مع مين يا سميرة؟"
+ },
+ {
+  "key": "43b6661a430e8dd5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إيمتى؟ هلّق!",
+  "sent": "إيمتى؟ هلّأ!"
+ },
+ {
+  "key": "d6280ef604e4379e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "إيمتى بدّك قهوة؟",
+  "sent": "إيمتى بِدَّك أَهْوِهْ؟"
+ },
+ {
+  "key": "0baf8eda04cc72f5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو بتعمل؟ · ليش لأ؟",
+  "sent": "شو بتعمل؟ · ليش لأ؟"
+ },
+ {
+  "key": "be532c4efc36e584",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو يعني ؟",
+  "sent": "شو يعني ؟"
+ },
+ {
+  "key": "0999fca3ce28b96a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ليش لأ؟ لأنّو بدّي قهوة",
+  "sent": "ليش لأ؟ لأنّو بدّي أَهْوِهْ"
+ },
+ {
+  "key": "4f2f8979bc39f1f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو الأخبار يا سميرة؟",
+  "sent": "شو الأخبار يا سميرة؟"
+ },
+ {
+  "key": "e67728f9cccb942d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "مين هاد يا جودي؟",
+  "sent": "مين هاد يا جودي؟"
+ },
+ {
+  "key": "573fe905c4ac1eca",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "مرحبا يا سميرة! شو الأخبار؟",
+  "sent": "مرحبى يا سميرة! شو الأخبار؟"
+ },
+ {
+  "key": "09947bfb57a62f7a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا كمان بدّي قهوة هلّق!",
+  "sent": "أنا كمان بدّي أَهْوِهْ هلّأ!"
+ },
+ {
+  "key": "5bce6b01451975d3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "مين هاي يا سميرة؟",
+  "sent": "مين هاي يا سميرة؟"
+ },
+ {
+  "key": "de8123bf32f3fa88",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "منيح، الحمد لله. وإنتِ يا جودي؟",
+  "sent": "منيح، الحمد لله. وإنتِ يا جودي؟"
+ },
+ {
+  "key": "38e906a64022b8d2",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "منيحة، الحمد لله. وإنتِ يا جودي؟",
+  "sent": "منيحة، الحمد لله. وإنتِ يا جودي؟"
+ },
+ {
+  "key": "62b4a2bc2c5ce82f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد شاي",
+  "sent": "هاد شاي"
+ },
+ {
+  "key": "e2eb1dea99dfd906",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "مرحبا! شو الأخبار؟",
+  "sent": "مرحبى! شو الأخبار؟"
+ },
+ {
+  "key": "1d7b03c685161eaf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "أهلين! الحمد لله. شو بتعملي هون يا سميرة؟",
+  "sent": "أهلين! الحمد لله. شو بتعملي هون يا سميرة؟"
+ },
+ {
+  "key": "dde861ac4ed2e93e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "الحمد لله! وإنتِ؟",
+  "sent": "الحمد لله! وإنتِ؟"
+ },
+ {
+  "key": "b691203f71528662",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "منيح، الحمد لله. أنا من حيفا. من وين إنتِ يا سميرة؟",
+  "sent": "منيح، الحمد لله. أنا من حيفا. من وين إنتِ يا سميرة؟"
+ },
+ {
+  "key": "941b05f0d28de22c",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "منيحة، الحمد لله. أنا من حيفا. من وين إنتِ يا سميرة؟",
+  "sent": "منيحة، الحمد لله. أنا من حيفا. من وين إنتِ يا سميرة؟"
+ },
+ {
+  "key": "46dd9caea161ff09",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا من الناصرة. بدّي قهوة.",
+  "sent": "أنا من الناصرة. بدّي أَهْوِهْ."
+ },
+ {
+  "key": "b5185bcf061e8f4f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "مع مين بدِّك قهوة؟",
+  "sent": "مع مين بِدِّك أَهْوِهْ؟"
+ },
+ {
+  "key": "3a749c3218fe9c91",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مع كريم!",
+  "sent": "مع كريم!"
+ },
+ {
+  "key": "3b10dbf358f0533e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "كيف كريم؟",
+  "sent": "كِيفْ كريم؟"
+ },
+ {
+  "key": "84e5a1fd42961f8d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هلّق!",
+  "sent": "هلّأ!"
+ },
+ {
+  "key": "b58f0c70c1c32b31",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "ليش هلّق؟",
+  "sent": "ليش هلّأ؟"
+ },
+ {
+  "key": "eac74483975697e5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "شو في ما في؟",
+  "sent": "شو فِي ما فِي؟"
+ },
+ {
+  "key": "7961f13cca774375",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t3",
+  "ar": "ما فهمت، شو يعني؟",
+  "sent": "ما فهِمْت، شو يَعْني؟"
+ },
+ {
+  "key": "466f4bb2c1b07cf9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "ما فهمت. شو يعني؟",
+  "sent": "ما فْهِمْت. شو يعني؟"
+ },
+ {
+  "key": "4261db03a23d376e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t4",
+  "ar": "فهمت",
+  "sent": "فِهِمْت"
+ },
+ {
+  "key": "d3d44edb1bf21e31",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t7",
+  "ar": "كريم منيح.",
+  "sent": "كريم منيح."
+ }
+]
