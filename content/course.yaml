@@ -197,9 +197,9 @@ sections:
   - id: u40
     titleHe: משפחה מורחבת ומעגל החיים
   - id: u41
-    titleHe: סידורים ובירוקרטיה
+    titleHe: הוא אמר לי ש…
   - id: u42
-    titleHe: טיולים ומזג אוויר
+    titleHe: כמה זמן? התחיל, המשיך, הפסיק
   checkpoint:
     id: cp5
     titleHe: 'Checkpoint 5: חוויה + תוכנית + פתרון בעיה (2–3 דקות)'
@@ -214,19 +214,19 @@ sections:
   - id: u45
     titleHe: לנחש מילים מהשורש
   - id: u46
-    titleHe: רבים שבורים
+    titleHe: ערבית בקצב אמיתי
   - id: u47
-    titleHe: מספרים מתקדמים
+    titleHe: טכנולוגיה והשוואה
   - id: u48
-    titleHe: השוואה והכי
+    titleHe: האוטו, המוסך והכביש
   - id: u49
-    titleHe: תהליכים והוראות
+    titleHe: רבים שבורים
   - id: u50
-    titleHe: דיבור עקיף ושמועות
+    titleHe: סידורים ובירוקרטיה
   - id: u51
-    titleHe: בריאות מתקדם
+    titleHe: טיולים ומזג אוויר
   - id: u52
-    titleHe: טכנולוגיה ורשתות
+    titleHe: בריאות מתקדם
   checkpoint:
     id: cp6
     titleHe: 'Checkpoint 6: הקבוצה המשפחתית בווטסאפ'
@@ -239,19 +239,19 @@ sections:
   - id: u54
     titleHe: סכסוך ופיוס
   - id: u55
-    titleHe: אילו הייתי…
+    titleHe: מחמאות, עין הרע וסירוב עקיף
   - id: u56
-    titleHe: התחיל, המשיך, הפסיק
+    titleHe: תמיכה ונחמה
   - id: u57
     titleHe: זיכרונות
   - id: u58
     titleHe: הומור, הקנטה ואירוניה
   - id: u59
-    titleHe: פתגמים א'
+    titleHe: אילו הייתי…
   - id: u60
-    titleHe: חברה ויומיום
+    titleHe: מדיה, כדורגל וסדרות
   - id: u61
-    titleHe: האזנה למדיה מדוברת
+    titleHe: תהליכים, מתכונים ומטבח
   - id: u62
     titleHe: תקשורת מקצועית
   checkpoint:
@@ -261,23 +261,23 @@ sections:
   titleHe: 'העמקה: דקויות ומגוון'
   units:
   - id: u63
-    titleHe: מבטאים א' — עיר, כפר, בדואים
+    titleHe: 'מבטאים: כפר, עיר, בדואים ושכנים'
   - id: u64
-    titleHe: מבטאים ב' — ערים ושכנים
+    titleHe: עברית בתוך ערבית
   - id: u65
     titleHe: משלבים
   - id: u66
-    titleHe: עברית בתוך ערבית
+    titleHe: פתגמים א'
   - id: u67
     titleHe: לספר סיפור
   - id: u68
-    titleHe: תמיכה ונחמה
-  - id: u69
     titleHe: טקסים ומעגל החיים
-  - id: u70
+  - id: u69
     titleHe: שירים ופולקלור
+  - id: u70
+    titleHe: ניבים ופתגמים ב'
   - id: u71
-    titleHe: פרגמטיקה
+    titleHe: הומור ומשחקי מילים
   - id: u72
     titleHe: טיעון מופשט
   checkpoint:
@@ -287,24 +287,18 @@ sections:
   titleHe: 'העמקה: כמו מקומי'
   units:
   - id: u73
-    titleHe: ניבים ופתגמים ב'
-  - id: u74
-    titleHe: הומור ומשחקי מילים
-  - id: u75
     titleHe: שפה רגישה
-  - id: u76
+  - id: u74
     titleHe: מסלול מקצועי מתקדם
-  - id: u77
-    titleHe: דיבור מהיר
-  - id: u78
+  - id: u75
     titleHe: סלנג צעירים ורשת
-  - id: u79
+  - id: u76
     titleHe: דיבור בציבור
-  - id: u80
+  - id: u77
     titleHe: תיווך ותרגום
-  - id: u81
+  - id: u78
     titleHe: דקדוק מעודן
-  - id: u82
+  - id: u79
     titleHe: גמר
   checkpoint:
     id: cp9

@@ -18,7 +18,7 @@ levels:   # level: [first, last] unit of the section that completes it (docs/07-
   B1+: [u43, u52]
   B2: [u53, u62]
   C1: [u63, u72]
-  C2: [u73, u82]
+  C2: [u73, u79]
 verifiable: [A1, A2, B1]   # ADR 0027 §2: levels whose list is complete, so the app can prove a learner against it. B1 since 2026-11-26; its planned words count against it until u34-u42 teach them.
 words:
   # Personal pronouns
@@ -1012,85 +1012,110 @@ words:
   - { level: B1, ar: شهر عسل, he: ירח דבש, plan: u40 }
   - { level: B1, ar: جنازة, he: הלוויה, plan: u40 }
   - { level: B1, ar: تحضيرات, he: הכנות, plan: u40 }
-  # Planned: u41 (סידורים ובירוקרטיה, docs/07 §5)
-  - { level: B1, ar: بلدية, he: עירייה, plan: u41 }
-  - { level: B1, ar: بريد, he: דואר, plan: u41 }
-  - { level: B1, ar: دور, he: תור, plan: u41 }
-  - { level: B1, ar: طلب, he: בקשה, plan: u41 }
-  - { level: B1, ar: نموذج, he: טופס, plan: u41 }
-  - { level: B1, ar: توقيع, he: חתימה, plan: u41 }
-  - { level: B1, ar: وقّع, he: חתם, plan: u41 }
-  - { level: B1, ar: جواز سفر, he: דרכון, plan: u41 }
-  - { level: B1, ar: رخصة, he: רישיון, plan: u41 }
-  - { level: B1, ar: شهادة ميلاد, he: תעודת לידה, plan: u41 }
-  - { level: B1, ar: ختم, he: חותמת, plan: u41 }
-  - { level: B1, ar: نسخة, he: העתק, plan: u41 }
-  - { level: B1, ar: أصلي, he: מקורי, plan: u41 }
-  - { level: B1, ar: رسوم, he: אגרה, plan: u41 }
-  - { level: B1, ar: وصل, he: קבלה (על תשלום), plan: u41 }
-  - { level: B1, ar: حساب, he: חשבון, plan: u41 }
-  - { level: B1, ar: حوالة, he: העברה (בנקאית), plan: u41 }
-  - { level: B1, ar: قرض, he: הלוואה, plan: u41 }
-  - { level: B1, ar: شيك, he: "צ'ק", plan: u41 }
-  - { level: B1, ar: سحب, he: משך (כסף), plan: u41 }
-  - { level: B1, ar: مخالفة, he: "דוח, קנס", plan: u41 }
-  - { level: B1, ar: طابع, he: בול, plan: u41 }
-  - { level: B1, ar: طرد, he: חבילה, plan: u41 }
-  - { level: B1, ar: مغلّف, he: מעטפה, plan: u41 }
-  - { level: B1, ar: عبّى, he: מילא (טופס), plan: u41 }
-  - { level: B1, ar: قدّم, he: הגיש, plan: u41 }
-  - { level: B1, ar: استلم, he: קיבל (לידיו), plan: u41 }
-  - { level: B1, ar: جدّد, he: חידש, plan: u41 }
-  - { level: B1, ar: ألغى, he: ביטל, plan: u41 }
-  - { level: B1, ar: أجّل, he: דחה, plan: u41 }
-  - { level: B1, ar: تأخير, he: עיכוב, plan: u41 }
-  - { level: B1, ar: محكمة, he: בית משפט, plan: u41 }
-  - { level: B1, ar: قانون, he: חוק, plan: u41 }
-  - { level: B1, ar: رسمي, he: רשמי, plan: u41 }
-  - { level: B1, ar: معاملة, he: "טיפול בבקשה, הליך", plan: u41 }
-  - { level: B1, ar: تأمين وطني, he: ביטוח לאומי, plan: u41 }
-  - { level: B1, ar: كهربا, he: חשמל, plan: u41 }
-  - { level: B1, ar: موافقة, he: אישור, plan: u41 }
-  - { level: B1, ar: ناقص, he: חסר, plan: u41 }
-  - { level: B1, ar: منتهي, he: "פג תוקף, נגמר", plan: u41 }
-  # Planned: u42 (טיולים ומזג אוויר, docs/07 §5)
-  - { level: B1, ar: طقس, he: מזג אוויר, plan: u42 }
-  - { level: B1, ar: شتّت, he: ירד גשם, plan: u42 }
-  - { level: B1, ar: مغيّم, he: מעונן, plan: u42 }
-  - { level: B1, ar: مشمس, he: שמשי, plan: u42 }
-  - { level: B1, ar: رطوبة, he: לחות, plan: u42 }
-  - { level: B1, ar: درجة الحرارة, he: טמפרטורה, plan: u42 }
-  - { level: B1, ar: فصل, he: עונה, plan: u42 }
-  - { level: B1, ar: ربيع, he: אביב, plan: u42 }
-  - { level: B1, ar: خريف, he: סתיו, plan: u42 }
-  - { level: B1, ar: عاصفة, he: סערה, plan: u42 }
-  - { level: B1, ar: رعد, he: רעם, plan: u42 }
-  - { level: B1, ar: برق, he: ברק, plan: u42 }
-  - { level: B1, ar: ضباب, he: ערפל, plan: u42 }
-  - { level: B1, ar: حجز, he: הזמין מקום, plan: u42 }
-  - { level: B1, ar: رحلة, he: טיול, plan: u42 }
-  - { level: B1, ar: نهر, he: נהר, plan: u42 }
-  - { level: B1, ar: بحيرة, he: אגם, plan: u42 }
-  - { level: B1, ar: وادي, he: "ואדי, נחל", plan: u42 }
-  - { level: B1, ar: حرش, he: "יער, חורשה", plan: u42 }
-  - { level: B1, ar: صحرا, he: מדבר, plan: u42 }
-  - { level: B1, ar: شطّ, he: חוף, plan: u42 }
-  - { level: B1, ar: طبيعة, he: טבע, plan: u42 }
-  - { level: B1, ar: شجرة, he: עץ, plan: u42 }
-  - { level: B1, ar: وردة, he: פרח, plan: u42 }
-  - { level: B1, ar: حجر, he: אבן, plan: u42 }
-  - { level: B1, ar: تراب, he: "אדמה, עפר", plan: u42 }
-  - { level: B1, ar: سما, he: שמיים, plan: u42 }
-  - { level: B1, ar: قمر, he: ירח, plan: u42 }
-  - { level: B1, ar: نجمة, he: כוכב, plan: u42 }
-  - { level: B1, ar: منظر, he: נוף, plan: u42 }
-  - { level: B1, ar: خيمة, he: אוהל, plan: u42 }
-  - { level: B1, ar: صوّر, he: צילם, plan: u42 }
-  - { level: B1, ar: خريطة, he: מפה, plan: u42 }
-  - { level: B1, ar: ضاع, he: הלך לאיבוד, plan: u42 }
-  - { level: B1, ar: سايح, he: תייר, plan: u42 }
-  - { level: B1, ar: مرشد, he: מדריך, plan: u42 }
-  - { level: B1, ar: حدود, he: גבול, plan: u42 }
-  - { level: B1, ar: دافي, he: חמים, plan: u42 }
-  - { level: B1, ar: ناشف, he: יבש, plan: u42 }
-  - { level: B1, ar: مبلول, he: רטוב, plan: u42 }
+  # Planned: u41 (הוא אמר לי ש…, docs/07 §5; ADR 0034): conversation words no list had (ADR 0034 §4)
+  - { level: B1, ar: قالّي إنّو, he: "אמר לי ש…", plan: u41 }
+  - { level: B1, ar: حكالي, he: סיפר לי, plan: u41 }
+  - { level: B1, ar: بيقولوا إنّو, he: "אומרים ש…", plan: u41 }
+  - { level: B1, ar: سألني إذا, he: שאל אותי אם, plan: u41 }
+  - { level: B1, ar: طلب منّي, he: ביקש ממני, plan: u41 }
+  - { level: B1, ar: كلام, he: "דיבור, מה שנאמר", plan: u41 }
+  - { level: B1, ar: شو قصدك؟, he: "למה אתה מתכוון?", plan: u41 }
+  - { level: B1, ar: شو اسمو, he: "איך קוראים לזה (כשמילה בורחת)", plan: u41 }
+  - { level: B1, ar: الإشي اللي, he: "הדבר הזה ש… (כשאין מילה)", plan: u41 }
+  - { level: B1, ar: يا جماعة, he: "חבר'ה (פנייה לקבוצה)", plan: u41 }
+  - { level: B1, ar: موجود, he: "נמצא, פה", plan: u41 }
+  - { level: B1, ar: عيب, he: "לא יפה, בושה", plan: u41 }
+  - { level: B1, ar: روّق, he: תירגע, plan: u41 }
+  - { level: B1, ar: يا ربّ, he: "הלוואי, אלוהים", plan: u41 }
+  # Planned: u42 (כמה זמן? התחיל, המשיך, הפסיק, docs/07 §5; ADR 0034)
+  - { level: B1, ar: صارلي, he: "כבר (זמן) ש…", plan: u42 }
+  - { level: B1, ar: من زمان, he: "מזמן, הרבה זמן", plan: u42 }
+  - { level: B1, ar: فترة, he: תקופה, plan: u42 }
+  - { level: B1, ar: آخر مرّة, he: בפעם האחרונה, plan: u42 }
+  - { level: B1, ar: كلّ مرّة, he: כל פעם, plan: u42 }
+  - { level: B1, ar: بطّل, he: הפסיק, plan: u42 }
+  - { level: B1, ar: حلّ, he: פתרון, plan: u42 }
+  # B1+ (Section 6, docs/07 §5); its full list is still to write. These are the words the B1 list planned for the
+  # errands and trips units, which ADR 0034 moved from u41-u42 to u50-u51.
+  # Planned: u50 (סידורים ובירוקרטיה, docs/07 §5)
+  - { level: B1+, ar: بلدية, he: עירייה, plan: u50 }
+  - { level: B1+, ar: بريد, he: דואר, plan: u50 }
+  - { level: B1+, ar: دور, he: תור, plan: u50 }
+  - { level: B1+, ar: طلب, he: בקשה, plan: u50 }
+  - { level: B1+, ar: نموذج, he: טופס, plan: u50 }
+  - { level: B1+, ar: توقيع, he: חתימה, plan: u50 }
+  - { level: B1+, ar: وقّع, he: חתם, plan: u50 }
+  - { level: B1+, ar: جواز سفر, he: דרכון, plan: u50 }
+  - { level: B1+, ar: رخصة, he: רישיון, plan: u50 }
+  - { level: B1+, ar: شهادة ميلاد, he: תעודת לידה, plan: u50 }
+  - { level: B1+, ar: ختم, he: חותמת, plan: u50 }
+  - { level: B1+, ar: نسخة, he: העתק, plan: u50 }
+  - { level: B1+, ar: أصلي, he: מקורי, plan: u50 }
+  - { level: B1+, ar: رسوم, he: אגרה, plan: u50 }
+  - { level: B1+, ar: وصل, he: קבלה (על תשלום), plan: u50 }
+  - { level: B1+, ar: حساب, he: חשבון, plan: u50 }
+  - { level: B1+, ar: حوالة, he: העברה (בנקאית), plan: u50 }
+  - { level: B1+, ar: قرض, he: הלוואה, plan: u50 }
+  - { level: B1+, ar: شيك, he: "צ'ק", plan: u50 }
+  - { level: B1+, ar: سحب, he: משך (כסף), plan: u50 }
+  - { level: B1+, ar: مخالفة, he: "דוח, קנס", plan: u50 }
+  - { level: B1+, ar: طابع, he: בול, plan: u50 }
+  - { level: B1+, ar: طرد, he: חבילה, plan: u50 }
+  - { level: B1+, ar: مغلّف, he: מעטפה, plan: u50 }
+  - { level: B1+, ar: عبّى, he: מילא (טופס), plan: u50 }
+  - { level: B1+, ar: قدّم, he: הגיש, plan: u50 }
+  - { level: B1+, ar: استلم, he: קיבל (לידיו), plan: u50 }
+  - { level: B1+, ar: جدّد, he: חידש, plan: u50 }
+  - { level: B1+, ar: ألغى, he: ביטל, plan: u50 }
+  - { level: B1+, ar: أجّل, he: דחה, plan: u50 }
+  - { level: B1+, ar: تأخير, he: עיכוב, plan: u50 }
+  - { level: B1+, ar: محكمة, he: בית משפט, plan: u50 }
+  - { level: B1+, ar: قانون, he: חוק, plan: u50 }
+  - { level: B1+, ar: رسمي, he: רשמי, plan: u50 }
+  - { level: B1+, ar: معاملة, he: "טיפול בבקשה, הליך", plan: u50 }
+  - { level: B1+, ar: تأمين وطني, he: ביטוח לאומי, plan: u50 }
+  - { level: B1+, ar: كهربا, he: חשמל, plan: u50 }
+  - { level: B1+, ar: موافقة, he: אישור, plan: u50 }
+  - { level: B1+, ar: ناقص, he: חסר, plan: u50 }
+  - { level: B1+, ar: منتهي, he: "פג תוקף, נגמר", plan: u50 }
+  # Planned: u51 (טיולים ומזג אוויר, docs/07 §5)
+  - { level: B1+, ar: طقس, he: מזג אוויר, plan: u51 }
+  - { level: B1+, ar: شتّت, he: ירד גשם, plan: u51 }
+  - { level: B1+, ar: مغيّم, he: מעונן, plan: u51 }
+  - { level: B1+, ar: مشمس, he: שמשי, plan: u51 }
+  - { level: B1+, ar: رطوبة, he: לחות, plan: u51 }
+  - { level: B1+, ar: درجة الحرارة, he: טמפרטורה, plan: u51 }
+  - { level: B1+, ar: فصل, he: עונה, plan: u51 }
+  - { level: B1+, ar: ربيع, he: אביב, plan: u51 }
+  - { level: B1+, ar: خريف, he: סתיו, plan: u51 }
+  - { level: B1+, ar: عاصفة, he: סערה, plan: u51 }
+  - { level: B1+, ar: رعد, he: רעם, plan: u51 }
+  - { level: B1+, ar: برق, he: ברק, plan: u51 }
+  - { level: B1+, ar: ضباب, he: ערפל, plan: u51 }
+  - { level: B1+, ar: حجز, he: הזמין מקום, plan: u51 }
+  - { level: B1+, ar: رحلة, he: טיול, plan: u51 }
+  - { level: B1+, ar: نهر, he: נהר, plan: u51 }
+  - { level: B1+, ar: بحيرة, he: אגם, plan: u51 }
+  - { level: B1+, ar: وادي, he: "ואדי, נחל", plan: u51 }
+  - { level: B1+, ar: حرش, he: "יער, חורשה", plan: u51 }
+  - { level: B1+, ar: صحرا, he: מדבר, plan: u51 }
+  - { level: B1+, ar: شطّ, he: חוף, plan: u51 }
+  - { level: B1+, ar: طبيعة, he: טבע, plan: u51 }
+  - { level: B1+, ar: شجرة, he: עץ, plan: u51 }
+  - { level: B1+, ar: وردة, he: פרח, plan: u51 }
+  - { level: B1+, ar: حجر, he: אבן, plan: u51 }
+  - { level: B1+, ar: تراب, he: "אדמה, עפר", plan: u51 }
+  - { level: B1+, ar: سما, he: שמיים, plan: u51 }
+  - { level: B1+, ar: قمر, he: ירח, plan: u51 }
+  - { level: B1+, ar: نجمة, he: כוכב, plan: u51 }
+  - { level: B1+, ar: منظر, he: נוף, plan: u51 }
+  - { level: B1+, ar: خيمة, he: אוהל, plan: u51 }
+  - { level: B1+, ar: صوّر, he: צילם, plan: u51 }
+  - { level: B1+, ar: خريطة, he: מפה, plan: u51 }
+  - { level: B1+, ar: ضاع, he: הלך לאיבוד, plan: u51 }
+  - { level: B1+, ar: سايح, he: תייר, plan: u51 }
+  - { level: B1+, ar: مرشد, he: מדריך, plan: u51 }
+  - { level: B1+, ar: حدود, he: גבול, plan: u51 }
+  - { level: B1+, ar: دافي, he: חמים, plan: u51 }
+  - { level: B1+, ar: ناشف, he: יבש, plan: u51 }
+  - { level: B1+, ar: مبلول, he: רטוב, plan: u51 }
