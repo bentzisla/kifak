@@ -1,4 +1,4 @@
-# Review Checklist (T2 reviewing T3, T1 reviewing T2)
+# Review Checklist (content, reviewed by the most capable model at maximum effort: ADR 0033)
 
 > Checked against the code on 2026-10-26 (validator, unit-pack importer, schema). The authoring rules in full: `delegation/unit-pack/FORMAT.md`.
 

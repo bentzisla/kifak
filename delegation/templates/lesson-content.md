@@ -2,7 +2,7 @@
 
 > Checked against the code on 2026-10-26 (validator, unit-pack importer, schema). The full, tested authoring reference is `delegation/unit-pack/FORMAT.md` (`tools/unit-pack/index.test.mjs` imports its example pack and expects 0 errors); this brief only summarizes it. When the two differ, FORMAT.md wins.
 
-**Tier:** T2 (or T3 with T2 review) · **Output:** `content/units/{{UNIT_DIR}}/unit.yaml`, `l1.yaml`…`l5.yaml` (plus `l6.yaml`, the `story` lesson, from u09 on), the unit's new items in `content/lexicon/items.{{UNIT_ID}}.yaml` (shape `{ items: [...] }`), and the unit registered in `content/course.yaml` (`dir: {{UNIT_DIR}}` under its section). A whole unit is easier to write as one `unit-pack/FORMAT.md` pack and import with `node tools/unit-pack/index.mjs import`, which creates all of these.
+**Tier:** content: the most capable model available, at maximum effort (ADR 0033) · **Output:** `content/units/{{UNIT_DIR}}/unit.yaml`, `l1.yaml`…`l5.yaml` (plus `l6.yaml`, the `story` lesson, from u09 on), the unit's new items in `content/lexicon/items.{{UNIT_ID}}.yaml` (shape `{ items: [...] }`), and the unit registered in `content/course.yaml` (`dir: {{UNIT_DIR}}` under its section). A whole unit is easier to write as one `unit-pack/FORMAT.md` pack and import with `node tools/unit-pack/index.mjs import`, which creates all of these.
 
 ## Read first
 - `docs/05-content-schema.md` — types are binding; YAML must validate.

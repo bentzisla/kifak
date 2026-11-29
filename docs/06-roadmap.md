@@ -13,8 +13,8 @@
 | **Later (each via its own ADR)** | The rest of Sections 4–9 (U30–U82); native review of the lexicon (deferred, [ADR 0024](adr/0024-work-without-a-native-reviewer.md)); achievements and crowns; character animations (Rive); AI conversations; file backup export/import; offline service worker for the web app; English UI; speech coach and mistake practice | Not built |
 
 ## Content production pipeline per unit (steady state)
-1. T2 writes unit spec from template → T1 spot-check.
-2. T2/T3 author lesson YAML → validator → T2 review.
+1. The most capable model, at maximum effort ([ADR 0033](adr/0033-content-by-the-most-capable-model.md)), writes the unit spec from the template → spot-check.
+2. The same model authors the lesson YAML (a unit pack) → validator → review on the same model.
 3. Native reviewer approves (target 2 units/week/reviewer). **Not yet running** (ADR 0024); the items whose form is recorded from Ben's teacher are `native_approved` (ADR 0030).
 4. Audio: every new or changed line gets an ElevenLabs clip Ben picks (`tools/tts-eleven`; no new Azure clip, ever: ADR 0015 §5b); the remaining Azure clips are frozen legacy (`tools/tts-azure/azure-legacy.json`) and are revoiced unit by unit; a recording session with native speakers (batch 4 units, loudness normalization -16 LUFS) is still the plan.
 5. `pnpm build-content` rebuilds the bundled JSON and the content packs → internal play-test → release (an APK on the phone today; EAS Update or a store release later).
