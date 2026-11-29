@@ -483,3 +483,95 @@ items:
   tags:
   - u19
   reviewStatus: draft
+- id: c.ma_hada
+  kind: chunk
+  importance: 2
+  text:
+    ar: ما حدا
+    heTranslit: מַא חַדַא
+  he:
+  - אף אחד
+  - אין אף אחד
+  pos: pron
+  msaContrast:
+    ar: لا أحد
+    note: "לא אחד בספר; בדיבור {ar:ما حدا}"
+  audio: []
+  introducedIn: u19.l7
+  tags:
+  - u19
+  reviewStatus: draft
+# TODO(native): أبدا — אַבַּדַן, בלי תנוין בכתב (כמו شكرا). ما رحت على القدس أبدا = "אף פעם לא הלכתי לירושלים" טבעי?
+- id: w.abadan
+  kind: word
+  importance: 2
+  text:
+    ar: أبدا
+    heTranslit: אַבַּדַן
+    translitOverride: true
+  he:
+  - אף פעם
+  - בכלל לא
+  pos: adv
+  acceptedVariants:
+  - ابدا
+  audio: []
+  introducedIn: u19.l7
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.kull_ishi
+  kind: chunk
+  importance: 2
+  text:
+    ar: كلّ إشي
+    heTranslit: כֻּלּ אִשִי
+  he:
+  - הכול
+  - כל דבר
+  pos: pron
+  acceptedVariants:
+  - كلشي
+  hearAlso:
+  - ar: كلشي
+    heTranslit: כֻּלְשִי
+    region: מהיר, באותה מילה; התשובה הנדרשת كلّ إشي
+  audio: []
+  introducedIn: u19.l7
+  tags:
+  - u19
+  reviewStatus: draft
+# TODO(native): بتذكّر — בַּתְזַכַּר עם ז (ذ כמו ז במילה "גבוהה"), או בַּתְדַכַּר? ובשאלה: بتتذكّر؟ או فاكر؟
+- id: c.batzakkar
+  kind: chunk
+  importance: 2
+  text:
+    ar: بتذكّر
+    heTranslit: בַּתְזַכַּר
+    translitOverride: true
+  he:
+  - אני {זוכר|זוכרת}
+  pos: verb
+  hearAlso:
+  - ar: بتذكّر
+    heTranslit: בַּתְדַכַּר
+    region: עם ד, בכפר
+  audio: []
+  introducedIn: u19.l7
+  tags:
+  - u19
+  reviewStatus: draft
+- id: w.khsaara
+  kind: word
+  importance: 2
+  text:
+    ar: خسارة
+    heTranslit: ח'ְסַארַה
+  he:
+  - חבל
+  pos: phrase
+  audio: []
+  introducedIn: u19.l7
+  tags:
+  - u19
+  reviewStatus: draft

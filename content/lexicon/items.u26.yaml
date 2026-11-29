@@ -526,3 +526,57 @@ items:
   tags:
   - u26
   reviewStatus: draft
+- id: w.dayf
+  kind: word
+  importance: 2
+  text:
+    ar: ضيف / ضيوف
+    heTranslit: צֵ'יף / צְ'יוּף
+  he:
+  - אורח / אורחים
+  pos: noun
+  # TODO(native): ضيف צֵ'יף, רבים ضيوف צְ'יוּף: ההגייה בצפון? לאישה ضيفة.
+  audio: []
+  introducedIn: u26.l7
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.3azamt
+  kind: chunk
+  importance: 3
+  text:
+    ar: عزمت / عزم
+    heTranslit: עַזַמְת / עַזַם
+  he:
+  - הזמנתי / הוא הזמין (אורח)
+  pos: verb
+  # TODO(native): عزمت كريم على قهوة ("הזמנתי את כרים לקפה") ו-أم سمير عزمتنا على العشا: טבעי? התעתיק עַזַמְת?
+  audio: []
+  introducedIn: u26.l7
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.dall
+  kind: chunk
+  importance: 2
+  text:
+    ar: ضلّ / ضلّي
+    heTranslit: צַ'ל / צַ'לִּי
+    byGender:
+      m:
+        ar: ضلّ
+        heTranslit: צַ'ל
+      f:
+        ar: ضلّي
+        heTranslit: צַ'לִּי
+  he:
+  - "{תישאר|תישארי}"
+  - הישאר
+  - הישארי
+  pos: verb
+  # TODO(native): ضلّ / ضلّي ("הישאר / הישארי"), למשל ضلّ عنّا للعشا: טבעי? המורה כותבת أضلّ ("אשאר").
+  audio: []
+  introducedIn: u26.l7
+  tags:
+  - u26
+  reviewStatus: draft

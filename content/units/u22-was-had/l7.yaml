@@ -1,0 +1,195 @@
+# Catch-up lesson (ADR 0023): level words of u22 that the unit did not teach.
+# TODO(native): אם סמיר מספרת על הכפר (انولدت في القرية، وعشت هناك عشرين سنة): טבעי? "עשרים שנה" נבחר כי המספרים 30-90 עוד לא נלמדו.
+id: u22.l7
+type: frame
+titleHe: "סבא מהכפר"
+newItems:
+- w.khityaar
+- c.inwaladt
+- c.3isht
+- c.la7aali
+- c.kullhum
+- w.ba3dh
+- w.bil3aade
+reviewItems:
+- w.jiddi
+- w.qarye
+- w.sana
+- w.ishreen
+- w.haifa
+- c.kunt
+- c.kaan
+- c.kaanat
+- c.kaanu
+- c.kunt_brooh
+- w.naas
+- w.hmaar
+- w.beer
+- w.wlad
+- w.bayt
+- w.zamaan
+- c.brooh
+- w.ba7r
+- w.eljum3a
+- w.zghir
+- w.helw
+- w.shatreen
+- w.immi
+- c.biji
+exercises:
+- kind: intro_card
+  item: w.khityaar
+- kind: intro_card
+  item: c.inwaladt
+- kind: intro_card
+  item: c.3isht
+- kind: tip_card
+  titleHe: נולדתי, הוא נולד
+  bodyHe: |-
+    כמו {ar:رحت} ו-{ar:راح}, גם כאן יש צורה ל"אני" וצורה ל"הוא":
+    {ar:انولدت} = נולדתי, {ar:انولد} = הוא נולד.
+    {ar:عشت} = חייתי, {ar:عاش} = הוא חי.
+    על אישה זקנה אומרים {ar:ختيارة}.
+  examples:
+  - ar: أنا انولدت في حيفا.
+    heTranslit: אַנַא אִנְוַלַדְת פִי חֵיפַא.
+  - ar: جدّي عاش في القرية.
+    heTranslit: ג'ִדִּי עַאש פִי אִלְאַרְיֶה.
+- kind: listen_select
+  prompt:
+    ar: جدّي ختيار، وانولد في القرية.
+    heTranslit: ג'ִדִּי חִ'תְיַאר, וּאִנְוַלַד פִי אִלְאַרְיֶה.
+  options:
+  - סבי זקן, והוא נולד בכפר.
+  - סבי חי בחיפה עשרים שנה.
+  - סבתי זקנה, והיא גרה בכפר.
+  - נולדתי בכפר, ואני גר שם.
+  answer: 0
+- kind: tile_build
+  promptHe: נולדתי בחיפה
+  answer:
+    ar: أنا انولدت في حيفا.
+    heTranslit: אַנַא אִנְוַלַדְת פִי חֵיפַא.
+  alsoAccept:
+  - ar: انولدت في حيفا.
+    heTranslit: אִנְוַלַדְת פִי חֵיפַא.
+  distractors:
+  - انولد
+  - عاش
+  - عكّا
+- kind: intro_card
+  item: c.la7aali
+- kind: intro_card
+  item: c.kullhum
+- kind: say_he_to_ar
+  promptHe: סבי חי בכפר עשרים שנה
+  target:
+    ar: جدّي عاش في القرية عشرين سنة.
+    heTranslit: ג'ִדִּי עַאש פִי אִלְאַרְיֶה עִשְׁרִין סִנֶה.
+  alsoAccept:
+  - ar: جدّي عاش عشرين سنة في القرية.
+    heTranslit: ג'ִדִּי עַאש עִשְׁרִין סִנֶה פִי אִלְאַרְיֶה.
+- kind: tile_build
+  promptHe: כל הילדים היו בבית
+  answer:
+    ar: الولاد كلّهم كانوا في البيت.
+    heTranslit: אִלְוְלַאד כֻּלְּהֻם כַּאנוּ פִי אִלְבֵּית.
+  distractors:
+  - كان
+  - لحالي
+  - هناك
+- kind: intro_card
+  item: w.ba3dh
+- kind: intro_card
+  item: w.bil3aade
+- kind: type_ar
+  promptHe: הייתי לבד בבית
+  answers:
+  - كنت لحالي في البيت
+  - كنت لحالي بالبيت
+  - كنت وحدي في البيت
+  answersTranslit:
+  - כֻּנְת לַחַאלִי פִי אִלְבֵּית
+  - כֻּנְת לַחַאלִי בִּלְבֵּית
+  - כֻּנְת וַחְדִי פִי אִלְבֵּית
+- kind: fill_gap
+  sentence:
+    ar: بالعادة بروح على البحر الجمعة.
+    heTranslit: בִּלְעַאדֶה בְּרוּח עַלַא אִלְבַּחְר אִלְג'ֻמְעַה.
+  gapIndex: 0
+  options:
+  - بالعادة
+  - زمان
+  - مبارح
+  answer: 0
+  meaningHe: "בדרך כלל {אני הולך|אני הולכת} לים ביום שישי"
+  explainHe: "{ar:بالعادة} = בדרך כלל, עם פועל בהווה. {ar:زمان} ו-{ar:مبارح} באים עם עבר."
+- kind: dialogue
+  lines:
+  - speaker: umm_samir
+    text:
+      ar: أنا انولدت في القرية، وعشت هناك عشرين سنة.
+      heTranslit: אַנַא אִנְוַלַדְת פִי אִלְאַרְיֶה, וּעִשְׁת הֻנַאכּ עִשְׁרִין סִנֶה.
+  - speaker: user
+    text:
+      ar: كيف كانت القرية؟
+      heTranslit: כִּיף כַּאנַת אִלְאַרְיֶה?
+    userTask: say
+    hintHe: איך היה הכפר?
+  - speaker: umm_samir
+    text:
+      ar: كانت زغيرة وحلوة. الناس كلّهم كانوا شاطرين.
+      heTranslit: כַּאנַת זְע'ִירֶה וּחִלְוֶה. אִנַּאס כֻּלְּהֻם כַּאנוּ שַאטְרִין.
+  - speaker: user
+    text:
+      ar: وبالعادة شو كنتي بتعملي؟
+      heTranslit: וּבִּלְעַאדֶה שוּ כֻּנְתִי בְּתִעְמְלִי?
+    userTask: select
+    hintHe: "{שאל|שאלי} מה היא הייתה עושה בדרך כלל"
+    options:
+    - ar: وبالعادة شو كنتي بتعملي؟
+      heTranslit: וּבִּלְעַאדֶה שוּ כֻּנְתִי בְּתִעְמְלִי?
+    - ar: ووين كنتي مبارح؟
+      heTranslit: וּוֵין כֻּנְתִי מְבַּארֵח?
+    - ar: وكيف كان الشغل؟
+      heTranslit: וְכִּיף כַּאן אִשֻּׁע'וֹל?
+    answer: 0
+  - speaker: umm_samir
+    text:
+      ar: بالعادة كنت بروح على البير مع إمّي. وبعض الناس كان عندهم حمار.
+      heTranslit: בִּלְעַאדֶה כֻּנְת בְּרוּח עַלַא אִלְבִּיר מַע אִמִּי. וּבַּעְצ' אִנַּאס כַּאן עִנְדְהֻם חִמַאר.
+  - speaker: user
+    text:
+      ar: وهلّق وين ولادك؟
+      heTranslit: וְהַלַּא וֵין וְלַאדִכּ?
+    userTask: tile_build
+    hintHe: "{שאל|שאלי} איפה הילדים שלה עכשיו"
+    distractors:
+    - ولادي
+    - كان
+    - هناك
+  - speaker: umm_samir
+    text:
+      ar: ولادي كلّهم في حيفا، بس ابني بيجي الجمعة.
+      heTranslit: וְלַאדִי כֻּלְּהֻם פִי חֵיפַא, בַּס אִבְּנִי בִּיגִ'י אִלְג'ֻמְעַה.
+  - speaker: user
+    text:
+      ar: منيح، الحمد لله!
+      heTranslit: מְנִיח, אִלְחַמְדִלְלַה!
+    userTask: speak
+    hintHe: "{אמור|אמרי}: טוב, ברוך השם!"
+- kind: say_he_to_ar
+  promptHe: כל הילדים היו בכפר
+  target:
+    ar: الولاد كلّهم كانوا في القرية.
+    heTranslit: אִלְוְלַאד כֻּלְּהֻם כַּאנוּ פִי אִלְאַרְיֶה.
+    audio: none
+- kind: say_he_to_ar
+  promptHe: נולדתי בכפר
+  target:
+    ar: أنا انولدت في القرية.
+    heTranslit: אַנַא אִנְוַלַדְת פִי אִלְאַרְיֶה.
+    audio: none
+  alsoAccept:
+  - ar: انولدت في القرية.
+    heTranslit: אִנְוַלַדְת פִי אִלְאַרְיֶה.

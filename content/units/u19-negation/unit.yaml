@@ -66,6 +66,11 @@ newItems:
 - c.ma_fi_wala_ishi
 - c.ma_zabat
 - c.lesh_ma
+- c.ma_hada
+- w.abadan
+- c.kull_ishi
+- c.batzakkar
+- w.khsaara
 grammarTip:
   titleHe: 'איך אומרים לא: בעברית דרך אחת, בערבית שתיים'
   bodyHe: |-
@@ -100,3 +105,4 @@ lessons:
 - l5
 
 - l6
+- l7

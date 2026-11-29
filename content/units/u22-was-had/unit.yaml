@@ -75,6 +75,13 @@ newItems:
 - c.keef_kaan
 - c.kaan_endu
 - c.shu_kaan_hon
+- w.khityaar
+- c.inwaladt
+- c.3isht
+- c.la7aali
+- c.kullhum
+- w.ba3dh
+- w.bil3aade
 grammarTip:
   titleHe: הייתי = {ar:كنت}
   bodyHe: |-
@@ -108,3 +115,4 @@ lessons:
 - l5
 
 - l6
+- l7

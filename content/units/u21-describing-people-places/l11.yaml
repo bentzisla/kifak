@@ -1,0 +1,141 @@
+# Catch-up lesson (ADR 0023): moving to a new apartment, from level-vocab.yaml (catchUp: u21).
+# TODO(native): حوالين العمارة في دكّان ومطعم ("מסביב לבניין יש מכולת ומסעדה"): حوالين ישר לפני השם, בלי ـ? נכון?
+id: u21.l11
+type: frame
+titleHe: עברתי דירה
+newItems:
+- c.intaalt
+- w.3imara
+- w.hawaleen
+- w.taqeel
+- w.khafeef
+- w.saree3
+- w.bate2
+reviewItems:
+- w.shaqqa
+- w.jdeed
+- w.kbeer
+- w.haifa
+- w.3ala
+- w.fi
+- w.dukkan
+- w.matam
+- w.khazane
+- w.kursi
+- w.taksi
+- w.baas
+- w.wifi
+- w.ba7r
+- w.areeb
+- w.shway
+- w.3aadi
+exercises:
+- kind: intro_card
+  item: c.intaalt
+- kind: intro_card
+  item: w.3imara
+- kind: intro_card
+  item: w.hawaleen
+- kind: tip_card
+  titleHe: עברתי ל־
+  bodyHe: |-
+    {ar:انتقلت على حيفا} פירושו "עברתי לחיפה". אחרי {ar:انتقلت} בא {ar:على}, כמו אחרי {ar:رحت}.
+    {ar:حوالين البيت} פירושו "מסביב לבית".
+  examples:
+  - ar: انتقلت على شقة جديدة.
+    heTranslit: אִנְתַאַלְת עַלַא שַאַּה ג'דִידֶה.
+  - ar: الشقة في عمارة كبيرة.
+    heTranslit: אִשַּׁאַּה פִי עִמַארַה כְּבִּירֶה.
+- kind: listen_select
+  prompt:
+    ar: انتقلت على شقة جديدة.
+    heTranslit: אִנְתַאַלְת עַלַא שַאַּה ג'דִידֶה.
+  options:
+  - עברתי לדירה חדשה
+  - הלכתי לדירה חדשה
+  - יש לי דירה חדשה
+  answer: 0
+- kind: tile_build
+  promptHe: הדירה בבניין גדול
+  answer:
+    ar: الشقة في عمارة كبيرة.
+    heTranslit: אִשַּׁאַּה פִי עִמַארַה כְּבִּירֶה.
+  distractors:
+  - البيت
+  - زغيرة
+- kind: intro_card
+  item: w.taqeel
+- kind: intro_card
+  item: w.khafeef
+- kind: say_he_to_ar
+  promptHe: עברתי לחיפה
+  target:
+    ar: انتقلت على حيفا.
+    heTranslit: אִנְתַאַלְת עַלַא חֵיפַא.
+- kind: fill_gap
+  sentence:
+    ar: الخزانة ثقيلة، بس الكرسي خفيف
+    heTranslit: אִלְח'ַזַאנֶה תְאִילֶה, בַּס אִלְכֻּרְסִי ח'ַפִיף
+  gapIndex: 4
+  options:
+  - خفيف
+  - ثقيل
+  - جديد
+  answer: 0
+  meaningHe: הארון כבד, אבל הכיסא קל
+  explainHe: '"קל" הוא {ar:خفيف}. {ar:ثقيل} פירושו "כבד".'
+- kind: intro_card
+  item: w.saree3
+- kind: intro_card
+  item: w.bate2
+- kind: say_he_to_ar
+  promptHe: מסביב לבניין יש מכולת ומסעדה
+  target:
+    ar: حوالين العمارة في دكّان ومطعم.
+    heTranslit: חַוַאלֵין אִלְעִמַארַה פִי דֻכַּאן וּמַטְעַם.
+  alsoAccept:
+  - ar: في دكّان ومطعم حوالين العمارة.
+    heTranslit: פִי דֻכַּאן וּמַטְעַם חַוַאלֵין אִלְעִמַארַה.
+- kind: tile_build
+  promptHe: המונית מהירה, והאוטובוס איטי
+  answer:
+    ar: التكسي سريع، والباص بطيء.
+    heTranslit: אִתַּכְּסִי סַרִיע, וְאִלְבַּאס בַּטִיא.
+  distractors:
+  - خفيف
+  - ثقيل
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: أهلين! وين الشقة الجديدة؟
+      heTranslit: אַהְלֵין! וֵין אִשַּׁאַּה אִלְג'דִידֶה?
+  - speaker: user
+    text:
+      ar: انتقلت على حيفا. الشقة في عمارة جديدة.
+      heTranslit: אִנְתַאַלְת עַלַא חֵיפַא. אִשַּׁאַּה פִי עִמַארַה ג'דִידֶה.
+    userTask: say
+    hintHe: עברתי לחיפה. הדירה בבניין חדש.
+  - speaker: karim
+    text:
+      ar: حلو! وشو في حوالين العمارة؟
+      heTranslit: חִלוּ! וְשוּ פִי חַוַאלֵין אִלְעִמַארַה?
+  - speaker: user
+    text:
+      ar: في دكّان ومطعم، والبحر قريب.
+      heTranslit: פִי דֻכַּאן וּמַטְעַם, וְאִלְבַּּחְר אַרִיבּ.
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} שיש מכולת ומסעדה, ושהים קרוב"
+    distractors:
+    - بعيد
+    - حوالين
+  - speaker: karim
+    text:
+      ar: والواي فاي؟
+      heTranslit: וְאִלְוַאי פַאי?
+  - speaker: user
+    text:
+      ar: الواي فاي بطيء شوي، بس عادي.
+      heTranslit: אִלְוַאי פַאי בַּטִיא שְוַיּ, בַּס עַאדִי.
+    userTask: speak
+    hintHe: "{אמור|אמרי} שהוויי-פיי קצת איטי, אבל זה בסדר"

@@ -534,3 +534,147 @@ items:
   tags:
   - u23
   reviewStatus: draft
+- id: w.sahl
+  kind: word
+  importance: 2
+  text:
+    ar: سهل
+    heTranslit: סַהְל
+  he:
+  - קל
+  pos: adj
+  hearAlso:
+  - ar: هيّن
+    heTranslit: הַיֶּן
+    region: נשמע גם, באותה משמעות ("קל, לא קשה")
+  audio: []
+  introducedIn: u23.l7
+  tags:
+  - u23
+  reviewStatus: draft
+- id: w.sa3b
+  kind: word
+  importance: 2
+  text:
+    ar: صعب
+    heTranslit: צַעְבּ
+  he:
+  - קשה
+  pos: adj
+  audio: []
+  introducedIn: u23.l7
+  tags:
+  - u23
+  reviewStatus: draft
+- id: w.muhimm
+  kind: word
+  importance: 2
+  text:
+    ar: مهمّ
+    heTranslit: מֻהִם
+  he:
+  - חשוב
+  pos: adj
+  # TODO(native): مهمّ تحكي كل يوم ("חשוב שתדבר כל יום", בלי إنّو) טבעי?
+  audio: []
+  introducedIn: u23.l7
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.laazem_tjarrib
+  kind: chunk
+  importance: 3
+  text:
+    ar: لازم تجرّب / لازم تجرّبي
+    heTranslit: לַאזִם תְגַ'רֵּבּ / לַאזִם תְגַ'רְּבִּי
+    byGender:
+      m:
+        ar: لازم تجرّب
+        heTranslit: לַאזִם תְגַ'רֵּבּ
+      f:
+        ar: لازم تجرّبي
+        heTranslit: לַאזִם תְגַ'רְּבִּי
+  he:
+  - אתה חייב לנסות
+  - את חייבת לנסות
+  pos: phrase
+  # TODO(native): לנסות = جرّب (تجرّب, أجرّب). התעתיק תְגַ'רֵּבּ?
+  audio: []
+  introducedIn: u23.l7
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.mumkin_asta3mil
+  kind: chunk
+  importance: 3
+  text:
+    ar: ممكن أستعمل؟
+    heTranslit: מֻמְכִּן אַסְתַעְמֵל?
+  he:
+  - אפשר להשתמש?
+  - אפשר שאשתמש?
+  pos: phrase
+  # TODO(native): ممكن أستعمل التلفون؟ ("אפשר להשתמש בטלפון?"): טבעי, בלי ب לפני הדבר?
+  audio: []
+  introducedIn: u23.l7
+  tags:
+  - u23
+  reviewStatus: draft
+- id: w.mi7taaj
+  kind: word
+  importance: 2
+  text:
+    ar: محتاج / محتاجة
+    heTranslit: מִחְתַאג' / מִחְתַאגֶ'ה
+    byGender:
+      m:
+        ar: محتاج
+        heTranslit: מִחְתַאג'
+      f:
+        ar: محتاجة
+        heTranslit: מִחְתַאגֶ'ה
+  he:
+  - צריך (זקוק ל-)
+  - צריכה (זקוקה ל-)
+  pos: adj
+  audio: []
+  introducedIn: u23.l7
+  tags:
+  - u23
+  reviewStatus: draft
+- id: w.mafrood
+  kind: word
+  importance: 3
+  text:
+    ar: مفروض
+    heTranslit: מַפְרוּץ'
+  he:
+  - אמור
+  - אמורים
+  pos: adj
+  hearAlso:
+  - ar: المفروض
+    heTranslit: אִלְמַפְרוּץ'
+    region: נשמע גם עם ال, באותה משמעות
+  # TODO(native): مفروض أروح ("אני אמור ללכת") מול المفروض أروح: מה נפוץ?
+  audio: []
+  introducedIn: u23.l7
+  tags:
+  - u23
+  reviewStatus: draft
+# ADR 0023 catch-up (u23.l8): خلّيني.
+# TODO(native): خلّيني + verb (خلّيني أشوف, خلّيني أجي معك): the everyday "let me"?
+- id: c.khalleeni
+  kind: chunk
+  importance: 2
+  text:
+    ar: خلّيني
+    heTranslit: ח'ַלִּינִי
+  he:
+  - "{תן|תני} לי (ל...)"
+  pos: phrase
+  audio: []
+  introducedIn: u23.l8
+  tags:
+  - u23
+  reviewStatus: draft
