@@ -4,7 +4,7 @@
 
 One YAML file = one complete unit: vocabulary with translations and transliteration, explanation cards, five lessons of exercises (plus, from u09 on, a short story lesson `l6`), a dialogue and a checkpoint. The repo's importer turns it into the real content files (`node tools/unit-pack/index.mjs import pack.yaml`), so **you write only the pack**, never `content/` files.
 
-You are an authoring model. Hand back **one file**: `<unitId>.pack.yaml`. Start from `TEMPLATE.yaml` (every field, with comments); `example-u03.pack.yaml` is a real, valid, complete unit (exported from the app) to copy style from.
+You are an authoring model: the most capable one available, at maximum effort (ADR 0033; a pack is new content and its explanations). Hand back **one file**: `<unitId>.pack.yaml`. Start from `TEMPLATE.yaml` (every field, with comments); `example-u03.pack.yaml` is a real, valid, complete unit (exported from the app) to copy style from.
 
 ## 0. Read first
 - `docs/04-curriculum.md` §2 (dialect), §3 (MSA guard), §4 (Hebrew transliteration) are binding.
@@ -194,16 +194,17 @@ Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…
     # kind: build     the line is played with its text hidden and built from tiles; the line must have 3-8 words; distractors: [word, ...] optional
 ```
 Story rules in short: two characters who talk **to each other** (not to the learner), a small goal, something in the way, an ending; short lines the learner could say themselves; narration only sets the scene or bridges time. Arabic follows every rule of §7, uses only items introduced earlier, and every doubt goes to `unit.openQuestions`. Characters outside `content/characters.yaml` go in the pack's `characters` list.
-Every exercise may carry `explainHe`: one short sentence shown after answering ("why").
+Every exercise may carry `explainHe`, shown after answering ("למה?"): why this is the answer, and what makes the other options wrong. It follows §6 rule 2 like the cards: one line or several, a list one `- ` line per item.
 Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_samir` (f), `karim` (m), `judy` (f), `sawwaq` (m, bus driver), `shir` (f), `gilad` (m), `dr_nadia` (f), `majd` (m), `rana` (f) or `user` (a `dialogue` or checkpoint line only; `narrator` exists only in a `story`). Check `content/characters.yaml` (descriptions and who knows whom). **Max two unique speakers per dialogue** (learner + one character). A new character also needs an ElevenLabs voice in `tools/tts-eleven/voices.json`, chosen by Ben (until then it is `pending` and its lines are not voiced).
 
 ## 6. Writing for the learner (the part models get wrong)
 1. **Every instruction says exactly what to do and with whom.** Name the intended answer in meaning ("סרבו בנימוס", "מדברים עם אישה: סמירה"). Never leave open whether the learner should accept or refuse, or whether the address is to a man or a woman. When the answer depends on a gender, the instruction states who is addressed; do not hide it in a name alone.
-2. **Explanations (`tip_card`, `grammarTip`, `cultureCards`) must be instantly intuitive.** Maximum 40 words in `grammarTip.bodyHe`; tip cards ≤ 60. Rules:
+2. **Explanations (`tip_card`, `grammarTip`, `cultureCards`, `explainHe`) must be instantly intuitive.** Maximum 40 words in `grammarTip.bodyHe`; tip cards ≤ 60. Rules:
+   - **Clear before short** (Ben's review of the explanations, 1.10.73): open with what the learner is trying to say or find; say plainly what is confusing, and why a wrong option looks right; translate the Arabic word by word, with a parallel Hebrew example where there is one; give Arabic its pointed transliteration in brackets right after it (`{ar:بيتي} (בֵּיתִי)`); assume nothing that was not taught; address the learners in the plural (שמעתם, תלמדו).
    - One idea per card. Start from something the learner already knows (Hebrew, or an earlier item), then show the new thing with 2-3 **concrete** Arabic examples, not an abstract formula.
    - Layout is by lines: one sentence per line, written with `|-` and real line breaks. A list of forms is one `- ` line per form (`- {ar:بدّي} = אני רוצה`). Never one long paragraph.
    - Arabic inside Hebrew text is always `{ar:…}`. No raw Arabic in Hebrew prose.
-   - If you doubt a card is clear, shorten it and add a concrete example instead of more text.
+   - If you doubt a card is clear, add the missing step or a concrete example; never cut context the learner needs.
    - Never mention internal codes in learner-facing text (`U14`, `L3`, item ids, "שאלה 5"). Say "כבר למדנו" instead.
    - Write full natural Hebrew sentences, also in `explainHe`: `{ar:تمّ} פירושה "פה", ולא "נגמר".`, not telegraphic `{ar:تمّ} = פה. לא נגמר.`
    - A `dialogue` has at most two speakers (validator error), the learner included; a `story` has exactly two characters besides the narrator. A character talking about someone else uses the third person.

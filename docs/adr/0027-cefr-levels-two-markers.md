@@ -2,6 +2,7 @@
 
 - Status: **accepted** (Ben, 2026-11-07, project thread "Align the app's levels with CEFR": "מקבל את ההמלצות שלך לחלוטין", with a double scale and a can-do description per level added; §6 the same day, on the decision card "מה לעשות עם מקטעים 8 ו-9 שמסומנים C1 ו-C2?": "עד B2, ואז העמקה").
 - Amends: [ADR 0006](0006-full-syllabus-to-c2.md) (§6: the syllabus past B2 is deepening, not C1–C2), [ADR 0005](0005-learner-feedback-explanations-levels.md) (the level map: two markers, no hours), [ADR 0022](0022-level-vocabulary-standard.md) (`verifiable` in the level list; its section deadlines become the app's level boundaries), [ADR 0023](0023-catch-up-lessons.md) §5 (the cap now uses the same boundaries as the scale).
+- Amended by: [ADR 0034](0034-conversation-first-order.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
 - Builds on: the CEFR review of 2026-11-07 ([report](https://claude.ai/artifact/HC5n2XfkKvVuimkaFuXF1q)): the content of U01–U16 covers A1 and U17–U24 covers A2 in speech, but the app showed each level one boundary early, counted 60 hours for what the path teaches in about 4, and measured nothing.
 
 ## Decision

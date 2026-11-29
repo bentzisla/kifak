@@ -22,7 +22,7 @@ content/
       deep.yaml               # optional { chapters: DeepChapter[] }: the unit's deep-lesson chapters (ADR 0026), compiled into the unit as `deepChapters`
 ```
 
-Units u00–u29 exist on disk and play (u00, Section 0 "צלילים", is off the guided path and opened from Practice). `course.yaml` also lists u30–u82 (docs/07-syllabus.md) as titles **without** `dir`: placeholders for units not written yet; `build-content` skips them, and the validator accepts a listed unit without `dir`.
+The written units exist on disk and play (u00, Section 0 "צלילים", is off the guided path and opened from Practice). `course.yaml` also lists the units of docs/07-syllabus.md not written yet, up to u79, as titles **without** `dir`: placeholders for units not written yet; `build-content` skips them, and the validator accepts a listed unit without `dir`.
 
 There is no `story.yaml` (a story is the `story` exercise of an `l6.yaml`; a stray `story.yaml` is ignored) and no `audio/manifest.yaml`: clips are pre-generated mp3s in `apps/mobile/assets/audio/tts/<key>.mp3` by `tools/tts-azure` (and `tools/tts-eleven`), named by a key derived from the voice and the respelled text (`packages/core/src/tts/ttsKey.ts`), listed in `tools/tts-azure/manifest.json`, and bundled or packed by `pnpm build-content`. The `audio: AudioRef[]` field of a lexicon item and the `{itemId}.{voiceId}.m4a` naming below are the original design and are not what the app plays: the field is required by the schema but `[]` for almost every item (the unit-pack importer writes `[]`).
 
@@ -96,7 +96,7 @@ interface Lesson {             // content/units/<dir>/<key>.yaml
   exercises: Exercise[];       // 12–16 (real_life 8–16; story: the exact list in §3, ADR 0014 §2); app may inject SRS reviews at runtime
 }
 
-/** Every exercise kind below also carries `explainHe?: string`: one short Hebrew sentence ("why"), shown in the feedback sheet after answering (ADR 0005). */
+/** Every exercise kind below also carries `explainHe?: string`: Hebrew ("why"; one line or several, a `- ` line is a list item; how to write it: `delegation/unit-pack/FORMAT.md` §6), shown in the feedback sheet after answering (ADR 0005). */
 /** ADR 0018 §4, tip_card / grammar_tip only: the card explains these items / mistake types; the app shows it first in the next lesson when a listed item becomes a leech or is in an active confusion pair, or after 3 mistakes of a listed type in the section. */
 type RemedyFor = { items?: ItemId[]; mistakes?: ("gender" | "msa" | "order")[] };
 

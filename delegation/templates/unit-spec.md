@@ -2,7 +2,7 @@
 
 > Checked against the code on 2026-10-15 (validator, unit-pack importer, schema).
 
-**Tier:** T2 (Sonnet-class) · **Output:** `docs/curriculum/{{UNIT_ID}}.md` · **Language of the doc:** Hebrew prose, Arabic items, English field names.
+**Tier:** content: the most capable model available, at maximum effort (ADR 0033) · **Output:** `docs/curriculum/{{UNIT_ID}}.md` · **Language of the doc:** Hebrew prose, Arabic items, English field names.
 
 ## Read first (required)
 - For an earlier unit you build on, its content YAML (`content/units/`, `content/lexicon/`) is the authority, not its spec in `docs/curriculum/`: each spec opens with a "התוכן הוא הסמכות" banner listing its known drift (R5, 2026-10-28).
