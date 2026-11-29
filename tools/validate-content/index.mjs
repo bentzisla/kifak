@@ -649,8 +649,8 @@ const FRAGMENT_MAX_WORDS = 3;
  * also in the lesson that introduces its word (a word alone is heard on its intro card). A warning.
  */
 const LISTEN_SENTENCE_MIN_WORDS = 4;
-/** The rule is for the units written after it; u33 (Section 5, released 2026-11-06) keeps its prompts. */
-const LISTEN_SENTENCE_FROM_UNIT = 34;
+/** The rule is for the units written after it: u33 and u34 (Section 5, released before 2026-11-29) keep their prompts. */
+const LISTEN_SENTENCE_FROM_UNIT = 35;
 function warnShortListenPrompt(ctx, file, ex, where) {
   if (!isLongInputSection(ctx) || !(ctx.unitNumber >= LISTEN_SENTENCE_FROM_UNIT)) return;
   const p = ex.kind === 'listen_select' ? ex.prompt : ex.audio;

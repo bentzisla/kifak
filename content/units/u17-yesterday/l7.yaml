@@ -1,0 +1,199 @@
+# Catch-up lesson (ADR 0023): انبسطت and تمشّيت, around the unit's past-tense answers.
+id: u17.l7
+type: frame
+titleHe: "נהנינו וטיילנו"
+newItems:
+- c.inbasatt
+- c.tmashsheet
+reviewItems:
+- c.shu_3milt_mbareh
+- c.ruht
+- c.ishtaghalt
+- c.ishtaghal
+- c.akalt
+- c.tabakht
+- c.li3ibt
+- c.eljum3a_illi_fatat
+- c.mbareh_issobh
+- w.elmasa
+- w.haifa
+- w.akka
+- w.soo
+- c.sawa
+- w.kteer
+- c.kull_yom
+exercises:
+- kind: intro_card
+  item: c.inbasatt
+  explainHe: "{ar:انبسطت} פירושו \"נהניתי, היה לי כיף\". זה מאותו שורש כמו {ar:مبسوط}."
+- kind: intro_card
+  item: c.tmashsheet
+  explainHe: "{ar:تمشّيت} זו הליכה בשביל הכיף, לטייל ברגל."
+- kind: tip_card
+  titleHe: "נהניתי, נהנינו"
+  bodyHe: |-
+    {ar:انبسطت} מקבל את הסיומות של {ar:كتبت}: {ar:انبسطنا} (נהנינו), {ar:انبسطتي} (נהנית, לאישה).
+    גם {ar:تمشّيت}: {ar:تمشّينا} (טיילנו), {ar:تمشّيتي} (טיילת, לאישה).
+    {ar:انبسطت كتير} פירושו "נהניתי מאוד".
+  examples:
+  - ar: انبسطت كتير.
+    heTranslit: אִנְבַּסַטְת כְּתִיר.
+  - ar: تمشّينا بالسوق.
+    heTranslit: תְמַשֵּׁינַא בִּסּוּא.
+- kind: listen_select
+  prompt:
+    ar: انبسطت كتير مبارح.
+    heTranslit: אִנְבַּסַטְת כְּתִיר מְבַּארֵח.
+  options:
+  - נהניתי מאוד אתמול.
+  - עבדתי הרבה אתמול.
+  - אכלתי הרבה אתמול.
+  - הלכתי הביתה אתמול.
+  answer: 0
+- kind: tile_build
+  promptHe: ביום שישי שעבר נהנינו מאוד
+  answer:
+    ar: الجمعة اللي فاتت انبسطنا كتير.
+    heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת אִנְבַּסַטְנַא כְּתִיר.
+  alsoAccept:
+  - ar: انبسطنا كتير الجمعة اللي فاتت.
+    heTranslit: אִנְבַּסַטְנַא כְּתִיר אִלְג'ֻמְעַה אִלִּי פַאתַת.
+  distractors:
+  - اشتغلنا
+  - مبارح
+  - أكلت
+- kind: say_he_to_ar
+  promptHe: נהניתי מאוד
+  target:
+    ar: انبسطت كتير.
+    heTranslit: אִנְבַּסַטְת כְּתִיר.
+  alsoAccept:
+  - ar: أنا انبسطت كتير.
+    heTranslit: אַנַא אִנְבַּסַטְת כְּתִיר.
+- kind: fill_gap
+  meaningHe: אתמול בערב טיילתי (ברגל) בשוק
+  sentence:
+    ar: مبارح المسا تمشّيت بالسوق
+    heTranslit: מְבַּארֵח אִלְמַסַא תְמַשֵּׁית בִּסּוּא
+  gapIndex: 2
+  options:
+  - تمشّيت
+  - اشتغلت
+  - طبخت
+  answer: 0
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: شو عملت الجمعة اللي فاتت؟ / شو عملتي الجمعة اللي فاتت؟
+      heTranslit: שוּ עְמִלְת אִלְג'ֻמְעַה אִלִּי פַאתַת? / שוּ עְמִלְתִי אִלְג'ֻמְעַה אִלִּי פַאתַת?
+      byGender:
+        m:
+          ar: شو عملت الجمعة اللي فاتت؟
+          heTranslit: שוּ עְמִלְת אִלְג'ֻמְעַה אִלִּי פַאתַת?
+        f:
+          ar: شو عملتي الجمعة اللي فاتت؟
+          heTranslit: שוּ עְמִלְתִי אִלְג'ֻמְעַה אִלִּי פַאתַת?
+  - speaker: user
+    text:
+      ar: رحت على حيفا وتمشّيت بالسوق.
+      heTranslit: רֻחְת עַלַא חֵיפַא וּתְמַשֵּׁית בִּסּוּא.
+    userTask: say
+    hintHe: הלכתי לחיפה וטיילתי בשוק.
+  - speaker: karim
+    text:
+      ar: انبسطت؟ / انبسطتي؟
+      heTranslit: אִנְבַּסַטְת? / אִנְבַּסַטְתִי?
+      byGender:
+        m:
+          ar: انبسطت؟
+          heTranslit: אִנְבַּסַטְת?
+        f:
+          ar: انبسطتي؟
+          heTranslit: אִנְבַּסַטְתִי?
+  - speaker: user
+    text:
+      ar: آه، انبسطت كتير!
+      heTranslit: אַהּ, אִנְבַּסַטְת כְּתִיר!
+    userTask: speak
+    hintHe: "{אמור|אמרי} שכן, נהנית מאוד"
+  - speaker: karim
+    text:
+      ar: أنا اشتغلت كلّ يوم.
+      heTranslit: אַנַא אִשְׁתַעַ'לְת כֻּלּ יוֹם.
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: טיילנו יחד בעכו"
+  target:
+    ar: تمشّينا سوا بعكّا.
+    heTranslit: תְמַשֵּׁינַא סַוַא בְּעַכַּא.
+- kind: say_he_to_ar
+  promptHe: אתמול בבוקר טיילתי ברגל
+  target:
+    ar: مبارح الصبح تمشّيت.
+    heTranslit: מְבַּארֵח אִצֻּבְּח תְמַשֵּׁית.
+  alsoAccept:
+  - ar: تمشّيت مبارح الصبح.
+    heTranslit: תְמַשֵּׁית מְבַּארֵח אִצֻּבְּח.
+- kind: translate_select
+  promptHe: כרים נהנה בחיפה
+  options:
+  - ar: كريم انبسط بحيفا.
+    heTranslit: כַּרִים אִנְבַּסַט בְּחֵיפַא.
+  - ar: كريم اشتغل بحيفا.
+    heTranslit: כַּרִים אִשְׁתַעַ'ל בְּחֵיפַא.
+  - ar: كريم أكل بحيفا.
+    heTranslit: כַּרִים אַכַל בְּחֵיפַא.
+  - ar: كريم لعب بحيفا.
+    heTranslit: כַּרִים לִעִבּ בְּחֵיפַא.
+  answer: 0
+- kind: tile_build_he
+  prompt:
+    ar: تمشّينا بالسوق وانبسطنا.
+    heTranslit: תְמַשֵּׁינַא בִּסּוּא וּאִנְבַּסַטְנַא.
+  answerHe: טיילנו בשוק ונהנינו
+  distractorsHe:
+  - עבדנו
+  - אתמול
+- kind: type_ar
+  promptHe: איך אומרים "טיילתי ברגל"?
+  answers:
+  - تمشّيت
+  - تمشيت
+  answersTranslit:
+  - תְמַשֵּׁית
+  - תמשית
+- kind: what_would_you_say
+  situationHe: "סמירה חזרה מטיול בחיפה. {שאל|שאלי} אותה אם היא נהנתה."
+  options:
+  - ar: انبسطتي؟
+    heTranslit: אִנְבַּסַטְתִי?
+  - ar: انبسطت؟
+    heTranslit: אִנְבַּסַטְת?
+  - ar: تمشّيت؟
+    heTranslit: תְמַשֵּׁית?
+  - ar: شو عملت مبارح؟
+    heTranslit: שוּ עְמִלְת מְבַּארֵח?
+  answer: 0
+  explainHe: "לאישה: {ar:انبسطتي؟}, עם י בסוף, כמו {ar:كتبتي}."
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: انبسطت
+      heTranslit: אִנְבַּסַטְת
+    he: נהניתי
+  - ar:
+      ar: تمشّيت
+      heTranslit: תְמַשֵּׁית
+    he: טיילתי ברגל
+  - ar:
+      ar: اشتغلت
+      heTranslit: אִשְׁתַעַ'לְת
+    he: עבדתי
+  - ar:
+      ar: طبخت
+      heTranslit: טַבַּחְ'ת
+    he: בישלתי
+  - ar:
+      ar: أكلت
+      heTranslit: אַכַלְת
+    he: אכלתי

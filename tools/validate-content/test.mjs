@@ -512,9 +512,9 @@ check('listen: true passes in Section 5', longStory((s) => { s.listen = true; })
   const short = /listening prompt is a sentence of at least 4 words/;
   const before = run(validDir);
   check('a word as a listening prompt is no warning before Section 5', !hasWarn(before, short));
-  // The fixture renamed u01 → u34 (the rule is for units written after it).
-  const asU34 = (tmp) => { for (const f of fs.readdirSync(tmp, { recursive: true })) { const p = path.join(tmp, f); if (/\.ya?ml$/.test(f) && fs.statSync(p).isFile()) fs.writeFileSync(p, fs.readFileSync(p, 'utf-8').replace(/\bu01\b/g, 'u34')); } };
-  check('a word as a listening prompt is no warning in a Section 5 unit before u34', !hasWarn(mutated((edit) => sec5(edit)), short));
+  // The fixture renamed u01 → u35 (the rule is for units written after it).
+  const asU34 = (tmp) => { for (const f of fs.readdirSync(tmp, { recursive: true })) { const p = path.join(tmp, f); if (/\.ya?ml$/.test(f) && fs.statSync(p).isFile()) fs.writeFileSync(p, fs.readFileSync(p, 'utf-8').replace(/\bu01\b/g, 'u35')); } };
+  check('a word as a listening prompt is no warning in a Section 5 unit before u35', !hasWarn(mutated((edit) => sec5(edit)), short));
   const sec5only = mutated((edit, tmp) => { asU34(tmp); sec5(edit); });
   check('a word as a listening prompt warns from Section 5', hasWarn(sec5only, short) && sec5only.json.warnings.filter((w) => short.test(w.message)).some((w) => /listen_type/.test(w.message)), JSON.stringify(sec5only.json.warnings.map((w) => w.message)));
   const sentence = mutated((edit, tmp) => { asU34(tmp); sec5(edit); edit(L1, (d) => { for (const e of d.exercises) { if (e.kind === 'listen_select') e.prompt = { ar: 'مرحبا مرحبا مرحبا مرحبا', heTranslit: 'מַרְחַבַּא מַרְחַבַּא מַרְחַבַּא מַרְחַבַּא' }; } }); });

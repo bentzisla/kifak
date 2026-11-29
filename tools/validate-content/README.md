@@ -76,7 +76,7 @@ Everything is an error unless it is listed under "Warnings".
 - `match_pairs` with fewer than 4 or more than 5 pairs; a `read_select` / `listen_select` fragment prompt (two sentences, every option 3 words or fewer); a grammar item with an examples list and no `heExamples`; a lesson file not listed in `unit.lessons`; a unit `newItem` that is no lesson's `newItem`; a missing `lint/msa-blocklist.yaml` or `units/`.
 - Not implemented: docs/05's "audio manifest covers every `native_approved` item". The clip map is built from the clip manifest instead (`tools/tts-azure`), audio coverage is `tools/tts-eleven/azure-legacy.test.mjs`, and there are no `native_approved` items yet.
 
-- Listening sentences (ADR 0028 §2, Ben 2026-11-29): in a Section 5 unit from u34 on, a `listen_select` prompt or `listen_type` audio that is a lexicon item id or fewer than 4 words. A warning.
+- Listening sentences (ADR 0028 §2, Ben 2026-11-29): in a Section 5 unit from u35 on, a `listen_select` prompt or `listen_type` audio that is a lexicon item id or fewer than 4 words. A warning.
 - New combinations (ADR 0028 §3, `new-combinations.mjs`): in a unit from u34 on, a lesson where fewer than a third of the `say_he_to_ar` targets are new. A target is new when its Arabic (punctuation and marks ignored, every address form) is not a lexicon item's text and not any Arabic of an earlier unit, lesson or exercise (wrong tiles and `explainHe` are not lines). `--new-combinations` prints the count for every unit.
 
 ## Fixtures and self-tests

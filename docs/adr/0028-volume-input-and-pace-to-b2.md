@@ -35,7 +35,7 @@ From Section 5 a story may run 20–40 lines with more than two speakers, and a 
 
 In Sections 1–4, listening exercises move toward whole sentences inside the kinds that exist: a new or rewritten `listen_select` or `listen_type` prompt is a sentence, not a word, unless the lesson is teaching that word's sound.
 
-From U34 (Ben, 2026-11-29): every `listen_select` and `listen_type` prompt is a sentence of at least four words, also in the lesson that introduces its word; the word alone is heard on its intro card. A minimal-pair drill is the one exception, and the validator warns on it like any other.
+From U35 (Ben, 2026-11-29, for the units written after it): every `listen_select` and `listen_type` prompt is a sentence of at least four words, also in the lesson that introduces its word; the word alone is heard on its intro card. A minimal-pair drill is the one exception, and the validator warns on it like any other.
 
 ### 3. Building, not only recalling
 
