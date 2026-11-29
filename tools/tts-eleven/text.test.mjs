@@ -91,6 +91,8 @@ test('--rules: the article assimilated before a sun letter, only when the heTran
   assert.equal(rt('الطاولة', 'אִטַּאוְלֶה'), 'إطّاولِهْ');
   assert.equal(rt('الثلّاجة', "אִתַּלַּאגֶ'ה"), 'إتّلّاجِهْ');
   assert.equal(rt('الثالث', 'אִתַּאלֶת'), 'إتّالتْ');
+  // not before the other sun letters: إشّغُل broke الشغل (u18, Ben 2026-11-29)
+  assert.equal(rt('الشغل', "אִשֻּׁע'וֹל"), 'الشغل');
   assert.equal(rt('الكلب', 'אִלְכַּלְבּ'), 'الكلب');
   assert.equal(rt('الطاولة', 'אִלְטַאוְלֶה'), 'الطاولِهْ');
 });
