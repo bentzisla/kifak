@@ -464,7 +464,7 @@ words:
   - { level: A2, ar: عمل, he: לעשות, items: [c.3milt, c.3mil] }
   - { level: A2, ar: وصل, he: להגיע, items: [c.byoosal], lemma: true }
   - { level: A2, ar: ترك, he: לעזוב, catchUp: u18 }
-  - { level: A2, ar: خاف, he: לפחד, items: [c.bkhaaf], lemma: true }
+  - { level: A2, ar: خاف, he: לפחד, items: [c.bkhaaf, c.ma_tkhaaf], lemma: true }
   - { level: A2, ar: تجوّز, he: להתחתן, items: [c.itjawwaz], lemma: true }
   - { level: A2, ar: جرّب, he: לנסות, catchUp: u23 }
   - { level: A2, ar: محتاج, he: "להזדקק, צריך", catchUp: u23 }
@@ -497,7 +497,7 @@ words:
   - { level: A1, ar: باي, he: ביי, items: [c.bye] }
   - { level: A1, ar: حبيبي, he: "חביבי, יקירי (פנייה)", items: [c.habibi] }
   - { level: A2, ar: جوّا, he: בפנים, items: [w.juwwa] }
-  - { level: A2, ar: خلّيني, he: תן לי (ל...), catchUp: u23 }
+  - { level: A2, ar: خلّيني, he: תן לי (ל...), items: [c.khalleeni_ashoof, f.khalleeni_X], lemma: true }
   - { level: A2, ar: بلد, he: "עיר, כפר (המקום שלי)", catchUp: u24 }
   # Found 2026-10-24 by an independent blind list (689 words written without seeing this list), missing from both
   - { level: A2, ar: بالنصّ, he: באמצע, items: [c.bin_nuss] }
@@ -624,7 +624,7 @@ words:
   - { level: A2, ar: ما صار إشي, he: לא קרה כלום, catchUp: u25 }
   - { level: A2, ar: منحكي, he: נדבר (בפרידה), catchUp: u25 }
   - { level: A2, ar: منلتقي, he: ניפגש, catchUp: u25 }
-  - { level: A2, ar: دير بالك, he: שמור על עצמך, catchUp: u25 }
+  - { level: A2, ar: دير بالك, he: שמור על עצמך, items: [c.deer_baalak] }
   - { level: A2, ar: بتعمل معروف, he: תעשה טובה (בבקשה), catchUp: u25 }
   - { level: B1, ar: أغلبك, he: להטריח (בבקשה), catchUp: u25 }
   - { level: A2, ar: نشكر الله, he: תודה לאל, catchUp: u25 }
@@ -777,38 +777,44 @@ words:
   - { level: B1, ar: عنوان, he: כתובת, items: [w.3unwaan] }
   - { level: B1, ar: برد, he: קור, items: [w.bard] }
   - { level: B1, ar: صيف, he: קיץ, items: [w.seef] }
-  # Planned: u34 (הוראות ואיסורים, docs/07 §5)
-  - { level: B1, ar: شال, he: "הרים, הוריד", plan: u34 }
-  - { level: B1, ar: قلّب, he: "הפך, ערבב (בסיר)", plan: u34 }
-  - { level: B1, ar: خلط, he: ערבב, plan: u34 }
-  - { level: B1, ar: قطّع, he: חתך לחתיכות, plan: u34 }
-  - { level: B1, ar: قصّ, he: "גזר, חתך", plan: u34 }
-  - { level: B1, ar: قشّر, he: קילף, plan: u34 }
-  - { level: B1, ar: غلى, he: "הרתיח, רתח", plan: u34 }
-  - { level: B1, ar: قلى, he: טיגן, plan: u34 }
-  - { level: B1, ar: شوى, he: צלה, plan: u34 }
-  - { level: B1, ar: سخّن, he: חימם, plan: u34 }
-  - { level: B1, ar: برّد, he: קירר, plan: u34 }
-  - { level: B1, ar: غطّى, he: כיסה, plan: u34 }
-  - { level: B1, ar: صبّ, he: מזג, plan: u34 }
-  - { level: B1, ar: زاد, he: הוסיף, plan: u34 }
-  - { level: B1, ar: داق, he: טעם, plan: u34 }
-  - { level: B1, ar: خلّى, he: "השאיר, נתן ל-", plan: u34 }
-  - { level: B1, ar: انتبه, he: שם לב, plan: u34 }
-  - { level: B1, ar: استعجل, he: מיהר, plan: u34 }
-  - { level: B1, ar: طنجرة, he: סיר, plan: u34 }
-  - { level: B1, ar: مقلاية, he: מחבת, plan: u34 }
-  - { level: B1, ar: فرن, he: תנור, plan: u34 }
-  - { level: B1, ar: غاز, he: "כיריים, גז", plan: u34 }
-  - { level: B1, ar: نار, he: אש, plan: u34 }
-  - { level: B1, ar: بهارات, he: תבלינים, plan: u34 }
-  - { level: B1, ar: توم, he: שום, plan: u34 }
-  - { level: B1, ar: طحين, he: קמח, plan: u34 }
-  - { level: B1, ar: طبخة, he: תבשיל, plan: u34 }
-  - { level: B1, ar: مقلوبة, he: מקלובה, plan: u34 }
-  - { level: B1, ar: مستوي, he: "מבושל, מוכן", plan: u34 }
-  - { level: B1, ar: نيّ, he: "נא, לא מבושל", plan: u34 }
-  - { level: B1, ar: بالراحة, he: "בעדינות, בלי למהר", plan: u34 }
+  # Taught by u34 (הוראות ואיסורים, docs/07 §5). The kitchen words planned for it move to U61 (תהליכים, מתכונים ומטבח,
+  # ADR 0034, Ben 2026-11-29): level B2, plan u61.
+  - { level: B1, ar: اوعى, he: "היזהר, שלא...", items: [c.iwa] }
+  - { level: B1, ar: اسمع, he: "שמע, תקשיב", items: [c.isma3] }
+  - { level: B1, ar: بيتنجان, he: חציל, items: [w.beitinjan] }
+  - { level: B1, ar: زهرة, he: כרובית, items: [w.zahra] }
+  - { level: B1, ar: صينيّة, he: מגש, items: [w.siniyye] }
+  - { level: B1, ar: شال, he: "הרים, הוריד", items: [c.sheel], lemma: true }
+  - { level: B1, ar: قلّب, he: "הפך, ערבב (בסיר)", items: [c.qalleb] }
+  - { level: B2, ar: خلط, he: ערבב, plan: u61 }
+  - { level: B1, ar: قطّع, he: חתך לחתיכות, items: [c.qatte3] }
+  - { level: B2, ar: قصّ, he: "גזר, חתך", plan: u61 }
+  - { level: B2, ar: قشّر, he: קילף, plan: u61 }
+  - { level: B2, ar: غلى, he: "הרתיח, רתח", plan: u61 }
+  - { level: B2, ar: قلى, he: טיגן, plan: u61 }
+  - { level: B2, ar: شوى, he: צלה, plan: u61 }
+  - { level: B2, ar: سخّن, he: חימם, plan: u61 }
+  - { level: B2, ar: برّد, he: קירר, plan: u61 }
+  - { level: B2, ar: غطّى, he: כיסה, plan: u61 }
+  - { level: B2, ar: صبّ, he: מזג, plan: u61 }
+  - { level: B1, ar: زاد, he: הוסיף, items: [c.zeed], lemma: true }
+  - { level: B1, ar: داق, he: טעם, items: [c.dooq], lemma: true }
+  - { level: B1, ar: خلّى, he: "השאיר, נתן ל-", items: [f.khalleeni_X, f.khalleena_X, c.khalleeni_ashoof], lemma: true }
+  - { level: B1, ar: انتبه, he: שם לב, items: [c.intibeh] }
+  - { level: B1, ar: استعجل, he: מיהר, items: [c.la_tista3jil], lemma: true }
+  - { level: B1, ar: طنجرة, he: סיר, items: [w.tanjara] }
+  - { level: B2, ar: مقلاية, he: מחבת, plan: u61 }
+  - { level: B2, ar: فرن, he: תנור, plan: u61 }
+  - { level: B2, ar: غاز, he: "כיריים, גז", plan: u61 }
+  - { level: B1, ar: نار, he: אש, items: [w.naar] }
+  - { level: B2, ar: بهارات, he: תבלינים, plan: u61 }
+  - { level: B1, ar: توم, he: שום, items: [w.toom], lemma: true }
+  - { level: B2, ar: طحين, he: קמח, plan: u61 }
+  - { level: B2, ar: طبخة, he: תבשיל, plan: u61 }
+  - { level: B1, ar: مقلوبة, he: מקלובה, items: [w.maqloobe] }
+  - { level: B2, ar: مستوي, he: "מבושל, מוכן", plan: u61 }
+  - { level: B2, ar: نيّ, he: "נא, לא מבושל", plan: u61 }
+  - { level: B1, ar: بالراحة, he: "בעדינות, בלי למהר", items: [w.bilraa7a] }
   # Planned: u35 (אותו, לו, לי, docs/07 §5)
   - { level: B1, ar: ورجى, he: הראה, plan: u35 }
   - { level: B1, ar: خبّر, he: "סיפר, הודיע", plan: u35 }

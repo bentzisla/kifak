@@ -1,0 +1,634 @@
+items:
+- id: g.imperative_plural
+  kind: grammar
+  text:
+    ar: روح · روحي · روحوا
+    heTranslit: רוּח · רוּחִי · רוּחוּ
+  he:
+  - 'ציווי: לגבר, לאישה ({ar:ي}), לכמה אנשים ({ar:وا})'
+  importance: 1
+  heExamples:
+  - לך
+  - לכי
+  - לכו
+  audio: []
+  introducedIn: u34.l1
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.rooh
+  kind: chunk
+  text:
+    ar: روح / روحي
+    heTranslit: רוּח / רוּחִי
+    byGender:
+      m:
+        ar: روح
+        heTranslit: רוּח
+      f:
+        ar: روحي
+        heTranslit: רוּחִי
+  he:
+  - '{לך|לכי}'
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u34.l1
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.roohu
+  kind: chunk
+  text:
+    ar: روحوا
+    heTranslit: רוּחוּ
+  he:
+  - לכו
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u34.l1
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.ta3alu
+  kind: chunk
+  text:
+    ar: تعالوا
+    heTranslit: תַעַאלוּ
+  he:
+  - בואו
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u34.l1
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.uq3odu
+  kind: chunk
+  text:
+    ar: اقعدوا
+    heTranslit: אֻאְעֹדוּ
+  he:
+  - שבו
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u34.l1
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.kool
+  kind: chunk
+  text:
+    ar: كول / كولي
+    heTranslit: כוּל / כוּלִי
+    byGender:
+      m:
+        ar: كول
+        heTranslit: כוּל
+      f:
+        ar: كولي
+        heTranslit: כוּלִי
+  he:
+  - '{תאכל!|תאכלי!}'
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u34.l1
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.kulu
+  kind: chunk
+  text:
+    ar: كولوا
+    heTranslit: כוּלוּ
+  he:
+  - תאכלו!
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u34.l1
+  tags:
+  - u34
+  reviewStatus: draft
+- id: g.neg_imperative
+  kind: grammar
+  text:
+    ar: لا تروح · لا تروحي · لا تروحوا
+    heTranslit: לַא תְרוּח · לַא תְרוּחִי · לַא תְרוּחוּ
+  he:
+  - '"אל": {ar:لا} לפני צורת ה"אתה", כמו "אל תלך" בעברית'
+  importance: 1
+  heExamples:
+  - אל תלך
+  - אל תלכי
+  - אל תלכו
+  audio: []
+  introducedIn: u34.l2
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.la_trooh
+  kind: chunk
+  text:
+    ar: لا تروح / لا تروحي
+    heTranslit: לַא תְרוּח / לַא תְרוּחִי
+    byGender:
+      m:
+        ar: لا تروح
+        heTranslit: לַא תְרוּח
+      f:
+        ar: لا تروحي
+        heTranslit: לַא תְרוּחִי
+  he:
+  - '{אל תלך|אל תלכי}'
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u34.l2
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.la_trouhu
+  kind: chunk
+  text:
+    ar: لا تروحوا
+    heTranslit: לַא תְרוּחוּ
+  he:
+  - אל תלכו
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u34.l2
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.ma_tkhaaf
+  kind: chunk
+  text:
+    ar: ما تخاف / ما تخافي
+    heTranslit: מַא תְח'ַאף / מַא תְח'ַאפִי
+    byGender:
+      m:
+        ar: ما تخاف
+        heTranslit: מַא תְח'ַאף
+      f:
+        ar: ما تخافي
+        heTranslit: מַא תְח'ַאפִי
+  he:
+  - '{אל תפחד|אל תפחדי}'
+  - אל דאגה
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u34.l2
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.la_tinsa
+  kind: chunk
+  text:
+    ar: لا تنسى / لا تنسي
+    heTranslit: לַא תִנְסַא / לַא תִנְסִי
+    byGender:
+      m:
+        ar: لا تنسى
+        heTranslit: לַא תִנְסַא
+      f:
+        ar: لا تنسي
+        heTranslit: לַא תִנְסִי
+  he:
+  - '{אל תשכח|אל תשכחי}'
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u34.l2
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.la_tihki
+  kind: chunk
+  text:
+    ar: لا تحكي
+    heTranslit: לַא תִחְכִּי
+  he:
+  - אל {תספר|תספרי}
+  - אל תגיד; אל תגידי (לגבר ולאישה אותה מילה)
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u34.l2
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.deer_baalak
+  kind: chunk
+  text:
+    ar: دير بالك / ديري بالِك
+    heTranslit: דִיר בַּאלַכּ / דִירִי בַּאלִכּ
+    byGender:
+      m:
+        ar: دير بالك
+        heTranslit: דִיר בַּאלַכּ
+      f:
+        ar: ديري بالِك
+        heTranslit: דִירִי בַּאלִכּ
+  he:
+  - '{תיזהר|תיזהרי}'
+  - '{שים לב|שימי לב}'
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u34.l2
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.khalleeni_ashoof
+  kind: chunk
+  text:
+    ar: خلّيني أشوف
+    heTranslit: ח'ַלִּינִי אַשׁוּף
+  he:
+  - תן לי לראות; תני לי לראות
+  - רגע, אני אבדוק
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u34.l3
+  tags:
+  - u34
+  reviewStatus: draft
+- id: f.khalleeni_X
+  kind: frame
+  text:
+    ar: خلّيني ___
+    heTranslit: ח'ַלִּינִי ___
+  he:
+  - תן לי ___; תני לי ___ (לעשות משהו)
+  importance: 2
+  audio: []
+  introducedIn: u34.l3
+  tags:
+  - u34
+  reviewStatus: draft
+- id: f.khalleena_X
+  kind: frame
+  text:
+    ar: خلّينا ___
+    heTranslit: ח'ַלִּינַא ___
+  he:
+  - בוא נ___; בואו נ___
+  importance: 1
+  audio: []
+  introducedIn: u34.l3
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.saa3idni
+  kind: chunk
+  text:
+    ar: ساعدني / ساعديني
+    heTranslit: סַאעִדְנִי / סַאעְדִינִי
+    byGender:
+      m:
+        ar: ساعدني
+        heTranslit: סַאעִדְנִי
+      f:
+        ar: ساعديني
+        heTranslit: סַאעְדִינִי
+  he:
+  - '{עזור לי|עזרי לי}'
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u34.l3
+  tags:
+  - u34
+  reviewStatus: draft
+- id: w.maqloobe
+  kind: word
+  text:
+    ar: مقلوبة
+    heTranslit: מַאְלוּבֶּה
+  he:
+  - מקלובה (אורז "הפוך" עם ירקות ועוף)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u34.l4
+  tags:
+  - u34
+  reviewStatus: draft
+- id: w.beitinjan
+  kind: word
+  text:
+    ar: بيتنجان
+    heTranslit: בֵּיתִנְגַ'אן
+  he:
+  - חציל
+  - חצילים
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u34.l4
+  tags:
+  - u34
+  reviewStatus: draft
+- id: w.zahra
+  kind: word
+  text:
+    ar: زهرة
+    heTranslit: זַהְרַה
+  he:
+  - כרובית
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u34.l4
+  tags:
+  - u34
+  reviewStatus: draft
+- id: w.tanjara
+  kind: word
+  text:
+    ar: طنجرة
+    heTranslit: טַנְגַ'רַה
+  he:
+  - סיר
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u34.l4
+  tags:
+  - u34
+  reviewStatus: draft
+- id: w.naar
+  kind: word
+  text:
+    ar: نار
+    heTranslit: נַאר
+  he:
+  - אש
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u34.l4
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.qatte3
+  kind: chunk
+  text:
+    ar: قطّع / قطّعي
+    heTranslit: אַטֵּע / אַטְּעִי
+    byGender:
+      m:
+        ar: قطّع
+        heTranslit: אַטֵּע
+      f:
+        ar: قطّعي
+        heTranslit: אַטְּעִי
+  he:
+  - '{חתוך|חתכי}'
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u34.l4
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.zeed
+  kind: chunk
+  text:
+    ar: زيد / زيدي
+    heTranslit: זִיד / זִידִי
+    byGender:
+      m:
+        ar: زيد
+        heTranslit: זִיד
+      f:
+        ar: زيدي
+        heTranslit: זִידִי
+  he:
+  - '{תוסיף|תוסיפי}'
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u34.l5
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.qalleb
+  kind: chunk
+  text:
+    ar: قلّب / قلّبي
+    heTranslit: אַלֵּבּ / אַלְּבִּי
+    byGender:
+      m:
+        ar: قلّب
+        heTranslit: אַלֵּבּ
+      f:
+        ar: قلّبي
+        heTranslit: אַלְּבִּי
+  he:
+  - '{ערבב|ערבבי}'
+  - '{הפוך|הפכי} (שוב ושוב, בכף)'
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u34.l5
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.3ala_naar_haadye
+  kind: chunk
+  text:
+    ar: على نار هادية
+    heTranslit: עַלַא נַאר הַאדְיֶה
+  he:
+  - על אש קטנה
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u34.l5
+  tags:
+  - u34
+  reviewStatus: draft
+- id: w.siniyye
+  kind: word
+  text:
+    ar: صينيّة
+    heTranslit: צֵינִיֶּה
+  he:
+  - מגש
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u34.l5
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.iqlib
+  kind: chunk
+  text:
+    ar: اقلب / اقلبي
+    heTranslit: אִאְלִבּ / אִאְלְבִּי
+    byGender:
+      m:
+        ar: اقلب
+        heTranslit: אִאְלִבּ
+      f:
+        ar: اقلبي
+        heTranslit: אִאְלְבִּי
+  he:
+  - '{הפוך|הפכי} (בבת אחת)'
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u34.l5
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.dooq
+  kind: chunk
+  text:
+    ar: دوق / دوقي
+    heTranslit: דוּא / דוּאִי
+    byGender:
+      m:
+        ar: دوق
+        heTranslit: דוּא
+      f:
+        ar: دوقي
+        heTranslit: דוּאִי
+  he:
+  - '{טעם|טעמי}'
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u34.l6
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.sheel
+  kind: chunk
+  text:
+    ar: شيل / شيلي
+    heTranslit: שִיל / שִילִי
+    byGender:
+      m:
+        ar: شيل
+        heTranslit: שִיל
+      f:
+        ar: شيلي
+        heTranslit: שִילִי
+  he:
+  - '{הורד|הורידי}, {הרם|הרימי}'
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u34.l6
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.intibeh
+  kind: chunk
+  text:
+    ar: انتبه / انتبهي
+    heTranslit: אִנְתַבִּה / אִנְתַבְּהִי
+    byGender:
+      m:
+        ar: انتبه
+        heTranslit: אִנְתַבִּה
+      f:
+        ar: انتبهي
+        heTranslit: אִנְתַבְּהִי
+  he:
+  - '{שים|שימי} לב'
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u34.l6
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.la_tista3jil
+  kind: chunk
+  text:
+    ar: لا تستعجل / لا تستعجلي
+    heTranslit: לַא תִסְתַעְגִ'ל / לַא תִסְתַעְגְ'לִי
+    byGender:
+      m:
+        ar: لا تستعجل
+        heTranslit: לַא תִסְתַעְגִ'ל
+      f:
+        ar: لا تستعجلي
+        heTranslit: לַא תִסְתַעְגְ'לִי
+  he:
+  - '{אל תמהר|אל תמהרי}'
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u34.l6
+  tags:
+  - u34
+  reviewStatus: draft
+- id: w.bilraa7a
+  kind: word
+  text:
+    ar: بالراحة
+    heTranslit: בִּרַּאחַה
+  he:
+  - 'לאט, בעדינות'
+  importance: 2
+  pos: adv
+  audio: []
+  introducedIn: u34.l6
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.iwa
+  kind: chunk
+  text:
+    ar: اوعى / اوعي
+    heTranslit: אִוְעַא / אִוְעִי
+    byGender:
+      m:
+        ar: اوعى
+        heTranslit: אִוְעַא
+      f:
+        ar: اوعي
+        heTranslit: אִוְעִי
+  he:
+  - '{היזהר|היזהרי}!; לפני פועל: "שלא..."'
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u34.l6
+  tags:
+  - u34
+  reviewStatus: draft
+- id: c.isma3
+  kind: chunk
+  text:
+    ar: اسمع / اسمعي
+    heTranslit: אִסְמַע / אִסְמַעִי
+    byGender:
+      m:
+        ar: اسمع
+        heTranslit: אִסְמַע
+      f:
+        ar: اسمعي
+        heTranslit: אִסְמַעִי
+  he:
+  - '{שמע|שמעי}, {תקשיב|תקשיבי}'
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u34.l6
+  tags:
+  - u34
+  reviewStatus: draft

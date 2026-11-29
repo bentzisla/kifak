@@ -1,0 +1,122 @@
+id: u34.l6
+type: intro
+titleHe: לאט, בלי למהר
+newItems:
+- c.isma3
+- c.dooq
+- c.sheel
+- c.intibeh
+- c.la_tista3jil
+- w.bilraa7a
+- c.iwa
+reviewItems:
+- c.la_tinsa
+- w.ruzz
+- w.milh
+- w.tanjara
+- w.naar
+- w.3an
+- c.qalleb
+- w.hami
+- w.bisur3a
+- w.kteer
+exercises:
+- kind: intro_card
+  item: c.isma3
+- kind: intro_card
+  item: c.dooq
+- kind: listen_select
+  prompt:
+    ar: اسمعي، دوقي الرز، يا سميرة.
+    heTranslit: אִסְמַעִי, דוּאִי אִרֻּזּ, יַא סַמִירַה.
+    speaker: umm_samir
+  options:
+  - תקשיבי, טעמי את האורז, סמירה.
+  - תקשיבי, תוסיפי מלח לאורז, סמירה.
+  - תקשיבי, כסי את האורז, סמירה.
+  - תקשיבי, טעמי את העוף, סמירה.
+  answer: 0
+- kind: intro_card
+  item: c.sheel
+- kind: intro_card
+  item: c.intibeh
+- kind: tip_card
+  titleHe: לאט לאט במטבח
+  bodyHe: |-
+    - {ar:شيل} = הורד או הרם: {ar:شيلي الطنجرة عن النار} = הורידי את הסיר מהאש.
+    - {ar:انتبه} = שים לב, כמו {ar:دير بالك}.
+    - {ar:لا تستعجل} = אל תמהר. ו-{ar:بالراحة} = לאט, בעדינות.
+    - {ar:اوعى} = היזהר, ולפני פועל: "שלא". {ar:اوعى تنسى!} = שלא תשכח!
+    - {ar:اسمع} = שמע, תקשיב. ככה מתחילים להסביר משהו.
+  examples:
+  - ar: انتبهي، النار حامية!
+    heTranslit: אִנְתַבְּהִי, אִנַּאר חַאמְיֶה!
+    meaningHe: שימי לב, האש חמה!
+    speaker: umm_samir
+- kind: intro_card
+  item: c.la_tista3jil
+- kind: intro_card
+  item: w.bilraa7a
+- kind: intro_card
+  item: c.iwa
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: اسمع
+      heTranslit: אִסְמַע
+    he: שמע
+  - ar:
+      ar: دوق
+      heTranslit: דוּא
+    he: טעם
+  - ar:
+      ar: اوعى
+      heTranslit: אִוְעַא
+    he: היזהר
+  - ar:
+      ar: انتبه
+      heTranslit: אִנְתַבִּה
+    he: שים לב
+  - ar:
+      ar: لا تستعجل
+      heTranslit: לַא תִסְתַעְגִ'ל
+    he: אל תמהר
+- kind: fill_gap
+  sentence:
+    ar: لا تستعجلي، قلّبي بالراحة.
+    heTranslit: לַא תִסְתַעְגְ'לִי, אַלְּבִּי בִּרַּאחַה.
+    speaker: umm_samir
+  gapIndex: 3
+  options:
+  - بالراحة
+  - بسرعة
+  - كتير
+  answer: 0
+  meaningHe: (אום סמיר לשיר) אל תמהרי, ערבבי לאט.
+- kind: tile_build
+  promptHe: הורידי את הסיר מהאש, בעדינות
+  answer:
+    ar: شيلي الطنجرة عن النار، بالراحة.
+    heTranslit: שִילִי אִטַּנְגַ'רַה עַן אִנַּאר, בִּרַּאחַה.
+  distractors:
+  - زيدي
+  - بسرعة
+- kind: type_ar
+  promptHe: שמע! (אומרים לכרים)
+  answers:
+  - اسمع
+- kind: say_he_to_ar
+  promptHe: טעם את האורז! (אומרים לכרים)
+  target:
+    ar: دوق الرز!
+    heTranslit: דוּא אִרֻּזּ!
+- kind: say_he_to_ar
+  promptHe: אל תמהר, שים לב (אומרים לכרים)
+  target:
+    ar: لا تستعجل، انتبه.
+    heTranslit: לַא תִסְתַעְגִ'ל, אִנְתַבִּה.
+- kind: say_he_to_ar
+  promptHe: שלא תשכח את המלח! (אומרים לכרים)
+  target:
+    ar: اوعى تنسى الملح!
+    heTranslit: אִוְעַא תִנְסַא אִלְמִלְח!
