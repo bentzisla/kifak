@@ -788,7 +788,7 @@
     "heTranslit": "גַ'אבַּת וַלַד",
     "sources": [
       "lexicon:c.jaabat_walad",
-      "u40.l3#5:match_pairs"
+      "u40.l3#6:match_pairs"
     ]
   },
   {
@@ -2109,7 +2109,7 @@
     "ttsText": "شُو مَا بِدِّك، مِنِعْمَل.",
     "heTranslit": "שוּ מַא בִּדִּכּ, מְנִעְמַל.",
     "sources": [
-      "u37.l2#8:tile_build",
+      "u37.l2#9:tile_build",
       "u37.l8#5:say_he_to_ar"
     ]
   },
@@ -2645,7 +2645,7 @@
     "heTranslit": "זְיַאדֶה",
     "sources": [
       "lexicon:w.ziyaade",
-      "u39.l3#6:match_pairs"
+      "u39.l3#7:match_pairs"
     ]
   },
   {
@@ -8576,6 +8576,15 @@
     ]
   },
   {
+    "key": "1e4432a2df072ce0",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِدِّنْيَا بَرْد، خُود جَاكِيت.",
+    "heTranslit": "אִדִּנְיַא בַּרְד, ח'וֹד גַ'אכֵּית.",
+    "sources": [
+      "u51.l5#4:translate_select"
+    ]
+  },
+  {
     "key": "1e4529bce4d5104b",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِلْبُوسْطَه هُنَاك، بِين إِلْبَنْك وَإِصَّيْدَلِيِّه.",
@@ -13559,7 +13568,7 @@
     "heTranslit": "תַרְאִיֶה",
     "sources": [
       "lexicon:w.tarqiye",
-      "u39.l3#6:match_pairs"
+      "u39.l3#7:match_pairs"
     ]
   },
   {
@@ -15939,7 +15948,7 @@
       "r01.l4#10:match_pairs",
       "r01.l4#7:type_translit",
       "u07.l6#10:match_pairs",
-      "u40.l3#5:match_pairs"
+      "u40.l3#6:match_pairs"
     ]
   },
   {
@@ -20802,7 +20811,7 @@
       "r05.l1#1:read_select",
       "r05.l1#2:type_translit",
       "u00.l2#5:tip_card",
-      "u51.l2#6:match_pairs"
+      "u51.l2#7:match_pairs"
     ]
   },
   {
@@ -22437,7 +22446,8 @@
     "ttsText": "بِدِّي أَحْجِز",
     "heTranslit": "בִּדִּי אַחְגִ'ז",
     "sources": [
-      "lexicon:c.biddi_ahjiz"
+      "lexicon:c.biddi_ahjiz",
+      "u51.l3#6:match_pairs"
     ]
   },
   {
@@ -32982,7 +32992,8 @@
     "ttsText": "بَكُون",
     "heTranslit": "בַּכּוּן",
     "sources": [
-      "lexicon:c.bakoon"
+      "lexicon:c.bakoon",
+      "u37.l2#8:match_pairs"
     ]
   },
   {
@@ -33248,7 +33259,7 @@
     "heTranslit": "שוּ מַא בִּדַּכּ",
     "sources": [
       "lexicon:c.shu_ma_biddak",
-      "u37.l2#7:match_pairs"
+      "u37.l2#8:match_pairs"
     ]
   },
   {
@@ -42767,7 +42778,7 @@
     "heTranslit": "חַאמֵל",
     "sources": [
       "lexicon:w.haamil",
-      "u40.l3#5:match_pairs"
+      "u40.l3#6:match_pairs"
     ]
   },
   {
@@ -44559,7 +44570,8 @@
     "ttsText": "تَرَكْت إِشُّغُول",
     "heTranslit": "תַרַכְּת אִשֻּׁע'וֹל",
     "sources": [
-      "lexicon:c.tarakt_eshshughol"
+      "lexicon:c.tarakt_eshshughol",
+      "u39.l3#7:match_pairs"
     ]
   },
   {
@@ -45342,7 +45354,7 @@
     "heTranslit": "וֵין מַא בִּדַּכּ",
     "sources": [
       "lexicon:c.ween_ma_biddak",
-      "u37.l2#7:match_pairs"
+      "u37.l2#8:match_pairs"
     ]
   },
   {
@@ -45714,7 +45726,8 @@
     "ttsText": "إِلْجَوّ حِلُو",
     "heTranslit": "אִלְגַ'וּ חִלוּ",
     "sources": [
-      "lexicon:c.eljaw_helu"
+      "lexicon:c.eljaw_helu",
+      "u51.l2#7:match_pairs"
     ]
   },
   {
@@ -47666,7 +47679,7 @@
     "heTranslit": "גַ'אבַּת בִּנְת",
     "sources": [
       "lexicon:c.jaabat_bint",
-      "u40.l3#5:match_pairs"
+      "u40.l3#6:match_pairs"
     ]
   },
   {
@@ -57429,7 +57442,7 @@
     "heTranslit": "ח'ַרִיף",
     "sources": [
       "lexicon:w.khareef",
-      "u51.l2#6:match_pairs"
+      "u51.l2#7:match_pairs"
     ]
   },
   {
@@ -58680,6 +58693,15 @@
     ]
   },
   {
+    "key": "ca06088e18696526",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "إِدِّنْيَا بَرْد، خُدِي جَاكِيت.",
+    "heTranslit": "אִדִּנְיַא בַּרְד, ח'ֻדִי גַ'אכֵּית.",
+    "sources": [
+      "u51.l5#4:translate_select"
+    ]
+  },
+  {
     "key": "ca13ebcf42a472e5",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "طَبِيعَه",
@@ -59069,7 +59091,7 @@
     "heTranslit": "שוּ מַא בִּדַּכּ, מְנִעְמַל.",
     "sources": [
       "u37.l2#15:speak_respond",
-      "u37.l2#8:tile_build",
+      "u37.l2#9:tile_build",
       "u37.l8#5:say_he_to_ar"
     ]
   },
@@ -59341,7 +59363,7 @@
     "heTranslit": "רַבִּיע",
     "sources": [
       "lexicon:w.rabee3",
-      "u51.l2#6:match_pairs"
+      "u51.l2#7:match_pairs"
     ]
   },
   {
@@ -59428,7 +59450,7 @@
     "heTranslit": "שִתַא",
     "sources": [
       "lexicon:w.shita",
-      "u51.l2#6:match_pairs"
+      "u51.l2#7:match_pairs"
     ]
   },
   {
@@ -60391,7 +60413,7 @@
       "lexicon:w.ma3aash",
       "u39.l11#3:match_pairs",
       "u39.l2#6:match_pairs",
-      "u39.l3#6:match_pairs"
+      "u39.l3#7:match_pairs"
     ]
   },
   {
@@ -60779,8 +60801,7 @@
       "deep.u29.d4#12:match_pairs",
       "lexicon:c.iza_biddak",
       "u29.l4#9:match_pairs",
-      "u36.l1#6:match_pairs",
-      "u37.l2#7:match_pairs"
+      "u36.l1#6:match_pairs"
     ]
   },
   {
@@ -61314,7 +61335,8 @@
     "ttsText": "بَسْتَعْمِل",
     "heTranslit": "בַּסְתַעְמֵל",
     "sources": [
-      "lexicon:c.bista3mel"
+      "lexicon:c.bista3mel",
+      "u44.l4#6:match_pairs"
     ]
   },
   {
@@ -61406,7 +61428,7 @@
     "heTranslit": "כֻּלּ מַא",
     "sources": [
       "lexicon:c.kull_ma",
-      "u37.l2#7:match_pairs",
+      "u37.l2#8:match_pairs",
       "u37.l3#6:match_pairs"
     ]
   },
@@ -61932,7 +61954,7 @@
     "heTranslit": "שוּ מַא כַּאן",
     "sources": [
       "lexicon:c.shu_ma_kaan",
-      "u37.l2#7:match_pairs"
+      "u37.l2#8:match_pairs"
     ]
   },
   {
@@ -63448,7 +63470,7 @@
     "heTranslit": "לַאֵית שֻׁע'וֹל",
     "sources": [
       "lexicon:c.la2eet_shughol",
-      "u39.l3#6:match_pairs"
+      "u39.l3#7:match_pairs"
     ]
   },
   {
@@ -65034,15 +65056,6 @@
     ]
   },
   {
-    "key": "e0a996a3f2c9c762",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "عَم بِتْشَتِّي، خُود شَمْسِيِّه.",
-    "heTranslit": "עַם בִּתְשַתִּי, ח'וֹד שַמְסִיֶּה.",
-    "sources": [
-      "u51.l5#4:translate_select"
-    ]
-  },
-  {
     "key": "e0ab8ca88204ee7f",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "رَح أَجِي عَلَا إِلْعَزَا بُكْرَا.",
@@ -65157,6 +65170,7 @@
     "heTranslit": "מַבְּרוּכּ מַא אִגַ'אכֻּם",
     "sources": [
       "lexicon:c.mabrook_ma_ijaakum",
+      "u40.l3#6:match_pairs",
       "u40.l8#1:match_pairs"
     ]
   },
@@ -72646,7 +72660,7 @@
     "speaker": "majd",
     "gender": "m",
     "sources": [
-      "u39.l3#2:listen_select"
+      "u39.l3#3:listen_select"
     ]
   },
   {

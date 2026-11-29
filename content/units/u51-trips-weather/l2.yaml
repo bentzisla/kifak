@@ -38,6 +38,8 @@ exercises:
   item: w.ghaym
 - kind: intro_card
   item: c.keef_eljaw
+- kind: intro_card
+  item: c.eljaw_helu
 - kind: match_pairs
   pairs:
   - ar:
@@ -56,8 +58,10 @@ exercises:
       ar: شتا
       heTranslit: שִתַא
     he: חורף
-- kind: intro_card
-  item: c.eljaw_helu
+  - ar:
+      ar: الجوّ حلو
+      heTranslit: אִלְגַ'וּ חִלוּ
+    he: מזג האוויר נעים
 - kind: translate_select
   promptHe: איך מזג האוויר?
   options:
