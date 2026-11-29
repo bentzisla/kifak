@@ -29823,6 +29823,17 @@
     ]
   },
   {
+    "key": "67931e40dce7d1a2",
+    "voice": "char:samira",
+    "ttsText": "أَخَدْت رَأْم تِلِفُونُو بِلْأَطَار.",
+    "heTranslit": "אַחַ'דְת רַאְם תִלִפוֹנוֹ בִּלְאַטַאר.",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u37.l4#10:listen_type"
+    ]
+  },
+  {
     "key": "6799c4570c19f76d",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "كَمَان",
@@ -70696,17 +70707,6 @@
     "heTranslit": "לֻע'ְתִי אִלְאֻם עִבְּרַאנִי.",
     "sources": [
       "u12.l12#11:say_he_to_ar"
-    ]
-  },
-  {
-    "key": "f06aa04956cdbcec",
-    "voice": "char:samira",
-    "ttsText": "أَخَدْت رَأْمُو.",
-    "heTranslit": "אַחַ'דְת רַאְמוֹ.",
-    "speaker": "samira",
-    "gender": "f",
-    "sources": [
-      "u37.l4#10:listen_type"
     ]
   },
   {

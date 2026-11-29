@@ -98,13 +98,13 @@ exercises:
   - قطار
 - kind: listen_type
   audio:
-    ar: أخدت رقمو.
-    heTranslit: אַחַ'דְת רַאְמוֹ.
+    ar: أخدت رقم تلفونو بالقطار.
+    heTranslit: אַחַ'דְת רַאְם תִלִפוֹנוֹ בִּלְאַטַאר.
     speaker: samira
   answers:
-  - أخدت رقمو
-  - اخدت رقمو
-  meaningHe: לקחתי את המספר שלו.
+  - أخدت رقم تلفونو بالقطار
+  - اخدت رقم تلفونو بالقطار
+  meaningHe: (סמירה) לקחתי את מספר הטלפון שלו ברכבת.
 - kind: say_he_to_ar
   promptHe: הכרנו ברכבת
   target:
