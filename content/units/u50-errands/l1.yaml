@@ -1,0 +1,129 @@
+id: u50.l1
+type: frame
+titleHe: בתור בעירייה
+newItems:
+- g.errands
+- c.ween_eddor
+- c.meen_akhir_wahad
+- w.baladiyye
+- w.tawqee3
+- c.waqqe3_hon
+reviewItems:
+- w.wara2a
+- w.mwazzaf
+- w.maw3ed
+- c.biddi_a3mal_maw3ed
+- c.ija_dorak
+- w.hawiyye
+- c.laazem_tistanna
+- w.maktab
+exercises:
+- kind: intro_card
+  item: g.errands
+- kind: tip_card
+  titleHe: בתור
+  bodyHe: |-
+    נכנסים למשרד ושואלים:
+    - {ar:وين الدور؟} = איפה התור?
+    - {ar:مين آخر واحد؟} = מי אחרון?
+    ובסוף הפקיד אומר: {ar:وقّع هون} = חתום כאן.
+  examples:
+  - ar: وين الدور؟
+    heTranslit: וֵין אִדּוֹר?
+    meaningHe: איפה התור?
+    speaker: abu_samir
+- kind: intro_card
+  item: c.ween_eddor
+- kind: intro_card
+  item: c.meen_akhir_wahad
+- kind: listen_select
+  prompt:
+    ar: مين آخر واحد؟
+    heTranslit: מִין אַאח'ִר וַאחַד?
+    speaker: abu_samir
+  options:
+  - מי אחרון?
+  - מי ראשון?
+  - איפה התור?
+  - מי הפקיד?
+  answer: 0
+- kind: intro_card
+  item: w.baladiyye
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بلديّة
+      heTranslit: בַּלַדִיֶּה
+    he: עירייה
+  - ar:
+      ar: ورقة
+      heTranslit: וַרַאַה
+    he: מסמך
+  - ar:
+      ar: هويّة
+      heTranslit: הֻוִיֶּה
+    he: תעודת זהות
+  - ar:
+      ar: موعد
+      heTranslit: מַוְעֵד
+    he: תור
+- kind: intro_card
+  item: w.tawqee3
+- kind: intro_card
+  item: c.waqqe3_hon
+- kind: fill_gap
+  sentence:
+    ar: بدّي أعمل ورقة بالبلديّة.
+    heTranslit: בִּדִּי אַעְמַל וַרַאַה בִּלְבַּלַדִיֶּה.
+    speaker: abu_samir
+  gapIndex: 2
+  options:
+  - ورقة
+  - توقيع
+  - هويّة
+  answer: 0
+  meaningHe: אני רוצה להוציא מסמך בעירייה.
+  explainHe: '{ar:ورقة} = מסמך. בעירייה מוציאים מסמכים.'
+- kind: translate_select
+  promptHe: '{חתום|חתמי} כאן'
+  options:
+  - ar: وقّع هون
+    heTranslit: וַאֵע הוֹן
+  - ar: استنّى هون
+    heTranslit: אִסְתַנַּא הוֹן
+  - ar: وين الدور؟
+    heTranslit: וֵין אִדּוֹר?
+  - ar: اقعد هون
+    heTranslit: אֻאְעֹד הוֹן
+  answer: 0
+- kind: tile_build
+  promptHe: איפה התור?
+  answer:
+    ar: وين الدور؟
+    heTranslit: וֵין אִדּוֹר?
+  distractors:
+  - ورقة
+  - آخر
+- kind: speak
+  target:
+    ar: مين آخر واحد؟
+    heTranslit: מִין אַאח'ִר וַאחַד?
+  promptHe: 'אמרו בקול: מי אחרון?'
+- kind: speak_respond
+  questionAudio:
+    ar: شو بدّك هون؟ / شو بدّك هون؟
+    heTranslit: שוּ בִּדַּכּ הוֹן? / שוּ בִּדִּכּ הוֹן?
+    speaker: abu_samir
+    byGender:
+      m:
+        ar: شو بدّك هون؟
+        heTranslit: שוּ בִּדַּכּ הוֹן?
+      f:
+        ar: شو بدّك هون؟
+        heTranslit: שוּ בִּדִּכּ הוֹן?
+  expected:
+  - ar: بدّي أعمل ورقة بالبلديّة.
+    heTranslit: בִּדִּי אַעְמַל וַרַאַה בִּלְבַּלַדִיֶּה.
+  - ar: بدّي أعمل ورقة. وين الدور؟
+    heTranslit: בִּדִּי אַעְמַל וַרַאַה. וֵין אִדּוֹר?
+  promptHe: 'אבו סמיר שואל מה {אתה צריך|את צריכה} כאן. {ענה|עני}: אני רוצה להוציא מסמך בעירייה.'

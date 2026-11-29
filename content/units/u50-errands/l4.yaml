@@ -1,0 +1,130 @@
+id: u50.l4
+type: intro
+titleHe: חסר מסמך
+newItems:
+- c.naa2esni_wara2a
+- c.irja3_bukra
+- c.naa2sak
+- c.naa2so
+- c.dayya3t
+reviewItems:
+- w.wara2a
+- w.hawiyye
+- w.kart
+- c.laazem_tistanna
+- w.bukra
+- c.ija_dorak
+exercises:
+- kind: tip_card
+  titleHe: כשמשהו חסר
+  bodyHe: |-
+    - {ar:ناقصني ورقة} = חסר לי מסמך
+    - {ar:ضيّعت الكرت} = איבדתי את הכרטיס
+    והפקיד אומר: {ar:ارجع بكرا} = תחזור מחר.
+  examples:
+  - ar: ناقصني ورقة.
+    heTranslit: נַאאְצְנִי וַרַאַה.
+    meaningHe: חסר לי מסמך.
+    speaker: abu_samir
+- kind: intro_card
+  item: c.naa2esni_wara2a
+- kind: listen_select
+  prompt:
+    ar: ناقصني ورقة من البلديّة.
+    heTranslit: נַאאְצְנִי וַרַאַה מִן אִלְבַּלַדִיֶּה.
+    speaker: abu_samir
+  options:
+  - חסר לי מסמך מהעירייה.
+  - יש לי מסמך מהעירייה.
+  - העירייה סגורה.
+  - איבדתי את תעודת הזהות.
+  answer: 0
+- kind: intro_card
+  item: c.irja3_bukra
+- kind: intro_card
+  item: c.dayya3t
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ناقصني ورقة
+      heTranslit: נַאאְצְנִי וַרַאַה
+    he: חסר לי מסמך
+  - ar:
+      ar: ضيّعت
+      heTranslit: צַ'יַּעְת
+    he: איבדתי
+  - ar:
+      ar: ارجع بكرا
+      heTranslit: אִרְגַ'ע בֻּכְּרַא
+    he: תחזור מחר
+  - ar:
+      ar: وقّع هون
+      heTranslit: וַאֵע הוֹן
+    he: חתום כאן
+- kind: intro_card
+  item: c.naa2sak
+- kind: intro_card
+  item: c.naa2so
+- kind: translate_select
+  promptHe: איבדתי את הכרטיס
+  options:
+  - ar: ضيّعت الكرت.
+    heTranslit: צַ'יַּעְת אִלְכַּרְת.
+  - ar: نسيت الكرت.
+    heTranslit: נְסִית אִלְכַּרְת.
+  - ar: معي الكرت.
+    heTranslit: מַעִי אִלְכַּרְת.
+  - ar: بدّي كرت.
+    heTranslit: בִּדִּי כַּרְת.
+  answer: 0
+- kind: tile_build
+  promptHe: חסר לי מסמך מהעירייה
+  answer:
+    ar: ناقصني ورقة من البلديّة.
+    heTranslit: נַאאְצְנִי וַרַאַה מִן אִלְבַּלַדִיֶּה.
+  distractors:
+  - طرد
+  - حساب
+- kind: say_he_to_ar
+  promptHe: איבדתי את הכרטיס
+  target:
+    ar: ضيّعت الكرت.
+    heTranslit: צַ'יַּעְת אִלְכַּרְת.
+- kind: say_he_to_ar
+  promptHe: חסר לי מסמך
+  target:
+    ar: ناقصني ورقة.
+    heTranslit: נַאאְצְנִי וַרַאַה.
+- kind: type_ar
+  promptHe: איבדתי
+  answers:
+  - ضيّعت
+  - ضيعت
+  answersTranslit:
+  - צ'יעת
+- kind: tile_build
+  promptHe: '{חזור|חזרי} מחר עם הטופס'
+  answer:
+    ar: ارجع بكرا مع الورقة. / ارجعي بكرا مع الورقة.
+    heTranslit: אִרְגַ'ע בֻּכְּרַא מַע אִלְוַרַאַה. / אִרְגְ'עִי בֻּכְּרַא מַע אִלְוַרַאַה.
+    byGender:
+      m:
+        ar: ارجع بكرا مع الورقة.
+        heTranslit: אִרְגַ'ע בֻּכְּרַא מַע אִלְוַרַאַה.
+      f:
+        ar: ارجعي بكرا مع الورقة.
+        heTranslit: אִרְגְ'עִי בֻּכְּרַא מַע אִלְוַרַאַה.
+  distractors:
+  - طابع
+  - كرت
+- kind: speak_respond
+  questionAudio:
+    ar: وين الهويّة؟
+    heTranslit: וֵין אִלְהֻוִיֶּה?
+    speaker: abu_samir
+  expected:
+  - ar: ضيّعت الهويّة.
+    heTranslit: צַ'יַּעְת אִלְהֻוִיֶּה.
+  - ar: ما معي الهويّة.
+    heTranslit: מַא מַעִי אִלְהֻוִיֶּה.
+  promptHe: 'מבקשים ממך תעודת זהות. {ענה|עני}: איבדתי אותה.'

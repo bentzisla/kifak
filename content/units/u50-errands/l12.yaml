@@ -1,0 +1,150 @@
+id: u50.l12
+type: story
+titleHe: החבילה של שיר
+newItems: []
+reviewItems:
+- w.tard
+- c.wisil_ettard
+- w.bosta
+- c.3abbi_elwara2a
+- w.3unwaan
+- c.fi_ghalat
+- c.irja3_bukra
+- c.saarli_sa3a_bastanna
+exercises:
+- kind: story
+  titleHe: החבילה של שיר
+  sceneHe: אחרי הלימודים. שיר מחכה כבר שבוע לחבילה מאמא שלה, וסמירה הולכת איתה לדואר.
+  lines:
+  - speaker: shir
+    text:
+      ar: سميرة، صارلي أسبوع بستنّى الطرد من إمّي.
+      heTranslit: סַמִירַה, צַארְלִי אֻסְבּוּע בַּסְתַנַּא אִטַּרְד מִן אִמִּי.
+    phrases:
+    - ar: سميرة،
+      he: סמירה,
+    - ar: صارلي أسبوع بستنّى الطرد من إمّي.
+      he: אני מחכה כבר שבוע לחבילה מאמא שלי.
+    check:
+      kind: meaning
+      promptHe: כמה זמן שיר מחכה?
+      optionsHe:
+      - שבוע
+      - יום
+      - חודש
+      - שעה
+      answer: 0
+  - speaker: samira
+    text:
+      ar: يلّا، منروح على البوسطة.
+      heTranslit: יַלַּא, מִנְרוּח עַלַא אִלְבּוֹסְטַה.
+    phrases:
+    - ar: يلّا، منروح على البوسطة.
+      he: יאללה, נלך לדואר.
+  - speaker: shir
+    text:
+      ar: مرحبا. وصل الطرد باسمي؟
+      heTranslit: מַרְחַבַּא. וִצֵל אִטַּרְד בִּאִסְמִי?
+    phrases:
+    - ar: مرحبا.
+      he: שלום.
+    - ar: وصل الطرد باسمي؟
+      he: הגיעה החבילה על שמי?
+  - speaker: samira
+    text:
+      ar: 'الموظّف قال: لا، ما وصل.'
+      heTranslit: 'אִלְמְוַט''ַּף אַאל: לַא, מַא וִצֵל.'
+    phrases:
+    - ar: 'الموظّف قال:'
+      he: 'הפקיד אמר:'
+    - ar: لا، ما وصل.
+      he: לא, היא לא הגיעה.
+  - speaker: shir
+    text:
+      ar: شو؟ مش معقول! يمكن في غلط بالعنوان.
+      heTranslit: שוּ? מִש מַעְאוּל! יִמְכִּן פִי ע'ַלַט בִּלְעֻנְוַאן.
+    phrases:
+    - ar: شو؟ مش معقول!
+      he: מה? לא ייאמן!
+    - ar: يمكن في غلط بالعنوان.
+      he: אולי יש טעות בכתובת.
+    check:
+      kind: build
+      distractors:
+      - طابع
+      - حساب
+  - speaker: samira
+    text:
+      ar: 'قال: عبّي الورقة، وارجعي بكرا.'
+      heTranslit: 'אַאל: עַבִּי אִלְוַרַאַה, וּאִרְגְ''עִי בֻּכְּרַא.'
+    phrases:
+    - ar: 'قال:'
+      he: 'הוא אמר:'
+    - ar: عبّي الورقة، وارجعي بكرا.
+      he: מלאי את הטופס, וחזרי מחר.
+    check:
+      kind: meaning
+      promptHe: מה הפקיד אמר לשיר לעשות?
+      optionsHe:
+      - למלא טופס ולחזור מחר
+      - לחכות עוד שעה
+      - לשלם
+      - ללכת לבנק
+      answer: 0
+  - speaker: shir
+    text:
+      ar: طيّب. بس إذا ما وصل بكرا كمان؟
+      heTranslit: טַיֶּבּ. בַּס אִזַא מַא וִצֵל בֻּכְּרַא כַּמַאן?
+    phrases:
+    - ar: طيّب.
+      he: טוב.
+    - ar: بس إذا ما وصل بكرا كمان؟
+      he: אבל אם היא לא תגיע גם מחר?
+    check:
+      kind: reply
+      distractors:
+      - ar: ألف مبروك!
+        heTranslit: אַלְף מַבְּרוּכּ!
+      - ar: بدّي أسحب فلوس.
+        heTranslit: בִּדִּי אַסְחַבּ פְלוּס.
+  - speaker: samira
+    text:
+      ar: ما تخافي. أكيد بيوصل.
+      heTranslit: מַא תְח'ַאפִי. אַכִּיד בְּיוּצַל.
+    phrases:
+    - ar: ما تخافي.
+      he: אל תפחדי.
+    - ar: أكيد بيوصل.
+      he: בטח היא תגיע.
+  - speaker: shir
+    text:
+      ar: إن شاء الله. يسلمو يا سميرة.
+      heTranslit: אִנְשַאלְלַה. יִסְלַמוּ יַא סַמִירַה.
+    phrases:
+    - ar: إن شاء الله.
+      he: אם ירצה השם.
+    - ar: يسلمو يا سميرة.
+      he: תודה, סמירה.
+- kind: translate_select
+  promptHe: מה שיר חושבת שקרה?
+  options:
+  - ar: في غلط بالعنوان.
+    heTranslit: פִי ע'ַלַט בִּלְעֻנְוַאן.
+  - ar: ضيّعت الكرت.
+    heTranslit: צַ'יַּעְת אִלְכַּרְת.
+  - ar: البوسطة بعيدة.
+    heTranslit: אִלְבּוֹסְטַה בְּעִידֶה.
+  - ar: ما معها طابع.
+    heTranslit: מַא מַעְהַא טַאבֵּע.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: الطرد ما وصل!
+    heTranslit: אִטַּרְד מַא וִצֵל!
+    speaker: shir
+  expected:
+  - ar: ما تخافي. أكيد بيوصل.
+    heTranslit: מַא תְח'ַאפִי. אַכִּיד בְּיוּצַל.
+  - ar: يمكن في غلط بالعنوان.
+    heTranslit: יִמְכִּן פִי ע'ַלַט בִּלְעֻנְוַאן.
+  promptHe: 'שיר מודאגת שהחבילה לא הגיעה. {הרגע|הרגיעי} אותה כמו סמירה: אל תפחדי, בטח תגיע.'

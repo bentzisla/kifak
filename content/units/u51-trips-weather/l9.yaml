@@ -1,0 +1,139 @@
+id: u51.l9
+type: story
+titleHe: בעיה במלון
+newItems: []
+reviewItems:
+- w.funduq
+- c.hajazt_ghurfe
+- c.leilteen
+- w.ghurfe
+- c.fi_ghalat
+- c.naa2esni_wara2a
+- c.ma_tkhaaf
+- c.eljaw_helu
+exercises:
+- kind: story
+  titleHe: בעיה במלון
+  sceneHe: ערב במלון בחיפה. סמירה ושיר הגיעו לסוף שבוע, אבל משהו לא בסדר בהזמנה.
+  lines:
+  - speaker: samira
+    text:
+      ar: 'شير، الموظّف قال: ما في غرفة باسمنا!'
+      heTranslit: 'שִׁיר, אִלְמְוַט''ַּף אַאל: מַא פִי ע''ֻרְפֶה בִּאִסְמְנַא!'
+    phrases:
+    - ar: 'شير، الموظّف قال:'
+      he: 'שיר, הפקיד אמר:'
+    - ar: ما في غرفة باسمنا!
+      he: אין חדר על שמנו!
+    check:
+      kind: meaning
+      promptHe: מה הבעיה?
+      optionsHe:
+      - אין חדר על שמן
+      - המלון סגור
+      - יורד גשם
+      - החדר יקר
+      answer: 0
+  - speaker: shir
+    text:
+      ar: شو؟ مش معقول! أنا حجزت غرفة ليلتين.
+      heTranslit: שוּ? מִש מַעְאוּל! אַנַא חַגַ'זְת ע'ֻרְפֶה לֵילְתֵין.
+    phrases:
+    - ar: شو؟ مش معقول!
+      he: מה? לא ייאמן!
+    - ar: أنا حجزت غرفة ليلتين.
+      he: הזמנתי חדר לשני לילות.
+    check:
+      kind: build
+      distractors:
+      - رحلة
+      - تلج
+  - speaker: samira
+    text:
+      ar: يمكن في غلط بالاسم؟
+      heTranslit: יִמְכִּן פִי ע'ַלַט בִּלְאִסְם?
+    phrases:
+    - ar: يمكن في غلط بالاسم؟
+      he: אולי יש טעות בשם?
+  - speaker: shir
+    text:
+      ar: يمكن. حجزت باسمي، شير.
+      heTranslit: יִמְכִּן. חַגַ'זְת בִּאִסְמִי, שִׁיר.
+    phrases:
+    - ar: يمكن.
+      he: אולי.
+    - ar: حجزت باسمي، شير.
+      he: הזמנתי על שמי, שיר.
+  - speaker: samira
+    text:
+      ar: آه! هلّق في غرفة باسم شير.
+      heTranslit: אַהּ! הַלַּא פִי ע'ֻרְפֶה בִּאִסְם שִׁיר.
+    phrases:
+    - ar: آه! هلّق
+      he: אה! עכשיו
+    - ar: في غرفة باسم شير.
+      he: יש חדר על שם שיר.
+    check:
+      kind: meaning
+      promptHe: איך הבעיה נפתרה?
+      optionsHe:
+      - ההזמנה הייתה על שם שיר
+      - הן הזמינו מלון אחר
+      - הן חזרו הביתה
+      - הפקיד נתן חדר בחינם
+      answer: 0
+  - speaker: shir
+    text:
+      ar: الحمد لله! برّا الدنيا برد!
+      heTranslit: אִלְחַמְדִלְלַה! בַּרַּא אִדִּנְיַא בַּרְד!
+    phrases:
+    - ar: الحمد لله!
+      he: ברוך השם!
+    - ar: برّا الدنيا برد!
+      he: בחוץ קר!
+  - speaker: samira
+    text:
+      ar: وبكرا الجوّ حلو، منتمشّى.
+      heTranslit: וּבֻּכְּרַא אִלְגַ'וּ חִלוּ, מְנִתְמַשַּׁא.
+    phrases:
+    - ar: وبكرا الجوّ حلو، منتمشّى.
+      he: ומחר מזג האוויר נעים, נטייל.
+    check:
+      kind: reply
+      distractors:
+      - ar: ناقصني ورقة.
+        heTranslit: נַאאְצְנִי וַרַאַה.
+      - ar: مبروك ما إجاكم!
+        heTranslit: מַבְּרוּכּ מַא אִגַ'אכֻּם!
+  - speaker: shir
+    text:
+      ar: يلّا! بس أوّل، بدّي قهوة.
+      heTranslit: יַלַּא! בַּס אַוַּל, בִּדִּי אַהְוֶה.
+    phrases:
+    - ar: يلّا!
+      he: יאללה!
+    - ar: بس أوّل، بدّي قهوة.
+      he: אבל קודם, אני רוצה קפה.
+- kind: translate_select
+  promptHe: על שם מי היה החדר?
+  options:
+  - ar: باسم شير.
+    heTranslit: בִּאִסְם שִׁיר.
+  - ar: باسم سميرة.
+    heTranslit: בִּאִסְם סַמִירַה.
+  - ar: باسم الموظّف.
+    heTranslit: בִּאִסְם אִלְמְוַט'ַּף.
+  - ar: ما في غرفة.
+    heTranslit: מַא פִי ע'ֻרְפֶה.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: ما في غرفة باسمنا!
+    heTranslit: מַא פִי ע'ֻרְפֶה בִּאִסְמְנַא!
+    speaker: samira
+  expected:
+  - ar: يمكن في غلط بالاسم.
+    heTranslit: יִמְכִּן פִי ע'ַלַט בִּלְאִסְם.
+  - ar: مش معقول! أنا حجزت غرفة ليلتين.
+    heTranslit: מִש מַעְאוּל! אַנַא חַגַ'זְת ע'ֻרְפֶה לֵילְתֵין.
+  promptHe: 'סמירה אומרת שאין חדר על שמכן. {ענה|עני}: אולי יש טעות בשם.'

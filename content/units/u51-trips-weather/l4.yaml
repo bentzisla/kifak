@@ -1,0 +1,120 @@
+id: u51.l4
+type: intro
+titleHe: יוצאים לטיול
+newItems:
+- w.rihle
+- w.jabal
+- w.tabee3a
+- c.ruhna_rihle
+- c.mnitmashsha
+reviewItems:
+- w.shamsiyye
+- w.ba7r
+- c.yalla
+- w.seef
+- w.rabee3
+- c.eljaw_helu
+- f.raah_3ala_X
+exercises:
+- kind: tip_card
+  titleHe: טיול בטבע
+  bodyHe: |-
+    - {ar:رحلة} = טיול, {ar:رحنا رحلة} = יצאנו לטיול
+    - {ar:جبل} = הר, {ar:طبيعة} = טבע
+    - {ar:منتمشّى} = נטייל ברגל
+  examples:
+  - ar: بالربيع رحنا رحلة على الجبل.
+    heTranslit: בִּרַּבִּיע רֻחְנַא רִחְלֶה עַלַא אִלְגַ'בַּל.
+    meaningHe: באביב יצאנו לטיול להר.
+    speaker: gilad
+- kind: intro_card
+  item: w.rihle
+- kind: intro_card
+  item: w.jabal
+- kind: listen_select
+  prompt:
+    ar: بالربيع رحنا رحلة على الجبل.
+    heTranslit: בִּרַּבִּיע רֻחְנַא רִחְלֶה עַלַא אִלְגַ'בַּל.
+    speaker: gilad
+  options:
+  - באביב יצאנו לטיול להר.
+  - בקיץ הלכנו לים.
+  - באביב נצא לטיול.
+  - ההר יפה באביב.
+  answer: 0
+- kind: intro_card
+  item: w.tabee3a
+- kind: intro_card
+  item: c.ruhna_rihle
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: رحلة
+      heTranslit: רִחְלֶה
+    he: טיול
+  - ar:
+      ar: جبل
+      heTranslit: גַ'בַּל
+    he: הר
+  - ar:
+      ar: طبيعة
+      heTranslit: טַבִּיעַה
+    he: טבע
+  - ar:
+      ar: بحر
+      heTranslit: בַּחְר
+    he: ים
+- kind: intro_card
+  item: c.mnitmashsha
+- kind: translate_select
+  promptHe: יצאנו לטיול
+  options:
+  - ar: رحنا رحلة.
+    heTranslit: רֻחְנַא רִחְלֶה.
+  - ar: رحنا على البحر.
+    heTranslit: רֻחְנַא עַלַא אִלְבַּחְר.
+  - ar: حجزت فندق.
+    heTranslit: חַגַ'זְת פֻנְדֻא.
+  - ar: منتمشّى.
+    heTranslit: מְנִתְמַשַּׁא.
+  answer: 0
+- kind: tile_build
+  promptHe: באביב יצאנו לטיול להר
+  answer:
+    ar: بالربيع رحنا رحلة على الجبل.
+    heTranslit: בִּרַּבִּיע רֻחְנַא רִחְלֶה עַלַא אִלְגַ'בַּל.
+  distractors:
+  - فندق
+  - تلج
+- kind: say_he_to_ar
+  promptHe: יאללה, נטייל בטבע!
+  target:
+    ar: يلّا، منتمشّى بالطبيعة!
+    heTranslit: יַלַּא, מְנִתְמַשַּׁא בִּטַּבִּיעַה!
+- kind: say_he_to_ar
+  promptHe: יצאנו לטיול
+  target:
+    ar: رحنا رحلة.
+    heTranslit: רֻחְנַא רִחְלֶה.
+- kind: type_ar
+  promptHe: הר
+  answers:
+  - جبل
+- kind: speak_respond
+  questionAudio:
+    ar: شو عملت بالإجازة؟ / شو عملتي بالإجازة؟
+    heTranslit: שוּ עְמִלְת בִּלְאִגַ'אזֶה? / שוּ עְמִלְתִי בִּלְאִגַ'אזֶה?
+    speaker: gilad
+    byGender:
+      m:
+        ar: شو عملت بالإجازة؟
+        heTranslit: שוּ עְמִלְת בִּלְאִגַ'אזֶה?
+      f:
+        ar: شو عملتي بالإجازة؟
+        heTranslit: שוּ עְמִלְתִי בִּלְאִגַ'אזֶה?
+  expected:
+  - ar: رحنا رحلة على الجبل.
+    heTranslit: רֻחְנַא רִחְלֶה עַלַא אִלְגַ'בַּל.
+  - ar: رحنا رحلة بالطبيعة.
+    heTranslit: רֻחְנַא רִחְלֶה בִּטַּבִּיעַה.
+  promptHe: 'גלעד שואל מה עשית בחופשה. {ספר|ספרי}: יצאנו לטיול להר.'

@@ -1,0 +1,136 @@
+id: u50.l3
+type: frame
+titleHe: בדואר
+newItems:
+- g.post
+- w.tard
+- c.wisil_ettard
+- c.3abbi_elwara2a
+- c.biddi_ab3at
+- w.taabe3
+reviewItems:
+- w.bosta
+- w.risale
+- w.3unwaan
+- c.bib3at
+- c.ib3atli
+- w.wara2a
+- c.waqqe3_hon
+exercises:
+- kind: intro_card
+  item: g.post
+- kind: intro_card
+  item: w.tard
+- kind: intro_card
+  item: c.wisil_ettard
+- kind: listen_select
+  prompt:
+    ar: وصل الطرد؟
+    heTranslit: וִצֵל אִטַּרְד?
+    speaker: shir
+  options:
+  - החבילה הגיעה?
+  - שלחת את החבילה?
+  - איפה המכתב?
+  - הדואר פתוח?
+  answer: 0
+- kind: intro_card
+  item: c.3abbi_elwara2a
+- kind: intro_card
+  item: w.taabe3
+- kind: intro_card
+  item: c.biddi_ab3at
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: طرد
+      heTranslit: טַרְד
+    he: חבילה
+  - ar:
+      ar: طابع
+      heTranslit: טַאבֵּע
+    he: בול
+  - ar:
+      ar: رسالة
+      heTranslit: רִסַאלֶה
+    he: מכתב
+  - ar:
+      ar: عنوان
+      heTranslit: עֻנְוַאן
+    he: כתובת
+- kind: fill_gap
+  sentence:
+    ar: عبّي الورقة ووقّعي هون.
+    heTranslit: עַבִּי אִלְוַרַאַה וּוַאְעִי הוֹן.
+    speaker: shir
+  gapIndex: 0
+  options:
+  - عبّي
+  - وصل
+  - كتبت
+  answer: 0
+  meaningHe: מלאי את הטופס וחתמי כאן.
+  explainHe: '{ar:عبّي} = מלא. ממלאים טופס, ואחר כך חותמים.'
+- kind: listen_select
+  prompt:
+    ar: بدّي أبعت طرد لإمّي.
+    heTranslit: בִּדִּי אַבְּעַת טַרְד לְאִמִּי.
+    speaker: shir
+  options:
+  - אני רוצה לשלוח חבילה לאמא שלי.
+  - אמא שלי שלחה לי חבילה.
+  - החבילה של אמא שלי הגיעה.
+  - אני רוצה לנסוע לאמא שלי.
+  answer: 0
+- kind: tile_build
+  promptHe: החבילה הגיעה
+  answer:
+    ar: وصل الطرد.
+    heTranslit: וִצֵל אִטַּרְד.
+  distractors:
+  - طابع
+  - رسالة
+- kind: type_ar
+  promptHe: חבילה
+  answers:
+  - طرد
+- kind: say_he_to_ar
+  promptHe: החבילה הגיעה?
+  target:
+    ar: وصل الطرد؟
+    heTranslit: וִצֵל אִטַּרְד?
+- kind: say_he_to_ar
+  promptHe: אני מחכה כבר שעה
+  target:
+    ar: صارلي ساعة بستنّى.
+    heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא.
+- kind: translate_select
+  promptHe: '{מלא|מלאי} את הטופס'
+  options:
+  - ar: عبّي الورقة.
+    heTranslit: עַבִּי אִלְוַרַאַה.
+  - ar: وقّع هون.
+    heTranslit: וַאֵע הוֹן.
+  - ar: وصل الطرد.
+    heTranslit: וִצֵל אִטַּרְד.
+  - ar: ابعتلي رسالة.
+    heTranslit: אִבְּעַתְלִי רִסַאלֶה.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: شو بدّك من البوسطة؟ / شو بدّك من البوسطة؟
+    heTranslit: שוּ בִּדַּכּ מִן אִלְבּוֹסְטַה? / שוּ בִּדִּכּ מִן אִלְבּוֹסְטַה?
+    speaker: shir
+    byGender:
+      m:
+        ar: شو بدّك من البوسطة؟
+        heTranslit: שוּ בִּדַּכּ מִן אִלְבּוֹסְטַה?
+      f:
+        ar: شو بدّك من البوسطة؟
+        heTranslit: שוּ בִּדִּכּ מִן אִלְבּוֹסְטַה?
+  expected:
+  - ar: بدّي طابع.
+    heTranslit: בִּדִּי טַאבֵּע.
+  - ar: بستنّى طرد.
+    heTranslit: בַּסְתַנַּא טַרְד.
+  promptHe: 'שיר שואלת מה {אתה צריך|את צריכה} מהדואר. {ענה|עני}: אני צריך בול.'

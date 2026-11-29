@@ -1,0 +1,201 @@
+id: u50.l7
+type: listening
+titleHe: מה אומרים בדלפק
+newItems: []
+reviewItems:
+- c.waqqe3_hon
+- c.3abbi_elwara2a
+- c.irja3_bukra
+- c.ija_dorak
+- w.hawiyye
+- c.laazem_tistanna
+- w.nuskha
+exercises:
+- kind: tip_card
+  titleHe: מקשיבים לפקיד
+  bodyHe: |-
+    הפקיד מדבר מהר. מקשיבים לפועל:
+    - {ar:عبّي} = מלא, {ar:وقّع} = חתום
+    - {ar:ارجع} = חזור, {ar:استنّى} = חכה
+    ולמה שחסר: {ar:هويّة}, {ar:نسخة}, {ar:ورقة}.
+  examples:
+  - ar: عبّي الورقة، ووقّع هون.
+    heTranslit: עַבִּי אִלְוַרַאַה, וּוַאֵע הוֹן.
+    meaningHe: מלא את הטופס, וחתום כאן.
+    speaker: rana
+- kind: listen_select
+  prompt:
+    ar: عبّي الورقة، ووقّع هون.
+    heTranslit: עַבִּי אִלְוַרַאַה, וּוַאֵע הוֹן.
+    speaker: rana
+  options:
+  - מלא את הטופס, וחתום כאן.
+  - קח את הטופס, וחזור מחר.
+  - חתום כאן, ושלם.
+  - הטופס כבר מלא.
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: لازم نسخة من الهويّة.
+    heTranslit: לַאזִם נֻסְח'ַה מִן אִלְהֻוִיֶּה.
+    speaker: rana
+  options:
+  - צריך העתק של תעודת הזהות.
+  - צריך תמונה לתעודת הזהות.
+  - תעודת הזהות לא בתוקף.
+  - איבדת את תעודת הזהות.
+  answer: 0
+- kind: listen_type
+  audio:
+    ar: وقّع هون.
+    heTranslit: וַאֵע הוֹן.
+    speaker: rana
+  answers:
+  - وقع هون
+  - وقّع هون
+  meaningHe: חתום כאן.
+- kind: dialogue
+  lines:
+  - speaker: rana
+    text:
+      ar: أهلا! إجا دورك. / أهلا! إجا دورِك.
+      heTranslit: אַהְלַן! אִגַ'א דוֹרַכּ. / אַהְלַן! אִגַ'א דוֹרִכּ.
+      byGender:
+        m:
+          ar: أهلا! إجا دورك.
+          heTranslit: אַהְלַן! אִגַ'א דוֹרַכּ.
+        f:
+          ar: أهلا! إجا دورِك.
+          heTranslit: אַהְלַן! אִגַ'א דוֹרִכּ.
+  - speaker: user
+    text:
+      ar: مرحبا. بدّي أفتح حساب.
+      heTranslit: מַרְחַבַּא. בִּדִּי אַפְתַח חְסַאבּ.
+    userTask: say
+    hintHe: שלום. אני רוצה לפתוח חשבון.
+  - speaker: rana
+    text:
+      ar: تمام. معك هويّة؟ / تمام. معِك هويّة؟
+      heTranslit: תַמַאם. מַעַכּ הֻוִיֶּה? / תַמַאם. מַעִכּ הֻוִיֶּה?
+      byGender:
+        m:
+          ar: تمام. معك هويّة؟
+          heTranslit: תַמַאם. מַעַכּ הֻוִיֶּה?
+        f:
+          ar: تمام. معِك هويّة؟
+          heTranslit: תַמַאם. מַעִכּ הֻוִיֶּה?
+  - speaker: user
+    text:
+      ar: آه، ومعي نسخة كمان.
+      heTranslit: אַהּ, וּמַעִי נֻסְח'ַה כַּמַאן.
+    userTask: select
+    options:
+    - ar: آه، ومعي نسخة كمان.
+      heTranslit: אַהּ, וּמַעִי נֻסְח'ַה כַּמַאן.
+    - ar: وصل الطرد.
+      heTranslit: וִצֵל אִטַּרְד.
+    - ar: مين آخر واحد؟
+      heTranslit: מִין אַאח'ִר וַאחַד?
+    answer: 0
+    hintHe: '{ענה|עני} שיש לך, וגם העתק.'
+  - speaker: rana
+    text:
+      ar: ممتاز. عبّي الورقة.
+      heTranslit: מֻמְתַאז. עַבִּי אִלְוַרַאַה.
+  - speaker: user
+    text:
+      ar: وين بوقّع؟
+      heTranslit: וֵין בְּוַאֵּע?
+    userTask: tile_build
+    distractors:
+    - حساب
+    - طابع
+    hintHe: איפה אני חותם?
+  - speaker: rana
+    text:
+      ar: هون. وبكرا بيوصل الكرت.
+      heTranslit: הוֹן. וּבֻּכְּרַא בְּיוּצַל אִלְכַּרְת.
+  - speaker: user
+    text:
+      ar: يسلمو!
+      heTranslit: יִסְלַמוּ!
+    userTask: speak
+    hintHe: '{אמור|אמרי}: תודה!'
+- kind: read_select
+  prompt:
+    ar: أبو سمير راح على البلديّة، بس ناقصو ورقة.
+    heTranslit: אַבּוּ סְמִיר רַאח עַלַא אִלְבַּלַדִיֶּה, בַּס נַאאְצוֹ וַרַאַה.
+  options:
+  - אבו סמיר הלך לעירייה, אבל חסר לו מסמך.
+  - אבו סמיר קיבל מסמך מהעירייה.
+  - אבו סמיר הלך לבנק.
+  - לאבו סמיר יש את כל המסמכים.
+  answer: 0
+- kind: tile_build_he
+  prompt:
+    ar: ضيّعت كرت البنك.
+    heTranslit: צַ'יַּעְת כַּרְת אִלְבַּנְכּ.
+    speaker: shir
+  answerHe: איבדתי את הכרטיס של הבנק
+  distractorsHe:
+  - החבילה
+  - מצאתי
+- kind: type_ar
+  promptHe: מסמך
+  answers:
+  - ورقة
+- kind: say_he_to_ar
+  promptHe: '{מלא|מלאי} את הטופס'
+  target:
+    ar: عبّي الورقة.
+    heTranslit: עַבִּי אִלְוַרַאַה.
+- kind: translate_select
+  promptHe: צריך העתק של תעודת הזהות
+  options:
+  - ar: لازم نسخة من الهويّة.
+    heTranslit: לַאזִם נֻסְח'ַה מִן אִלְהֻוִיֶּה.
+  - ar: ضيّعت الهويّة.
+    heTranslit: צַ'יַּעְת אִלְהֻוִיֶּה.
+  - ar: معي الهويّة.
+    heTranslit: מַעִי אִלְהֻוִיֶּה.
+  - ar: وين الهويّة؟
+    heTranslit: וֵין אִלְהֻוִיֶּה?
+  answer: 0
+- kind: tile_build
+  promptHe: '{חתום|חתמי} כאן, ו{חזור|חזרי} מחר'
+  answer:
+    ar: وقّع هون، وارجع بكرا. / وقّعي هون، وارجعي بكرا.
+    heTranslit: וַאֵע הוֹן, וּאִרְגַ'ע בֻּכְּרַא. / וַאְעִי הוֹן, וּאִרְגְ'עִי בֻּכְּרַא.
+    byGender:
+      m:
+        ar: وقّع هون، وارجع بكرا.
+        heTranslit: וַאֵע הוֹן, וּאִרְגַ'ע בֻּכְּרַא.
+      f:
+        ar: وقّعي هون، وارجعي بكرا.
+        heTranslit: וַאְעִי הוֹן, וּאִרְגְ'עִי בֻּכְּרַא.
+  distractors:
+  - طرد
+  - حساب
+- kind: say_he_to_ar
+  promptHe: הלוואי! אבל אני לא יכול היום.
+  target:
+    ar: يا ريت! بس ما بقدر اليوم.
+    heTranslit: יַא רֵית! בַּס מַא בַּאְדַר אִלְיוֹם.
+- kind: speak_respond
+  questionAudio:
+    ar: معك هويّة؟ / معِك هويّة؟
+    heTranslit: מַעַכּ הֻוִיֶּה? / מַעִכּ הֻוִיֶּה?
+    speaker: rana
+    byGender:
+      m:
+        ar: معك هويّة؟
+        heTranslit: מַעַכּ הֻוִיֶּה?
+      f:
+        ar: معِك هويّة؟
+        heTranslit: מַעִכּ הֻוִיֶּה?
+  expected:
+  - ar: آه، تفضّلي.
+    heTranslit: אַהּ, תְפַצַּ'לִי.
+  - ar: لا، ضيّعت الهويّة.
+    heTranslit: לַא, צַ'יַּעְת אִלְהֻוִיֶּה.
+  promptHe: 'הפקידה שואלת אם יש לך תעודת זהות. {ענה|עני}: כן, בבקשה.'

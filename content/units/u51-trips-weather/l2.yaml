@@ -1,0 +1,110 @@
+id: u51.l2
+type: frame
+titleHe: ארבע עונות
+newItems:
+- g.seasons
+- w.rabee3
+- w.khareef
+- w.ghaym
+- c.keef_eljaw
+- c.eljaw_helu
+reviewItems:
+- w.shita
+- w.seef
+- w.shams
+- c.eddinye_shob
+- c.eddinye_bard
+- w.ba7r
+- f.bahibb_X
+exercises:
+- kind: intro_card
+  item: g.seasons
+- kind: intro_card
+  item: w.rabee3
+- kind: intro_card
+  item: w.khareef
+- kind: listen_select
+  prompt:
+    ar: بحبّ الربيع، الدنيا مش شوب ومش برد.
+    heTranslit: בַּחִבּ אִרַּבִּיע, אִדִּנְיַא מִש שוֹבּ וּמִש בַּרְד.
+    speaker: samira
+  options:
+  - אני אוהבת את האביב, לא חם ולא קר.
+  - אני אוהבת את הקיץ, חם מאוד.
+  - אני לא אוהבת את החורף, קר.
+  - באביב תמיד יורד גשם.
+  answer: 0
+- kind: intro_card
+  item: w.ghaym
+- kind: intro_card
+  item: c.keef_eljaw
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ربيع
+      heTranslit: רַבִּיע
+    he: אביב
+  - ar:
+      ar: صيف
+      heTranslit: צֵיף
+    he: קיץ
+  - ar:
+      ar: خريف
+      heTranslit: ח'ַרִיף
+    he: סתיו
+  - ar:
+      ar: شتا
+      heTranslit: שִתַא
+    he: חורף
+- kind: intro_card
+  item: c.eljaw_helu
+- kind: translate_select
+  promptHe: איך מזג האוויר?
+  options:
+  - ar: كيف الجوّ؟
+    heTranslit: כִּיף אִלְגַ'וּ?
+  - ar: كيفك اليوم؟
+    heTranslit: כִּיפַכּ אִלְיוֹם?
+  - ar: وين البحر؟
+    heTranslit: וֵין אִלְבַּחְר?
+  - ar: شو الساعة؟
+    heTranslit: שוּ אִסַּאעַה?
+  answer: 0
+- kind: tile_build
+  promptHe: אני אוהב את האביב
+  answer:
+    ar: بحبّ الربيع.
+    heTranslit: בַּחִבּ אִרַּבִּיע.
+  distractors:
+  - خريف
+  - غيم
+- kind: type_ar
+  promptHe: אביב
+  answers:
+  - ربيع
+- kind: say_he_to_ar
+  promptHe: איך מזג האוויר?
+  target:
+    ar: كيف الجوّ؟
+    heTranslit: כִּיף אִלְגַ'וּ?
+- kind: say_he_to_ar
+  promptHe: מזג האוויר נעים היום
+  target:
+    ar: الجوّ حلو اليوم.
+    heTranslit: אִלְגַ'וּ חִלוּ אִלְיוֹם.
+- kind: say_he_to_ar
+  promptHe: הים יותר טוב מהעבודה
+  target:
+    ar: البحر أحلى من الشغل.
+    heTranslit: אִלְבַּחְר אַחְלַא מִן אִשֻּׁע'וֹל.
+- kind: speak_respond
+  questionAudio:
+    ar: شو أحلى، الصيف ولّا الشتا؟
+    heTranslit: שוּ אַחְלַא, אִצֵּיף וַלַּא אִשִּתַא?
+    speaker: shir
+  expected:
+  - ar: بحبّ الصيف، بحبّ البحر.
+    heTranslit: בַּחִבּ אִצֵּיף, בַּחִבּ אִלְבַּחְר.
+  - ar: بحبّ الشتا.
+    heTranslit: בַּחִבּ אִשִּתַא.
+  promptHe: שיר שואלת מה {אתה אוהב|את אוהבת} יותר, קיץ או חורף. {ענה|עני} ואמרו למה.

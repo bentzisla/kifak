@@ -1,0 +1,392 @@
+items:
+- id: g.errands
+  kind: grammar
+  text:
+    ar: وين الدور؟ · مين آخر واحد؟ · ورقة · توقيع
+    heTranslit: וֵין אִדּוֹר? · מִין אַאח'ִר וַאחַד? · וַרַאַה · תַוְאִיע
+  he:
+  - 'בתור במשרד: שואלים איפה התור ומי אחרון'
+  importance: 1
+  heExamples:
+  - איפה התור?
+  - מי אחרון?
+  - מסמך
+  - חתימה
+  audio: []
+  introducedIn: u50.l1
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.ween_eddor
+  kind: chunk
+  text:
+    ar: وين الدور؟
+    heTranslit: וֵין אִדּוֹר?
+  he:
+  - איפה התור?
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u50.l1
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.meen_akhir_wahad
+  kind: chunk
+  text:
+    ar: مين آخر واحد؟
+    heTranslit: מִין אַאח'ִר וַאחַד?
+  he:
+  - מי אחרון (בתור)?
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u50.l1
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.baladiyye
+  kind: word
+  text:
+    ar: بلديّة
+    heTranslit: בַּלַדִיֶּה
+  he:
+  - עירייה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u50.l1
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.tawqee3
+  kind: word
+  text:
+    ar: توقيع
+    heTranslit: תַוְאִיע
+  he:
+  - חתימה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u50.l1
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.waqqe3_hon
+  kind: chunk
+  text:
+    ar: وقّع هون / وقّعي هون
+    heTranslit: וַאֵע הוֹן / וַאְעִי הוֹן
+    byGender:
+      m:
+        ar: وقّع هون
+        heTranslit: וַאֵע הוֹן
+      f:
+        ar: وقّعي هون
+        heTranslit: וַאְעִי הוֹן
+  he:
+  - '{חתום|חתמי} כאן'
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u50.l1
+  tags:
+  - u50
+  reviewStatus: draft
+- id: g.bank
+  kind: grammar
+  text:
+    ar: بدّي أفتح حساب · بدّي أسحب فلوس · كرت · نسخة
+    heTranslit: בִּדִּי אַפְתַח חְסַאבּ · בִּדִּי אַסְחַבּ פְלוּס · כַּרְת · נֻסְח'ַה
+  he:
+  - 'בבנק: {ar:بدّي} + פועל, כמו {ar:بدّي أعمل موعد}'
+  importance: 1
+  heExamples:
+  - אני רוצה לפתוח חשבון
+  - אני רוצה למשוך כסף
+  - כרטיס
+  - העתק
+  audio: []
+  introducedIn: u50.l2
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.hsaab
+  kind: word
+  text:
+    ar: حساب
+    heTranslit: חְסַאבּ
+  he:
+  - חשבון (בבנק)
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u50.l2
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.biddi_aftah_hsaab
+  kind: chunk
+  text:
+    ar: بدّي أفتح حساب
+    heTranslit: בִּדִּי אַפְתַח חְסַאבּ
+  he:
+  - אני רוצה לפתוח חשבון
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u50.l2
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.kart
+  kind: word
+  text:
+    ar: كرت
+    heTranslit: כַּרְת
+  he:
+  - כרטיס (אשראי)
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u50.l2
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.biddi_ashab_fluus
+  kind: chunk
+  text:
+    ar: بدّي أسحب فلوس
+    heTranslit: בִּדִּי אַסְחַבּ פְלוּס
+  he:
+  - אני רוצה למשוך כסף
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u50.l2
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.nuskha
+  kind: word
+  text:
+    ar: نسخة
+    heTranslit: נֻסְח'ַה
+  he:
+  - העתק
+  - צילום (של מסמך)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u50.l2
+  tags:
+  - u50
+  reviewStatus: draft
+- id: g.post
+  kind: grammar
+  text:
+    ar: طرد · وصل الطرد؟ · عبّي الورقة · طابع
+    heTranslit: טַרְד · וִצֵל אִטַּרְד? · עַבִּי אִלְוַרַאַה · טַאבֵּע
+  he:
+  - 'בדואר: מה שולחים, מה מקבלים, מה ממלאים'
+  importance: 2
+  heExamples:
+  - חבילה
+  - החבילה הגיעה?
+  - מלא את הטופס
+  - בול
+  audio: []
+  introducedIn: u50.l3
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.tard
+  kind: word
+  text:
+    ar: طرد
+    heTranslit: טַרְד
+  he:
+  - חבילה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u50.l3
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.wisil_ettard
+  kind: chunk
+  text:
+    ar: وصل الطرد
+    heTranslit: וִצֵל אִטַּרְד
+  he:
+  - החבילה הגיעה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u50.l3
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.3abbi_elwara2a
+  kind: chunk
+  text:
+    ar: عبّي الورقة
+    heTranslit: עַבִּי אִלְוַרַאַה
+  he:
+  - '{מלא|מלאי} את הטופס'
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u50.l3
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.biddi_ab3at
+  kind: chunk
+  text:
+    ar: بدّي أبعت
+    heTranslit: בִּדִּי אַבְּעַת
+  he:
+  - אני רוצה לשלוח
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u50.l3
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.taabe3
+  kind: word
+  text:
+    ar: طابع
+    heTranslit: טַאבֵּע
+  he:
+  - בול
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u50.l3
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.naa2esni_wara2a
+  kind: chunk
+  text:
+    ar: ناقصني ورقة
+    heTranslit: נַאאְצְנִי וַרַאַה
+  he:
+  - חסר לי מסמך
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u50.l4
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.irja3_bukra
+  kind: chunk
+  text:
+    ar: ارجع بكرا / ارجعي بكرا
+    heTranslit: אִרְגַ'ע בֻּכְּרַא / אִרְגְ'עִי בֻּכְּרַא
+    byGender:
+      m:
+        ar: ارجع بكرا
+        heTranslit: אִרְגַ'ע בֻּכְּרַא
+      f:
+        ar: ارجعي بكرا
+        heTranslit: אִרְגְ'עִי בֻּכְּרַא
+  he:
+  - '{חזור|חזרי} מחר'
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u50.l4
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.naa2sak
+  kind: chunk
+  text:
+    ar: ناقصك / ناقصِك
+    heTranslit: נַאאְצַכּ / נַאאְצִכּ
+    byGender:
+      m:
+        ar: ناقصك
+        heTranslit: נַאאְצַכּ
+      f:
+        ar: ناقصِك
+        heTranslit: נַאאְצִכּ
+  he:
+  - חסר לך
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u50.l4
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.naa2so
+  kind: chunk
+  text:
+    ar: ناقصو
+    heTranslit: נַאאְצוֹ
+  he:
+  - חסר לו
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u50.l4
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.dayya3t
+  kind: chunk
+  text:
+    ar: ضيّعت
+    heTranslit: צַ'יַּעְת
+  he:
+  - איבדתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u50.l4
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.fi_ghalat
+  kind: chunk
+  text:
+    ar: في غلط
+    heTranslit: פִי ע'ַלַט
+  he:
+  - יש טעות
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u50.l5
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.uktub_ismak
+  kind: chunk
+  text:
+    ar: اكتب اسمك / اكتبي اسمِك
+    heTranslit: אֻכְּתֹבּ אִסְמַכּ / אֻכְּתְבִּי אִסְמִכּ
+    byGender:
+      m:
+        ar: اكتب اسمك
+        heTranslit: אֻכְּתֹבּ אִסְמַכּ
+      f:
+        ar: اكتبي اسمِك
+        heTranslit: אֻכְּתְבִּי אִסְמִכּ
+  he:
+  - '{כתוב|כתבי} את השם שלך'
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u50.l5
+  tags:
+  - u50
+  reviewStatus: draft

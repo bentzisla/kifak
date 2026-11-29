@@ -204,11 +204,9 @@ sections:
     titleHe: משפחה מורחבת ומעגל החיים
     dir: u40-family-life
   - id: u41
-    titleHe: סידורים ובירוקרטיה
-    dir: u41-errands
+    titleHe: הוא אמר לי ש…
   - id: u42
-    titleHe: טיולים ומזג אוויר
-    dir: u42-trips-weather
+    titleHe: כמה זמן? התחיל, המשיך, הפסיק
   checkpoint:
     id: cp5
     titleHe: 'Checkpoint 5: חוויה + תוכנית + פתרון בעיה (2–3 דקות)'
@@ -234,9 +232,11 @@ sections:
   - id: u49
     titleHe: תהליכים והוראות
   - id: u50
-    titleHe: דיבור עקיף ושמועות
+    titleHe: סידורים ובירוקרטיה
+    dir: u50-errands
   - id: u51
-    titleHe: בריאות מתקדם
+    titleHe: טיולים ומזג אוויר
+    dir: u51-trips-weather
   - id: u52
     titleHe: טכנולוגיה ורשתות
   checkpoint:

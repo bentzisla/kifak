@@ -1,0 +1,159 @@
+id: u50.l5
+type: real_life
+titleHe: טעות בחשבון
+newItems:
+- c.fi_ghalat
+- c.uktub_ismak
+reviewItems:
+- w.hsaab
+- w.bank
+- c.laazem_tistanna
+- w.mwazzaf
+- c.waqqe3_hon
+- w.wara2a
+- c.ma_tkhaaf
+exercises:
+- kind: intro_card
+  item: c.fi_ghalat
+- kind: intro_card
+  item: c.uktub_ismak
+- kind: listen_select
+  prompt:
+    ar: في غلط بالحساب.
+    heTranslit: פִי ע'ַלַט בִּלְחְסַאבּ.
+    speaker: gilad
+  options:
+  - יש טעות בחשבון.
+  - אין כסף בחשבון.
+  - החשבון נסגר.
+  - פתחתי חשבון.
+  answer: 0
+- kind: dialogue
+  lines:
+  - speaker: gilad
+    text:
+      ar: أهلا. إجا دورك. / أهلا. إجا دورِك.
+      heTranslit: אַהְלַן. אִגַ'א דוֹרַכּ. / אַהְלַן. אִגַ'א דוֹרִכּ.
+      byGender:
+        m:
+          ar: أهلا. إجا دورك.
+          heTranslit: אַהְלַן. אִגַ'א דוֹרַכּ.
+        f:
+          ar: أهلا. إجا دورِك.
+          heTranslit: אַהְלַן. אִגַ'א דוֹרִכּ.
+  - speaker: user
+    text:
+      ar: مرحبا. في غلط بالحساب.
+      heTranslit: מַרְחַבַּא. פִי ע'ַלַט בִּלְחְסַאבּ.
+    userTask: select
+    options:
+    - ar: مرحبا. في غلط بالحساب.
+      heTranslit: מַרְחַבַּא. פִי ע'ַלַט בִּלְחְסַאבּ.
+    - ar: وصل الطرد.
+      heTranslit: וִצֵל אִטַּרְד.
+    - ar: مين آخر واحد؟
+      heTranslit: מִין אַאח'ִר וַאחַד?
+    answer: 0
+    hintHe: '{אמור|אמרי} שיש טעות בחשבון.'
+  - speaker: gilad
+    text:
+      ar: طيّب. معك الهويّة؟ / طيّب. معِك الهويّة؟
+      heTranslit: טַיֶּבּ. מַעַכּ אִלְהֻוִיֶּה? / טַיֶּבּ. מַעִכּ אִלְהֻוִיֶּה?
+      byGender:
+        m:
+          ar: طيّب. معك الهويّة؟
+          heTranslit: טַיֶּבּ. מַעַכּ אִלְהֻוִיֶּה?
+        f:
+          ar: طيّب. معِك الهويّة؟
+          heTranslit: טַיֶּבּ. מַעִכּ אִלְהֻוִיֶּה?
+  - speaker: user
+    text:
+      ar: آه، تفضّل.
+      heTranslit: אַהּ, תְפַצַּ'ל.
+    userTask: say
+    hintHe: כן, בבקשה.
+  - speaker: gilad
+    text:
+      ar: عبّي الورقة، واكتب اسمك هون. / عبّي الورقة، واكتبي اسمِك هون.
+      heTranslit: עַבִּי אִלְוַרַאַה, וּאֻכְּתֹבּ אִסְמַכּ הוֹן. / עַבִּי אִלְוַרַאַה, וּאֻכְּתְבִּי אִסְמִכּ הוֹן.
+      byGender:
+        m:
+          ar: عبّي الورقة، واكتب اسمك هون.
+          heTranslit: עַבִּי אִלְוַרַאַה, וּאֻכְּתֹבּ אִסְמַכּ הוֹן.
+        f:
+          ar: عبّي الورقة، واكتبي اسمِك هون.
+          heTranslit: עַבִּי אִלְוַרַאַה, וּאֻכְּתְבִּי אִסְמִכּ הוֹן.
+  - speaker: user
+    text:
+      ar: وين بوقّع؟
+      heTranslit: וֵין בְּוַאֵּע?
+    userTask: tile_build
+    distractors:
+    - طرد
+    - كرت
+    hintHe: איפה אני חותם?
+  - speaker: gilad
+    text:
+      ar: وقّع هون. بكرا كلّ إشي منيح. / وقّعي هون. بكرا كلّ إشي منيح.
+      heTranslit: וַאֵע הוֹן. בֻּכְּרַא כֻּלּ אִשִי מְנִיח. / וַאְעִי הוֹן. בֻּכְּרַא כֻּלּ אִשִי מְנִיח.
+      byGender:
+        m:
+          ar: وقّع هون. بكرا كلّ إشي منيح.
+          heTranslit: וַאֵע הוֹן. בֻּכְּרַא כֻּלּ אִשִי מְנִיח.
+        f:
+          ar: وقّعي هون. بكرا كلّ إشي منيح.
+          heTranslit: וַאְעִי הוֹן. בֻּכְּרַא כֻּלּ אִשִי מְנִיח.
+  - speaker: user
+    text:
+      ar: يسلمو كتير!
+      heTranslit: יִסְלַמוּ כְּתִיר!
+    userTask: speak
+    hintHe: '{אמור|אמרי}: תודה רבה!'
+- kind: translate_select
+  promptHe: יש טעות בחשבון
+  options:
+  - ar: في غلط بالحساب.
+    heTranslit: פִי ע'ַלַט בִּלְחְסַאבּ.
+  - ar: ما في حساب.
+    heTranslit: מַא פִי חְסַאבּ.
+  - ar: بدّي أفتح حساب.
+    heTranslit: בִּדִּי אַפְתַח חְסַאבּ.
+  - ar: الحساب لو سمحت.
+    heTranslit: אִלְחְסַאבּ לַוּ סַמַחְת.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: יש טעות
+  target:
+    ar: في غلط.
+    heTranslit: פִי ע'ַלַט.
+- kind: tile_build
+  promptHe: '{כתוב|כתבי} את השם שלך כאן'
+  answer:
+    ar: اكتب اسمك هون. / اكتبي اسمِك هون.
+    heTranslit: אֻכְּתֹבּ אִסְמַכּ הוֹן. / אֻכְּתְבִּי אִסְמִכּ הוֹן.
+    byGender:
+      m:
+        ar: اكتب اسمك هون.
+        heTranslit: אֻכְּתֹבּ אִסְמַכּ הוֹן.
+      f:
+        ar: اكتبي اسمِك هون.
+        heTranslit: אֻכְּתְבִּי אִסְמִכּ הוֹן.
+  distractors:
+  - طرد
+  - حساب
+- kind: say_he_to_ar
+  promptHe: לא קרה כלום
+  target:
+    ar: ما في إشي.
+    heTranslit: מַא פִי אִשִי.
+- kind: speak_respond
+  questionAudio:
+    ar: شو المشكلة؟
+    heTranslit: שוּ אִלְמֻשְכְּלֶה?
+    speaker: gilad
+  expected:
+  - ar: في غلط بالحساب.
+    heTranslit: פִי ע'ַלַט בִּלְחְסַאבּ.
+  - ar: ضيّعت الكرت.
+    heTranslit: צַ'יַּעְת אִלְכַּרְת.
+  promptHe: 'הפקיד שואל מה הבעיה. {ענה|עני}: יש טעות בחשבון.'

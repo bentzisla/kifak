@@ -743,25 +743,25 @@ words:
   - { level: B1, ar: حامل, he: בהריון, items: [w.haamil] }
   - { level: B1, ar: بدلة, he: חליפה, items: [w.badle] }
   - { level: B1, ar: رقص, he: לרקוד, items: [c.mnur2us], lemma: true }
-  # Taught by u41
-  - { level: B1, ar: بلديّة, he: עירייה, items: [w.baladiyye] }
-  - { level: B1, ar: توقيع, he: חתימה, items: [w.tawqee3] }
-  - { level: B1, ar: حساب, he: חשבון (בנק), items: [w.hsaab] }
-  - { level: B1, ar: نسخة, he: העתק, items: [w.nuskha] }
-  - { level: B1, ar: طرد, he: חבילה, items: [w.tard] }
-  - { level: B1, ar: ضيّع, he: לאבד, items: [c.dayya3t], lemma: true }
-  - { level: B1, ar: ناقص, he: חסר, items: [c.naa2esni_wara2a, c.naa2sak, c.naa2so], lemma: true }
-  - { level: B1, ar: غلط, he: טעות, items: [c.fi_ghalat], lemma: true }
-  # Taught by u42
-  - { level: B1, ar: ربيع, he: אביב, items: [w.rabee3] }
-  - { level: B1, ar: خريف, he: סתיו, items: [w.khareef] }
-  - { level: B1, ar: جوّ, he: מזג אוויר, items: [c.keef_eljaw, c.eljaw_helu], lemma: true }
-  - { level: B1, ar: حجز, he: הזמין (מקום), items: [c.hajazt, c.hajazt_ghurfe, c.biddi_ahjiz], lemma: true }
-  - { level: B1, ar: ليلة, he: לילה, items: [w.leile] }
-  - { level: B1, ar: رحلة, he: טיול, items: [w.rihle] }
-  - { level: B1, ar: طبيعة, he: טבע, items: [w.tabee3a] }
-  - { level: B1, ar: اتمشّى, he: טייל ברגל, items: [c.mnitmashsha], lemma: true }
-  - { level: B1, ar: شمسيّة, he: מטרייה, items: [w.shamsiyye] }
+  # Taught by u50 (written as u41; moved by ADR 0034)
+  - { level: B1+, ar: بلديّة, he: עירייה, items: [w.baladiyye] }
+  - { level: B1+, ar: توقيع, he: חתימה, items: [w.tawqee3] }
+  - { level: B1+, ar: حساب, he: חשבון (בנק), items: [w.hsaab] }
+  - { level: B1+, ar: نسخة, he: העתק, items: [w.nuskha] }
+  - { level: B1+, ar: طرد, he: חבילה, items: [w.tard] }
+  - { level: B1+, ar: ضيّع, he: לאבד, items: [c.dayya3t], lemma: true }
+  - { level: B1+, ar: ناقص, he: חסר, items: [c.naa2esni_wara2a, c.naa2sak, c.naa2so], lemma: true }
+  - { level: B1+, ar: غلط, he: טעות, items: [c.fi_ghalat], lemma: true }
+  # Taught by u51 (written as u42; moved by ADR 0034)
+  - { level: B1+, ar: ربيع, he: אביב, items: [w.rabee3] }
+  - { level: B1+, ar: خريف, he: סתיו, items: [w.khareef] }
+  - { level: B1+, ar: جوّ, he: מזג אוויר, items: [c.keef_eljaw, c.eljaw_helu], lemma: true }
+  - { level: B1+, ar: حجز, he: הזמין (מקום), items: [c.hajazt, c.hajazt_ghurfe, c.biddi_ahjiz], lemma: true }
+  - { level: B1+, ar: ليلة, he: לילה, items: [w.leile] }
+  - { level: B1+, ar: رحلة, he: טיול, items: [w.rihle] }
+  - { level: B1+, ar: طبيعة, he: טבע, items: [w.tabee3a] }
+  - { level: B1+, ar: اتمشّى, he: טייל ברגל, items: [c.mnitmashsha], lemma: true }
+  - { level: B1+, ar: شمسيّة, he: מטרייה, items: [w.shamsiyye] }
   # Taught by u43 (B1+: its full list is still to write, like B1's)
   - { level: B1+, ar: تغيّر, he: השתנה, items: [c.kull_eshi_tghayyar, c.ma_tghayyart], lemma: true }
   - { level: B1+, ar: تعوّد, he: התרגל, items: [c.t3awwadt], lemma: true }

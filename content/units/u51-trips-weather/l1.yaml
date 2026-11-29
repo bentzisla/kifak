@@ -1,0 +1,116 @@
+id: u51.l1
+type: frame
+titleHe: חם, קר, גשם
+newItems:
+- g.weather
+- c.eddinye_shob
+- c.eddinye_bard
+- c.3am_bitshatti
+- w.talj
+- c.fi_talj
+- w.hawa
+reviewItems:
+- w.shob
+- w.bard
+- w.shita
+- w.shams
+- w.baared
+- w.kteer
+- w.elyom
+exercises:
+- kind: intro_card
+  item: g.weather
+- kind: tip_card
+  titleHe: מזג האוויר
+  bodyHe: |-
+    - {ar:الدنيا شوب} = חם
+    - {ar:الدنيا برد} = קר
+    - {ar:عم بتشتّي} = יורד גשם (עכשיו)
+    - {ar:في تلج} = יש שלג
+  examples:
+  - ar: اليوم الدنيا شوب كتير.
+    heTranslit: אִלְיוֹם אִדִּנְיַא שוֹבּ כְּתִיר.
+    meaningHe: היום חם מאוד.
+    speaker: karim
+  - ar: عم بتشتّي!
+    heTranslit: עַם בִּתְשַתִּי!
+    meaningHe: יורד גשם!
+    speaker: judy
+- kind: intro_card
+  item: c.eddinye_shob
+- kind: intro_card
+  item: c.eddinye_bard
+- kind: listen_select
+  prompt:
+    ar: اليوم الدنيا برد كتير.
+    heTranslit: אִלְיוֹם אִדִּנְיַא בַּרְד כְּתִיר.
+    speaker: karim
+  options:
+  - היום קר מאוד.
+  - היום חם מאוד.
+  - היום יורד גשם.
+  - אתמול היה קר.
+  answer: 0
+- kind: intro_card
+  item: c.3am_bitshatti
+- kind: intro_card
+  item: w.talj
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: الدنيا شوب
+      heTranslit: אִדִּנְיַא שוֹבּ
+    he: חם
+  - ar:
+      ar: الدنيا برد
+      heTranslit: אִדִּנְיַא בַּרְד
+    he: קר
+  - ar:
+      ar: عم بتشتّي
+      heTranslit: עַם בִּתְשַתִּי
+    he: יורד גשם
+  - ar:
+      ar: تلج
+      heTranslit: תַלְג'
+    he: שלג
+- kind: intro_card
+  item: c.fi_talj
+- kind: intro_card
+  item: w.hawa
+- kind: fill_gap
+  sentence:
+    ar: في تلج برّا!
+    heTranslit: פִי תַלְג' בַּרַּא!
+    speaker: judy
+  gapIndex: 1
+  options:
+  - تلج
+  - شوب
+  - هوا
+  answer: 0
+  meaningHe: יש שלג בחוץ!
+  explainHe: '{ar:تلج} = שלג, עם ת כמו שאומרים.'
+- kind: tile_build
+  promptHe: היום קר מאוד
+  answer:
+    ar: اليوم الدنيا برد كتير.
+    heTranslit: אִלְיוֹם אִדִּנְיַא בַּרְד כְּתִיר.
+  distractors:
+  - شوب
+  - تلج
+- kind: speak
+  target:
+    ar: عم بتشتّي!
+    heTranslit: עַם בִּתְשַתִּי!
+  promptHe: 'אמרו בקול: יורד גשם!'
+- kind: speak_respond
+  questionAudio:
+    ar: كيف الدنيا برّا؟
+    heTranslit: כִּיף אִדִּנְיַא בַּרַּא?
+    speaker: karim
+  expected:
+  - ar: الدنيا برد، وعم بتشتّي.
+    heTranslit: אִדִּנְיַא בַּרְד, וּעַם בִּתְשַתִּי.
+  - ar: الدنيا شوب كتير.
+    heTranslit: אִדִּנְיַא שוֹבּ כְּתִיר.
+  promptHe: 'כרים שואל איך בחוץ. {ענה|עני}: קר, ויורד גשם.'
