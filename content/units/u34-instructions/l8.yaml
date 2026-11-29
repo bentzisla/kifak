@@ -1,134 +1,109 @@
 id: u34.l8
-type: grammar
-titleHe: בונים הוראות
-newItems: []
+type: intro
+titleHe: מבושל או נא?
+newItems:
+- c.btighli
+- c.ghatti
+- c.subb
+- c.barred
+- w.mistwi
+- w.nayy
 reviewItems:
-- w.shughol
-- c.saarat_sa3a
-- c.yalla
-- w.jawaan
-- c.ishrab
+- w.mayy
+- w.ruzz
+- w.jaaj
+- w.tanjara
+- c.lissa
+- w.baared
 exercises:
-- kind: tip_card
-  titleHe: משפטים חדשים מחלקים מוכרים
-  bodyHe: |-
-    כבר יש לך את ההוראות, ויש לך הרבה מילים.
-    מחברים אותן למשפטים שעוד לא שמעת:
-    - {ar:روحوا} + {ar:على الشغل} = לכו לעבודה
-    - {ar:لا تنسي} + {ar:التلفون} = אל תשכחי את הטלפון
-    - {ar:خلّينا} + {ar:نعمل مقلوبة} = בוא נכין מקלובה
+- kind: intro_card
+  item: c.btighli
+- kind: intro_card
+  item: c.ghatti
 - kind: listen_select
   prompt:
-    ar: يلّا يا ولاد، روحوا على المدرسة!
-    heTranslit: יַלַּא יַא וְלַאד, רוּחוּ עַלַא אִלְמַדְרַסֶה!
+    ar: المي بتغلي. غطّي الطنجرة.
+    heTranslit: אִלְמַיּ בְּתִע'ְלִי. ע'ַטִּי אִטַּנְגַ'רַה.
     speaker: umm_samir
   options:
-  - יאללה ילדים, לכו לבית הספר!
-  - יאללה ילדים, בואו מבית הספר!
-  - אל תלכו לבית הספר, ילדים!
-  - יאללה ילדים, לכו הביתה!
+  - המים רותחים. כסי את הסיר.
+  - המים קרים. כסי את הסיר.
+  - המים רותחים. שימי את הסיר על האש.
+  - המים רותחים. הפכי את הסיר.
   answer: 0
-- kind: tile_build
-  promptHe: לכו לעבודה, השעה כבר שמונה
-  answer:
-    ar: روحوا على الشغل، صارت الساعة ثمانية.
-    heTranslit: רוּחוּ עַלַא אִשֻּׁע'וֹל, צַארַת אִסַּאעַה תְמַאנֶה.
-  distractors:
-  - تعالوا
-  - بكرا
-- kind: tile_build
-  promptHe: אל תשכחי את הטלפון! (אומרים לסמירה)
-  answer:
-    ar: لا تنسي التلفون!
-    heTranslit: לַא תִנְסִי אִתִּלִפוֹן!
-  distractors:
-  - الشنطة
-  - روحي
-- kind: say_he_to_ar
-  promptHe: בוא נכין מקלובה
-  target:
-    ar: خلّينا نعمل مقلوبة.
-    heTranslit: ח'ַלִּינַא נַעְמַל מַאְלוּבֶּה.
-- kind: say_he_to_ar
-  promptHe: אל תדאגי, אני {בא|באה} מחר (אומרים לסמירה)
-  target:
-    ar: ما تخافي، أنا جاي بكرا. / ما تخافي، أنا جاية بكرا.
-    heTranslit: מַא תְח'ַאפִי, אַנַא גַ'אי בֻּכְּרַא. / מַא תְח'ַאפִי, אַנַא גַ'איֶּה בֻּכְּרַא.
-    byGender:
-      m:
-        ar: ما تخافي، أنا جاي بكرا.
-        heTranslit: מַא תְח'ַאפִי, אַנַא גַ'אי בֻּכְּרַא.
-      f:
-        ar: ما تخافي، أنا جاية بكرا.
-        heTranslit: מַא תְח'ַאפִי, אַנַא גַ'איֶּה בֻּכְּרַא.
-- kind: type_ar
-  promptHe: שבו
-  answers:
-  - اقعدوا
-- kind: tile_build_he
-  prompt:
-    ar: لا تروحوا على البحر هلّق، بالليل.
-    heTranslit: לַא תְרוּחוּ עַלַא אִלְבַּחְר הַלַּא, בִּלֵּיל.
-    speaker: abu_samir
-  answerHe: אל תלכו לים עכשיו, בלילה
-  distractorsHe:
-  - לכו
-  - מחר
-- kind: say_he_to_ar
-  promptHe: תשתה הרבה מים, ותנוח (אומרים לגבר חולה)
-  target:
-    ar: اشرب مي كتير، وارتاح.
-    heTranslit: אִשְרַבּ מַיּ כְּתִיר, וְאִרְתַּאח.
+- kind: intro_card
+  item: c.subb
+- kind: intro_card
+  item: c.barred
+- kind: tip_card
+  titleHe: רותח, מכוסה, מבושל
+  bodyHe: |-
+    - {ar:المي بتغلي} = המים רותחים. בערבית {ar:مي} היא נקבה, ולכן {ar:بتغلي}.
+    - {ar:غطّي} = כסה או כסי: אותה מילה לגבר ולאישה.
+    - {ar:صبّ} = שפוך, ולאישה {ar:صبّي}.
+  examples:
+  - ar: صبّي المي على الرز.
+    heTranslit: צֻבִּי אִלְמַיּ עַלַא אִרֻּזּ.
+    meaningHe: שפכי את המים על האורז.
+    speaker: umm_samir
+- kind: intro_card
+  item: w.mistwi
+- kind: intro_card
+  item: w.nayy
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مستوي
+      heTranslit: מִסְתְוִי
+    he: מבושל
+  - ar:
+      ar: نيّ
+      heTranslit: נַיּ
+    he: נא
+  - ar:
+      ar: غطّي
+      heTranslit: ע'ַטִּי
+    he: כסה
+  - ar:
+      ar: صبّ
+      heTranslit: צֻבּ
+    he: שפוך
+  - ar:
+      ar: برّد
+      heTranslit: בַּרֵּד
+    he: קרר
 - kind: fill_gap
   sentence:
-    ar: لا تروحوا هلّق، الأكل جاهز!
-    heTranslit: לַא תְרוּחוּ הַלַּא, אִלְאַכֶל גַ'אהֵז!
-    speaker: samira
-  gapIndex: 1
+    ar: الجاج لسّا نيّ.
+    heTranslit: אִלְגַ'אג' לִסַּא נַיּ.
+    speaker: umm_samir
+  gapIndex: 2
   options:
-  - تروح
-  - تروحي
-  - تروحوا
-  answer: 2
-  meaningHe: (סמירה לאורחים) אל תלכו עכשיו, האוכל מוכן!
-  explainHe: סמירה מדברת לכמה אורחים, ולכן {ar:لا تروحوا}.
-- kind: say_he_to_ar
-  promptHe: יאללה, בוא נלך לאבו סמיר, אני {רעב|רעבה}
-  target:
-    ar: يلّا خلّينا نروح عند أبو سمير، أنا جوعان. / يلّا خلّينا نروح عند أبو سمير، أنا جوعانة.
-    heTranslit: יַלַּא ח'ַלִּינַא נְרוּח עִנְד אַבּוּ סַמִיר, אַנַא ג'וּעַאן. / יַלַּא ח'ַלִּינַא נְרוּח עִנְד אַבּוּ סַמִיר, אַנַא ג'וּעַאנֶה.
-    byGender:
-      m:
-        ar: يلّا خلّينا نروح عند أبو سمير، أنا جوعان.
-        heTranslit: יַלַּא ח'ַלִּינַא נְרוּח עִנְד אַבּוּ סַמִיר, אַנַא ג'וּעַאן.
-      f:
-        ar: يلّا خلّينا نروح عند أبو سمير، أنا جوعانة.
-        heTranslit: יַלַּא ח'ַלִּינַא נְרוּח עִנְד אַבּוּ סַמִיר, אַנַא ג'וּעַאנֶה.
-- kind: what_would_you_say
-  situationHe: חברים שלך עומדים בכניסה לבית, ו{אתה רוצה|את רוצה} שייכנסו וישבו. מה {תגיד|תגידי} להם?
-  options:
-  - ar: تعالوا، اقعدوا!
-    heTranslit: תַעַאלוּ, אֻאְעֹדוּ!
-  - ar: روحوا على البيت!
-    heTranslit: רוּחוּ עַלַא אִלְבֵּית!
-  - ar: لا تروحوا!
-    heTranslit: לַא תְרוּחוּ!
-  - ar: ما تخافي!
-    heTranslit: מַא תְח'ַאפִי!
+  - نيّ
+  - مستوي
+  - بارد
   answer: 0
+  meaningHe: (אום סמיר) העוף עוד נא.
+- kind: tile_build
+  promptHe: כסה את הסיר, המים רותחים
+  answer:
+    ar: غطّي الطنجرة، المي بتغلي.
+    heTranslit: ע'ַטִּי אִטַּנְגַ'רַה, אִלְמַיּ בְּתִע'ְלִי.
+  distractors:
+  - صبّي
+  - مستوي
+- kind: type_ar
+  promptHe: נא (לא מבושל)
+  answers:
+  - نيّ
+  - ني
 - kind: say_he_to_ar
-  promptHe: תן לי לראות את הטלפון (אומרים לכרים)
+  promptHe: האורז מבושל
   target:
-    ar: خلّيني أشوف التلفون.
-    heTranslit: ח'ַלִּינִי אַשׁוּף אִתִּלִפוֹן.
-- kind: speak_respond
-  questionAudio:
-    ar: شو نعمل اليوم؟
-    heTranslit: שוּ נַעְמַל אִלְיוֹם?
-    speaker: karim
-  expected:
-  - ar: خلّينا نروح على البحر!
-    heTranslit: ח'ַלִּינַא נְרוּח עַלַא אִלְבַּחְר!
-  - ar: خلّينا نروح على السوق.
-    heTranslit: ח'ַלִּינַא נְרוּח עַלַא אִסּוּא.
-  promptHe: 'כרים שואל מה עושים היום. {הצע|הציעי} לו: בוא נלך לים!'
+    ar: الرز مستوي.
+    heTranslit: אִרֻּזּ מִסְתְוִי.
+- kind: say_he_to_ar
+  promptHe: קרר את המים (אומרים לכרים)
+  target:
+    ar: برّد المي.
+    heTranslit: בַּרֵּד אִלְמַיּ.
