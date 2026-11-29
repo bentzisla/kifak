@@ -644,6 +644,24 @@ const FRAGMENT_MAX_WORDS = 3;
  * short fragments (at most FRAGMENT_MAX_WORDS words): each fragment then translates only one of the sentences,
  * so two options are each half right. Every option should be a whole utterance shaped like the prompt. Warning.
  */
+/**
+ * ADR 0028 §2 as amended (Ben, 2026-11-29): from Section 5 a listening prompt is a sentence of at least this many words,
+ * also in the lesson that introduces its word (a word alone is heard on its intro card). A warning.
+ */
+const LISTEN_SENTENCE_MIN_WORDS = 4;
+/** The rule is for the units written after it; u33 (Section 5, released 2026-11-06) keeps its prompts. */
+const LISTEN_SENTENCE_FROM_UNIT = 34;
+function warnShortListenPrompt(ctx, file, ex, where) {
+  if (!isLongInputSection(ctx) || !(ctx.unitNumber >= LISTEN_SENTENCE_FROM_UNIT)) return;
+  const p = ex.kind === 'listen_select' ? ex.prompt : ex.audio;
+  const ar = typeof p === 'string' ? ctx.lexicon.get(p)?.item?.text?.ar : (p?.ar ?? p?.byGender?.m?.ar);
+  if (!isStr(ar)) return;
+  const words = ar.split(' / ')[0].replace(/[؟?!.,،:;"'…]/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+  if (typeof p !== 'string' && words >= LISTEN_SENTENCE_MIN_WORDS) return;
+  ctx.report.warn(file, ex.kind === 'listen_select' ? `${where}.prompt` : `${where}.audio`,
+    `${ex.kind} plays ${typeof p === 'string' ? `the item ${p}` : `${words} word(s)`}: from Section ${LONG_INPUT_FROM_SECTION} a listening prompt is a sentence of at least ${LISTEN_SENTENCE_MIN_WORDS} words, also in the lesson that introduces the word (ADR 0028 §2, Ben 2026-11-29)`);
+}
+
 function warnFragmentOptions(ctx, file, ex, where) {
   const ar = typeof ex.prompt === 'string' ? ctx.lexicon.get(ex.prompt)?.item?.text?.ar : ex.prompt?.ar;
   if (!isStr(ar) || sentenceCount(ar) < 2 || !Array.isArray(ex.options) || ex.options.length === 0) return;
@@ -935,6 +953,7 @@ function validateExercise(ctx, file, ex, where) {
     case 'listen_select': case 'read_select': case 'translate_select': case 'what_would_you_say':
       needAnswerIdx(ex.options);
       if (ex.kind === 'read_select' || ex.kind === 'listen_select') warnFragmentOptions(ctx, file, ex, where);
+      if (ex.kind === 'listen_select') warnShortListenPrompt(ctx, file, ex, where);
       break;
     case 'fill_gap':
       needAnswerIdx(ex.options);
@@ -959,6 +978,7 @@ function validateExercise(ctx, file, ex, where) {
       break;
     }
     case 'type_translit': case 'listen_type':
+      if (ex.kind === 'listen_type') warnShortListenPrompt(ctx, file, ex, where);
       if (!Array.isArray(ex.answers) || ex.answers.length === 0) report.error(file, where, `${ex.kind} needs non-empty answers`);
       else if (ex.kind === 'listen_type') checkTranslitAnswerable(ctx, file, ex, where);
       // The meaning is shown after the check (Ben's report 2026-10-28, u12.l9); an item id's audio has the item's own.
@@ -1269,6 +1289,7 @@ function checkPickedBeforeRecalled(ctx, file, exercises, newItems, whereOf) {
 
 function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
   ctx.unitSection = isObj(unit) && typeof unit.section === 'number' ? unit.section : undefined;
+  ctx.unitNumber = isObj(unit) && isStr(unit.id) && /^u\d+$/.test(unit.id) ? Number(unit.id.slice(1)) : undefined;
   const { report } = ctx;
   if (!isObj(lesson)) return report.error(file, '', 'Lesson file is not an object');
   if (!isStr(lesson.id)) report.error(file, '', 'Lesson missing id');
