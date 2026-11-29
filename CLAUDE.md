@@ -8,7 +8,7 @@ rules and pointers; the detail lives in the docs it links (audit DOC-17: keep it
 **כיפכ** (Kifak; package and bundle id `app.kifak`, scheme `kifak://`), a short-lesson app (iOS, Android, web) teaching
 **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, built to get learners speaking everyday sentences as
 fast as possible. The spec phase is closed: scope changes go through a new ADR (`docs/adr/README.md` is the index). The
-app plays Units 1–33 (u34 onward are titles only in `content/course.yaml`); the syllabus runs to U82 (docs/07): B2 at U62, then deepening with no C1/C2 claim (ADR 0027 §6).
+app plays Units 1–33 (u34 onward are titles only in `content/course.yaml`); the syllabus runs to U79 (docs/07, ordered conversation-first from U34 by ADR 0034): B2 at U62, then deepening with no C1/C2 claim (ADR 0027 §6).
 No native reviewer is available for now (ADR 0024); the only native-approved items are the forms recorded from Ben's teacher (ADR 0030, `docs/curriculum/native-approved.md`).
 
 ## Commands
@@ -51,6 +51,7 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 5. Never set `reviewStatus: native_approved` on your own judgment: only a human native reviewer does. The one exception is ADR 0030: an item whose `text.ar` is a form recorded in the teacher's notes (`docs/curriculum/audit/native-teacher-*.md`) is `native_approved`, `reviewedBy: teacher-galilee`, and listed in `docs/curriculum/native-approved.md`; editing its Arabic returns it to `draft`. Otherwise write `draft`, put doubts in `# TODO(native): …`. While ADR 0024 is in force: no taught form is replaced on a model's opinion (an attested alternative may be accepted), fixes reuse taught Arabic, and every native question goes to `docs/native-review-backlog.md`.
 
 **Content:**
+- **The most capable model, at maximum effort** (ADR 0033, Ben 2026-11-29): explanations of every kind, new or rewritten (`explainHe`, tip cards, grammar tips, intro notes, culture cards, deep-lesson beats), all content written from scratch (specs, packs, lessons, exercises, distractors, dialogues, stories, translations, transliterations), and the review of both, are done by the most capable model available at the maximum effort setting: the one that writes this work best on the evidence (Ben's ratings, a side-by-side on the same brief), not the newest or the largest. Never hand them to a cheaper model or a lower effort, and move them to another model only when it is shown to write them better. A session that is not on that model at that effort says so and asks to switch before it writes; a subagent for this work runs on the session's model at maximum effort (`model: inherit` in `.cursor/agents/`).
 - Content is data: YAML in `content/` → validator → JSON bundled in the app and hashed per-unit packs the Worker serves.
 - `content/lexicon/` is the only registry of learnable items (`w.` word, `c.` chunk, `f.` frame, `g.` grammar). New Arabic in a lesson must be in the lexicon and introduced (`intro_card`) before it is tested.
 - A change an older app cannot show (a new exercise kind, a new required field) raises `CONTENT_SCHEMA_VERSION` and `SUPPORTED_SCHEMA_VERSION` (6 since ADR 0021); content edits do not.
@@ -88,7 +89,7 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 | `docs/adr/` | Scope decisions that override older text anywhere. **Index and what each decides today: `docs/adr/README.md`.** |
 | `docs/04-curriculum.md` | **Linguistic constitution**: reference dialect (§2), MSA Guard (§3), Hebrew transliteration (§4), scope & sequence U01–U32 (§5), QA (§7). |
 | `docs/curriculum/sources.md`, `docs/curriculum/decisions.md` | Who decides an Arabic form and on which source; the log of dialect decisions. The "three native reviewers" files count as unverified (audit D3): a decision resting only on them is `proposed`. |
-| `docs/07-syllabus.md` | Full scope & sequence Pre-A1 → B2, then deepening (U00–U82), Hebrew bridge, spiral. Authority for U33+ (ADR 0006). |
+| `docs/07-syllabus.md` | Full scope & sequence Pre-A1 → B2, then deepening (U00–U79), Hebrew bridge, spiral. Authority for U33+ (ADR 0006). |
 | `docs/05-content-schema.md` | Content types, the 19 exercise kinds, answer matching, validator rules. The Zod schema and the validator mirror it. |
 | `docs/02-architecture.md` | Stack and 🔒 decisions, the code layout (§2), Continue's order (§3), audio. |
 | `docs/01-product-spec.md`, `docs/03-design-system.md`, `docs/screens/` | Features, gamification rules, UI. |
@@ -101,8 +102,9 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 ## Working with delegation
 
 Unit specs follow `delegation/templates/unit-spec.md` (exemplar `docs/curriculum/u01.md`; for a written unit its content YAML wins over its spec, whose banner lists the known drift); lesson YAML follows
-`delegation/templates/lesson-content.md` (exemplar `content/units/u01-greetings/`). When delegating to a cheaper model,
-hand it a filled template with exact file paths and acceptance checks; don't ask it to explore. Review its output with
+`delegation/templates/lesson-content.md` (exemplar `content/units/u01-greetings/`). Content and explanations are never
+delegated to a cheaper model (ADR 0033). When delegating code or mechanical work to a cheaper model, hand it a filled
+template with exact file paths and acceptance checks; don't ask it to explore. Review content with
 `delegation/templates/review-checklist.md`. A whole unit in one file: `delegation/unit-pack/FORMAT.md` + `TEMPLATE.yaml`,
 imported with `node tools/unit-pack/index.mjs import <file>` (`export <unitId>` goes the other way), then `pnpm validate-content`.
 

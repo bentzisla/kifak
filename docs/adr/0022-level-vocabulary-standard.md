@@ -2,7 +2,7 @@
 
 - Status: **accepted** (2026-10-24, Ben: "when a learner reaches a level in the course they should be able to speak at that level, that is, know all the words of that level"). The gaps already in Units 1–29 are closed by catch-up lessons ([ADR 0023](0023-catch-up-lessons.md)); the draft word list waits for a native teacher's check (K36).
 - Amends: [docs/07-syllabus.md](../07-syllabus.md) §5 (each section's units must teach the words this list plans for them) and [docs/05-content-schema.md](../05-content-schema.md) §3 (one more validator rule). **Not** amended: ≤ 7 new items per lesson, the lexicon as the only registry of learnable items, `reviewStatus: draft` until a native reviewer approves.
-- Amended by: [ADR 0027](0027-cefr-levels-two-markers.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
+- Amended by: [ADR 0027](0027-cefr-levels-two-markers.md), [ADR 0034](0034-conversation-first-order.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
 
 ## Context
 
