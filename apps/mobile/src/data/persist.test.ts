@@ -873,6 +873,13 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
       expect(Object.keys(await repo.getCards()).sort()).toEqual(['w.has', 'w.new']);
     });
 
+    it('existingOnly still creates the cards of items the session introduced (allowNew: a missed word in a review)', async () => {
+      const result = summary({ grades: [['w.missed', 'good'], ['w.other', 'good']] });
+      const applied = await gradeItems(repo, result, at(6, 8), { existingOnly: true, allowNew: ['w.missed'] });
+      expect(applied).toEqual([{ itemId: 'w.missed', grade: 'good' }]);
+      expect(Object.keys(await repo.getCards())).toEqual(['w.missed']);
+    });
+
     it('does nothing without grades', async () => {
       expect(await gradeItems(repo, summary({ grades: [] }), at(5, 8))).toEqual([]);
       expect(await repo.countCards()).toBe(0);

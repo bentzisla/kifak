@@ -57,6 +57,8 @@ export interface GradeOptions {
    * Lessons and checkpoints create cards as they go (except for warm-up-only items, see `SessionSummary.warmupItems`).
    */
   existingOnly?: boolean;
+  /** Items `existingOnly` still grades without a card: the ones the session introduced (`newItemsLearned`). */
+  allowNew?: readonly string[];
   /** The tier of an item (ADR 0008 §2): each card is scheduled towards its tier's target retention. Default: the course lexicon. */
   importanceOf?: ImportanceOf;
   /**
@@ -79,7 +81,7 @@ export async function gradeItemsDetailed(
   r: ProgressRepo,
   result: SessionSummary,
   now: Date,
-  { existingOnly = false, importanceOf = importanceOfId, day, dayOf }: GradeOptions = {},
+  { existingOnly = false, allowNew = [], importanceOf = importanceOfId, day, dayOf }: GradeOptions = {},
 ): Promise<{ applied: AppliedGrade[]; created: string[] }> {
   if (result.itemGrades.length === 0) return { applied: [], created: [] };
   const cards = await r.getCards([...new Set(result.itemGrades.map((g) => g.itemId))]);
@@ -90,7 +92,7 @@ export async function gradeItemsDetailed(
   // `replayCard`, which reads the same entry), but it is still no recall, so the proven level never counts it (ADR 0027 §2;
   // since 1.10.74 a choice or a match right after the intro was written as a plain `good` and counted as proven).
   const grades = result.itemGrades
-    .filter(({ itemId }) => cards[itemId] || !(existingOnly || warmupOnly.has(itemId)))
+    .filter(({ itemId }) => cards[itemId] || (allowNew.includes(itemId) && !warmupOnly.has(itemId)) || !(existingOnly || warmupOnly.has(itemId)))
     .map((g) => ({ ...g, grade: settleRecognitionGrade(g.grade, g.recognitionOnly, cards[g.itemId]), recognitionOnly: g.recognitionOnly === true }));
   const sameDayAs = (card: CardJson | undefined): boolean =>
     day !== undefined && dayOf !== undefined && card?.last_review != null && dayOf(new Date(card.last_review)) === day;
@@ -337,6 +339,8 @@ export async function writeSession(r: ProgressRepo, w: SessionWrite): Promise<Se
     // Grade first: a review's XP counts the items that were actually graded.
     const { applied, created } = await gradeItemsDetailed(r, result, now, {
       existingOnly: target.kind === 'review',
+      // A review creates a card only for the items it introduces (a missed word, `withMissed`).
+      ...(target.kind === 'review' ? { allowNew: result.newItemsLearned } : {}),
       day,
       ...(w.dayOf ? { dayOf: w.dayOf } : {}),
       ...(w.importanceOf ? { importanceOf: w.importanceOf } : {}),

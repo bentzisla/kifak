@@ -79,3 +79,26 @@ export function cappedCompletedLessons(sections: readonly LevelSection[], comple
   while (n > 0 && levelPosition(sections, n) >= floor) n--;
   return n;
 }
+
+/**
+ * Words added to a lesson after the learner played it (bug hunt 2026-11-29): the `newItems` of `played` lessons (in their
+ * order) that have no card and were never introduced. A catch-up lesson (ADR 0023) covers a lesson added behind the
+ * frontier, not a word added to a lesson already played: no lesson teaches it again and a review only picks cards, so it
+ * was never learned (41 such words in Ben's u02-u12). A review re-teaches a few of them with their intro card.
+ */
+export function missedItems(
+  played: readonly Pick<Lesson, 'newItems'>[],
+  hasCard: (itemId: string) => boolean,
+  introduced: ReadonlySet<string>,
+): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const lesson of played) {
+    for (const id of lesson.newItems) {
+      if (seen.has(id)) continue;
+      seen.add(id);
+      if (!hasCard(id) && !introduced.has(id)) out.push(id);
+    }
+  }
+  return out;
+}
