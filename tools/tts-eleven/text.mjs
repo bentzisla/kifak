@@ -23,7 +23,8 @@ const alignedPairs = (arBare, heBare) =>
 //     Ben passes (شمس, غيم, اليوم); a noun's tanwin (مكان, مشتاق, رشح) gets a table row instead (2026-11-24).
 // (2) The article before a sun letter: v4 reads الطاولة as al-ṭawle when the course says iṭ-ṭawle (u13 الطيّارة,
 //     u14 الطاولة, الثلّاجة, u31 التسليم). When the heTranslit word starts with אִ and a doubled letter (not ל), send
-//     إ + that letter with a shadda (إطّاولة, إتّلّاجة).
+//     إ + that letter with a shadda (إطّاولة, إتّلّاجة). Only before ت, ث and ط, the letters Ben's picks showed it on:
+//     before ش it broke the word (u18 الشغل sent إشّغُل, a pause and a wrong word in every take, Ben 2026-11-29).
 // After the last Hebrew letter, shva, dagesh, shin/sin dot or a geresh say nothing about a vowel; once they are stripped,
 // a word ending in a consonant ends in a letter, and one ending in a vowel ends in a vowel point or א/ה/ו/י.
 const endsInConsonant = (heWord) => {
@@ -31,7 +32,8 @@ const endsInConsonant = (heWord) => {
   const last = w.at(-1) ?? '';
   return /[א-ת]/.test(last) && !/[אהוי]/.test(last);
 };
-const sunLetters = 'تثدذرزسشصضطظن';
+// The sun letters the rule rewrites: only the ones a pick showed it fixes (see (2) above).
+const sunLetters = 'تثط';
 // אִ, a letter, its points, and a dagesh among them: the article assimilated (אִטַּ, אִתַּ).
 const startsAssimilated = /^אִ([א-ת])[ְ-ׇֻׁׂ]*ּ/;
 
