@@ -2283,16 +2283,6 @@
   "passed": "sampled"
  },
  {
-  "key": "1dce61ca31518438",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "وين الصيدلية؟",
-  "sent": "وين الصيدليِهْ؟",
-  "passed": "unheard"
- },
- {
   "key": "ef72a9430f82c268",
   "gender": "m",
   "voice": "Hadi N",

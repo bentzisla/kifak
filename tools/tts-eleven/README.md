@@ -6,6 +6,8 @@ Generates Arabic clips with ElevenLabs for the lines of one lesson or unit, so t
 
 **Every unit: no new Azure clip.** The flow below is for any new or changed line in any unit, not only u25+. The Azure clips that remain are frozen in `tools/tts-azure/azure-legacy.json` (it may only shrink; `apply.mjs` removes the keys it applies), and `azure-legacy.test.mjs` fails while a manifest key is neither applied nor legacy, so a changed line is silent and blocks the release until Ben picks a take. `node tools/tts-azure/legacy.mjs` lists those keys.
 
+**Before any pilot or retake, read [`FIXES.md`](FIXES.md)**: every pronunciation problem Ben heard and how it was solved (or that it is still open). Add a row there when Ben picks or rejects a fix.
+
 ## The flow (every unit; Section 4 and later, u25+, were never Azure)
 
 Azure makes no clip, so a line without an applied take is silent, and `eleven-only.test.mjs` (run by `pnpm test`) fails while any clip of u25+ has no mp3 or is in no applied list. A unit goes in like this when Ben hears every clip (ADR 0015 §4; a lesson or a small batch still does). A whole new unit may instead go through the sampling flow of [ADR 0031](../../docs/adr/0031-audio-review-at-scale.md), in the next section:
