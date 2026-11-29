@@ -140,7 +140,7 @@ exercises:
       ar: خلّصت! المطبخ نضيف.
       heTranslit: ח'ַלַּצְת! אִלְמַטְבַּח' נְצ'ִיף.
     userTask: tile_build
-    hintHe: "{אמור|אמרי} שסיימת ושהמטבח נקי"
+    hintHe: 'סיימתי! המטבח נקי.'
     distractors:
     - وسخ
     - ثلّاجة

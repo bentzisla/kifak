@@ -161,7 +161,7 @@ Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…
   - speaker: user
     text: ArText
     userTask: speak          # speak | select | tile_build | say
-    hintHe: אמרו לאבו סמיר שאתם רוצים קפה, בבקשה   # REQUIRED on every user turn (validator error): what to say, in meaning
+    hintHe: אני רוצה קפה, בבקשה   # REQUIRED on every user turn (validator error): the line's meaning in DIRECT speech, as on a say line; an instruction ("אמרו ש...", "{שאל|שאלי}") warns, except on an `open` checkpoint turn
     # select:     options: [ArText...] (at least 2), answer: 0; `text` is still required and options[answer] must be the same Arabic (error: the transcript and the clip show `text`)
     # tile_build: distractors: [word, word]
   - speaker: user            # a recall line (ADR 0021): the learner sees only "איך אומרים בערבית?" and hintHe, and says the line from memory

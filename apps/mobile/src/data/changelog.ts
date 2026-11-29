@@ -12,9 +12,14 @@ export type WhatsNewEntry = { version: string; date: string; items: string[] };
  */
 export const whatsNew: WhatsNewEntry[] = [
   {
-    version: '1.10.71',
-    date: '2026-11-28',
+    version: '1.10.73',
+    date: '2026-11-29',
     items: ['יחידה חדשה, 34: הוראות ואיסורים. איך אומרים "לך", "אל תשכח" ו"תן לי לראות", ומבשלים במטבח של אם סמיר: לקלף, לטגן, לטעום ולא למהר'],
+  },
+  {
+    version: '1.10.72',
+    date: '2026-11-29',
+    items: ['בתורך בשיחה כתוב עכשיו מה בדיוק אומרים, למשל "תודה רבה, כרים!", ולא רק מה לעשות'],
   },
   {
     version: '1.10.70',

@@ -142,7 +142,7 @@ exercises:
       ar: بقرا إيميل وبسمع موسيقى.
       heTranslit: בַּאְרַא אִימֵיל וּבִּסְמַע מוּסִיאַא.
     userTask: tile_build
-    hintHe: "{אמור|אמרי} ש{אתה קורא|את קוראת} אימייל ו{שומע|שומעת} מוזיקה"
+    hintHe: 'אני {קורא|קוראת} אימייל {ושומע|ושומעת} מוזיקה.'
     distractors:
     - بغنّي
     - أحيانا
@@ -157,7 +157,7 @@ exercises:
       heTranslit: דַּאיְמַן?
       translitOverride: true
     userTask: select
-    hintHe: "{שאל|שאלי} אם היא שרה תמיד"
+    hintHe: 'תמיד?'
     options:
     - ar: دايما؟
       heTranslit: דַּאיְמַן?
