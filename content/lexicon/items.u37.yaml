@@ -355,3 +355,249 @@ items:
   tags:
   - u37
   reviewStatus: draft
+- id: c.qaabalt
+  kind: chunk
+  text:
+    ar: قابلت
+    heTranslit: אַאבַּלְת
+  he:
+  - פגשתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u37.l6
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.bissudfe
+  kind: chunk
+  text:
+    ar: بالصدفة
+    heTranslit: בִּצֻּדְפֶה
+  he:
+  - במקרה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u37.l6
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.hakaali_3an
+  kind: chunk
+  text:
+    ar: حكالي عن
+    heTranslit: חַכַּאלִי עַן
+  he:
+  - סיפר לי על
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u37.l6
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.wasafli
+  kind: chunk
+  text:
+    ar: وصفلي
+    heTranslit: וַצַפְלִי
+  he:
+  - תיאר לי
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u37.l6
+  tags:
+  - u37
+  reviewStatus: draft
+- id: w.tafaaseel
+  kind: word
+  text:
+    ar: تفاصيل
+    heTranslit: תַפַאצִיל
+  he:
+  - פרטים
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u37.l6
+  tags:
+  - u37
+  reviewStatus: draft
+- id: w.fi3lan
+  kind: word
+  text:
+    ar: فعلا
+    heTranslit: פִעְלַן
+  he:
+  - באמת
+  - אכן
+  importance: 2
+  pos: adv
+  audio: []
+  introducedIn: u37.l6
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.min_yom_ma
+  kind: chunk
+  text:
+    ar: من يوم ما
+    heTranslit: מִן יוֹם מַא
+  he:
+  - מאז ש־
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u37.l7
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.awwal_ma
+  kind: chunk
+  text:
+    ar: أوّل ما
+    heTranslit: אַוַּל מַא
+  he:
+  - ברגע ש־
+  - מיד כש־
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u37.l7
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.ma3_inno
+  kind: chunk
+  text:
+    ar: مع إنّو
+    heTranslit: מַע אִנּוּ
+  he:
+  - למרות ש־
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u37.l7
+  tags:
+  - u37
+  reviewStatus: draft
+- id: w.bsabab
+  kind: word
+  text:
+    ar: بسبب
+    heTranslit: בְּסַבַּבּ
+  he:
+  - בגלל
+  importance: 2
+  pos: prep
+  audio: []
+  introducedIn: u37.l7
+  tags:
+  - u37
+  reviewStatus: draft
+- id: w.aslan
+  kind: word
+  text:
+    ar: أصلا
+    heTranslit: אַצְלַן
+  he:
+  - בכלל
+  - מלכתחילה
+  - במקור
+  importance: 2
+  pos: adv
+  audio: []
+  introducedIn: u37.l7
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.bilnisbe_ili
+  kind: chunk
+  text:
+    ar: بالنسبة إلي
+    heTranslit: בִּנִּסְבֶּה אִלִי
+  he:
+  - מבחינתי
+  - לגביי
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u37.l8
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.min_naahye
+  kind: chunk
+  text:
+    ar: من ناحية
+    heTranslit: מִן נַאחְיֶה
+  he:
+  - מבחינת
+  - מצד אחד
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u37.l8
+  tags:
+  - u37
+  reviewStatus: draft
+- id: w.khusoosan
+  kind: word
+  text:
+    ar: خصوصا
+    heTranslit: ח'ֻצוּצַן
+  he:
+  - במיוחד
+  importance: 2
+  pos: adv
+  audio: []
+  introducedIn: u37.l8
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.kull_waahad
+  kind: chunk
+  text:
+    ar: كلّ واحد
+    heTranslit: כֻּלּ וַאחַד
+  he:
+  - כל אחד
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u37.l8
+  tags:
+  - u37
+  reviewStatus: draft
+- id: c.ayy_ishi
+  kind: chunk
+  text:
+    ar: أيّ إشي
+    heTranslit: אַיּ אִשִי
+  he:
+  - כל דבר
+  - משהו (לא משנה מה)
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u37.l8
+  tags:
+  - u37
+  reviewStatus: draft
+- id: w.ma3loome
+  kind: word
+  text:
+    ar: معلومة
+    heTranslit: מַעְלוּמֶה
+  he:
+  - פרט מידע
+  - מידע
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u37.l8
+  tags:
+  - u37
+  reviewStatus: draft

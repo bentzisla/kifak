@@ -1726,5 +1726,26 @@
   "heTranslit": "אִלְבֵּית",
   "send": "إلْبيتْ",
   "note": "the house; plain, إلْبيت and اِلْبيت were heard il-bētu, البيتْ was not picked; إلْبيتْ picked (u05, Ben 2026-11-05)."
+ },
+ {
+  "ar": "فعلا",
+  "heTranslit": "פִעְלַן",
+  "send": "فِعْلًا",
+  "heard": false,
+  "note": "really; content writes it without tanween (the MSA guard bans tanween), but it is said fi3lan, so the voice gets the tanween, as for أحيانا (u37.l6, 2026-11-29). Not heard yet."
+ },
+ {
+  "ar": "أصلا",
+  "heTranslit": "אַצְלַן",
+  "send": "أَصْلًا",
+  "heard": false,
+  "note": "at all, to begin with; written without tanween, said aslan: the voice gets the tanween, as for أحيانا (u37.l7, 2026-11-29). Not heard yet."
+ },
+ {
+  "ar": "خصوصا",
+  "heTranslit": "ח'ֻצוּצַן",
+  "send": "خُصُوصًا",
+  "heard": false,
+  "note": "especially; written without tanween, said khusuusan: the voice gets the tanween, as for أحيانا (u37.l8, 2026-11-29). Not heard yet."
  }
 ]

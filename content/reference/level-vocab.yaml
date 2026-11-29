@@ -875,31 +875,31 @@ words:
   - { level: B1, ar: توقّع, he: "ציפה, חזה", items: [c.twa22a3t], lemma: true }
   - { level: B1, ar: محلّك, he: במקומך, items: [c.law_kunt_mahallak], lemma: true }
   - { level: B1, ar: جايزة, he: פרס, items: [w.jaayze] }
-  # Planned: u37 (משפטים מורכבים, docs/07 §5)
-  - { level: B1, ar: وين ما, he: "לאן ש-, איפה ש-", plan: u37 }
-  - { level: B1, ar: شو ما, he: "מה ש-, לא משנה מה", plan: u37 }
+  # u37 (משפטים מורכבים, docs/07 §5): every planned word is taught (2026-11-29)
+  - { level: B1, ar: وين ما, he: "לאן ש-, איפה ש-", items: [c.ween_ma_biddak] }
+  - { level: B1, ar: شو ما, he: "מה ש-, לא משנה מה", items: [c.shu_ma_biddak, c.shu_ma_kaan] }
   - { level: B1, ar: كل ما, he: כל פעם ש-, items: [c.kull_ma] }
-  - { level: B1, ar: لحدّ ما, he: עד ש-, plan: u37 }
+  - { level: B1, ar: لحدّ ما, he: עד ש-, items: [c.la7add_ma] }
   - { level: B1, ar: طول ما, he: כל עוד, items: [c.tool_ma] }
-  - { level: B1, ar: من يوم ما, he: מאז ש-, plan: u37 }
-  - { level: B1, ar: أوّل ما, he: ברגע ש-, plan: u37 }
-  - { level: B1, ar: مع إنّو, he: למרות ש-, plan: u37 }
-  - { level: B1, ar: خصوصاً, he: במיוחד, plan: u37 }
-  - { level: B1, ar: فعلاً, he: "באמת, אכן", plan: u37 }
-  - { level: B1, ar: بالصدفة, he: במקרה, plan: u37 }
-  - { level: B1, ar: أصلاً, he: "בכלל, מלכתחילה", plan: u37 }
-  - { level: B1, ar: كل واحد, he: כל אחד, plan: u37 }
-  - { level: B1, ar: أيّ إشي, he: כל דבר שהוא, plan: u37 }
-  - { level: B1, ar: صبيّة, he: בחורה, plan: u37 }
-  - { level: B1, ar: تعرّف على, he: הכיר (מישהו חדש), plan: u37 }
-  - { level: B1, ar: قابل, he: פגש, plan: u37 }
-  - { level: B1, ar: وصف, he: תיאר, plan: u37 }
-  - { level: B1, ar: حكى عن, he: סיפר על, plan: u37 }
-  - { level: B1, ar: تفاصيل, he: פרטים, plan: u37 }
-  - { level: B1, ar: معلومة, he: "מידע, פרט מידע", plan: u37 }
-  - { level: B1, ar: بالنسبة لـ, he: "לגבי, מבחינת", plan: u37 }
-  - { level: B1, ar: من ناحية, he: "מצד אחד, מבחינת", plan: u37 }
-  - { level: B1, ar: بسبب, he: בגלל, plan: u37 }
+  - { level: B1, ar: من يوم ما, he: מאז ש-, items: [c.min_yom_ma] }
+  - { level: B1, ar: أوّل ما, he: ברגע ש-, items: [c.awwal_ma] }
+  - { level: B1, ar: مع إنّو, he: למרות ש-, items: [c.ma3_inno] }
+  - { level: B1, ar: خصوصاً, he: במיוחד, items: [w.khusoosan] }
+  - { level: B1, ar: فعلاً, he: "באמת, אכן", items: [w.fi3lan] }
+  - { level: B1, ar: بالصدفة, he: במקרה, items: [c.bissudfe] }
+  - { level: B1, ar: أصلاً, he: "בכלל, מלכתחילה", items: [w.aslan] }
+  - { level: B1, ar: كل واحد, he: כל אחד, items: [c.kull_waahad] }
+  - { level: B1, ar: أيّ إشي, he: כל דבר שהוא, items: [c.ayy_ishi] }
+  - { level: B1, ar: صبيّة, he: בחורה, items: [w.sabiyye] }
+  - { level: B1, ar: تعرّف على, he: הכיר (מישהו חדש), items: [f.t3arraft_3ala_X, c.it3arrafna], lemma: true }
+  - { level: B1, ar: قابل, he: פגש, items: [c.qaabalt], lemma: true }
+  - { level: B1, ar: وصف, he: תיאר, items: [c.wasafli], lemma: true }
+  - { level: B1, ar: حكى عن, he: סיפר על, items: [c.hakaali_3an], lemma: true }
+  - { level: B1, ar: تفاصيل, he: פרטים, items: [w.tafaaseel] }
+  - { level: B1, ar: معلومة, he: "מידע, פרט מידע", items: [w.ma3loome] }
+  - { level: B1, ar: بالنسبة لـ, he: "לגבי, מבחינת", items: [c.bilnisbe_ili], lemma: true }
+  - { level: B1, ar: من ناحية, he: "מצד אחד, מבחינת", items: [c.min_naahye] }
+  - { level: B1, ar: بسبب, he: בגלל, items: [w.bsabab] }
   # Planned: u38 (רגשות ויחסים, docs/07 §5)
   - { level: B1, ar: اشتاق, he: התגעגע, items: [c.ishta2tillak, c.ishta2tillo, c.ishta2tilha], lemma: true }
   - { level: B1, ar: زعل, he: "נעלב, כעס", plan: u38 }
