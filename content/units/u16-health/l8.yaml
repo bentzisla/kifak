@@ -195,7 +195,7 @@ exercises:
       ar: لأنّو الشغل كتير.
       heTranslit: לַאַנּוּ אִשֻּׁע'וֹל כְּתִיר.
     userTask: select
-    hintHe: "{אמור|אמרי} שזה כי יש הרבה עבודה"
+    hintHe: 'כי יש הרבה עבודה.'
     options:
     - ar: لأنّو الشغل كتير.
       heTranslit: לַאַנּוּ אִשֻּׁע'וֹל כְּתִיר.
@@ -213,7 +213,7 @@ exercises:
       ar: جودي فرحانة. هي هون.
       heTranslit: ג'וּדִי פַרְחַאנֶה. הִיֶּה הוֹן.
     userTask: tile_build
-    hintHe: "{אמור|אמרי} שג'ודי מאושרת, והיא כאן"
+    hintHe: 'ג''ודי שמחה. היא כאן.'
     distractors:
     - معصّبة
     - هناك

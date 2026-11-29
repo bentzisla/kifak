@@ -199,7 +199,7 @@ exercises:
       ar: ما شاء الله! شو اسم بنتك؟
       heTranslit: מַאשַאלְלַה! שוּ אִסְם בִּנְתַכּ?
     userTask: tile_build
-    hintHe: '{הגב|הגיבי} מאשאללה ו{שאל|שאלי} מה שם הבת שלו'
+    hintHe: 'מאשאללה! איך קוראים לבת שלך?'
     distractors:
     - اسمها
     - أخوك
@@ -230,7 +230,7 @@ exercises:
       ar: أخوي كبير. اسمو داني.
       heTranslit: אַח'וּי כְּבִּיר. אִסְמוֹ דַּאנִי.
     userTask: speak
-    hintHe: '{ספר|ספרי} שאחיך גדול ושמו דני'
+    hintHe: 'אח שלי גדול. קוראים לו דני.'
   - speaker: abu_samir
     text:
       ar: ما شاء الله!

@@ -124,7 +124,7 @@ exercises:
       ar: وأخوك؟ شو بيشتغل؟
       heTranslit: וּאַח'וּכּ? שוּ בִּישְתְע'ֵל?
     userTask: tile_build
-    hintHe: "{שאל|שאלי} במה אחיו עובד"
+    hintHe: 'ואח שלך? במה הוא עובד?'
     distractors:
     - بيّاع
     - أختي
@@ -138,7 +138,7 @@ exercises:
       ar: أختي محامية، من شهرين.
       heTranslit: אֻח'ְתִי מֻחַאמְיֶה, מִן שַהְרֵין.
     userTask: speak
-    hintHe: '{אמור|אמרי} שאחותך עורכת דין, כבר חודשיים'
+    hintHe: 'אחותי עורכת דין, כבר חודשיים.'
   - speaker: karim
     text:
       ar: ما شاء الله! وإنتَ؟ / ما شاء الله! وإنتِ؟
@@ -172,7 +172,7 @@ exercises:
       ar: آه، الأكل زاكي وحامي!
       heTranslit: אַהּ, אִלְאַכֶל זַאכִּי וּחַאמִי!
     userTask: speak
-    hintHe: '{אמור|אמרי} שכן, האוכל טעים וחם'
+    hintHe: 'כן, האוכל טעים וחם!'
   - speaker: karim
     text:
       ar: كلّ العيلة بتشتغل!

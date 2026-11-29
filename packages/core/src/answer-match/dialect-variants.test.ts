@@ -57,6 +57,14 @@ describe('dialectVariants', () => {
     expect(ok('אִלְאֻסְבּוּע הַדַאכּ', 'אִלְאֻסְבּוּע אִלִּי פַאת', 'translit')).toBe('correct');
   });
 
+  it('accepts the teacher\'s وينتا for إيمتى, not the other way', () => {
+    expect(ok('وينتا رح تيجي؟', 'إيمتى رح تيجي؟')).toBe('correct');
+    expect(ok('من وينتا؟', 'من إيمتى؟')).toBe('correct');
+    expect(ok('וֵינְתַא', 'אֵימְתַא', 'translit')).toBe('correct');
+    expect(dialectVariants('وينتا', 'ar')).toEqual(['وينتا']);
+    expect(scoreSpeech('وينتا الموعد', ['إيمتى الموعد؟']).verdict).toBe('correct');
+  });
+
   it('accepts the variants in speech', () => {
     expect(scoreSpeech('راح اروح بكرا', ['رح أروح بكرا']).verdict).toBe('correct');
   });
@@ -69,6 +77,8 @@ describe('dialectRulesUsed', () => {
     expect(dialectRulesUsed('راح أروح بكرا', ['رح أروح بكرا'], 'ar')).toEqual(['future']);
     expect(dialectRulesUsed('بحكيش عربي', ['ما بحكي عربي'], 'ar')).toEqual(['negation']);
     expect(dialectRulesUsed('كيف حالك', ['كيفك'], 'ar')).toEqual(['keefHaal']);
+    expect(dialectRulesUsed('وينتا بدك؟', ['إيمتى بدّك؟'], 'ar')).toEqual(['when']);
+    expect(dialectRulesUsed('מן וינתא', ['מִן אֵימְתַא'], 'translit')).toEqual(['when']);
     expect(dialectRulesUsed('ראח אררוח', ['רח אררוח'], 'translit')).toEqual(['future']);
   });
 

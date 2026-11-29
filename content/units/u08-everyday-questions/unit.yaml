@@ -94,7 +94,7 @@ checkpoint:
       ar: مرحبا يا سميرة! شو الأخبار؟
       heTranslit: מַרְחַבַּא יַא סַמִירַה! שוּ אִלְאַח'ְבַּאר?
     userTask: speak
-    hintHe: '{ברך|ברכי} את סמירה ו{שאל|שאלי} מה נשמע'
+    hintHe: 'שלום, סמירה! מה נשמע?'
   - speaker: samira
     text:
       ar: الحمد لله! وإنتَ؟ / الحمد لله! وإنتِ؟
@@ -129,7 +129,7 @@ checkpoint:
       ar: مع مين بدِّك قهوة؟
       heTranslit: מַע מִין בִּדִּכּ אַהְוֶה?
     userTask: speak
-    hintHe: '{שאל|שאלי} אותה עם מי היא רוצה קפה'
+    hintHe: 'עם מי את רוצה קפה?'
   - speaker: samira
     text:
       ar: مع كريم!
@@ -139,7 +139,7 @@ checkpoint:
       ar: كيف كريم؟
       heTranslit: כִּיף כַּרִים?
     userTask: speak
-    hintHe: '{שאל|שאלי} איך כרים'
+    hintHe: 'מה שלום כרים?'
   - speaker: samira
     text:
       ar: كريم منيح.
@@ -149,7 +149,7 @@ checkpoint:
       ar: إيمتى بدِّك قهوة؟
       heTranslit: אֵימְתַא בִּדִּכּ אַהְוֶה?
     userTask: speak
-    hintHe: '{שאל|שאלי} אותה מתי היא רוצה קפה'
+    hintHe: 'מתי את רוצה קפה?'
   - speaker: samira
     text:
       ar: هلّق!
@@ -159,7 +159,7 @@ checkpoint:
       ar: ليش هلّق؟
       heTranslit: לֵיש הַלַּא?
     userTask: speak
-    hintHe: '{שאל|שאלי} אותה למה עכשיו'
+    hintHe: 'למה עכשיו?'
   - speaker: samira
     text:
       ar: لأنّو بعدين ما عندي وقت.
