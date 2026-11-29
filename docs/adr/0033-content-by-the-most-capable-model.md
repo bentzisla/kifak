@@ -1,4 +1,4 @@
-# ADR 0033 · Explanations and new content: the most capable model, at maximum effort
+# ADR 0033 · Explanations and new content: the model that writes them best, at maximum effort
 
 - Status: **accepted** (Ben, 2026-11-29, project thread "לשפר את ההסברים בקורס": "שים לב להכניס כחוק מעכשיו שההסברים ויצירת תוכן חדש מ-0 חייבים להיות ברמת מאמץ מקסימלית ובמודל הכי חזק שיודע לעשות את זה").
 - Amends: [ADR 0006](0006-full-syllabus-to-c2.md) §6 (the models of the three content subagents) and [delegation/README.md](../../delegation/README.md) (its tiers, which split content between T2 and T3).
@@ -23,9 +23,10 @@ Not covered: code, tests, tools, screen specs, docs that are not content, and me
 ### 2. Who does it
 
 1. The work is done by the **most capable model available** for it, at the **maximum effort** setting, and never handed to a cheaper model or a lower effort.
-2. A session asked for such work checks its own model and effort first. If either is lower, it says so and asks to switch before it writes anything.
-3. A subagent that writes or reviews such work runs on the session's model at maximum effort. The Cursor subagents in `.cursor/agents/` take `model: inherit`, so they run on the model of the chat that starts them.
-4. This ADR names no model: the strongest one changes faster than the docs. When it is not clear which model is the strongest for writing Hebrew and Arabic, the session asks Ben.
+2. "Most capable" means the model that does this work best on the evidence: Ben's ratings of what it wrote, or a side-by-side of two models on the same brief that he picks from. It is not the newest model, the largest, or the one a vendor ranks first. A session moves this work to another model only when there is evidence that the other one writes it better (Ben, 2026-11-29, asked whether to move this thread's explanations to a newer model: only if it will do the job better).
+3. A session asked for such work checks its own model and effort first. If either is lower, it says so and asks to switch before it writes anything.
+4. A subagent that writes or reviews such work runs on the session's model at maximum effort. The Cursor subagents in `.cursor/agents/` take `model: inherit`, so they run on the model of the chat that starts them.
+5. This ADR names no model: which one writes best changes faster than the docs. When it is not clear, the session asks Ben, and can offer him a side-by-side.
 
 ### 3. What keeps the tiers
 
