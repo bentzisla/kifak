@@ -245,6 +245,10 @@ items:
   msaContrast:
     ar: متى
     note: בכתב ובחדשות
+  hearAlso:
+    - ar: وينتا
+      heTranslit: וֵינְתַא
+      region: בגליל
   audio: []
   introducedIn: u08.l3
   tags:
