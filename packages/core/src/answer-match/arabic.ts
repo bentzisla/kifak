@@ -26,6 +26,42 @@ export function normalizeArabic(s: string): string {
     .replace(WORD_FINAL_TA_MARBUTA, 'ه');
 }
 
+/** Stands for a shadda in `normalizeArabicShadda`: a letter (`\\p{L}`), so the normalization keeps it. */
+const SHADDA_MARK = '\u02B7';
+
+/**
+ * `normalizeArabic`, keeping each shadda as a mark right after its letter. Two homographs that only a shadda tells apart
+ * (على / عليّ, خلص / خلّص, بحضر / بحضّر) share a `normalizeArabic` key; `shaddaDistance` of these strings picks the one
+ * the text spells.
+ */
+export function normalizeArabicShadda(s: string): string {
+  return normalizeArabic(s.replace(/\u0651/g, SHADDA_MARK));
+}
+
+/** Indices (into the string without marks) of the letters a `normalizeArabicShadda` string marks with a shadda. */
+function shaddaPositions(s: string): Set<number> {
+  const out = new Set<number>();
+  let i = 0;
+  for (const c of s) {
+    if (c === SHADDA_MARK) out.add(i - 1);
+    else i++;
+  }
+  return out;
+}
+
+/**
+ * How many letters carry a shadda in one of two `normalizeArabicShadda` strings and not in the other. Meant for two
+ * spellings with the same `normalizeArabic` key (the letters line up); 0 when their shaddas agree.
+ */
+export function shaddaDistance(a: string, b: string): number {
+  const x = shaddaPositions(a);
+  const y = shaddaPositions(b);
+  let d = 0;
+  for (const k of x) if (!y.has(k)) d++;
+  for (const k of y) if (!x.has(k)) d++;
+  return d;
+}
+
 /**
  * Like `normalizeArabic` but ؤ and ئ fold to their carrier letter (و, ي) instead of ء, so a spelling that leaves the
  * hamza out (سوال for سؤال) matches. Used as a second key in typed matching.

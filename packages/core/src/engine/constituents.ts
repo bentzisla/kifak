@@ -1,6 +1,7 @@
 import type { ArText, Exercise, Gender, ItemId, LexiconItem } from '@app/content-schema';
 import type { DiffSegment } from '../answer-match';
-import { arabicTokenSpans, arabicTokens, lexiconItemForms } from '../text/word-gloss';
+import { shaddaDistance } from '../answer-match/arabic';
+import { arabicShaddaTokens, arabicTokenSpans, arabicTokens, lexiconItemForms } from '../text/word-gloss';
 import {
   answerAlternatives,
   narrowToAlternative,
@@ -22,7 +23,9 @@ import {
  *    `___` is a wildcard of one or more tokens). A single fixed token ("أنا ___") would match every sentence with
  *    that word, so such an item is credited only by the whole-text match, and the word itself gets the token credit;
  *  - `grammar` items are never matched;
- *  - an item the caller's `introducedBefore` rejects is never credited.
+ *  - an item the caller's `introducedBefore` rejects is never credited;
+ *  - of items matching the same tokens, only the ones closest to the text's shaddas (عليّ is `c.3alayy`, not `w.3ala`;
+ *    see `closestByShadda` in answers.ts).
  *
  * Outcome of one exercise (`constituentCredit`): correct = the constituents are good; almost = hard; wrong = the
  * constituents the answer blames are wrong (again) and the rest hard. A wrong answer blames words through the words a
@@ -47,10 +50,16 @@ export interface ConstituentCredit {
 
 // ---- patterns ---------------------------------------------------------------------------------
 
-type Part = { wild: true } | { wild: false; tokens: string[] };
+/** A fixed run's `tokens` are `arabicTokens`; `marked` are the same tokens with their shaddas (`arabicShaddaTokens`). */
+type Part = { wild: true } | { wild: false; tokens: string[]; marked: string[] };
 
 interface Pattern {
   itemId: ItemId;
+  /**
+   * False for a chunk or frame with fewer than `MIN_FIXED_TOKENS` fixed tokens: never credited, it only keeps a farther
+   * homograph from being credited on its tokens (the chunk عليّ inside a sentence is not the word على).
+   */
+  credited: boolean;
   parts: Part[];
   /** Index into `parts` of the first fixed run. */
   first: number;
@@ -68,15 +77,15 @@ function patternsOf(item: LexiconItem): Pattern[] {
       const parts: Part[] = [];
       segments.forEach((segment, i) => {
         const tokens = arabicTokens(segment);
-        if (tokens.length > 0) parts.push({ wild: false, tokens });
+        if (tokens.length > 0) parts.push({ wild: false, tokens, marked: arabicShaddaTokens(segment) ?? tokens });
         if (i < segments.length - 1 && !parts[parts.length - 1]?.wild) parts.push({ wild: true });
       });
       const fixed = parts.reduce((n, p) => n + (p.wild ? 0 : p.tokens.length), 0);
-      if (fixed === 0 || (item.kind !== 'word' && fixed < MIN_FIXED_TOKENS)) continue;
+      if (fixed === 0) continue;
       const key = JSON.stringify(parts);
       if (seen.has(key)) continue;
       seen.add(key);
-      out.push({ itemId: item.id, parts, first: parts[0]!.wild ? 1 : 0 });
+      out.push({ itemId: item.id, credited: item.kind === 'word' || fixed >= MIN_FIXED_TOKENS, parts, first: parts[0]!.wild ? 1 : 0 });
     }
   }
   return out;
@@ -125,18 +134,33 @@ function matchFrom(parts: readonly Part[], i: number, tokens: readonly string[],
  */
 export function constituentMatches(text: string, lexicon: Record<string, LexiconItem>): Map<ItemId, Set<number>> {
   const tokens = arabicTokens(text);
+  const marked = arabicShaddaTokens(text);
   const idx = patternIndex(lexicon);
-  const out = new Map<ItemId, Set<number>>();
+  // Hits by the tokens they cover; of several items on the same tokens, the ones closest in shadda win.
+  const byTokens = new Map<string, { itemId: ItemId; credited: boolean; hit: number[]; distance: number }[]>();
   tokens.forEach((token, t) => {
     for (const pattern of idx.get(token) ?? []) {
       if (pattern.first === 1 && t < 1) continue; // a leading wildcard needs a token before the run
       const hit = matchFrom(pattern.parts, pattern.first, tokens, t);
       if (!hit) continue;
-      const set = out.get(pattern.itemId) ?? new Set<number>();
-      hit.forEach((k) => set.add(k));
-      out.set(pattern.itemId, set);
+      const fixed = pattern.parts.flatMap((p) => (p.wild ? [] : p.marked));
+      const distance = marked ? hit.reduce((d, k, i) => d + shaddaDistance(marked[k]!, fixed[i] ?? ''), 0) : 0;
+      const key = hit.join(',');
+      const list = byTokens.get(key) ?? [];
+      list.push({ itemId: pattern.itemId, credited: pattern.credited, hit, distance });
+      byTokens.set(key, list);
     }
   });
+  const out = new Map<ItemId, Set<number>>();
+  for (const list of byTokens.values()) {
+    const min = Math.min(...list.map((h) => h.distance));
+    for (const { itemId, credited, hit, distance } of list) {
+      if (!credited || distance !== min) continue;
+      const set = out.get(itemId) ?? new Set<number>();
+      hit.forEach((k) => set.add(k));
+      out.set(itemId, set);
+    }
+  }
   return out;
 }
 

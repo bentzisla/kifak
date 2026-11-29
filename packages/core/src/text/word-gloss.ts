@@ -1,5 +1,5 @@
 import type { Exercise, Gender, LexiconItem } from '@app/content-schema';
-import { normalizeArabic } from '../answer-match/arabic';
+import { normalizeArabic, normalizeArabicShadda } from '../answer-match/arabic';
 import { normalizeTranslit } from '../answer-match/translit';
 import { CHECKPOINT_LESSON_PREFIX, isCheckpointLessonId } from '../engine/checkpoint';
 import { unitIdOfUnitTest } from '../engine/unittest';
@@ -79,6 +79,16 @@ export function arabicTokenSpans(text: string): ArabicToken[] {
 /** The normalized tokens of `text` (see `arabicTokenSpans`). */
 export function arabicTokens(text: string): string[] {
   return arabicTokenSpans(text).map((t) => t.token);
+}
+
+/**
+ * `arabicTokens` with each shadda kept as a mark (`normalizeArabicShadda`), one entry per token of `arabicTokens(text)`;
+ * undefined in the rare case the two do not line up.
+ */
+export function arabicShaddaTokens(text: string): string[] | undefined {
+  const out: string[] = [];
+  for (const m of text.matchAll(/\S+/g)) for (const token of normalizeArabicShadda(m[0]).split(' ')) if (token) out.push(token);
+  return out.length === arabicTokens(text).length ? out : undefined;
 }
 
 /**
