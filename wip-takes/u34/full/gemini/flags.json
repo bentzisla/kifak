@@ -1,0 +1,91 @@
+[
+ {
+  "key": "ddf5c2a9e8a9009e.t1",
+  "ar": "انتبهي",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "انتبهي",
+    "heard": "intebehi",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "انتبهي",
+    "heard": "intabihi",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "aecee803ca20c19f.t1",
+  "ar": "لا تستعجلي",
+  "problems": [
+   0.9,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "تستعجلي",
+    "heard": "tasta'jili",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "d15563860c6d14ef.t2",
+  "ar": "بالراحة",
+  "problems": [
+   0.95,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "بالراحة",
+    "heard": "birraho",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a7ed2e2a3da944a4.t3",
+  "ar": "انتبهي، النار حامية!",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "انتبهي",
+    "heard": "intabihi",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "النار",
+    "heard": "in-naaru",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "حامية",
+    "heard": "haameh",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "النار",
+    "heard": "innaru",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "حامية",
+    "heard": "hami",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": []
+ }
+]
