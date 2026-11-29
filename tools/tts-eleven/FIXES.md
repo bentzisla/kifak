@@ -54,6 +54,9 @@ document how ElevenLabs sound problems were solved").
 | The first word of a line said literary (الورقة في الخزانة) | A leading comma: `، اِلْوَرَءَة في الخَزانِهْ` (v4) | `إلْوَرَأَة`, `لْوَرْءَة` and other spellings | u14 catch-up, Ben 2026-11-19 |
 | A gap after the first word (هاي صاحبتي) | Drop the final period (`هاي صاحْبْتي`); in a longer line a comma before it (`أهلا فيك، هاي …`) | `هايْ`, joined `هايْصاحْبْتي` | u07 catch-up, Ben 2026-11-08 |
 | A two-word phrase too slow (هيك هيك) | The take sped up 1.25x with ffmpeg atempo (pitch kept) | ElevenLabs `speed: 1.2`, joined spelling | u01 catch-up, Ben 2026-11-08 |
+| ما شاء الله said wrong (מַאשַאלְלַה) | `مَا شَاءْ الله`, v4 alone and v3 before a question (4 of 5 lines; in the fifth the plain take was kept) | `ماشالله`, `مَاشَالله`, `ماشاالله` were offered and not picked | u07/u08 round 2, Ben 2026-11-29 |
+| فهمت said fahimt in ما فهمت، شو يعني؟ | v3 with `فهِمْت` (7961f13cca774375); in 466f4bb2c1b07cf9 Ben picked v3 with `فْهِمْت` | | u07/u08 round 2, Ben 2026-11-29 |
+| شو في ما في؟ | v3 with the vowels: `شو فِي ما فِي؟` | v4 with `؟؟`, `شو في، ما في؟` | u07/u08 round 2, Ben 2026-11-29 |
 
 ## Open
 
@@ -65,6 +68,9 @@ document how ElevenLabs sound problems were solved").
 | u33 `ساكنة` | The best take still sounds saakine (the `ساكْنِهْ` row) | | Another spelling |
 | u33 `بعد خمس دقايق` | Heard "ba'deh, khamsi" | | |
 | u33 `شايفة` inside a question | Wrong | | |
+| u07 آه at the start of a line | Ben: still sometimes a sigh (ahh). `أه.` won in one line (9fc6bbeaa6c1d118); in four others he kept the plain `آه،` take | `أهْ.` | Round 3 for 7325e6cd86ffe4be |
+| u08 `فهمت` alone (4261db03a23d376e) | Heard fahimt | v4 `فْهِمْت`, `فْهِمْتْ`, `فهِمْت` | Round 3: v3, and v4 `فِهِمْت` |
+| u08 `كريم منيح.` (d3d44edb1bf21e31) | A gap between the words | `كريم مْنِيح.`, `كَرِيم مْنِيحْ.`, `كريم منيح` | Round 3: a linking vowel, v3 |
 
 ## Candidates (not yet heard by Ben)
 
