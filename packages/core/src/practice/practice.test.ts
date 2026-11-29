@@ -15,7 +15,7 @@ import {
   testedItems,
 } from '../engine';
 import { testedItemsOfEveryAnswer } from '../engine/constituents';
-import { kindsWhere } from '../engine/kinds';
+import { kindTraits, kindsWhere } from '../engine/kinds';
 import { isMastered, newCard } from '../srs';
 import { REVIEW_MAX_EXERCISES, REVIEW_MAX_INTRO_CARDS, buildReviewLesson, isReviewLessonId, pickExtraPracticeItems } from './index';
 
@@ -314,6 +314,33 @@ describe('buildReviewLesson with generated exercises', () => {
     expect(silent.exercises.map((e) => e.kind)).toEqual(['type_ar']);
     // Unknown stability counts as weak.
     expect(['listen_select', 'translate_select']).toContain(buildAll([id!], 's', { generate: generateAll() }).exercises[0]!.kind);
+  });
+
+  // ADR 0019 §2 ("recognition and production by stability"): a lesson's choices and matches grade a strong item `hard`
+  // (recognition only), so a review that always took them first never graded it `good` again and it was never proven
+  // (ADR 0027 §2; Ben's A1 marker stuck at 137 of 184, 2026-11-29).
+  it('asks a strong item by recall: an authored recall exercise first, else a generated one, never only a recognition one', () => {
+    const isRecall = (e: Exercise) => kindTraits(e.kind).evidence === 'recall';
+    const byRecall = new Set<ItemId>();
+    const byRecognition = new Set<ItemId>();
+    for (const l of lessons)
+      for (const e of l.exercises)
+        if (!NOT_REVIEWED.has(e.kind)) for (const t of testedItemsOfEveryAnswer(e, lexicon)) (isRecall(e) ? byRecall : byRecognition).add(t);
+    const recognitionOnly = ids.filter((id) => authoredCovered.has(id) && !byRecall.has(id) && !hasBlank(id));
+    const withRecall = ids.filter((id) => byRecall.has(id) && byRecognition.has(id));
+    expect(recognitionOnly.length).toBeGreaterThan(0);
+    expect(withRecall.length).toBeGreaterThan(0);
+    const firstFor = (lesson: Lesson, id: ItemId) => lesson.exercises.filter((e) => !isIntro(e) && testedItems(e, lexicon).includes(id));
+    for (const [k, id] of recognitionOnly.slice(0, 5).entries()) {
+      const weak = buildAll([id], `r${k}`, { generate: generateAll({ stabilityOf: () => 1 }) });
+      expect(firstFor(weak, id).every((e) => !isRecall(e)), id).toBe(true);
+      const strong = buildAll([id], `r${k}`, { generate: generateAll({ stabilityOf: () => 30 }) });
+      expect(firstFor(strong, id).map((e) => e.kind), id).toContain('say_he_to_ar');
+    }
+    for (const [k, id] of withRecall.slice(0, 5).entries()) {
+      const strong = buildAll([id], `c${k}`, { generate: generateAll({ stabilityOf: () => 30 }), exercisesPerItem: 1 });
+      expect(firstFor(strong, id).some(isRecall), id).toBe(true);
+    }
   });
 
   it('counts generated exercises toward the 15-exercise cap and keeps every item covered', () => {
