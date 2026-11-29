@@ -1,0 +1,39 @@
+[
+ {
+  "key": "60e2a374d83bb2b3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تركنا جودي عند سميرة",
+  "sent": "تركنا جودي عِنْدْ سميرة"
+ },
+ {
+  "key": "4c33028ef5fd59b3",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "صرت تعبان كتير.",
+  "sent": "صرتْ تَعْبانْ كتير."
+ },
+ {
+  "key": "65f20d74db2d83d7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "قالت صرت تعبانة.",
+  "sent": "آلَتْ صرتْ تعبانِهْ."
+ },
+ {
+  "key": "e618c71e82adb048",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تركنا جودي عند سميرة ورحنا على عكّا.",
+  "sent": "تركنا جودي عِنْدْ سميرة ورحنا على عكّا."
+ }
+]
