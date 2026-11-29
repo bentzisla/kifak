@@ -12,7 +12,7 @@ export type WhatsNewEntry = { version: string; date: string; items: string[] };
  */
 export const whatsNew: WhatsNewEntry[] = [
   {
-    version: '1.10.71',
+    version: '1.10.72',
     date: '2026-11-29',
     items: ['בתורך בשיחה כתוב עכשיו מה בדיוק אומרים, למשל "תודה רבה, כרים!", ולא רק מה לעשות'],
   },
