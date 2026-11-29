@@ -269,20 +269,6 @@ items:
   tags:
   - u37
   reviewStatus: draft
-- id: c.a3adt
-  kind: chunk
-  text:
-    ar: قعدت
-    heTranslit: אַעַדְת
-  he:
-  - ישבתי
-  importance: 2
-  pos: verb
-  audio: []
-  introducedIn: u37.l4
-  tags:
-  - u37
-  reviewStatus: draft
 - id: c.it3arrafna
   kind: chunk
   text:

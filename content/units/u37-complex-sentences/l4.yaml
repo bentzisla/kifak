@@ -2,12 +2,12 @@ id: u37.l4
 type: intro
 titleHe: ברכבת
 newItems:
-- c.a3adt
 - c.it3arrafna
 - w.raqam
 - c.baji
 - c.akhadt
 reviewItems:
+- c.a3adt
 - w.itaar
 - f.t3arraft_3ala_X
 - w.jamb
@@ -33,8 +33,6 @@ exercises:
     heTranslit: תְעַרַּפְנַא, וּאַחַ'דְת רַאְמוֹ.
     meaningHe: הכרנו, ולקחתי את המספר שלו.
     speaker: samira
-- kind: intro_card
-  item: c.a3adt
 - kind: listen_select
   prompt:
     ar: قعدت بالقطار جنب صبيّة من حيفا.

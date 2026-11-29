@@ -91,6 +91,8 @@ test('--rules: the article assimilated before a sun letter, only when the heTran
   assert.equal(rt('الطاولة', 'אִטַּאוְלֶה'), 'إطّاولِهْ');
   assert.equal(rt('الثلّاجة', "אִתַּלַּאגֶ'ה"), 'إتّلّاجِهْ');
   assert.equal(rt('الثالث', 'אִתַּאלֶת'), 'إتّالتْ');
+  // not before the other sun letters: إشّغُل broke الشغل (u18, Ben 2026-11-29)
+  assert.equal(rt('الشغل', "אִשֻּׁע'וֹל"), 'الشغل');
   assert.equal(rt('الكلب', 'אִלְכַּלְבּ'), 'الكلب');
   assert.equal(rt('الطاولة', 'אִלְטַאוְלֶה'), 'الطاولِهْ');
 });
@@ -118,7 +120,8 @@ test('--vowel: the full vowelling of the heTranslit, as in the u36 round-1 winne
 
 test('--vowel: the article ا the heTranslit leaves out, a long vowel the Arabic leaves out, imala and the rules', () => {
   assert.equal(vt('عملنا كعكة بالبيت.', 'עְמִלְנַא כַּעְכֶּה בִּלְבֵּית.'), 'عْمِلْنَا كَعْكِهْ بِالْبِيتْ.');
-  assert.equal(vt('بترك الشغل', "בַּתְרֻכּ אִשֻּׁע'וֹל"), 'بَتْرُكْ إِشُّغُلْ');
+  // before ش the article stays written (PR 350: إشّغُل broke الشغل; Ben picked الشُّغُل, u36 round 2)
+  assert.equal(vt('بترك الشغل', "בַּתְרֻכּ אִשֻּׁע'וֹל"), 'بَتْرُكْ الشُّغُلْ');
   assert.equal(vt('مش مشكلة', 'מִש מֻשְכְּלֶה'), 'مِشْ مُشْكْلِهْ');
 });
 
@@ -132,8 +135,10 @@ test('--vowel: a word whose letters do not pair up stays as it was, and a table 
 });
 
 test('--vowel: a final ة goes out as the heTranslit sounds it, ه for -a and ت for a construct -at (u37 v6, Ben 2026-11-26)', () => {
-  assert.equal(vt('الدكتورة', 'אִדִּכְּתוֹרַה'), 'إِدِّكْتُورَه');
-  assert.equal(vt('الساعة عشرة', 'אִסַּאעַה עַשְרַה'), 'إِسَّاعَه عَشْرَه');
+  assert.equal(vt('الدكتورة', 'אִדִּכְּתוֹרַה'), 'الدِّكْتُورَه');
+  assert.equal(vt('الساعة عشرة', 'אִסַּאעַה עַשְרַה'), 'السَّاعَه عَشْرَه');
+  // ط keeps the إ spelling of --rules (u13, u14 picks)
+  assert.equal(vt('الطاولة', 'אִטַּאוְלֶה'), 'إِطَّاوْلِهْ');
   assert.equal(vt('ساعة', 'סַאעַת'), 'سَاعَت');
   // imala words keep the -e
   assert.equal(vt('مشكلة', 'מֻשְכְּלֶה'), 'مُشْكْلِهْ');
