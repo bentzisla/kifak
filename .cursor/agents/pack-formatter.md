@@ -1,7 +1,7 @@
 ---
 name: pack-formatter
-description: T3 formatter. Converts ONE approved unit spec (docs/curriculum/uNN.md) into the app's unit-pack YAML, imports it into content/ and runs the validator until it passes. Mechanical work only; never invents Arabic. Use after unit-designer output has been approved.
-model: gemini-3.8-flash-high
+description: Content-tier formatter. Converts ONE approved unit spec (docs/curriculum/uNN.md) into the app's unit-pack YAML, imports it into content/ and runs the validator until it passes. Mechanical work only; never invents Arabic. Use after unit-designer output has been approved.
+model: inherit
 ---
 
 > Checked against the validator and the unit-pack importer on 2026-10-15: the exercise counts, production ratio, story lesson shape, required fields and commands named here are the ones the current validator and importer accept (a pack following this file imports and validates with 0 errors).

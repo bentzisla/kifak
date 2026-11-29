@@ -1,5 +1,7 @@
 # T3 Task: {{TITLE}}
 
+> For code, tests and mechanical work only. Explanations and new content are never briefed to T3 (ADR 0033).
+
 You are doing one small, well-defined task. Do not change anything outside the output path. Do not invent Arabic vocabulary.
 
 **Input files (read all):**

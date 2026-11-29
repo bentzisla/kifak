@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import course from '../../../../../generated/content/course.json';
 import { lexicon } from '@/data/content';
 
-import { arTextsOf, inlineTranslit, wordTranslits } from './inlineTranslit';
+import { arTextsOf, inlineTranslit, translitFollows, wordTranslits } from './inlineTranslit';
 
 const bundle = course as unknown as CourseBundle;
 const words = (s: string) => s.split(/\s+/).filter(Boolean);
@@ -97,6 +97,107 @@ describe('inlineTranslit: Arabic quoted in an explanation', () => {
     };
     walk(bundle.units);
     expect(missing).toEqual([]);
+  });
+});
+
+describe('inlineTranslit reads a run as the course does (Ben\'s review 2026-11-28)', () => {
+  const nfc = (s: string | undefined) => s?.normalize('NFC');
+
+  it('one form of an item written as two, not both: «נְצ\'ִיפֶה», not «נְצ\'ִיף / נְצ\'ִיפֶה»', () => {
+    expect(nfc(inlineTranslit('الطاولة نضيفة', 'm', lexicon))).toBe(nfc("אִטַּאוְלֶה נְצ'ִיפֶה"));
+    expect(inlineTranslit('فيه', 'm', lexicon)).toBe('פִיה');
+  });
+
+  it("a chunk across words, with the run's own comma and not the source's question mark", () => {
+    expect(inlineTranslit('لو سمحت، في حمّام؟', 'm', lexicon)).toBe('לַו סַמַחְתּ, פִי חַמַּאם');
+    expect(inlineTranslit('ليش بتحكي معي عربيّ؟', 'm', lexicon)).toBe('לֵיש בְּתִחְכִּי מַעִי עַרַבִּי');
+  });
+
+  it('ال before a word the lexicon knows: אִלְ, or the sun letter doubled', () => {
+    expect(nfc(inlineTranslit('البنك', 'm', lexicon))).toBe(nfc('אִלְבַּנְכּ'));
+    expect(nfc(inlineTranslit('السوق', 'm', lexicon))).toBe(nfc('אִסּוּא'));
+  });
+
+  it('a run with its vowels written reads as the example written the same: بحكيكِ is the f form, not the first form', () => {
+    const examples = [{ ar: 'بحكيك بعدين. / بحكيكِ بعدين.', heTranslit: 'בַּחְכִּיכּ בַּעְדֵין. / בַּחְכִּיכִּ בַּעְדֵין.' }];
+    expect(inlineTranslit('بحكيكِ', 'm', lexicon, examples)).toBe('בַּחְכִּיכִּ');
+    expect(inlineTranslit('بحكيك', 'f', lexicon, examples)).toBe('בַּחְכִּיכּ');
+  });
+
+  it('a short vowel written on one word and not on the other makes two forms: «לגבר היינו אומרים اسمَك» is אִסְמַכּ', () => {
+    // u02.l1: the exercise's own text is the f form, and the explanation quotes the m one.
+    expect(inlineTranslit('اسمَك', 'f', lexicon, [{ ar: 'شو اسمِك؟', heTranslit: 'שוּ אִסְמִכּ?' }])).toBe('אִסְמַכּ');
+    // u29 grammar tip: «لو سمحت», with no vowel, is the m form, not the f example's «لو سمحتِ».
+    const f = [{ ar: 'لو سمحتِ، ممكن تسكّري الشبّاك؟', heTranslit: 'לַו סַמַחְתִּי, מֻמְכִּן תְסַכְּרִי אִשֻּׁבַּאכּ?' }];
+    expect(inlineTranslit('لو سمحت، ممكن تسكّر؟', 'm', lexicon, f)).toBe('לַו סַמַחְתּ, מֻמְכִּן תְסַכֵּר');
+    // u31.l5: and the other way round, وصلكِ is not the وصلك of the m example.
+    const m = [{ ar: 'وصلك الإيميل؟ آه، وصلني.', heTranslit: 'וִצְלַכּ אִלְאִימֵיל? אַהּ, וִצִלְנִי.' }];
+    expect(inlineTranslit('وصلكِ الإيميل؟', 'm', lexicon, m)).toBe('וִצְלִכּ אִלְאִימֵיל');
+  });
+
+  it("a homograph reads as the card's own text has it: سكّر الباب is close the door, not sugar", () => {
+    const examples = [{ ar: 'سكّر / سكّري', heTranslit: 'סַכֵּר / סַכְּרִי' }];
+    expect(inlineTranslit('سكّر الباب', 'm', lexicon, examples)).toBe('סַכֵּר אִלְבַּאבּ');
+    expect(inlineTranslit('ما بدّي سكّر', 'm', lexicon)).toBe('מַא בִּדִּי סֻכַּר');
+  });
+
+  it('no explanation of the course shows two forms beside one form, or punctuation inside a word', () => {
+    const bad: string[] = [];
+    const walk = (o: unknown): void => {
+      if (!o || typeof o !== 'object') return;
+      if (Array.isArray(o)) return o.forEach(walk);
+      const r = o as Record<string, any>;
+      for (const k of ['explainHe', 'bodyHe']) {
+        if (typeof r[k] !== 'string') continue;
+        const ctx = k === 'explainHe' ? arTextsOf(r) : arTextsOf(r.examples ?? []);
+        for (const p of splitRich(r[k] as string)) {
+          if (p.type !== 'ar') continue;
+          for (const g of ['m', 'f'] as const) {
+            const tr = inlineTranslit(p.text, g, lexicon, ctx) ?? '';
+            const twoForms = tr.includes(' / ') && !p.text.includes('/');
+            const strayMark = /[،؟]/.test(tr) || (/\?\s*\S/.test(tr) && !/[؟?]\s*\S/.test(p.text));
+            if (twoForms || strayMark) bad.push(`${p.text} => ${tr}`);
+          }
+        }
+      }
+      Object.values(r).forEach(walk);
+    };
+    walk(bundle.units);
+    expect(bad).toEqual([]);
+  });
+});
+
+describe('translitFollows: a transliteration the copy already gives is not added again', () => {
+  const at = (line: string) => translitFollows(splitRich(line), splitRich(line).findIndex((p) => p.type === 'ar'));
+
+  it('a pointed bracket right after the run transliterates it, a stressed part included', () => {
+    expect(at('כמו {ar:بيتي} (בֵּיתִי) = הבית שלי')).toBe(true);
+    expect(at('{ar:عندي برد} (עִנְדִי בַּרְד, יש לי צינון)')).toBe(true);
+    expect(at('{ar:رايح} (רַא{b:יֵ}ח), עם י')).toBe(true);
+    expect(at('{ar:انكسر} ({b:אִנְ}כַּסַר) = נשבר')).toBe(true);
+  });
+
+  it('a sentence with a comma keeps its comma in the transliteration', () => {
+    expect(at('{ar:لو بعرف، كان قلتلّك} (לַו בַּעְרֵף, כַּאן אֻלְתִלַּכּ) = לו ידעתי, הייתי אומר לך')).toBe(true);
+    expect(at('{ar:لو بعرف، كان قلتلّك} (לַו בַּעְרֵף) = לו ידעתי')).toBe(false);
+    expect(at('{ar:لا، شكرًا} (לא, תודה)')).toBe(false);
+  });
+
+  it('a reading card writes it right after the run, with no bracket: every word pointed', () => {
+    expect(at('ב-{ar:باب} בַּאבּ, ה-{ar:ب} האחרונה')).toBe(true);
+    expect(at('{ar:حال} חַאל (מצב)')).toBe(true);
+    expect(at('נסו לזהות כל אות ב-{ar:توت} תוּת: {ar:ت}')).toBe(true);
+    expect(at('{ar:قال} היא "אַאל"')).toBe(false);
+    expect(at('{ar:بيتي} בבית')).toBe(false);
+    expect(at('{ar:وإنتَ بخير} אִנְתֶה')).toBe(false);
+  });
+
+  it('a meaning, a bracket further on, or one pointed word of a longer run does not', () => {
+    expect(at('{ar:الأحد} (ראשון)')).toBe(false);
+    expect(at('{ar:بيتي} = הבית שלי (בֵּיתִי)')).toBe(false);
+    expect(at('{ar:وإنتَ بخير} (אִנְתֶה)')).toBe(false);
+    expect(at('{ar:بيتي}{ar:كتير} (כְּתִיר)')).toBe(false);
+    expect(at('סוף: {ar:بيتي}')).toBe(false);
   });
 });
 

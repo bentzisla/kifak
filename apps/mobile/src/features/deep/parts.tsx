@@ -10,7 +10,8 @@ import { characterImages } from '@/features/characters/art';
 import { Breathe } from '@/features/characters/Breathe';
 import { ExampleRows } from '@/features/lesson/components/ExampleRows';
 import { rowFromRight } from '@/features/lesson/components/layout';
-import { RLM, RichLine, markArabic } from '@/features/lesson/components/TipBody';
+import { RLM, RichLine, RichLines, markArabic } from '@/features/lesson/components/TipBody';
+import { hasListItems, noteLines } from '@/features/lesson/components/tipLines';
 import { Icon, fonts, mk, mockBg2, useTheme } from '@/ui';
 
 import { timeLeft, type Segment } from './plan';
@@ -18,21 +19,26 @@ import { timeLeft, type Segment } from './plan';
 /** The tutor of the deep lesson (ADR 0026 §5: text, no voice): Samira, as in the mockup. */
 export const TUTOR_ID = 'samira';
 
-/** Hebrew copy with `{m|f}`, `{ar:}` and `{b:}` markup, as one line of the tutor's text. */
+/**
+ * Hebrew copy with `{m|f}`, `{ar:}` and `{b:}` markup, as the tutor's text. A text with a list is drawn line by line, each
+ * "- " line with a bullet, as in a tip card; any other text stays one line of copy.
+ */
 function Rich({ text, gender, size = 13.5, color, bold }: { text: string; gender: Gender; size?: number; color?: string; bold?: boolean }) {
   const lineHeight = Math.round(mk(size) * 1.45);
-  return (
-    <RichLine
-      line={RLM + markArabic(heG(text, gender))}
-      variant="heBody"
-      color={color}
-      style={{ fontFamily: bold ? fonts.fontUi[800] : fonts.fontUi[400], fontSize: mk(size), lineHeight }}
-    />
-  );
+  const style = { fontFamily: bold ? fonts.fontUi[800] : fonts.fontUi[400], fontSize: mk(size), lineHeight };
+  const resolved = heG(text, gender);
+  if (hasListItems(resolved)) {
+    return (
+      <View style={styles.lines}>
+        <RichLines lines={noteLines(resolved)} variant="heBody" color={color} style={style} />
+      </View>
+    );
+  }
+  return <RichLine line={RLM + markArabic(resolved)} variant="heBody" color={color} style={style} />;
 }
 
 /** The mockup's `.teach`: the tutor's round face beside a grey speech bubble. */
-export function TeachBubble({ children, testID }: { children: ReactNode; testID?: string }) {
+export function TeachBubble({ children, testID, wide }: { children: ReactNode; testID?: string; wide?: boolean }) {
   const { theme, colorScheme } = useTheme();
   const face = characterImages(TUTOR_ID, 'talking')?.head ?? characterImages(TUTOR_ID)?.head;
   return (
@@ -42,7 +48,7 @@ export function TeachBubble({ children, testID }: { children: ReactNode; testID?
           <Image source={face} style={{ width: '100%', height: '100%' }} accessibilityIgnoresInvertColors />
         </View>
       ) : null}
-      <View style={[styles.bubble, { backgroundColor: mockBg2(theme.colors, colorScheme) }]}>{children}</View>
+      <View style={[styles.bubble, wide && styles.wide, { backgroundColor: mockBg2(theme.colors, colorScheme) }]}>{children}</View>
     </View>
   );
 }
@@ -50,7 +56,8 @@ export function TeachBubble({ children, testID }: { children: ReactNode; testID?
 /** The tutor saying one text. */
 export function TutorSays({ text, gender, title, testID }: { text: string; gender: Gender; title?: string; testID?: string }) {
   return (
-    <TeachBubble testID={testID}>
+    // A list's lines wrap beside their bullets, so the bubble takes the whole row instead of fitting its text.
+    <TeachBubble testID={testID} wide={hasListItems(text)}>
       {title ? <Rich text={title} gender={gender} bold size={14.5} /> : null}
       <Rich text={text} gender={gender} />
     </TeachBubble>
@@ -285,6 +292,8 @@ const styles = StyleSheet.create({
   teach: { flexDirection: rowFromRight, alignItems: 'flex-start', gap: mk(9), alignSelf: 'stretch' },
   face: { width: mk(40), height: mk(40), borderRadius: mk(20), overflow: 'hidden', backgroundColor: '#F5D9A8' },
   bubble: { flexShrink: 1, borderRadius: mk(18), borderTopRightRadius: mk(4), paddingVertical: mk(9), paddingHorizontal: mk(12), gap: mk(4) },
+  wide: { flexGrow: 1 },
+  lines: { gap: mk(4), alignSelf: 'stretch' },
   dsh: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(8), paddingHorizontal: mk(14), paddingTop: mk(2) },
   ring: { width: mk(34), height: mk(34), alignItems: 'center', justifyContent: 'center' },
   ringText: { position: 'absolute', fontFamily: fonts.fontUi[900], fontSize: mk(8.5), fontVariant: ['tabular-nums'] },
