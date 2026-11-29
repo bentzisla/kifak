@@ -30,10 +30,12 @@ const GENDERS: Gender[] = ['m', 'f'];
  * Test-side copy of what a generated exercise asks of an item (open item N5): an item written as two forms "A / B" (no
  * `byGender`) is asked in its first form, with the first part of an "A / B" `he[0]`, else `he[0]`; any other item as is.
  * c.ilo (إلو / إلها) keeps both: إلو is c.alo's ألو؟ once normalized, so an answer could not be told apart; w.tayyeb (طيّب / طيّبة)
- * keeps both since u30's w.tayyeb_ok is طيّب, and u30's w.saahbi (صاحبي / صاحبتي) since u07 has صاحبي.
+ * keeps both since u30's w.tayyeb_ok is طيّب, and u30's w.saahbi (صاحبي / صاحبتي) since u07 has صاحبي. So do u17's c.inbasatt
+ * (انبسطت / انبسط), since u44's c.inbasatt_ana is انبسطت, and c.allah_ysalmak (الله يسلمَك / الله يسلمِك), since u35's
+ * c.allah_ysallmak (الله يسلّمك, the reply to سلّملي على) is its first form once normalized.
  */
 const parts = (s: string) => s.split(' / ');
-const CLASHING = new Set(['c.ilo', 'w.tayyeb', 'w.saahbi']);
+const CLASHING = new Set(['c.ilo', 'w.tayyeb', 'w.saahbi', 'c.inbasatt', 'c.allah_ysalmak']);
 /**
  * CC-X01: items whose two forms follow a third person, the thing described or the listener, never the learner, so they are
  * "A / B" items without byGender: a generated review asks every learner the same form with that form's own Hebrew and plays the
@@ -47,7 +49,7 @@ const REFERENT = [
   // the Arabic ending is the listener's, while the Hebrew verb was the speaker's (CD-07, CC-2002)
   'c.boo3dak', 'c.ma_bisma3ak', 'c.ana_ma3ak', 'c.elbaqiyye_b7ayatak',
   // formulas the learner says to someone: the ending follows the listener, so "A / B" with "(לגבר) / (לאישה)" (D12)
-  'c.ahlan_feek', 'c.keefak', 'c.allah_ysalmak', 'c.keef_umoorak', 'c.salamtak', 'c.ya3teek_el3afye', 'c.allah_y3afeek',
+  'c.ahlan_feek', 'c.keefak', 'c.keef_umoorak', 'c.salamtak', 'c.ya3teek_el3afye', 'c.allah_y3afeek',
   'c.3ala_albak', 'c.tislam_iidak', 'c.tikram', 'c.allah_yishfeek', 'c.allah_yin3im_3aleek', 'c.tisbah_3ala_kheer',
   'c.w_inta_min_ahlo', 'c.keef_sahhtak', 'c.allah_ykhalleek', 'c.elbeit_beitak', 'c.nawwart', 'c.wala_yhimmak', 'c.sharraftna',
   'c.w_inta_bkheer', 'c.allah_ybaarik_feek', 'c.3u2baal_3indak', 'c.7ayaatak_elbaaqye', 'c.brafo_3aleek', 'c.allah_y3eenak',
@@ -55,8 +57,8 @@ const REFERENT = [
   // u33: participles (the speaker, the listener or a third person)
   'w.qaa3ed', 'w.waaqef', 'w.naayem', 'w.saa7i', 'c.lissa_naayem', 'w.faahem', 'w.3aaref', 'c.faahem_3alayy', 'w.shaayef', 'w.saame3',
   'w.mistanni', 'w.taale3', 'w.raaje3', 'w.msaafer',
-  // u35: "I'll give it to you", the ending follows the listener
-  'c.ba3teek_yaah',
+  // u35: "I'll give it to you", "give it back to me", "I'll give it back to you": the ending follows the listener
+  'c.ba3teek_yaah', 'c.rajji3li_yaah', 'c.barajji3lak_yaah',
   // u38: feelings, said of the speaker, the listener or a third person
   'w.mitdaayi2', 'w.ghayraan', 'w.mistihi', 'w.2al2aan', 'w.fakhoor', 'w.zahqaan',
   // u40: a fiancé(e), and who is invited
@@ -305,8 +307,8 @@ describe('items written as two forms "A / B" (open item N5)', () => {
         'w.ndeef', 'w.wisekh', 'w.maftooh', 'w.msakkar', 'c.bidhak', 'c.babki', 'c.bkhaaf', 'c.inbasatt', 'c.tmashsheet', 'c.tarakt', 'c.inwaladt', 'c.3isht', 'c.ballasht', 'c.kammalt', 'w.dayf', 'c.3azamt',
         // CC-X01: a third person, the thing described or the listener, written as "A / B" instead of byGender
         ...REFERENT,
-        // two forms, but one is another item's Arabic, so they keep the whole text
-        'w.tayyeb',
+        // two forms, but one is another item's Arabic, so they keep the whole text (c.inbasatt is in the catch-up list above)
+        'w.tayyeb', 'c.allah_ysalmak',
       ].filter((id) => lexicon[id]).sort(),
     );
   });
