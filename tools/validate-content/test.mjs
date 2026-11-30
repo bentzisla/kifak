@@ -629,6 +629,12 @@ const tatweel = arInOption('سـيكتب', realBlocklist);
 check('the real sa_prefix_tatweel pattern fires on سـيكتب', hasErr(tatweel, /pattern hit: sa_prefix_tatweel/), JSON.stringify(tatweel.json && tatweel.json.errors.slice(0, 2)));
 const noTatweel = arInOption('سيارة', realBlocklist);
 check('the real blocklist does not flag سيارة', !hasErr(noTatweel, /MSA/), JSON.stringify(noTatweel.json && noTatweel.json.errors.slice(0, 2)));
+for (const [label, ar] of [['bare قد + verb', 'قد ذهب'], ['vowelled قَدْ + verb', 'قَدْ ذَهَبَ']]) {
+  const r = arInOption(ar, realBlocklist);
+  check(`the real qad_past pattern fires on ${label} ("${ar}")`, hasErr(r, /pattern hit: qad_past/), JSON.stringify(r.json && r.json.errors.slice(0, 2)));
+}
+const qaddShadda = arInOption('تلفونك مش قدّ تلفوني', realBlocklist);
+check('qad_past (marked: true) passes colloquial قدّ with its shadda', !hasErr(qaddShadda, /MSA/), JSON.stringify(qaddShadda.json && qaddShadda.json.errors.slice(0, 2)));
 const brokenRegex = arInOption('مرحبا', (edit) => edit(BL, (d) => { d.patterns.push({ id: 'broken_one', regex: '([' }); }));
 check('an invalid blocklist regex is an error that names the pattern id', brokenRegex.code === 1 && brokenRegex.json.errors.some((e) => e.file === BL && /broken_one/.test(e.message)), JSON.stringify(brokenRegex.json && brokenRegex.json.errors.slice(0, 2)));
 const nonUnicodeRegex = arInOption('مرحبا', (edit) => edit(BL, (d) => { d.patterns.push({ id: 'legacy_escape', regex: 'a\\-b' }); }));

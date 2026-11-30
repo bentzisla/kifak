@@ -1,0 +1,151 @@
+id: u47.l1
+type: frame
+titleHe: הסוללה נגמרה
+newItems:
+- c.khilis_elshahn
+- w.battaariyye
+- c.biddi_ashhan
+- c.ma_fi_net
+- c.ettalafon_3alla2
+- w.shaashe
+- w.saree3
+reviewItems:
+- w.shahen
+- w.faadi
+- c.inkasrat
+- w.shaghghaal
+- w.wifi
+- w.jdeed
+exercises:
+- kind: intro_card
+  item: c.khilis_elshahn
+- kind: tip_card
+  titleHe: כשהטלפון עושה בעיות
+  bodyHe: |-
+    כרים מתכנת, אז כולם באים אליו עם הטלפון. ככה מספרים לו מה קרה:
+    - {ar:خلص الشحن} = נגמרה הסוללה (מילולית "נגמרה הטעינה")
+    - {ar:ما في نت} = אין אינטרנט. {ar:نت} היא המילה של כולם, כמו "נט" בעברית
+    - {ar:التلفون علّق} = הטלפון נתקע
+    {ar:خلص} כאן נשמע ח'ִלִץ, "נגמר". זו אותה מילה של {ar:خلص!} (חַ'לַצ) = מספיק! די!
+  examples:
+  - ar: يا كريم، خلص الشحن، وما في نت!
+    heTranslit: יַא כַּרִים, ח'ִלִץ אִשַּחְן, וּמַא פִי נֵת!
+    meaningHe: כרים, נגמרה הסוללה, ואין אינטרנט!
+    speaker: gilad
+- kind: listen_select
+  prompt:
+    ar: خلص الشحن، وأنا ما معي شاحن.
+    heTranslit: ח'ִלִץ אִשַּחְן, וּאַנַא מַא מַעִי שַאחֶן.
+    speaker: samira
+  options:
+  - נגמרה הסוללה, ואין לי מטען.
+  - הסוללה מלאה, אבל אין לי מטען.
+  - המטען שלי לא עובד.
+  - יש לי מטען, אבל אין שקע.
+  answer: 0
+  explainHe: '{ar:خلص الشحن} = נגמרה הסוללה, ו-{ar:ما معي شاحن} = אין לי מטען (עליי).'
+- kind: intro_card
+  item: w.battaariyye
+- kind: intro_card
+  item: c.biddi_ashhan
+- kind: listen_select
+  prompt:
+    ar: البطّارية فاضية، بدّي أشحن التلفون. وين الشاحن؟
+    heTranslit: אִלְבַּטַּארִיֶּה פַאצְ'יֶה, בִּדִּי אַשְחַן אִתִּלִפוֹן. וֵין אִשַּאחֶן?
+    speaker: majd
+  options:
+  - הסוללה ריקה, אני רוצה להטעין את הטלפון. איפה המטען?
+  - הסוללה מלאה, אני לא צריך מטען.
+  - הטלפון חדש, אבל אין לו מטען.
+  - אני רוצה לקנות סוללה חדשה לטלפון.
+  answer: 0
+  explainHe: '{ar:البطّارية فاضية} = הסוללה ריקה, ו-{ar:بدّي أشحن} = אני רוצה להטעין.'
+- kind: intro_card
+  item: c.ma_fi_net
+- kind: intro_card
+  item: c.ettalafon_3alla2
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: خلص الشحن
+      heTranslit: ח'ִלִץ אִשַּחְן
+    he: נגמרה הסוללה
+  - ar:
+      ar: ما في نت
+      heTranslit: מַא פִי נֵת
+    he: אין אינטרנט
+  - ar:
+      ar: التلفون علّق
+      heTranslit: אִתִּלִפוֹן עַלַּא
+    he: הטלפון נתקע
+  - ar:
+      ar: بدّي أشحن
+      heTranslit: בִּדִּי אַשְחַן
+    he: אני רוצה להטעין
+  - ar:
+      ar: بطّارية
+      heTranslit: בַּטַּארִיֶּה
+    he: סוללה
+- kind: intro_card
+  item: w.shaashe
+- kind: intro_card
+  item: w.saree3
+- kind: read_select
+  prompt:
+    ar: التلفون الجديد سريع كتير، والشاشة كبيرة.
+    heTranslit: אִתִּלִפוֹן אִלְגְ'דִיד סַרִיע כְּתִיר, וּאִשַּאשֶה כְּבִּירֶה.
+    speaker: majd
+  options:
+  - הטלפון החדש מהיר מאוד, והמסך גדול.
+  - הטלפון החדש איטי, והמסך קטן.
+  - המסך של הטלפון הישן נשבר.
+  - הטלפון החדש יקר מאוד, אבל המסך קטן.
+  answer: 0
+  explainHe: '{ar:سريع} = מהיר, ו-{ar:الشاشة} = המסך. {ar:شاشة} נקבה, ולכן {ar:كبيرة}.'
+- kind: fill_gap
+  sentence:
+    ar: النت مش سريع اليوم، والتلفون علّق.
+    heTranslit: אִנֵּת מִש סַרִיע אִלְיוֹם, וּאִתִּלִפוֹן עַלַּא.
+    speaker: karim
+  gapIndex: 2
+  options:
+  - سريع
+  - قديم
+  - فاضي
+  answer: 0
+  meaningHe: האינטרנט לא מהיר היום, והטלפון נתקע.
+  explainHe: '{ar:مش سريع} = לא מהיר. {ar:نت} זכר, ולכן {ar:سريع} ולא {ar:سريعة}.'
+- kind: listen_type
+  audio:
+    ar: الشاشة انكسرت، والتلفون علّق.
+    heTranslit: אִשַּאשֶה אִנְכַּסְרַת, וּאִתִּלִפוֹן עַלַּא.
+    speaker: karim
+  answers:
+  - الشاشة انكسرت، والتلفون علّق
+  meaningHe: (כרים) המסך נשבר, והטלפון נתקע.
+- kind: tile_build
+  promptHe: נגמרה הסוללה, ואין אינטרנט
+  answer:
+    ar: خلص الشحن، وما في نت.
+    heTranslit: ח'ִלִץ אִשַּחְן, וּמַא פִי נֵת.
+  distractors:
+  - شاحن
+  - شاشة
+- kind: read_select
+  prompt:
+    ar: يا جلعاد، ما في نت بالمكتب، والواي فاي مش شغّال من الصبح.
+    heTranslit: יַא גִ'לְעַאד, מַא פִי נֵת בִּלְמַכְּתַבּ, וּאִלְוַאי פַאי מִש שַע'ַּאל מִן אִצֻּבְּח.
+    speaker: rana
+  options:
+  - גלעד, אין אינטרנט במשרד, והוויי-פיי לא עובד מהבוקר.
+  - גלעד, האינטרנט במשרד מהיר מאוד מהבוקר.
+  - גלעד, הטלפון שלי נתקע מהבוקר.
+  - גלעד, אין חשמל במשרד מהבוקר.
+  answer: 0
+  explainHe: '{ar:ما في نت} = אין אינטרנט, ו-{ar:مش شغّال} = לא עובד.'
+- kind: type_ar
+  promptHe: סוללה
+  answers:
+  - بطّارية
+  answersTranslit:
+  - בטארייה

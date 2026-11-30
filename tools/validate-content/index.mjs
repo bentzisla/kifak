@@ -107,9 +107,9 @@ function prepareBlocklist(raw) {
     const id = p.id || p.regex;
     const source = foldPatternSource(String(p.regex));
     try {
-      patterns.push({ id, re: new RegExp(source, 'u'), description: p.description || '' });
+      patterns.push({ id, re: new RegExp(source, 'u'), description: p.description || '', marked: p.marked === true });
     } catch {
-      try { patterns.push({ id, re: new RegExp(source), description: p.description || '' }); } catch (e) {
+      try { patterns.push({ id, re: new RegExp(source), description: p.description || '', marked: p.marked === true }); } catch (e) {
         errors.push(`patterns[${i}] "${id}": invalid regex (${e.message})`);
       }
     }
@@ -133,11 +133,13 @@ function msaHits(text, bl) {
     if (containsSequence(r.keepYa ? tokensKeepYa : tokens, r.seq)) hits.push(`MSA blocklist hit: "${r.msa}"${r.note ? ` (${r.note})` : ''}`);
   }
   // Patterns run on the letter-folded text before any stripping (a tatweel rule needs the tatweel), without tatweel
-  // but with the vowel marks (tanween and shadda rules need them), and fully stripped.
+  // but with the vowel marks (tanween and shadda rules need them), and fully stripped. A pattern with `marked: true`
+  // skips the stripped view: it tells words apart by their marks (qad_past passes the shadda of colloquial قدّ).
   const folded = foldArabicLetters(text);
-  const views = new Set([folded, folded.replace(/ـ/g, ''), normalizeStem(text)]);
+  const markedViews = [folded, folded.replace(/ـ/g, '')];
+  const views = [...new Set([...markedViews, normalizeStem(text)])];
   for (const p of bl.patterns) {
-    if ([...views].some((v) => p.re.test(v))) hits.push(`MSA pattern hit: ${p.id}`);
+    if ((p.marked ? markedViews : views).some((v) => p.re.test(v))) hits.push(`MSA pattern hit: ${p.id}`);
   }
   return hits;
 }

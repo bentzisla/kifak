@@ -1,0 +1,149 @@
+id: u47.l6
+type: frame
+titleHe: עשרים אחוז הנחה
+newItems:
+- f.X_bilmiyye
+- w.khasm
+- w.3ard
+- w.damaan
+reviewItems:
+- c.miyye_bilmiyye
+- c.fi_arkhas
+- w.ghali
+- w.addesh
+- w.sinteen
+- w.dukkan
+exercises:
+- kind: intro_card
+  item: f.X_bilmiyye
+- kind: tip_card
+  titleHe: אחוזים והנחות
+  bodyHe: |-
+    אחוז נאמר {ar:بالمية}, מילולית "במאה". קודם המספר, ואחריו {ar:بالمية}:
+    - {ar:عشرة بالمية} = 10%, {ar:عشرين بالمية} = 20%, {ar:خمسين بالمية} = 50%
+    - {ar:مية بالمية} = 100%, וגם "בטוח, לגמרי!"
+    - בחנות: {ar:خصم} = הנחה, {ar:عرض} = מבצע, ו-{ar:ضمان} = אחריות
+  examples:
+  - ar: أكيد، مية بالمية!
+    heTranslit: אַכִּיד, מִיֶּה בִּלְמִיֶּה!
+    meaningHe: בטח, מאה אחוז!
+    speaker: majd
+- kind: listen_select
+  prompt:
+    ar: البطّارية فيها عشرين بالمية بس، بدّي أشحن.
+    heTranslit: אִלְבַּטַּארִיֶּה פִיהַא עִשְׁרִין בִּלְמִיֶּה בַּס, בִּדִּי אַשְחַן.
+    speaker: majd
+  options:
+  - בסוללה יש רק עשרים אחוז, אני רוצה להטעין.
+  - בסוללה יש שמונים אחוז, אני לא צריך להטעין.
+  - הסוללה נגמרה, ואין לי מטען.
+  - הטעינה לוקחת עשרים דקות.
+  answer: 0
+  explainHe: '{ar:عشرين بالمية} = עשרים אחוז: המספר, ואחריו {ar:بالمية}. {ar:بس} בסוף = רק.'
+- kind: intro_card
+  item: w.khasm
+- kind: intro_card
+  item: w.3ard
+- kind: read_select
+  prompt:
+    ar: في عرض بالدكّان، خصم خمسين بالمية على التلفون القديم.
+    heTranslit: פִי עַרְץ' בִּדֻּכַּאן, ח'ַצְם ח'ַמְסִין בִּלְמִיֶּה עַלַא אִתִּלִפוֹן אִלְאַדִים.
+    speaker: rana
+  options:
+  - יש מבצע בחנות, חמישים אחוז הנחה על הטלפון הישן.
+  - יש מבצע בחנות, הטלפון החדש בחמישים שקל.
+  - אין הנחה בחנות על הטלפון הישן.
+  - בחנות יש חמישים טלפונים ישנים.
+  answer: 0
+  explainHe: '{ar:عرض} = מבצע, ו-{ar:خصم} = הנחה. {ar:خصم على التلفون} = הנחה על הטלפון.'
+- kind: intro_card
+  item: w.damaan
+- kind: listen_select
+  prompt:
+    ar: هاد التلفون أغلى، بس معو ضمان سنتين.
+    heTranslit: הַאד אִתִּלִפוֹן אַע'ְלַא, בַּס מַעוֹ צ'ַמַאן סִנְתֵין.
+    speaker: karim
+  options:
+  - הטלפון הזה יקר יותר, אבל יש איתו אחריות לשנתיים.
+  - הטלפון הזה זול יותר, אבל אין לו אחריות.
+  - הטלפון הזה בן שנתיים, ולכן הוא זול.
+  - הטלפון הזה יקר, כי הוא חדש.
+  answer: 0
+  explainHe: '{ar:ضمان} = אחריות. {ar:معو ضمان سنتين} = יש איתו אחריות לשנתיים (מילולית "איתו").'
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بالمية
+      heTranslit: בִּלְמִיֶּה
+    he: אחוז
+  - ar:
+      ar: خصم
+      heTranslit: ח'ַצְם
+    he: הנחה
+  - ar:
+      ar: عرض
+      heTranslit: עַרְץ'
+    he: מבצע
+  - ar:
+      ar: ضمان
+      heTranslit: צ'ַמַאן
+    he: אחריות
+  - ar:
+      ar: مية بالمية
+      heTranslit: מִיֶּה בִּלְמִיֶּה
+    he: מאה אחוז, בטוח
+- kind: fill_gap
+  sentence:
+    ar: في خصم عشرين بالمية، بس ما في ضمان.
+    heTranslit: פִי ח'ַצְם עִשְׁרִין בִּלְמִיֶּה, בַּס מַא פִי צ'ַמַאן.
+    speaker: samira
+  gapIndex: 7
+  options:
+  - ضمان
+  - عرض
+  - بالمية
+  answer: 0
+  meaningHe: יש עשרים אחוז הנחה, אבל אין אחריות.
+  explainHe: '{ar:ما في ضمان} = אין אחריות. {ar:في} = יש, ו-{ar:ما في} = אין.'
+- kind: tile_build
+  promptHe: יש מבצע, חמישים אחוז הנחה
+  answer:
+    ar: في عرض، خمسين بالمية خصم.
+    heTranslit: פִי עַרְץ', ח'ַמְסִין בִּלְמִיֶּה ח'ַצְם.
+  distractors:
+  - ضمان
+  - عشرين
+- kind: say_he_to_ar
+  promptHe: זה יקר. יש יותר זול?
+  target:
+    ar: هاد غالي. في أرخص؟
+    heTranslit: הַאד ע'ַאלִי. פִי אַרְחַ'צ?
+- kind: listen_type
+  audio:
+    ar: التلفون أرخص بعشرين بالمية اليوم.
+    heTranslit: אִתִּלִפוֹן אַרְחַ'צ בְּעִשְׁרִין בִּלְמִיֶּה אִלְיוֹם.
+    speaker: shir
+  answers:
+  - التلفون أرخص بعشرين بالمية اليوم
+  meaningHe: (שיר) הטלפון זול יותר בעשרים אחוז היום.
+- kind: say_he_to_ar
+  promptHe: יש עשרים אחוז הנחה?
+  target:
+    ar: في عشرين بالمية خصم؟
+    heTranslit: פִי עִשְׁרִין בִּלְמִיֶּה ח'ַצְם?
+- kind: say_he_to_ar
+  promptHe: יש אחריות לשנה?
+  target:
+    ar: في ضمان سنة؟
+    heTranslit: פִי צ'ַמַאן סִנֶה?
+- kind: speak_respond
+  questionAudio:
+    ar: قدّيش الخصم على هاد التلفون؟
+    heTranslit: אַדֵּיש אִלְח'ַצְם עַלַא הַאד אִתִּלִפוֹן?
+    speaker: karim
+  expected:
+  - ar: خمسين بالمية!
+    heTranslit: ח'ַמְסִין בִּלְמִיֶּה!
+  - ar: في خصم خمسين بالمية.
+    heTranslit: פִי ח'ַצְם ח'ַמְסִין בִּלְמִיֶּה.
+  promptHe: 'כרים שואל כמה הנחה יש על הטלפון הזה. {ענה|עני}: חמישים אחוז!'

@@ -230,6 +230,7 @@ sections:
     dir: u46-real-speed
   - id: u47
     titleHe: טכנולוגיה והשוואה
+    dir: u47-tech-compare
   - id: u48
     titleHe: האוטו, המוסך והכביש
   - id: u49

@@ -1,0 +1,135 @@
+id: u47.l2
+type: frame
+titleHe: תשלח לי מיקום
+newItems:
+- w.masej
+- w.fois
+- w.lokeishen
+- c.nazzalt
+- w.story
+- w.kamera
+- w.qawi
+reviewItems:
+- c.ib3atli
+- c.bib3at
+- w.sura
+- w.taweel
+- c.baji
+- w.ba7r
+exercises:
+- kind: intro_card
+  item: w.masej
+- kind: tip_card
+  titleHe: לשלוח, להעלות, לצלם
+  bodyHe: |-
+    בטלפון הרבה מילים הן מילים של כולם: {ar:مسج}, {ar:فويس}, {ar:لوكيشن}, {ar:ستوري}. הפעלים סביבן הם ערבית שכבר {אתה מכיר|את מכירה}:
+    - {ar:ابعتلي…} = {שלח|שלחי} לי…, ו-{ar:بعتّلك} = שלחתי לך
+    - {ar:نزّلت} = העליתי (סטורי, תמונה), וגם הורדתי (תוכנה). מילולית "הורדתי"
+  examples:
+  - ar: ابعتلي لوكيشن، وأنا بجي هلّق.
+    heTranslit: אִבְּעַתְלִי לוֹקֵישֶן, וּאַנַא בַּג'ִי הַלַּא.
+    meaningHe: שלח לי מיקום, ואני באה עכשיו.
+    speaker: samira
+- kind: intro_card
+  item: w.fois
+- kind: read_select
+  prompt:
+    ar: ما بحبّ أكتب مسج طويل، ببعت فويس.
+    heTranslit: מַא בַּחִבּ אַכְתֻבּ מַסֶג' טַוִיל, בִּבְּעַת פוֹיְס.
+    speaker: majd
+  options:
+  - אני לא אוהב לכתוב הודעה ארוכה, אני שולח הודעה קולית.
+  - אני אוהב לכתוב הודעות ארוכות.
+  - אני לא שומע הודעות קוליות.
+  - שלחתי לך הודעה ארוכה, קראת?
+  answer: 0
+  explainHe: '{ar:مسج} = הודעה (בכתב), ו-{ar:فويس} = הודעה קולית.'
+- kind: intro_card
+  item: w.lokeishen
+- kind: intro_card
+  item: c.nazzalt
+- kind: intro_card
+  item: w.story
+- kind: listen_select
+  prompt:
+    ar: نزّلت ستوري من البحر، شفتها؟
+    heTranslit: נַזַּלְת סְתוֹרִי מִן אִלְבַּחְר, שֻפְתְהַא?
+    speaker: majd
+  options:
+  - העליתי סטורי מהים, ראית אותו?
+  - צילמתי את הים, רוצה לראות?
+  - ראיתי את הסטורי שלך מהים.
+  - הלכתי לים בלי הטלפון.
+  answer: 0
+  explainHe: '{ar:نزّلت ستوري} = העליתי סטורי. בערבית {ar:ستوري} נקבה, ולכן {ar:شفتها؟}'
+- kind: intro_card
+  item: w.kamera
+- kind: intro_card
+  item: w.qawi
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مسج
+      heTranslit: מַסֶג'
+    he: הודעה
+  - ar:
+      ar: فويس
+      heTranslit: פוֹיְס
+    he: הודעה קולית
+  - ar:
+      ar: لوكيشن
+      heTranslit: לוֹקֵישֶן
+    he: מיקום
+  - ar:
+      ar: كاميرا
+      heTranslit: כַּאמִירַא
+    he: מצלמה
+  - ar:
+      ar: قوي
+      heTranslit: אַוִי
+    he: חזק
+- kind: fill_gap
+  sentence:
+    ar: ابعتلي لوكيشن، وأنا بجي هلّق.
+    heTranslit: אִבְּעַתְלִי לוֹקֵישֶן, וּאַנַא בַּג'ִי הַלַּא.
+    speaker: samira
+  gapIndex: 1
+  options:
+  - لوكيشن
+  - كاميرا
+  - ستوري
+  answer: 0
+  meaningHe: (לגלעד) שלח לי מיקום, ואני באה עכשיו.
+  explainHe: '{ar:ابعتلي لوكيشن} = שלח לי מיקום. לאישה: {ar:ابعتيلي لوكيشن}.'
+- kind: say_he_to_ar
+  promptHe: (למג'ד) שלח לי הודעה קולית
+  target:
+    ar: ابعتلي فويس.
+    heTranslit: אִבְּעַתְלִי פוֹיְס.
+- kind: tile_build
+  promptHe: הסוללה חזקה, והמצלמה טובה
+  answer:
+    ar: البطّارية قويّة، والكاميرا منيحة.
+    heTranslit: אִלְבַּטַּארִיֶּה אַוִיֶּה, וּאִלְכַּאמִירַא מְנִיחַה.
+  distractors:
+  - مسج
+  - ستوري
+- kind: listen_type
+  audio:
+    ar: نزّلت ستوري، والكاميرا منيحة كتير.
+    heTranslit: נַזַּלְת סְתוֹרִי, וּאִלְכַּאמִירַא מְנִיחַה כְּתִיר.
+    speaker: shir
+  answers:
+  - نزّلت ستوري، والكاميرا منيحة كتير
+  meaningHe: (שיר) העליתי סטורי, והמצלמה ממש טובה.
+- kind: say_he_to_ar
+  promptHe: העליתי תמונה מהים
+  target:
+    ar: نزّلت صورة من البحر.
+    heTranslit: נַזַּלְת צוּרַה מִן אִלְבַּחְר.
+- kind: type_ar
+  promptHe: הודעה קולית
+  answers:
+  - فويس
+  answersTranslit:
+  - פויס

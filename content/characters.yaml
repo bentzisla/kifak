@@ -77,3 +77,9 @@ characters:
   gender: m
   voiceId: abu_khalil
   descriptionHe: חקלאי זיתים מכפר במשולש, בן 70, חבר ותיק של אבו סמיר שמוכר לו שמן זית. מדבר מהר ובמבטא כפרי (ق נשמעת k, ו-ك לפעמים č).
+- id: fadi
+  nameAr: فادي
+  nameHe: פאדי
+  gender: m
+  voiceId: fadi
+  descriptionHe: מוכר בחנות טלפונים בנצרת, בן 28, חבר של מג'ד מהשכונה. מדבר מהר ומשכנע; טלפונים, מבצעים ומחירים.

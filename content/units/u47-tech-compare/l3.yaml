@@ -1,0 +1,142 @@
+id: u47.l3
+type: grammar
+titleHe: יותר יקר, יותר קל
+newItems:
+- w.khafeef
+- w.ta2eel
+- w.aghla
+- w.asra3
+- w.a2wa
+- w.akhaff
+- w.at2al
+reviewItems:
+- w.arkhas
+- w.ahsan
+- w.kompyuter
+- w.shante
+- w.hadak
+- w.azraq
+exercises:
+- kind: tip_card
+  titleHe: יותר, באותו משקל
+  bodyHe: |-
+    כבר {אתה מכיר|את מכירה} את {ar:أكبر}, {ar:أحلى} ו-{ar:أرخص}. אותו משקל ({ar:أفعل}) עובד על כל תואר:
+    - {ar:غالي} ← {ar:أغلى} (יקר יותר)
+    - {ar:سريع} ← {ar:أسرع}, {ar:قوي} ← {ar:أقوى}
+    - {ar:خفيف} ← {ar:أخفّ}, {ar:تقيل} ← {ar:أتقل}
+    "מ…" הוא {ar:من}: {ar:أغلى من…} = יקר יותר מ…. ו-{ar:أفعل} לא משתנה לנקבה: {ar:الشنطة أتقل}, {ar:التلفون أتقل}.
+  examples:
+  - ar: هاد التلفون أغلى من هداك، بس أخفّ.
+    heTranslit: הַאד אִתִּלִפוֹן אַע'ְלַא מִן הַדַאכּ, בַּס אַח'ַף.
+    meaningHe: הטלפון הזה יקר יותר מההוא, אבל קל יותר.
+    speaker: karim
+- kind: intro_card
+  item: w.khafeef
+- kind: intro_card
+  item: w.ta2eel
+- kind: listen_select
+  prompt:
+    ar: الشنطة تقيلة كتير، بس التلفون خفيف.
+    heTranslit: אִשַּנְטַה תַאִילֶה כְּתִיר, בַּס אִתִּלִפוֹן ח'ַפִיף.
+    speaker: gilad
+  options:
+  - התיק כבד מאוד, אבל הטלפון קל.
+  - התיק קל, אבל הטלפון כבד.
+  - הטלפון נפל מהתיק.
+  - אני צריך תיק חדש לטלפון.
+  answer: 0
+  explainHe: '{ar:تقيلة} = כבדה (התיק, נקבה), ו-{ar:خفيف} = קל (הטלפון, זכר).'
+- kind: intro_card
+  item: w.aghla
+- kind: intro_card
+  item: w.asra3
+- kind: read_select
+  prompt:
+    ar: التلفون الجديد أغلى، بس أسرع بكتير.
+    heTranslit: אִתִּלִפוֹן אִלְגְ'דִיד אַע'ְלַא, בַּס אַסְרַע בִּכְּתִיר.
+    speaker: karim
+  options:
+  - הטלפון החדש יקר יותר, אבל הרבה יותר מהיר.
+  - הטלפון החדש זול יותר, וגם מהיר יותר.
+  - הטלפון הישן יקר יותר מהחדש.
+  - הטלפון החדש איטי, אבל זול.
+  answer: 0
+  explainHe: '{ar:أغلى} = יקר יותר, {ar:أسرع} = מהיר יותר, ו-{ar:بكتير} = בהרבה.'
+- kind: intro_card
+  item: w.a2wa
+- kind: intro_card
+  item: w.akhaff
+- kind: intro_card
+  item: w.at2al
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: أغلى
+      heTranslit: אַע'ְלַא
+    he: יקר יותר
+  - ar:
+      ar: أسرع
+      heTranslit: אַסְרַע
+    he: מהיר יותר
+  - ar:
+      ar: أقوى
+      heTranslit: אַאְוַא
+    he: חזק יותר
+  - ar:
+      ar: أخفّ
+      heTranslit: אַח'ַף
+    he: קל יותר
+  - ar:
+      ar: أتقل
+      heTranslit: אַתְאַל
+    he: כבד יותר
+- kind: fill_gap
+  sentence:
+    ar: البطّارية بهاد التلفون أقوى من القديم.
+    heTranslit: אִלְבַּטַּארִיֶּה בְּהַאד אִתִּלִפוֹן אַאְוַא מִן אִלְאַדִים.
+    speaker: majd
+  gapIndex: 3
+  options:
+  - أقوى
+  - أخفّ
+  - أتقل
+  answer: 0
+  meaningHe: הסוללה בטלפון הזה חזקה יותר מבישן.
+  explainHe: '{ar:أقوى من} = חזקה יותר מ… על סוללה אומרים {ar:قويّة}, ובהשוואה {ar:أقوى}, בלי {ar:ة}.'
+- kind: tile_build
+  promptHe: הטלפון הזה קל יותר, אבל יקר יותר
+  answer:
+    ar: هاد التلفون أخفّ، بس أغلى.
+    heTranslit: הַאד אִתִּלִפוֹן אַח'ַף, בַּס אַע'ְלַא.
+  distractors:
+  - أتقل
+  - أرخص
+- kind: say_he_to_ar
+  promptHe: המחשב החדש כבד יותר מהישן
+  target:
+    ar: الكمبيوتر الجديد أتقل من القديم.
+    heTranslit: אִלְכּוֹמְפְּיוּטֶר אִלְגְ'דִיד אַתְאַל מִן אִלְאַדִים.
+- kind: listen_type
+  audio:
+    ar: التلفون الجديد أسرع وأخفّ من القديم.
+    heTranslit: אִתִּלִפוֹן אִלְגְ'דִיד אַסְרַע וּאַח'ַף מִן אִלְאַדִים.
+    speaker: samira
+  answers:
+  - التلفون الجديد أسرع وأخفّ من القديم
+  meaningHe: (סמירה) הטלפון החדש מהיר יותר וקל יותר מהישן.
+- kind: say_he_to_ar
+  promptHe: הטלפון הזה זול יותר, אבל הסוללה חזקה יותר
+  target:
+    ar: هاد التلفون أرخص، بس البطّارية أقوى.
+    heTranslit: הַאד אִתִּלִפוֹן אַרְחַ'צ, בַּס אִלְבַּטַּארִיֶּה אַאְוַא.
+- kind: speak_respond
+  questionAudio:
+    ar: شو أحسن، التلفون الأزرق ولا الأسود؟
+    heTranslit: שוּ אַחְסַן, אִתִּלִפוֹן אִלְאַזְרַא וַלַא אִלְאַסְוַד?
+    speaker: karim
+  expected:
+  - ar: الأزرق أخفّ، بس الأسود أقوى.
+    heTranslit: אִלְאַזְרַא אַח'ַף, בַּס אִלְאַסְוַד אַאְוַא.
+  - ar: الأسود أقوى.
+    heTranslit: אִלְאַסְוַד אַאְוַא.
+  promptHe: 'כרים שואל מה עדיף, הטלפון הכחול או השחור. {ענה|עני}: הכחול קל יותר, אבל השחור חזק יותר.'

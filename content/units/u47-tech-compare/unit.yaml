@@ -1,0 +1,65 @@
+id: u47
+section: 6
+titleHe: טכנולוגיה והשוואה
+goalHe: 'אחרי היחידה {תספר|תספרי} מה קרה לטלפון ולאינטרנט, {תשלח|תשלחי} הודעה, הודעה קולית ומיקום, {ותשווה|ותשווי} בין דברים (יותר, פחות, הכי, אותו דבר, ובאחוזים) כדי לבחור בין שתי הצעות.'
+canDoHe:
+- 'תקלות בטלפון: {ar:خلص الشحن}, {ar:ما في نت}, {ar:التلفون علّق}'
+- 'לשלוח ולהעלות: {ar:مسج}, {ar:فويس}, {ar:لوكيشن}, {ar:نزّلت ستوري}'
+- 'יותר ופחות: {ar:أغلى من}, {ar:أخفّ}, {ar:أقوى}, {ar:أكتر}, {ar:أقلّ}'
+- 'הכי: {ar:أحسن تلفون}, {ar:أكتر شي}, {ar:الأحسن}'
+- 'אותו דבר, או לא: {ar:نفس الشي}, {ar:زيّ بعض}, {ar:مش قدّ…}, {ar:شو الفرق؟}'
+- 'אחוזים ומבצעים: {ar:عشرين بالمية}, {ar:خصم}, {ar:عرض}, {ar:ضمان}'
+frames: []
+newItems:
+- c.khilis_elshahn
+- w.battaariyye
+- c.biddi_ashhan
+- c.ma_fi_net
+- c.ettalafon_3alla2
+- w.shaashe
+- w.saree3
+- w.masej
+- w.fois
+- w.lokeishen
+- c.nazzalt
+- w.story
+- w.kamera
+- w.qawi
+- w.khafeef
+- w.ta2eel
+- w.aghla
+- w.asra3
+- w.a2wa
+- w.akhaff
+- w.at2al
+- g.superlative
+- w.aktar
+- w.a2all
+- c.aktar_shi
+- c.ahla_waahad
+- w.el2ahsan
+- c.nafs_eshi
+- c.zayy_ba3d
+- f.mish_add_X
+- c.shu_elfar2
+- c.ma_fi_far2
+- f.X_bilmiyye
+- w.khasm
+- w.3ard
+- w.damaan
+lessons:
+- l1
+- l2
+- l3
+- l4
+- l5
+- l6
+- l7
+- l8
+- l9
+- l10
+- l11
+- l12
+- l13
+- l14
+characterVoices: true
