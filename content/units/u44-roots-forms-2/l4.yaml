@@ -21,7 +21,7 @@ exercises:
     את {ar:بستنّى} ("אני מחכה") כבר {מכיר|מכירה}.
   examples:
   - ar: استعملت برنامج جديد.
-    heTranslit: אִסְתַעְמַלְת בַּרְנַאמֶג' גְ'דִיד.
+    heTranslit: אִסְתַעְמַלְת בַּרְנַאמַג' גְ'דִיד.
     meaningHe: השתמשתי בתוכנה חדשה.
     speaker: karim
 - kind: intro_card
@@ -31,7 +31,7 @@ exercises:
 - kind: listen_select
   prompt:
     ar: استعملت برنامج جديد بالشغل.
-    heTranslit: אִסְתַעְמַלְת בַּרְנַאמֶג' גְ'דִיד בִּשֻּׁע'וֹל.
+    heTranslit: אִסְתַעְמַלְת בַּרְנַאמַג' גְ'דִיד בִּשֻּׁע'וֹל.
     speaker: karim
   options:
   - השתמשתי בתוכנה חדשה בעבודה.

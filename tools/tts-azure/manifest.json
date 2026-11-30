@@ -28384,6 +28384,17 @@
     ]
   },
   {
+    "key": "598962847358dcaf",
+    "voice": "char:karim",
+    "ttsText": "إِسْتَعْمَلْت بَرْنَامَج جِدِيد.",
+    "heTranslit": "אִסְתַעְמַלְת בַּרְנַאמַג' גְ'דִיד.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u44.l4#0:tip_card"
+    ]
+  },
+  {
     "key": "598f706b3b288298",
     "voice": "char:shir",
     "ttsText": "أَكِيد! إِشْتَأْتِلِّك كِتِير.",
@@ -35080,6 +35091,17 @@
     "heTranslit": "זִידִי שְוַיּ מִלְח.",
     "sources": [
       "u34.l5#9:say_he_to_ar"
+    ]
+  },
+  {
+    "key": "6d54c06911779d56",
+    "voice": "char:samira",
+    "ttsText": "إِسْتَعْمَلْت بَرْنَامَج جِدِيد.",
+    "heTranslit": "אִסְתַעְמַלְת בַּרְנַאמַג' גְ'דִיד.",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u44.l6#0:story"
     ]
   },
   {
@@ -49812,6 +49834,17 @@
     ]
   },
   {
+    "key": "9b57b971663a700e",
+    "voice": "char:karim",
+    "ttsText": "إِسْتَعْمَلْت بَرْنَامَج جِدِيد بِشُّغُول.",
+    "heTranslit": "אִסְתַעְמַלְת בַּרְנַאמַג' גְ'דִיד בִּשֻּׁע'וֹל.",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u44.l4#3:listen_select"
+    ]
+  },
+  {
     "key": "9b597df004605aef",
     "voice": "char:samira",
     "ttsText": "يَا سَلَام! إِنْتِ مِعَلِّمِه كَمَان!",
@@ -55889,17 +55922,6 @@
     ]
   },
   {
-    "key": "ad2397d98ab5a948",
-    "voice": "char:karim",
-    "ttsText": "إِسْتَعْمَلْت بَرْنَامِج جِدِيد بِشُّغُول.",
-    "heTranslit": "אִסְתַעְמַלְת בַּרְנַאמֶג' גְ'דִיד בִּשֻּׁע'וֹל.",
-    "speaker": "karim",
-    "gender": "m",
-    "sources": [
-      "u44.l4#3:listen_select"
-    ]
-  },
-  {
     "key": "ad24a89d1f8df103",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَمَل",
@@ -59420,17 +59442,6 @@
     "sources": [
       "lexicon:c.ba2ool",
       "u12.l12#10:match_pairs"
-    ]
-  },
-  {
-    "key": "b7861b68018da7b9",
-    "voice": "char:karim",
-    "ttsText": "إِسْتَعْمَلْت بَرْنَامِج جِدِيد.",
-    "heTranslit": "אִסְתַעְמַלְת בַּרְנַאמֶג' גְ'דִיד.",
-    "speaker": "karim",
-    "gender": "m",
-    "sources": [
-      "u44.l4#0:tip_card"
     ]
   },
   {
@@ -80065,17 +80076,6 @@
     "sources": [
       "u38.l2#14:speak",
       "u38.l5#5:say_he_to_ar"
-    ]
-  },
-  {
-    "key": "f91c8684e4a23b04",
-    "voice": "char:samira",
-    "ttsText": "إِسْتَعْمَلْت بَرْنَامِج جِدِيد.",
-    "heTranslit": "אִסְתַעְמַלְת בַּרְנַאמֶג' גְ'דִיד.",
-    "speaker": "samira",
-    "gender": "f",
-    "sources": [
-      "u44.l6#0:story"
     ]
   },
   {
