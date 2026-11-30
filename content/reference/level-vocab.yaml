@@ -1180,3 +1180,88 @@ words:
   - { level: B1+, ar: اسمحلي, he: תרשה לי, items: [c.ismahli] }
   - { level: B1+, ar: لحق, he: "הספיק, עקב אחרי", items: [c.ma_li7i2t_3aleik], lemma: true }
   - { level: B1+, ar: تعيد, he: חזר על (מה שנאמר), items: [c.mumkin_t3eed] }
+  # Taught by u47 (written before the B1+ list, on claude/project-thread-gci6zl). Its سريع, قوي, خفيف, تقيل, أكتر, أقلّ
+  # and نفس stay A2 catch-up rows above.
+  - { level: B1+, ar: شحن, he: "טעינה, הטעין", items: [c.khilis_elshahn, c.biddi_ashhan], lemma: true }
+  - { level: B1+, ar: بطّارية, he: סוללה, items: [w.battaariyye] }
+  - { level: B1+, ar: نت, he: אינטרנט, items: [c.ma_fi_net], lemma: true }
+  - { level: B1+, ar: علّق, he: "נתקע (טלפון, מחשב)", items: [c.ettalafon_3alla2], lemma: true }
+  - { level: B1+, ar: شاشة, he: מסך, items: [w.shaashe] }
+  - { level: B1+, ar: مسج, he: הודעה (בטלפון), items: [w.masej] }
+  - { level: B1+, ar: فويس, he: הודעה קולית, items: [w.fois] }
+  - { level: B1+, ar: لوكيشن, he: מיקום, items: [w.lokeishen] }
+  - { level: B1+, ar: نزّل, he: "העלה (לרשת), הוריד", items: [c.nazzalt], lemma: true }
+  - { level: B1+, ar: ستوري, he: סטורי, items: [w.story] }
+  - { level: B1+, ar: كاميرا, he: מצלמה, items: [w.kamera] }
+  - { level: B1+, ar: أغلى, he: יקר יותר, items: [w.aghla] }
+  - { level: B1+, ar: أسرع, he: מהיר יותר, items: [w.asra3] }
+  - { level: B1+, ar: أقوى, he: חזק יותר, items: [w.a2wa] }
+  - { level: B1+, ar: أخفّ, he: קל יותר, items: [w.akhaff] }
+  - { level: B1+, ar: أتقل, he: כבד יותר, items: [w.at2al] }
+  - { level: B1+, ar: الأحسن, he: הכי טוב, items: [w.el2ahsan] }
+  - { level: B1+, ar: فرق, he: הבדל, items: [c.shu_elfar2, c.ma_fi_far2], lemma: true }
+  - { level: B1+, ar: قدّ, he: "בגודל של, משתווה ל־", items: [f.mish_add_X], lemma: true }
+  - { level: B1+, ar: بالمية, he: אחוז, items: [f.X_bilmiyye, c.miyye_bilmiyye], lemma: true }
+  - { level: B1+, ar: خصم, he: הנחה, items: [w.khasm] }
+  - { level: B1+, ar: عرض, he: מבצע, items: [w.3ard] }
+  - { level: B1+, ar: ضمان, he: אחריות (למוצר), items: [w.damaan] }
+  # u48 (האוטו, המוסך והכביש, docs/07 §5; 2026-11-30). مخالفة and رخصة are u50's (written as u41), so u48 hears them
+  # in Hebrew or leaves them out.
+  - { level: B1+, ar: عطل, he: התקלקל, plan: u48 }
+  - { level: B1+, ar: بنزين, he: דלק, plan: u48 }
+  - { level: B1+, ar: بنشر, he: פנצ'ר, plan: u48 }
+  - { level: B1+, ar: كراج, he: מוסך, plan: u48 }
+  - { level: B1+, ar: ميكانيكي, he: מכונאי, plan: u48 }
+  - { level: B1+, ar: صفّ, he: חנה (את האוטו), plan: u48 }
+  - { level: B1+, ar: دولاب, he: "גלגל, צמיג", plan: u48 }
+  - { level: B1+, ar: موتور, he: מנוע, plan: u48 }
+  - { level: B1+, ar: فرامل, he: בלמים, plan: u48 }
+  - { level: B1+, ar: حادث, he: תאונה, plan: u48 }
+  - { level: B1+, ar: سرعة, he: מהירות, plan: u48 }
+  - { level: B1+, ar: حزام, he: חגורת בטיחות, plan: u48 }
+  - { level: B1+, ar: مفرق, he: צומת, plan: u48 }
+  - { level: B1+, ar: لفّ, he: פנה (בנהיגה), plan: u48 }
+  - { level: B1+, ar: كلّف, he: עלה (מחיר), plan: u48 }
+  - { level: B1+, ar: عبّى بنزين, he: תדלק, plan: u48 }
+  - { level: B1+, ar: تيست, he: טסט (לאוטו), plan: u48 }
+  # u49 (רבים שבורים, docs/07 §5; 2026-11-30): the plurals, and the school words of its parents' evening
+  - { level: B1+, ar: بيوت, he: בתים, plan: u49 }
+  - { level: B1+, ar: كتب, he: ספרים, plan: u49 }
+  - { level: B1+, ar: صفّ, he: כיתה, plan: u49 }
+  - { level: B1+, ar: صفوف, he: כיתות, plan: u49 }
+  - { level: B1+, ar: أستاذ, he: מורה, plan: u49 }
+  - { level: B1+, ar: أساتذة, he: מורים, plan: u49 }
+  - { level: B1+, ar: غرف, he: חדרים, plan: u49 }
+  - { level: B1+, ar: كراسي, he: כיסאות, plan: u49 }
+  - { level: B1+, ar: شبابيك, he: חלונות, plan: u49 }
+  - { level: B1+, ar: مفاتيح, he: מפתחות, plan: u49 }
+  - { level: B1+, ar: أقلام, he: עטים, plan: u49 }
+  - { level: B1+, ar: دفاتر, he: מחברות, plan: u49 }
+  - { level: B1+, ar: شوارع, he: רחובות, plan: u49 }
+  - { level: B1+, ar: أصحاب, he: חברים, plan: u49 }
+  - { level: B1+, ar: دكاكين, he: חנויות, plan: u49 }
+  - { level: B1+, ar: مدارس, he: בתי ספר, plan: u49 }
+  - { level: B1+, ar: طلّاب, he: "תלמידים, סטודנטים", plan: u49 }
+  - { level: B1+, ar: أيّام, he: ימים, plan: u49 }
+  - { level: B1+, ar: شهور, he: חודשים, plan: u49 }
+  - { level: B1+, ar: زغار, he: קטנים, plan: u49 }
+  - { level: B1+, ar: أهالي, he: הורים (של תלמידים), plan: u49 }
+  - { level: B1+, ar: مربّية, he: מחנכת, plan: u49 }
+  # u52 (בריאות מתקדם, docs/07 §5; 2026-11-30): what u16 and u32 did not teach (وصفة, صيدليّة, ضغط, سكّري, إبرة are known)
+  - { level: B1+, ar: تحليل, he: בדיקה (מעבדה), plan: u52 }
+  - { level: B1+, ar: عمليّة, he: ניתוח, plan: u52 }
+  - { level: B1+, ar: ارتاح, he: נח, plan: u52 }
+  - { level: B1+, ar: حبوب, he: כדורים (תרופה), plan: u52 }
+  - { level: B1+, ar: التهاب, he: דלקת, plan: u52 }
+  - { level: B1+, ar: دوخة, he: סחרחורת, plan: u52 }
+  - { level: B1+, ar: كحّة, he: שיעול, plan: u52 }
+  - { level: B1+, ar: دم, he: דם, plan: u52 }
+  - { level: B1+, ar: مرض, he: מחלה, plan: u52 }
+  - { level: B1+, ar: مزمن, he: כרוני, plan: u52 }
+  - { level: B1+, ar: جرح, he: פצע, plan: u52 }
+  - { level: B1+, ar: معدة, he: קיבה, plan: u52 }
+  - { level: B1+, ar: صدر, he: חזה, plan: u52 }
+  - { level: B1+, ar: أشعّة, he: צילום רנטגן, plan: u52 }
+  - { level: B1+, ar: صيدلي, he: רוקח, plan: u52 }
+  - { level: B1+, ar: مسكّن, he: משכך כאבים, plan: u52 }
+  - { level: B1+, ar: على الريق, he: על קיבה ריקה, plan: u52 }
