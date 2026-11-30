@@ -1852,5 +1852,26 @@
   "send": "مْطَلَّأْ",
   "heard": false,
   "note": "divorced (m), u40.l7, 2026-11-30. Alone (the intro of مطلّق / مطلّقة) neither --qaf nor the vowelling touches it, as the heTranslit holds both forms, so it went out with ق; the row writes the glottal stop. Not heard yet."
+ },
+ {
+  "ar": "قانون",
+  "heTranslit": "אַאנוּן",
+  "send": "آنُونْ",
+  "heard": false,
+  "note": "law (u50.l9, 2026-11-30); ق a glottal stop before a long a. --qaf gives أانون, the case FIXES.md lists as coming out wrong; آ as in آعْدين (قاعدين, u33) and آعَه (قاعة, u40). Not heard yet: wip-takes/u50/alt-r2.json sends the same lines with أَانُونْ for Ben to compare."
+ },
+ {
+  "ar": "القانون",
+  "heTranslit": "אִלְאַאנוּן",
+  "send": "اِلْآنُونْ",
+  "heard": false,
+  "note": "the law (u50.l9, l14, 2026-11-30); see قانون. Not heard yet."
+ },
+ {
+  "ar": "قالت",
+  "heTranslit": "אָאלַת",
+  "send": "آلَتْ",
+  "heard": false,
+  "note": "she said (u50.l14, l17, 2026-11-30); ق a glottal stop before a long a, as in قال sent آل (u18, where أال was not chosen). The vowelling sends أَالَتْ; u38 and u43 sent أالت, not picked yet. Not heard yet: wip-takes/u50/alt-r2.json sends the same lines with أالَتْ for Ben to compare."
  }
 ]
