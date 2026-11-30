@@ -23,15 +23,16 @@ exercises:
   item: w.hamaati
 - kind: listen_select
   prompt:
-    ar: حماتي ساكنة بالناصرة.
-    heTranslit: חַמַאתִי סַאכְּנֶה בִּנַּאצְרַה.
-    speaker: samira
+    ar: حماتي ساكنة بالناصرة، مع بنتها.
+    heTranslit: חַמַאתִי סַאכְּנֶה בִּנַּאצְרַה, מַע בִּנְתְהַא.
+    speaker: umm_samir
   options:
-  - חמותי גרה בנצרת.
-  - אמא שלי גרה בנצרת.
-  - חמי גר בנצרת.
-  - אחותי גרה בחיפה.
+  - חמותי גרה בנצרת, עם הבת שלה.
+  - אמא שלי גרה בנצרת, עם הבת שלה.
+  - חמי גר בנצרת, עם הבת שלו.
+  - חמותי גרה בחיפה, עם הבת שלי.
   answer: 0
+  explainHe: '{ar:حماتي} = חמותי, ו-{ar:مع بنتها} = עם הבת שלה.'
 - kind: intro_card
   item: w.nsaayeb
 - kind: intro_card

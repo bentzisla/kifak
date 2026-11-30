@@ -381,3 +381,400 @@ items:
   tags:
   - u40
   reviewStatus: draft
+- id: w.qaraayeb
+  kind: word
+  text:
+    ar: قرايب
+    heTranslit: אַרַאיֵבּ
+  he:
+  - קרובי משפחה
+  - קרובים
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u40.l6
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.bint_khaali
+  kind: chunk
+  text:
+    ar: بنت خالي
+    heTranslit: 'בִּנְת ח''ַאלִי'
+  he:
+  - בת הדוד שלי (מצד אמא)
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u40.l6
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.ibn_akhooy
+  kind: chunk
+  text:
+    ar: ابن أخوي
+    heTranslit: 'אִבְּן אַח''וּי'
+  he:
+  - האחיין שלי (הבן של אחי)
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u40.l6
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.kanne
+  kind: word
+  text:
+    ar: كنّة
+    heTranslit: כַּנֶּה
+  he:
+  - כלה (אשת הבן)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l6
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.sihr
+  kind: word
+  text:
+    ar: صهر
+    heTranslit: צִהְר
+  he:
+  - חתן (בעל הבת)
+  - גיס (בעל האחות)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l6
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.silfe
+  kind: word
+  text:
+    ar: سلفة
+    heTranslit: סִלְפֶה
+  he:
+  - גיסה (אשת אחיו של הבעל)
+  importance: 4
+  pos: noun
+  audio: []
+  introducedIn: u40.l6
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.to2am
+  kind: word
+  text:
+    ar: توأم
+    heTranslit: תוֹאַם
+  he:
+  - תאומים
+  - תאום, תאומה
+  importance: 3
+  pos: noun
+  acceptedVariants:
+  - توم
+  audio: []
+  introducedIn: u40.l6
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.wildat
+  kind: chunk
+  text:
+    ar: ولدت
+    heTranslit: וִלְדַת
+  he:
+  - היא ילדה
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u40.l7
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.a3zab
+  kind: word
+  text:
+    ar: أعزب
+    heTranslit: אַעְזַבּ
+  he:
+  - רווק
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u40.l7
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.mtallaq
+  kind: word
+  text:
+    ar: مطلّق / مطلّقة
+    heTranslit: מְטַלַּא / מְטַלְּאַה
+  he:
+  - גרוש / גרושה
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u40.l7
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.armal
+  kind: word
+  text:
+    ar: أرمل / أرملة
+    heTranslit: אַרְמַל / אַרְמַלֶה
+  he:
+  - אלמן / אלמנה
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u40.l7
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.ittallaqu
+  kind: chunk
+  text:
+    ar: اتطلّقوا
+    heTranslit: אִתְטַלַּאוּ
+  he:
+  - הם התגרשו
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u40.l7
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.maat
+  kind: chunk
+  text:
+    ar: مات / ماتت
+    heTranslit: מַאת / מַאתַת
+  he:
+  - הוא מת / היא מתה
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u40.l7
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.jnaaze
+  kind: word
+  text:
+    ar: جنازة
+    heTranslit: 'גְ''נַאזֶה'
+  he:
+  - הלוויה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l7
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.kbirt
+  kind: chunk
+  text:
+    ar: كبرت
+    heTranslit: כְּבִּרְת
+  he:
+  - גדלתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u40.l8
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.rabba
+  kind: chunk
+  text:
+    ar: ربّى / ربّت
+    heTranslit: רַבַּא / רַבַּת
+  he:
+  - הוא גידל / היא גידלה
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u40.l8
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.jeel
+  kind: word
+  text:
+    ar: جيل
+    heTranslit: 'ג''ִיל'
+  he:
+  - דור
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l8
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.3aadaat
+  kind: word
+  text:
+    ar: عادات
+    heTranslit: עַאדַאת
+  he:
+  - מנהגים
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l8
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.taqaaleed
+  kind: word
+  text:
+    ar: تقاليد
+    heTranslit: תַאַאלִיד
+  he:
+  - מסורת, מסורות
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l8
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.mahr
+  kind: word
+  text:
+    ar: مهر
+    heTranslit: מַהְר
+  he:
+  - מוהר (מה שהחתן נותן לכלה)
+  importance: 4
+  pos: noun
+  audio: []
+  introducedIn: u40.l8
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.khaatem
+  kind: word
+  text:
+    ar: خاتم
+    heTranslit: 'ח''ַאתֵם'
+  he:
+  - טבעת
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u40.l8
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.tahdiiraat
+  kind: word
+  text:
+    ar: تحضيرات
+    heTranslit: 'תַחְצִ''ירַאת'
+  he:
+  - הכנות
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l9
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.da3we
+  kind: word
+  text:
+    ar: دعوة
+    heTranslit: דַעְוֶה
+  he:
+  - הזמנה (לאירוע)
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u40.l9
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.qaa3a
+  kind: word
+  text:
+    ar: قاعة
+    heTranslit: אַאעַה
+  he:
+  - אולם
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l9
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.ma3aazeem
+  kind: word
+  text:
+    ar: معازيم
+    heTranslit: מַעַאזִים
+  he:
+  - המוזמנים, האורחים (באירוע)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l9
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.dabke
+  kind: word
+  text:
+    ar: دبكة
+    heTranslit: דַבְּכֶּה
+  he:
+  - דבקה (ריקוד עם)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l9
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.nqoot
+  kind: word
+  text:
+    ar: نقوط
+    heTranslit: נְאוּט
+  he:
+  - 'נקוט: מתנת כסף לחתן ולכלה'
+  importance: 4
+  pos: noun
+  audio: []
+  introducedIn: u40.l9
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.shahr_3asal
+  kind: chunk
+  text:
+    ar: شهر عسل
+    heTranslit: שַהְר עַסַל
+  he:
+  - ירח דבש
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u40.l9
+  tags:
+  - u40
+  reviewStatus: draft

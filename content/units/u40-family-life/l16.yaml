@@ -1,0 +1,135 @@
+id: u40.l16
+type: grammar
+titleHe: חם וחמות
+newItems: []
+reviewItems:
+- w.hamaay
+- w.hamaati
+- w.nsaayeb
+- c.jooz_ukhti
+- c.mart_akhooy
+- w.jozi
+- w.marti
+exercises:
+- kind: tip_card
+  titleHe: '{ar:حما} = חם'
+  bodyHe: |-
+    כמו בעברית: {ar:حما} = חם, {ar:حماة} = חמות.
+    עם "שלי": {ar:حماي} = חמי, {ar:حماتي} = חמותי.
+    ובן או בת זוג של אח ואחות: {ar:جوز أختي}, {ar:مرت أخوي}.
+  examples:
+  - ar: حماي ساكن بعكّا.
+    heTranslit: חַמַאי סַאכֵּן בְּעַכַּא.
+    meaningHe: חמי גר בעכו.
+    speaker: karim
+- kind: listen_select
+  prompt:
+    ar: حماي ساكن بعكّا، جنب البحر.
+    heTranslit: חַמַאי סַאכֶּן בְּעַכַּא, גַ'נְבּ אִלְבַּחְר.
+    speaker: karim
+  options:
+  - חמי גר בעכו, ליד הים.
+  - חמותי גרה בעכו, ליד הים.
+  - הגיס שלי גר בעכו, ליד הים.
+  - אבא שלי גר בעכו, ליד הים.
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: حماتي ساكنة بالناصرة.
+    heTranslit: חַמַאתִי סַאכְּנֶה בִּנַּאצְרַה.
+    speaker: umm_samir
+  gapIndex: 0
+  options:
+  - حماتي
+  - حماي
+  - جوزي
+  answer: 0
+  meaningHe: חמותי גרה בנצרת.
+  explainHe: '{ar:ساكنة} = גרה, ולכן אישה: {ar:حماتي}.'
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: جوزي
+      heTranslit: ג'וֹזִי
+    he: בעלי
+  - ar:
+      ar: مرتي
+      heTranslit: מַרְתִי
+    he: אשתי
+  - ar:
+      ar: حماي
+      heTranslit: חַמַאי
+    he: חמי
+  - ar:
+      ar: مرت أخوي
+      heTranslit: מַרְת אַח'וּי
+    he: גיסתי
+- kind: tile_build
+  promptHe: חמי גר בעכו
+  answer:
+    ar: حماي ساكن بعكّا.
+    heTranslit: חַמַאי סַאכֵּן בְּעַכַּא.
+  distractors:
+  - حماتي
+  - نسايب
+- kind: say_he_to_ar
+  promptHe: חמותי גרה בנצרת
+  target:
+    ar: حماتي ساكنة بالناصرة.
+    heTranslit: חַמַאתִי סַאכְּנֶה בִּנַּאצְרַה.
+- kind: type_ar
+  promptHe: חמותי
+  answers:
+  - حماتي
+- kind: translate_select
+  promptHe: גיסי (בעלה של אחותי)
+  options:
+  - ar: جوز أختي
+    heTranslit: ג'וֹז אֻח'ְתִי
+  - ar: مرت أخوي
+    heTranslit: מַרְת אַח'וּי
+  - ar: حماي
+    heTranslit: חַמַאי
+  - ar: ابن خالي
+    heTranslit: אִבְּן ח'ַאלִי
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: המחותנים הזמינו אותנו לצהריים
+  target:
+    ar: النسايب عزمونا على الغدا.
+    heTranslit: אִנְּסַאיֵבּ עַזַמוּנַא עַלַא אִלְע'ַדַא.
+- kind: tile_build
+  promptHe: גיסתי בהריון
+  answer:
+    ar: مرت أخوي حامل.
+    heTranslit: מַרְת אַח'וּי חַאמֵל.
+  distractors:
+  - جوز
+  - حماي
+- kind: listen_select
+  prompt:
+    ar: جوز أختي ومرت أخوي بالعرس.
+    heTranslit: ג'וֹז אֻח'ְתִי וּמַרְת אַח'וּי בִּלְעֻרְס.
+    speaker: karim
+  options:
+  - הגיס שלי והגיסה שלי בחתונה.
+  - אחותי ואחי בחתונה.
+  - חמי וחמותי בחתונה.
+  - הגיס שלי לא בחתונה.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: חמי וחמותי גרים בנצרת
+  target:
+    ar: حماي وحماتي ساكنين بالناصرة.
+    heTranslit: חַמַאי וּחַמַאתִי סַאכְּנִין בִּנַּאצְרַה.
+- kind: speak_respond
+  questionAudio:
+    ar: وين الغدا بكرا؟
+    heTranslit: וֵין אִלְע'ַדַא בֻּכְּרַא?
+    speaker: umm_samir
+  expected:
+  - ar: عند حماي وحماتي.
+    heTranslit: עִנְד חַמַאי וּחַמַאתִי.
+  - ar: النسايب عزمونا.
+    heTranslit: אִנְּסַאיֵבּ עַזַמוּנַא.
+  promptHe: 'אום סמיר שואלת איפה ארוחת הצהריים מחר. {ענה|עני}: אצל חמי וחמותי.'

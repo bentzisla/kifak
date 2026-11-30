@@ -1,168 +1,150 @@
 id: u40.l6
-type: story
-titleHe: מתכוננים לחתונה
-newItems: []
+type: frame
+titleHe: הקרובים
+newItems:
+- w.qaraayeb
+- c.bint_khaali
+- c.ibn_akhooy
+- w.kanne
+- w.sihr
+- w.to2am
+- w.silfe
 reviewItems:
-- w.3irs
-- c.itkhatabu
-- w.3aroos
-- c.allah_ytammim
-- c.shu_albas
-- w.badle
-- w.zaffe
-- c.mnur2us
-- w.nsaayeb
-- c.3azamoona
+- w.eele
+- c.ibn_khali
+- w.axuuy
+- w.ibni
+- w.bint
+- c.mart_akhooy
+- c.jooz_ukhti
+- w.saakin
+- w.haifa
+- w.zghir
+- w.sana
+- w.sura
+- w.masna3
+- w.walad
+- w.khali
+- c.byishtghil
+- w.hunak
+- w.sinteen
 exercises:
-- kind: story
-  titleHe: מתכוננים לחתונה
-  sceneHe: ערב בבית בנצרת. אום סמיר מסדרת בגדים על המיטה, ושבוע לפני החתונה של בן הדוד יש עוד הרבה מה לעשות.
-  lines:
-  - speaker: umm_samir
-    text:
-      ar: سميرة، العرس بعد أسبوع، وفي شغل كتير!
-      heTranslit: סַמִירַה, אִלְעֻרְס בַּעְד אֻסְבּוּע, וּפִי שֻׁע'וֹל כְּתִיר!
-    phrases:
-    - ar: سميرة، العرس بعد أسبوع،
-      he: סמירה, החתונה בעוד שבוע,
-    - ar: وفي شغل كتير!
-      he: ויש הרבה עבודה!
-    check:
-      kind: meaning
-      promptHe: מתי החתונה?
-      optionsHe:
-      - בעוד שבוע
-      - מחר
-      - בעוד חודש
-      - היום
-      answer: 0
-  - speaker: samira
-    text:
-      ar: عرس ابن خالي؟ مين العروس؟
-      heTranslit: עֻרְס אִבְּן ח'ַאלִי? מִין אִלְעַרוּס?
-    phrases:
-    - ar: عرس ابن خالي؟
-      he: החתונה של בן הדוד שלי?
-    - ar: مين العروس؟
-      he: מי הכלה?
-  - speaker: umm_samir
-    text:
-      ar: بنت من حيفا. اتخطبوا من سنة.
-      heTranslit: בִּנְת מִן חֵיפַא. אִתְח'ַטַבּוּ מִן סַנֶה.
-    phrases:
-    - ar: بنت من حيفا.
-      he: בחורה מחיפה.
-    - ar: اتخطبوا من سنة.
-      he: הם התארסו לפני שנה.
-  - speaker: samira
-    text:
-      ar: الله يتمّم بخير! بس شو ألبس؟
-      heTranslit: אַלְלַה יְתַמֵּם בִּח'ֵיר! בַּס שוּ אַלְבַּס?
-    phrases:
-    - ar: الله يتمّم بخير!
-      he: שיושלם בטוב!
-    - ar: بس شو ألبس؟
-      he: אבל מה ללבוש?
-    check:
-      kind: build
-      distractors:
-      - بدلة
-      - حامل
-  - speaker: umm_samir
-    text:
-      ar: فستانك الأزرق حلو كتير.
-      heTranslit: פֻסְתַאנִכּ אִלְאַזְרַא חִלוּ כְּתִיר.
-    phrases:
-    - ar: فستانك الأزرق حلو كتير.
-      he: השמלה הכחולה שלך יפה מאוד.
-  - speaker: samira
-    text:
-      ar: ماشي. وأبوي؟ عندو بدلة؟
-      heTranslit: מַאשִי. וּאַבּוּי? עִנְדוֹ בַּדְלֶה?
-    phrases:
-    - ar: ماشي.
-      he: בסדר.
-    - ar: وأبوي؟ عندو بدلة؟
-      he: ואבא? יש לו חליפה?
-  - speaker: umm_samir
-    text:
-      ar: آه، بدلة جديدة. والزفّة الساعة سبعة.
-      heTranslit: אַהּ, בַּדְלֶה גְ'דִידֶה. וּאִזַּפֶּה אִסַּאעַה סַבְּעַה.
-    phrases:
-    - ar: آه، بدلة جديدة.
-      he: כן, חליפה חדשה.
-    - ar: والزفّة الساعة سبعة.
-      he: והתהלוכה בשבע.
-    check:
-      kind: meaning
-      promptHe: מה יש בשבע?
-      optionsHe:
-      - התהלוכה
-      - האירוסין
-      - ארוחת הצהריים
-      - הקניות
-      answer: 0
-  - speaker: samira
-    text:
-      ar: يا سلام! منرقص كلّ الليل!
-      heTranslit: יַא סַלַאם! מְנֻרְאֻץ כֻּלּ אִלֵּיל!
-    phrases:
-    - ar: يا سلام!
-      he: איזה כיף!
-    - ar: منرقص كلّ الليل!
-      he: נרקוד כל הלילה!
-  - speaker: umm_samir
-    text:
-      ar: وبعد العرس، النسايب عزمونا على الغدا.
-      heTranslit: וּבַּעְד אִלְעֻרְס, אִנְּסַאיֵבּ עַזַמוּנַא עַלַא אִלְע'ַדַא.
-    phrases:
-    - ar: وبعد العرس،
-      he: ואחרי החתונה,
-    - ar: النسايب عزمونا على الغدا.
-      he: המחותנים הזמינו אותנו לצהריים.
-    check:
-      kind: reply
-      distractors:
-      - ar: يتربّى بعزّكم.
-        heTranslit: יִתְרַבַּא בְּעִזְּכֻּם.
-      - ar: الله يرحمو.
-        heTranslit: אַלְלַה יִרְחַמוֹ.
-  - speaker: samira
-    text:
-      ar: يا ريت! ألف مبروك لخالي!
-      heTranslit: יַא רֵית! אַלְף מַבְּרוּכּ לְח'ַאלִי!
-    phrases:
-    - ar: يا ريت!
-      he: הלוואי! (נהדר!)
-    - ar: ألف مبروك لخالي!
-      he: אלף מזל טוב לדוד שלי!
-- kind: translate_select
-  promptHe: מתי בן הדוד התארס?
+- kind: intro_card
+  item: w.qaraayeb
+- kind: intro_card
+  item: c.bint_khaali
+- kind: listen_select
+  prompt:
+    ar: عندنا قرايب كتير بحيفا، وبنت خالي ساكنة هناك.
+    heTranslit: עִנְדְנַא אַרַאיֵבּ כְּתִיר בְּחֵיפַא, וּבִּנְת ח'ַאלִי סַאכְּנֶה הֻנַאכּ.
+    speaker: umm_samir
   options:
-  - ar: من سنة.
-    heTranslit: מִן סַנֶה.
-  - ar: من أسبوع.
-    heTranslit: מִן אֻסְבּוּע.
-  - ar: مبارح.
-    heTranslit: מְבַּארֵח.
-  - ar: بعد العرس.
-    heTranslit: בַּעְד אִלְעֻרְס.
+  - יש לנו הרבה קרובים בחיפה, ובת הדוד שלי גרה שם.
+  - יש לנו הרבה שכנים בחיפה, ובת הדוד שלי גרה שם.
+  - אין לנו קרובים בחיפה, רק בת הדוד שלי.
+  - יש לנו הרבה קרובים בעכו, ובן הדוד שלי גר שם.
   answer: 0
+  explainHe: '{ar:قرايب} = קרובי משפחה, ו-{ar:بنت خالي} = בת הדוד שלי, הבת של אח של אמא.'
+- kind: intro_card
+  item: c.ibn_akhooy
+- kind: tip_card
+  titleHe: בת הדוד, האחיין
+  bodyHe: |-
+    {ar:ابن خالي} = בן הדוד שלי, ו-{ar:بنت خالي} = בת הדוד שלי: הילדים של {ar:خالي}, אח של אמא.
+    {ar:ابن أخوي} = האחיין שלי, הבן של אחי. ו-{ar:بنت أخوي} = האחיינית שלי.
+    בערבית אין מילה אחת לבן דוד או לאחיין: אומרים של מי הוא הבן או הבת.
+  examples:
+  - ar: بنت خالي ساكنة بحيفا.
+    heTranslit: בִּנְת ח'ַאלִי סַאכְּנֶה בְּחֵיפַא.
+    meaningHe: בת הדוד שלי גרה בחיפה.
+    speaker: samira
+  - ar: ابن أخوي زغير، عمرو سنتين.
+    heTranslit: אִבְּן אַח'וּי זְע'ִיר, עֻמְרוֹ סִנְתֵין.
+    meaningHe: האחיין שלי קטן, הוא בן שנתיים.
+    speaker: karim
+- kind: intro_card
+  item: w.kanne
+- kind: intro_card
+  item: w.sihr
+- kind: read_select
+  prompt:
+    ar: كنّتي ساكنة معنا، وصهري بيشتغل بحيفا.
+    heTranslit: כַּנְּתִי סַאכְּנֶה מַעְנַא, וּצִהְרִי בִּישְתְע'ֵל בְּחֵיפַא.
+    speaker: abu_samir
+  options:
+  - כלתי גרה איתנו, והחתן שלי עובד בחיפה.
+  - הבת שלי גרה איתנו, והבן שלי עובד בחיפה.
+  - חמותי גרה איתנו, והגיס שלי עובד בחיפה.
+  - כלתי עובדת בחיפה, והחתן שלי גר איתנו.
+  answer: 0
+  explainHe: '{ar:كنّتي} = הכלה שלי, אשתו של הבן. {ar:صهري} = החתן שלי, בעלה של הבת.'
+- kind: intro_card
+  item: w.to2am
+- kind: intro_card
+  item: w.silfe
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: قرايب
+      heTranslit: אַרַאיֵבּ
+    he: קרובי משפחה
+  - ar:
+      ar: كنّة
+      heTranslit: כַּנֶּה
+    he: כלה (אשת הבן)
+  - ar:
+      ar: صهر
+      heTranslit: צִהְר
+    he: חתן (בעל הבת)
+  - ar:
+      ar: سلفة
+      heTranslit: סִלְפֶה
+    he: גיסה (אשת אחי הבעל)
+  - ar:
+      ar: ابن أخوي
+      heTranslit: אִבְּן אַח'וּי
+    he: האחיין שלי
+- kind: tile_build
+  promptHe: האחיין שלי והאחיינית שלי תאומים
+  answer:
+    ar: ابن أخوي وبنت أخوي توأم.
+    heTranslit: אִבְּן אַח'וּי וּבִּנְת אַח'וּי תוֹאַם.
+  distractors:
+  - صهر
+  - كنّة
+- kind: listen_type
+  audio:
+    ar: بنت خالي عندها توأم، ولد وبنت.
+    heTranslit: בִּנְת ח'ַאלִי עִנְדְהַא תוֹאַם, וַלַד וּבִּנְת.
+    speaker: karim
+  answers:
+  - بنت خالي عندها توأم ولد وبنت
+  - بنت خالي عندها توم ولد وبنت
+  meaningHe: (כרים) לבת הדוד שלי יש תאומים, בן ובת.
+- kind: type_ar
+  promptHe: כלה (אשתו של הבן)
+  answers:
+  - كنّة
+  answersTranslit:
+  - כנה
+- kind: say_he_to_ar
+  promptHe: יש לי הרבה קרובים בנצרת
+  target:
+    ar: عندي قرايب كتير بالناصرة.
+    heTranslit: עִנְדִי אַרַאיֵבּ כְּתִיר בִּנַּאצְרַה.
+- kind: say_he_to_ar
+  promptHe: החתן שלי (בעלה של הבת) מחיפה, והוא עובד במפעל
+  target:
+    ar: صهري من حيفا، وبيشتغل بمصنع.
+    heTranslit: צִהְרִי מִן חֵיפַא, וּבִּישְתְע'ֵל בְּמַצְנַע.
 - kind: speak_respond
   questionAudio:
-    ar: عرس ابن خالك بعد أسبوع! / عرس ابن خالِك بعد أسبوع!
-    heTranslit: עֻרְס אִבְּן ח'ַאלַכּ בַּעְד אֻסְבּוּע! / עֻרְס אִבְּן ח'ַאלִכּ בַּעְד אֻסְבּוּע!
+    ar: مين هاي اللي بالصورة؟
+    heTranslit: מִין הַאי אִלִּי בִּצּוּרַה?
     speaker: umm_samir
-    byGender:
-      m:
-        ar: عرس ابن خالك بعد أسبوع!
-        heTranslit: עֻרְס אִבְּן ח'ַאלַכּ בַּעְד אֻסְבּוּע!
-      f:
-        ar: عرس ابن خالِك بعد أسبوع!
-        heTranslit: עֻרְס אִבְּן ח'ַאלִכּ בַּעְד אֻסְבּוּע!
   expected:
-  - ar: الله يتمّم بخير!
-    heTranslit: אַלְלַה יְתַמֵּם בִּח'ֵיר!
-  - ar: ألف مبروك!
-    heTranslit: אַלְף מַבְּרוּכּ!
-  promptHe: '{ברך|ברכי} כמו סמירה: שיושלם בטוב!'
+  - ar: هاي بنت خالي.
+    heTranslit: הַאי בִּנְת ח'ַאלִי.
+  - ar: هاي بنت خالي من حيفا.
+    heTranslit: הַאי בִּנְת ח'ַאלִי מִן חֵיפַא.
+  promptHe: 'אום סמיר מצביעה על אישה בתמונה ושואלת מי זאת. {ענה|עני}: זאת בת הדוד שלי.'

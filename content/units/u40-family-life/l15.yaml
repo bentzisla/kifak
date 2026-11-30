@@ -1,0 +1,152 @@
+id: u40.l15
+type: real_life
+titleHe: ביקור אצל התינוקת
+newItems: []
+reviewItems:
+- c.mabrook_ma_ijaakum
+- c.yitrabba_b3izzkum
+- w.beebi
+- c.jaabat_bint
+- w.hdiyye
+- c.tfaddal
+exercises:
+- kind: tip_card
+  titleHe: ביקור אחרי לידה
+  bodyHe: |-
+    מביאים מתנה קטנה לתינוק, ומברכים:
+    - {ar:مبروك ما إجاكم} = מזל טוב על התינוק
+    - {ar:ما شاء الله} כשרואים את התינוק
+    והמשפחה עונה {ar:يتربّى بعزّكم}.
+  examples:
+  - ar: تفضّل، هاي البنت! / تفضّلي، هاي البنت!
+    heTranslit: תְפַצַּ'ל, הַאי אִלְבִּנְת! / תְפַצַּ'לִי, הַאי אִלְבִּנְת!
+    meaningHe: בבקשה, הנה הבת!
+    speaker: gilad
+    byGender:
+      m:
+        ar: تفضّل، هاي البنت!
+        heTranslit: תְפַצַּ'ל, הַאי אִלְבִּנְת!
+      f:
+        ar: تفضّلي، هاي البنت!
+        heTranslit: תְפַצַּ'לִי, הַאי אִלְבִּנְת!
+- kind: dialogue
+  lines:
+  - speaker: gilad
+    text:
+      ar: أهلا! تفضّل، هاي البنت! / أهلا! تفضّلي، هاي البنت!
+      heTranslit: אַהְלַן! תְפַצַּ'ל, הַאי אִלְבִּנְת! / אַהְלַן! תְפַצַּ'לִי, הַאי אִלְבִּנְת!
+      byGender:
+        m:
+          ar: أهلا! تفضّل، هاي البنت!
+          heTranslit: אַהְלַן! תְפַצַּ'ל, הַאי אִלְבִּנְת!
+        f:
+          ar: أهلا! تفضّلي، هاي البنت!
+          heTranslit: אַהְלַן! תְפַצַּ'לִי, הַאי אִלְבִּנְת!
+  - speaker: user
+    text:
+      ar: ما شاء الله! مبروك ما إجاكم!
+      heTranslit: מַא שַאאַלְלַה! מַבְּרוּכּ מַא אִגַ'אכֻּם!
+    userTask: say
+    hintHe: כמה יפה! מזל טוב על התינוקת!
+  - speaker: gilad
+    text:
+      ar: يتربّى بعزّكم.
+      heTranslit: יִתְרַבַּא בְּעִזְּכֻּם.
+  - speaker: user
+    text:
+      ar: هاي هديّة للبيبي.
+      heTranslit: הַאי הַדִיֶּה לַלְבֵּיבִּי.
+    userTask: tile_build
+    distractors:
+    - بدلة
+    - عروس
+    hintHe: זאת מתנה לתינוקת.
+  - speaker: gilad
+    text:
+      ar: يسلمو! ما في داعي!
+      heTranslit: יִסְלַמוּ! מַא פִי דַאעִי!
+  - speaker: user
+    text:
+      ar: وكيف أختك؟
+      heTranslit: וּכִּיף אֻח'ְתַכּ?
+    userTask: select
+    options:
+    - ar: وكيف أختك؟
+      heTranslit: וּכִּיף אֻח'ְתַכּ?
+    - ar: مين العريس؟
+      heTranslit: מִין אִלְעַרִיס?
+    - ar: شو ألبس؟
+      heTranslit: שוּ אַלְבַּס?
+    answer: 0
+    hintHe: ואיך אחותך?
+  - speaker: gilad
+    text:
+      ar: منيحة، الحمد لله، بس تعبانة شوي.
+      heTranslit: מְנִיחַה, אִלְחַמְדִלְלַה, בַּס תַּעְבַּאנֶה שְוַיּ.
+  - speaker: user
+    text:
+      ar: الحمد لله على السلامة!
+      heTranslit: אִלְחַמְדִלְלַה עַלַא אִסַּלַאמֶה!
+    userTask: speak
+    hintHe: ברוך השם שהכול עבר בשלום!
+- kind: listen_select
+  prompt:
+    ar: أختي منيحة، بس تعبانة شوي.
+    heTranslit: אֻח'ְתִי מְנִיחַה, בַּס תַּעְבַּאנֶה שְוַיּ.
+    speaker: gilad
+  options:
+  - אחותי בסדר, אבל קצת עייפה.
+  - אחותי בבית החולים.
+  - אחותי בהריון.
+  - אחותי שמחה מאוד.
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: في بيبي جديدة بالعيلة، وكريم معو هديّة.
+    heTranslit: פִי בֵּיבִּי גְ'דִידֶה בִּלְעֵילֶה, וּכַּרִים מַעוֹ הַדִיֶּה.
+  options:
+  - יש תינוקת חדשה במשפחה, ולכרים יש מתנה.
+  - גלעד הביא לכרים מתנה.
+  - אחותו של גלעד בהריון.
+  - כרים התחתן, והביאו לו מתנה.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: זאת מתנה לתינוק
+  target:
+    ar: هاي هديّة للبيبي.
+    heTranslit: הַאי הַדִיֶּה לַלְבֵּיבִּי.
+- kind: tile_build
+  promptHe: מזל טוב על התינוקת!
+  answer:
+    ar: مبروك ما إجاكم!
+    heTranslit: מַבְּרוּכּ מַא אִגַ'אכֻּם!
+  distractors:
+  - ألف
+  - يتمّم
+- kind: type_ar
+  promptHe: בהריון
+  answers:
+  - حامل
+- kind: say_he_to_ar
+  promptHe: איך אחותך? (שואלים את גלעד)
+  target:
+    ar: كيف أختك؟
+    heTranslit: כִּיף אֻח'ְתַכּ?
+- kind: speak_respond
+  questionAudio:
+    ar: شفت البنت؟ حلوة؟ / شفتي البنت؟ حلوة؟
+    heTranslit: שֻפְת אִלְבִּנְת? חִלְוֶה? / שֻפְתִי אִלְבִּנְת? חִלְוֶה?
+    speaker: gilad
+    byGender:
+      m:
+        ar: شفت البنت؟ حلوة؟
+        heTranslit: שֻפְת אִלְבִּנְת? חִלְוֶה?
+      f:
+        ar: شفتي البنت؟ حلوة؟
+        heTranslit: שֻפְתִי אִלְבִּנְת? חִלְוֶה?
+  expected:
+  - ar: ما شاء الله، حلوة كتير!
+    heTranslit: מַא שַאאַלְלַה, חִלְוֶה כְּתִיר!
+  - ar: آه، حلوة كتير! مبروك ما إجاكم!
+    heTranslit: אַהּ, חִלְוֶה כְּתִיר! מַבְּרוּכּ מַא אִגַ'אכֻּם!
+  promptHe: 'גלעד שואל אם ראית את התינוקת ואם היא יפה. {ענה|עני}: כמה יפה, יפה מאוד!'

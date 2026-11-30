@@ -23,14 +23,14 @@ exercises:
   item: w.haamil
 - kind: listen_select
   prompt:
-    ar: مرت أخوي حامل!
-    heTranslit: מַרְת אַח'וּי חַאמֵל!
+    ar: مرت أخوي حامل، وأخوي مبسوط كتير!
+    heTranslit: מַרְת אַח'וּי חַאמֵל, וּאַח'וּי מַבְּסוּט כְּתִיר!
     speaker: umm_samir
   options:
-  - גיסתי בהריון!
-  - גיסתי ילדה!
-  - אחי התחתן!
-  - גיסתי בבית החולים.
+  - גיסתי בהריון, ואחי מאושר מאוד!
+  - גיסתי ילדה, ואחי מאושר מאוד!
+  - אחי התחתן, והוא מאושר מאוד!
+  - גיסתי בבית החולים, ואחי דואג.
   answer: 0
 - kind: intro_card
   item: c.jaabat_bint
@@ -105,10 +105,10 @@ exercises:
     ar: مبروك ما إجاكم!
     heTranslit: מַבְּרוּכּ מַא אִגַ'אכֻּם!
 - kind: say_he_to_ar
-  promptHe: גיסתי בהריון
+  promptHe: גיסתי (אשתו של אחי) ילדה בן בבית החולים
   target:
-    ar: مرت أخوي حامل.
-    heTranslit: מַרְת אַח'וּי חַאמֵל.
+    ar: مرت أخوي جابت ولد بالمستشفى.
+    heTranslit: מַרְת אַח'וּי גַ'אבַּת וַלַד בִּלְמֻסְתַשְׁפַא.
 - kind: speak_respond
   questionAudio:
     ar: أختي جابت بنت!

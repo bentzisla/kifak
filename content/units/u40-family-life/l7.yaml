@@ -1,190 +1,150 @@
 id: u40.l7
-type: listening
-titleHe: חדשות מהמשפחה
-newItems: []
+type: frame
+titleHe: מעגל החיים
+newItems:
+- c.wildat
+- w.a3zab
+- w.mtallaq
+- w.armal
+- w.jnaaze
+- c.ittallaqu
+- c.maat
 reviewItems:
-- c.itkhatabu
-- c.jaabat_bint
-- c.jaabat_walad
-- w.haamil
-- c.3azamoona
-- w.hamaati
-- c.jooz_ukhti
-- c.alo
+- c.mart_akhooy
+- w.beebi
+- w.mbareh
+- w.mitjawwiz
+- w.khalti
+- w.3ammi
+- w.saakin
+- w.jiddi
+- c.allah_yir7amo
+- w.qarye
+- w.ukhti
+- w.mustashfa
+- w.sana
+- w.immi
+- c.elbaqiyye_b7ayatak
+- w.axuuy
+- c.lissa
+- w.sinteen
+- w.leel
+- w.bukra
 exercises:
+- kind: intro_card
+  item: c.wildat
+- kind: intro_card
+  item: w.a3zab
+- kind: listen_select
+  prompt:
+    ar: مرت أخوي ولدت مبارح بالليل، والبيبي منيح كتير.
+    heTranslit: מַרְת אַח'וּי וִלְדַת מְבַּארֵח בִּלֵּיל, וּאִלְבֵּיבִּי מְנִיח כְּתִיר.
+    speaker: umm_samir
+  options:
+  - גיסתי ילדה אתמול בלילה, והתינוק בסדר גמור.
+  - גיסתי בהריון, והיא תלד בקרוב.
+  - גיסתי ילדה אתמול בלילה, אבל התינוק חולה.
+  - אחי התחתן אתמול בלילה, והחתונה הייתה יפה.
+  answer: 0
+  explainHe: '{ar:ولدت} = היא ילדה. {ar:مرت أخوي} = אשתו של אחי, גיסתי.'
+- kind: intro_card
+  item: w.mtallaq
+- kind: intro_card
+  item: w.armal
 - kind: tip_card
-  titleHe: חדשות בטלפון
+  titleHe: רווק, גרוש, אלמן
   bodyHe: |-
-    חדשות משפחתיות באות מהר. מקשיבים למי ולמה:
-    - מי: {ar:أختي}, {ar:حماتي}, {ar:جوز أختي}
-    - מה: {ar:اتخطبوا}, {ar:جابت بنت}, {ar:حامل}
+    {ar:متجوّز} = נשוי (שומעים גם {ar:مجوّز}), {ar:أعزب} = רווק, {ar:مطلّق} = גרוש, {ar:أرمل} = אלמן.
+    לאישה מוסיפים {ar:ـة}, כמו בעברית: {ar:متجوّزة}, {ar:مطلّقة}, {ar:أرملة}. ועל אישה שאינה נשואה אומרים בדרך כלל {ar:مش متجوّزة}.
   examples:
-  - ar: ألو؟ مرت أخوي جابت ولد!
-    heTranslit: אַלוֹ? מַרְת אַח'וּי גַ'אבַּת וַלַד!
-    meaningHe: הלו? גיסתי ילדה בן!
-    speaker: umm_samir
-- kind: listen_select
-  prompt:
-    ar: ألو؟ مرت أخوي جابت ولد!
-    heTranslit: אַלוֹ? מַרְת אַח'וּי גַ'אבַּת וַלַד!
-    speaker: umm_samir
-  options:
-  - הלו? גיסתי ילדה בן!
-  - הלו? אחי התחתן!
-  - הלו? גיסתי בהריון!
-  - הלו? אחותי ילדה בת!
-  answer: 0
-- kind: listen_select
-  prompt:
-    ar: حماي وحماتي عزمونا على الغدا.
-    heTranslit: חַמַאי וּחַמַאתִי עַזַמוּנַא עַלַא אִלְע'ַדַא.
+  - ar: أخوي لسّا أعزب.
+    heTranslit: אַח'וּי לִסַּא אַעְזַבּ.
+    meaningHe: אחי עדיין רווק.
     speaker: karim
-  options:
-  - חמי וחמותי הזמינו אותנו לצהריים.
-  - הזמנו את חמי וחמותי לצהריים.
-  - חמותי מבשלת צהריים.
-  - המחותנים באו לחתונה.
-  answer: 0
-- kind: listen_type
-  audio:
-    ar: أختي حامل.
-    heTranslit: אֻח'ְתִי חַאמֵל.
-    speaker: gilad
-  answers:
-  - أختي حامل
-  - اختي حامل
-  meaningHe: אחותי בהריון.
-- kind: dialogue
-  lines:
-  - speaker: shir
-    text:
-      ar: ألو! وين إنتَ؟ / ألو! وين إنتِ؟
-      heTranslit: אַלוֹ! וֵין אִנְתֶה? / אַלוֹ! וֵין אִנְתִ?
-      byGender:
-        m:
-          ar: ألو! وين إنتَ؟
-          heTranslit: אַלוֹ! וֵין אִנְתֶה?
-        f:
-          ar: ألو! وين إنتِ؟
-          heTranslit: אַלוֹ! וֵין אִנְתִ?
-  - speaker: user
-    text:
-      ar: بالبيت. شو صار؟
-      heTranslit: בִּלְבֵּית. שוּ צַאר?
-    userTask: say
-    hintHe: בבית. מה קרה?
-  - speaker: shir
-    text:
-      ar: أختي وواحد من حيفا اتخطبوا!
-      heTranslit: אֻח'ְתִי וּוַאחַד מִן חֵיפַא אִתְח'ַטַבּוּ!
-  - speaker: user
-    text:
-      ar: والله؟ الله يتمّم بخير!
-      heTranslit: וַלְלַה? אַלְלַה יְתַמֵּם בִּח'ֵיר!
-    userTask: select
-    options:
-    - ar: والله؟ الله يتمّم بخير!
-      heTranslit: וַלְלַה? אַלְלַה יְתַמֵּם בִּח'ֵיר!
-    - ar: الله يرحمها.
-      heTranslit: אַלְלַה יִרְחַמְהַא.
-    - ar: مبروك ما إجاكم.
-      heTranslit: מַבְּרוּכּ מַא אִגַ'אכֻּם.
-    answer: 0
-    hintHe: '{ברך|ברכי} על האירוסין.'
-  - speaker: shir
-    text:
-      ar: والعرس بالصيف، وإنتَ معزوم! / والعرس بالصيف، وإنتِ معزومة!
-      heTranslit: וּאִלְעֻרְס בִּצֵּיף, וּאִנְתֶה מַעְזוּם! / וּאִלְעֻרְס בִּצֵּיף, וּאִנְתִ מַעְזוּמֶה!
-      byGender:
-        m:
-          ar: والعرس بالصيف، وإنتَ معزوم!
-          heTranslit: וּאִלְעֻרְס בִּצֵּיף, וּאִנְתֶה מַעְזוּם!
-        f:
-          ar: والعرس بالصيف، وإنتِ معزومة!
-          heTranslit: וּאִלְעֻרְס בִּצֵּיף, וּאִנְתִ מַעְזוּמֶה!
-  - speaker: user
-    text:
-      ar: يسلمو! بس شو ألبس؟
-      heTranslit: יִסְלַמוּ! בַּס שוּ אַלְבַּס?
-    userTask: tile_build
-    distractors:
-    - حامل
-    - عروس
-    hintHe: תודה! אבל מה ללבוש?
-  - speaker: shir
-    text:
-      ar: ما في مشكلة، في وقت!
-      heTranslit: מַא פִי מֻשְכְּלֶה, פִי וַאְת!
-  - speaker: user
-    text:
-      ar: ألف مبروك!
-      heTranslit: אַלְף מַבְּרוּכּ!
-    userTask: speak
-    hintHe: '{אמור|אמרי}: אלף מזל טוב!'
+  - ar: خالتي أرملة من سنتين.
+    heTranslit: ח'ַאלְתִי אַרְמַלֶה מִן סִנְתֵין.
+    meaningHe: הדודה שלי אלמנה כבר שנתיים.
+    speaker: umm_samir
 - kind: read_select
   prompt:
-    ar: جلعاد مبسوط كتير، لأنّو في بيبي بالعيلة.
-    heTranslit: גִ'לְעַאד מַבְּסוּט כְּתִיר, לַאַנּוּ פִי בֵּיבִּי בִּלְעֵילֶה.
-  options:
-  - גלעד שמח מאוד, כי יש תינוק במשפחה.
-  - גלעד עייף, כי יש תינוק בבית.
-  - גלעד התארס, והמשפחה שמחה.
-  - גלעד מתגעגע למשפחה.
-  answer: 0
-- kind: listen_select
-  prompt:
-    ar: جوز أختي بيشتغل بحيفا.
-    heTranslit: ג'וֹז אֻח'ְתִי בִּישְׁתְעֵ'ל בְּחֵיפַא.
+    ar: عمّي أرمل، وبنتو مطلّقة، وساكنة معو.
+    heTranslit: עַמִּי אַרְמַל, וּבִּנְתוֹ מְטַלְּאַה, וּסַאכְּנֶה מַעוֹ.
     speaker: samira
   options:
-  - הגיס שלי עובד בחיפה.
-  - אחותי עובדת בחיפה.
-  - הגיס שלי גר בחיפה.
-  - בעלי עובד בחיפה.
+  - הדוד שלי אלמן, והבת שלו גרושה, והיא גרה איתו.
+  - הדוד שלי גרוש, והבת שלו אלמנה, והיא גרה איתו.
+  - הדוד שלי נשוי, והבת שלו רווקה, והיא גרה לבד.
+  - הדוד שלי אלמן, והבת שלו נשואה, והיא גרה בחיפה.
   answer: 0
-- kind: tile_build_he
-  prompt:
-    ar: النسايب عزمونا على الغدا.
-    heTranslit: אִנְּסַאיֵבּ עַזַמוּנַא עַלַא אִלְע'ַדַא.
+  explainHe: '{ar:أرمل} = אלמן, ו-{ar:مطلّقة} = גרושה. {ar:ساكنة معو} = גרה איתו.'
+- kind: intro_card
+  item: w.jnaaze
+- kind: intro_card
+  item: c.ittallaqu
+- kind: intro_card
+  item: c.maat
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: أعزب
+      heTranslit: אַעְזַבּ
+    he: רווק
+  - ar:
+      ar: مطلّق
+      heTranslit: מְטַלַּא
+    he: גרוש
+  - ar:
+      ar: أرمل
+      heTranslit: אַרְמַל
+    he: אלמן
+  - ar:
+      ar: اتطلّقوا
+      heTranslit: אִתְטַלַּאוּ
+    he: הם התגרשו
+  - ar:
+      ar: جنازة
+      heTranslit: גְ'נַאזֶה
+    he: הלוויה
+- kind: tile_build
+  promptHe: סבא שלי מת לפני עשרים שנה, זיכרונו לברכה
+  answer:
+    ar: جدّي مات من عشرين سنة، الله يرحمو.
+    heTranslit: ג'ִדִּי מַאת מִן עִשְׁרִין סִנֶה, אַלְלַה יִרְחַמוֹ.
+  distractors:
+  - ولدت
+  - اتطلّقوا
+- kind: listen_type
+  audio:
+    ar: الجنازة بكرا الصبح بالقرية.
+    heTranslit: אִלְגְ'נַאזֶה בֻּכְּרַא אִצֻּבְּח בִּלְאַרְיֶה.
     speaker: umm_samir
-  answerHe: המחותנים הזמינו אותנו לצהריים
-  distractorsHe:
-  - החתן
-  - אתמול
-- kind: type_ar
-  promptHe: כלה
   answers:
-  - عروس
+  - الجنازة بكرا الصبح بالقرية
+  meaningHe: (אום סמיר) ההלוויה מחר בבוקר בכפר.
+- kind: type_ar
+  promptHe: רווק
+  answers:
+  - أعزب
+  answersTranslit:
+  - אעזב
 - kind: say_he_to_ar
-  promptHe: אחותי בהריון
+  promptHe: אחותי ילדה אתמול בבית החולים
   target:
-    ar: أختي حامل.
-    heTranslit: אֻח'ְתִי חַאמֵל.
-- kind: translate_select
-  promptHe: הזמינו אותנו לצהריים
-  options:
-  - ar: عزمونا على الغدا.
-    heTranslit: עַזַמוּנַא עַלַא אִלְע'ַדַא.
-  - ar: أكلنا الغدا.
-    heTranslit: אַכַלְנַא אִלְע'ַדַא.
-  - ar: عزمونا على العرس.
-    heTranslit: עַזַמוּנַא עַלַא אִלְעֻרְס.
-  - ar: ما في غدا.
-    heTranslit: מַא פִי ע'ַדַא.
-  answer: 0
+    ar: أختي ولدت مبارح بالمستشفى.
+    heTranslit: אֻח'ְתִי וִלְדַת מְבַּארֵח בִּלְמֻסְתַשְׁפַא.
 - kind: say_he_to_ar
-  promptHe: הלוואי! אבל אני לא יכול היום.
+  promptHe: הם התגרשו לפני שנה, ועכשיו היא גרה עם אמא שלה
   target:
-    ar: يا ريت! بس ما بقدر اليوم.
-    heTranslit: יַא רֵית! בַּס מַא בַּאְדַר אִלְיוֹם.
+    ar: اتطلّقوا من سنة، وهلّق هي ساكنة مع إمّها.
+    heTranslit: אִתְטַלַּאוּ מִן סִנֶה, וְהַלַּא הִיֶּה סַאכְּנֶה מַע אִמְּהַא.
 - kind: speak_respond
   questionAudio:
-    ar: أختي وواحد من حيفا اتخطبوا!
-    heTranslit: אֻח'ְתִי וּוַאחַד מִן חֵיפַא אִתְח'ַטַבּוּ!
-    speaker: shir
+    ar: جدّي مات مبارح، والجنازة اليوم.
+    heTranslit: ג'ִדִּי מַאת מְבַּארֵח, וּאִלְגְ'נַאזֶה אִלְיוֹם.
+    speaker: karim
   expected:
-  - ar: الله يتمّم بخير!
-    heTranslit: אַלְלַה יְתַמֵּם בִּח'ֵיר!
-  - ar: والله؟ مبروك!
-    heTranslit: וַלְלַה? מַבְּרוּכּ!
-  promptHe: שיר מספרת שאחותה התארסה. {ברך|ברכי}.
+  - ar: الله يرحمو.
+    heTranslit: אַלְלַה יִרְחַמוֹ.
+  - ar: الله يرحمو، البقيّة بحياتك.
+    heTranslit: אַלְלַה יִרְחַמוֹ, אִלְבַּאִיֶּה בְּחַיַאתַכּ.
+  promptHe: 'כרים מספר שסבא שלו מת אתמול. {אמור|אמרי} לו: זיכרונו לברכה.'

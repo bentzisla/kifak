@@ -978,46 +978,46 @@ words:
   - { level: B1, ar: دوّر على, he: חיפש, items: [c.bdawwer_3ala_shughol], lemma: true }
   - { level: B1, ar: توظّف, he: התקבל לעבודה, items: [c.twazzaft], lemma: true }
   - { level: B1, ar: ساعات إضافية, he: שעות נוספות, items: [c.saa3aat_idaafiyye] }
-  # Planned: u40 (משפחה מורחבת ומעגל החיים, docs/07 §5)
+  # u40 (משפחה מורחבת ומעגל החיים, docs/07 §5): every planned word is taught (2026-11-30)
   - { level: B1, ar: خطوبة, he: אירוסין, items: [w.khutbe] }
   - { level: B1, ar: عريس, he: חתן, items: [w.3arees] }
   - { level: B1, ar: عروس, he: כלה, items: [w.3aroos] }
-  - { level: B1, ar: حما, he: חם (אבי בן הזוג), plan: u40 }
-  - { level: B1, ar: حماة, he: חמות, plan: u40 }
-  - { level: B1, ar: كنّة, he: כלה (אשת הבן), plan: u40 }
-  - { level: B1, ar: صهر, he: "חתן (בעל הבת), גיס", plan: u40 }
+  - { level: B1, ar: حما, he: חם (אבי בן הזוג), items: [w.hamaay], lemma: true }
+  - { level: B1, ar: حماة, he: חמות, items: [w.hamaati], lemma: true }
+  - { level: B1, ar: كنّة, he: כלה (אשת הבן), items: [w.kanne] }
+  - { level: B1, ar: صهر, he: "חתן (בעל הבת), גיס", items: [w.sihr] }
   - { level: B1, ar: نسايب, he: "מחותנים, קרובים מנישואין", items: [w.nsaayeb] }
-  - { level: B1, ar: سلفة, he: גיסה (אשת אחי הבעל), plan: u40 }
-  - { level: B1, ar: بنت خال, he: בת דוד (מצד האם), plan: u40 }
-  - { level: B1, ar: ابن أخ, he: אחיין, plan: u40 }
-  - { level: B1, ar: قرايب, he: קרובי משפחה, plan: u40 }
-  - { level: B1, ar: مجوّز, he: נשוי, plan: u40 }
-  - { level: B1, ar: أعزب, he: רווק, plan: u40 }
-  - { level: B1, ar: مطلّق, he: גרוש, plan: u40 }
-  - { level: B1, ar: أرمل, he: אלמן, plan: u40 }
-  - { level: B1, ar: خطب, he: התארס, plan: u40 }
-  - { level: B1, ar: طلّق, he: התגרש, plan: u40 }
+  - { level: B1, ar: سلفة, he: גיסה (אשת אחי הבעל), items: [w.silfe] }
+  - { level: B1, ar: بنت خال, he: בת דוד (מצד האם), items: [c.bint_khaali], lemma: true }
+  - { level: B1, ar: ابن أخ, he: אחיין, items: [c.ibn_akhooy], lemma: true }
+  - { level: B1, ar: قرايب, he: קרובי משפחה, items: [w.qaraayeb] }
+  - { level: B1, ar: مجوّز, he: נשוי, items: [w.mitjawwiz] }
+  - { level: B1, ar: أعزب, he: רווק, items: [w.a3zab] }
+  - { level: B1, ar: مطلّق, he: גרוש, items: [w.mtallaq] }
+  - { level: B1, ar: أرمل, he: אלמן, items: [w.armal] }
+  - { level: B1, ar: خطب, he: התארס, items: [c.itkhatabu, w.khateeb], lemma: true }
+  - { level: B1, ar: طلّق, he: התגרש, items: [c.ittallaqu], lemma: true }
   - { level: B1, ar: حامل, he: בהיריון, items: [w.haamil] }
-  - { level: B1, ar: ولدت, he: ילדה, plan: u40 }
-  - { level: B1, ar: توأم, he: תאומים, plan: u40 }
-  - { level: B1, ar: كبر, he: גדל, plan: u40 }
-  - { level: B1, ar: ربّى, he: גידל, plan: u40 }
-  - { level: B1, ar: مات, he: מת, plan: u40 }
-  - { level: B1, ar: جيل, he: דור, plan: u40 }
-  - { level: B1, ar: عادات, he: מנהגים, plan: u40 }
-  - { level: B1, ar: تقاليد, he: מסורות, plan: u40 }
-  - { level: B1, ar: مهر, he: מוהר, plan: u40 }
+  - { level: B1, ar: ولدت, he: ילדה, items: [c.wildat] }
+  - { level: B1, ar: توأم, he: תאומים, items: [w.to2am] }
+  - { level: B1, ar: كبر, he: גדל, items: [c.kbirt], lemma: true }
+  - { level: B1, ar: ربّى, he: גידל, items: [c.rabba] }
+  - { level: B1, ar: مات, he: מת, items: [c.maat] }
+  - { level: B1, ar: جيل, he: דור, items: [w.jeel] }
+  - { level: B1, ar: عادات, he: מנהגים, items: [w.3aadaat] }
+  - { level: B1, ar: تقاليد, he: מסורות, items: [w.taqaaleed] }
+  - { level: B1, ar: مهر, he: מוהר, items: [w.mahr] }
   - { level: B1, ar: بدلة, he: חליפה, items: [w.badle] }
-  - { level: B1, ar: خاتم, he: טבעת, plan: u40 }
-  - { level: B1, ar: زفّة, he: תהלוכת החתן, plan: u40 }
-  - { level: B1, ar: دبكة, he: דבקה, plan: u40 }
-  - { level: B1, ar: معازيم, he: מוזמנים, plan: u40 }
-  - { level: B1, ar: قاعة, he: אולם, plan: u40 }
-  - { level: B1, ar: نقوط, he: מתנת כסף בחתונה, plan: u40 }
-  - { level: B1, ar: دعوة, he: הזמנה, plan: u40 }
-  - { level: B1, ar: شهر عسل, he: ירח דבש, plan: u40 }
-  - { level: B1, ar: جنازة, he: הלוויה, plan: u40 }
-  - { level: B1, ar: تحضيرات, he: הכנות, plan: u40 }
+  - { level: B1, ar: خاتم, he: טבעת, items: [w.khaatem] }
+  - { level: B1, ar: زفّة, he: תהלוכת החתן, items: [w.zaffe] }
+  - { level: B1, ar: دبكة, he: דבקה, items: [w.dabke] }
+  - { level: B1, ar: معازيم, he: מוזמנים, items: [w.ma3aazeem] }
+  - { level: B1, ar: قاعة, he: אולם, items: [w.qaa3a] }
+  - { level: B1, ar: نقوط, he: מתנת כסף בחתונה, items: [w.nqoot] }
+  - { level: B1, ar: دعوة, he: הזמנה, items: [w.da3we] }
+  - { level: B1, ar: شهر عسل, he: ירח דבש, items: [c.shahr_3asal] }
+  - { level: B1, ar: جنازة, he: הלוויה, items: [w.jnaaze] }
+  - { level: B1, ar: تحضيرات, he: הכנות, items: [w.tahdiiraat] }
   # Planned: u41 (הוא אמר לי ש…, docs/07 §5; ADR 0034): conversation words no list had (ADR 0034 §4)
   - { level: B1, ar: قالّي إنّو, he: "אמר לי ש…", plan: u41 }
   - { level: B1, ar: حكالي, he: סיפר לי, plan: u41 }
