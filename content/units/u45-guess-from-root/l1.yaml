@@ -105,10 +105,10 @@ exercises:
   answersTranslit:
   - מסבח
 - kind: say_he_to_ar
-  promptHe: איפה הכניסה?
+  promptHe: איפה הכניסה לבריכה?
   target:
-    ar: وين المدخل؟
-    heTranslit: וֵין אִלְמַדְח'ַל?
+    ar: وين مدخل المسبح؟
+    heTranslit: וֵין מַדְח'ַל אִלְמַסְבַּח?
 - kind: speak_respond
   questionAudio:
     ar: وين الموقف؟

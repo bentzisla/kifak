@@ -58,14 +58,14 @@ exercises:
   answer: 0
 - kind: listen_type
   audio:
-    ar: غيّرت رأيي!
-    heTranslit: ע'ַיַּרְת רַאְיִי!
+    ar: غيّرت رأيي، بدّي أروح بكرا!
+    heTranslit: ע'ַיַּרְת רַאְיִי, בִּדִּי אַרוּח בֻּכְּרַא!
     speaker: majd
   answers:
-  - غيّرت رأيي
-  - غيرت رأيي
-  - غيرت رايي
-  meaningHe: שיניתי את דעתי!
+  - غيّرت رأيي بدّي أروح بكرا
+  - غيرت رأيي بدي أروح بكرا
+  - غيرت رايي بدي اروح بكرا
+  meaningHe: (מג'ד) שיניתי את דעתי, אני רוצה ללכת מחר!
 - kind: dialogue
   lines:
   - speaker: karim
@@ -116,7 +116,7 @@ exercises:
     - ar: ما تتأخّر.
       heTranslit: מַא תִתְאַחַּ'ר.
     answer: 0
-    hintHe: '{ספר|ספרי} שתיקנת את המחשב.'
+    hintHe: תיקנתי את המחשב.
   - speaker: karim
     text:
       ar: برافو! إنتَ شاطر. / برافو! إنتِ شاطرة.
@@ -166,10 +166,10 @@ exercises:
   - תאח'רת
   - תאחרת
 - kind: say_he_to_ar
-  promptHe: סידרתי את הבית
+  promptHe: סידרתי את הבית וניקיתי את המטבח
   target:
-    ar: رتّبت البيت.
-    heTranslit: רַתַּבְּת אִלְבֵּית.
+    ar: رتّبت البيت ونضّفت المطبخ.
+    heTranslit: רַתַּבְּת אִלְבֵּית וּנַצַּ'פְת אִלְמַטְבַּח'.
 - kind: say_he_to_ar
   promptHe: למדתי מהר
   target:

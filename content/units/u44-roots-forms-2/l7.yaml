@@ -63,12 +63,12 @@ exercises:
   answer: 0
 - kind: listen_type
   audio:
-    ar: ما في كهربا!
-    heTranslit: מַא פִי כַּהְרַבַּא!
+    ar: ما في كهربا بكلّ البيت!
+    heTranslit: מַא פִי כַּהְרַבַּא בְּכֻּלּ אִלְבֵּית!
     speaker: karim
   answers:
-  - ما في كهربا
-  meaningHe: אין חשמל!
+  - ما في كهربا بكل البيت
+  meaningHe: (כרים) אין חשמל בכל הבית!
 - kind: listen_select
   prompt:
     ar: التلفون انكسر، وما بيشتغل.
@@ -109,7 +109,7 @@ exercises:
     - ar: انبسطت كتير.
       heTranslit: אִנְבַּסַטְת כְּתִיר.
     answer: 0
-    hintHe: '{ספר|ספרי} שהשתמשת בטלפון.'
+    hintHe: השתמשתי בטלפון.
   - speaker: karim
     text:
       ar: برافو!
@@ -149,10 +149,10 @@ exercises:
   answersTranslit:
   - אסתעמלת
 - kind: say_he_to_ar
-  promptHe: חיכיתי שעה
+  promptHe: חיכיתי שעה, ואף אחד לא בא
   target:
-    ar: استنّيت ساعة.
-    heTranslit: אִסְתַנֵּית סַאעַה.
+    ar: استنّيت ساعة، وما حدا إجا.
+    heTranslit: אִסְתַנֵּית סַאעַה, וּמַא חַדַא אִגַ'א.
 - kind: say_he_to_ar
   promptHe: השתמשתי בטלפון
   target:

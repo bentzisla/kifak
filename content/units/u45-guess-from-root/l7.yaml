@@ -46,13 +46,13 @@ exercises:
   answer: 0
 - kind: listen_type
   audio:
-    ar: الشبّاك مكسور.
-    heTranslit: אִשֻּׁבַּאכּ מַכְּסוּר.
+    ar: الشبّاك مكسور من مبارح.
+    heTranslit: אִשֻּׁבַּאכּ מַכְּסוּר מִן מְבַּארֵח.
     speaker: karim
   answers:
-  - الشبّاك مكسور
-  - الشباك مكسور
-  meaningHe: החלון שבור.
+  - الشبّاك مكسور من مبارح
+  - الشباك مكسور من مبارح
+  meaningHe: (כרים) החלון שבור מאתמול.
 - kind: dialogue
   lines:
   - speaker: majd
@@ -89,7 +89,7 @@ exercises:
     - ar: بدّي مشروب.
       heTranslit: בִּדִּי מַשְרוּבּ.
     answer: 0
-    hintHe: '{אמור|אמרי} שאת{ה|} מחיפה, ו{שאל|שאלי} אותו.'
+    hintHe: אני מחיפה. ואתה?
   - speaker: majd
     text:
       ar: أنا نصراوي.
@@ -105,14 +105,14 @@ exercises:
     hintHe: כלומר מנצרת!
 - kind: listen_select
   prompt:
-    ar: ممنوع الأكل بالمسبح.
-    heTranslit: מַמְנוּע אִלְאַכֶל בִּלְמַסְבַּח.
+    ar: ممنوع الأكل بالمسبح، يا ولاد!
+    heTranslit: מַמְנוּע אִלְאַכֶל בִּלְמַסְבַּח, יַא וְלַאד!
     speaker: karim
   options:
-  - אסור לאכול בבריכה.
-  - מותר לשתות בבריכה.
-  - הבריכה סגורה.
-  - המטבח ליד הבריכה.
+  - אסור לאכול בבריכה, ילדים!
+  - מותר לאכול בבריכה, ילדים!
+  - הבריכה סגורה, ילדים!
+  - ילדים, בואו לאכול ליד הבריכה!
   answer: 0
 - kind: type_ar
   promptHe: כניסה
@@ -146,10 +146,10 @@ exercises:
   answersTranslit:
   - מכסור
 - kind: say_he_to_ar
-  promptHe: בחניון, ליד הכניסה
+  promptHe: המכונית בחניון, ליד הכניסה
   target:
-    ar: بالموقف، جنب المدخل.
-    heTranslit: בִּלְמַוְאַף, גַ'נְבּ אִלְמַדְח'ַל.
+    ar: السيّارة بالموقف، جنب المدخل.
+    heTranslit: אִסַּיַּארַה בִּלְמַוְאַף, גַ'נְבּ אִלְמַדְח'ַל.
 - kind: say_he_to_ar
   promptHe: החלון שבור
   target:

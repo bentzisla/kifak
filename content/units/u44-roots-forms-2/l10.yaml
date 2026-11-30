@@ -59,7 +59,7 @@ exercises:
     - ar: اجتمعنا كلّنا.
       heTranslit: אִגְ'תַמַעְנַא כֻּלְּנַא.
     answer: 0
-    hintHe: '{אמור|אמרי} שניסית הכול.'
+    hintHe: כן, ניסיתי הכול.
   - speaker: majd
     text:
       ar: طيّب، بيجي الفنّي بكرا.
@@ -89,7 +89,7 @@ exercises:
       ar: يسلمو كتير.
       heTranslit: יִסְלַמוּ כְּתִיר.
     userTask: speak
-    hintHe: '{אמור|אמרי}: תודה רבה.'
+    hintHe: תודה רבה.
 - kind: listen_select
   prompt:
     ar: الفنّي بيجي بكرا الصبح.
@@ -112,10 +112,10 @@ exercises:
   - הטלפון עובד מצוין.
   answer: 0
 - kind: say_he_to_ar
-  promptHe: הטלפון לא עובד
+  promptHe: הטלפון לא עובד מאתמול
   target:
-    ar: التلفون ما بيشتغل.
-    heTranslit: אִתִּלִפוֹן מַא בִּישְתְע'ֵל.
+    ar: التلفون ما بيشتغل من مبارح.
+    heTranslit: אִתִּלִפוֹן מַא בִּישְתְע'ֵל מִן מְבַּארֵח.
 - kind: tile_build
   promptHe: חיכיתי כל היום
   answer:

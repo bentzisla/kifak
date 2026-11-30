@@ -117,10 +117,10 @@ exercises:
   - مكسور
   - لاعب
 - kind: say_he_to_ar
-  promptHe: הבנתי מהשורש
+  promptHe: הבנתי את המילה מהשורש
   target:
-    ar: فهمت من الجذر.
-    heTranslit: פְהִמְת מִן אִלְגִ'דְר.
+    ar: فهمت الكلمة من الجذر.
+    heTranslit: פְהִמְת אִלְכִּלְמֶה מִן אִלְגִ'דְר.
 - kind: speak
   target:
     ar: لعب، لاعب، ملعب.

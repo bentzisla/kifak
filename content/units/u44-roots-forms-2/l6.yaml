@@ -135,8 +135,8 @@ exercises:
     heTranslit: עַלַא אִשֻּׁע'וֹל.
   - ar: على البحر.
     heTranslit: עַלַא אִלְבַּחְר.
-  - ar: على الفندق.
-    heTranslit: עַלַא אִלְפֻנְדֻא.
+  - ar: على المدرسة.
+    heTranslit: עַלַא אִלְמַדְרַסֶה.
   answer: 0
 - kind: speak_respond
   questionAudio:

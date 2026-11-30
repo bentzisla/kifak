@@ -52,7 +52,7 @@ exercises:
     - ar: خالي نجّار.
       heTranslit: ח'ַאלִי נַגַּ'אר.
     answer: 0
-    hintHe: '{קרא|קראי} את השלט: אסור לאכול בפנים.'
+    hintHe: אסור לאכול בפנים.
   - speaker: rana
     text:
       ar: صح! بس مسموح تشرب. / صح! بس مسموح تشربي.
@@ -89,7 +89,7 @@ exercises:
       ar: يسلمو!
       heTranslit: יִסְלַמוּ!
     userTask: speak
-    hintHe: '{אמור|אמרי}: תודה!'
+    hintHe: תודה!
 - kind: listen_select
   prompt:
     ar: المسبح مفتوح لحدّ الساعة ستّة.

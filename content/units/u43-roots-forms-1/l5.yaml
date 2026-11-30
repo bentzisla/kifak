@@ -61,7 +61,7 @@ exercises:
     - ar: نضّفت البيت.
       heTranslit: נַצַּ'פְת אִלְבֵּית.
     answer: 0
-    hintHe: '{אמור|אמרי} שניסית הכול.'
+    hintHe: כן, ניסיתי הכול.
   - speaker: abu_samir
     text:
       ar: ما تخاف، بصلّح التلفون بكرا. / ما تخافي، بصلّح التلفون بكرا.
@@ -91,7 +91,7 @@ exercises:
       ar: تمام. يسلمو!
       heTranslit: תַמַאם. יִסְלַמוּ!
     userTask: speak
-    hintHe: '{אמור|אמרי}: מצוין. תודה!'
+    hintHe: מצוין. תודה!
 - kind: translate_select
   promptHe: ניסיתי הכול
   options:
@@ -133,10 +133,10 @@ exercises:
   - ג'רבת
   - גרבת
 - kind: say_he_to_ar
-  promptHe: אני {מתקן|מתקנת} את המחשב
+  promptHe: אני אתקן את המחשב מחר
   target:
-    ar: بصلّح الكمبيوتر.
-    heTranslit: בַּצַלֵּח אִלְכּוֹמְפְּיוּטֶר.
+    ar: بصلّح الكمبيوتر بكرا.
+    heTranslit: בַּצַלֵּח אִלְכּוֹמְפְּיוּטֶר בֻּכְּרַא.
 - kind: speak_respond
   questionAudio:
     ar: جرّبت كلّ إشي؟ / جرّبتي كلّ إشي؟

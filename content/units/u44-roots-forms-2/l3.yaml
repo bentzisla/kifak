@@ -16,14 +16,14 @@ exercises:
   item: g.ifta3al
 - kind: listen_select
   prompt:
-    ar: الكمبيوتر ما بيشتغل.
-    heTranslit: אִלְכּוֹמְפְּיוּטֶר מַא בִּישְתְע'ֵל.
+    ar: الكمبيوتر ما بيشتغل من الصبح.
+    heTranslit: אִלְכּוֹמְפְּיוּטֶר מַא בִּישְתְע'ֵל מִן אִצֻּבְּח.
     speaker: karim
   options:
-  - המחשב לא עובד.
+  - המחשב לא עובד מהבוקר.
   - אני לא עובד היום.
   - המחשב חדש.
-  - תיקנתי את המחשב.
+  - תיקנתי את המחשב בבוקר.
   answer: 0
 - kind: intro_card
   item: c.ijtama3na

@@ -20,14 +20,14 @@ exercises:
   item: w.maktoob
 - kind: listen_select
   prompt:
-    ar: شو مكتوب هون؟
-    heTranslit: שוּ מַכְּתוּבּ הוֹן?
+    ar: شو مكتوب هون على الباب؟
+    heTranslit: שוּ מַכְּתוּבּ הוֹן עַלַא אִלְבַּאבּ?
     speaker: karim
   options:
-  - מה כתוב פה?
-  - מי כתב את זה?
-  - איפה המשרד?
-  - מה שבור פה?
+  - מה כתוב פה על הדלת?
+  - מי כתב את זה על הדלת?
+  - איפה הדלת של המשרד?
+  - מה שבור פה בדלת?
   answer: 0
 - kind: intro_card
   item: w.maksoor
@@ -91,10 +91,10 @@ exercises:
   answersTranslit:
   - מכתוב
 - kind: say_he_to_ar
-  promptHe: הטלפון שבור
+  promptHe: הטלפון שבור, הוא לא עובד
   target:
-    ar: التلفون مكسور.
-    heTranslit: אִתִּלִפוֹן מַכְּסוּר.
+    ar: التلفون مكسور، ما بيشتغل.
+    heTranslit: אִתִּלִפוֹן מַכְּסוּר, מַא בִּישְתְע'ֵל.
 - kind: say_he_to_ar
   promptHe: מה כתוב פה?
   target:

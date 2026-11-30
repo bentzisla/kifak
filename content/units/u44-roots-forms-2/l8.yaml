@@ -27,14 +27,14 @@ exercises:
     speaker: umm_samir
 - kind: listen_select
   prompt:
-    ar: مين كسر الكاسة؟
-    heTranslit: מִין כַּסַר אִלְכַּאסֶה?
+    ar: مين كسر الكاسة؟ كانت جديدة!
+    heTranslit: מִין כַּסַר אִלְכַּאסֶה? כַּאנַת ג'דִידֶה!
     speaker: umm_samir
   options:
-  - מי שבר את הכוס?
-  - איפה הכוס?
-  - הכוס נשברה.
-  - מי רוצה כוס?
+  - מי שבר את הכוס? היא הייתה חדשה!
+  - איפה הכוס? היא הייתה חדשה!
+  - הכוס נשברה, אבל היא הייתה ישנה.
+  - מי רוצה כוס חדשה?
   answer: 0
 - kind: fill_gap
   sentence:
@@ -83,10 +83,10 @@ exercises:
   - انكسرت
   - صحن
 - kind: say_he_to_ar
-  promptHe: הצלחת נשברה
+  promptHe: הצלחת נשברה במטבח
   target:
-    ar: الصحن انكسر.
-    heTranslit: אִצַּחְן אִנְכַּסַר.
+    ar: الصحن انكسر بالمطبخ.
+    heTranslit: אִצַּחְן אִנְכַּסַר בִּלְמַטְבַּח'.
 - kind: type_ar
   promptHe: נשבר
   answers:

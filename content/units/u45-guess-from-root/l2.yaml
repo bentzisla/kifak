@@ -97,10 +97,10 @@ exercises:
     ar: أخوي لاعب كورة.
     heTranslit: אַח'וּי לַאעֵבּ כּוֹרַה.
 - kind: say_he_to_ar
-  promptHe: הדוד שלי נגר
+  promptHe: הדוד שלי נגר בנצרת
   target:
-    ar: خالي نجّار.
-    heTranslit: ח'ַאלִי נַגַּ'אר.
+    ar: خالي نجّار بالناصرة.
+    heTranslit: ח'ַאלִי נַגַּ'אר בִּנַּאצְרַה.
 - kind: say_he_to_ar
   promptHe: למדתי הרבה
   target:

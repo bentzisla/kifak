@@ -56,7 +56,7 @@ exercises:
     - ar: أنا نصراوي.
       heTranslit: אַנַא נַצְרַאוִי.
     answer: 0
-    hintHe: '{אמור|אמרי}: אה! אז אני לא יכול{|ה} לאכול פה.'
+    hintHe: 'אה! אז אני לא יכול{|ה} לאכול פה.'
   - speaker: rana
     text:
       ar: برافو! عرفت من الجذر. / برافو! عرفتي من الجذر.
@@ -86,7 +86,7 @@ exercises:
       ar: يسلمو كتير.
       heTranslit: יִסְלַמוּ כְּתִיר.
     userTask: speak
-    hintHe: '{אמור|אמרי}: תודה רבה.'
+    hintHe: תודה רבה.
 - kind: translate_select
   promptHe: מה פירוש המילה הזאת?
   options:
@@ -113,10 +113,10 @@ exercises:
   - مخرج
   - كاتب
 - kind: say_he_to_ar
-  promptHe: מה כתוב פה?
+  promptHe: מה כתוב פה בערבית?
   target:
-    ar: شو مكتوب هون؟
-    heTranslit: שוּ מַכְּתוּבּ הוֹן?
+    ar: شو مكتوب هون بالعربي؟
+    heTranslit: שוּ מַכְּתוּבּ הוֹן בִּלְעַרַבִּי?
 - kind: speak_respond
   questionAudio:
     ar: فهمت الكلمة؟ / فهمتي الكلمة؟

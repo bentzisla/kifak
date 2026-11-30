@@ -58,7 +58,7 @@ exercises:
     - ar: تأخّرت.
       heTranslit: תְאַחַּ'רְת.
     answer: 0
-    hintHe: '{ספר|ספרי} שלמדת בטלפון ובעבודה.'
+    hintHe: למדתי בטלפון, ובעבודה.
   - speaker: rana
     text:
       ar: 'منيح. احكي: كلّ إشي تغيّر.'
@@ -88,7 +88,7 @@ exercises:
       ar: كلّ إشي تغيّر! تعوّدت.
       heTranslit: כֻּלּ אִשִי תְע'ַיַּר! תְעַוַּדְת.
     userTask: speak
-    hintHe: '{אמור|אמרי} שוב, מהר: הכול השתנה! ואז: התרגלתי.'
+    hintHe: הכול השתנה! התרגלתי.
 - kind: listen_select
   prompt:
     ar: جرّب كمان مرّة، شوي شوي.

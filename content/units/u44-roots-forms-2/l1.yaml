@@ -36,14 +36,14 @@ exercises:
   item: c.kasart
 - kind: listen_select
   prompt:
-    ar: كسرت الكاسة!
-    heTranslit: כַּסַרְת אִלְכַּאסֶה!
+    ar: كسرت الكاسة بالغلط! آسفة.
+    heTranslit: כַּסַרְת אִלְכַּאסֶה בִּלְע'ַלַט! אַסְפֶה.
     speaker: judy
   options:
-  - שברתי את הכוס!
-  - הכוס נשברה מעצמה.
-  - קניתי כוס חדשה!
-  - תביאי לי כוס.
+  - שברתי את הכוס בטעות! סליחה.
+  - הכוס נשברה מעצמה, זה לא אני!
+  - קניתי כוס חדשה! סליחה.
+  - תביאי לי כוס, בבקשה.
   answer: 0
 - kind: intro_card
   item: c.inkasar
@@ -108,10 +108,10 @@ exercises:
   - כאסה
   - כאסי
 - kind: say_he_to_ar
-  promptHe: שברתי את הכוס
+  promptHe: שברתי את הכוס החדשה
   target:
-    ar: كسرت الكاسة.
-    heTranslit: כַּסַרְת אִלְכַּאסֶה.
+    ar: كسرت الكاسة الجديدة.
+    heTranslit: כַּסַרְת אִלְכַּאסֶה אִלְגְ'דִידֶה.
 - kind: speak
   target:
     ar: الصحن انكسر.
