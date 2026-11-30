@@ -70,6 +70,8 @@ const REFERENT = [
   'w.khateeb', 'w.ma3zoom', 'w.mtallaq', 'w.armal', 'c.maat', 'c.rabba',
   // u41: "here, around" (said of a third person: كريم موجود؟)
   'w.mawjood',
+  // u42: "long time no see!", said to a man or a woman (D12)
+  'c.min_zamaan_ma_shuftak',
   // u50: expired, original, official (said of a document, masculine or feminine)
   'w.mintihi', 'w.asli', 'w.rasmi',
   // u51: sunny, cloudy, warm, wet, dry (said of the weather or a thing); a tourist, a guide (a man or a woman)

@@ -1,0 +1,172 @@
+id: u42.l1
+type: frame
+titleHe: כבר שנה ש…
+newItems:
+- g.saarli
+- c.saarli
+- c.saarlo
+- c.saarilha
+- c.addesh_saarlak
+- c.saarli_sane_bat3allam
+- c.min_zamaan
+reviewItems:
+- c.saarli_sa3a_bastanna
+- g.saar_become
+- w.zamaan
+- w.sana
+- w.shahr
+- w.yomeen
+- w.sa3a
+- w.nuss
+- c.bat3allam_3arabi
+- w.arabi
+- c.btishtghil
+- w.saakin
+- w.mareed
+- w.jamb
+- w.bank
+- w.baas
+- w.haifa
+- w.hon
+- w.aasef
+- w.addesh
+exercises:
+- kind: intro_card
+  item: g.saarli
+- kind: tip_card
+  titleHe: כבר שעה, כבר שנה
+  bodyHe: |-
+    בעברית אומרים "אני מחכה כבר שעה", ובערבית מתחילים בזמן: {ar:صارلي ساعة بستنّى}. זה ה-{ar:صار} שמכירים (נהיה, קרה) ועוד {ar:لي}, כאילו "נהייתה לי שעה".
+    אחרי הזמן בא הפועל בהווה, עם {ar:ب}: {ar:صارلي سنة بتعلّم عربيّ} = {אני לומד|אני לומדת} ערבית כבר שנה.
+    על מישהו אחר משנים רק את הסוף: {ar:صارلو} (הוא), {ar:صارلها} (היא), {ar:صارلك} (אתה), {ar:صارلِك} (את).
+  examples:
+  - ar: صارلي ساعة بستنّى جنب البنك.
+    heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא גַ'נְבּ אִלְבַּנְכּ.
+    meaningHe: אני מחכה כבר שעה ליד הבנק.
+    speaker: gilad
+  - ar: سميرة صارلها سنة ساكنة بحيفا.
+    heTranslit: סַמִירַה צַארִלְהַא סִנֶה סַאכְּנֶה בְּחֵיפַא.
+    meaningHe: סמירה גרה בחיפה כבר שנה.
+    speaker: shir
+- kind: intro_card
+  item: c.saarli
+- kind: listen_select
+  prompt:
+    ar: صارلي ساعة بستنّى الباص هون.
+    heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא אִלְבַּאס הוֹן.
+    speaker: gilad
+  options:
+  - אני מחכה פה לאוטובוס כבר שעה.
+  - חיכיתי פה לאוטובוס שעה, ואז הלכתי.
+  - האוטובוס יגיע לפה בעוד שעה.
+  - הוא מחכה פה לאוטובוס כבר שעה.
+  answer: 0
+  explainHe: '{ar:صارلي ساعة} = כבר שעה (אני), ו-{ar:بستنّى} = אני מחכה, בהווה: עדיין מחכים. על "הוא" היה {ar:صارلو}.'
+- kind: intro_card
+  item: c.saarlo
+- kind: intro_card
+  item: c.saarilha
+- kind: fill_gap
+  sentence:
+    ar: كريم صارلو يومين مريض بالبيت.
+    heTranslit: כַּרִים צַארְלוֹ יוֹמֵין מַרִיץ' בִּלְבֵּית.
+    speaker: shir
+  gapIndex: 1
+  options:
+  - صارلو
+  - صارلها
+  - صارلي
+  answer: 0
+  meaningHe: כרים חולה בבית כבר יומיים.
+  explainHe: 'כרים הוא "הוא", ולכן {ar:صارلو}. {ar:صارلها} = היא כבר, ו-{ar:صارلي} = אני כבר.'
+- kind: intro_card
+  item: c.addesh_saarlak
+- kind: listen_select
+  prompt:
+    ar: كريم، قدّيش صارلك بتشتغل بحيفا؟
+    heTranslit: כַּרִים, אַדֵּיש צַארְלַכּ בְּתִשְתְע'ֵל בְּחֵיפַא?
+    speaker: samira
+  options:
+  - כרים, כמה זמן אתה כבר עובד בחיפה?
+  - כרים, כמה שעות אתה עובד בחיפה?
+  - כרים, כמה זמן אתה כבר גר בחיפה?
+  - כרים, מתי אתה נוסע לחיפה?
+  answer: 0
+  explainHe: '{ar:قدّيش صارلك} = כמה זמן אתה כבר, ו-{ar:بتشتغل} = אתה עובד. לאישה: {ar:قدّيش صارلِك بتشتغلي؟}'
+- kind: intro_card
+  item: c.saarli_sane_bat3allam
+- kind: intro_card
+  item: c.min_zamaan
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: صارلي سنة
+      heTranslit: צַארְלִי סִנֶה
+    he: כבר שנה (אני)
+  - ar:
+      ar: صارلو يومين
+      heTranslit: צַארְלוֹ יוֹמֵין
+    he: כבר יומיים (הוא)
+  - ar:
+      ar: صارلها شهر
+      heTranslit: צַארִלְהַא שַהְר
+    he: כבר חודש (היא)
+  - ar:
+      ar: من زمان
+      heTranslit: מִן זַמַאן
+    he: מזמן
+  - ar:
+      ar: صارلي ساعة بستنّى
+      heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא
+    he: אני מחכה כבר שעה
+- kind: tile_build
+  promptHe: '{אני לומד|אני לומדת} ערבית כבר שנה'
+  answer:
+    ar: صارلي سنة بتعلّم عربيّ.
+    heTranslit: צַארְלִי סִנֶה בִּתְעַלַּם עַרַבִּי.
+  distractors:
+  - صارلو
+  - شهر
+- kind: listen_type
+  audio:
+    ar: أنا بعرف سميرة من زمان.
+    heTranslit: אַנַא בַּעְרֵף סַמִירַה מִן זַמַאן.
+    speaker: shir
+  answers:
+  - أنا بعرف سميرة من زمان
+  meaningHe: (שיר) אני מכירה את סמירה מזמן.
+- kind: say_he_to_ar
+  promptHe: אני מחכה כבר שעה
+  target:
+    ar: صارلي ساعة بستنّى.
+    heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא.
+- kind: say_he_to_ar
+  promptHe: הוא חולה כבר יומיים
+  target:
+    ar: صارلو يومين مريض.
+    heTranslit: צַארְלוֹ יוֹמֵין מַרִיץ'.
+- kind: speak_respond
+  questionAudio:
+    ar: قدّيش صارلك ساكن هون؟ / قدّيش صارلِك ساكنة هون؟
+    heTranslit: אַדֵּיש צַארְלַכּ סַאכֶּן הוֹן? / אַדֵּיש צַארְלִכּ סַאכְּנֶה הוֹן?
+    speaker: samira
+    byGender:
+      m:
+        ar: قدّيش صارلك ساكن هون؟
+        heTranslit: אַדֵּיש צַארְלַכּ סַאכֶּן הוֹן?
+      f:
+        ar: قدّيش صارلِك ساكنة هون؟
+        heTranslit: אַדֵּיש צַארְלִכּ סַאכְּנֶה הוֹן?
+  expected:
+  - ar: صارلي سنة ساكن هون. / صارلي سنة ساكنة هون.
+    heTranslit: צַארְלִי סִנֶה סַאכֶּן הוֹן. / צַארְלִי סִנֶה סַאכְּנֶה הוֹן.
+    byGender:
+      m:
+        ar: صارلي سنة ساكن هون.
+        heTranslit: צַארְלִי סִנֶה סַאכֶּן הוֹן.
+      f:
+        ar: صارلي سنة ساكنة هون.
+        heTranslit: צַארְלִי סִנֶה סַאכְּנֶה הוֹן.
+  - ar: صارلي سنة.
+    heTranslit: צַארְלִי סִנֶה.
+  promptHe: 'סמירה שואלת כמה זמן {אתה גר|את גרה} פה. {ענה|עני}: {אני גר|אני גרה} פה כבר שנה.'

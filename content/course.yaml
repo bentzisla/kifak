@@ -208,6 +208,7 @@ sections:
     dir: u41-reported-speech
   - id: u42
     titleHe: כמה זמן? התחיל, המשיך, הפסיק
+    dir: u42-how-long
   checkpoint:
     id: cp5
     titleHe: 'Checkpoint 5: חוויה + תוכנית + פתרון בעיה (2–3 דקות)'

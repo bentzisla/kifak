@@ -1,0 +1,166 @@
+id: u42.l3
+type: grammar
+titleHe: התחיל, המשיך, הפסיק
+newItems:
+- g.aspect
+- c.ballash
+- c.ballasht_at3allam
+- c.dall_yistanna
+- c.battal
+- c.battalt
+- c.saar_yihki
+reviewItems:
+- g.saar_become
+- c.yalla_nballish
+- c.emta_bballish
+- c.saarli_sa3a_bastanna
+- c.btishtghil
+- w.matam
+- w.shahreen
+- w.ahwe
+- w.leel
+- w.ibri
+- w.arabi
+- w.mneeh
+- w.7ada
+- c.ija
+- w.bank
+- c.lissa
+- w.kteer
+- w.sana
+- w.sa3a
+exercises:
+- kind: intro_card
+  item: g.aspect
+- kind: tip_card
+  titleHe: בלי ב
+  bodyHe: |-
+    אחרי {ar:بلّش} (התחיל), {ar:ضلّ} (המשיך), {ar:بطّل} (הפסיק) ו-{ar:صار} בא פועל בלי {ar:ب}, בצורת הבקשה, כמו אחרי {ar:بدّي}:
+    - {ar:بلّش يشتغل} = הוא התחיל לעבוד
+    - {ar:بطّلت أشرب قهوة} = הפסקתי לשתות קפה
+    - {ar:صار يحكي عبراني} = הוא התחיל לדבר עברית, ועכשיו הוא מדבר
+    שני הפעלים באותו גוף: {ar:بلّش يشتغل} = הוא התחיל לעבוד, ו-{ar:بلّشت أشتغل} = התחלתי לעבוד (מילה במילה: "התחלתי אעבוד").
+  examples:
+  - ar: بلّشت أتعلّم عربيّ من سنة.
+    heTranslit: בַּלַּשְת אַתְעַלַּם עַרַבִּי מִן סִנֶה.
+    meaningHe: התחלתי ללמוד ערבית לפני שנה.
+    speaker: shir
+  - ar: أبو سمير بطّل يشتغل بالليل.
+    heTranslit: אַבּוּ סַמִיר בַּטַּל יִשְׁתְעֵ'ל בִּלֵּיל.
+    meaningHe: אבו סמיר הפסיק לעבוד בלילה.
+    speaker: umm_samir
+- kind: intro_card
+  item: c.ballash
+- kind: listen_select
+  prompt:
+    ar: مجد بلّش يشتغل بالمطعم من شهرين.
+    heTranslit: מַג'ְד בַּלַּש יִשְׁתְעֵ'ל בִּלְמַטְעַם מִן שַהְרֵין.
+    speaker: samira
+  options:
+  - מג'ד התחיל לעבוד במסעדה לפני חודשיים.
+  - מג'ד הפסיק לעבוד במסעדה לפני חודשיים.
+  - מג'ד עובד במסעדה כבר שנתיים.
+  - מג'ד יתחיל לעבוד במסעדה בעוד חודשיים.
+  answer: 0
+  explainHe: '{ar:بلّش} = הוא התחיל, ואחריו {ar:يشتغل} בלי {ar:ب}: התחיל לעבוד. {ar:من شهرين} = לפני חודשיים.'
+- kind: intro_card
+  item: c.ballasht_at3allam
+- kind: intro_card
+  item: c.battal
+- kind: intro_card
+  item: c.battalt
+- kind: fill_gap
+  sentence:
+    ar: بطّلت أشرب قهوة بالليل.
+    heTranslit: בַּטַּלְת אַשְרַבּ אַהְוֶה בִּלֵּיל.
+    speaker: shir
+  gapIndex: 0
+  options:
+  - بطّلت
+  - بلّشت
+  - بطّل
+  answer: 0
+  meaningHe: הפסקתי לשתות קפה בלילה.
+  explainHe: '{ar:بطّلت} = הפסקתי, ואחריו {ar:أشرب} (שאשתה), גם הוא על "אני". {ar:بطّل} = הוא הפסיק, ו-{ar:بلّشت} = התחלתי, ההפך.'
+- kind: intro_card
+  item: c.dall_yistanna
+- kind: intro_card
+  item: c.saar_yihki
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بلّش
+      heTranslit: בַּלַּש
+    he: הוא התחיל
+  - ar:
+      ar: بطّل
+      heTranslit: בַּטַּל
+    he: הוא הפסיק
+  - ar:
+      ar: ضلّ يستنّى
+      heTranslit: צַ'ל יִסְתַנַּא
+    he: הוא המשיך לחכות
+  - ar:
+      ar: صار يحكي
+      heTranslit: צַאר יִחְכִּי
+    he: הוא התחיל לדבר
+  - ar:
+      ar: بلّشت أتعلّم
+      heTranslit: בַּלַּשְת אַתְעַלַּם
+    he: התחלתי ללמוד
+- kind: tile_build
+  promptHe: התחלתי ללמוד ערבית לפני שנה
+  answer:
+    ar: بلّشت أتعلّم عربيّ من سنة.
+    heTranslit: בַּלַּשְת אַתְעַלַּם עַרַבִּי מִן סִנֶה.
+  distractors:
+  - بتعلّم
+  - بطّلت
+- kind: read_select
+  prompt:
+    ar: مجد صار يحكي عبراني منيح.
+    heTranslit: מַג'ְד צַאר יִחְכִּי עִבְּרַאנִי מְנִיח.
+    speaker: karim
+  options:
+  - מג'ד התחיל לדבר עברית טוב.
+  - מג'ד הפסיק לדבר עברית.
+  - מג'ד רוצה ללמוד עברית.
+  - פעם מג'ד דיבר עברית טוב.
+  answer: 0
+  explainHe: '{ar:صار يحكي} = התחיל לדבר, ועכשיו הוא מדבר. {ar:عبراني} = עברית.'
+- kind: listen_type
+  audio:
+    ar: ضلّ يستنّى ساعة، وما حدا إجا.
+    heTranslit: צַ'ל יִסְתַנַּא סַאעַה, וּמַא חַדַא אִגַ'א.
+    speaker: abu_samir
+  answers:
+  - ضلّ يستنّى ساعة وما حدا إجا
+  meaningHe: (אבו סמיר) הוא חיכה וחיכה שעה, ואף אחד לא בא.
+- kind: say_he_to_ar
+  promptHe: הוא התחיל לעבוד בבנק
+  target:
+    ar: بلّش يشتغل بالبنك.
+    heTranslit: בַּלַּש יִשְׁתְעֵ'ל בִּלְבַּנְכּ.
+- kind: say_he_to_ar
+  promptHe: הפסקתי לעבוד בלילה
+  target:
+    ar: بطّلت أشتغل بالليل.
+    heTranslit: בַּטַּלְת אַשְׁתְעֵ'ל בִּלֵּיל.
+- kind: speak_respond
+  questionAudio:
+    ar: إنتَ لسّا بتشرب قهوة كتير؟ / إنتِ لسّا بتشربي قهوة كتير؟
+    heTranslit: אִנְתֶה לִסַּא בְּתִשְרַבּ אַהְוֶה כְּתִיר? / אִנְתִ לִסַּא בְּתִשְרְבִּי אַהְוֶה כְּתִיר?
+    speaker: shir
+    byGender:
+      m:
+        ar: إنتَ لسّا بتشرب قهوة كتير؟
+        heTranslit: אִנְתֶה לִסַּא בְּתִשְרַבּ אַהְוֶה כְּתִיר?
+      f:
+        ar: إنتِ لسّا بتشربي قهوة كتير؟
+        heTranslit: אִנְתִ לִסַּא בְּתִשְרְבִּי אַהְוֶה כְּתִיר?
+  expected:
+  - ar: لأ، بطّلت أشرب قهوة!
+    heTranslit: לַאא, בַּטַּלְת אַשְרַבּ אַהְוֶה!
+  - ar: لأ، بطّلت.
+    heTranslit: לַאא, בַּטַּלְת.
+  promptHe: 'שיר שואלת אם {אתה עדיין שותה|את עדיין שותה} הרבה קפה. {ענה|עני}: לא, הפסקתי לשתות קפה!'

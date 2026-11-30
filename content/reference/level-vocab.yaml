@@ -1033,14 +1033,14 @@ words:
   - { level: B1, ar: عيب, he: "לא יפה, בושה", items: [w.3eib] }
   - { level: B1, ar: روّق, he: תירגע, items: [c.rawwi2] }
   - { level: B1, ar: يا ربّ, he: "הלוואי, אלוהים", items: [c.ya_rabb] }
-  # Planned: u42 (כמה זמן? התחיל, המשיך, הפסיק, docs/07 §5; ADR 0034)
-  - { level: B1, ar: صارلي, he: "כבר (זמן) ש…", plan: u42 }
-  - { level: B1, ar: من زمان, he: "מזמן, הרבה זמן", plan: u42 }
-  - { level: B1, ar: فترة, he: תקופה, plan: u42 }
-  - { level: B1, ar: آخر مرّة, he: בפעם האחרונה, plan: u42 }
-  - { level: B1, ar: كلّ مرّة, he: כל פעם, plan: u42 }
-  - { level: B1, ar: بطّل, he: הפסיק, plan: u42 }
-  - { level: B1, ar: حلّ, he: פתרון, plan: u42 }
+  # u42 (כמה זמן? התחיל, המשיך, הפסיק, docs/07 §5; ADR 0034): every planned word is taught (2026-11-30)
+  - { level: B1, ar: صارلي, he: "כבר (זמן) ש…", items: [c.saarli] }
+  - { level: B1, ar: من زمان, he: "מזמן, הרבה זמן", items: [c.min_zamaan] }
+  - { level: B1, ar: فترة, he: תקופה, items: [w.fatra] }
+  - { level: B1, ar: آخر مرّة, he: בפעם האחרונה, items: [c.aakher_marra] }
+  - { level: B1, ar: كلّ مرّة, he: כל פעם, items: [c.kull_marra] }
+  - { level: B1, ar: بطّل, he: הפסיק, items: [c.battal] }
+  - { level: B1, ar: حلّ, he: פתרון, items: [w.hall] }
   # B1+ (Section 6, docs/07 §5); its full list is still to write. These are the words the B1 list planned for the
   # errands and trips units, which ADR 0034 moved from u41-u42 to u50-u51.
   # u50 (סידורים ובירוקרטיה, docs/07 §5): every planned word is taught (2026-11-30)

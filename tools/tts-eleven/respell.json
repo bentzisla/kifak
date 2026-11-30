@@ -1964,5 +1964,19 @@
   "send": "إضُّهُرْ",
   "heard": false,
   "note": "noon, in بعد الظهر (u41.l8, 2026-11-30); ظ said z, so ض, as in وظيفة, موظّفة, توظّفت and منظر, with the article assimilated as in إصُّبْحْ. Not heard yet: wip-takes/u41/alt-r2.json sends the line with the vowelling's spelling."
+ },
+ {
+  "ar": "ما",
+  "heTranslit": "מַאשַאלְלַה",
+  "send": "مَا",
+  "heard": false,
+  "note": "not, in ما شاء الله, whose heTranslit is one word (מַאשַאלְלַה) for three Arabic words, so the line is not aligned and goes out plain; مَا شَاءْ الله won 4 of 5 lines in u07/u08 round 2 (FIXES.md, Ben 2026-11-29). With the row for شاء it sends that spelling (u42.l5, l6, l8, l13, 2026-11-30). Not heard yet."
+ },
+ {
+  "ar": "شاء",
+  "heTranslit": "מַאשַאלְלַה",
+  "send": "شَاءْ",
+  "heard": false,
+  "note": "will (of God), in ما شاء الله, whose heTranslit is one word (מַאשַאלְלַה) for three Arabic words, so the line is not aligned and goes out plain; مَا شَاءْ الله won 4 of 5 lines in u07/u08 round 2 (FIXES.md, Ben 2026-11-29). With the row for شاء it sends that spelling (u42.l5, l6, l8, l13, 2026-11-30). Not heard yet."
  }
 ]
