@@ -63,5 +63,20 @@
   "text": "إِتِّلِفُونْ مَا بِيشْتْغِلْ مِنْ مْبَارِحْ.",
   "model": "eleven_v4",
   "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "598962847358dcaf": {
+  "text": "اِسْتَعْمَلْتْ بَرْنامِژ جْدِيدْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9b57b971663a700e": {
+  "text": "اِسْتَعْمَلْتْ بَرْنامِژ جْدِيدْ بِالشُّغُلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6d54c06911779d56": {
+  "text": "اِسْتَعْمَلْتْ بَرْنامِژ جْدِيدْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
  }
 }
