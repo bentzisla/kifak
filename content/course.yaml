@@ -227,6 +227,7 @@ sections:
     dir: u45-guess-from-root
   - id: u46
     titleHe: ערבית בקצב אמיתי
+    dir: u46-real-speed
   - id: u47
     titleHe: טכנולוגיה והשוואה
   - id: u48

@@ -71,3 +71,9 @@ characters:
   gender: f
   voiceId: rana
   descriptionHe: מנהלת הצוות של כרים בחברת ההייטק בחיפה, בת 38. עבודה, ישיבות ומשוב.
+- id: abu_khalil
+  nameAr: أبو خليل
+  nameHe: אבו ח'ליל
+  gender: m
+  voiceId: abu_khalil
+  descriptionHe: חקלאי זיתים מכפר במשולש, בן 70, חבר ותיק של אבו סמיר שמוכר לו שמן זית. מדבר מהר ובמבטא כפרי (ق נשמעת k, ו-ك לפעמים č).

@@ -1,0 +1,145 @@
+id: u46.l2
+type: frame
+titleHe: נכון, בדיוק, כמו
+newItems:
+- g.synonyms
+- w.sahee7
+- w.mazboot
+- c.bilzabt
+- w.tabee3i
+- w.mitl
+- c.mish_3aaref
+reviewItems: []
+exercises:
+- kind: intro_card
+  item: g.synonyms
+- kind: tip_card
+  titleHe: שתי מילים, אותו דבר
+  bodyHe: |-
+    בשיחה מהירה {תשמע|תשמעי} גם מילים אחרות ממה שלמדת, לאותו דבר:
+    - {ar:صح} וגם {ar:صحيح} = נכון
+    - {ar:مزبوط} = נכון, מדויק, ו-{ar:بالزبط} = בדיוק
+    - {ar:زيّ} וגם {ar:متل} = כמו
+    - {ar:ما بعرف} וגם {ar:مش عارف} = לא יודע
+    - {ar:طبيعي} = רגיל, טבעי, וגם "ברור!"
+    מספיק לך לומר אחת מכל זוג. את השנייה צריך להבין כשהיא באה מהר.
+  examples:
+  - ar: صحيح، الشغل كتير، بس الحمد لله.
+    heTranslit: צַחִיח, אִשֻּׁע'וֹל כְּתִיר, בַּס אִלְחַמְדִלְלַה.
+    meaningHe: נכון, יש הרבה עבודה, אבל תודה לאל.
+    speaker: karim
+- kind: intro_card
+  item: w.sahee7
+- kind: intro_card
+  item: w.mazboot
+- kind: listen_select
+  prompt:
+    ar: مزبوط، الاجتماع بكرا الساعة عشرة، مش اليوم.
+    heTranslit: מַזְבּוּט, אִלְאִגְ'תִמַאע בֻּכְּרַא אִסַּאעַה עַשְׁרַה, מִש אִלְיוֹם.
+    speaker: rana
+  options:
+  - נכון, הפגישה מחר בעשר, לא היום.
+  - הפגישה היום בעשר, לא מחר.
+  - אני לא בטוחה מתי הפגישה, אולי מחר.
+  - הפגישה מחר בעשר, ואני לא אגיע.
+  answer: 0
+  explainHe: '{ar:مزبوط} = נכון, ו-{ar:مش اليوم} = לא היום.'
+- kind: intro_card
+  item: c.bilzabt
+- kind: intro_card
+  item: w.tabee3i
+- kind: intro_card
+  item: w.mitl
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: صحيح
+      heTranslit: צַחִיח
+    he: נכון, צודק
+  - ar:
+      ar: مزبوط
+      heTranslit: מַזְבּוּט
+    he: מדויק
+  - ar:
+      ar: بالزبط
+      heTranslit: בִּזַּבְּט
+    he: בדיוק
+  - ar:
+      ar: طبيعي
+      heTranslit: טַבִּיעִי
+    he: רגיל, טבעי
+  - ar:
+      ar: متل
+      heTranslit: מִתְל
+    he: כמו
+- kind: intro_card
+  item: c.mish_3aaref
+- kind: read_select
+  prompt:
+    ar: مش عارف، صارلي فترة ما شفتو.
+    heTranslit: מִש עַארֵף, צַארְלִי פַתְרַה מַא שֻפְתוֹ.
+    speaker: gilad
+  options:
+  - אני לא יודע, כבר תקופה שלא ראיתי אותו.
+  - אני יודע, ראיתי אותו לפני זמן מה.
+  - אני לא מכיר אותו, אף פעם לא ראיתי אותו.
+  - אני לא יודע מתי הוא חוזר.
+  answer: 0
+  explainHe: '{ar:مش عارف} = {ar:ما بعرف}, לא יודע, ו-{ar:صارلي فترة ما شفتو} = כבר תקופה שלא ראיתי אותו.'
+- kind: tile_build
+  promptHe: בדיוק! ככה אמרתי לו
+  answer:
+    ar: بالزبط! هيك قلتلّو.
+    heTranslit: בִּזַּבְּט! הֵיכּ אֻלְתִלּוֹ.
+  distractors:
+  - متل
+  - برضو
+- kind: listen_type
+  audio:
+    ar: جودي متل خالتها، بتحكي كتير.
+    heTranslit: ג'וּדִי מִתְל ח'ַאלְתְהַא, בְּתִחְכִּי כְּתִיר.
+    speaker: shir
+  answers:
+  - جودي متل خالتها، بتحكي كتير
+  meaningHe: (שיר) ג'ודי כמו הדודה שלה, מדברת הרבה.
+- kind: say_he_to_ar
+  promptHe: נכון, אבל אין לי זמן
+  target:
+    ar: صحيح، بس ما عندي وقت.
+    heTranslit: צַחִיח, בַּס מַא עִנְדִי וַאְת.
+- kind: say_he_to_ar
+  promptHe: '{אני לא יודע|אני לא יודעת}, אולי מחר'
+  target:
+    ar: مش عارف، يمكن بكرا. / مش عارفة، يمكن بكرا.
+    heTranslit: מִש עַארֵף, יִמְכִּן בֻּכְּרַא. / מִש עַארְפֶה, יִמְכִּן בֻּכְּרַא.
+    byGender:
+      m:
+        ar: مش عارف، يمكن بكرا.
+        heTranslit: מִש עַארֵף, יִמְכִּן בֻּכְּרַא.
+      f:
+        ar: مش عارفة، يمكن بكرا.
+        heTranslit: מִש עַארְפֶה, יִמְכִּן בֻּכְּרַא.
+- kind: type_ar
+  promptHe: בדיוק
+  answers:
+  - بالزبط
+  answersTranslit:
+  - בזבט
+- kind: speak_respond
+  questionAudio:
+    ar: صحيح إنّك بطّلت القهوة؟ / صحيح إنِّك بطّلتي القهوة؟
+    heTranslit: צַחִיח אִנַּכּ בַּטַּלְת אִלְאַהְוֶה? / צַחִיח אִנִּכּ בַּטַּלְתִי אִלְאַהְוֶה?
+    speaker: karim
+    byGender:
+      m:
+        ar: صحيح إنّك بطّلت القهوة؟
+        heTranslit: צַחִיח אִנַּכּ בַּטַּלְת אִלְאַהְוֶה?
+      f:
+        ar: صحيح إنِّك بطّلتي القهوة؟
+        heTranslit: צַחִיח אִנִּכּ בַּטַּלְתִי אִלְאַהְוֶה?
+  expected:
+  - ar: مزبوط، بطّلت القهوة من شهر.
+    heTranslit: מַזְבּוּט, בַּטַּלְת אִלְאַהְוֶה מִן שַהְר.
+  - ar: مزبوط، بطّلت.
+    heTranslit: מַזְבּוּט, בַּטַּלְת.
+  promptHe: 'כרים שואל אם זה נכון שהפסקת עם הקפה. {ענה|עני}: נכון, הפסקתי עם הקפה לפני חודש.'
