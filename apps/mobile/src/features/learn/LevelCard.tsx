@@ -7,7 +7,7 @@ import { textAlignStart } from '@/features/lesson/components/layout';
 import { useAppStore } from '@/data';
 import { AppText, Card, fonts, mk, mockBg2, useTheme } from '@/ui';
 
-import { CAN_DO, formatMonths, formatPaceMinutes, IN_ISRAEL, iso, LADDER_NAME, MEANING } from './levelFormat';
+import { CAN_DO, formatMonths, formatPaceMinutes, IN_ISRAEL, iso, LADDER_NAME, levelGapText, MEANING } from './levelFormat';
 import { useLevel, type LearnerLevel } from './useLevel';
 
 /**
@@ -266,7 +266,10 @@ function MeaningCard({ level }: { level: Level }) {
   );
 }
 
-/** The levels up to the next one whose word list still has words no lesson teaches yet (ADR 0027 §2). */
+/**
+ * The levels up to the next one whose word list still has words no lesson teaches yet (ADR 0027 §2), with how many of
+ * them must still be taught before the level can be proven (`levelGapText`).
+ */
 function Gaps({ est }: { est: LearnerLevel }) {
   const { theme } = useTheme();
   const upTo = Math.min(SCALE_LEVELS.length - 1, Math.floor(est.position) + 1);
@@ -277,7 +280,7 @@ function Gaps({ est }: { est: LearnerLevel }) {
     <View style={{ gap: theme.space.s2 }} testID="level-gaps">
       {rows.map((r) => (
         <AppText key={r.level} variant="heSmall" color="textSecondary">
-          {`ברשימת המילים של ${iso(r.level)} יש ${r.untaught} מתוך ${r.words} שהקורס עוד לא מלמד. הן ייכנסו בשיעורים חדשים, ועד אז אי אפשר להוכיח את ${iso(r.level)}.`}
+          {levelGapText(r)}
         </AppText>
       ))}
     </View>
