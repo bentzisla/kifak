@@ -4,7 +4,13 @@ titleHe: מה שבאמת שומעים
 newItems:
 - g.contractions
 - g.village_q
-reviewItems: []
+reviewItems:
+- c.shu_fi
+- c.ma_fi
+- c.shu_biddak
+- c.ma_ba3ref
+- c.shu_ismak
+- c.ma_ija
 exercises:
 - kind: intro_card
   item: g.contractions

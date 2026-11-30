@@ -2,7 +2,13 @@ id: u46.l8
 type: story
 titleHe: כולם מדברים בבת אחת
 newItems: []
-reviewItems: []
+reviewItems:
+- c.ghayyart_ra2yi
+- c.la2eet_hall
+- c.wallah_zamaan
+- c.shu_biddna_na3mal
+- c.kull_waahad
+- c.ween_kunna
 exercises:
 - kind: tip_card
   titleHe: כולם מדברים בבת אחת

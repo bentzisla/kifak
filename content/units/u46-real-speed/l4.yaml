@@ -8,7 +8,12 @@ newItems:
 - f.ya3ni_asdak_innu_X
 - c.iza_fhimt_mnih
 - c.bilmukhtasar
-reviewItems: []
+reviewItems:
+- c.ya_3ammi
+- c.ma_ija
+- w.ijtimaa3
+- w.akka
+- w.baadeen
 exercises:
 - kind: intro_card
   item: w.bshweesh

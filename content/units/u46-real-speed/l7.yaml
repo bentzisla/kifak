@@ -2,7 +2,13 @@ id: u46.l7
 type: listening
 titleHe: משפט מוכר, בקצב של שיחה
 newItems: []
-reviewItems: []
+reviewItems:
+- c.addesh_saarlak_3arabi
+- c.battal_ydakhkhin
+- c.rije3_yil3ab
+- c.ma_fi_hall
+- c.aalli_innu
+- c.saarli_sa3a_bastanna
 exercises:
 - kind: tip_card
   titleHe: חפשו את המשפט שאתם מכירים

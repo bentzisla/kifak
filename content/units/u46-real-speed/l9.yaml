@@ -2,7 +2,13 @@ id: u46.l9
 type: grammar
 titleHe: לשמוע מהר, לענות במלואו
 newItems: []
-reviewItems: []
+reviewItems:
+- c.shu_fi
+- c.ma_fi
+- c.ma_ba3ref
+- c.ma_fi_ishi
+- c.ma_fi_hall
+- c.leesh_za3laan
 exercises:
 - kind: tip_card
   titleHe: לשמוע מהר, לענות בצורה המלאה

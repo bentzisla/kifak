@@ -2,7 +2,13 @@ id: u46.l11
 type: real_life
 titleHe: לאט, אבו סמיר
 newItems: []
-reviewItems: []
+reviewItems:
+- c.addesh_elkeelo
+- c.ma_tit2akhkhar
+- c.saarli_sa3a_bastanna
+- c.law_samaht
+- c.iza_fhimt_mnih
+- w.zeit
 exercises:
 - kind: tip_card
   titleHe: כשמישהו מדבר מהר מדי

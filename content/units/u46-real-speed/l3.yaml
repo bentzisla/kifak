@@ -9,7 +9,12 @@ newItems:
 - c.ween_kunna
 - c.shu_kunt_bahki
 - c.nirja3_lamawdoo3na
-reviewItems: []
+reviewItems:
+- c.kull_marra
+- c.kaan_fi
+- c.shu_saar
+- c.maa_meen
+- w.sa3teen
 exercises:
 - kind: intro_card
   item: c.ismahli

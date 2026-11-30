@@ -9,7 +9,12 @@ newItems:
 - w.tabee3i
 - w.mitl
 - c.mish_3aaref
-reviewItems: []
+reviewItems:
+- c.ultillo
+- c.alhamdulillah
+- w.ijtimaa3
+- w.fatra
+- w.3aaref
 exercises:
 - kind: intro_card
   item: g.synonyms

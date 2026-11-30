@@ -1169,3 +1169,14 @@ words:
   - { level: B1+, ar: لبناني, he: לבנוני, items: [w.lubnaani] }
   - { level: B1+, ar: نصراوي, he: נצרתי, items: [w.nasraawi] }
   - { level: B1+, ar: جذر, he: שורש, items: [w.jidr] }
+  # Taught by u46 (written before the B1+ list, on claude/project-thread-gci6zl). It is mostly listening (fast forms are
+  # hearAlso); these are the words it teaches to say. Its مزبوط, بالزبط, على فكرة and كمّل stay A2 catch-up rows above.
+  - { level: B1+, ar: صحيح, he: "נכון, צודק", items: [w.sahee7] }
+  - { level: B1+, ar: طبيعي, he: "טבעי, ברור", items: [w.tabee3i] }
+  - { level: B1+, ar: متل, he: כמו, items: [w.mitl] }
+  - { level: B1+, ar: برضو, he: גם, items: [w.bardo] }
+  - { level: B1+, ar: بشويش, he: לאט, items: [w.bshweesh] }
+  - { level: B1+, ar: بالمختصر, he: בקיצור, items: [c.bilmukhtasar] }
+  - { level: B1+, ar: اسمحلي, he: תרשה לי, items: [c.ismahli] }
+  - { level: B1+, ar: لحق, he: "הספיק, עקב אחרי", items: [c.ma_li7i2t_3aleik], lemma: true }
+  - { level: B1+, ar: تعيد, he: חזר על (מה שנאמר), items: [c.mumkin_t3eed] }

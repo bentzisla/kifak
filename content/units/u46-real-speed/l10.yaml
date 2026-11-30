@@ -2,7 +2,13 @@ id: u46.l10
 type: story
 titleHe: אבו ח'ליל והמסיק
 newItems: []
-reviewItems: []
+reviewItems:
+- c.min_zamaan_ma_shuftak
+- c.ma_tghayyart
+- c.kull_eshi_tghayyar
+- c.meen_3allamak
+- c.saar_yihki
+- w.zeitun
 exercises:
 - kind: tip_card
   titleHe: להקשיב בלי טקסט, במבטא של הכפר

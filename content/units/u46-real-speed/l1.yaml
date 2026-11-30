@@ -8,7 +8,12 @@ newItems:
 - c.shu_biddi_ahkeelak
 - c.w_hek
 - w.bardo
-reviewItems: []
+reviewItems:
+- c.a3ad_yihki
+- c.biddi_aji
+- w.madrase
+- w.imti7aan
+- w.usbu3
 exercises:
 - kind: intro_card
   item: g.fillers

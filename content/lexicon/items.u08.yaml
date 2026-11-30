@@ -283,6 +283,10 @@ items:
   he:
     - איך
   pos: particle
+  hearAlso:
+    - ar: تشيف
+      heTranslit: צ'ֵיף
+      region: כפרי/משולש (ك=č), כמו אבו ח'ליל; התשובה הנדרשת כִּיף
   audio: []
   introducedIn: u08.l3
   tags:

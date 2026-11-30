@@ -532,6 +532,10 @@ items:
   he:
   - לפני
   pos: prep
+  hearAlso:
+  - ar: كبل
+    heTranslit: כַּבְּל
+    region: כפרי/משולש (ق=k); התשובה הנדרשת אַבְּל
   audio: []
   introducedIn: u11.l5
   tags:

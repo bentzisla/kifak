@@ -2,7 +2,13 @@ id: u46.l6
 type: story
 titleHe: מג'ד מדבר מהר
 newItems: []
-reviewItems: []
+reviewItems:
+- c.wala_marra
+- c.ma_ruht
+- c.mish_mushkile
+- c.ma_li7i2t_3aleik
+- c.iza_fhimt_mnih
+- c.3ala_fikra
 exercises:
 - kind: tip_card
   titleHe: לעצור, לחזור, לסכם

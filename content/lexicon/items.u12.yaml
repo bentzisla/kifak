@@ -287,6 +287,10 @@ items:
   msaContrast:
     ar: لا أعرف
     note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:ما بعرف}"
+  hearAlso:
+  - ar: مبعرف
+    heTranslit: מְבַּעְרֵף
+    region: בדיבור מהיר (יחידה 46); התשובה הנדרשת הצורה המלאה
   audio: []
   introducedIn: u12.l2
   tags:
@@ -1206,6 +1210,10 @@ items:
   he:
   - "אני {אומר|אומרת}"
   pos: verb
+  hearAlso:
+  - ar: بكول
+    heTranslit: בַּכּוּל
+    region: כפרי/משולש (ق=k); התשובה הנדרשת בַּאוּל
   audio: []
   introducedIn: u12.l12
   tags:
