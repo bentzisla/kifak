@@ -78,6 +78,28 @@ export function formatPaceMinutes(minutes: number): string {
   return `${rounded} דקות`;
 }
 
+/**
+ * The line under the level map for a level whose word list still has words no lesson teaches (ADR 0027 §2): how many,
+ * and how many of them must still come into the course before the level can be proven at all. A level is proven at
+ * `PROVEN_LEVEL_SHARE` of its words, so `untaughtAllowed` of them may stay untaught (core's `levelWordsRows`).
+ */
+export function levelGapText(r: { level: string; words: number; untaught: number; untaughtAllowed: number; missingToProve: number }): string {
+  const lv = iso(r.level);
+  const one = r.untaught === 1;
+  const head = `ברשימת המילים של ${lv} יש ${one ? 'מילה אחת' : r.untaught} מתוך ${r.words} שהקורס עוד לא מלמד.`;
+  const allowed =
+    r.untaughtAllowed === 0 ? 'אף מילה לא יכולה לחסור' : r.untaughtAllowed === 1 ? 'רק מילה אחת יכולה לחסור' : `עד ${r.untaughtAllowed} יכולות לחסור`;
+  const comes = one ? 'היא תיכנס' : 'הן ייכנסו';
+  if (r.missingToProve > 0) {
+    let need: string;
+    if (r.missingToProve === r.untaught) need = one ? 'היא צריכה להיכנס לקורס' : 'כולן צריכות להיכנס לקורס';
+    else if (r.missingToProve === 1) need = 'עוד אחת מהן צריכה להיכנס לקורס';
+    else need = `עוד ${r.missingToProve} מהן צריכות להיכנס לקורס`;
+    return `${head} כדי שאפשר יהיה להוכיח את ${lv}, ${need} (${allowed}). ${comes} בשיעורים חדשים.`;
+  }
+  return `${head} ${one ? 'היא לא מונעת' : 'הן לא מונעות'} להוכיח את ${lv} (${allowed}), ו${comes} בשיעורים חדשים.`;
+}
+
 /** 0..1 -> "40%" (clamped). */
 export function percentHe(fraction: number): string {
   return `${Math.round(Math.max(0, Math.min(1, fraction)) * 100)}%`;
