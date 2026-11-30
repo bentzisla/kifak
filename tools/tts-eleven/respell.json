@@ -1747,5 +1747,40 @@
   "send": "خُصُوصًا",
   "heard": false,
   "note": "especially; written without tanween, said khusuusan: the voice gets the tanween, as for أحيانا (u37.l8, 2026-11-29). Not heard yet."
+ },
+ {
+  "ar": "واثق",
+  "heTranslit": "וַאסֵא",
+  "send": "وَاسِءْ",
+  "heard": false,
+  "note": "sure of, trusting (m); a word from the written language, ث said s and ق a glottal stop (docs/04 §2). Alone (the intro of واثق / واثقة) the plain spelling is read waathiq (u38.l8, 2026-11-29). Not heard yet."
+ },
+ {
+  "ar": "كذّاب",
+  "heTranslit": "כַּזַּאבּ",
+  "send": "كَزَّابْ",
+  "heard": false,
+  "note": "liar; ذ said z. Alone (the intro of كذّاب / كذّابة) the plain spelling is read with dh (u38.l9, 2026-11-29). Not heard yet."
+ },
+ {
+  "ar": "متوتّر",
+  "heTranslit": "מִתְוַתֵּר",
+  "send": "مِتْوَتِّرْ",
+  "heard": false,
+  "note": "stressed (m). Alone (the intro of متوتّر / متوتّرة) the plain spelling may be read mutawattir, the written form (u38.l6, 2026-11-29). Not heard yet."
+ },
+ {
+  "ar": "تخانقنا",
+  "heTranslit": "תְח'אנַאְנַא",
+  "send": "تْخَانَأْنَا",
+  "heard": false,
+  "note": "we fought; the heTranslit has no vowel on the ח' before the long a, so the vowelling sent تْخْانَأْنَا; the row gives it the a (u38, 2026-11-29). Not heard yet."
+ },
+ {
+  "ar": "تشيل",
+  "heTranslit": "תְשִיל",
+  "send": "تْشِيلْ",
+  "heard": false,
+  "note": "carry, in ما تشيل همّ (don't worry). Alone (the intro of ما تشيل همّ / ما تشيلي همّ) the plain spelling may be read tashiil (u38.l7, 2026-11-29). Not heard yet."
  }
 ]

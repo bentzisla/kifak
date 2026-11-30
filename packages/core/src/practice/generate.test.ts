@@ -59,8 +59,11 @@ const REFERENT = [
   'w.mistanni', 'w.taale3', 'w.raaje3', 'w.msaafer',
   // u35: "I'll give it to you", "give it back to me", "I'll give it back to you": the ending follows the listener
   'c.ba3teek_yaah', 'c.rajji3li_yaah', 'c.barajji3lak_yaah',
-  // u38: feelings, said of the speaker, the listener or a third person
+  // u38: feelings and character, said of the speaker, the listener or a third person; "he / she was jealous of"; "don't
+  // worry" said to a man or a woman
   'w.mitdaayi2', 'w.ghayraan', 'w.mistihi', 'w.2al2aan', 'w.fakhoor', 'w.zahqaan',
+  'w.hazeen', 'w.mitwattir', 'w.masdoom', 'w.waathi2', 'w.hanoon', 'w.anaani', 'w.3aneed', 'w.sarii7', 'w.kazzaab',
+  'c.ghaar_min', 'c.ma_tshiil_hamm',
   // u40: a fiancé(e), and who is invited
   'w.khateeb', 'w.ma3zoom',
 ];

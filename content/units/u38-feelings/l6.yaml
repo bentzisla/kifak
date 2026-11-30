@@ -1,160 +1,155 @@
 id: u38.l6
-type: story
-titleHe: סמירה ושיר רבו
-newItems: []
+type: intro
+titleHe: עצוב, לחוץ, המום
+newItems:
+- w.hazeen
+- w.mitwattir
+- w.masdoom
+- w.shu3oor
+- w.mashaa3er
+- w.alb
+- w.dam3a
 reviewItems:
-- c.tkhaana2na
-- w.sirr
-- c.hakeetilha
-- f.za3laan_min_X
-- c.za3alt
-- w.mitdaayi2
-- c.ma_tiz3al
-- c.shu_maalak
-- w.sahbti
-- c.ya_haram
-- c.mish_qasdi
+- w.za3laan
+- w.jiddi
+- w.mareed
+- w.imti7aan
+- w.ijtimaa3
+- w.khabar
+- w.lamma
+- w.shukran
+- w.3een
+- w.abl
 exercises:
-- kind: story
-  titleHe: סמירה ושיר רבו
-  sceneHe: ערב בבית בנצרת. סמירה חוזרת מהלימודים עם פרצוף עצוב, ואמא שלה מחכה במטבח.
-  lines:
-  - speaker: umm_samir
-    text:
-      ar: سميرة، حبيبتي، شو مالِك؟
-      heTranslit: סַמִירַה, חַבִּיבְּתִי, שוּ מַאלִכּ?
-    phrases:
-    - ar: سميرة، حبيبتي،
-      he: סמירה, מתוקה שלי,
-    - ar: شو مالِك؟
-      he: מה יש לך?
-  - speaker: samira
-    text:
-      ar: تخانقنا أنا وشير اليوم.
-      heTranslit: תְח'אנַאְנַא אַנַא וּשִׁיר אִלְיוֹם.
-    phrases:
-    - ar: تخانقنا أنا وشير اليوم.
-      he: רבנו היום, אני ושיר.
-    check:
-      kind: meaning
-      promptHe: עם מי סמירה רבה?
-      optionsHe:
-      - עם שיר
-      - עם ג'ודי
-      - עם כרים
-      - עם אמא שלה
-      answer: 0
-  - speaker: umm_samir
-    text:
-      ar: مع شير؟ ليش؟ شو صار؟
-      heTranslit: מַע שִׁיר? לֵיש? שוּ צַאר?
-    phrases:
-    - ar: مع شير؟
-      he: עם שיר?
-    - ar: ليش؟ شو صار؟
-      he: למה? מה קרה?
-  - speaker: samira
-    text:
-      ar: حكيتلها سرّ، وهي قالت لكلّ الناس.
-      heTranslit: חַכֵּיתִלְהַא סִרּ, וּהִיֶּה אַאלַת לְכֻּלּ אִנַּאס.
-    phrases:
-    - ar: حكيتلها سرّ،
-      he: סיפרתי לה סוד,
-    - ar: وهي قالت لكلّ الناس.
-      he: והיא אמרה לכולם.
-    check:
-      kind: build
-      distractors:
-      - منّو
-      - سامحيني
-  - speaker: umm_samir
-    text:
-      ar: يا حرام. وإنتِ زعلانة منها كتير؟
-      heTranslit: יַא חַרַאם. וּאִנְתִ זַעְלַאנֶה מִנְהַא כְּתִיר?
-    phrases:
-    - ar: يا حرام.
-      he: מסכנה.
-    - ar: وإنتِ زعلانة منها كتير؟
-      he: ואת כועסת עליה מאוד?
-  - speaker: samira
-    text:
-      ar: آه. زعلت كتير، ومستحية من الناس.
-      heTranslit: אַהּ. זְעִלְת כְּתִיר, וּמִסְתַחְיֶה מִן אִנַּאס.
-    phrases:
-    - ar: آه. زعلت كتير،
-      he: כן. נעלבתי מאוד,
-    - ar: ومستحية من الناس.
-      he: ואני מתביישת מול כולם.
-    check:
-      kind: meaning
-      promptHe: איך סמירה מרגישה?
-      optionsHe:
-      - נעלבת ומתביישת
-      - שמחה
-      - מתגעגעת
-      - גאה
-      answer: 0
-  - speaker: umm_samir
-    text:
-      ar: ما تزعلي. يمكن مش قصدها.
-      heTranslit: מַא תִזְעַלִי. יִמְכִּן מִש אַצְדְהַא.
-    phrases:
-    - ar: ما تزعلي.
-      he: אל תכעסי.
-    - ar: يمكن مش قصدها.
-      he: אולי היא לא התכוונה.
-  - speaker: samira
-    text:
-      ar: يمكن... بس هلّق ما بحكي معها.
-      heTranslit: יִמְכִּן... בַּס הַלַּא מַא בַּחְכִּי מַעְהַא.
-    phrases:
-    - ar: يمكن...
-      he: אולי...
-    - ar: بس هلّق ما بحكي معها.
-      he: אבל עכשיו אני לא מדברת איתה.
-  - speaker: umm_samir
-    text:
-      ar: شير صاحبتك من زمان. بكرا احكي معها.
-      heTranslit: שִׁיר צַאחְבְּתִכּ מִן זַמַאן. בֻּכְּרַא אִחְכִּי מַעְהַא.
-    phrases:
-    - ar: شير صاحبتك من زمان.
-      he: שיר חברה שלך מזמן.
-    - ar: بكرا احكي معها.
-      he: מחר דברי איתה.
-    check:
-      kind: reply
-      distractors:
-      - ar: اشتقتلّو كتير.
-        heTranslit: אִשְתַאְתִלּוֹ כְּתִיר.
-      - ar: إحنا فخورين فيك.
-        heTranslit: אִחְנַא פַח'וּרִין פִיכּ.
-  - speaker: samira
-    text:
-      ar: طيّب.
-      heTranslit: טַיֶּבּ.
-    phrases:
-    - ar: طيّب.
-      he: טוב.
-- kind: translate_select
-  promptHe: למה סמירה כועסת על שיר?
+- kind: intro_card
+  item: w.hazeen
+- kind: intro_card
+  item: w.mitwattir
+- kind: listen_select
+  prompt:
+    ar: جدّي مريض، وأنا حزينة كتير.
+    heTranslit: ג'ִדִּי מַרִיץ', וּאַנַא חַזִינֶה כְּתִיר.
+    speaker: samira
   options:
-  - ar: شير قالت السرّ لكلّ الناس.
-    heTranslit: שִׁיר אַאלַת אִסִּרּ לְכֻּלּ אִנַּאס.
-  - ar: شير ما إجت على الحفلة.
-    heTranslit: שִׁיר מַא אִגְ'ת עַלַא אִלְחַפְלֶה.
-  - ar: شير أخدت كتابها.
-    heTranslit: שִׁיר אַחַ'דַת כְּתַאבְּהַא.
-  - ar: شير زعلانة من سميرة.
-    heTranslit: שִׁיר זַעְלַאנֶה מִן סַמִירַה.
+  - סבא שלי חולה, ואני עצובה מאוד.
+  - סבא שלי חולה, ואני לחוצה מאוד.
+  - סבא שלי הבריא, ואני שמחה מאוד.
+  - סבתא שלי חולה, ואני כועסת מאוד.
   answer: 0
+  explainHe: '{ar:حزينة} = עצובה. "לחוצה" היא {ar:متوتّرة}.'
+- kind: tip_card
+  titleHe: עצוב, לחוץ
+  bodyHe: |-
+    {ar:زعلان} הוא נעלב, כועס, וגם עצוב. כשמישהו עצוב באמת, בלי לכעוס על אף אחד, אומרים {ar:حزين} (חַזִין).
+    {ar:متوتّر} (מִתְוַתֵּר) = לחוץ, מתוח: לפני מבחן, ישיבה או נסיעה.
+    לאישה: {ar:حزينة}, {ar:متوتّرة}.
+  examples:
+  - ar: أنا حزينة، لأنّو سميرة زعلانة منّي.
+    heTranslit: אַנַא חַזִינֶה, לַאנּוּ סַמִירַה זַעְלַאנֶה מִנִּי.
+    meaningHe: אני עצובה, כי סמירה כועסת עליי.
+    speaker: shir
+  - ar: أنا متوتّر شوي، بكرا عندي اجتماع مع رنا.
+    heTranslit: אַנַא מִתְוַתֵּר שְוַיּ, בֻּכְּרַא עִנְדִי אִגְ'תִמַאע מַע רַנַא.
+    meaningHe: אני קצת לחוץ, מחר יש לי ישיבה עם רנא.
+    speaker: karim
+- kind: intro_card
+  item: w.masdoom
+- kind: intro_card
+  item: w.shu3oor
+- kind: read_select
+  prompt:
+    ar: كريم كان مصدوم لمّا سمع الخبر.
+    heTranslit: כַּרִים כַּאן מַצְדוּם לַמַּא סִמִע אִלְח'ַבַּר.
+    speaker: gilad
+  options:
+  - כרים היה המום כששמע את החדשות.
+  - כרים שמח כששמע את החדשות.
+  - כרים עוד לא שמע את החדשות.
+  - כרים היה לחוץ לפני החדשות.
+  answer: 0
+  explainHe: '{ar:مصدوم} = המום, בהלם, ו-{ar:لمّا سمع الخبر} = כששמע את החדשות.'
+- kind: intro_card
+  item: w.mashaa3er
+- kind: intro_card
+  item: w.alb
+- kind: intro_card
+  item: w.dam3a
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: متوتّر
+      heTranslit: מִתְוַתֵּר
+    he: לחוץ
+  - ar:
+      ar: شعور
+      heTranslit: שֻעוּר
+    he: הרגשה
+  - ar:
+      ar: مشاعر
+      heTranslit: מַשַאעֵר
+    he: רגשות
+  - ar:
+      ar: قلب
+      heTranslit: אַלְבּ
+    he: לב
+  - ar:
+      ar: دمعة
+      heTranslit: דַמְעַה
+    he: דמעה
+- kind: tile_build
+  promptHe: תודה מכל הלב
+  answer:
+    ar: شكرا من كلّ قلبي.
+    heTranslit: שֻכְּרַן מִן כֻּלּ אַלְבִּי.
+  distractors:
+  - دمعة
+  - شعور
+- kind: listen_type
+  audio:
+    ar: شفت دمعة بعينها، كانت حزينة.
+    heTranslit: שֻפְת דַמְעַה בְּעֵינְהַא, כַּאנַת חַזִינֶה.
+    speaker: shir
+  answers:
+  - شفت دمعة بعينها كانت حزينة
+  meaningHe: (שיר) ראיתי דמעה בעין שלה, היא הייתה עצובה.
+- kind: type_ar
+  promptHe: לב
+  answers:
+  - قلب
+  answersTranslit:
+  - אלב
+- kind: say_he_to_ar
+  promptHe: אני {לחוץ|לחוצה} לפני המבחן
+  target:
+    ar: أنا متوتّر قبل الامتحان. / أنا متوتّرة قبل الامتحان.
+    heTranslit: אַנַא מִתְוַתֵּר אַבְּל אִלְאִמְתִחַאן. / אַנַא מִתְוַתְּרַה אַבְּל אִלְאִמְתִחַאן.
+    byGender:
+      m:
+        ar: أنا متوتّر قبل الامتحان.
+        heTranslit: אַנַא מִתְוַתֵּר אַבְּל אִלְאִמְתִחַאן.
+      f:
+        ar: أنا متوتّرة قبل الامتحان.
+        heTranslit: אַנַא מִתְוַתְּרַה אַבְּל אִלְאִמְתִחַאן.
+- kind: say_he_to_ar
+  promptHe: יש לי הרגשה שהוא כועס עליי
+  target:
+    ar: عندي شعور إنّو زعلان منّي.
+    heTranslit: עִנְדִי שֻעוּר אִנּוּ זַעְלַאן מִנִּי.
 - kind: speak_respond
   questionAudio:
-    ar: ليش سميرة زعلانة؟
-    heTranslit: לֵיש סַמִירַה זַעְלַאנֶה?
-    speaker: umm_samir
+    ar: ليش إنتَ حزين؟ / ليش إنتِ حزينة؟
+    heTranslit: לֵיש אִנְתֶה חַזִין? / לֵיש אִנְתִ חַזִינֶה?
+    speaker: judy
+    byGender:
+      m:
+        ar: ليش إنتَ حزين؟
+        heTranslit: לֵיש אִנְתֶה חַזִין?
+      f:
+        ar: ليش إنتِ حزينة؟
+        heTranslit: לֵיש אִנְתִ חַזִינֶה?
   expected:
-  - ar: لأنّو شير قالت السرّ لكلّ الناس.
-    heTranslit: לַאנּוּ שִׁיר אַאלַת אִסִּרּ לְכֻּלּ אִנַּאס.
-  - ar: تخانقنا أنا وشير.
-    heTranslit: תְח'אנַאְנַא אַנַא וּשִׁיר.
-  promptHe: '{ענה|עני} במשפט קצר: למה סמירה כועסת? (רבה עם שיר)'
+  - ar: لأنّو جدّي مريض.
+    heTranslit: לַאנּוּ ג'ִדִּי מַרִיץ'.
+  - ar: جدّي مريض.
+    heTranslit: ג'ִדִּי מַרִיץ'.
+  promptHe: 'ג''ודי שואלת למה {אתה עצוב|את עצובה}. {ענה|עני}: כי סבא שלי חולה.'

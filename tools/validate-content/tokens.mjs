@@ -79,6 +79,8 @@ export function tokenKnown(token, knownStems) {
       if (!t.endsWith(s) || t.length <= s.length) continue;
       const rest = t.slice(0, -s.length);
       if (!rest || knownStems.has(rest)) return true;
+      // A noun in ة takes ت before a suffix: نفسيّتي, صحبتنا, علاقتها for نفسيّة, صحبة, علاقة.
+      if (rest.length > 2 && rest.endsWith('ت') && knownStems.has(`${rest.slice(0, -1)}ة`)) return true;
       if (!seen.has(rest)) { seen.add(rest); queue.push(rest); }
     }
   }

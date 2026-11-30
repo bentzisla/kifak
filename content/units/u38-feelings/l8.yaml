@@ -1,156 +1,150 @@
 id: u38.l8
-type: grammar
-titleHe: בונים משפטים עם הרגשות
-newItems: []
+type: frame
+titleHe: ריב והתנצלות
+newItems:
+- w.khnaa2a
+- c.i3tazart
+- c.jarahni
+- w.3alaa2a
+- w.suhbe
+- w.waathi2
+- c.ghaar_min
 reviewItems:
-- f.za3laan_min_X
-- c.ishta2tillak
-- c.ishta2tilha
-- w.mitdaayi2
-- w.2al2aan
-- w.mistihi
-- c.fakhoreen_feek
-- c.ma_tiz3al
-- c.mish_qasdi
-- w.za3laan
-- w.mabsoot
+- c.tkhaana2na
+- c.tsaalahna
+- c.bi3tazer
+- c.sarrakh_3alayy
+- c.ma_tshiil_hamm
+- c.elmuhimm
+- w.axuuy
+- w.addaam
+- w.naas
+- w.immi
+- w.kbeer
+- w.ijtimaa3
 exercises:
-- kind: tip_card
-  titleHe: הרגשה + סיבה
-  bodyHe: |-
-    מחברים הרגשה לסיבה:
-    - {ar:لأنّو} = כי: {ar:أنا مبسوط لأنّو إجيت} (אני שמח כי באת)
-    - {ar:من} = מ־: {ar:زهقان من الشغل} (נמאס לי מהעבודה)
-    - {ar:على} = לגבי: {ar:قلقان على مجد} (מודאג לגבי מג'ד)
-  examples:
-  - ar: أنا مبسوط لأنّو إجيت.
-    heTranslit: אַנַא מַבְּסוּט לַאנּוּ אִג'ִית.
-    meaningHe: אני שמח שבאת.
-    speaker: karim
-  - ar: أنا قلقانة على مجد.
-    heTranslit: אַנַא אַלְאַאנֶה עַלַא מַג'ְד.
-    meaningHe: אני מודאגת לגבי מג'ד.
-    speaker: umm_samir
+- kind: intro_card
+  item: w.khnaa2a
+- kind: intro_card
+  item: c.i3tazart
 - kind: listen_select
   prompt:
-    ar: أنا مبسوطة لأنّو تصالحنا.
-    heTranslit: אַנַא מַבְּסוּטַה לַאנּוּ תְצַאלַחְנַא.
-    speaker: samira
-  options:
-  - אני שמחה כי השלמנו.
-  - אני כועסת כי רבנו.
-  - אני שמחה כי באת.
-  - השלמנו, אבל אני עדיין כועסת.
-  answer: 0
-- kind: tile_build
-  promptHe: אני {שמח|שמחה} שבאת
-  answer:
-    ar: أنا مبسوط لأنّو إجيت. / أنا مبسوطة لأنّو إجيت.
-    heTranslit: אַנַא מַבְּסוּט לַאנּוּ אִג'ִית. / אַנַא מַבְּסוּטַה לַאנּוּ אִג'ִית.
-    byGender:
-      m:
-        ar: أنا مبسوط لأنّو إجيت.
-        heTranslit: אַנַא מַבְּסוּט לַאנּוּ אִג'ִית.
-      f:
-        ar: أنا مبسوطة لأنّو إجيت.
-        heTranslit: אַנַא מַבְּסוּטַה לַאנּוּ אִג'ִית.
-  distractors:
-  - زعلان
-  - من
-- kind: say_he_to_ar
-  promptHe: אני {כועס|כועסת} עליה
-  target:
-    ar: أنا زعلان منها. / أنا زعلانة منها.
-    heTranslit: אַנַא זַעְלַאן מִנְהַא. / אַנַא זַעְלַאנֶה מִנְהַא.
-    byGender:
-      m:
-        ar: أنا زعلان منها.
-        heTranslit: אַנַא זַעְלַאן מִנְהַא.
-      f:
-        ar: أنا زعلانة منها.
-        heTranslit: אַנַא זַעְלַאנֶה מִנְהַא.
-- kind: fill_gap
-  sentence:
-    ar: أنا قلقانة على مجد.
-    heTranslit: אַנַא אַלְאַאנֶה עַלַא מַג'ְד.
-    speaker: umm_samir
-  gapIndex: 2
-  options:
-  - على
-  - من
-  - لأنّو
-  answer: 0
-  meaningHe: אני מודאגת לגבי מג'ד.
-  explainHe: 'מודאגים "על": {ar:قلقان على}.'
-- kind: say_he_to_ar
-  promptHe: התגעגעתי אליה מאוד
-  target:
-    ar: اشتقتلها كتير.
-    heTranslit: אִשְתַאְתִלְהַא כְּתִיר.
-- kind: type_ar
-  promptHe: לא התכוונתי
-  answers:
-  - مش قصدي
-  answersTranslit:
-  - מש אצדי
-- kind: tile_build_he
-  prompt:
-    ar: سميرة زعلانة منّي، وأنا متضايقة.
-    heTranslit: סַמִירַה זַעְלַאנֶה מִנִּי, וּאַנַא מִתְצַ'איְאַה.
+    ar: بعد الخناقة، اعتذرت من سميرة، وتصالحنا.
+    heTranslit: בַּעְד אִלְחְ'נַאאַה, אִעְתַזַרְת מִן סַמִירַה, וּתְצַאלַחְנַא.
     speaker: shir
-  answerHe: סמירה כועסת עליי, ואני מוטרדת
-  distractorsHe:
-  - עליה
-  - שמחה
-- kind: say_he_to_ar
-  promptHe: אני {מודאג|מודאגת} לגבי מג'ד
-  target:
-    ar: أنا قلقان على مجد. / أنا قلقانة على مجد.
-    heTranslit: אַנַא אַלְאַאן עַלַא מַג'ְד. / אַנַא אַלְאַאנֶה עַלַא מַג'ְד.
+  options:
+  - אחרי הריב התנצלתי בפני סמירה, והשלמנו.
+  - אחרי הריב סמירה התנצלה בפניי, והשלמנו.
+  - אחרי הריב לא דיברתי עם סמירה.
+  - לפני הריב התנצלתי בפני סמירה.
+  answer: 0
+  explainHe: '{ar:الخناقة} = הריב, ו-{ar:اعتذرت من سميرة} = התנצלתי בפני סמירה. מתנצלים "מ־", כמו שכועסים "מ־".'
+- kind: tip_card
+  titleHe: ריב, התנצלתי
+  bodyHe: |-
+    {ar:خناقة} (חְ'נַאאַה) = ריב, מאותו שורש של {ar:تخانقنا} = רבנו.
+    {ar:اعتذرت} (אִעְתַזַרְת) = התנצלתי. כבר מכירים {ar:بعتذر} = אני מתנצל.
+    ובפני מי מתנצלים? {ar:من}: {ar:اعتذرت منّو} = התנצלתי בפניו.
+  examples:
+  - ar: كانت خناقة كبيرة، بس هلّق كلّ إشي تمام.
+    heTranslit: כַּאנַת חְ'נַאאַה כְּבִּירֶה, בַּס הַלַּא כֻּלּ אִשִי תַמַאם.
+    meaningHe: זה היה ריב גדול, אבל עכשיו הכול בסדר.
+    speaker: samira
+  - ar: اعتذرت منّو بعد الاجتماع.
+    heTranslit: אִעְתַזַרְת מִנּוֹ בַּעְד אִלְאִגְ'תִמַאע.
+    meaningHe: התנצלתי בפניו אחרי הישיבה.
+    speaker: karim
+- kind: intro_card
+  item: c.jarahni
+- kind: intro_card
+  item: w.3alaa2a
+- kind: read_select
+  prompt:
+    ar: أخوي جرحني لمّا صرّخ عليّ قدّام الناس.
+    heTranslit: אַח'וּי ג'ַרַחְנִי לַמַּא צַרַּח' עַלַיּ אֻדַּאם אִנַּאס.
+    speaker: majd
+  options:
+  - אחי פגע בי כשצעק עליי מול אנשים.
+  - צעקתי על אחי מול אנשים, והוא נפגע.
+  - אחי צעק עליי, אבל זה לא הפריע לי.
+  - אחי פצע את היד שלו.
+  answer: 0
+  explainHe: '{ar:جرحني} = הוא פגע בי, ברגשות, ו-{ar:صرّخ عليّ قدّام الناس} = צעק עליי מול אנשים.'
+- kind: intro_card
+  item: w.suhbe
+- kind: intro_card
+  item: w.waathi2
+- kind: intro_card
+  item: c.ghaar_min
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: خناقة
+      heTranslit: חְ'נַאאַה
+    he: ריב
+  - ar:
+      ar: علاقة
+      heTranslit: עַלַאאַה
+    he: קשר
+  - ar:
+      ar: صحبة
+      heTranslit: צֻחְבֶּה
+    he: חברות
+  - ar:
+      ar: واثق
+      heTranslit: וַאסֵא
+    he: סומך
+  - ar:
+      ar: غار من
+      heTranslit: ע'ַאר מִן
+    he: קינא ב־
+- kind: tile_build
+  promptHe: אני {סומך|סומכת} עליך (אומרים לכרים)
+  answer:
+    ar: أنا واثق فيك. / أنا واثقة فيك.
+    heTranslit: אַנַא וַאסֵא פִיכּ. / אַנַא וַאסְאַה פִיכּ.
     byGender:
       m:
-        ar: أنا قلقان على مجد.
-        heTranslit: אַנַא אַלְאַאן עַלַא מַג'ְד.
+        ar: أنا واثق فيك.
+        heTranslit: אַנַא וַאסֵא פִיכּ.
       f:
-        ar: أنا قلقانة على مجد.
-        heTranslit: אַנַא אַלְאַאנֶה עַלַא מַג'ְד.
-- kind: what_would_you_say
-  situationHe: חבר שלך עבר מבחן קשה, ו{אתה רוצה|את רוצה} להגיד שכל המשפחה גאה בו. מה {תגיד|תגידי}?
-  options:
-  - ar: إحنا فخورين فيك!
-    heTranslit: אִחְנַא פַח'וּרִין פִיכּ!
-  - ar: أنا زعلان منّك.
-    heTranslit: אַנַא זַעְלַאן מִנַּכּ.
-  - ar: ما تستحي.
-    heTranslit: מַא תִסְתְחִי.
-  - ar: اشتقتلّو.
-    heTranslit: אִשְתַאְתִלּוֹ.
-  answer: 0
+        ar: أنا واثقة فيك.
+        heTranslit: אַנַא וַאסְאַה פִיכּ.
+  distractors:
+  - منّك
+  - صحبة
+- kind: listen_type
+  audio:
+    ar: المهمّ صحبتنا، مش الخناقة.
+    heTranslit: אִלְמֻהִם צֻחְבִּתְנַא, מִש אִלְחְ'נַאאַה.
+    speaker: samira
+  answers:
+  - المهم صحبتنا مش الخناقة
+  meaningHe: (סמירה) מה שחשוב זה החברות שלנו, לא הריב.
 - kind: say_he_to_ar
-  promptHe: בעיניים שלי (ברצון)
+  promptHe: התנצלתי בפניה, והשלמנו
   target:
-    ar: على عيني.
-    heTranslit: עַלַא עֵינִי.
+    ar: اعتذرت منها، وتصالحنا.
+    heTranslit: אִעְתַזַרְת מִנְהַא, וּתְצַאלַחְנַא.
 - kind: say_he_to_ar
-  promptHe: אל תכעס, לא התכוונתי (אומרים לכרים)
+  promptHe: יש לי קשר טוב עם אמא שלי
   target:
-    ar: ما تزعل، مش قصدي.
-    heTranslit: מַא תִזְעַל, מִש אַצְדִי.
+    ar: عندي علاقة منيحة مع إمّي.
+    heTranslit: עִנְדִי עַלַאאַה מְנִיחַה מַע אִמִּי.
+- kind: type_ar
+  promptHe: ריב
+  answers:
+  - خناقة
+  answersTranslit:
+  - ח'נאאה
 - kind: speak_respond
   questionAudio:
-    ar: ليش إنتَ مبسوط اليوم؟ / ليش إنتِ مبسوطة اليوم؟
-    heTranslit: לֵיש אִנְתֶה מַבְּסוּט אִלְיוֹם? / לֵיש אִנְתִ מַבְּסוּטַה אִלְיוֹם?
+    ar: تخانقنا أنا وجلعاد اليوم...
+    heTranslit: תְח'אנַאְנַא אַנַא וּגִ'לְעַאד אִלְיוֹם...
     speaker: karim
-    byGender:
-      m:
-        ar: ليش إنتَ مبسوط اليوم؟
-        heTranslit: לֵיש אִנְתֶה מַבְּסוּט אִלְיוֹם?
-      f:
-        ar: ليش إنتِ مبسوطة اليوم؟
-        heTranslit: לֵיש אִנְתִ מַבְּסוּטַה אִלְיוֹם?
   expected:
-  - ar: لأنّو اليوم عيد ميلادي!
-    heTranslit: לַאנּוּ אִלְיוֹם עִיד מִילַאדִי!
-  - ar: لأنّو تصالحنا.
-    heTranslit: לַאנּוּ תְצַאלַחְנַא.
-  promptHe: 'כרים שואל למה {אתה שמח|את שמחה} היום. {ענה|עני} עם {ar:لأنّو}: כי...'
+  - ar: ما تشيل همّ، احكي معو بكرا.
+    heTranslit: מַא תְשִיל הַם, אִחְכִּי מַעוֹ בֻּכְּרַא.
+  - ar: المهمّ صحبتكم.
+    heTranslit: אִלְמֻהִם צֻחְבִּתְכֻּם.
+  promptHe: 'כרים מספר שהוא וגלעד רבו היום. {הרגע|הרגיעי} אותו: אל תדאג, דבר איתו מחר.'

@@ -1,0 +1,172 @@
+id: u38.l18
+type: story
+titleHe: מג'ד מתבייש
+newItems: []
+reviewItems:
+- w.mistihi
+- c.ma_tistihi
+- w.2al2aan
+- c.fakhoreen_feek
+- w.fakhoor
+- c.ma_tkhaaf
+- c.mabrook
+- w.hafle
+- c.ishta2tillo
+- w.mabsoot
+exercises:
+- kind: story
+  titleHe: מג'ד מתבייש
+  sceneHe: מסיבת סוף שנה בבית הספר של מג'ד. מג'ד צריך לנגן מול כולם, וכרים בא לעודד אותו.
+  lines:
+  - speaker: karim
+    text:
+      ar: مجد! شو مالك؟ ليش هون لحالك؟
+      heTranslit: מַג'ְד! שוּ מַאלַכּ? לֵיש הוֹן לַחַאלַכּ?
+    phrases:
+    - ar: مجد! شو مالك؟
+      he: מג'ד! מה יש לך?
+    - ar: ليش هون لحالك؟
+      he: למה אתה פה לבד?
+  - speaker: majd
+    text:
+      ar: أنا مستحي. كلّ الناس هون.
+      heTranslit: אַנַא מִסְתְחִי. כֻּלּ אִנַּאס הוֹן.
+    phrases:
+    - ar: أنا مستحي.
+      he: אני מתבייש.
+    - ar: كلّ الناس هون.
+      he: כל האנשים פה.
+    check:
+      kind: meaning
+      promptHe: למה מג'ד לבד?
+      optionsHe:
+      - הוא מתבייש
+      - הוא כועס
+      - משעמם לו
+      - הוא עייף
+      answer: 0
+  - speaker: karim
+    text:
+      ar: ما تستحي! إنتَ منيح كتير.
+      heTranslit: מַא תִסְתְחִי! אִנְתֶה מְנִיח כְּתִיר.
+    phrases:
+    - ar: ما تستحي!
+      he: אל תתבייש!
+    - ar: إنتَ منيح كتير.
+      he: אתה טוב מאוד.
+  - speaker: majd
+    text:
+      ar: بس أنا قلقان. إذا نسيت؟
+      heTranslit: בַּס אַנַא אַלְאַאן. אִזַא נְסִית?
+    phrases:
+    - ar: بس أنا قلقان.
+      he: אבל אני מודאג.
+    - ar: إذا نسيت؟
+      he: ואם אשכח?
+    check:
+      kind: build
+      distractors:
+      - مستحي
+      - لو
+  - speaker: karim
+    text:
+      ar: ما في مشكلة. إحنا معك.
+      heTranslit: מַא פִי מֻשְכְּלֶה. אִחְנַא מַעַכּ.
+    phrases:
+    - ar: ما في مشكلة.
+      he: אין בעיה.
+    - ar: إحنا معك.
+      he: אנחנו איתך.
+  - speaker: majd
+    text:
+      ar: وإمّي هون؟
+      heTranslit: וּאִמִּי הוֹן?
+    phrases:
+    - ar: وإمّي هون؟
+      he: ואמא שלי פה?
+  - speaker: karim
+    text:
+      ar: آه، قاعدة قدّام. وكلّنا فخورين فيك.
+      heTranslit: אַהּ, אַאעְדֶה אֻדַּאם. וּכֻּלְּנַא פַח'וּרִין פִיכּ.
+    phrases:
+    - ar: آه، قاعدة قدّام.
+      he: כן, היא יושבת מקדימה.
+    - ar: وكلّنا فخورين فيك.
+      he: וכולנו גאים בך.
+    check:
+      kind: meaning
+      promptHe: מה כרים אומר על המשפחה?
+      optionsHe:
+      - כולם גאים במג'ד
+      - כולם מודאגים
+      - כולם הלכו הביתה
+      - כולם כועסים
+      answer: 0
+  - speaker: majd
+    text:
+      ar: طيّب... يلّا، أنا رايح.
+      heTranslit: טַיֶּבּ... יַלַּא, אַנַא רַאיֵח.
+    phrases:
+    - ar: طيّب...
+      he: טוב...
+    - ar: يلّا، أنا رايح.
+      he: יאללה, אני הולך.
+  - speaker: narrator
+    text:
+      ar: 'بعد ما خلّص مجد، كلّ الناس قالوا: برافو!'
+      heTranslit: 'בַּעְד מַא חַ''לַּץ מַג''ְד, כֻּלּ אִנַּאס אַאלוּ: בְּרַאפוֹ!'
+    phrases:
+    - ar: بعد ما خلّص مجد،
+      he: אחרי שמג'ד גמר,
+    - ar: 'كلّ الناس قالوا: برافو!'
+      he: 'כל האנשים אמרו: כל הכבוד!'
+  - speaker: karim
+    text:
+      ar: برافو يا مجد! شفت؟ ما في داعي تستحي!
+      heTranslit: בְּרַאפוֹ יַא מַג'ְד! שֻפְת? מַא פִי דַאעִי תִסְתְחִי!
+    phrases:
+    - ar: برافو يا مجد!
+      he: כל הכבוד, מג'ד!
+    - ar: شفت؟
+      he: ראית?
+    - ar: ما في داعي تستحي!
+      he: אין סיבה להתבייש!
+    check:
+      kind: reply
+      distractors:
+      - ar: تخانقنا.
+        heTranslit: תְח'אנַאְנַא.
+      - ar: أنا زعلان منّك.
+        heTranslit: אַנַא זַעְלַאן מִנַּכּ.
+  - speaker: majd
+    text:
+      ar: يسلمو يا كريم! أنا مبسوط كتير.
+      heTranslit: יִסְלַמוּ יַא כַּרִים! אַנַא מַבְּסוּט כְּתִיר.
+    phrases:
+    - ar: يسلمو يا كريم!
+      he: תודה, כרים!
+    - ar: أنا مبسوط كتير.
+      he: אני מאוד שמח.
+- kind: translate_select
+  promptHe: איך מג'ד מרגיש בסוף?
+  options:
+  - ar: مبسوط كتير.
+    heTranslit: מַבְּסוּט כְּתִיר.
+  - ar: مستحي.
+    heTranslit: מִסְתְחִי.
+  - ar: قلقان.
+    heTranslit: אַלְאַאן.
+  - ar: زعلان.
+    heTranslit: זַעְלַאן.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: مجد خلّص!
+    heTranslit: מַג'ְד חַ'לַּץ!
+    speaker: karim
+  expected:
+  - ar: برافو! إحنا فخورين فيك.
+    heTranslit: בְּרַאפוֹ! אִחְנַא פַח'וּרִין פִיכּ.
+  - ar: ما في داعي تستحي!
+    heTranslit: מַא פִי דַאעִי תִסְתְחִי!
+  promptHe: '{אמור|אמרי} למג''ד: כל הכבוד! אנחנו גאים בך.'

@@ -1,0 +1,156 @@
+id: u38.l13
+type: grammar
+titleHe: בונים משפטים עם הרגשות
+newItems: []
+reviewItems:
+- f.za3laan_min_X
+- c.ishta2tillak
+- c.ishta2tilha
+- w.mitdaayi2
+- w.2al2aan
+- w.mistihi
+- c.fakhoreen_feek
+- c.ma_tiz3al
+- c.mish_qasdi
+- w.za3laan
+- w.mabsoot
+exercises:
+- kind: tip_card
+  titleHe: הרגשה + סיבה
+  bodyHe: |-
+    מחברים הרגשה לסיבה:
+    - {ar:لأنّو} = כי: {ar:أنا مبسوط لأنّو إجيت} (אני שמח כי באת)
+    - {ar:من} = מ־: {ar:زهقان من الشغل} (נמאס לי מהעבודה)
+    - {ar:على} = לגבי: {ar:قلقان على مجد} (מודאג לגבי מג'ד)
+  examples:
+  - ar: أنا مبسوط لأنّو إجيت.
+    heTranslit: אַנַא מַבְּסוּט לַאנּוּ אִג'ִית.
+    meaningHe: אני שמח שבאת.
+    speaker: karim
+  - ar: أنا قلقانة على مجد.
+    heTranslit: אַנַא אַלְאַאנֶה עַלַא מַג'ְד.
+    meaningHe: אני מודאגת לגבי מג'ד.
+    speaker: umm_samir
+- kind: listen_select
+  prompt:
+    ar: أنا مبسوطة لأنّو تصالحنا.
+    heTranslit: אַנַא מַבְּסוּטַה לַאנּוּ תְצַאלַחְנַא.
+    speaker: samira
+  options:
+  - אני שמחה כי השלמנו.
+  - אני כועסת כי רבנו.
+  - אני שמחה כי באת.
+  - השלמנו, אבל אני עדיין כועסת.
+  answer: 0
+- kind: tile_build
+  promptHe: אני {שמח|שמחה} שבאת
+  answer:
+    ar: أنا مبسوط لأنّو إجيت. / أنا مبسوطة لأنّو إجيت.
+    heTranslit: אַנַא מַבְּסוּט לַאנּוּ אִג'ִית. / אַנַא מַבְּסוּטַה לַאנּוּ אִג'ִית.
+    byGender:
+      m:
+        ar: أنا مبسوط لأنّو إجيت.
+        heTranslit: אַנַא מַבְּסוּט לַאנּוּ אִג'ִית.
+      f:
+        ar: أنا مبسوطة لأنّو إجيت.
+        heTranslit: אַנַא מַבְּסוּטַה לַאנּוּ אִג'ִית.
+  distractors:
+  - زعلان
+  - من
+- kind: say_he_to_ar
+  promptHe: אני {כועס|כועסת} עליה
+  target:
+    ar: أنا زعلان منها. / أنا زعلانة منها.
+    heTranslit: אַנַא זַעְלַאן מִנְהַא. / אַנַא זַעְלַאנֶה מִנְהַא.
+    byGender:
+      m:
+        ar: أنا زعلان منها.
+        heTranslit: אַנַא זַעְלַאן מִנְהַא.
+      f:
+        ar: أنا زعلانة منها.
+        heTranslit: אַנַא זַעְלַאנֶה מִנְהַא.
+- kind: fill_gap
+  sentence:
+    ar: أنا قلقانة على مجد.
+    heTranslit: אַנַא אַלְאַאנֶה עַלַא מַג'ְד.
+    speaker: umm_samir
+  gapIndex: 2
+  options:
+  - على
+  - من
+  - لأنّو
+  answer: 0
+  meaningHe: אני מודאגת לגבי מג'ד.
+  explainHe: 'מודאגים "על": {ar:قلقان على}.'
+- kind: say_he_to_ar
+  promptHe: התגעגעתי אליה מאוד
+  target:
+    ar: اشتقتلها كتير.
+    heTranslit: אִשְתַאְתִלְהַא כְּתִיר.
+- kind: type_ar
+  promptHe: לא התכוונתי
+  answers:
+  - مش قصدي
+  answersTranslit:
+  - מש אצדי
+- kind: tile_build_he
+  prompt:
+    ar: سميرة زعلانة منّي، وأنا متضايقة.
+    heTranslit: סַמִירַה זַעְלַאנֶה מִנִּי, וּאַנַא מִתְצַ'איְאַה.
+    speaker: shir
+  answerHe: סמירה כועסת עליי, ואני מוטרדת
+  distractorsHe:
+  - עליה
+  - שמחה
+- kind: say_he_to_ar
+  promptHe: אני {מודאג|מודאגת} לגבי מג'ד
+  target:
+    ar: أنا قلقان على مجد. / أنا قلقانة على مجد.
+    heTranslit: אַנַא אַלְאַאן עַלַא מַג'ְד. / אַנַא אַלְאַאנֶה עַלַא מַג'ְד.
+    byGender:
+      m:
+        ar: أنا قلقان على مجد.
+        heTranslit: אַנַא אַלְאַאן עַלַא מַג'ְד.
+      f:
+        ar: أنا قلقانة على مجد.
+        heTranslit: אַנַא אַלְאַאנֶה עַלַא מַג'ְד.
+- kind: what_would_you_say
+  situationHe: חבר שלך עבר מבחן קשה, ו{אתה רוצה|את רוצה} להגיד שכל המשפחה גאה בו. מה {תגיד|תגידי}?
+  options:
+  - ar: إحنا فخورين فيك!
+    heTranslit: אִחְנַא פַח'וּרִין פִיכּ!
+  - ar: أنا زعلان منّك.
+    heTranslit: אַנַא זַעְלַאן מִנַּכּ.
+  - ar: ما تستحي.
+    heTranslit: מַא תִסְתְחִי.
+  - ar: اشتقتلّو.
+    heTranslit: אִשְתַאְתִלּוֹ.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: בעיניים שלי (ברצון)
+  target:
+    ar: على عيني.
+    heTranslit: עַלַא עֵינִי.
+- kind: say_he_to_ar
+  promptHe: אל תכעס, לא התכוונתי (אומרים לכרים)
+  target:
+    ar: ما تزعل، مش قصدي.
+    heTranslit: מַא תִזְעַל, מִש אַצְדִי.
+- kind: speak_respond
+  questionAudio:
+    ar: ليش إنتَ مبسوط اليوم؟ / ليش إنتِ مبسوطة اليوم؟
+    heTranslit: לֵיש אִנְתֶה מַבְּסוּט אִלְיוֹם? / לֵיש אִנְתִ מַבְּסוּטַה אִלְיוֹם?
+    speaker: karim
+    byGender:
+      m:
+        ar: ليش إنتَ مبسوط اليوم؟
+        heTranslit: לֵיש אִנְתֶה מַבְּסוּט אִלְיוֹם?
+      f:
+        ar: ليش إنتِ مبسوطة اليوم؟
+        heTranslit: לֵיש אִנְתִ מַבְּסוּטַה אִלְיוֹם?
+  expected:
+  - ar: لأنّو اليوم عيد ميلادي!
+    heTranslit: לַאנּוּ אִלְיוֹם עִיד מִילַאדִי!
+  - ar: لأنّو تصالحنا.
+    heTranslit: לַאנּוּ תְצַאלַחְנַא.
+  promptHe: 'כרים שואל למה {אתה שמח|את שמחה} היום. {ענה|עני} עם {ar:لأنّو}: כי...'

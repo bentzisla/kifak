@@ -1268,6 +1268,7 @@ for (const [ar, he, why] of [
   ['بالآخر', 'בִּלְאַאכִר', 'آ as אא'],
   ['رح أجي، إن شاء الله.', 'רַח אַגִ׳י, אִנְשַאללַה', 'spacing in a set phrase'],
   ['والله ما بعرف.', 'וַלְלַה מַא בַּעְרַף', 'a word said otherwise than spelled'],
+  ['أنا واثقة فيك.', 'אַנַא וַאסְאַה פִיכּ', 'ث said s in a learned word'],
   ['ع الوقت', 'עַ לְוַאאְת', 'the article after a vowel'],
   ['كيفك؟', 'כִּיפַכּ / כִּיפִכּ', 'both address forms for one spelling'],
   ['الله يسلمك!', 'אַלְלַה יְסַלְמַכּ / יְסַלְמִכּ!', 'a later form giving only the changed word'],
@@ -1281,6 +1282,7 @@ check('MSA in Hebrew copy that names it as book Arabic is a declared contrast', 
 check('MSA in Hebrew copy with no such words is not', !MSA_CONTRAST_CUE.test('אומרים {ar:أريد} קפה.'));
 check('a possessive on a word listed with "my" is the same word', tokenKnown('أختها', new Set(['اختي'])) && tokenKnown('بدّك', new Set(['بدي'])));
 check('the feminine of a listed adjective is the same word', tokenKnown('قريبة', new Set(['قريب'])));
+check('a noun in ة with a suffix is the same word', tokenKnown('نفسيّتي', new Set(['نفسية'])) && tokenKnown('وصحبتنا', new Set(['صحبة'])) && !tokenKnown('كتبتو', new Set(['كتب'])));
 
 console.log('Pick before recall (Ben, 2026-11-27)');
 const PICK_FIRST = /from memory before any exercise where the learner picks it/;

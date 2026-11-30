@@ -104,12 +104,13 @@ exercises:
   - سر
 - kind: listen_type
   audio:
-    ar: مش قصدي.
-    heTranslit: מִש אַצְדִי.
+    ar: مش قصدي، أنا آسفة.
+    heTranslit: מִש אַצְדִי, אַנַא אַסְפֶה.
     speaker: shir
   answers:
-  - مش قصدي
-  meaningHe: לא התכוונתי.
+  - مش قصدي أنا آسفة
+  - مش قصدي انا اسفة
+  meaningHe: לא התכוונתי, אני מצטערת.
 - kind: say_he_to_ar
   promptHe: רבנו אתמול, אבל היום השלמנו
   target:

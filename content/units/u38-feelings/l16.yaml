@@ -1,0 +1,143 @@
+id: u38.l16
+type: grammar
+titleHe: ממני, ממנו, ממנה
+newItems: []
+reviewItems:
+- f.za3laan_min_X
+- w.mitdaayi2
+- w.ghayraan
+- w.za3laan
+- c.za3alt
+- c.ishta2tillo
+- c.ishta2tilha
+- c.leesh_za3laan
+- w.zahqaan
+exercises:
+- kind: tip_card
+  titleHe: מ־ עם סיומת
+  bodyHe: |-
+    {ar:من} מקבלת סיומת כמו כל מילת יחס:
+    - {ar:منّي} = ממני
+    - {ar:منّك} = ממך
+    - {ar:منّو} = ממנו
+    - {ar:منها} = ממנה
+  examples:
+  - ar: سميرة زعلانة منّي.
+    heTranslit: סַמִירַה זַעְלַאנֶה מִנִּי.
+    meaningHe: סמירה כועסת עליי.
+    speaker: shir
+  - ar: أخوي غيران منّي.
+    heTranslit: אַח'וּי ע'ַירַאן מִנִּי.
+    meaningHe: אחי מקנא בי.
+    speaker: majd
+- kind: fill_gap
+  sentence:
+    ar: جودي زعلانة منّي، لأنّو ما إجيت.
+    heTranslit: גִ'וּדִי זַעְלַאנֶה מִנִּי, לַאנּוּ מַא אִג'ִית.
+    speaker: samira
+  gapIndex: 2
+  options:
+  - منّي
+  - منّو
+  - منها
+  answer: 0
+  meaningHe: ג'ודי כועסת עליי, כי לא באתי.
+  explainHe: 'אני לא באתי, ולכן היא כועסת "ממני": {ar:منّي}.'
+- kind: fill_gap
+  sentence:
+    ar: رنا متضايقة منّو.
+    heTranslit: רַנַא מִתְצַ'איְאַה מִנּוֹ.
+    speaker: karim
+  gapIndex: 2
+  options:
+  - منّو
+  - منها
+  - منّي
+  answer: 0
+  meaningHe: רנא מוטרדת ממנו.
+  explainHe: '"ממנו", הוא: {ar:منّو}.'
+- kind: tile_build
+  promptHe: אחי מקנא בי
+  answer:
+    ar: أخوي غيران منّي.
+    heTranslit: אַח'וּי ע'ַירַאן מִנִּי.
+  distractors:
+  - منّو
+  - زعلان
+- kind: say_he_to_ar
+  promptHe: אתה כועס עליי? (שואלים את כרים)
+  target:
+    ar: إنتَ زعلان منّي؟
+    heTranslit: אִנְתֶה זַעְלַאן מִנִּי?
+- kind: say_he_to_ar
+  promptHe: לא, אני לא {כועס|כועסת} עליך (אומרים לכרים)
+  target:
+    ar: لا، مش زعلان منّك. / لا، مش زعلانة منّك.
+    heTranslit: לַא, מִש זַעְלַאן מִנַּכּ. / לַא, מִש זַעְלַאנֶה מִנַּכּ.
+    byGender:
+      m:
+        ar: لا، مش زعلان منّك.
+        heTranslit: לַא, מִש זַעְלַאן מִנַּכּ.
+      f:
+        ar: لا، مش زعلانة منّك.
+        heTranslit: לַא, מִש זַעְלַאנֶה מִנַּכּ.
+- kind: what_would_you_say
+  situationHe: חברה לא עונה לך כבר יומיים, ו{אתה חושב|את חושבת} שהיא כועסת. מה {תשאל|תשאלי}?
+  options:
+  - ar: إنتِ زعلانة منّي؟
+    heTranslit: אִנְתִ זַעְלַאנֶה מִנִּי?
+  - ar: إنتِ مشتاقة؟
+    heTranslit: אִנְתִ מִשְתַאאַה?
+  - ar: إنتِ فخورة؟
+    heTranslit: אִנְתִ פַח'וּרַה?
+  - ar: إنتِ زهقانة؟
+    heTranslit: אִנְתִ זַהְאַאנֶה?
+  answer: 0
+- kind: type_ar
+  promptHe: ממני
+  answers:
+  - منّي
+  - مني
+  answersTranslit:
+  - מני
+- kind: tile_build_he
+  prompt:
+    ar: زعلت منها، بس هلّق تصالحنا.
+    heTranslit: זְעִלְת מִנְהַא, בַּס הַלַּא תְצַאלַחְנַא.
+    speaker: samira
+  answerHe: נעלבתי ממנה, אבל עכשיו השלמנו
+  distractorsHe:
+  - ממנו
+  - רבנו
+- kind: say_he_to_ar
+  promptHe: התגעגעתי אליו מאוד
+  target:
+    ar: اشتقتلّو كتير.
+    heTranslit: אִשְתַאְתִלּוֹ כְּתִיר.
+- kind: listen_select
+  prompt:
+    ar: أخوي زعلان منّي، لأنّو أخدت تلفونو.
+    heTranslit: אַח'וּי זַעְלַאן מִנִּי, לַאנּוּ אַחַ'דְת תִלִפוֹנוֹ.
+    speaker: majd
+  options:
+  - אחי כועס עליי, כי לקחתי את הטלפון שלו.
+  - אני כועס על אחי, כי הוא לקח את הטלפון שלי.
+  - אחי מקנא בי, כי יש לי טלפון.
+  - אחי כועס עליה.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: למה את כועסת עליי? מה עשיתי? (שואלים את סמירה)
+  target:
+    ar: ليش زعلانة منّي؟ شو عملت؟
+    heTranslit: לֵיש זַעְלַאנֶה מִנִּי? שוּ עְמִלְת?
+- kind: speak_respond
+  questionAudio:
+    ar: سميرة لسّا زعلانة منّي؟
+    heTranslit: סַמִירַה לִסַּא זַעְלַאנֶה מִנִּי?
+    speaker: shir
+  expected:
+  - ar: لا، مش زعلانة منِّك.
+    heTranslit: לַא, מִש זַעְלַאנֶה מִנִּכּ.
+  - ar: لا، هي مبسوطة هلّق.
+    heTranslit: לַא, הִיֶּה מַבְּסוּטַה הַלַּא.
+  promptHe: 'שיר שואלת אם סמירה עדיין כועסת עליה. {ענה|עני}: לא, היא לא כועסת עלייך.'

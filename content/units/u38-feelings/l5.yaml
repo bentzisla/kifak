@@ -48,7 +48,7 @@ exercises:
     - ar: تصالحنا.
       heTranslit: תְצַאלַחְנַא.
     answer: 0
-    hintHe: '{שאל|שאלי} מה יש לו, ואם הוא כועס.'
+    hintHe: מה יש לך? אתה כועס?
   - speaker: karim
     text:
       ar: لا، مش زعلان. بس زهقان من الشغل.
@@ -81,7 +81,7 @@ exercises:
       ar: ولا يهمّك. أنا معك.
       heTranslit: וַלַא יְהִמַּכּ. אַנַא מַעַכּ.
     userTask: speak
-    hintHe: '{אמור|אמרי}: אין בעיה. אני איתך.'
+    hintHe: אין בעיה. אני איתך.
 - kind: translate_select
   promptHe: נמאס לי מהעבודה
   options:
@@ -128,10 +128,10 @@ exercises:
   answersTranslit:
   - זהאאן
 - kind: say_he_to_ar
-  promptHe: אל תכעס. יאללה, נלך לים (אומרים לכרים)
+  promptHe: אל תכעס, מחר נלך לים (אומרים לכרים)
   target:
-    ar: ما تزعل. يلّا، منروح على البحر.
-    heTranslit: מַא תִזְעַל. יַלַּא, מִנְרוּח עַלַא אִלְבַּחְר.
+    ar: ما تزعل، بكرا منروح على البحر.
+    heTranslit: מַא תִזְעַל, בֻּכְּרַא מִנְרוּח עַלַא אִלְבַּחְר.
 - kind: speak_respond
   questionAudio:
     ar: أنا زهقان كتير اليوم.

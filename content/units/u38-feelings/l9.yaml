@@ -1,168 +1,156 @@
 id: u38.l9
-type: story
-titleHe: שיר וסמירה משלימות
-newItems: []
+type: frame
+titleHe: איזה בן אדם?
+newItems:
+- w.hanoon
+- c.bihtamm_fiyy
+- w.anaani
+- w.3aneed
+- w.sarii7
+- w.kazzaab
+- c.kizib_3alayy
 reviewItems:
-- c.mish_qasdi
-- c.samehni
-- c.tsaalahna
-- c.ishta2tillak
-- w.sirr
-- c.ma_tiz3al
-- w.mistihi
-- w.za3laan
-- c.ma3lesh
-- w.sahbti
-- c.wala_yhimmak
+- w.abuuy
+- w.immi
+- w.axuuy
+- w.jiddi
+- w.daayman
+- w.sahbi
+- w.kaman
+- c.bakoon
+- c.3alayy
+- w.mabsoot
 exercises:
-- kind: tip_card
-  titleHe: לבקש סליחה
-  bodyHe: |-
-    בסיפור שיר מבקשת סליחה מסמירה:
-    - {ar:مش قصدي} = לא התכוונתי
-    - {ar:سامحيني} = סלחי לי
-    - {ar:اشتقتلِّك} = התגעגעתי אלייך
-- kind: story
-  titleHe: שיר וסמירה משלימות
-  sceneHe: למחרת, בקפיטריה של הפקולטה. שיר מחכה לסמירה עם שתי כוסות קפה.
-  lines:
-  - speaker: shir
-    text:
-      ar: سميرة... جبتلِّك قهوة.
-      heTranslit: סַמִירַה... גִ'בְּתִלִּכּ אַהְוֶה.
-    phrases:
-    - ar: سميرة...
-      he: סמירה...
-    - ar: جبتلِّك قهوة.
-      he: הבאתי לך קפה.
-  - speaker: samira
-    text:
-      ar: يسلمو.
-      heTranslit: יִסְלַמוּ.
-    phrases:
-    - ar: يسلمو.
-      he: תודה.
-  - speaker: shir
-    text:
-      ar: إنتِ لسّا زعلانة منّي؟
-      heTranslit: אִנְתִ לִסַּא זַעְלַאנֶה מִנִּי?
-    phrases:
-    - ar: إنتِ لسّا زعلانة منّي؟
-      he: את עדיין כועסת עליי?
-    check:
-      kind: build
-      distractors:
-      - منها
-      - مبسوطة
-  - speaker: samira
-    text:
-      ar: شوي. ليش قلتي السرّ لكلّ الناس؟
-      heTranslit: שְוַיּ. לֵיש אֻלְתִי אִסִּרּ לְכֻּלּ אִנַּאס?
-    phrases:
-    - ar: شوي.
-      he: קצת.
-    - ar: ليش قلتي السرّ لكلّ الناس؟
-      he: למה אמרת את הסוד לכולם?
-  - speaker: shir
-    text:
-      ar: مش قصدي، والله. ما كنت عرفت إنّو سرّ. سامحيني.
-      heTranslit: מִש אַצְדִי, וַלְלַה. מַא כֻּנְת עְרִפְת אִנּוּ סִרּ. סַאמְחִינִי.
-    phrases:
-    - ar: مش قصدي، والله.
-      he: לא התכוונתי, באמת.
-    - ar: ما كنت عرفت إنّو سرّ.
-      he: לא ידעתי שזה סוד.
-    - ar: سامحيني.
-      he: סלחי לי.
-    check:
-      kind: meaning
-      promptHe: למה שיר סיפרה את הסוד?
-      optionsHe:
-      - היא חשבה שהבנות כבר יודעות
-      - היא רצתה להעליב את סמירה
-      - היא שכחה שזה סוד
-      - סמירה אמרה לה לספר
-      answer: 0
-  - speaker: samira
-    text:
-      ar: آه... معلش. بس كنت مستحية كتير.
-      heTranslit: אַהּ... מַעְלֵש. בַּס כֻּנְת מִסְתַחְיֶה כְּתִיר.
-    phrases:
-    - ar: آه... معلش.
-      he: אה... לא נורא.
-    - ar: بس كنت مستحية كتير.
-      he: אבל התביישתי מאוד.
-  - speaker: shir
-    text:
-      ar: بعرف. وأنا كنت متضايقة كلّ الليل.
-      heTranslit: בַּעְרֵף. וּאַנַא כֻּנְת מִתְצַ'איְאַה כֻּלּ אִלְּלֵיל.
-    phrases:
-    - ar: بعرف.
-      he: אני יודעת.
-    - ar: وأنا كنت متضايقة كلّ الليل.
-      he: וגם אני הייתי מוטרדת כל הלילה.
-  - speaker: samira
-    text:
-      ar: خلص، ما تزعلي. تصالحنا؟
-      heTranslit: חַ'לַצ, מַא תִזְעַלִי. תְצַאלַחְנַא?
-    phrases:
-    - ar: خلص، ما تزعلي.
-      he: די, אל תכעסי.
-    - ar: تصالحنا؟
-      he: השלמנו?
-    check:
-      kind: meaning
-      promptHe: מה סמירה שואלת בסוף?
-      optionsHe:
-      - אם הן השלימו
-      - אם שיר כועסת
-      - אם יש עוד קפה
-      - אם הבנות יודעות
-      answer: 0
-  - speaker: shir
-    text:
-      ar: أكيد! اشتقتلِّك كتير.
-      heTranslit: אַכִּיד! אִשְתַאְתִלִּכּ כְּתִיר.
-    phrases:
-    - ar: أكيد!
-      he: בטח!
-    - ar: اشتقتلِّك كتير.
-      he: התגעגעתי אלייך מאוד.
-    check:
-      kind: reply
-      distractors:
-      - ar: أنا زهقان.
-        heTranslit: אַנַא זַהְאַאן.
-      - ar: تخانقنا.
-        heTranslit: תְח'אנַאְנַא.
-  - speaker: samira
-    text:
-      ar: وأنا كمان. يلّا، اشربي القهوة!
-      heTranslit: וּאַנַא כַּמַאן. יַלַּא, אִשְרַבִּי אִלְאַהְוֶה!
-    phrases:
-    - ar: وأنا كمان.
-      he: גם אני.
-    - ar: يلّا، اشربي القهوة!
-      he: יאללה, תשתי את הקפה!
+- kind: intro_card
+  item: w.hanoon
+- kind: intro_card
+  item: c.bihtamm_fiyy
 - kind: listen_select
   prompt:
-    ar: شير قالت مش قصدها، وتصالحنا.
-    heTranslit: שִׁיר אַאלַת מִש אַצְדְהַא, וּתְצַאלַחְנַא.
+    ar: أبوي حنون كتير، ودايما بيهتمّ فيّ.
+    heTranslit: אַבּוּי חַנוּן כְּתִיר, וּדַּאיְמַן בִּיהְתַם פִיּ.
     speaker: samira
   options:
-  - שיר אמרה שהיא לא התכוונה, והשלמנו.
-  - שיר לא ביקשה סליחה, ועדיין רבות.
-  - שיר אמרה שהיא כועסת.
-  - השלמנו, אבל שיר עדיין כועסת.
+  - אבא שלי חם ואוהב מאוד, ותמיד דואג לי.
+  - אבא שלי עקשן מאוד, ותמיד צודק.
+  - אבא שלי עסוק מאוד, ואף פעם לא בבית.
+  - אמא שלי חמה ואוהבת מאוד, ותמיד דואגת לי.
   answer: 0
+  explainHe: '{ar:حنون} = חם ואוהב, ו-{ar:بيهتمّ فيّ} = דואג לי. {ar:أبوي} הוא אבא שלי.'
+- kind: tip_card
+  titleHe: חם ואוהב, דואג לי
+  bodyHe: |-
+    - {ar:حنون} (חַנוּן) = חם ואוהב. זהירות: זה לא "חנון" של העברית!
+    - {ar:بيهتمّ فيّ} (בִּיהְתַם פִיּ) = הוא דואג לי, אכפת לו ממני. דואגים "ב־": {ar:في}.
+    לאישה: {ar:حنونة}.
+  examples:
+  - ar: إمّي حنونة كتير.
+    heTranslit: אִמִּי חַנוּנֶה כְּתִיר.
+    meaningHe: אמא שלי חמה ואוהבת מאוד.
+    speaker: shir
+  - ar: جدّي بيهتمّ فيّ كتير.
+    heTranslit: ג'ִדִּי בִּיהְתַם פִיּ כְּתִיר.
+    meaningHe: סבא שלי דואג לי מאוד.
+    speaker: judy
+- kind: intro_card
+  item: w.anaani
+- kind: intro_card
+  item: w.3aneed
+- kind: read_select
+  prompt:
+    ar: أخوي أناني شوي، وكمان عنيد، بس بحبّو.
+    heTranslit: אַח'וּי אַנַאנִי שְוַיּ, וּכַּמַאן עַנִיד, בַּס בַּחִבּוֹ.
+    speaker: majd
+  options:
+  - אחי קצת אנוכי, וגם עקשן, אבל אני אוהב אותו.
+  - אחי קצת עצוב, וגם לחוץ, אבל הוא בסדר.
+  - אחי חם ואוהב, ואני אוהב אותו מאוד.
+  - אני קצת אנוכי, אבל אחי אוהב אותי.
+  answer: 0
+  explainHe: '{ar:أناني} = אנוכי, ו-{ar:عنيد} = עקשן. {ar:بحبّو} = אני אוהב אותו.'
+- kind: intro_card
+  item: w.sarii7
+- kind: intro_card
+  item: w.kazzaab
+- kind: intro_card
+  item: c.kizib_3alayy
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: حنون
+      heTranslit: חַנוּן
+    he: חם ואוהב
+  - ar:
+      ar: أناني
+      heTranslit: אַנַאנִי
+    he: אנוכי
+  - ar:
+      ar: صريح
+      heTranslit: צַרִיח
+    he: כן, ישיר
+  - ar:
+      ar: عنيد
+      heTranslit: עַנִיד
+    he: עקשן
+  - ar:
+      ar: كذّاب
+      heTranslit: כַּזַּאבּ
+    he: שקרן
+- kind: tile_build
+  promptHe: החבר שלי שיקר לי
+  answer:
+    ar: صاحبي كذب عليّ.
+    heTranslit: צַאחְבִּי כִּזִבּ עַלַיּ.
+  distractors:
+  - كذّاب
+  - صريح
+- kind: listen_type
+  audio:
+    ar: جلعاد صريح، مش كذّاب.
+    heTranslit: גִ'לְעַאד צַרִיח, מִש כַּזַּאבּ.
+    speaker: samira
+  answers:
+  - جلعاد صريح مش كذاب
+  meaningHe: (סמירה) גלעד כן וישר, הוא לא שקרן.
+- kind: say_he_to_ar
+  promptHe: אני רוצה להיות {כן|כנה} איתך (אומרים לכרים)
+  target:
+    ar: بدّي أكون صريح معك. / بدّي أكون صريحة معك.
+    heTranslit: בִּדִּי אַכּוּן צַרִיח מַעַכּ. / בִּדִּי אַכּוּן צַרִיחַה מַעַכּ.
+    byGender:
+      m:
+        ar: بدّي أكون صريح معك.
+        heTranslit: בִּדִּי אַכּוּן צַרִיח מַעַכּ.
+      f:
+        ar: بدّي أكون صريحة معك.
+        heTranslit: בִּדִּי אַכּוּן צַרִיחַה מַעַכּ.
+- kind: say_he_to_ar
+  promptHe: אבא שלי עקשן, אבל חם ואוהב
+  target:
+    ar: أبوي عنيد، بس حنون.
+    heTranslit: אַבּוּי עַנִיד, בַּס חַנוּן.
+- kind: type_ar
+  promptHe: שקרן
+  answers:
+  - كذّاب
+  - كذاب
+  answersTranslit:
+  - כזאב
 - kind: speak_respond
   questionAudio:
-    ar: شو صار مع شير؟
-    heTranslit: שוּ צַאר מַע שִׁיר?
-    speaker: umm_samir
+    ar: إمّك حنونة؟ / إمِّك حنونة؟
+    heTranslit: אִמַּכּ חַנוּנֶה? / אִמִּכּ חַנוּנֶה?
+    speaker: judy
+    byGender:
+      m:
+        ar: إمّك حنونة؟
+        heTranslit: אִמַּכּ חַנוּנֶה?
+      f:
+        ar: إمِّك حنونة؟
+        heTranslit: אִמִּכּ חַנוּנֶה?
   expected:
-  - ar: آه، تصالحنا.
-    heTranslit: אַהּ, תְצַאלַחְנַא.
-  - ar: آه، الحمد لله، تصالحنا.
-    heTranslit: אַהּ, אִלְחַמְדִלְלַה, תְצַאלַחְנַא.
-  promptHe: '{ענה|עני} כמו סמירה: כן, השלמנו.'
+  - ar: آه، إمّي حنونة كتير.
+    heTranslit: אַהּ, אִמִּי חַנוּנֶה כְּתִיר.
+  - ar: آه، حنونة كتير.
+    heTranslit: אַהּ, חַנוּנֶה כְּתִיר.
+  promptHe: 'ג''ודי שואלת אם אמא שלך חמה ואוהבת. {ענה|עני}: כן, אמא שלי חמה מאוד.'

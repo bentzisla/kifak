@@ -900,46 +900,46 @@ words:
   - { level: B1, ar: بالنسبة لـ, he: "לגבי, מבחינת", items: [c.bilnisbe_ili], lemma: true }
   - { level: B1, ar: من ناحية, he: "מצד אחד, מבחינת", items: [c.min_naahye] }
   - { level: B1, ar: بسبب, he: בגלל, items: [w.bsabab] }
-  # Planned: u38 (רגשות ויחסים, docs/07 §5)
+  # u38 (רגשות ויחסים, docs/07 §5): every planned word is taught (2026-11-29)
   - { level: B1, ar: اشتاق, he: התגעגע, items: [c.ishta2tillak, c.ishta2tillo, c.ishta2tilha], lemma: true }
-  - { level: B1, ar: زعل, he: "נעלב, כעס", plan: u38 }
-  - { level: B1, ar: عصّب, he: התעצבן, plan: u38 }
+  - { level: B1, ar: زعل, he: "נעלב, כעס", items: [c.za3alt, c.ma_tiz3al], lemma: true }
+  - { level: B1, ar: عصّب, he: התעצבן, items: [c.3assabt], lemma: true }
   - { level: B1, ar: غيران, he: מקנא, items: [w.ghayraan] }
-  - { level: B1, ar: غار, he: קינא, plan: u38 }
+  - { level: B1, ar: غار, he: קינא, items: [c.ghaar_min], lemma: true }
   - { level: B1, ar: متضايق, he: "מוטרד, לא נוח לו", items: [w.mitdaayi2] }
   - { level: B1, ar: مستحي, he: מתבייש, items: [w.mistihi] }
-  - { level: B1, ar: استحى, he: התבייש, plan: u38 }
+  - { level: B1, ar: استحى, he: התבייש, items: [c.ma_tistihi], lemma: true }
   - { level: B1, ar: فخور, he: גאה, items: [w.fakhoor] }
-  - { level: B1, ar: حزين, he: עצוב, plan: u38 }
+  - { level: B1, ar: حزين, he: עצוב, items: [w.hazeen] }
   - { level: B1, ar: قلقان, he: מודאג, items: [w.2al2aan] }
-  - { level: B1, ar: متوتّر, he: "לחוץ, מתוח", plan: u38 }
-  - { level: B1, ar: مصدوم, he: המום, plan: u38 }
+  - { level: B1, ar: متوتّر, he: "לחוץ, מתוח", items: [w.mitwattir] }
+  - { level: B1, ar: مصدوم, he: המום, items: [w.masdoom] }
   - { level: B1, ar: زهقان, he: "משועמם, נמאס לו", items: [w.zahqaan] }
-  - { level: B1, ar: شعور, he: הרגשה, plan: u38 }
-  - { level: B1, ar: مشاعر, he: רגשות, plan: u38 }
-  - { level: B1, ar: صرّخ, he: צעק, plan: u38 }
+  - { level: B1, ar: شعور, he: הרגשה, items: [w.shu3oor] }
+  - { level: B1, ar: مشاعر, he: רגשות, items: [w.mashaa3er] }
+  - { level: B1, ar: صرّخ, he: צעק, items: [c.sarrakh_3alayy], lemma: true }
   - { level: B1, ar: تخانق, he: רב, items: [c.tkhaana2na], lemma: true }
-  - { level: B1, ar: خناقة, he: ריב, plan: u38 }
+  - { level: B1, ar: خناقة, he: ריב, items: [w.khnaa2a] }
   - { level: B1, ar: تصالح, he: התפייס, items: [c.tsaalahna], lemma: true }
-  - { level: B1, ar: اعتذر, he: התנצל, plan: u38 }
-  - { level: B1, ar: كره, he: שנא, plan: u38 }
-  - { level: B1, ar: اهتمّ بـ, he: "התעניין ב-, דאג ל-", plan: u38 }
-  - { level: B1, ar: علاقة, he: "קשר, מערכת יחסים", plan: u38 }
-  - { level: B1, ar: صحبة, he: חברות, plan: u38 }
-  - { level: B1, ar: قلب, he: לב, plan: u38 }
-  - { level: B1, ar: دمعة, he: דמעה, plan: u38 }
-  - { level: B1, ar: همّ, he: דאגה, plan: u38 }
-  - { level: B1, ar: حنون, he: "חם, אוהב", plan: u38 }
-  - { level: B1, ar: أناني, he: אנוכי, plan: u38 }
-  - { level: B1, ar: صريح, he: "כן, גלוי", plan: u38 }
-  - { level: B1, ar: عنيد, he: עקשן, plan: u38 }
-  - { level: B1, ar: كذب, he: שיקר, plan: u38 }
-  - { level: B1, ar: كذّاب, he: שקרן, plan: u38 }
-  - { level: B1, ar: وثق بـ, he: סמך על, plan: u38 }
-  - { level: B1, ar: جرح, he: "פגע (ברגשות), פצע", plan: u38 }
-  - { level: B1, ar: تحمّل, he: "סבל, נשא", plan: u38 }
-  - { level: B1, ar: نفسيّة, he: "מצב רוח, מצב נפשי", plan: u38 }
-  - { level: B1, ar: مزاج, he: מצב רוח, plan: u38 }
+  - { level: B1, ar: اعتذر, he: התנצל, items: [c.bi3tazer, c.i3tazart], lemma: true }
+  - { level: B1, ar: كره, he: שנא, items: [c.bakrah], lemma: true }
+  - { level: B1, ar: اهتمّ بـ, he: "התעניין ב-, דאג ל-", items: [c.bihtamm_fiyy], lemma: true }
+  - { level: B1, ar: علاقة, he: "קשר, מערכת יחסים", items: [w.3alaa2a] }
+  - { level: B1, ar: صحبة, he: חברות, items: [w.suhbe] }
+  - { level: B1, ar: قلب, he: לב, items: [w.alb] }
+  - { level: B1, ar: دمعة, he: דמעה, items: [w.dam3a] }
+  - { level: B1, ar: همّ, he: דאגה, items: [c.ma_tshiil_hamm], lemma: true }
+  - { level: B1, ar: حنون, he: "חם, אוהב", items: [w.hanoon] }
+  - { level: B1, ar: أناني, he: אנוכי, items: [w.anaani] }
+  - { level: B1, ar: صريح, he: "כן, גלוי", items: [w.sarii7] }
+  - { level: B1, ar: عنيد, he: עקשן, items: [w.3aneed] }
+  - { level: B1, ar: كذب, he: שיקר, items: [c.kizib_3alayy], lemma: true }
+  - { level: B1, ar: كذّاب, he: שקרן, items: [w.kazzaab] }
+  - { level: B1, ar: وثق بـ, he: סמך על, items: [w.waathi2], lemma: true }
+  - { level: B1, ar: جرح, he: "פגע (ברגשות), פצע", items: [c.jarahni], lemma: true }
+  - { level: B1, ar: تحمّل, he: "סבל, נשא", items: [c.ma_bat7ammal], lemma: true }
+  - { level: B1, ar: نفسيّة, he: "מצב רוח, מצב נפשי", items: [w.nafsiyye] }
+  - { level: B1, ar: مزاج, he: מצב רוח, items: [w.mazaaj] }
   # Planned: u39 (עבודה ופרנסה, docs/07 §5)
   - { level: B1, ar: وظيفة, he: משרה, plan: u39 }
   - { level: B1, ar: مقابلة, he: ראיון, items: [w.muqaabale] }
