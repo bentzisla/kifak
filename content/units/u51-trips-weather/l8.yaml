@@ -1,124 +1,152 @@
 id: u51.l8
-type: grammar
-titleHe: מה קורה עכשיו
-newItems: []
+type: frame
+titleHe: נהר, ואדי ויער
+newItems:
+- w.waadi
+- w.nahr
+- w.shatt
+- w.manzar
+- w.bhayra
+- w.hirsh
+- w.sahra
 reviewItems:
-- c.3am_bitshatti
-- c.eddinye_shob
-- c.eddinye_bard
-- c.fi_talj
-- c.mnitmashsha
+- w.rihle
 - c.ruhna_rihle
-- c.hajazt
+- w.jabal
+- w.ba7r
+- w.naashef
+- w.shita
+- c.eddinye_bard
+- c.mnrooh
+- c.kunna
+- c.biddi_arooh
+- w.zghir
+- w.jamb
+- w.helw
+- c.areeb_min
+- w.foo
 exercises:
-- kind: tip_card
-  titleHe: '{ar:عم} = עכשיו'
-  bodyHe: |-
-    {ar:عم} לפני פועל אומר שזה קורה ממש עכשיו:
-    - {ar:عم بتشتّي} = יורד גשם (עכשיו)
-    - {ar:عم بستنّى} = אני מחכה (עכשיו)
-    ומה היה: {ar:رحنا رحلة} = יצאנו לטיול.
-  examples:
-  - ar: عم بتشتّي، خلّينا بالبيت.
-    heTranslit: עַם בִּתְשַתִּי, ח'ַלִּינַא בִּלְבֵּית.
-    meaningHe: יורד גשם, בואו נישאר בבית.
-    speaker: judy
-  - ar: رحنا رحلة على الجبل.
-    heTranslit: רֻחְנַא רִחְלֶה עַלַא אִלְגַ'בַּל.
-    meaningHe: יצאנו לטיול להר.
-    speaker: gilad
+- kind: intro_card
+  item: w.waadi
+- kind: intro_card
+  item: w.nahr
 - kind: listen_select
   prompt:
-    ar: عم بتشتّي، خلّينا بالبيت.
-    heTranslit: עַם בִּתְשַתִּי, ח'ַלִּינַא בִּלְבֵּית.
-    speaker: judy
+    ar: رحنا رحلة على الوادي، وأكلنا جنب النهر.
+    heTranslit: רֻחְנַא רִחְלֶה עַלַא אִלְוַאדִי, וּאַכַלְנַא גַ'נְבּ אִנַּהְר.
+    speaker: karim
   options:
-  - יורד גשם, אנחנו לא יכולים לצאת.
-  - יורד גשם, בואו נצא.
-  - הגשם נגמר, נצא.
-  - מחר יירד גשם.
+  - יצאנו לטיול לוואדי, ואכלנו ליד הנהר.
+  - יצאנו לטיול לוואדי, ושחינו בנהר.
+  - יצאנו לטיול להר, ואכלנו ליד הנהר.
+  - יצאנו לטיול לוואדי, אבל לא היה שם נהר.
   answer: 0
-- kind: fill_gap
-  sentence:
-    ar: عم بتشتّي كتير اليوم.
-    heTranslit: עַם בִּתְשַתִּי כְּתִיר אִלְיוֹם.
-    speaker: samira
-  gapIndex: 0
+  explainHe: '{ar:الوادي} = הוואדי, הנחל שבין ההרים, ו-{ar:النهر} = הנהר. {ar:جنب النهر} = ליד הנהר.'
+- kind: intro_card
+  item: w.shatt
+- kind: intro_card
+  item: w.manzar
+- kind: read_select
+  prompt:
+    ar: كنّا على شطّ البحر، والمنظر كان حلو كتير.
+    heTranslit: כֻּנַּא עַלַא שַטּ אִלְבַּחְר, וּאִלְמַנְט'ַר כַּאן חִלוּ כְּתִיר.
+    speaker: shir
   options:
-  - عم
-  - في
-  - رح
+  - היינו על חוף הים, והנוף היה יפה מאוד.
+  - היינו על חוף הים, והמים היו קרים מאוד.
+  - היינו ליד הנהר, והנוף היה יפה מאוד.
+  - הלכנו לחוף הים, אבל לא ראינו כלום.
   answer: 0
-  meaningHe: יורד היום הרבה גשם.
-  explainHe: '{ar:عم} = עכשיו, לפני הפועל.'
+  explainHe: '{ar:شطّ البحر} = חוף הים, ו-{ar:المنظر} = הנוף. {ar:كان حلو كتير} = היה יפה מאוד.'
+- kind: tip_card
+  titleHe: הים, החוף והנוף
+  bodyHe: |-
+    {ar:البحر} = הים, ו-{ar:شطّ البحر} = חוף הים, המקום שיושבים בו על החול.
+    {ar:منظر} = נוף, מה שרואים מסביב: {ar:المنظر حلو} = הנוף יפה.
+  examples:
+  - ar: المنظر من فوق الجبل حلو كتير.
+    heTranslit: אִלְמַנְט'ַר מִן פוֹא אִלְגַ'בַּל חִלוּ כְּתִיר.
+    meaningHe: הנוף מראש ההר יפה מאוד.
+    speaker: gilad
+  - ar: شطّ البحر قريب من البيت.
+    heTranslit: שַטּ אִלְבַּחְר אַרִיבּ מִן אִלְבֵּית.
+    meaningHe: חוף הים קרוב לבית.
+    speaker: shir
+- kind: intro_card
+  item: w.bhayra
+- kind: intro_card
+  item: w.hirsh
+- kind: intro_card
+  item: w.sahra
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: وادي
+      heTranslit: וַאדִי
+    he: ואדי
+  - ar:
+      ar: نهر
+      heTranslit: נַהְר
+    he: נהר
+  - ar:
+      ar: بحيرة
+      heTranslit: בְּחֵירַה
+    he: אגם
+  - ar:
+      ar: حرش
+      heTranslit: חִרְש
+    he: חורשה
+  - ar:
+      ar: صحرا
+      heTranslit: צַחְרַא
+    he: מדבר
 - kind: tile_build
-  promptHe: יורד גשם, וקר
+  promptHe: יש אגם קטן ליד החורשה
   answer:
-    ar: عم بتشتّي، والدنيا برد.
-    heTranslit: עַם בִּתְשַתִּי, וּאִדִּנְיַא בַּרְד.
+    ar: في بحيرة زغيرة جنب الحرش.
+    heTranslit: פִי בְּחֵירַה זְע'ִירֶה גַ'נְבּ אִלְחִרְש.
   distractors:
-  - شوب
-  - رحلة
-- kind: say_he_to_ar
-  promptHe: יורד גשם עכשיו
-  target:
-    ar: عم بتشتّي هلّق.
-    heTranslit: עַם בִּתְשַתִּי הַלַּא.
-- kind: translate_select
-  promptHe: בקיץ חם, ובחורף קר
-  options:
-  - ar: بالصيف الدنيا شوب، وبالشتا الدنيا برد.
-    heTranslit: בִּצֵּיף אִדִּנְיַא שוֹבּ, וּבִּשִּתַא אִדִּנְיַא בַּרְד.
-  - ar: بالصيف عم بتشتّي.
-    heTranslit: בִּצֵּיף עַם בִּתְשַתִּי.
-  - ar: بالشتا الدنيا شوب.
-    heTranslit: בִּשִּתַא אִדִּנְיַא שוֹבּ.
-  - ar: بالربيع في تلج.
-    heTranslit: בִּרַּבִּיע פִי תַלְג'.
-  answer: 0
-- kind: tile_build
-  promptHe: בחורף יש שלג על ההר
-  answer:
-    ar: بالشتا في تلج على الجبل.
-    heTranslit: בִּשִּתַא פִי תַלְג' עַלַא אִלְגַ'בַּל.
-  distractors:
-  - شوب
-  - عم
-- kind: say_he_to_ar
-  promptHe: הזמנתי חדר, ויצאנו לטיול
-  target:
-    ar: حجزت غرفة، ورحنا رحلة.
-    heTranslit: חַגַ'זְת ע'ֻרְפֶה, וּרֻחְנַא רִחְלֶה.
-- kind: type_ar
-  promptHe: טיול
+  - نهر
+  - صحرا
+- kind: listen_type
+  audio:
+    ar: بالشتا الوادي فيه مي، وبالصيف ناشف.
+    heTranslit: בִּשִּתַא אִלְוַאדִי פִיה מַיּ, וּבִּצֵּיף נַאשֵף.
+    speaker: umm_samir
   answers:
-  - رحلة
-- kind: tile_build
-  promptHe: מזג האוויר נעים, נטייל בטבע
-  answer:
-    ar: الجوّ حلو، منتمشّى بالطبيعة.
-    heTranslit: אִלְגַ'וּ חִלוּ, מְנִתְמַשַּׁא בִּטַּבִּיעַה.
-  distractors:
-  - برد
-  - فندق
+  - بالشتا الوادي فيه مي وبالصيف ناشف
+  meaningHe: (אום סמיר) בחורף יש מים בוואדי, ובקיץ הוא יבש.
+- kind: type_ar
+  promptHe: אגם
+  answers:
+  - بحيرة
+  answersTranslit:
+  - בחירה
 - kind: say_he_to_ar
-  promptHe: אני מחכה כבר שעה
+  promptHe: בקיץ אנחנו הולכים לחוף הים
   target:
-    ar: صارلي ساعة بستنّى.
-    heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא.
-- kind: speak
+    ar: بالصيف منروح على شطّ البحر.
+    heTranslit: בִּצֵּיף מִנְרוּח עַלַא שַטּ אִלְבַּחְר.
+- kind: say_he_to_ar
+  promptHe: בלילה קר במדבר
   target:
-    ar: الدنيا شوب كتير اليوم.
-    heTranslit: אִדִּנְיַא שוֹבּ כְּתִיר אִלְיוֹם.
-  promptHe: 'אמרו בקול: היום חם מאוד.'
+    ar: بالليل الدنيا برد بالصحرا.
+    heTranslit: בִּלֵּיל אִדִּנְיַא בַּרְד בִּצַּחְרַא.
 - kind: speak_respond
   questionAudio:
-    ar: كيف الدنيا برّا؟
-    heTranslit: כִּיף אִדִּנְיַא בַּרַּא?
-    speaker: judy
+    ar: وين بدّك تروح بالصيف؟ / وين بدِّك تروحي بالصيف؟
+    heTranslit: וֵין בִּדַּכּ תְרוּח בִּצֵּיף? / וֵין בִּדִּכּ תְרוּחִי בִּצֵּיף?
+    speaker: samira
+    byGender:
+      m:
+        ar: وين بدّك تروح بالصيف؟
+        heTranslit: וֵין בִּדַּכּ תְרוּח בִּצֵּיף?
+      f:
+        ar: وين بدِّك تروحي بالصيف؟
+        heTranslit: וֵין בִּדִּכּ תְרוּחִי בִּצֵּיף?
   expected:
-  - ar: عم بتشتّي!
-    heTranslit: עַם בִּתְשַתִּי!
-  - ar: في تلج!
-    heTranslit: פִי תַלְג'!
-  promptHe: 'ג''ודי שואלת איך בחוץ. {ענה|עני}: יורד גשם!'
+  - ar: بدّي أروح على شطّ البحر.
+    heTranslit: בִּדִּי אַרוּח עַלַא שַטּ אִלְבַּחְר.
+  - ar: بدّي أروح على البحيرة.
+    heTranslit: בִּדִּי אַרוּח עַלַא אִלְבְּחֵירַה.
+  promptHe: 'סמירה שואלת לאן {אתה רוצה|את רוצה} לנסוע בקיץ. {ענה|עני}: לחוף הים.'

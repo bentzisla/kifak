@@ -1,0 +1,151 @@
+id: u51.l17
+type: grammar
+titleHe: לילה, לילתיים, יומיים
+newItems: []
+reviewItems:
+- w.leile
+- c.leilteen
+- w.usbu3een
+- w.shahreen
+- w.sa3teen
+- c.hajazt
+exercises:
+- kind: tip_card
+  titleHe: 'זוגי: {ar:ين}'
+  bodyHe: |-
+    כמו בעברית "יומיים", בערבית מוסיפים {ar:ين} לשניים:
+    - {ar:يوم} ← {ar:يومين}
+    - {ar:ليلة} ← {ar:ليلتين}
+    - {ar:أسبوع} ← {ar:أسبوعين}
+  examples:
+  - ar: حجزت ليلتين.
+    heTranslit: חַגַ'זְת לֵילְתֵין.
+    meaningHe: הזמנתי לשני לילות.
+    speaker: gilad
+  - ar: الرحلة يومين.
+    heTranslit: אִרִּחְלֶה יוֹמֵין.
+    meaningHe: הטיול יומיים.
+    speaker: karim
+- kind: listen_select
+  prompt:
+    ar: الرحلة يومين، ليلتين بالفندق.
+    heTranslit: אִרִּחְלֶה יוֹמֵין, לֵילְתֵין בִּלְפֻנְדֻא.
+    speaker: karim
+  options:
+  - הטיול יומיים, שני לילות במלון.
+  - הטיול שבוע, לילה אחד במלון.
+  - הטיול יום אחד.
+  - שבועיים במלון.
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: حجزت غرفة ليلتين.
+    heTranslit: חַגַ'זְת ע'ֻרְפֶה לֵילְתֵין.
+    speaker: gilad
+  gapIndex: 2
+  options:
+  - ليلتين
+  - ليلة
+  - يومين
+  answer: 0
+  meaningHe: הזמנתי חדר לשני לילות.
+  explainHe: 'שני לילות = {ar:ليلتين}: {ar:ليلة} + {ar:ين}.'
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: يومين
+      heTranslit: יוֹמֵין
+    he: יומיים
+  - ar:
+      ar: ليلتين
+      heTranslit: לֵילְתֵין
+    he: שני לילות
+  - ar:
+      ar: أسبوعين
+      heTranslit: אֻסְבּוּעֵין
+    he: שבועיים
+  - ar:
+      ar: ساعتين
+      heTranslit: סַאעְתֵין
+    he: שעתיים
+- kind: tile_build
+  promptHe: הטיול יומיים
+  answer:
+    ar: الرحلة يومين.
+    heTranslit: אִרִּחְלֶה יוֹמֵין.
+  distractors:
+  - ليلة
+  - أسبوع
+- kind: say_he_to_ar
+  promptHe: הזמנתי לשני לילות
+  target:
+    ar: حجزت ليلتين.
+    heTranslit: חַגַ'זְת לֵילְתֵין.
+- kind: translate_select
+  promptHe: שבועיים בחופשה
+  options:
+  - ar: أسبوعين بالإجازة.
+    heTranslit: אֻסְבּוּעֵין בִּלְאִגַ'אזֶה.
+  - ar: أسبوع بالإجازة.
+    heTranslit: אֻסְבּוּע בִּלְאִגַ'אזֶה.
+  - ar: يومين بالإجازة.
+    heTranslit: יוֹמֵין בִּלְאִגַ'אזֶה.
+  - ar: شهرين بالإجازة.
+    heTranslit: שַהְרֵין בִּלְאִגַ'אזֶה.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: היינו במלון שני לילות
+  target:
+    ar: كنّا بالفندق ليلتين.
+    heTranslit: כֻּנַּא בִּלְפֻנְדֻא לֵילְתֵין.
+- kind: type_ar
+  promptHe: שני לילות
+  answers:
+  - ليلتين
+  answersTranslit:
+  - ליילתין
+  - ליליתין
+  - לילתין
+- kind: tile_build
+  promptHe: הזמנתי חדר לשני לילות, עם ארוחת בוקר
+  answer:
+    ar: حجزت غرفة ليلتين، مع الفطور.
+    heTranslit: חַגַ'זְת ע'ֻרְפֶה לֵילְתֵין, מַע אִלְפְטוּר.
+  distractors:
+  - ليلة
+  - رحلة
+- kind: translate_select
+  promptHe: שעתיים בטבע
+  options:
+  - ar: ساعتين بالطبيعة.
+    heTranslit: סַאעְתֵין בִּטַּבִּיעַה.
+  - ar: ساعة بالطبيعة.
+    heTranslit: סַאעַה בִּטַּבִּיעַה.
+  - ar: يومين بالطبيعة.
+    heTranslit: יוֹמֵין בִּטַּבִּיעַה.
+  - ar: أسبوعين بالطبيعة.
+    heTranslit: אֻסְבּוּעֵין בִּטַּבִּיעַה.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: על הראש שלי (בשמחה)
+  target:
+    ar: على عيني.
+    heTranslit: עַלַא עֵינִי.
+- kind: speak_respond
+  questionAudio:
+    ar: قدّيش كنت بالفندق؟ / قدّيش كنتي بالفندق؟
+    heTranslit: אַדֵּיש כֻּנְת בִּלְפֻנְדֻא? / אַדֵּיש כֻּנְתִי בִּלְפֻנְדֻא?
+    speaker: gilad
+    byGender:
+      m:
+        ar: قدّيش كنت بالفندق؟
+        heTranslit: אַדֵּיש כֻּנְת בִּלְפֻנְדֻא?
+      f:
+        ar: قدّيش كنتي بالفندق؟
+        heTranslit: אַדֵּיש כֻּנְתִי בִּלְפֻנְדֻא?
+  expected:
+  - ar: ليلتين.
+    heTranslit: לֵילְתֵין.
+  - ar: كنت بالفندق ليلتين.
+    heTranslit: כֻּנְת בִּלְפֻנְדֻא לֵילְתֵין.
+  promptHe: 'גלעד שואל כמה זמן היית במלון. {ענה|עני}: שני לילות.'

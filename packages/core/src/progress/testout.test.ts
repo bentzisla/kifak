@@ -533,13 +533,15 @@ describe('buildUnitTest (real course)', () => {
         expect(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story', 'speak', 'speak_respond']).not.toContain(e.kind);
         expect(bundle.course.enabledExerciseKinds).toContain(e.kind);
       }
-      // Every lesson that has production exercises contributes.
+      // Every lesson that has production exercises contributes. A unit with more such lessons than the test has places
+      // (u51: 13 for 12) fills them one lesson each, and the last, partial round of the round-robin leaves the rest out.
       const production = (l: Lesson) => l.exercises.filter((e) => PRODUCTION.includes(e.kind)).length;
-      for (const lesson of unit.lessonsData.filter((l) => l.type !== 'real_life' && l.type !== 'story' && production(l) > 0)) {
-        expect(
-          test!.exercises.some((e) => authored.get(e) === lesson),
-          `${unit.id} ${lesson.id} contributes`,
-        ).toBe(true);
+      const withProduction = unit.lessonsData.filter((l) => l.type !== 'real_life' && l.type !== 'story' && production(l) > 0);
+      const contributing = withProduction.filter((lesson) => test!.exercises.some((e) => authored.get(e) === lesson));
+      if (withProduction.length <= UNIT_TEST_SIZE) {
+        for (const lesson of withProduction) expect(contributing, `${unit.id} ${lesson.id} contributes`).toContain(lesson);
+      } else {
+        expect(contributing, `${unit.id}: one exercise from each of ${UNIT_TEST_SIZE} lessons`).toHaveLength(UNIT_TEST_SIZE);
       }
       // reviewItems are real lexicon items of the unit's course.
       for (const id of test!.reviewItems) expect(bundle.lexicon[id], id).toBeDefined();

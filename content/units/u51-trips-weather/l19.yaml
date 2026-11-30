@@ -1,0 +1,148 @@
+id: u51.l19
+type: story
+titleHe: ג'ודי רואה שלג
+newItems: []
+reviewItems:
+- w.talj
+- c.fi_talj
+- c.eddinye_bard
+- c.khod_jakeit
+- w.jabal
+- c.ruhna_rihle
+- c.mnitmashsha
+- w.shamsiyye
+exercises:
+- kind: story
+  titleHe: ג'ודי רואה שלג
+  sceneHe: בוקר חורפי. סמירה לוקחת את ג'ודי, בת 9, לטיול להר. ג'ודי עוד לא ראתה שלג בחיים.
+  lines:
+  - speaker: judy
+    text:
+      ar: سميرة! شوفي! في تلج!
+      heTranslit: סַמִירַה! שוּפִי! פִי תַלְג'!
+    phrases:
+    - ar: سميرة! شوفي!
+      he: סמירה! תראי!
+    - ar: في تلج!
+      he: יש שלג!
+    check:
+      kind: meaning
+      promptHe: מה ג'ודי רואה?
+      optionsHe:
+      - שלג
+      - גשם
+      - ים
+      - פרחים
+      answer: 0
+  - speaker: samira
+    text:
+      ar: آه، حبيبتي! أوّل مرّة شفتي تلج؟
+      heTranslit: אַהּ, חַבִּיבְּתִי! אַוַּל מַרַּה שֻפְתִי תַלְג'?
+    phrases:
+    - ar: آه، حبيبتي!
+      he: כן, מתוקה!
+    - ar: أوّل مرّة شفتي تلج؟
+      he: פעם ראשונה שראית שלג?
+  - speaker: judy
+    text:
+      ar: آه! بس الدنيا برد كتير!
+      heTranslit: אַהּ! בַּס אִדִּנְיַא בַּרְד כְּתִיר!
+    phrases:
+    - ar: آه!
+      he: כן!
+    - ar: بس الدنيا برد كتير!
+      he: אבל קר מאוד!
+  - speaker: samira
+    text:
+      ar: 'قلتلّك: خدي جاكيت!'
+      heTranslit: 'אֻלְתִלִּכּ: ח''ֻדִי גַ''אכֵּית!'
+    phrases:
+    - ar: 'قلتلّك:'
+      he: 'אמרתי לך:'
+    - ar: خدي جاكيت!
+      he: קחי מעיל!
+    check:
+      kind: build
+      distractors:
+      - شمسيّة
+      - تلج
+  - speaker: judy
+    text:
+      ar: معِك حق. هلّق أخدت الجاكيت.
+      heTranslit: מַעִכּ חַא. הַלַּא אַח'ַדְת אִלְגַ'אכֵּית.
+    phrases:
+    - ar: معِك حق.
+      he: את צודקת.
+    - ar: هلّق أخدت الجاكيت.
+      he: עכשיו לקחתי את המעיל.
+  - speaker: samira
+    text:
+      ar: يلّا، منتمشّى شوي على الجبل.
+      heTranslit: יַלַּא, מְנִתְמַשַּׁא שְוַיּ עַלַא אִלְגַ'בַּל.
+    phrases:
+    - ar: يلّا، منتمشّى شوي على الجبل.
+      he: יאללה, נטייל קצת על ההר.
+  - speaker: judy
+    text:
+      ar: سميرة، بالصيف في تلج كمان؟
+      heTranslit: סַמִירַה, בִּצֵּיף פִי תַלְג' כַּמַאן?
+    phrases:
+    - ar: سميرة،
+      he: סמירה,
+    - ar: بالصيف في تلج كمان؟
+      he: בקיץ יש שלג גם?
+    check:
+      kind: reply
+      distractors:
+      - ar: حجزت ليلتين.
+        heTranslit: חַגַ'זְת לֵילְתֵין.
+      - ar: ناقصني ورقة.
+        heTranslit: נַאאְצְנִי וַרַאַה.
+  - speaker: samira
+    text:
+      ar: لا! بالصيف الدنيا شوب، ومنروح على البحر.
+      heTranslit: לַא! בִּצֵּיף אִדִּנְיַא שוֹבּ, וּמִנְרוּח עַלַא אִלְבַּחְר.
+    phrases:
+    - ar: لا!
+      he: לא!
+    - ar: بالصيف الدنيا شوب، ومنروح على البحر.
+      he: בקיץ חם, והולכים לים.
+    check:
+      kind: meaning
+      promptHe: מה עושים בקיץ?
+      optionsHe:
+      - הולכים לים
+      - הולכים להר
+      - נשארים בבית
+      - הולכים לשלג
+      answer: 0
+  - speaker: judy
+    text:
+      ar: التلج أحلى من البحر!
+      heTranslit: אִתַּלְג' אַחְלַא מִן אִלְבַּחְר!
+    phrases:
+    - ar: التلج أحلى من البحر!
+      he: השלג יותר יפה מהים!
+- kind: translate_select
+  promptHe: מה סמירה אמרה לג'ודי לקחת?
+  options:
+  - ar: جاكيت.
+    heTranslit: גַ'אכֵּית.
+  - ar: شمسيّة.
+    heTranslit: שַמְסִיֶּה.
+  - ar: تلفون.
+    heTranslit: תִלִפוֹן.
+  - ar: شنطة.
+    heTranslit: שַנְטַה.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: شو أحلى، التلج ولّا البحر؟
+    heTranslit: שוּ אַחְלַא, אִתַּלְג' וַלַּא אִלְבַּחְר?
+    speaker: judy
+  expected:
+  - ar: التلج أحلى!
+    heTranslit: אִתַּלְג' אַחְלַא!
+  - ar: البحر أحلى.
+    heTranslit: אִלְבַּחְר אַחְלַא.
+  promptHe: ג'ודי שואלת מה {אתה אוהב|את אוהבת} יותר, שלג או ים. {ענה|עני}.

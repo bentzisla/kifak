@@ -1,158 +1,139 @@
 id: u51.l6
-type: story
-titleHe: מתכננים טיול לגליל
-newItems: []
+type: frame
+titleHe: שמש, עננים ומעלות
+newItems:
+- w.ta2s
+- w.mshammes
+- w.mghayyem
+- c.darajet_elharara
+- w.rtoobe
+- w.daafi
+- w.fasl
 reviewItems:
-- w.rihle
-- w.jabal
-- c.hajazt_ghurfe
-- c.leilteen
+- c.eddinye_shob
 - c.keef_eljaw
-- c.3am_bitshatti
-- c.fi_talj
 - w.rabee3
-- c.mnitmashsha
+- w.khareef
+- w.bukra
+- w.ishreen
+- w.addesh
+- w.ahla
+- w.shway
 exercises:
-- kind: story
-  titleHe: מתכננים טיול לגליל
-  sceneHe: יום חמישי במשרד בחיפה. בחוץ יורד גשם, וכרים וגלעד מתכננים סוף שבוע.
-  lines:
-  - speaker: gilad
-    text:
-      ar: كريم، شو بتعمل آخر الأسبوع؟
-      heTranslit: כַּרִים, שוּ בְּתַעְמַל אַאח'ִר אִלְאֻסְבּוּע?
-    phrases:
-    - ar: كريم،
-      he: כרים,
-    - ar: شو بتعمل آخر الأسبوع؟
-      he: מה אתה עושה בסוף השבוע?
-  - speaker: karim
-    text:
-      ar: ولا إشي. ليش؟
-      heTranslit: וַלַא אִשִי. לֵיש?
-    phrases:
-    - ar: ولا إشي.
-      he: כלום.
-    - ar: ليش؟
-      he: למה?
-  - speaker: gilad
-    text:
-      ar: يلّا نروح رحلة على الجبل!
-      heTranslit: יַלַּא נְרוּח רִחְלֶה עַלַא אִלְגַ'בַּל!
-    phrases:
-    - ar: يلّا نروح رحلة على الجبل!
-      he: בוא נצא לטיול להר!
-    check:
-      kind: meaning
-      promptHe: מה גלעד מציע?
-      optionsHe:
-      - טיול להר
-      - ללכת לים
-      - לעבוד בשבת
-      - ללכת למסעדה
-      answer: 0
-  - speaker: karim
-    text:
-      ar: بس عم بتشتّي، والدنيا برد كتير.
-      heTranslit: בַּס עַם בִּתְשַתִּי, וּאִדִּנְיַא בַּרְד כְּתִיר.
-    phrases:
-    - ar: بس عم بتشتّي،
-      he: אבל יורד גשם,
-    - ar: والدنيا برد كتير.
-      he: וקר מאוד.
-  - speaker: gilad
-    text:
-      ar: بالسبت في شمس. وقالوا في تلج على الجبل!
-      heTranslit: בִּסַּבְּת פִי שַמְס. וּאַאלוּ פִי תַלְג' עַלַא אִלְגַ'בַּל!
-    phrases:
-    - ar: بالسبت في شمس.
-      he: בשבת יש שמש.
-    - ar: وقالوا في تلج على الجبل!
-      he: ואמרו שיש שלג על ההר!
-    check:
-      kind: meaning
-      promptHe: איך יהיה מזג האוויר בשבת?
-      optionsHe:
-      - שמש
-      - גשם
-      - רוח חזקה
-      - חם מאוד
-      answer: 0
-  - speaker: karim
-    text:
-      ar: تلج؟ يا سلام! ووين بدنا نروح؟
-      heTranslit: תַלְג'? יַא סַלַאם! וּוֵין בִּדְנַא נְרוּח?
-    phrases:
-    - ar: تلج؟ يا سلام!
-      he: שלג? איזה כיף!
-    - ar: ووين بدنا نروح؟
-      he: ולאן נלך?
-  - speaker: gilad
-    text:
-      ar: حجزت غرفة بفندق، ليلتين.
-      heTranslit: חַגַ'זְת ע'ֻרְפֶה בְּפֻנְדֻא, לֵילְתֵין.
-    phrases:
-    - ar: حجزت غرفة بفندق،
-      he: הזמנתי חדר במלון,
-    - ar: ليلتين.
-      he: לשני לילות.
-    check:
-      kind: build
-      distractors:
-      - شمسيّة
-      - رحلة
-  - speaker: karim
-    text:
-      ar: إنتَ حجزت من هلّق؟
-      heTranslit: אִנְתֶה חַגַ'זְת מִן הַלַּא?
-    phrases:
-    - ar: إنتَ حجزت من هلّق؟
-      he: כבר הזמנת?
-  - speaker: gilad
-    text:
-      ar: آه! كنت عارف إنّك بدّك.
-      heTranslit: אַהּ! כֻּנְת עַארֵף אִנַּכּ בִּדַּכּ.
-    phrases:
-    - ar: آه!
-      he: כן!
-    - ar: كنت عارف إنّك بدّك.
-      he: ידעתי שתרצה.
-    check:
-      kind: reply
-      distractors:
-      - ar: مبروك ما إجاكم!
-        heTranslit: מַבְּרוּכּ מַא אִגַ'אכֻּם!
-      - ar: ناقصني ورقة.
-        heTranslit: נַאאְצְנִי וַרַאַה.
-  - speaker: karim
-    text:
-      ar: معك حق. يلّا، منتمشّى بالتلج!
-      heTranslit: מַעַכּ חַא. יַלַּא, מְנִתְמַשַּׁא בִּתַּלְג'!
-    phrases:
-    - ar: معك حق.
-      he: אתה צודק.
-    - ar: يلّا، منتمشّى بالتلج!
-      he: יאללה, נטייל בשלג!
-- kind: translate_select
-  promptHe: מה גלעד כבר עשה?
+- kind: intro_card
+  item: w.ta2s
+- kind: intro_card
+  item: w.mshammes
+- kind: listen_select
+  prompt:
+    ar: الطقس بكرا مشمس، والدنيا شوب.
+    heTranslit: אִטַּאְס בֻּכְּרַא מְשַמֵּס, וּאִדִּנְיַא שוֹבּ.
+    speaker: karim
   options:
-  - ar: حجزت غرفة بفندق.
-    heTranslit: חַגַ'זְת ע'ֻרְפֶה בְּפֻנְדֻא.
-  - ar: راح على الجبل.
-    heTranslit: רַאח עַלַא אִלְגַ'בַּל.
-  - ar: خود شمسيّة.
-    heTranslit: ח'וֹד שַמְסִיֶּה.
-  - ar: منتمشّى بالتلج.
-    heTranslit: מְנִתְמַשַּׁא בִּתַּלְג'.
+  - מחר מזג האוויר שמשי, וחם.
+  - מחר מזג האוויר מעונן, וחם.
+  - מחר מזג האוויר שמשי, וקר.
+  - היום מזג האוויר שמשי, וחם.
   answer: 0
+  explainHe: '{ar:الطقس} = מזג האוויר, כמו שאומרים אותו בתחזית (ובשיחה גם {ar:الجوّ}). {ar:مشمس} = שמשי, ו-{ar:الدنيا شوب} = חם.'
+- kind: intro_card
+  item: w.mghayyem
+- kind: intro_card
+  item: c.darajet_elharara
+- kind: read_select
+  prompt:
+    ar: اليوم مغيّم، ودرجة الحرارة عشرين بس.
+    heTranslit: אִלְיוֹם מְע'ַיֵּם, וּדַרַגֶ'ת אִלְחַרַארַה עִשְׁרִין בַּס.
+    speaker: gilad
+  options:
+  - היום מעונן, והטמפרטורה רק עשרים מעלות.
+  - היום שמשי, והטמפרטורה רק עשרים מעלות.
+  - היום מעונן, והטמפרטורה שלושים מעלות.
+  - מחר מעונן, והטמפרטורה רק עשרים מעלות.
+  answer: 0
+  explainHe: '{ar:مغيّم} = מעונן, ו-{ar:درجة الحرارة} = הטמפרטורה (מילה במילה: דרגת החום). {ar:عشرين بس} = רק עשרים.'
+- kind: tip_card
+  titleHe: מזג אוויר בזכר ובנקבה
+  bodyHe: |-
+    על מזג האוויר אומרים {ar:الجوّ}, בזכר, או {ar:الدنيا}, בנקבה, והתואר מתאים למילה: {ar:الجوّ مشمس}, אבל {ar:الدنيا مشمسة}.
+    כך גם {ar:مغيّم} ו-{ar:مغيّمة}.
+  examples:
+  - ar: الجوّ مغيّم اليوم.
+    heTranslit: אִלְגַ'וּ מְע'ַיֵּם אִלְיוֹם.
+    meaningHe: מזג האוויר מעונן היום.
+    speaker: gilad
+  - ar: الدنيا مشمسة اليوم.
+    heTranslit: אִדִּנְיַא מְשַמְּסֶה אִלְיוֹם.
+    meaningHe: שמשי היום.
+    speaker: samira
+- kind: intro_card
+  item: w.rtoobe
+- kind: intro_card
+  item: w.daafi
+- kind: intro_card
+  item: w.fasl
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: طقس
+      heTranslit: טַאְס
+    he: מזג אוויר
+  - ar:
+      ar: مشمس
+      heTranslit: מְשַמֵּס
+    he: שמשי
+  - ar:
+      ar: مغيّم
+      heTranslit: מְע'ַיֵּם
+    he: מעונן
+  - ar:
+      ar: رطوبة
+      heTranslit: רְטוּבֶּה
+    he: לחות
+  - ar:
+      ar: دافي
+      heTranslit: דַאפִי
+    he: חמים
+- kind: tile_build
+  promptHe: האביב הוא העונה הכי יפה בשנה
+  answer:
+    ar: الربيع أحلى فصل بالسنة.
+    heTranslit: אִרַּבִּיע אַחְלַא פַצְל בִּסַּנֶה.
+  distractors:
+  - خريف
+  - طقس
+- kind: listen_type
+  audio:
+    ar: بالصيف في رطوبة كتير بحيفا.
+    heTranslit: בִּצֵּיף פִי רְטוּבֶּה כְּתִיר בְּחֵיפַא.
+    speaker: samira
+  answers:
+  - بالصيف في رطوبة كتير بحيفا
+  meaningHe: (סמירה) בקיץ יש הרבה לחות בחיפה.
+- kind: type_ar
+  promptHe: מעונן
+  answers:
+  - مغيم
+  answersTranslit:
+  - מע'ים
+- kind: say_he_to_ar
+  promptHe: מה הטמפרטורה היום?
+  target:
+    ar: قدّيش درجة الحرارة اليوم؟
+    heTranslit: אַדֵּיש דַרַגֶ'ת אִלְחַרַארַה אִלְיוֹם?
+- kind: say_he_to_ar
+  promptHe: מחר מזג האוויר חמים ושמשי
+  target:
+    ar: بكرا الجوّ دافي ومشمس.
+    heTranslit: בֻּכְּרַא אִלְגַ'וּ דַאפִי וּמְשַמֵּס.
 - kind: speak_respond
   questionAudio:
-    ar: يلّا نروح رحلة على الجبل!
-    heTranslit: יַלַּא נְרוּח רִחְלֶה עַלַא אִלְגַ'בַּל!
-    speaker: gilad
+    ar: كيف الجوّ عندكم اليوم؟
+    heTranslit: כִּיף אִלְגַ'וּ עִנְדְכֻּם אִלְיוֹם?
+    speaker: karim
   expected:
-  - ar: يلّا! كيف الجوّ؟
-    heTranslit: יַלַּא! כִּיף אִלְגַ'וּ?
-  - ar: بس عم بتشتّي، والدنيا برد.
-    heTranslit: בַּס עַם בִּתְשַתִּי, וּאִדִּנְיַא בַּרְד.
-  promptHe: 'גלעד מציע טיול להר. {ענה|עני}: יאללה! איך מזג האוויר?'
+  - ar: الجوّ مشمس ودافي.
+    heTranslit: אִלְגַ'וּ מְשַמֵּס וּדַאפִי.
+  - ar: اليوم مغيّم شوي.
+    heTranslit: אִלְיוֹם מְע'ַיֵּם שְוַיּ.
+  promptHe: 'כרים שואל איך מזג האוויר אצלכם היום. {ענה|עני}: שמשי וחמים.'

@@ -1,196 +1,146 @@
 id: u51.l7
-type: listening
-titleHe: תחזית ומודעות
-newItems: []
+type: frame
+titleHe: סערה, רעמים וערפל
+newItems:
+- w.3aasfe
+- w.ra3d
+- w.barq
+- w.dabaab
+- w.mablool
+- w.naashef
 reviewItems:
-- c.eddinye_shob
-- c.eddinye_bard
-- c.3am_bitshatti
-- c.fi_talj
-- w.hawa
-- w.ghaym
-- c.eljaw_helu
-- w.shams
+- w.leile
+- w.shamsiyye
+- c.khod_jakeit
+- w.shita
+- w.ta2s
+- w.rihle
+- c.kaan_fi
+- c.mndall
+- c.nimt
+- c.shuft
+- w.issobh
+- c.keef_kaan
 exercises:
-- kind: tip_card
-  titleHe: מקשיבים לתחזית
-  bodyHe: |-
-    בתחזית מקשיבים ליום ולמזג האוויר:
-    - מתי: {ar:اليوم}, {ar:بكرا}, {ar:بالسبت}
-    - מה: {ar:شمس}, {ar:غيم}, {ar:شتا}, {ar:هوا}, {ar:تلج}
-  examples:
-  - ar: بكرا في غيم، وبالسبت شتا.
-    heTranslit: בֻּכְּרַא פִי ע'ֵים, וּבִּסַּבְּת שִתַא.
-    meaningHe: מחר מעונן, ובשבת גשם.
-    speaker: rana
+- kind: intro_card
+  item: w.3aasfe
+- kind: intro_card
+  item: w.ra3d
+- kind: intro_card
+  item: w.barq
 - kind: listen_select
   prompt:
-    ar: بكرا في غيم، وبالسبت شتا.
-    heTranslit: בֻּכְּרַא פִי ע'ֵים, וּבִּסַּבְּת שִתַא.
-    speaker: rana
+    ar: في عاصفة الليلة، مع رعد وبرق.
+    heTranslit: פִי עַאצְפֶה אִלְלֵילֶה, מַע רַעְד וּבַּרְא.
+    speaker: umm_samir
   options:
-  - מחר מעונן, ובשבת גשם.
-  - מחר גשם, ובשבת שמש.
-  - היום מעונן, ומחר שלג.
-  - בשבת חם מאוד.
+  - יש סערה הלילה, עם רעמים וברקים.
+  - יש סערה הלילה, אבל בלי רעמים.
+  - הייתה סערה אתמול בלילה, עם רעמים וברקים.
+  - יש ערפל הלילה, ואין סערה.
   answer: 0
-- kind: listen_select
-  prompt:
-    ar: اليوم الدنيا شوب، والهوا حلو بالمسا.
-    heTranslit: אִלְיוֹם אִדִּנְיַא שוֹבּ, וּאִלְהַוַא חִלוּ בִּלְמַסַא.
-    speaker: karim
-  options:
-  - היום חם, ובערב יש רוח נעימה.
-  - היום קר, ובערב יורד גשם.
-  - היום יש רוח חזקה.
-  - הערב יהיה חם מאוד.
-  answer: 0
-- kind: listen_type
-  audio:
-    ar: في تلج!
-    heTranslit: פִי תַלְג'!
-    speaker: judy
-  answers:
-  - في تلج
-  meaningHe: יש שלג!
-- kind: dialogue
-  lines:
-  - speaker: gilad
-    text:
-      ar: ألو؟ وين إنتَ؟ / ألو؟ وين إنتِ؟
-      heTranslit: אַלוֹ? וֵין אִנְתֶה? / אַלוֹ? וֵין אִנְתִ?
-      byGender:
-        m:
-          ar: ألو؟ وين إنتَ؟
-          heTranslit: אַלוֹ? וֵין אִנְתֶה?
-        f:
-          ar: ألو؟ وين إنتِ؟
-          heTranslit: אַלוֹ? וֵין אִנְתִ?
-  - speaker: user
-    text:
-      ar: أنا بالفندق بحيفا.
-      heTranslit: אַנַא בִּלְפֻנְדֻא בְּחֵיפַא.
-    userTask: say
-    hintHe: אני במלון בחיפה.
-  - speaker: gilad
-    text:
-      ar: حلو! كيف الجوّ عندك؟ / حلو! كيف الجوّ عندِك؟
-      heTranslit: חִלוּ! כִּיף אִלְגַ'וּ עִנְדַכּ? / חִלוּ! כִּיף אִלְגַ'וּ עִנְדִכּ?
-      byGender:
-        m:
-          ar: حلو! كيف الجوّ عندك؟
-          heTranslit: חִלוּ! כִּיף אִלְגַ'וּ עִנְדַכּ?
-        f:
-          ar: حلو! كيف الجوّ عندِك؟
-          heTranslit: חִלוּ! כִּיף אִלְגַ'וּ עִנְדִכּ?
-  - speaker: user
-    text:
-      ar: الجوّ حلو، في شمس.
-      heTranslit: אִלְגַ'וּ חִלוּ, פִי שַמְס.
-    userTask: select
-    options:
-    - ar: الجوّ حلو، في شمس.
-      heTranslit: אִלְגַ'וּ חִלוּ, פִי שַמְס.
-    - ar: حجزت ليلتين.
-      heTranslit: חַגַ'זְת לֵילְתֵין.
-    - ar: ضيّعت الكرت.
-      heTranslit: צַ'יַּעְת אִלְכַּרְת.
-    answer: 0
-    hintHe: '{ספר|ספרי} שמזג האוויר נעים ויש שמש.'
-  - speaker: gilad
-    text:
-      ar: هون عم بتشتّي كلّ اليوم!
-      heTranslit: הוֹן עַם בִּתְשַתִּי כֻּלּ אִלְיוֹם!
-  - speaker: user
-    text:
-      ar: يا حرام! تعال لهون!
-      heTranslit: יַא חַרַאם! תַעַאל לְהוֹן!
-    userTask: tile_build
-    distractors:
-    - تلج
-    - فندق
-    hintHe: מסכן! בוא לכאן!
-  - speaker: gilad
-    text:
-      ar: يا ريت!
-      heTranslit: יַא רֵית!
-  - speaker: user
-    text:
-      ar: يلّا، بشوفك.
-      heTranslit: יַלַּא, בַּשוּפַכּ.
-    userTask: speak
-    hintHe: '{אמור|אמרי}: יאללה, נתראה.'
+  explainHe: '{ar:عاصفة} = סערה, ו-{ar:الليلة} = הלילה. {ar:مع رعد وبرق} = עם רעמים וברקים: בערבית אומרים את שתי המילים ביחיד.'
+- kind: intro_card
+  item: w.dabaab
 - kind: read_select
   prompt:
-    ar: بالشتا في تلج على الجبل، وبالصيف الدنيا شوب كتير.
-    heTranslit: בִּשִּתַא פִי תַלְג' עַלַא אִלְגַ'בַּל, וּבִּצֵּיף אִדִּנְיַא שוֹבּ כְּתִיר.
-  options:
-  - בחורף יש שלג על ההר, ובקיץ חם מאוד.
-  - בחורף חם, ובקיץ יש שלג.
-  - בקיץ יש שלג על ההר.
-  - בחורף לא יורד גשם.
-  answer: 0
-- kind: tile_build_he
-  prompt:
-    ar: بالخريف في هوا وغيم.
-    heTranslit: בִּלְח'ַרִיף פִי הַוַא וּע'ֵים.
-    speaker: samira
-  answerHe: בסתיו יש רוח ועננים
-  distractorsHe:
-  - שלג
-  - באביב
-- kind: type_ar
-  promptHe: שלג
-  answers:
-  - تلج
-- kind: listen_select
-  prompt:
-    ar: بالسبت الدنيا برد، وفي هوا.
-    heTranslit: בִּסַּבְּת אִדִּנְיַא בַּרְד, וּפִי הַוַא.
-    speaker: samira
-  options:
-  - בשבת קר, ויש רוח.
-  - בשבת חם, ויש שמש.
-  - היום קר ויורד שלג.
-  - מחר יש רוח נעימה.
-  answer: 0
-- kind: say_he_to_ar
-  promptHe: מחר מעונן
-  target:
-    ar: بكرا في غيم.
-    heTranslit: בֻּכְּרַא פִי ע'ֵים.
-- kind: say_he_to_ar
-  promptHe: הלוואי! אבל אני לא יכול היום.
-  target:
-    ar: يا ريت! بس ما بقدر اليوم.
-    heTranslit: יַא רֵית! בַּס מַא בַּאְדַר אִלְיוֹם.
-- kind: translate_select
-  promptHe: בערב יש רוח נעימה
-  options:
-  - ar: بالمسا الهوا حلو.
-    heTranslit: בִּלְמַסַא אִלְהַוַא חִלוּ.
-  - ar: بالمسا عم بتشتّي.
-    heTranslit: בִּלְמַסַא עַם בִּתְשַתִּי.
-  - ar: الصبح الدنيا برد.
-    heTranslit: אִצֻּבְּח אִדִּנְיַא בַּרְד.
-  - ar: بالليل في تلج.
-    heTranslit: בִּלֵּיל פִי תַלְג'.
-  answer: 0
-- kind: speak_respond
-  questionAudio:
-    ar: كيف الجوّ عندك اليوم؟ / كيف الجوّ عندِك اليوم؟
-    heTranslit: כִּיף אִלְגַ'וּ עִנְדַכּ אִלְיוֹם? / כִּיף אִלְגַ'וּ עִנְדִכּ אִלְיוֹם?
+    ar: الصبح كان في ضباب، وما شفت إشي على الطريق.
+    heTranslit: אִצֻּבְּח כַּאן פִי צַ'בַּאבּ, וּמַא שֻפְת אִשִי עַלַא אִטַּרִיא.
     speaker: gilad
+  options:
+  - בבוקר היה ערפל, ולא ראיתי כלום בדרך.
+  - בבוקר היה גשם, ולא ראיתי כלום בדרך.
+  - בבוקר היה ערפל, אבל ראיתי את הדרך.
+  - בערב היה ערפל, ונשארתי בבית.
+  answer: 0
+  explainHe: '{ar:في ضباب} = יש ערפל, ו-{ar:كان في ضباب} = היה ערפל. {ar:ما شفت إشي} = לא ראיתי כלום.'
+- kind: intro_card
+  item: w.mablool
+- kind: intro_card
+  item: w.naashef
+- kind: tip_card
+  titleHe: רטוב או יבש?
+  bodyHe: |-
+    {ar:مبلول} = רטוב, ו-{ar:ناشف} = יבש. על מילה בנקבה מוסיפים ־ה, כמו בעברית: {ar:مبلولة}, {ar:ناشفة}.
+    וכך גם על עצמך: {ar:أنا مبلول}, {ar:أنا مبلولة}.
+  examples:
+  - ar: الشارع مبلول.
+    heTranslit: אִשַּארִע מַבְּלוּל.
+    meaningHe: הכביש רטוב.
+    speaker: gilad
+  - ar: الجاكيت ناشف.
+    heTranslit: אִלְגַ'אכֵּית נַאשֵף.
+    meaningHe: הז'קט יבש.
+    speaker: umm_samir
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: عاصفة
+      heTranslit: עַאצְפֶה
+    he: סערה
+  - ar:
+      ar: رعد
+      heTranslit: רַעְד
+    he: רעם
+  - ar:
+      ar: برق
+      heTranslit: בַּרְא
+    he: ברק
+  - ar:
+      ar: ضباب
+      heTranslit: צַ'בַּאבּ
+    he: ערפל
+  - ar:
+      ar: مبلول
+      heTranslit: מַבְּלוּל
+    he: רטוב
+- kind: tile_build
+  promptHe: המטרייה רטובה, אבל הז'קט יבש
+  answer:
+    ar: الشمسيّة مبلولة، بس الجاكيت ناشف.
+    heTranslit: אִשַּמְסִיֶּה מַבְּלוּלֶה, בַּס אִלְגַ'אכֵּית נַאשֵף.
+  distractors:
+  - مبلول
+  - ناشفة
+- kind: listen_type
+  audio:
+    ar: بالليل كان في رعد كتير، وما نمت.
+    heTranslit: בִּלֵּיל כַּאן פִי רַעְד כְּתִיר, וּמַא נִמְת.
+    speaker: karim
+  answers:
+  - بالليل كان في رعد كتير وما نمت
+  meaningHe: (כרים) בלילה היו הרבה רעמים, ולא ישנתי.
+- kind: type_ar
+  promptHe: ערפל
+  answers:
+  - ضباب
+  answersTranslit:
+  - צ'באב
+- kind: say_he_to_ar
+  promptHe: יש ברקים ורעמים, נישאר בבית
+  target:
+    ar: في برق ورعد، منضلّ بالبيت.
+    heTranslit: פִי בַּרְא וּרַעְד, מִנְצַ'ל בִּלְבֵּית.
+- kind: say_he_to_ar
+  promptHe: אני {רטוב|רטובה} מהגשם
+  target:
+    ar: أنا مبلول من الشتا. / أنا مبلولة من الشتا.
+    heTranslit: אַנַא מַבְּלוּל מִן אִשִּתַא. / אַנַא מַבְּלוּלֶה מִן אִשִּתַא.
     byGender:
       m:
-        ar: كيف الجوّ عندك اليوم؟
-        heTranslit: כִּיף אִלְגַ'וּ עִנְדַכּ אִלְיוֹם?
+        ar: أنا مبلول من الشتا.
+        heTranslit: אַנַא מַבְּלוּל מִן אִשִּתַא.
       f:
-        ar: كيف الجوّ عندِك اليوم؟
-        heTranslit: כִּיף אִלְגַ'וּ עִנְדִכּ אִלְיוֹם?
+        ar: أنا مبلولة من الشتا.
+        heTranslit: אַנַא מַבְּלוּלֶה מִן אִשִּתַא.
+- kind: speak_respond
+  questionAudio:
+    ar: كيف كان الطقس بالرحلة؟
+    heTranslit: כִּיף כַּאן אִטַּאְס בִּרִּחְלֶה?
+    speaker: samira
   expected:
-  - ar: الجوّ حلو، في شمس.
-    heTranslit: אִלְגַ'וּ חִלוּ, פִי שַמְס.
-  - ar: عم بتشتّي، والدنيا برد.
-    heTranslit: עַם בִּתְשַתִּי, וּאִדִּנְיַא בַּרְד.
-  promptHe: גלעד שואל איך מזג האוויר אצלך היום. {ענה|עני}.
+  - ar: كان في ضباب كتير.
+    heTranslit: כַּאן פִי צַ'בַּאבּ כְּתִיר.
+  - ar: كان في عاصفة، وكلّ إشي مبلول.
+    heTranslit: כַּאן פִי עַאצְפֶה, וּכֻּלּ אִשִי מַבְּלוּל.
+  promptHe: 'סמירה שואלת איך היה מזג האוויר בטיול. {ענה|עני}: היה הרבה ערפל.'

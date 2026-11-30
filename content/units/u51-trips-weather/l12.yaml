@@ -1,148 +1,196 @@
 id: u51.l12
-type: story
-titleHe: ג'ודי רואה שלג
+type: listening
+titleHe: תחזית ומודעות
 newItems: []
 reviewItems:
-- w.talj
-- c.fi_talj
+- c.eddinye_shob
 - c.eddinye_bard
-- c.khod_jakeit
-- w.jabal
-- c.ruhna_rihle
-- c.mnitmashsha
-- w.shamsiyye
+- c.3am_bitshatti
+- c.fi_talj
+- w.hawa
+- w.ghaym
+- c.eljaw_helu
+- w.shams
 exercises:
-- kind: story
-  titleHe: ג'ודי רואה שלג
-  sceneHe: בוקר חורפי. סמירה לוקחת את ג'ודי, בת 9, לטיול להר. ג'ודי עוד לא ראתה שלג בחיים.
-  lines:
-  - speaker: judy
-    text:
-      ar: سميرة! شوفي! في تلج!
-      heTranslit: סַמִירַה! שוּפִי! פִי תַלְג'!
-    phrases:
-    - ar: سميرة! شوفي!
-      he: סמירה! תראי!
-    - ar: في تلج!
-      he: יש שלג!
-    check:
-      kind: meaning
-      promptHe: מה ג'ודי רואה?
-      optionsHe:
-      - שלג
-      - גשם
-      - ים
-      - פרחים
-      answer: 0
-  - speaker: samira
-    text:
-      ar: آه، حبيبتي! أوّل مرّة شفتي تلج؟
-      heTranslit: אַהּ, חַבִּיבְּתִי! אַוַּל מַרַּה שֻפְתִי תַלְג'?
-    phrases:
-    - ar: آه، حبيبتي!
-      he: כן, מתוקה!
-    - ar: أوّل مرّة شفتي تلج؟
-      he: פעם ראשונה שראית שלג?
-  - speaker: judy
-    text:
-      ar: آه! بس الدنيا برد كتير!
-      heTranslit: אַהּ! בַּס אִדִּנְיַא בַּרְד כְּתִיר!
-    phrases:
-    - ar: آه!
-      he: כן!
-    - ar: بس الدنيا برد كتير!
-      he: אבל קר מאוד!
-  - speaker: samira
-    text:
-      ar: 'قلتلّك: خدي جاكيت!'
-      heTranslit: 'אֻלְתִלִּכּ: ח''ֻדִי גַ''אכֵּית!'
-    phrases:
-    - ar: 'قلتلّك:'
-      he: 'אמרתי לך:'
-    - ar: خدي جاكيت!
-      he: קחי מעיל!
-    check:
-      kind: build
-      distractors:
-      - شمسيّة
-      - تلج
-  - speaker: judy
-    text:
-      ar: معِك حق. هلّق أخدت الجاكيت.
-      heTranslit: מַעִכּ חַא. הַלַּא אַח'ַדְת אִלְגַ'אכֵּית.
-    phrases:
-    - ar: معِك حق.
-      he: את צודקת.
-    - ar: هلّق أخدت الجاكيت.
-      he: עכשיו לקחתי את המעיל.
-  - speaker: samira
-    text:
-      ar: يلّا، منتمشّى شوي على الجبل.
-      heTranslit: יַלַּא, מְנִתְמַשַּׁא שְוַיּ עַלַא אִלְגַ'בַּל.
-    phrases:
-    - ar: يلّا، منتمشّى شوي على الجبل.
-      he: יאללה, נטייל קצת על ההר.
-  - speaker: judy
-    text:
-      ar: سميرة، بالصيف في تلج كمان؟
-      heTranslit: סַמִירַה, בִּצֵּיף פִי תַלְג' כַּמַאן?
-    phrases:
-    - ar: سميرة،
-      he: סמירה,
-    - ar: بالصيف في تلج كمان؟
-      he: בקיץ יש שלג גם?
-    check:
-      kind: reply
-      distractors:
-      - ar: حجزت ليلتين.
-        heTranslit: חַגַ'זְת לֵילְתֵין.
-      - ar: ناقصني ورقة.
-        heTranslit: נַאאְצְנִי וַרַאַה.
-  - speaker: samira
-    text:
-      ar: لا! بالصيف الدنيا شوب، ومنروح على البحر.
-      heTranslit: לַא! בִּצֵּיף אִדִּנְיַא שוֹבּ, וּמִנְרוּח עַלַא אִלְבַּחְר.
-    phrases:
-    - ar: لا!
-      he: לא!
-    - ar: بالصيف الدنيا شوب، ومنروح على البحر.
-      he: בקיץ חם, והולכים לים.
-    check:
-      kind: meaning
-      promptHe: מה עושים בקיץ?
-      optionsHe:
-      - הולכים לים
-      - הולכים להר
-      - נשארים בבית
-      - הולכים לשלג
-      answer: 0
-  - speaker: judy
-    text:
-      ar: التلج أحلى من البحر!
-      heTranslit: אִתַּלְג' אַחְלַא מִן אִלְבַּחְר!
-    phrases:
-    - ar: التلج أحلى من البحر!
-      he: השלג יותר יפה מהים!
-- kind: translate_select
-  promptHe: מה סמירה אמרה לג'ודי לקחת?
+- kind: tip_card
+  titleHe: מקשיבים לתחזית
+  bodyHe: |-
+    בתחזית מקשיבים ליום ולמזג האוויר:
+    - מתי: {ar:اليوم}, {ar:بكرا}, {ar:بالسبت}
+    - מה: {ar:شمس}, {ar:غيم}, {ar:شتا}, {ar:هوا}, {ar:تلج}
+  examples:
+  - ar: بكرا في غيم، وبالسبت شتا.
+    heTranslit: בֻּכְּרַא פִי ע'ֵים, וּבִּסַּבְּת שִתַא.
+    meaningHe: מחר מעונן, ובשבת גשם.
+    speaker: rana
+- kind: listen_select
+  prompt:
+    ar: بكرا في غيم، وبالسبت شتا.
+    heTranslit: בֻּכְּרַא פִי ע'ֵים, וּבִּסַּבְּת שִתַא.
+    speaker: rana
   options:
-  - ar: جاكيت.
-    heTranslit: גַ'אכֵּית.
-  - ar: شمسيّة.
-    heTranslit: שַמְסִיֶּה.
-  - ar: تلفون.
-    heTranslit: תִלִפוֹן.
-  - ar: شنطة.
-    heTranslit: שַנְטַה.
+  - מחר מעונן, ובשבת גשם.
+  - מחר גשם, ובשבת שמש.
+  - היום מעונן, ומחר שלג.
+  - בשבת חם מאוד.
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: اليوم الدنيا شوب، والهوا حلو بالمسا.
+    heTranslit: אִלְיוֹם אִדִּנְיַא שוֹבּ, וּאִלְהַוַא חִלוּ בִּלְמַסַא.
+    speaker: karim
+  options:
+  - היום חם, ובערב יש רוח נעימה.
+  - היום קר, ובערב יורד גשם.
+  - היום יש רוח חזקה.
+  - הערב יהיה חם מאוד.
+  answer: 0
+- kind: listen_type
+  audio:
+    ar: في تلج على الجبل اليوم!
+    heTranslit: פִי תַלְג' עַלַא אִלְגַ'בַּל אִלְיוֹם!
+    speaker: judy
+  answers:
+  - في تلج على الجبل اليوم
+  meaningHe: (ג'ודי) יש שלג על ההר היום!
+- kind: dialogue
+  lines:
+  - speaker: gilad
+    text:
+      ar: ألو؟ وين إنتَ؟ / ألو؟ وين إنتِ؟
+      heTranslit: אַלוֹ? וֵין אִנְתֶה? / אַלוֹ? וֵין אִנְתִ?
+      byGender:
+        m:
+          ar: ألو؟ وين إنتَ؟
+          heTranslit: אַלוֹ? וֵין אִנְתֶה?
+        f:
+          ar: ألو؟ وين إنتِ؟
+          heTranslit: אַלוֹ? וֵין אִנְתִ?
+  - speaker: user
+    text:
+      ar: أنا بالفندق بحيفا.
+      heTranslit: אַנַא בִּלְפֻנְדֻא בְּחֵיפַא.
+    userTask: say
+    hintHe: אני במלון בחיפה.
+  - speaker: gilad
+    text:
+      ar: حلو! كيف الجوّ عندك؟ / حلو! كيف الجوّ عندِك؟
+      heTranslit: חִלוּ! כִּיף אִלְגַ'וּ עִנְדַכּ? / חִלוּ! כִּיף אִלְגַ'וּ עִנְדִכּ?
+      byGender:
+        m:
+          ar: حلو! كيف الجوّ عندك؟
+          heTranslit: חִלוּ! כִּיף אִלְגַ'וּ עִנְדַכּ?
+        f:
+          ar: حلو! كيف الجوّ عندِك؟
+          heTranslit: חִלוּ! כִּיף אִלְגַ'וּ עִנְדִכּ?
+  - speaker: user
+    text:
+      ar: الجوّ حلو، في شمس.
+      heTranslit: אִלְגַ'וּ חִלוּ, פִי שַמְס.
+    userTask: select
+    options:
+    - ar: الجوّ حلو، في شمس.
+      heTranslit: אִלְגַ'וּ חִלוּ, פִי שַמְס.
+    - ar: حجزت ليلتين.
+      heTranslit: חַגַ'זְת לֵילְתֵין.
+    - ar: ضيّعت الكرت.
+      heTranslit: צַ'יַּעְת אִלְכַּרְת.
+    answer: 0
+    hintHe: מזג האוויר נעים, יש שמש.
+  - speaker: gilad
+    text:
+      ar: هون عم بتشتّي كلّ اليوم!
+      heTranslit: הוֹן עַם בִּתְשַתִּי כֻּלּ אִלְיוֹם!
+  - speaker: user
+    text:
+      ar: يا حرام! تعال لهون!
+      heTranslit: יַא חַרַאם! תַעַאל לְהוֹן!
+    userTask: tile_build
+    distractors:
+    - تلج
+    - فندق
+    hintHe: מסכן! בוא לכאן!
+  - speaker: gilad
+    text:
+      ar: يا ريت!
+      heTranslit: יַא רֵית!
+  - speaker: user
+    text:
+      ar: يلّا، بشوفك.
+      heTranslit: יַלַּא, בַּשוּפַכּ.
+    userTask: speak
+    hintHe: יאללה, נתראה.
+- kind: read_select
+  prompt:
+    ar: بالشتا في تلج على الجبل، وبالصيف الدنيا شوب كتير.
+    heTranslit: בִּשִּתַא פִי תַלְג' עַלַא אִלְגַ'בַּל, וּבִּצֵּיף אִדִּנְיַא שוֹבּ כְּתִיר.
+  options:
+  - בחורף יש שלג על ההר, ובקיץ חם מאוד.
+  - בחורף חם, ובקיץ יש שלג.
+  - בקיץ יש שלג על ההר.
+  - בחורף לא יורד גשם.
+  answer: 0
+- kind: tile_build_he
+  prompt:
+    ar: بالخريف في هوا وغيم.
+    heTranslit: בִּלְח'ַרִיף פִי הַוַא וּע'ֵים.
+    speaker: samira
+  answerHe: בסתיו יש רוח ועננים
+  distractorsHe:
+  - שלג
+  - באביב
+- kind: type_ar
+  promptHe: שלג
+  answers:
+  - تلج
+- kind: listen_select
+  prompt:
+    ar: بالسبت الدنيا برد، وفي هوا.
+    heTranslit: בִּסַּבְּת אִדִּנְיַא בַּרְד, וּפִי הַוַא.
+    speaker: samira
+  options:
+  - בשבת קר, ויש רוח.
+  - בשבת חם, ויש שמש.
+  - היום קר ויורד שלג.
+  - מחר יש רוח נעימה.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: מחר מעונן
+  target:
+    ar: بكرا في غيم.
+    heTranslit: בֻּכְּרַא פִי ע'ֵים.
+- kind: say_he_to_ar
+  promptHe: הלוואי! אבל אני לא יכול היום.
+  target:
+    ar: يا ريت! بس ما بقدر اليوم.
+    heTranslit: יַא רֵית! בַּס מַא בַּאְדַר אִלְיוֹם.
+- kind: translate_select
+  promptHe: בערב יש רוח נעימה
+  options:
+  - ar: بالمسا الهوا حلو.
+    heTranslit: בִּלְמַסַא אִלְהַוַא חִלוּ.
+  - ar: بالمسا عم بتشتّي.
+    heTranslit: בִּלְמַסַא עַם בִּתְשַתִּי.
+  - ar: الصبح الدنيا برد.
+    heTranslit: אִצֻּבְּח אִדִּנְיַא בַּרְד.
+  - ar: بالليل في تلج.
+    heTranslit: בִּלֵּיל פִי תַלְג'.
   answer: 0
 - kind: speak_respond
   questionAudio:
-    ar: شو أحلى، التلج ولّا البحر؟
-    heTranslit: שוּ אַחְלַא, אִתַּלְג' וַלַּא אִלְבַּחְר?
-    speaker: judy
+    ar: كيف الجوّ عندك اليوم؟ / كيف الجوّ عندِك اليوم؟
+    heTranslit: כִּיף אִלְגַ'וּ עִנְדַכּ אִלְיוֹם? / כִּיף אִלְגַ'וּ עִנְדִכּ אִלְיוֹם?
+    speaker: gilad
+    byGender:
+      m:
+        ar: كيف الجوّ عندك اليوم؟
+        heTranslit: כִּיף אִלְגַ'וּ עִנְדַכּ אִלְיוֹם?
+      f:
+        ar: كيف الجوّ عندِك اليوم؟
+        heTranslit: כִּיף אִלְגַ'וּ עִנְדִכּ אִלְיוֹם?
   expected:
-  - ar: التلج أحلى!
-    heTranslit: אִתַּלְג' אַחְלַא!
-  - ar: البحر أحلى.
-    heTranslit: אִלְבַּחְר אַחְלַא.
-  promptHe: ג'ודי שואלת מה {אתה אוהב|את אוהבת} יותר, שלג או ים. {ענה|עני}.
+  - ar: الجوّ حلو، في شمس.
+    heTranslit: אִלְגַ'וּ חִלוּ, פִי שַמְס.
+  - ar: عم بتشتّي، والدنيا برد.
+    heTranslit: עַם בִּתְשַתִּי, וּאִדִּנְיַא בַּרְד.
+  promptHe: גלעד שואל איך מזג האוויר אצלך היום. {ענה|עני}.

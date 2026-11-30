@@ -1,139 +1,149 @@
 id: u51.l10
-type: real_life
-titleHe: בקבלה של המלון
-newItems: []
+type: frame
+titleHe: מפה, מדריך ואוהל
+newItems:
+- w.khariita
+- c.di3na
+- w.murshed
+- w.hdood
+- w.saayeh
+- w.kheime
+- c.sawwart
 reviewItems:
-- c.biddi_ahjiz
-- w.ghurfe
-- w.leile
-- c.leilteen
-- w.funduq
-- c.waqqe3_hon
-- c.uktub_ismak
+- w.waadi
+- w.hirsh
+- w.manzar
+- w.jabal
+- w.rihle
+- c.dayya3t
+- c.nimna
+- c.ruhna
+- c.shu_saar
+- w.la7add
+- w.hon
+- w.foo
 exercises:
-- kind: tip_card
-  titleHe: בקבלה
-  bodyHe: |-
-    מבקשים חדר, אומרים לכמה לילות, ושואלים כמה:
-    - {ar:بدّي أحجز غرفة} = אני רוצה להזמין חדר
-    - {ar:ليلة} / {ar:ليلتين}
-    - {ar:قدّيش الليلة؟} = כמה ללילה?
-  examples:
-  - ar: أهلا وسهلا بالفندق!
-    heTranslit: אַהְלַן וּסַהְלַן בִּלְפֻנְדֻא!
-    meaningHe: ברוכים הבאים למלון!
-    speaker: rana
-- kind: dialogue
-  lines:
-  - speaker: rana
-    text:
-      ar: أهلا وسهلا بالفندق!
-      heTranslit: אַהְלַן וּסַהְלַן בִּלְפֻנְדֻא!
-  - speaker: user
-    text:
-      ar: أهلا. بدّي أحجز غرفة.
-      heTranslit: אַהְלַן. בִּדִּי אַחְגִ'ז ע'ֻרְפֶה.
-    userTask: say
-    hintHe: שלום. אני רוצה להזמין חדר.
-  - speaker: rana
-    text:
-      ar: أكيد. كم ليلة؟
-      heTranslit: אַכִּיד. כַּם לֵילֶה?
-  - speaker: user
-    text:
-      ar: ليلتين.
-      heTranslit: לֵילְתֵין.
-    userTask: select
-    options:
-    - ar: ليلتين.
-      heTranslit: לֵילְתֵין.
-    - ar: رحلة.
-      heTranslit: רִחְלֶה.
-    - ar: عم بتشتّي.
-      heTranslit: עַם בִּתְשַתִּי.
-    answer: 0
-    hintHe: '{ענה|עני}: שני לילות.'
-  - speaker: rana
-    text:
-      ar: تمام. اكتب اسمك هون. / تمام. اكتبي اسمِك هون.
-      heTranslit: תַמַאם. אֻכְּתֹבּ אִסְמַכּ הוֹן. / תַמַאם. אֻכְּתְבִּי אִסְמִכּ הוֹן.
-      byGender:
-        m:
-          ar: تمام. اكتب اسمك هون.
-          heTranslit: תַמַאם. אֻכְּתֹבּ אִסְמַכּ הוֹן.
-        f:
-          ar: تمام. اكتبي اسمِك هون.
-          heTranslit: תַמַאם. אֻכְּתְבִּי אִסְמִכּ הוֹן.
-  - speaker: user
-    text:
-      ar: قدّيش الليلة؟
-      heTranslit: אַדֵּיש אִלְלֵילֶה?
-    userTask: tile_build
-    distractors:
-    - تلج
-    - جبل
-    hintHe: כמה ללילה?
-  - speaker: rana
-    text:
-      ar: خمسميّة شيكل، مع الفطور.
-      heTranslit: ח'ַמְסְמִיֶּה שֵיכֶּל, מַע אִלְפְטוּר.
-  - speaker: user
-    text:
-      ar: تمام. يسلمو!
-      heTranslit: תַמַאם. יִסְלַמוּ!
-    userTask: speak
-    hintHe: '{אמור|אמרי}: מצוין. תודה!'
+- kind: intro_card
+  item: w.khariita
+- kind: intro_card
+  item: c.di3na
 - kind: listen_select
   prompt:
-    ar: خمسميّة شيكل الليلة، مع الفطور.
-    heTranslit: ח'ַמְסְמִיֶּה שֵיכֶּל אִלְלֵילֶה, מַע אִלְפְטוּר.
-    speaker: rana
+    ar: ضعنا بالوادي! وين الخريطة؟
+    heTranslit: צִ'עְנַא בִּלְוַאדִי! וֵין אִלְח'ַרִיטַה?
+    speaker: gilad
   options:
-  - חמש מאות שקל ללילה, עם ארוחת בוקר.
-  - חמישים שקל ללילה.
-  - חמש מאות שקל לשני לילות.
-  - ארוחת הבוקר לא כלולה.
+  - הלכנו לאיבוד בוואדי! איפה המפה?
+  - הלכנו לאיבוד ביער! איפה המפה?
+  - איבדתי את המפה בוואדי!
+  - הגענו לוואדי! איפה המדריך?
   answer: 0
+  explainHe: '{ar:ضعنا} = הלכנו לאיבוד, ו-{ar:الخريطة} = המפה. {ar:وين} = איפה.'
+- kind: intro_card
+  item: w.murshed
+- kind: intro_card
+  item: w.hdood
 - kind: read_select
   prompt:
-    ar: شير حجزت غرفة بحيفا ليلتين، مع الفطور.
-    heTranslit: שִׁיר חַגַ'זַת ע'ֻרְפֶה בְּחֵיפַא לֵילְתֵין, מַע אִלְפְטוּר.
+    ar: رحنا مع المرشد لحدّ الحدود، ورجعنا.
+    heTranslit: רֻחְנַא מַע אִלְמֻרְשֵד לַחַדּ אִלְחְדוּד, וּרְגִ'עְנַא.
+    speaker: karim
   options:
-  - שיר הזמינה חדר בחיפה לשני לילות, עם ארוחת בוקר.
-  - שיר הזמינה חדר לשני אנשים.
-  - שיר הייתה בחיפה שבועיים.
-  - שיר ביטלה את החדר.
+  - הלכנו עם המדריך עד הגבול, וחזרנו.
+  - הלכנו עם המדריך עד הנהר, וחזרנו.
+  - הלכנו בלי המדריך עד הגבול, וחזרנו.
+  - המדריך הלך איתנו עד הגבול, ונשאר שם.
   answer: 0
-- kind: say_he_to_ar
-  promptHe: אני רוצה להזמין חדר לשני לילות
-  target:
-    ar: بدّي أحجز غرفة ليلتين.
-    heTranslit: בִּדִּי אַחְגִ'ז ע'ֻרְפֶה לֵילְתֵין.
+  explainHe: '{ar:المرشد} = המדריך, ו-{ar:الحدود} = הגבול. {ar:لحدّ} = עד, ו-{ar:رجعنا} = חזרנו.'
+- kind: tip_card
+  titleHe: הלכנו לאיבוד, או איבדנו?
+  bodyHe: |-
+    {ar:ضعنا} = הלכנו לאיבוד: אנחנו עצמנו לא יודעים איפה אנחנו.
+    כשמשהו אחר הלך לאיבוד, אומרים {ar:ضيّعت}, איבדתי: {ar:ضيّعت الخريطة} = איבדתי את המפה.
+  examples:
+  - ar: ضعنا بالحرش!
+    heTranslit: צִ'עְנַא בִּלְחִרְש!
+    meaningHe: הלכנו לאיבוד בחורשה!
+    speaker: gilad
+  - ar: ضيّعت الخريطة.
+    heTranslit: צַ'יַּעְת אִלְח'ַרִיטַה.
+    meaningHe: איבדתי את המפה.
+    speaker: karim
+- kind: intro_card
+  item: w.saayeh
+- kind: intro_card
+  item: w.kheime
+- kind: intro_card
+  item: c.sawwart
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: خريطة
+      heTranslit: ח'ַרִיטַה
+    he: מפה
+  - ar:
+      ar: مرشد
+      heTranslit: מֻרְשֵד
+    he: מדריך
+  - ar:
+      ar: سايح
+      heTranslit: סַאיֵח
+    he: תייר
+  - ar:
+      ar: خيمة
+      heTranslit: ח'ֵימֶה
+    he: אוהל
+  - ar:
+      ar: حدود
+      heTranslit: חְדוּד
+    he: גבול
 - kind: tile_build
-  promptHe: כמה ללילה?
+  promptHe: צילמתי את הנוף מראש ההר
   answer:
-    ar: قدّيش الليلة؟
-    heTranslit: אַדֵּיש אִלְלֵילֶה?
+    ar: صوّرت المنظر من فوق الجبل.
+    heTranslit: צַוַּרְת אִלְמַנְט'ַר מִן פוֹא אִלְגַ'בַּל.
   distractors:
-  - رحلة
-  - فندق
-- kind: type_ar
-  promptHe: לילה (אחד)
+  - خريطة
+  - تحت
+- kind: listen_type
+  audio:
+    ar: نمنا بخيمة بالحرش، وكان برد كتير.
+    heTranslit: נִמְנַא בְּח'ֵימֶה בִּלְחִרְש, וּכַּאן בַּרְד כְּתִיר.
+    speaker: shir
   answers:
-  - ليلة
+  - نمنا بخيمة بالحرش وكان برد كتير
+  meaningHe: (שיר) ישנו באוהל בחורשה, והיה קר מאוד.
+- kind: type_ar
+  promptHe: מפה
+  answers:
+  - خريطة
+  answersTranslit:
+  - ח'ריטה
 - kind: say_he_to_ar
-  promptHe: מי אחרון (בתור)?
+  promptHe: צילמתי את המפה בטלפון
   target:
-    ar: مين آخر واحد؟
-    heTranslit: מִין אַאח'ִר וַאחַד?
+    ar: صوّرت الخريطة بالتلفون.
+    heTranslit: צַוַּרְת אִלְח'ַרִיטַה בִּתִּלִפוֹן.
+- kind: say_he_to_ar
+  promptHe: אני {תייר|תיירת}, אני לא מכאן
+  target:
+    ar: أنا سايح، مش من هون. / أنا سايحة، مش من هون.
+    heTranslit: אַנַא סַאיֵח, מִש מִן הוֹן. / אַנַא סַאיְחַה, מִש מִן הוֹן.
+    byGender:
+      m:
+        ar: أنا سايح، مش من هون.
+        heTranslit: אַנַא סַאיֵח, מִש מִן הוֹן.
+      f:
+        ar: أنا سايحة، مش من هون.
+        heTranslit: אַנַא סַאיְחַה, מִש מִן הוֹן.
 - kind: speak_respond
   questionAudio:
-    ar: كم ليلة؟
-    heTranslit: כַּם לֵילֶה?
+    ar: شو صار بالرحلة؟
+    heTranslit: שוּ צַאר בִּרִּחְלֶה?
     speaker: rana
   expected:
-  - ar: ليلتين.
-    heTranslit: לֵילְתֵין.
-  - ar: ليلة وحدة بس.
-    heTranslit: לֵילֶה וַחְדֶה בַּס.
-  promptHe: 'פקידת הקבלה שואלת כמה לילות. {ענה|עני}: שני לילות.'
+  - ar: ضعنا بالوادي!
+    heTranslit: צִ'עְנַא בִּלְוַאדִי!
+  - ar: ضعنا، بس كان معنا خريطة.
+    heTranslit: צִ'עְנַא, בַּס כַּאן מַעְנַא ח'ַרִיטַה.
+  promptHe: 'רנא שואלת מה קרה בטיול. {ענה|עני}: הלכנו לאיבוד בוואדי!'

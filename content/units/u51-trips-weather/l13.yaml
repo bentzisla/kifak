@@ -1,0 +1,124 @@
+id: u51.l13
+type: grammar
+titleHe: מה קורה עכשיו
+newItems: []
+reviewItems:
+- c.3am_bitshatti
+- c.eddinye_shob
+- c.eddinye_bard
+- c.fi_talj
+- c.mnitmashsha
+- c.ruhna_rihle
+- c.hajazt
+exercises:
+- kind: tip_card
+  titleHe: '{ar:عم} = עכשיו'
+  bodyHe: |-
+    {ar:عم} לפני פועל אומר שזה קורה ממש עכשיו:
+    - {ar:عم بتشتّي} = יורד גשם (עכשיו)
+    - {ar:عم بستنّى} = אני מחכה (עכשיו)
+    ומה היה: {ar:رحنا رحلة} = יצאנו לטיול.
+  examples:
+  - ar: عم بتشتّي، خلّينا بالبيت.
+    heTranslit: עַם בִּתְשַתִּי, ח'ַלִּינַא בִּלְבֵּית.
+    meaningHe: יורד גשם, בואו נישאר בבית.
+    speaker: judy
+  - ar: رحنا رحلة على الجبل.
+    heTranslit: רֻחְנַא רִחְלֶה עַלַא אִלְגַ'בַּל.
+    meaningHe: יצאנו לטיול להר.
+    speaker: gilad
+- kind: listen_select
+  prompt:
+    ar: عم بتشتّي، خلّينا بالبيت.
+    heTranslit: עַם בִּתְשַתִּי, ח'ַלִּינַא בִּלְבֵּית.
+    speaker: judy
+  options:
+  - יורד גשם, אנחנו לא יכולים לצאת.
+  - יורד גשם, בואו נצא.
+  - הגשם נגמר, נצא.
+  - מחר יירד גשם.
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: عم بتشتّي كتير اليوم.
+    heTranslit: עַם בִּתְשַתִּי כְּתִיר אִלְיוֹם.
+    speaker: samira
+  gapIndex: 0
+  options:
+  - عم
+  - في
+  - رح
+  answer: 0
+  meaningHe: יורד היום הרבה גשם.
+  explainHe: '{ar:عم} = עכשיו, לפני הפועל.'
+- kind: tile_build
+  promptHe: יורד גשם, וקר
+  answer:
+    ar: عم بتشتّي، والدنيا برد.
+    heTranslit: עַם בִּתְשַתִּי, וּאִדִּנְיַא בַּרְד.
+  distractors:
+  - شوب
+  - رحلة
+- kind: say_he_to_ar
+  promptHe: יורד גשם עכשיו
+  target:
+    ar: عم بتشتّي هلّق.
+    heTranslit: עַם בִּתְשַתִּי הַלַּא.
+- kind: translate_select
+  promptHe: בקיץ חם, ובחורף קר
+  options:
+  - ar: بالصيف الدنيا شوب، وبالشتا الدنيا برد.
+    heTranslit: בִּצֵּיף אִדִּנְיַא שוֹבּ, וּבִּשִּתַא אִדִּנְיַא בַּרְד.
+  - ar: بالصيف عم بتشتّي.
+    heTranslit: בִּצֵּיף עַם בִּתְשַתִּי.
+  - ar: بالشتا الدنيا شوب.
+    heTranslit: בִּשִּתַא אִדִּנְיַא שוֹבּ.
+  - ar: بالربيع في تلج.
+    heTranslit: בִּרַּבִּיע פִי תַלְג'.
+  answer: 0
+- kind: tile_build
+  promptHe: בחורף יש שלג על ההר
+  answer:
+    ar: بالشتا في تلج على الجبل.
+    heTranslit: בִּשִּתַא פִי תַלְג' עַלַא אִלְגַ'בַּל.
+  distractors:
+  - شوب
+  - عم
+- kind: say_he_to_ar
+  promptHe: הזמנתי חדר, ויצאנו לטיול
+  target:
+    ar: حجزت غرفة، ورحنا رحلة.
+    heTranslit: חַגַ'זְת ע'ֻרְפֶה, וּרֻחְנַא רִחְלֶה.
+- kind: type_ar
+  promptHe: טיול
+  answers:
+  - رحلة
+- kind: tile_build
+  promptHe: מזג האוויר נעים, נטייל בטבע
+  answer:
+    ar: الجوّ حلو، منتمشّى بالطبيعة.
+    heTranslit: אִלְגַ'וּ חִלוּ, מְנִתְמַשַּׁא בִּטַּבִּיעַה.
+  distractors:
+  - برد
+  - فندق
+- kind: say_he_to_ar
+  promptHe: אני מחכה כבר שעה
+  target:
+    ar: صارلي ساعة بستنّى.
+    heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא.
+- kind: speak
+  target:
+    ar: الدنيا شوب كتير اليوم.
+    heTranslit: אִדִּנְיַא שוֹבּ כְּתִיר אִלְיוֹם.
+  promptHe: 'אמרו בקול: היום חם מאוד.'
+- kind: speak_respond
+  questionAudio:
+    ar: كيف الدنيا برّا؟
+    heTranslit: כִּיף אִדִּנְיַא בַּרַּא?
+    speaker: judy
+  expected:
+  - ar: عم بتشتّي!
+    heTranslit: עַם בִּתְשַתִּי!
+  - ar: في تلج!
+    heTranslit: פִי תַלְג'!
+  promptHe: 'ג''ודי שואלת איך בחוץ. {ענה|עני}: יורד גשם!'

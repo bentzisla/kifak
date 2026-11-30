@@ -1084,47 +1084,47 @@ words:
   - { level: B1+, ar: موافقة, he: אישור, items: [w.muwaafaqa] }
   - { level: B1+, ar: ناقص, he: חסר, items: [c.naa2esni_wara2a, c.naa2sak, c.naa2so], lemma: true }
   - { level: B1+, ar: منتهي, he: "פג תוקף, נגמר", items: [w.mintihi] }
-  # Planned: u51 (טיולים ומזג אוויר, docs/07 §5)
-  - { level: B1+, ar: طقس, he: מזג אוויר, plan: u51 }
-  - { level: B1+, ar: شتّت, he: ירד גשם, plan: u51 }
-  - { level: B1+, ar: مغيّم, he: מעונן, plan: u51 }
-  - { level: B1+, ar: مشمس, he: שמשי, plan: u51 }
-  - { level: B1+, ar: رطوبة, he: לחות, plan: u51 }
-  - { level: B1+, ar: درجة الحرارة, he: טמפרטורה, plan: u51 }
-  - { level: B1+, ar: فصل, he: עונה, plan: u51 }
+  # u51 (טיולים ומזג אוויר, docs/07 §5): every planned word is taught (2026-11-30)
+  - { level: B1+, ar: طقس, he: מזג אוויר, items: [w.ta2s] }
+  - { level: B1+, ar: شتّت, he: ירד גשם, items: [c.3am_bitshatti], lemma: true }
+  - { level: B1+, ar: مغيّم, he: מעונן, items: [w.mghayyem] }
+  - { level: B1+, ar: مشمس, he: שמשי, items: [w.mshammes] }
+  - { level: B1+, ar: رطوبة, he: לחות, items: [w.rtoobe] }
+  - { level: B1+, ar: درجة الحرارة, he: טמפרטורה, items: [c.darajet_elharara] }
+  - { level: B1+, ar: فصل, he: עונה, items: [w.fasl] }
   - { level: B1+, ar: ربيع, he: אביב, items: [w.rabee3] }
   - { level: B1+, ar: خريف, he: סתיו, items: [w.khareef] }
-  - { level: B1+, ar: عاصفة, he: סערה, plan: u51 }
-  - { level: B1+, ar: رعد, he: רעם, plan: u51 }
-  - { level: B1+, ar: برق, he: ברק, plan: u51 }
-  - { level: B1+, ar: ضباب, he: ערפל, plan: u51 }
+  - { level: B1+, ar: عاصفة, he: סערה, items: [w.3aasfe] }
+  - { level: B1+, ar: رعد, he: רעם, items: [w.ra3d] }
+  - { level: B1+, ar: برق, he: ברק, items: [w.barq] }
+  - { level: B1+, ar: ضباب, he: ערפל, items: [w.dabaab] }
   - { level: B1+, ar: حجز, he: הזמין מקום, items: [c.hajazt, c.hajazt_ghurfe, c.biddi_ahjiz], lemma: true }
   - { level: B1+, ar: رحلة, he: טיול, items: [w.rihle] }
-  - { level: B1+, ar: نهر, he: נהר, plan: u51 }
-  - { level: B1+, ar: بحيرة, he: אגם, plan: u51 }
-  - { level: B1+, ar: وادي, he: "ואדי, נחל", plan: u51 }
-  - { level: B1+, ar: حرش, he: "יער, חורשה", plan: u51 }
-  - { level: B1+, ar: صحرا, he: מדבר, plan: u51 }
-  - { level: B1+, ar: شطّ, he: חוף, plan: u51 }
+  - { level: B1+, ar: نهر, he: נהר, items: [w.nahr] }
+  - { level: B1+, ar: بحيرة, he: אגם, items: [w.bhayra] }
+  - { level: B1+, ar: وادي, he: "ואדי, נחל", items: [w.waadi] }
+  - { level: B1+, ar: حرش, he: "יער, חורשה", items: [w.hirsh] }
+  - { level: B1+, ar: صحرا, he: מדבר, items: [w.sahra] }
+  - { level: B1+, ar: شطّ, he: חוף, items: [w.shatt] }
   - { level: B1+, ar: طبيعة, he: טבע, items: [w.tabee3a] }
-  - { level: B1+, ar: شجرة, he: עץ, plan: u51 }
-  - { level: B1+, ar: وردة, he: פרח, plan: u51 }
-  - { level: B1+, ar: حجر, he: אבן, plan: u51 }
-  - { level: B1+, ar: تراب, he: "אדמה, עפר", plan: u51 }
-  - { level: B1+, ar: سما, he: שמיים, plan: u51 }
-  - { level: B1+, ar: قمر, he: ירח, plan: u51 }
-  - { level: B1+, ar: نجمة, he: כוכב, plan: u51 }
-  - { level: B1+, ar: منظر, he: נוף, plan: u51 }
-  - { level: B1+, ar: خيمة, he: אוהל, plan: u51 }
-  - { level: B1+, ar: صوّر, he: צילם, plan: u51 }
-  - { level: B1+, ar: خريطة, he: מפה, plan: u51 }
-  - { level: B1+, ar: ضاع, he: הלך לאיבוד, plan: u51 }
-  - { level: B1+, ar: سايح, he: תייר, plan: u51 }
-  - { level: B1+, ar: مرشد, he: מדריך, plan: u51 }
-  - { level: B1+, ar: حدود, he: גבול, plan: u51 }
-  - { level: B1+, ar: دافي, he: חמים, plan: u51 }
-  - { level: B1+, ar: ناشف, he: יבש, plan: u51 }
-  - { level: B1+, ar: مبلول, he: רטוב, plan: u51 }
+  - { level: B1+, ar: شجرة, he: עץ, items: [w.shajara] }
+  - { level: B1+, ar: وردة, he: פרח, items: [w.warde] }
+  - { level: B1+, ar: حجر, he: אבן, items: [w.hajar] }
+  - { level: B1+, ar: تراب, he: "אדמה, עפר", items: [w.traab] }
+  - { level: B1+, ar: سما, he: שמיים, items: [w.sama] }
+  - { level: B1+, ar: قمر, he: ירח, items: [w.amar] }
+  - { level: B1+, ar: نجمة, he: כוכב, items: [w.nijme] }
+  - { level: B1+, ar: منظر, he: נוף, items: [w.manzar] }
+  - { level: B1+, ar: خيمة, he: אוהל, items: [w.kheime] }
+  - { level: B1+, ar: صوّر, he: צילם, items: [c.sawwart], lemma: true }
+  - { level: B1+, ar: خريطة, he: מפה, items: [w.khariita] }
+  - { level: B1+, ar: ضاع, he: הלך לאיבוד, items: [c.di3na], lemma: true }
+  - { level: B1+, ar: سايح, he: תייר, items: [w.saayeh] }
+  - { level: B1+, ar: مرشد, he: מדריך, items: [w.murshed] }
+  - { level: B1+, ar: حدود, he: גבול, items: [w.hdood] }
+  - { level: B1+, ar: دافي, he: חמים, items: [w.daafi] }
+  - { level: B1+, ar: ناشف, he: יבש, items: [w.naashef] }
+  - { level: B1+, ar: مبلول, he: רטוב, items: [w.mablool] }
   # Taught by u36 (written before the B1 list, on claude/project-thread-gci6zl)
   - { level: B1, ar: على حسب, he: תלוי, items: [c.3ala_hasab] }
   - { level: B1, ar: تأخّر, he: לאחר, items: [c.mnit2akhkhar, w.mit2akhkher, c.t2akhkhart, c.ma_tit2akhkhar], lemma: true }

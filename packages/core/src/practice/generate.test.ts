@@ -70,6 +70,8 @@ const REFERENT = [
   'w.khateeb', 'w.ma3zoom', 'w.mtallaq', 'w.armal', 'c.maat', 'c.rabba',
   // u50: expired, original, official (said of a document, masculine or feminine)
   'w.mintihi', 'w.asli', 'w.rasmi',
+  // u51: sunny, cloudy, warm, wet, dry (said of the weather or a thing); a tourist, a guide (a man or a woman)
+  'w.mshammes', 'w.mghayyem', 'w.daafi', 'w.mablool', 'w.naashef', 'w.saayeh', 'w.murshed',
 ];
 const twoForms = (i: LexiconItem) => !i.text.byGender && !hasBlank(i) && parts(i.text.ar).length > 1;
 const askedOf = (i: LexiconItem): { text: ArText; he: string } =>
