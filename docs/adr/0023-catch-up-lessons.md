@@ -36,6 +36,8 @@ No change: the lesson is on the path where it belongs.
 
 No content marks a lesson as catch-up: any lesson inserted behind a learner is one, which is why older apps parse the new packs as they are (they show such a lesson as done, as today).
 
+**Amended 2026-11-30 (Ben, bug hunt of 2026-11-29):** a word added to an existing lesson that the learner already played is not a catch-up lesson either. No lesson teaches it again, and a review only picks words that have a card, so it was never taught (41 such words in Ben's u02–u12). Each review (Practice, and the review step on the path) now opens with up to 3 of them (`missedItems` in `packages/core/src/progress/catchUp.ts`, `withMissed` in `apps/mobile/src/data/store/buildReview.ts`): the intro card first, then their exercises, as ADR 0019 §4 re-teaches a word never introduced, and the review creates their cards. Replaying the whole lesson as a catch-up lesson was the other option; Ben chose the review, since most of these lessons gained one or two words.
+
 ### 4. Needed before use
 
 A later lesson may use a catch-up word as known (U33 may say هدول). When the next step's lesson tests an item introduced only in an unplayed catch-up lesson, Continue first plays that catch-up lesson, with the caption "קודם שיעור השלמה קצר: {unit title}", as the section refresh gate does (ADR 0009 §3). So no exercise tests a word the learner never met, and the gate only appears when it is needed.

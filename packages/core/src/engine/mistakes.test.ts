@@ -119,7 +119,8 @@ describe('session item outcomes carry the signals', () => {
   it('a wrong first try puts the mistake on the again grade; the retry adds none', () => {
     const lesson = lessonOf([{ kind: 'translate_select', promptHe: 'בית', options: [ar('بيت'), ar('بنت')], answer: 0 }]);
     const summary = play(lesson, [{ kind: 'choice', index: 1 }]);
-    expect(summary.itemGrades).toEqual([{ itemId: 'w.bait', grade: 'again', mistake: { type: 'confusion', otherItemId: 'w.bint' } }]);
+    // Wrong only in a choice: `recognitionOnly` (a likely mis-tap on a well-known word, bug hunt 2026-11-29).
+    expect(summary.itemGrades).toEqual([{ itemId: 'w.bait', grade: 'again', recognitionOnly: true, mistake: { type: 'confusion', otherItemId: 'w.bint' } }]);
   });
 
   it('the msa forms come from the session options', () => {

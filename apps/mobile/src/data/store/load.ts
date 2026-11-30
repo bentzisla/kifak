@@ -4,6 +4,7 @@ import { getAccountOwner } from '../accountOwner';
 import { buildPath } from '../content';
 import { loadAudioSpeed, loadChallengeState, loadHintCostSeen, loadLatencyHistory, loadNudgePrefs } from '../deviceState';
 import { newId } from '../ids';
+import { rescheduleIfOutdated } from '../schedule';
 import { effectiveIncludeSection0 } from '../readingTrack';
 import { loadUsageConsent } from '../usage';
 import { ensureBaseline, loadLessonRuns, loadLessonSeconds, loadPathState, loadSectionRefreshes } from '../persist';
@@ -64,6 +65,8 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
   // A failure stops init (retry screen), because playing without a baseline would leave the pre-sync progress out of the log for good.
   const baseline = await ensureBaseline(r, steps, now, newId);
   if (baseline.dropped.length > 0) console.warn('[init] baseline left out values the server would reject', baseline.dropped);
+  // Once after an update that replays the log differently (SCHEDULE_VERSION): the cards follow the new rules too.
+  await rescheduleIfOutdated(r);
   const path = await loadPathState(r, steps);
   const [streak, progress, challengeState, latencyHistory, recentLessonRuns, lessonSeconds, content, accountOwner, syncState, numbers, nudgePrefs, sectionRefreshes, hintCostSeen, audioSpeed, usageConsent] = await Promise.all([
     r.getStreak(),

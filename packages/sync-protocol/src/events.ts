@@ -31,7 +31,7 @@ export const ReviewEntry = z.object({
   skill: Skill.optional(),
   mistake: z.object({ type: MistakeType, otherItemId: ItemId.optional() }).optional(),
   contrast: ItemId.optional(),
-  /** ADR 0019 §3 as amended by decision D10: a `hard` from recognition only (moves a card only when due, never its difficulty). */
+  /** ADR 0019 §3 as amended by decision D10: the grade came from recognition only (a `hard` moves a card only when due, never its difficulty; a `good` is a card's first graded answer and proves nothing). */
   recognitionOnly: z.literal(true).optional(),
 });
 export type ReviewEntry = z.infer<typeof ReviewEntry>;

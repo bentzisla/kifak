@@ -457,7 +457,10 @@ describe('buildReviewLesson with leeches', () => {
     for (let s = 0; s < 10; s++) {
       const lesson = buildReviewLesson({ ...base, seedOrNow: `ng${s}`, leeches: leechSet, maxIntroCards: Infinity });
       const plain = buildReviewLesson({ ...base, seedOrNow: `ng${s}` });
-      expect(lesson.exercises.filter((e) => !isIntro(e)).length).toBe(plain.exercises.length);
+      // A leech may gain its recall exercise (bug hunt 2026-11-29): at most one per leech.
+      const real = lesson.exercises.filter((e) => !isIntro(e)).length;
+      expect(real).toBeGreaterThanOrEqual(plain.exercises.length);
+      expect(real).toBeLessThanOrEqual(plain.exercises.length + leechSet.size);
       for (const id of leechSet) {
         if (!covers(lesson, id)) continue;
         const k = lesson.exercises.findIndex((e) => isIntro(e) && introItem(e) === id);
@@ -522,13 +525,27 @@ describe('buildReviewLesson with leeches', () => {
       expect(prod).toBeDefined();
       const id = single(prod)!;
       const lesson = run([prod], [id], [id]);
-      expect(lesson.exercises).toHaveLength(2);
       expect(lesson.exercises[0]).toEqual({ kind: 'intro_card', item: id });
       expect(['listen_select', 'translate_select']).toContain(lesson.exercises[1]!.kind);
-      expect(lesson.exercises).not.toContain(prod);
       expect(testedOf(lesson.exercises[1]!)).toContain(id);
+      // ... and the production exercise comes back after it, as the leech's recall (bug hunt 2026-11-29).
+      expect(lesson.exercises).toEqual([lesson.exercises[0], lesson.exercises[1], prod]);
       // No generator: the authored exercise stays, with the intro card before it.
       expect(run([prod], [id], [id], false).exercises).toEqual([{ kind: 'intro_card', item: id }, prod]);
+    });
+
+    it('gives a leech a recall exercise after its easy start, generated when no authored one exists (bug hunt 2026-11-29)', () => {
+      const easy = reviewable.find((e) => EASY.has(e.kind) && single(e) && !reviewable.some((o) => o !== e && !EASY.has(o.kind) && testedOf(o).includes(single(e)!)))!;
+      expect(easy).toBeDefined();
+      const id = single(easy)!;
+      const lesson = run([easy], [id], [id]);
+      const real = lesson.exercises.filter((e) => !isIntro(e));
+      expect(real[0]).toEqual(easy);
+      expect(real).toHaveLength(2);
+      expect(kindTraits(real[1]!.kind).evidence).toBe('recall');
+      expect(testedOf(real[1]!)).toContain(id);
+      // Not a leech: no recall is added.
+      expect(run([easy], [id], []).exercises).toEqual([easy]);
     });
 
     it('moves an authored recognition exercise on the same item up front instead of generating one', () => {

@@ -1,4 +1,4 @@
-export { normalizeArabic, normalizeArabicCarrier } from './arabic';
+export { normalizeArabic, normalizeArabicCarrier, normalizeArabicShadda, shaddaDistance } from './arabic';
 export { basOrderVariants, expandBasAnswers, type AnswerScript } from './bas-order';
 export { subjectDrop } from './subject-drop';
 export { dialectRulesUsed, dialectVariants, withDialectVariants, type DialectRule } from './dialect-variants';

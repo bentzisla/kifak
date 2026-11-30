@@ -211,7 +211,7 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
   };
 
   /** One generated exercise for `id` (ADR 0008 §3), or undefined when `generate` is off or none can be built. */
-  const generated = (id: ItemId, recognitionOnly = false): Candidate | undefined => {
+  const generated = (id: ItemId, recognitionOnly = false, production = false): Candidate | undefined => {
     if (!generate || blocked.has(id)) return undefined;
     const exercise = generateItemExercise({
       itemId: id,
@@ -222,6 +222,7 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
       lessonOrder: generate.lessonOrder ?? lessonOrder,
       enabledKinds,
       recognitionOnly,
+      ...(production ? { production } : {}),
       ...(generate.skipSpeaking ? { skipSpeaking: true } : {}),
     });
     return exercise && { key: `generated#${id}`, exercise, home: true, tested: [id] };
@@ -321,6 +322,28 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
       next.splice(drop, 1);
     }
     if (next.length <= REVIEW_MAX_EXERCISES) entries = next;
+  }
+
+  // A re-taught leech also gets a recall exercise after its easy start (bug hunt 2026-11-29). With recognition only, a leech
+  // was graded `hard` with `recognitionOnly` every time, which hardly moves its card, so it never got out (Ben's مرحبا:
+  // asked only by recognition since 2026-11-12). A recall answered right in the same session makes the item's grade `good`.
+  // Its second exercise becomes a recall one (authored, else generated); with none yet, one is added while the cap allows.
+  // Not in a warm-up (one exercise per item).
+  if (perItem >= 2) {
+    for (const id of leechIds) {
+      const mine = entries.map((c, k) => ({ c, k })).filter(({ c }) => c.tested.includes(id));
+      if (mine.length === 0 || mine.slice(1).some(({ c }) => isRecall(c))) continue;
+      const authored = (byItem.get(id) ?? []).find((c) => !entries.includes(c) && isRecall(c) && c.tested.every((t) => !blocked.has(t)));
+      const made = authored ?? generated(id, false, true);
+      if (!made || !isRecall(made)) continue;
+      const second = mine[1];
+      if (second && second.c.tested.every((t) => t === id || !picked.has(t) || covering(entries, t) >= 2)) {
+        entries = [...entries.slice(0, second.k), made, ...entries.slice(second.k + 1)];
+      } else if (entries.length < REVIEW_MAX_EXERCISES) {
+        const after = (second ?? mine[0]!).k + 1;
+        entries = [...entries.slice(0, after), made, ...entries.slice(after)];
+      }
+    }
   }
 
   const introFor = new Map<number, ItemId[]>();
