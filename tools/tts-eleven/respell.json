@@ -1873,5 +1873,54 @@
   "send": "آلَتْ",
   "heard": false,
   "note": "she said (u50.l14, l17, 2026-11-30); ق a glottal stop before a long a, as in قال sent آل (u18, where أال was not chosen). The vowelling sends أَالَتْ; u38 and u43 sent أالت, not picked yet. Not heard yet: wip-takes/u50/alt-r2.json sends the same lines with أالَتْ for Ben to compare."
+ },
+ {
+  "ar": "منظر",
+  "heTranslit": "מַנְט'ַר",
+  "send": "مَنْضَرْ",
+  "heard": false,
+  "note": "view (u51.l8, 2026-11-30); ظ said z, so ض, as in وظيفة, موظّفة and توظّفت (the ט' sound Ben approved, u12 catch-up, 2026-10-24). Not heard yet."
+ },
+ {
+  "ar": "المنظر",
+  "heTranslit": "אִלְמַנְט'ַר",
+  "send": "اِلْمَنْضَرْ",
+  "heard": false,
+  "note": "the view (u51.l8, l10, l15, l18, 2026-11-30); see منظر. Not heard yet."
+ },
+ {
+  "ar": "مشمس",
+  "heTranslit": "מְשַמֵּס",
+  "send": "مْشَمِّسْ",
+  "heard": false,
+  "note": "sunny (m), u51.l6, 2026-11-30. Alone (the intro of مشمس / مشمسة) the vowelling leaves it plain, as the heTranslit holds both forms, and plain مشمس can be read as the literary mušmis; in a sentence the vowelling drops the doubled m (مْشَمِسْ). The row writes the vowels and the shadda. Not heard yet."
+ },
+ {
+  "ar": "مشمسة",
+  "heTranslit": "מְשַמְּסֶה",
+  "send": "مْشَمّْسِهْ",
+  "heard": false,
+  "note": "sunny (f), u51.l6, 2026-11-30; see مشمس. Not heard yet."
+ },
+ {
+  "ar": "مغيّم",
+  "heTranslit": "מְע'ַיֵּם",
+  "send": "مْغَيِّمْ",
+  "heard": false,
+  "note": "cloudy (m), u51.l6, 2026-11-30. Alone (the intro of مغيّم / مغيّمة) the vowelling leaves it plain, as the heTranslit holds both forms; the row sends the vowels it gets in a sentence. Not heard yet."
+ },
+ {
+  "ar": "الخيمة",
+  "heTranslit": "אִלְח'ֵימֶה",
+  "send": "اِلْخِيمِهْ",
+  "heard": false,
+  "note": "the tent (u51.l15, l18, 2026-11-30). In a line with الحمد لله (one heTranslit word for two Arabic words) the vowelling leaves the whole line plain, and plain الخيمة can be read al-khayma; the row sends what the vowelling gives it elsewhere. Not heard yet."
+ },
+ {
+  "ar": "ناشفة",
+  "heTranslit": "נַאשְפֶה",
+  "send": "نَاشْفِهْ",
+  "heard": false,
+  "note": "dry (f), u51.l15, 2026-11-30; plain in the same الحمد لله line as الخيمة, where it can be read nāšifa. The row sends the vowelling's form. Not heard yet."
  }
 ]
