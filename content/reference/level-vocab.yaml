@@ -1227,29 +1227,29 @@ words:
   - { level: B1+, ar: وصّل, he: "הסיע, הקפיץ", items: [c.wassilni, c.bwassilak], lemma: true }
   - { level: B1+, ar: خفّف, he: הוריד (מהירות), items: [c.khaffif_elsur3a], lemma: true }
   - { level: B1+, ar: ولّع, he: נדלק, items: [c.daw_elbanzeen_walla3], lemma: true }
-  # u49 (רבים שבורים, docs/07 §5; 2026-11-30): the plurals, and the school words of its parents' evening
-  - { level: B1+, ar: بيوت, he: בתים, plan: u49 }
-  - { level: B1+, ar: كتب, he: ספרים, plan: u49 }
-  - { level: B1+, ar: صفّ, he: כיתה, plan: u49 }
-  - { level: B1+, ar: صفوف, he: כיתות, plan: u49 }
-  - { level: B1+, ar: أستاذ, he: מורה, plan: u49 }
-  - { level: B1+, ar: أساتذة, he: מורים, plan: u49 }
-  - { level: B1+, ar: غرف, he: חדרים, plan: u49 }
-  - { level: B1+, ar: كراسي, he: כיסאות, plan: u49 }
-  - { level: B1+, ar: شبابيك, he: חלונות, plan: u49 }
-  - { level: B1+, ar: مفاتيح, he: מפתחות, plan: u49 }
-  - { level: B1+, ar: أقلام, he: עטים, plan: u49 }
-  - { level: B1+, ar: دفاتر, he: מחברות, plan: u49 }
-  - { level: B1+, ar: شوارع, he: רחובות, plan: u49 }
-  - { level: B1+, ar: أصحاب, he: חברים, plan: u49 }
-  - { level: B1+, ar: دكاكين, he: חנויות, plan: u49 }
-  - { level: B1+, ar: مدارس, he: בתי ספר, plan: u49 }
-  - { level: B1+, ar: طلّاب, he: "תלמידים, סטודנטים", plan: u49 }
-  - { level: B1+, ar: أيّام, he: ימים, plan: u49 }
-  - { level: B1+, ar: شهور, he: חודשים, plan: u49 }
-  - { level: B1+, ar: زغار, he: קטנים, plan: u49 }
-  - { level: B1+, ar: أهالي, he: הורים (של תלמידים), plan: u49 }
-  - { level: B1+, ar: مربّية, he: מחנכת, plan: u49 }
+  # u49 (רבים שבורים, docs/07 §5): every planned word is taught (2026-11-30), with the school words of Judy's parents' evening
+  - { level: B1+, ar: بيوت, he: בתים, items: [w.byoot] }
+  - { level: B1+, ar: كتب, he: ספרים, items: [w.kutub] }
+  - { level: B1+, ar: صفّ, he: כיתה, items: [w.saff] }
+  - { level: B1+, ar: صفوف, he: כיתות, items: [w.sfoof] }
+  - { level: B1+, ar: أستاذ, he: מורה, items: [w.ustaaz] }
+  - { level: B1+, ar: أساتذة, he: מורים, items: [w.asaatze] }
+  - { level: B1+, ar: غرف, he: חדרים, items: [w.ghuraf] }
+  - { level: B1+, ar: كراسي, he: כיסאות, items: [w.karaasi] }
+  - { level: B1+, ar: شبابيك, he: חלונות, items: [w.shababeek] }
+  - { level: B1+, ar: مفاتيح, he: מפתחות, items: [w.mafateeh] }
+  - { level: B1+, ar: أقلام, he: עטים, items: [w.aqlaam] }
+  - { level: B1+, ar: دفاتر, he: מחברות, items: [w.dafaater] }
+  - { level: B1+, ar: شوارع, he: רחובות, items: [w.shawaari3] }
+  - { level: B1+, ar: أصحاب, he: חברים, items: [w.ashaab] }
+  - { level: B1+, ar: دكاكين, he: חנויות, items: [w.dakakeen] }
+  - { level: B1+, ar: مدارس, he: בתי ספר, items: [w.madaaris] }
+  - { level: B1+, ar: طلّاب, he: "תלמידים, סטודנטים", items: [w.tullaab] }
+  - { level: B1+, ar: أيّام, he: ימים, items: [w.ayyaam] }
+  - { level: B1+, ar: شهور, he: חודשים, items: [w.shhoor] }
+  - { level: B1+, ar: زغار, he: קטנים, items: [w.zghaar] }
+  - { level: B1+, ar: أهالي, he: הורים (של תלמידים), items: [w.ahaali] }
+  - { level: B1+, ar: مربّية, he: מחנכת, items: [w.mrabbiye] }
   # u52 (בריאות מתקדם, docs/07 §5; 2026-11-30): what u16 and u32 did not teach (وصفة, صيدليّة, ضغط, سكّري, إبرة are known)
   - { level: B1+, ar: تحليل, he: בדיקה (מעבדה), plan: u52 }
   - { level: B1+, ar: عمليّة, he: ניתוח, plan: u52 }

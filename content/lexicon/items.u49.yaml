@@ -1,0 +1,384 @@
+items:
+- id: g.broken_plural
+  kind: grammar
+  text:
+    ar: بيت ← بيوت · غرفة ← غرف · كرسي ← كراسي · شباك ← شبابيك · مفتاح ← مفاتيح
+    heTranslit: בֵּית ← בְּיוּת · ע'ֻרְפֶה ← ע'ֻרַף · כֻּרְסִי ← כַּרַאסִי · שֻׁבַּאכּ ← שַבַּאבִּיכּ · מִפְתַאח ← מַפַאתִיח
+  he:
+  - 'רבים "שבורים": הרבים נבנה בתוך המילה, בלי סיומת, כמו בית ← בתים בעברית. לכן לומדים כל מילה יחד עם הרבים שלה'
+  heExamples:
+  - בית ← בתים
+  - חדר ← חדרים
+  - כיסא ← כיסאות
+  - חלון ← חלונות
+  - מפתח ← מפתחות
+  importance: 1
+  audio: []
+  introducedIn: u49.l1
+  tags:
+  - u49
+  reviewStatus: draft
+- id: w.byoot
+  kind: word
+  text:
+    ar: بيوت
+    heTranslit: בְּיוּת
+  he:
+  - בתים
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u49.l1
+  tags:
+  - u49
+  reviewStatus: draft
+- id: w.ghuraf
+  kind: word
+  text:
+    ar: غرف
+    heTranslit: ע'ֻרַף
+  he:
+  - חדרים
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u49.l1
+  tags:
+  - u49
+  reviewStatus: draft
+- id: w.shababeek
+  kind: word
+  text:
+    ar: شبابيك
+    heTranslit: שַבַּאבִּיכּ
+  he:
+  - חלונות
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u49.l1
+  tags:
+  - u49
+  reviewStatus: draft
+- id: w.mafateeh
+  kind: word
+  text:
+    ar: مفاتيح
+    heTranslit: מַפַאתִיח
+  he:
+  - מפתחות
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u49.l1
+  tags:
+  - u49
+  reviewStatus: draft
+- id: w.karaasi
+  kind: word
+  text:
+    ar: كراسي
+    heTranslit: כַּרַאסִי
+  he:
+  - כיסאות
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u49.l1
+  tags:
+  - u49
+  reviewStatus: draft
+- id: w.madaaris
+  kind: word
+  text:
+    ar: مدارس
+    heTranslit: מַדַארִס
+  he:
+  - בתי ספר
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u49.l2
+  tags:
+  - u49
+  reviewStatus: draft
+# TODO(native): صفّ ṣaff (צַף) "כיתה", לצד صفّ ṣuff (צֻף) "חנה" של יחידה 48: אותו כתיב, ובשמיעה ההבדל רק בתנועה. כך?
+- id: w.saff
+  kind: word
+  text:
+    ar: صفّ
+    heTranslit: צַף
+  he:
+  - כיתה
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u49.l2
+  tags:
+  - u49
+  reviewStatus: draft
+- id: w.sfoof
+  kind: word
+  text:
+    ar: صفوف
+    heTranslit: צְפוּף
+  he:
+  - כיתות
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u49.l2
+  tags:
+  - u49
+  reviewStatus: draft
+# TODO(native): أستاذ ustāz (אֻסְתַאז, ذ as z, like تلميذ in u12) or ustād? And is it the everyday word for a male teacher in the Galilee, beside معلّم?
+- id: w.ustaaz
+  kind: word
+  text:
+    ar: أستاذ
+    heTranslit: אֻסְתַאז
+    translitOverride: true
+  he:
+  - מורה (גבר)
+  importance: 2
+  pos: noun
+  hearAlso:
+  - ar: أستاذ
+    heTranslit: אֻסְתַאד
+    region: עם d, בכפרים
+  audio: []
+  introducedIn: u49.l2
+  tags:
+  - u49
+  reviewStatus: draft
+# TODO(native): أساتذة asātze (אַסַאתְזֶה) or asātde? And for a mixed staff, أساتذة or معلّمين?
+- id: w.asaatze
+  kind: word
+  text:
+    ar: أساتذة
+    heTranslit: אַסַאתְזֶה
+    translitOverride: true
+  he:
+  - מורים
+  importance: 3
+  pos: noun
+  hearAlso:
+  - ar: أساتذة
+    heTranslit: אַסַאתְדֶה
+    region: עם d, בכפרים
+  audio: []
+  introducedIn: u49.l2
+  tags:
+  - u49
+  reviewStatus: draft
+- id: w.tullaab
+  kind: word
+  text:
+    ar: طلّاب
+    heTranslit: טֻלַּאבּ
+  he:
+  - תלמידים, סטודנטים
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u49.l2
+  tags:
+  - u49
+  reviewStatus: draft
+# TODO(native): non-human plurals with a feminine singular adjective (الكتب غالية, البيوت كبيرة) as the default, and plural adjectives (البيوت كبار) heard too: is that the Galilee usage?
+- id: g.nonhuman_plural_fem
+  kind: grammar
+  text:
+    ar: الكتب غالية · البيوت كبيرة · الكراسي جديدة
+    heTranslit: אִלְכֻּתֻבּ ע'ַאלְיֶה · אִלְבְּיוּת כְּבִּירֶה · אִלְכַּרַאסִי גְ'דִידֶה
+  he:
+  - 'רבים של דברים (לא של אנשים) מקבלים תואר בנקבה יחידה, כמו "היא". לאנשים התואר ברבים: {ar:الطلّاب شاطرين}'
+  heExamples:
+  - הספרים יקרים
+  - הבתים גדולים
+  - הכיסאות חדשים
+  importance: 1
+  audio: []
+  introducedIn: u49.l3
+  tags:
+  - u49
+  reviewStatus: draft
+# TODO(native): كتب kutub (כֻּתֻבּ), against كتب katab "he wrote" of u17: kutub or kutob?
+- id: w.kutub
+  kind: word
+  text:
+    ar: كتب
+    heTranslit: כֻּתֻבּ
+  he:
+  - ספרים
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u49.l3
+  tags:
+  - u49
+  reviewStatus: draft
+- id: w.aqlaam
+  kind: word
+  text:
+    ar: أقلام
+    heTranslit: אַאְלַאם
+  he:
+  - עטים
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u49.l3
+  tags:
+  - u49
+  reviewStatus: draft
+- id: w.dafaater
+  kind: word
+  text:
+    ar: دفاتر
+    heTranslit: דַפַאתִר
+  he:
+  - מחברות
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u49.l3
+  tags:
+  - u49
+  reviewStatus: draft
+# TODO(native): تلات كتب (tlāt, the teacher's تلات شيكل of u06) and خمس دفاتر before a plural; عشرين كتاب with the singular from 11 on; كم كتاب؟ with the singular. Right for the Galilee? And before a plural that starts with a vowel (تلات أقلام, تلات أساتذة): plain tlāt, or with the linking t (tlatt-iqlām), as in تلتّيّام?
+- id: g.number_plural
+  kind: grammar
+  text:
+    ar: تلات كتب · خمس دفاتر · عشرين كتاب
+    heTranslit: תְלַאת כֻּתֻבּ · ח'ַמְס דַפַאתִר · עִשְׁרִין כְּתַאבּ
+  he:
+  - 'מ-3 עד 10 בא הרבים, והמספר בצורה הקצרה שלו ({ar:تلات}, {ar:خمس}). מ-11 והלאה בא היחיד: {ar:عشرين كتاب}. גם אחרי {ar:كم} בא היחיד: {ar:كم كتاب؟}'
+  heExamples:
+  - שלושה ספרים
+  - חמש מחברות
+  - עשרים ספרים
+  importance: 1
+  audio: []
+  introducedIn: u49.l3
+  tags:
+  - u49
+  reviewStatus: draft
+# TODO(native): أصحاب aṣḥāb (אַצְחַאבּ) for "friends", and أصحابي "my friends": or صحاب / صحابي?
+- id: w.ashaab
+  kind: word
+  text:
+    ar: أصحاب
+    heTranslit: אַצְחַאבּ
+  he:
+  - חברים
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u49.l4
+  tags:
+  - u49
+  reviewStatus: draft
+- id: w.dakakeen
+  kind: word
+  text:
+    ar: دكاكين
+    heTranslit: דַכַּאכִּין
+  he:
+  - חנויות
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u49.l4
+  tags:
+  - u49
+  reviewStatus: draft
+- id: w.shawaari3
+  kind: word
+  text:
+    ar: شوارع
+    heTranslit: שַוַארִע
+  he:
+  - רחובות
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u49.l4
+  tags:
+  - u49
+  reviewStatus: draft
+# TODO(native): زغار zɣār (זְע'ַאר) for people (ولاد زغار), زغيرة for things (غرف زغيرة): and is غرف زغار heard too?
+- id: w.zghaar
+  kind: word
+  text:
+    ar: زغار
+    heTranslit: זְע'ַאר
+  he:
+  - קטנים
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u49.l4
+  tags:
+  - u49
+  reviewStatus: draft
+# TODO(native): أيّام ayyām; after 3-10 it is تلتّيّام / خمستيّام (the lessons never put it after a number): right?
+- id: w.ayyaam
+  kind: word
+  text:
+    ar: أيّام
+    heTranslit: אַיַּאם
+  he:
+  - ימים
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u49.l5
+  tags:
+  - u49
+  reviewStatus: draft
+# TODO(native): شهور šhūr (שְהוּר), تلات شهور: or تلت تشهر (أشهر)?
+- id: w.shhoor
+  kind: word
+  text:
+    ar: شهور
+    heTranslit: שְהוּר
+  he:
+  - חודשים
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u49.l5
+  tags:
+  - u49
+  reviewStatus: draft
+# TODO(native): أهالي ahāli for "the pupils' parents" (اجتماع أهالي = אסיפת הורים): the school word in the Galilee?
+- id: w.ahaali
+  kind: word
+  text:
+    ar: أهالي
+    heTranslit: אַהַאלִי
+  he:
+  - הורים (של תלמידים)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u49.l5
+  tags:
+  - u49
+  reviewStatus: draft
+# TODO(native): مربّية mrabbiye (מְרַבִּיֶה) "homeroom teacher" (مربّية الصفّ): the school word in Arab schools in Israel?
+- id: w.mrabbiye
+  kind: word
+  text:
+    ar: مربّية
+    heTranslit: מְרַבִּיֶה
+  he:
+  - מחנכת (של הכיתה)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u49.l5
+  tags:
+  - u49
+  reviewStatus: draft

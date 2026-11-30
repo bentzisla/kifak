@@ -236,6 +236,7 @@ sections:
     dir: u48-car-garage
   - id: u49
     titleHe: רבים שבורים
+    dir: u49-broken-plurals
   - id: u50
     titleHe: סידורים ובירוקרטיה
     dir: u50-errands

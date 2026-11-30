@@ -89,3 +89,9 @@ characters:
   gender: m
   voiceId: abu_nabil
   descriptionHe: מכונאי בן 55 עם מוסך בנצרת, ליד הצומת. רגוע וקצת קשוח, מסביר לאט מה מצא ומה זה יעלה; מג'ד עובד אצלו בקיץ.
+- id: muna
+  nameAr: منى
+  nameHe: מונא
+  gender: f
+  voiceId: muna
+  descriptionHe: המחנכת של ג'ודי בבית הספר בחיפה, בת 40. סבלנית, מדברת ברור ולאט, ומפרגנת לתלמידים, גם לאלה שמדברים הרבה בשיעור.
