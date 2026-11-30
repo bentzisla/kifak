@@ -1,0 +1,451 @@
+items:
+- id: c.3itlat_essayyara
+  kind: chunk
+  text:
+    ar: السيّارة عطلت
+    heTranslit: אִסַּיַּארַה עִטְלַת
+  he:
+  - המכונית התקלקלה
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u48.l1
+  tags:
+  - u48
+  reviewStatus: draft
+- id: w.banzeen
+  kind: word
+  text:
+    ar: بنزين
+    heTranslit: בַּנְזִין
+  he:
+  - דלק, בנזין
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u48.l1
+  tags:
+  - u48
+  reviewStatus: draft
+- id: c.khilis_elbanzeen
+  kind: chunk
+  text:
+    ar: خلص البنزين
+    heTranslit: ח'ִלִץ אִלְבַּנְזִין
+  he:
+  - נגמר הדלק
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u48.l1
+  tags:
+  - u48
+  reviewStatus: draft
+- id: c.daw_elbanzeen_walla3
+  kind: chunk
+  text:
+    ar: ضو البنزين ولّع
+    heTranslit: צַ'ו אִלְבַּנְזִין וַלַּע
+  he:
+  - נדלקה נורית הדלק
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u48.l1
+  tags:
+  - u48
+  reviewStatus: draft
+- id: c.laazim_a3abbi_banzeen
+  kind: chunk
+  text:
+    ar: لازم أعبّي بنزين
+    heTranslit: לַאזִם אַעַבִּי בַּנְזִין
+  he:
+  - אני {צריך|צריכה} לתדלק
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u48.l1
+  tags:
+  - u48
+  reviewStatus: draft
+- id: w.banshar
+  kind: word
+  text:
+    ar: بنشر
+    heTranslit: בַּנְשַר
+  he:
+  - פנצ'ר
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u48.l1
+  tags:
+  - u48
+  reviewStatus: draft
+- id: w.doolaab
+  kind: word
+  text:
+    ar: دولاب
+    heTranslit: דוּלַאבּ
+  he:
+  - גלגל (של מכונית), צמיג
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u48.l1
+  tags:
+  - u48
+  reviewStatus: draft
+- id: w.karaaj
+  kind: word
+  text:
+    ar: كراج
+    heTranslit: כַּרַאג'
+  he:
+  - מוסך
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u48.l2
+  tags:
+  - u48
+  reviewStatus: draft
+- id: w.mekaaneeki
+  kind: word
+  text:
+    ar: ميكانيكي
+    heTranslit: מִיכַּאנִיכִּי
+  he:
+  - מכונאי
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u48.l2
+  tags:
+  - u48
+  reviewStatus: draft
+- id: c.shu_fiha
+  kind: chunk
+  text:
+    ar: شو فيها؟
+    heTranslit: שוּ פִיהַא?
+  he:
+  - מה יש לה? (מה לא בסדר בה)
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u48.l2
+  tags:
+  - u48
+  reviewStatus: draft
+- id: c.bidha_taslee7
+  kind: chunk
+  text:
+    ar: بدها تصليح
+    heTranslit: בִּדְּהַא תַצְלִיח
+  he:
+  - היא צריכה תיקון
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u48.l2
+  tags:
+  - u48
+  reviewStatus: draft
+- id: w.motor
+  kind: word
+  text:
+    ar: موتور
+    heTranslit: מוֹתוֹר
+  he:
+  - מנוע
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u48.l2
+  tags:
+  - u48
+  reviewStatus: draft
+- id: w.faraamel
+  kind: word
+  text:
+    ar: فرامل
+    heTranslit: פַרַאמֵל
+  he:
+  - בלמים
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u48.l2
+  tags:
+  - u48
+  reviewStatus: draft
+- id: f.laazim_nghayyer_X
+  kind: frame
+  text:
+    ar: لازم نغيّر ___
+    heTranslit: לַאזִם נְע'ַיֵּר ___
+  he:
+  - צריך להחליף ___
+  importance: 2
+  audio: []
+  introducedIn: u48.l2
+  tags:
+  - u48
+  reviewStatus: draft
+- id: w.mafra2
+  kind: word
+  text:
+    ar: مفرق
+    heTranslit: מַפְרַא
+  he:
+  - צומת
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u48.l3
+  tags:
+  - u48
+  reviewStatus: draft
+- id: c.liff
+  kind: chunk
+  text:
+    ar: لفّ / لفّي
+    heTranslit: לִף / לִפִּי
+    byGender:
+      m:
+        ar: لفّ
+        heTranslit: לִף
+      f:
+        ar: لفّي
+        heTranslit: לִפִּי
+  he:
+  - '{פנה|פני}'
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u48.l3
+  tags:
+  - u48
+  reviewStatus: draft
+- id: c.suff
+  kind: chunk
+  text:
+    ar: صفّ / صفّي
+    heTranslit: צֻף / צֻפִּי
+    byGender:
+      m:
+        ar: صفّ
+        heTranslit: צֻף
+      f:
+        ar: صفّي
+        heTranslit: צֻפִּי
+  he:
+  - '{חנה|חני} (את המכונית)'
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u48.l3
+  tags:
+  - u48
+  reviewStatus: draft
+- id: c.saffeit
+  kind: chunk
+  text:
+    ar: صفّيت
+    heTranslit: צַפֵּית
+  he:
+  - חניתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u48.l3
+  tags:
+  - u48
+  reviewStatus: draft
+- id: c.wassilni
+  kind: chunk
+  text:
+    ar: وصّلني / وصّليني
+    heTranslit: וַצִּלְנִי / וַצְּלִינִי
+    byGender:
+      m:
+        ar: وصّلني
+        heTranslit: וַצִּלְנִי
+      f:
+        ar: وصّليني
+        heTranslit: וַצְּלִינִי
+  he:
+  - '{תקפיץ|תקפיצי} אותי'
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u48.l3
+  tags:
+  - u48
+  reviewStatus: draft
+- id: g.imperative_road
+  kind: grammar
+  text:
+    ar: لفّ · لفّي · لفّوا · صفّوا · خفّفوا · لا تصفّ
+    heTranslit: לִף · לִפִּי · לִפּוּ · צֻפּוּ · ח'ַפְּפוּ · לַא תְצֻף
+  he:
+  - 'ציווי של פעלים עם אות כפולה ({ar:لفّ}, {ar:صفّ}, {ar:حطّ}) או עם אות אמצעית כפולה ({ar:خفّف}, {ar:وصّل}): לאישה מוסיפים {ar:ي}, לכמה {ar:وا}, ו"אל" = {ar:لا} + צורת ה"אתה"'
+  heExamples:
+  - פנה
+  - פני
+  - פנו
+  - חנו
+  - האטו
+  - אל תחנה
+  importance: 1
+  audio: []
+  introducedIn: u48.l4
+  tags:
+  - u48
+  reviewStatus: draft
+- id: w.sur3a
+  kind: word
+  text:
+    ar: سرعة
+    heTranslit: סֻרְעַה
+  he:
+  - מהירות
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u48.l4
+  tags:
+  - u48
+  reviewStatus: draft
+- id: c.khaffif_elsur3a
+  kind: chunk
+  text:
+    ar: خفّف السرعة / خفّفي السرعة
+    heTranslit: ח'ַפֵּף אִסֻּרְעַה / ח'ַפְּפִי אִסֻּרְעַה
+    byGender:
+      m:
+        ar: خفّف السرعة
+        heTranslit: ח'ַפֵּף אִסֻּרְעַה
+      f:
+        ar: خفّفي السرعة
+        heTranslit: ח'ַפְּפִי אִסֻּרְעַה
+  he:
+  - '{האט|האטי}'
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u48.l4
+  tags:
+  - u48
+  reviewStatus: draft
+- id: w.hizaam
+  kind: word
+  text:
+    ar: حزام
+    heTranslit: חִזַאם
+  he:
+  - חגורה; חגורת בטיחות
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u48.l4
+  tags:
+  - u48
+  reviewStatus: draft
+- id: c.la_tsoo2_bsur3a
+  kind: chunk
+  text:
+    ar: لا تسوق بسرعة / لا تسوقي بسرعة
+    heTranslit: לַא תְסוּא בְּסֻרְעַה / לַא תְסוּאִי בְּסֻרְעַה
+    byGender:
+      m:
+        ar: لا تسوق بسرعة
+        heTranslit: לַא תְסוּא בְּסֻרְעַה
+      f:
+        ar: لا تسوقي بسرعة
+        heTranslit: לַא תְסוּאִי בְּסֻרְעַה
+  he:
+  - '{אל תיסע|אל תיסעי} מהר'
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u48.l4
+  tags:
+  - u48
+  reviewStatus: draft
+- id: w.haadis
+  kind: word
+  text:
+    ar: حادث
+    heTranslit: חַאדֵת
+  he:
+  - תאונה
+  importance: 1
+  pos: noun
+  hearAlso:
+  - ar: حادث
+    heTranslit: חַאדֵס
+    region: נשמע גם כך, כי זו מילה מהשפה הכתובה
+  audio: []
+  introducedIn: u48.l5
+  tags:
+  - u48
+  reviewStatus: draft
+- id: w.test
+  kind: word
+  text:
+    ar: تيست
+    heTranslit: תֵיסְת
+  he:
+  - טסט (לרכב)
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u48.l5
+  tags:
+  - u48
+  reviewStatus: draft
+- id: c.addesh_bikallif
+  kind: chunk
+  text:
+    ar: قدّيش بكلّف؟
+    heTranslit: אַדֵּיש בִּכַּלֵּף?
+  he:
+  - כמה זה עולה?
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u48.l5
+  tags:
+  - u48
+  reviewStatus: draft
+- id: c.kallafni
+  kind: chunk
+  text:
+    ar: كلّفني
+    heTranslit: כַּלַּפְנִי
+  he:
+  - זה עלה לי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u48.l5
+  tags:
+  - u48
+  reviewStatus: draft
+- id: c.emta_btkoon_jahze
+  kind: chunk
+  text:
+    ar: إيمتى بتكون جاهزة؟
+    heTranslit: אֵימְתַא בִּתְכּוּן ג'ַאהְזֶה?
+  he:
+  - מתי היא תהיה מוכנה?
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u48.l5
+  tags:
+  - u48
+  reviewStatus: draft

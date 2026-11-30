@@ -83,3 +83,9 @@ characters:
   gender: m
   voiceId: fadi
   descriptionHe: מוכר בחנות טלפונים בנצרת, בן 28, חבר של מג'ד מהשכונה. מדבר מהר ומשכנע; טלפונים, מבצעים ומחירים.
+- id: abu_nabil
+  nameAr: أبو نبيل
+  nameHe: אבו נביל
+  gender: m
+  voiceId: abu_nabil
+  descriptionHe: מכונאי בן 55 עם מוסך בנצרת, ליד הצומת. רגוע וקצת קשוח, מסביר לאט מה מצא ומה זה יעלה; מג'ד עובד אצלו בקיץ.

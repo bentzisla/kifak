@@ -1,0 +1,138 @@
+id: u48.l1
+type: frame
+titleHe: המכונית התקלקלה
+newItems:
+- c.3itlat_essayyara
+- w.banzeen
+- c.khilis_elbanzeen
+- c.daw_elbanzeen_walla3
+- c.laazim_a3abbi_banzeen
+- w.banshar
+- w.doolaab
+reviewItems:
+- w.sayyaara
+- w.taree2
+- w.kharbaan
+- w.mahatta
+- c.surt
+- w.daw
+exercises:
+- kind: intro_card
+  item: c.3itlat_essayyara
+- kind: tip_card
+  titleHe: כשהמכונית עושה בעיות
+  bodyHe: |-
+    כרים נוסע הרבה בין נצרת לחיפה, והמכונית שלו לא תמיד מגיעה. ככה מספרים מה קרה:
+    - {ar:السيّارة عطلت} = המכונית התקלקלה. מאותה משפחה של {ar:عطلان} = מקולקל
+    - {ar:عطلت معي} = התקלקלה לי. {ar:معي} כאן = "לי", כמו ב-{ar:شو صار معك؟}
+    - {ar:خلص البنزين} = נגמר הדלק, בדיוק כמו {ar:خلص الشحن} של הטלפון
+  examples:
+  - ar: يا جلعاد، السيّارة عطلت معي بالطريق!
+    heTranslit: יַא גִ'לְעַאד, אִסַּיַּארַה עִטְלַת מַעִי בִּטַּרִיא!
+    meaningHe: גלעד, המכונית התקלקלה לי בדרך!
+    speaker: karim
+- kind: listen_select
+  prompt:
+    ar: السيّارة عطلت، وأنا بالطريق لحيفا.
+    heTranslit: אִסַּיַּארַה עִטְלַת, וּאַנַא בִּטַּרִיא לְחֵיפַא.
+    speaker: karim
+  options:
+  - המכונית התקלקלה, ואני בדרך לחיפה.
+  - המכונית חדשה, ואני נוסע בה לחיפה.
+  - האוטובוס לחיפה התקלקל בדרך.
+  - המכונית בחיפה, ואני בבית.
+  answer: 0
+  explainHe: '{ar:السيّارة عطلت} = המכונית התקלקלה, ו-{ar:بالطريق لحيفا} = בדרך לחיפה.'
+- kind: intro_card
+  item: w.banzeen
+- kind: intro_card
+  item: c.khilis_elbanzeen
+- kind: listen_select
+  prompt:
+    ar: خلص البنزين، ومحطّة البنزين بعيدة كتير.
+    heTranslit: ח'ִלִץ אִלְבַּנְזִין, וּמַחַטִּת אִלְבַּנְזִין בַּעִידֶה כְּתִיר.
+    speaker: gilad
+  options:
+  - נגמר הדלק, ותחנת הדלק רחוקה מאוד.
+  - יש הרבה דלק, ותחנת הדלק קרובה.
+  - תחנת הדלק סגורה, ואין דלק.
+  - הדלק יקר מאוד בתחנה הזאת.
+  answer: 0
+  explainHe: '{ar:خلص البنزين} = נגמר הדלק, ו-{ar:محطّة البنزين} = תחנת הדלק.'
+- kind: intro_card
+  item: c.daw_elbanzeen_walla3
+- kind: intro_card
+  item: c.laazim_a3abbi_banzeen
+- kind: read_select
+  prompt:
+    ar: ضو البنزين ولّع من الصبح، لازم أعبّي بنزين.
+    heTranslit: צַ'ו אִלְבַּנְזִין וַלַּע מִן אִצֻּבְּח, לַאזִם אַעַבִּי בַּנְזִין.
+    speaker: samira
+  options:
+  - נורית הדלק דולקת מהבוקר, אני צריכה לתדלק.
+  - נגמר הדלק בבוקר, ואני צריכה מונית.
+  - תדלקתי בבוקר, ועכשיו הנורית כבתה.
+  - נורית המנוע דולקת מהבוקר.
+  answer: 0
+  explainHe: '{ar:ضو البنزين ولّع} = נדלקה נורית הדלק (מילולית "האור של הדלק נדלק"), ו-{ar:لازم أعبّي بنزين} = אני צריכה לתדלק.'
+- kind: intro_card
+  item: w.banshar
+- kind: intro_card
+  item: w.doolaab
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: السيّارة عطلت
+      heTranslit: אִסַּיַּארַה עִטְלַת
+    he: המכונית התקלקלה
+  - ar:
+      ar: خلص البنزين
+      heTranslit: ח'ִלִץ אִלְבַּנְזִין
+    he: נגמר הדלק
+  - ar:
+      ar: ضو البنزين ولّع
+      heTranslit: צַ'ו אִלְבַּנְזִין וַלַּע
+    he: נדלקה נורית הדלק
+  - ar:
+      ar: بنشر
+      heTranslit: בַּנְשַר
+    he: פנצ'ר
+  - ar:
+      ar: دولاب
+      heTranslit: דוּלַאבּ
+    he: גלגל
+- kind: fill_gap
+  sentence:
+    ar: صار معي بنشر بالطريق، والدولاب خربان.
+    heTranslit: צַאר מַעִי בַּנְשַר בִּטַּרִיא, וּאִדּוּלַאבּ ח'ַרְבַּאן.
+    speaker: gilad
+  gapIndex: 2
+  options:
+  - بنشر
+  - بنزين
+  - دولاب
+  answer: 0
+  meaningHe: היה לי פנצ'ר בדרך, והגלגל הרוס.
+  explainHe: "{ar:صار معي بنشر} = היה לי פנצ'ר (מילולית \"קרה לי פנצ'ר\"). {ar:دولاب} = הגלגל עצמו."
+- kind: listen_type
+  audio:
+    ar: السيّارة عطلت، وخلص البنزين.
+    heTranslit: אִסַּיַּארַה עִטְלַת, וּח'ִלִץ אִלְבַּנְזִין.
+    speaker: gilad
+  answers:
+  - السيّارة عطلت، وخلص البنزين
+  meaningHe: (גלעד) המכונית התקלקלה, ונגמר הדלק.
+- kind: tile_build
+  promptHe: נדלקה נורית הדלק, {אני צריך|אני צריכה} לתדלק
+  answer:
+    ar: ضو البنزين ولّع، لازم أعبّي بنزين.
+    heTranslit: צַ'ו אִלְבַּנְזִין וַלַּע, לַאזִם אַעַבִּי בַּנְזִין.
+  distractors:
+  - بنشر
+  - دولاب
+- kind: type_ar
+  promptHe: דלק
+  answers:
+  - بنزين
+  answersTranslit:
+  - בנזין

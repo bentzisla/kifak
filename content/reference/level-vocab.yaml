@@ -1205,25 +1205,28 @@ words:
   - { level: B1+, ar: خصم, he: הנחה, items: [w.khasm] }
   - { level: B1+, ar: عرض, he: מבצע, items: [w.3ard] }
   - { level: B1+, ar: ضمان, he: אחריות (למוצר), items: [w.damaan] }
-  # u48 (האוטו, המוסך והכביש, docs/07 §5; 2026-11-30). مخالفة and رخصة are u50's (written as u41), so u48 hears them
-  # in Hebrew or leaves them out.
-  - { level: B1+, ar: عطل, he: התקלקל, plan: u48 }
-  - { level: B1+, ar: بنزين, he: דלק, plan: u48 }
-  - { level: B1+, ar: بنشر, he: פנצ'ר, plan: u48 }
-  - { level: B1+, ar: كراج, he: מוסך, plan: u48 }
-  - { level: B1+, ar: ميكانيكي, he: מכונאי, plan: u48 }
-  - { level: B1+, ar: صفّ, he: חנה (את האוטו), plan: u48 }
-  - { level: B1+, ar: دولاب, he: "גלגל, צמיג", plan: u48 }
-  - { level: B1+, ar: موتور, he: מנוע, plan: u48 }
-  - { level: B1+, ar: فرامل, he: בלמים, plan: u48 }
-  - { level: B1+, ar: حادث, he: תאונה, plan: u48 }
-  - { level: B1+, ar: سرعة, he: מהירות, plan: u48 }
-  - { level: B1+, ar: حزام, he: חגורת בטיחות, plan: u48 }
-  - { level: B1+, ar: مفرق, he: צומת, plan: u48 }
-  - { level: B1+, ar: لفّ, he: פנה (בנהיגה), plan: u48 }
-  - { level: B1+, ar: كلّف, he: עלה (מחיר), plan: u48 }
-  - { level: B1+, ar: عبّى بنزين, he: תדלק, plan: u48 }
-  - { level: B1+, ar: تيست, he: טסט (לאוטו), plan: u48 }
+  # u48 (האוטו, המוסך והכביש, docs/07 §5): every planned word is taught (2026-11-30). مخالفة and رخصة are u50's (written
+  # as u41), so u48 leaves them out; وصّل, خفّف and ولّع are taught with them.
+  - { level: B1+, ar: عطل, he: התקלקל, items: [c.3itlat_essayyara], lemma: true }
+  - { level: B1+, ar: بنزين, he: דלק, items: [w.banzeen, c.khilis_elbanzeen, c.daw_elbanzeen_walla3, c.laazim_a3abbi_banzeen] }
+  - { level: B1+, ar: بنشر, he: פנצ'ר, items: [w.banshar] }
+  - { level: B1+, ar: كراج, he: מוסך, items: [w.karaaj] }
+  - { level: B1+, ar: ميكانيكي, he: מכונאי, items: [w.mekaaneeki] }
+  - { level: B1+, ar: صفّ, he: חנה (את האוטו), items: [c.suff, c.saffeit] }
+  - { level: B1+, ar: دولاب, he: "גלגל, צמיג", items: [w.doolaab] }
+  - { level: B1+, ar: موتور, he: מנוע, items: [w.motor] }
+  - { level: B1+, ar: فرامل, he: בלמים, items: [w.faraamel] }
+  - { level: B1+, ar: حادث, he: תאונה, items: [w.haadis] }
+  - { level: B1+, ar: سرعة, he: מהירות, items: [w.sur3a, c.khaffif_elsur3a] }
+  - { level: B1+, ar: حزام, he: חגורת בטיחות, items: [w.hizaam] }
+  - { level: B1+, ar: مفرق, he: צומת, items: [w.mafra2] }
+  - { level: B1+, ar: لفّ, he: פנה (בנהיגה), items: [c.liff] }
+  - { level: B1+, ar: كلّف, he: עלה (מחיר), items: [c.addesh_bikallif, c.kallafni], lemma: true }
+  - { level: B1+, ar: عبّى بنزين, he: תדלק, items: [c.laazim_a3abbi_banzeen], lemma: true }
+  - { level: B1+, ar: تيست, he: טסט (לאוטו), items: [w.test] }
+  - { level: B1+, ar: وصّل, he: "הסיע, הקפיץ", items: [c.wassilni, c.bwassilak], lemma: true }
+  - { level: B1+, ar: خفّف, he: הוריד (מהירות), items: [c.khaffif_elsur3a], lemma: true }
+  - { level: B1+, ar: ولّع, he: נדלק, items: [c.daw_elbanzeen_walla3], lemma: true }
   # u49 (רבים שבורים, docs/07 §5; 2026-11-30): the plurals, and the school words of its parents' evening
   - { level: B1+, ar: بيوت, he: בתים, plan: u49 }
   - { level: B1+, ar: كتب, he: ספרים, plan: u49 }

@@ -1,0 +1,141 @@
+id: u48.l2
+type: frame
+titleHe: במוסך של אבו נביל
+newItems:
+- w.karaaj
+- w.mekaaneeki
+- c.shu_fiha
+- c.bidha_taslee7
+- w.motor
+- w.faraamel
+- f.laazim_nghayyer_X
+reviewItems:
+- w.seef
+- w.sawt
+- w.mushkle
+- w.3atlaan
+- w.taslee7
+- w.tabee3i
+exercises:
+- kind: intro_card
+  item: w.karaaj
+- kind: tip_card
+  titleHe: במוסך
+  bodyHe: |-
+    אבו נביל מכונאי בנצרת, ליד הצומת, ומג'ד עובד אצלו בקיץ. במוסך שואלים ועונים כך:
+    - {ar:شو فيها؟} = מה יש לה? כי {ar:سيّارة} נקבה. לבן אדם שואלים {ar:شو فيك؟}
+    - {ar:بدها تصليح} = היא צריכה תיקון. מילולית "היא רוצה תיקון", כמו {ar:بدّي}
+    - {ar:لازم نغيّر…} = צריך להחליף…, מאותה משפחה של {ar:غيّرت}
+  examples:
+  - ar: أهلا! هاد كراج أبو نبيل. شو فيها السيّارة؟
+    heTranslit: אַהְלַן! הַאד כַּרַאג' אַבּוּ נַבִּיל. שוּ פִיהַא אִסַּיַּארַה?
+    meaningHe: שלום! זה המוסך של אבו נביל. מה יש למכונית?
+    speaker: majd
+- kind: intro_card
+  item: w.mekaaneeki
+- kind: listen_select
+  prompt:
+    ar: بالصيف بشتغل بكراج، مع ميكانيكي كتير منيح.
+    heTranslit: בִּצֵּיף בַּשְׁתְעֵ'ל בְּכַּרַאג', מַע מִיכַּאנִיכִּי כְּתִיר מְנִיח.
+    speaker: majd
+  options:
+  - בקיץ אני עובד במוסך, עם מכונאי טוב מאוד.
+  - בקיץ אני לומד לנהוג עם מכונאי.
+  - אני עובד במוסך כל השנה, חוץ מהקיץ.
+  - המכונאי שלי לא טוב, אז עזבתי את המוסך.
+  answer: 0
+  explainHe: '{ar:بشتغل بكراج} = אני עובד במוסך, ו-{ar:ميكانيكي} = מכונאי.'
+- kind: intro_card
+  item: c.shu_fiha
+- kind: intro_card
+  item: c.bidha_taslee7
+- kind: intro_card
+  item: w.motor
+- kind: listen_select
+  prompt:
+    ar: في صوت مش طبيعي بالموتور، والسيّارة بدها تصليح.
+    heTranslit: פִי צַוְתּ מִש טַבִּיעִי בִּלְמוֹתוֹר, וּאִסַּיַּארַה בִּדְּהַא תַצְלִיח.
+    speaker: karim
+  options:
+  - יש רעש לא רגיל במנוע, והמכונית צריכה תיקון.
+  - המנוע שקט, והמכונית בסדר.
+  - יש רעש ברדיו, והמכונית חדשה.
+  - המכונית צריכה דלק, לא תיקון.
+  answer: 0
+  explainHe: '{ar:صوت مش طبيعي} = רעש (מילולית "קול") לא רגיל, ו-{ar:بدها تصليح} = היא צריכה תיקון.'
+- kind: intro_card
+  item: w.faraamel
+- kind: intro_card
+  item: f.laazim_nghayyer_X
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: كراج
+      heTranslit: כַּרַאג'
+    he: מוסך
+  - ar:
+      ar: ميكانيكي
+      heTranslit: מִיכַּאנִיכִּי
+    he: מכונאי
+  - ar:
+      ar: شو فيها؟
+      heTranslit: שוּ פִיהַא?
+    he: מה יש לה?
+  - ar:
+      ar: بدها تصليح
+      heTranslit: בִּדְּהַא תַצְלִיח
+    he: היא צריכה תיקון
+  - ar:
+      ar: فرامل
+      heTranslit: פַרַאמֵל
+    he: בלמים
+- kind: fill_gap
+  sentence:
+    ar: الموتور منيح، بس لازم نغيّر الفرامل.
+    heTranslit: אִלְמוֹתוֹר מְנִיח, בַּס לַאזִם נְע'ַיֵּר אִלְפַרַאמֵל.
+    speaker: majd
+  gapIndex: 5
+  options:
+  - الفرامل
+  - الكراج
+  - الميكانيكي
+  answer: 0
+  meaningHe: המנוע בסדר, אבל צריך להחליף את הבלמים.
+  explainHe: '{ar:لازم نغيّر} = צריך להחליף (מילולית "אנחנו צריכים להחליף"). {ar:الفرامل} = הבלמים.'
+- kind: say_he_to_ar
+  promptHe: מה יש למכונית?
+  target:
+    ar: شو فيها السيّارة؟
+    heTranslit: שוּ פִיהַא אִסַּיַּארַה?
+- kind: tile_build
+  promptHe: המכונית צריכה תיקון, צריך להחליף את הגלגל
+  answer:
+    ar: السيّارة بدها تصليح، لازم نغيّر الدولاب.
+    heTranslit: אִסַּיַּארַה בִּדְּהַא תַצְלִיח, לַאזִם נְע'ַיֵּר אִדּוּלַאבּ.
+  distractors:
+  - الموتور
+  - بنزين
+- kind: say_he_to_ar
+  promptHe: המכונית מקולקלת מאתמול
+  target:
+    ar: السيّارة عطلانة من مبارح.
+    heTranslit: אִסַּיַּארַה עַטְלַאנֶה מִן מְבַּארֵח.
+- kind: listen_type
+  audio:
+    ar: الميكانيكي بالكراج، والفرامل بدها تصليح.
+    heTranslit: אִלְמִיכַּאנִיכִּי בִּלְכַּרַאג', וּאִלְפַרַאמֵל בִּדְּהַא תַצְלִיח.
+    speaker: majd
+  answers:
+  - الميكانيكي بالكراج، والفرامل بدها تصليح
+  meaningHe: (מג'ד) המכונאי במוסך, והבלמים צריכים תיקון.
+- kind: speak_respond
+  questionAudio:
+    ar: أهلا! شو فيها السيّارة؟
+    heTranslit: אַהְלַן! שוּ פִיהַא אִסַּיַּארַה?
+    speaker: majd
+  expected:
+  - ar: في مشكلة بالفرامل.
+    heTranslit: פִי מֻשְכְּלֶה בִּלְפַרַאמֵל.
+  - ar: الفرامل مش منيحة.
+    heTranslit: אִלְפַרַאמֵל מִש מְנִיחַה.
+  promptHe: "מג'ד שואל מה יש למכונית. {ענה|עני}: יש בעיה בבלמים."
