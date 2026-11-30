@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatMonths, formatPaceMinutes, goalPaceText, iso, percentHe } from './levelFormat';
+import { formatMonths, formatPaceMinutes, goalPaceText, iso, levelGapText, percentHe } from './levelFormat';
 
 describe('formatMonths', () => {
   it('speaks months under a year, then years in halves', () => {
@@ -72,5 +72,35 @@ describe('goalPaceText (ADR 0028 §4)', () => {
   it('gives only the advice when there is no next level or nothing is left to it', () => {
     expect(goalPaceText(15, { lessonsToNext: 0, monthsToNext: 0 })).toBe('זה היעד המומלץ.');
     expect(goalPaceText(30, { nextLevel: 'B2', lessonsToNext: 0, monthsToNext: 0 })).toBe('');
+  });
+});
+
+describe('levelGapText', () => {
+  const A2 = iso('A2');
+  const A1 = iso('A1');
+
+  it('says how many untaught words must still come in before the level can be proven (Ben, 2026-11-29)', () => {
+    expect(levelGapText({ level: 'A2', words: 448, untaught: 121, untaughtAllowed: 44, missingToProve: 77 })).toBe(
+      `ברשימת המילים של ${A2} יש 121 מתוך 448 שהקורס עוד לא מלמד. כדי שאפשר יהיה להוכיח את ${A2}, עוד 77 מהן צריכות להיכנס לקורס (עד 44 יכולות לחסור). הן ייכנסו בשיעורים חדשים.`,
+    );
+  });
+
+  it('says so when the untaught words do not stand in the way', () => {
+    expect(levelGapText({ level: 'A1', words: 184, untaught: 10, untaughtAllowed: 18, missingToProve: 0 })).toBe(
+      `ברשימת המילים של ${A1} יש 10 מתוך 184 שהקורס עוד לא מלמד. הן לא מונעות להוכיח את ${A1} (עד 18 יכולות לחסור), והן ייכנסו בשיעורים חדשים.`,
+    );
+    expect(levelGapText({ level: 'A1', words: 20, untaught: 1, untaughtAllowed: 2, missingToProve: 0 })).toBe(
+      `ברשימת המילים של ${A1} יש מילה אחת מתוך 20 שהקורס עוד לא מלמד. היא לא מונעת להוכיח את ${A1} (עד 2 יכולות לחסור), והיא תיכנס בשיעורים חדשים.`,
+    );
+  });
+
+  it('uses the singular, and "all of them" when none may stay untaught', () => {
+    expect(levelGapText({ level: 'A2', words: 20, untaught: 3, untaughtAllowed: 2, missingToProve: 1 })).toBe(
+      `ברשימת המילים של ${A2} יש 3 מתוך 20 שהקורס עוד לא מלמד. כדי שאפשר יהיה להוכיח את ${A2}, עוד אחת מהן צריכה להיכנס לקורס (עד 2 יכולות לחסור). הן ייכנסו בשיעורים חדשים.`,
+    );
+    expect(levelGapText({ level: 'A2', words: 5, untaught: 2, untaughtAllowed: 0, missingToProve: 2 })).toBe(
+      `ברשימת המילים של ${A2} יש 2 מתוך 5 שהקורס עוד לא מלמד. כדי שאפשר יהיה להוכיח את ${A2}, כולן צריכות להיכנס לקורס (אף מילה לא יכולה לחסור). הן ייכנסו בשיעורים חדשים.`,
+    );
+    expect(levelGapText({ level: 'A2', words: 12, untaught: 2, untaughtAllowed: 1, missingToProve: 1 })).toContain('(רק מילה אחת יכולה לחסור)');
   });
 });

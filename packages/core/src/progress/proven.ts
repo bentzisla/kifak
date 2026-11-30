@@ -13,6 +13,16 @@ import { LEVEL_LAST_UNIT } from './catchUp';
 export const PROVEN_LEVEL_SHARE = 0.9;
 
 /**
+ * The fewest proven words that prove a level of `words` words: `PROVEN_LEVEL_SHARE` of them, by the very test
+ * `provenLevel` applies (so a share like 0.9 of 340, which floating point puts a hair above 306, needs 306, not 307).
+ */
+export function wordsToProve(words: number): number {
+  let n = Math.max(0, Math.floor(words * PROVEN_LEVEL_SHARE) - 1);
+  while (n < words && n / words / PROVEN_LEVEL_SHARE < 1) n++;
+  return n;
+}
+
+/**
  * ADR 0027 §2a: from this level on a level is proven only when its words were also said aloud (`PROVEN_SPOKEN_SHARE`) and
  * its section checkpoint was passed. Below it the spoken count is shown and asks for nothing: the app did not record
  * what was said before this part was built, so asking for it there would take the marker from every learner with no real cause.
@@ -99,6 +109,13 @@ export type LevelWordsRow = {
   words: number;
   /** Of them, words no lesson teaches yet (no items: a catch-up lesson or a later unit will). */
   untaught: number;
+  /** How many words may stay untaught with the level still provable: `words - wordsToProve(words)`. */
+  untaughtAllowed: number;
+  /**
+   * How many of the untaught words a lesson must still teach before the level can be proven at all (`untaught` beyond
+   * `untaughtAllowed`); 0 when the untaught words do not stand in the way.
+   */
+  missingToProve: number;
   /** Of them, words the learner proved (one of their items is in the proven set). */
   proven: number;
   /** The list is complete enough to prove the level (`verifiable`). */
@@ -120,19 +137,26 @@ export type ProvenLevel = {
   rows: LevelWordsRow[];
 };
 
-/** The words of each level, how many no lesson teaches yet and how many the learner proved. */
+/**
+ * The words of each level, how many no lesson teaches yet, how many of those must still be taught before the level
+ * can be proven, and how many the learner proved.
+ */
 export function levelWordsRows(vocab: LevelVocab, proven: ReadonlySet<string>, speech?: ProvenSpeech): LevelWordsRow[] {
   const from = LEVELS.indexOf(PROVEN_SPEECH_FROM);
   return LEVELS.slice(1).map((level) => {
     const words = vocab.words.filter((w) => w.level === level);
     const lastUnit = LEVEL_LAST_UNIT[level];
+    const untaught = words.filter((w) => w.items.length === 0).length;
+    const untaughtAllowed = words.length - wordsToProve(words.length);
     return {
       spoken: speech ? words.filter((w) => w.items.some((id) => speech.spoken.has(id))).length : 0,
       needsSpeech: LEVELS.indexOf(level) >= from,
       checkpointPassed: lastUnit !== undefined && speech?.checkpointUnits.has(lastUnit) === true,
       level,
       words: words.length,
-      untaught: words.filter((w) => w.items.length === 0).length,
+      untaught,
+      untaughtAllowed,
+      missingToProve: Math.max(0, untaught - untaughtAllowed),
       proven: words.filter((w) => w.items.some((id) => proven.has(id))).length,
       verifiable: vocab.verifiable.includes(level) && words.length > 0,
     };

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { newCard, review, type CardJson } from '../srs/fsrs';
 import type { SessionEvent, SyncEvent } from '../sync/types';
-import { CHECKPOINT_HOLD, PROVEN_LEVEL_SHARE, PROVEN_SPOKEN_SHARE, levelWordsRows, provenItems, provenLevel, spokenItems, type LevelVocab } from './proven';
+import { CHECKPOINT_HOLD, PROVEN_LEVEL_SHARE, PROVEN_SPOKEN_SHARE, levelWordsRows, provenItems, provenLevel, spokenItems, wordsToProve, type LevelVocab } from './proven';
 
 const t0 = new Date('2026-11-01T10:00:00Z');
 const day = (n: number) => new Date(t0.getTime() + n * 86_400_000);
@@ -90,6 +90,30 @@ describe('provenLevel', () => {
   it('stops at the first level whose list is not verifiable', () => {
     const full: LevelVocab = { verifiable: ['A1'], words: [...words('A1', 10), ...words('A2', 10)] };
     expect(provenLevel(full, new Set([...proving('A1', 10), ...proving('A2', 10)])).position).toBe(1);
+  });
+
+  it('wordsToProve is the fewest proven words that prove a level, by the test provenLevel applies', () => {
+    expect([448, 340, 334, 184, 20, 10, 5, 1, 0].map(wordsToProve)).toEqual([404, 306, 301, 166, 18, 9, 5, 1, 0]);
+    for (let n = 1; n <= 600; n++) {
+      const one = (proven: number): number => {
+        const v: LevelVocab = { verifiable: ['A1'], words: words('A1', n) };
+        return provenLevel(v, new Set(proving('A1', proven))).position;
+      };
+      expect(one(wordsToProve(n)), `${n} words`).toBeGreaterThanOrEqual(1);
+      expect(one(wordsToProve(n) - 1), `${n} words`).toBeLessThan(1);
+    }
+  });
+
+  it('says how many untaught words may stay untaught and how many must still be taught to prove the level', () => {
+    // A2: 10 of 20 untaught; 18 must be proven, so 2 may stay untaught and 8 must still be taught.
+    expect(levelWordsRows(vocab, new Set()).slice(0, 3)).toMatchObject([
+      { level: 'A1', untaught: 2, untaughtAllowed: 2, missingToProve: 0 },
+      { level: 'A2', untaught: 10, untaughtAllowed: 2, missingToProve: 8 },
+      { level: 'B1', untaught: 0, untaughtAllowed: 0, missingToProve: 0 },
+    ]);
+    // Ben's A2 on 2026-11-29: 121 of 448 untaught; 404 must be proven, so 44 may stay untaught and 77 must come in.
+    const a2: LevelVocab = { verifiable: ['A1', 'A2'], words: [...words('A1', 10), ...words('A2', 448 - 121, 121)] };
+    expect(levelWordsRows(a2, new Set())[1]).toMatchObject({ words: 448, untaught: 121, untaughtAllowed: 44, missingToProve: 77 });
   });
 
   it('reports the words, the untaught ones and the proven ones per level', () => {
