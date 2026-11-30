@@ -562,15 +562,16 @@ describe('the network rule', () => {
     await store().init();
     await vi.waitFor(() => expect(store().contentUpdating).toBe(true));
 
-    const second = store().refreshContent({ unitIds: ['u40'] });
-    expect(statusOf('u40')).toEqual({ u40: { state: 'queued', reason: 'turn' } });
+    // A unit the policy does not keep, so the running refresh is not already fetching it (a fixed u40 broke once the bundle reached it).
+    const second = store().refreshContent({ unitIds: [OUTSIDE_POLICY] });
+    expect(statusOf(OUTSIDE_POLICY)).toEqual({ [OUTSIDE_POLICY]: { state: 'queued', reason: 'turn' } });
     expect(fake.refreshCalls).toHaveLength(1);
 
     fake.refreshImpl = async () => ({ status: 'up-to-date' });
     finish();
     await second;
     expect(fake.refreshCalls).toHaveLength(2);
-    expect(statusOf('u40')).toEqual({ u40: { state: 'missing' } });
+    expect(statusOf(OUTSIDE_POLICY)).toEqual({ [OUTSIDE_POLICY]: { state: 'missing' } });
   });
 });
 
