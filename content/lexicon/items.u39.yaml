@@ -171,6 +171,10 @@ items:
   - חצי משרה
   importance: 2
   pos: phrase
+  hearAlso:
+  - ar: دوام جزئي
+    heTranslit: דַוַאם גֻ'זְאִי
+    region: גם כך אומרים "משרה חלקית", בעיקר במודעות דרושים
   audio: []
   introducedIn: u39.l2
   tags:
@@ -185,6 +189,10 @@ items:
   - משמרת
   importance: 2
   pos: noun
+  hearAlso:
+  - ar: وردية
+    heTranslit: וַרְדִיֶּה
+    region: גם כך אומרים "משמרת"
   audio: []
   introducedIn: u39.l2
   tags:
@@ -420,6 +428,384 @@ items:
   pos: phrase
   audio: []
   introducedIn: u39.l5
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.addamt_talab
+  kind: chunk
+  text:
+    ar: قدّمت طلب
+    heTranslit: אַדַּמְת טַלַבּ
+  he:
+  - הגשתי בקשה (מועמדות)
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u39.l6
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.seera_zaatiyye
+  kind: chunk
+  text:
+    ar: سيرة ذاتية
+    heTranslit: סִירַה זַאתִיֶּה
+  he:
+  - קורות חיים
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l6
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.shahaade
+  kind: word
+  text:
+    ar: شهادة
+    heTranslit: שַהַאדֶה
+  he:
+  - תעודה, תואר
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u39.l6
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.tadreeb
+  kind: word
+  text:
+    ar: تدريب
+    heTranslit: תַדְרִיבּ
+  he:
+  - הכשרה, אימון (מקצועי)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l6
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.twazzaft
+  kind: chunk
+  text:
+    ar: توظّفت
+    heTranslit: "תְוַטַּ'פְת"
+  he:
+  - התקבלתי לעבודה
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u39.l6
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.mihne
+  kind: word
+  text:
+    ar: مهنة
+    heTranslit: מִהְנֶה
+  he:
+  - מקצוע
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u39.l6
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.kahrabji
+  kind: word
+  text:
+    ar: كهربجي
+    heTranslit: "כַּהְרַבְּגִ'י"
+  he:
+  - חשמלאי
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u39.l7
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.mawasirji
+  kind: word
+  text:
+    ar: مواسرجي
+    heTranslit: "מַוַאסִרְגִ'י"
+  he:
+  - שרברב, אינסטלטור
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l7
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.haddaad
+  kind: word
+  text:
+    ar: حدّاد
+    heTranslit: חַדַּאד
+  he:
+  - מסגר, נפח
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l7
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.dahheen
+  kind: word
+  text:
+    ar: دهّين
+    heTranslit: דַהִּין
+  he:
+  - צַבָּע (בעל מקצוע)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l7
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.banna
+  kind: word
+  text:
+    ar: بنّا
+    heTranslit: בַּנַּא
+  he:
+  - בנאי
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l7
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.muhaaseb
+  kind: word
+  text:
+    ar: محاسب / محاسبة
+    heTranslit: מֻחַאסֵבּ / מֻחַאסְבֶּה
+  he:
+  - רואה חשבון / רואת חשבון
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l7
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.taajer
+  kind: word
+  text:
+    ar: تاجر
+    heTranslit: "תַאגֵ'ר"
+  he:
+  - סוחר
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l7
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.3aamel
+  kind: word
+  text:
+    ar: عامل
+    heTranslit: עַאמֵל
+  he:
+  - פועל, עובד
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u39.l8
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.masna3
+  kind: word
+  text:
+    ar: مصنع
+    heTranslit: מַצְנַע
+  he:
+  - מפעל
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l8
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.saaheb_eshshughol
+  kind: chunk
+  text:
+    ar: صاحب الشغل
+    heTranslit: "צַאחֵבּ אִשֻּׁע'וֹל"
+  he:
+  - המעסיק, הבוס
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u39.l8
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.mas2ool
+  kind: word
+  text:
+    ar: مسؤول / مسؤولة
+    heTranslit: מַסְאוּל / מַסְאוּלֶה
+  he:
+  - אחראי / אחראית
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u39.l8
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.warshe
+  kind: word
+  text:
+    ar: ورشة
+    heTranslit: וַרְשֶה
+  he:
+  - סדנה, מוסך, אתר עבודה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l8
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.maslaha
+  kind: word
+  text:
+    ar: مصلحة
+    heTranslit: מַצְלַחַה
+  he:
+  - עסק (פרטי)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l8
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.saa3aat_idaafiyye
+  kind: chunk
+  text:
+    ar: ساعات إضافية
+    heTranslit: "סַאעַאת אִצַ'אפִיֶּה"
+  he:
+  - שעות נוספות
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l8
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.ista2alt
+  kind: chunk
+  text:
+    ar: استقلت
+    heTranslit: אִסְתַאַלְת
+  he:
+  - התפטרתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u39.l9
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.taradoo
+  kind: chunk
+  text:
+    ar: طردوه
+    heTranslit: טַרַדוּה
+  he:
+  - פיטרו אותו
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u39.l9
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.3a2d
+  kind: word
+  text:
+    ar: عقد
+    heTranslit: עַאְד
+  he:
+  - חוזה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u39.l9
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.ta2meen
+  kind: word
+  text:
+    ar: تأمين
+    heTranslit: תַאְמִין
+  he:
+  - ביטוח
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u39.l9
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.dareebe
+  kind: word
+  text:
+    ar: ضريبة
+    heTranslit: "צַ'רִיבֶּה"
+  he:
+  - מס
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l9
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.taqaa3od
+  kind: word
+  text:
+    ar: تقاعد
+    heTranslit: תַאַאעֹד
+  he:
+  - פרישה (לפנסיה)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l9
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.bataale
+  kind: word
+  text:
+    ar: بطالة
+    heTranslit: בַּטַאלֶה
+  he:
+  - אבטלה, דמי אבטלה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l9
   tags:
   - u39
   reviewStatus: draft

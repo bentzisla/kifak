@@ -940,44 +940,44 @@ words:
   - { level: B1, ar: تحمّل, he: "סבל, נשא", items: [c.ma_bat7ammal], lemma: true }
   - { level: B1, ar: نفسيّة, he: "מצב רוח, מצב נפשי", items: [w.nafsiyye] }
   - { level: B1, ar: مزاج, he: מצב רוח, items: [w.mazaaj] }
-  # Planned: u39 (עבודה ופרנסה, docs/07 §5)
-  - { level: B1, ar: وظيفة, he: משרה, plan: u39 }
+  # u39 (עבודה ופרנסה, docs/07 §5): every planned word is taught (2026-11-30)
+  - { level: B1, ar: وظيفة, he: משרה, items: [w.wazeefe] }
   - { level: B1, ar: مقابلة, he: ראיון, items: [w.muqaabale] }
   - { level: B1, ar: معاش, he: משכורת, items: [w.ma3aash] }
-  - { level: B1, ar: دوام كامل, he: משרה מלאה, plan: u39 }
-  - { level: B1, ar: دوام جزئي, he: משרה חלקית, plan: u39 }
+  - { level: B1, ar: دوام كامل, he: משרה מלאה, items: [c.dawaam_kaamil] }
+  - { level: B1, ar: دوام جزئي, he: משרה חלקית, items: [c.nuss_dawaam] }
   - { level: B1, ar: خبرة, he: ניסיון, items: [w.khibre] }
-  - { level: B1, ar: شهادة, he: "תעודה, תואר", plan: u39 }
+  - { level: B1, ar: شهادة, he: "תעודה, תואר", items: [w.shahaade] }
   - { level: B1, ar: ترقية, he: קידום, items: [w.tarqiye] }
-  - { level: B1, ar: استقال, he: התפטר, plan: u39 }
-  - { level: B1, ar: طرد, he: פיטר, plan: u39 }
-  - { level: B1, ar: عامل, he: פועל, plan: u39 }
-  - { level: B1, ar: صاحب الشغل, he: המעסיק, plan: u39 }
-  - { level: B1, ar: مصنع, he: מפעל, plan: u39 }
-  - { level: B1, ar: ورشة, he: "סדנה, אתר עבודה", plan: u39 }
-  - { level: B1, ar: وردية, he: משמרת, plan: u39 }
-  - { level: B1, ar: عقد, he: חוזה, plan: u39 }
-  - { level: B1, ar: ضريبة, he: מס, plan: u39 }
-  - { level: B1, ar: تأمين, he: ביטוח, plan: u39 }
-  - { level: B1, ar: تقاعد, he: פנסיה, plan: u39 }
-  - { level: B1, ar: بطالة, he: אבטלה, plan: u39 }
-  - { level: B1, ar: مهنة, he: מקצוע, plan: u39 }
+  - { level: B1, ar: استقال, he: התפטר, items: [c.ista2alt], lemma: true }
+  - { level: B1, ar: طرد, he: פיטר, items: [c.taradoo], lemma: true }
+  - { level: B1, ar: عامل, he: פועל, items: [w.3aamel] }
+  - { level: B1, ar: صاحب الشغل, he: המעסיק, items: [c.saaheb_eshshughol] }
+  - { level: B1, ar: مصنع, he: מפעל, items: [w.masna3] }
+  - { level: B1, ar: ورشة, he: "סדנה, אתר עבודה", items: [w.warshe] }
+  - { level: B1, ar: وردية, he: משמרת, items: [w.shift] }
+  - { level: B1, ar: عقد, he: חוזה, items: [w.3a2d] }
+  - { level: B1, ar: ضريبة, he: מס, items: [w.dareebe] }
+  - { level: B1, ar: تأمين, he: ביטוח, items: [w.ta2meen] }
+  - { level: B1, ar: تقاعد, he: פנסיה, items: [w.taqaa3od] }
+  - { level: B1, ar: بطالة, he: אבטלה, items: [w.bataale] }
+  - { level: B1, ar: مهنة, he: מקצוע, items: [w.mihne] }
   - { level: B1, ar: نجّار, he: נגר, items: [w.najjaar] }
-  - { level: B1, ar: حدّاد, he: מסגר, plan: u39 }
-  - { level: B1, ar: كهربجي, he: חשמלאי, plan: u39 }
-  - { level: B1, ar: مواسرجي, he: שרברב, plan: u39 }
-  - { level: B1, ar: دهّين, he: צבע, plan: u39 }
-  - { level: B1, ar: بنّا, he: בנאי, plan: u39 }
-  - { level: B1, ar: محاسب, he: רואה חשבון, plan: u39 }
-  - { level: B1, ar: تاجر, he: סוחר, plan: u39 }
-  - { level: B1, ar: مسؤول, he: אחראי, plan: u39 }
-  - { level: B1, ar: قدّم طلب, he: הגיש בקשה, plan: u39 }
-  - { level: B1, ar: سيرة ذاتية, he: קורות חיים, plan: u39 }
-  - { level: B1, ar: تدريب, he: "הכשרה, אימון", plan: u39 }
-  - { level: B1, ar: مصلحة, he: עסק, plan: u39 }
-  - { level: B1, ar: دوّر على, he: חיפש, plan: u39 }
-  - { level: B1, ar: توظّف, he: התקבל לעבודה, plan: u39 }
-  - { level: B1, ar: ساعات إضافية, he: שעות נוספות, plan: u39 }
+  - { level: B1, ar: حدّاد, he: מסגר, items: [w.haddaad] }
+  - { level: B1, ar: كهربجي, he: חשמלאי, items: [w.kahrabji] }
+  - { level: B1, ar: مواسرجي, he: שרברב, items: [w.mawasirji] }
+  - { level: B1, ar: دهّين, he: צבע, items: [w.dahheen] }
+  - { level: B1, ar: بنّا, he: בנאי, items: [w.banna] }
+  - { level: B1, ar: محاسب, he: רואה חשבון, items: [w.muhaaseb] }
+  - { level: B1, ar: تاجر, he: סוחר, items: [w.taajer] }
+  - { level: B1, ar: مسؤول, he: אחראי, items: [w.mas2ool] }
+  - { level: B1, ar: قدّم طلب, he: הגיש בקשה, items: [c.addamt_talab], lemma: true }
+  - { level: B1, ar: سيرة ذاتية, he: קורות חיים, items: [c.seera_zaatiyye] }
+  - { level: B1, ar: تدريب, he: "הכשרה, אימון", items: [w.tadreeb] }
+  - { level: B1, ar: مصلحة, he: עסק, items: [w.maslaha] }
+  - { level: B1, ar: دوّر على, he: חיפש, items: [c.bdawwer_3ala_shughol], lemma: true }
+  - { level: B1, ar: توظّف, he: התקבל לעבודה, items: [c.twazzaft], lemma: true }
+  - { level: B1, ar: ساعات إضافية, he: שעות נוספות, items: [c.saa3aat_idaafiyye] }
   # Planned: u40 (משפחה מורחבת ומעגל החיים, docs/07 §5)
   - { level: B1, ar: خطوبة, he: אירוסין, items: [w.khutbe] }
   - { level: B1, ar: عريس, he: חתן, items: [w.3arees] }

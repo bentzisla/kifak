@@ -26,14 +26,14 @@ exercises:
   item: c.addesh_elma3aash
 - kind: listen_select
   prompt:
-    ar: قدّيش المعاش؟
-    heTranslit: אַדֵּיש אִלְמַעַאש?
+    ar: قدّيش المعاش عند أبو سمير؟
+    heTranslit: אַדֵּיש אִלְמַעַאש עִנְד אַבּוּ סַמִיר?
     speaker: majd
   options:
-  - כמה המשכורת?
-  - מה השעה?
-  - כמה זה עולה?
-  - מתי אני מתחיל?
+  - כמה המשכורת אצל אבו סמיר?
+  - מה השעה אצל אבו סמיר?
+  - כמה עולה הקפה אצל אבו סמיר?
+  - מתי אני מתחיל אצל אבו סמיר?
   answer: 0
 - kind: intro_card
   item: c.dawaam_kaamil

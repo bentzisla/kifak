@@ -91,10 +91,10 @@ exercises:
   answers:
   - ترقية
 - kind: say_he_to_ar
-  promptHe: עזבתי את העבודה
+  promptHe: עזבתי את העבודה, ומצאתי עבודה חדשה
   target:
-    ar: تركت الشغل.
-    heTranslit: תַרַכְּת אִשֻּׁע'וֹל.
+    ar: تركت الشغل، ولقيت شغل جديد.
+    heTranslit: תַרַכְּת אִשֻּׁע'וֹל, וּלַאֵית שֻׁע'וֹל גְ'דִיד.
 - kind: say_he_to_ar
   promptHe: קיבלתי קידום!
   target:

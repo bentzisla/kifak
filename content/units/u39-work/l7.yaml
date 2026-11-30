@@ -1,177 +1,149 @@
 id: u39.l7
-type: listening
-titleHe: הודעה מהעבודה
-newItems: []
+type: frame
+titleHe: בעלי מקצוע
+newItems:
+- w.kahrabji
+- w.mawasirji
+- w.haddaad
+- w.dahheen
+- w.banna
+- w.muhaaseb
+- w.taajer
 reviewItems:
-- c.mnittsel_feek
-- c.3indi_muqaabale
-- c.shift_leil
-- c.dawaam_kaamil
-- c.nuss_dawaam
-- w.ma3aash
-- c.bissaa3a
-- c.alo
+- w.daw
+- w.shaghghaal
+- w.mayy
+- w.ard
+- c.biji
+- w.bukra
+- w.issobh
+- w.mneeh
+- w.ghali
+- c.jibt
+- c.tamam
+- c.lissa
+- w.3eed
+- w.abl
+- w.haifa
+- w.akka
+- w.ibni
+- w.biddo
 exercises:
+- kind: intro_card
+  item: w.kahrabji
+- kind: intro_card
+  item: w.mawasirji
+- kind: listen_select
+  prompt:
+    ar: الضو مش شغّال، بدنا كهربجي.
+    heTranslit: אִצַּ'ו מִש שַע'ַּאל, בִּדְנַא כַּהְרַבְּגִ'י.
+    speaker: umm_samir
+  options:
+  - האור לא עובד, אנחנו צריכים חשמלאי.
+  - האור לא עובד, אנחנו צריכים שרברב.
+  - המים לא עובדים, אנחנו צריכים שרברב.
+  - האור עובד, אנחנו לא צריכים חשמלאי.
+  answer: 0
+  explainHe: '{ar:كهربجي} = חשמלאי. שרברב הוא {ar:مواسرجي}.'
 - kind: tip_card
-  titleHe: מקשיבים להודעה
+  titleHe: חשמלאי, שרברב
   bodyHe: |-
-    בהודעה מהעבודה מקשיבים לשלושה דברים:
-    - מתי: {ar:بكرا}, {ar:الساعة تمانية}
-    - כמה: {ar:دوام كامل}, {ar:نصّ دوام}
-    - מה עכשיו: {ar:منتّصل فيك}
+    הרבה בעלי מקצוע נגמרים ב-{ar:ـجي} (גִ'י): {ar:كهربجي} חשמלאי, {ar:مواسرجي} שרברב.
+    ואחרים עם אות כפולה באמצע: {ar:حدّاد} מסגר, {ar:بنّا} בנאי, {ar:دهّين} צַבָּע.
   examples:
-  - ar: بكرا الساعة عشرة عندك مقابلة.
-    heTranslit: בֻּכְּרַא אִסַּאעַה עַשְרַה עִנְדַכּ מֻאַאבְּלֶה.
-    meaningHe: מחר בעשר יש לך ראיון.
-    speaker: rana
-- kind: listen_select
-  prompt:
-    ar: بكرا الساعة عشرة عندك مقابلة.
-    heTranslit: בֻּכְּרַא אִסַּאעַה עַשְרַה עִנְדַכּ מֻאַאבְּלֶה.
-    speaker: rana
-  options:
-  - מחר בעשר יש לך ראיון.
-  - היום בעשר יש לך משמרת.
-  - מחר בשמונה אתה מתחיל לעבוד.
-  - הראיון היה אתמול בעשר.
-  answer: 0
-- kind: listen_select
-  prompt:
-    ar: بشتغل دوام كامل، وبالليل بدرس.
-    heTranslit: בַּשְתְע'ֵל דַוַאם כַּאמֵל, וּבִּלֵּיל בַּדְרֻס.
-    speaker: karim
-  options:
-  - אני עובד משרה מלאה, ובלילה אני לומד.
-  - אני עובד חצי משרה, ובלילה אני ישן.
-  - אני לומד ביום ועובד בלילה.
-  - אין לי עבודה, אז אני לומד.
-  answer: 0
-- kind: listen_type
-  audio:
-    ar: منتّصل فيك.
-    heTranslit: מְנִתְּצֵל פִיכּ.
-    speaker: rana
-  answers:
-  - منتصل فيك
-  - منتّصل فيك
-  meaningHe: נתקשר אליך.
-- kind: dialogue
-  lines:
-  - speaker: rana
-    text:
-      ar: ألو، مرحبا. معك رنا من الشركة.
-      heTranslit: אַלוֹ, מַרְחַבַּא. מַעַכּ רַנַא מִן אִשִּרְכֶּה.
-  - speaker: user
-    text:
-      ar: أهلا رنا! كيفك؟
-      heTranslit: אַהְלַן רַנַא! כִּיפִכּ?
-    userTask: say
-    hintHe: שלום רנא! מה שלומך?
-  - speaker: rana
-    text:
-      ar: منيحة. بدّك تيجي على مقابلة بكرا؟
-      heTranslit: מְנִיחַה. בִּדַּכּ תִיגִ'י עַלַא מֻאַאבְּלֶה בֻּכְּרַא?
-  - speaker: user
-    text:
-      ar: آه، أكيد!
-      heTranslit: אַהּ, אַכִּיד!
-    userTask: select
-    options:
-    - ar: آه، أكيد!
-      heTranslit: אַהּ, אַכִּיד!
-    - ar: تركت الشغل.
-      heTranslit: תַרַכְּת אִשֻּׁע'וֹל.
-    - ar: أنا تعبان.
-      heTranslit: אַנַא תַּעְבַּאן.
-    answer: 0
-    hintHe: '{הסכם|הסכימי}: כן, בטח!'
-  - speaker: rana
-    text:
-      ar: الشغل دوام كامل. عندك خبرة؟
-      heTranslit: אִשֻּׁע'וֹל דַוַאם כַּאמֵל. עִנְדַכּ חִ'בְּרַה?
-  - speaker: user
-    text:
-      ar: آه، عندي خبرة، وبتعلّم بسرعة.
-      heTranslit: אַהּ, עִנְדִי חִ'בְּרַה, וּבַּתְעַלַּם בְּסֻרְעַה.
-    userTask: tile_build
-    distractors:
-    - معاش
-    - شيفت
-    hintHe: כן, יש לי ניסיון, ואני לומד מהר.
-  - speaker: rana
-    text:
-      ar: ممتاز. بكرا الساعة عشرة.
-      heTranslit: מֻמְתַאז. בֻּכְּרַא אִסַּאעַה עַשְרַה.
-  - speaker: user
-    text:
-      ar: تمام. يسلمو!
-      heTranslit: תַמַאם. יִסְלַמוּ!
-    userTask: speak
-    hintHe: '{אמור|אמרי}: מצוין. תודה!'
+  - ar: في مي على الأرض! بدنا مواسرجي.
+    heTranslit: פִי מַיּ עַלַא אִלְאַרְצ'! בִּדְנַא מַוַאסִרְגִ'י.
+    meaningHe: יש מים על הרצפה! אנחנו צריכים שרברב.
+    speaker: umm_samir
+  - ar: الكهربجي بيجي بكرا الصبح.
+    heTranslit: אִלְכַּהְרַבְּגִ'י בִּיגִ'י בֻּכְּרַא אִצֻּבְּח.
+    meaningHe: החשמלאי בא מחר בבוקר.
+    speaker: abu_samir
+- kind: intro_card
+  item: w.haddaad
+- kind: intro_card
+  item: w.dahheen
+- kind: intro_card
+  item: w.banna
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: كهربجي
+      heTranslit: כַּהְרַבְּגִ'י
+    he: חשמלאי
+  - ar:
+      ar: مواسرجي
+      heTranslit: מַוַאסִרְגִ'י
+    he: שרברב
+  - ar:
+      ar: حدّاد
+      heTranslit: חַדַּאד
+    he: מסגר
+  - ar:
+      ar: دهّين
+      heTranslit: דַהִּין
+    he: צַבָּע
+  - ar:
+      ar: بنّا
+      heTranslit: בַּנַּא
+    he: בנאי
+- kind: intro_card
+  item: w.muhaaseb
+- kind: intro_card
+  item: w.taajer
 - kind: read_select
   prompt:
-    ar: مجد بيشتغل نصّ دوام عند أبو سمير، تلاتين شيكل بالساعة.
-    heTranslit: מַג'ְד בִּישְׁתְעֵ'ל נֻצּ דַוַאם עִנְד אַבּוּ סְמִיר, תְלַאתִין שֵיכֶּל בִּסַּאעַה.
+    ar: أبو سمير تاجر بعكّا، وابنو محاسب بحيفا.
+    heTranslit: אַבּוּ סַמִיר תַאגֵ'ר בְּעַכַּא, וּאִבְּנוֹ מֻחַאסֵבּ בְּחֵיפַא.
+    speaker: karim
   options:
-  - מג'ד עובד חצי משרה אצל אבו סמיר, שלושים שקל לשעה.
-  - מג'ד עובד משרה מלאה אצל אבו סמיר.
-  - אבו סמיר משלם למג'ד שלושים שקל ליום.
-  - מג'ד מחפש עבודה אצל אבו סמיר.
+  - אבו סמיר סוחר בעכו, והבן שלו רואה חשבון בחיפה.
+  - אבו סמיר רואה חשבון בעכו, והבן שלו סוחר בחיפה.
+  - אבו סמיר חשמלאי בעכו, והבן שלו בנאי בחיפה.
+  - אבו סמיר סוחר בחיפה, והבן שלו עובד איתו.
   answer: 0
-- kind: listen_select
-  prompt:
-    ar: عندي شيفت ليل بالمستشفى.
-    heTranslit: עִנְדִי שִיפְת לֵיל בִּלְמֻסְתַשְׁפַא.
-    speaker: samira
-  options:
-  - יש לי משמרת לילה בבית החולים.
-  - יש לי ראיון בבית החולים.
-  - אני עובדת בבוקר בבית החולים.
-  - עזבתי את העבודה בבית החולים.
-  answer: 0
-- kind: tile_build_he
-  prompt:
-    ar: لقيت شغل جديد، والمعاش منيح.
-    heTranslit: לַאֵית שֻׁע'וֹל גְ'דִיד, וּאִלְמַעַאש מְנִיח.
-    speaker: gilad
-  answerHe: מצאתי עבודה חדשה, והמשכורת טובה
-  distractorsHe:
-  - עזבתי
-  - קידום
-- kind: type_ar
-  promptHe: ניסיון
+  explainHe: '{ar:تاجر} = סוחר, ו-{ar:محاسب} = רואה חשבון. {ar:ابنو} = הבן שלו.'
+- kind: tile_build
+  promptHe: אני רוצה חשמלאי טוב, לא יקר
+  answer:
+    ar: بدّي كهربجي منيح، مش غالي.
+    heTranslit: בִּדִּי כַּהְרַבְּגִ'י מְנִיח, מִש ע'ַאלִי.
+  distractors:
+  - مواسرجي
+  - دهّين
+- kind: listen_type
+  audio:
+    ar: جبت مواسرجي، وهلّق كلّ إشي تمام.
+    heTranslit: ג'ִבְּת מַוַאסִרְגִ'י, וְהַלַּא כֻּלּ אִשִי תַמַאם.
+    speaker: abu_samir
   answers:
-  - خبرة
+  - جبت مواسرجي وهلق كل إشي تمام
+  - جبت مواسرجي وهلق كل اشي تمام
+  meaningHe: (אבו סמיר) הבאתי שרברב, ועכשיו הכול בסדר.
+- kind: type_ar
+  promptHe: חשמלאי
+  answers:
+  - كهربجي
+  answersTranslit:
+  - כהרבג'י
 - kind: say_he_to_ar
-  promptHe: יש לי ראיון מחר
+  promptHe: אנחנו צריכים צַבָּע לפני החג
   target:
-    ar: عندي مقابلة بكرا.
-    heTranslit: עִנְדִי מֻאַאבְּלֶה בֻּכְּרַא.
+    ar: بدنا دهّين قبل العيد.
+    heTranslit: בִּדְנַא דַהִּין אַבְּל אִלְעִיד.
 - kind: say_he_to_ar
-  promptHe: הלוואי! אבל אני לא יכול היום.
+  promptHe: הבאתי חשמלאי, אבל האור עדיין לא עובד
   target:
-    ar: يا ريت! بس ما بقدر اليوم.
-    heTranslit: יַא רֵית! בַּס מַא בַּאְדַר אִלְיוֹם.
-- kind: translate_select
-  promptHe: יש לי משמרת לילה בבית החולים
-  options:
-  - ar: عندي شيفت ليل بالمستشفى.
-    heTranslit: עִנְדִי שִיפְת לֵיל בִּלְמֻסְתַשְׁפַא.
-  - ar: عندي مقابلة بالمستشفى.
-    heTranslit: עִנְדִי מֻאַאבְּלֶה בִּלְמֻסְתַשְׁפַא.
-  - ar: بشتغل دوام كامل.
-    heTranslit: בַּשְתְע'ֵל דַוַאם כַּאמֵל.
-  - ar: تركت الشغل.
-    heTranslit: תַרַכְּת אִשֻּׁע'וֹל.
-  answer: 0
+    ar: جبت كهربجي، بس الضو لسّا مش شغّال.
+    heTranslit: ג'ִבְּת כַּהְרַבְּגִ'י, בַּס אִצַּ'ו לִסַּא מִש שַע'ַּאל.
 - kind: speak_respond
   questionAudio:
-    ar: بدّك دوام كامل ولّا نصّ دوام؟
-    heTranslit: בִּדַּכּ דַוַאם כַּאמֵל וַלַּא נֻצּ דַוַאם?
-    speaker: rana
+    ar: الضو مش شغّال... شو نعمل؟
+    heTranslit: אִצַּ'ו מִש שַע'ַּאל... שוּ נַעְמַל?
+    speaker: umm_samir
   expected:
-  - ar: دوام كامل.
-    heTranslit: דַוַאם כַּאמֵל.
-  - ar: نصّ دوام.
-    heTranslit: נֻצּ דַוַאם.
-  promptHe: רנא שואלת אם {אתה רוצה|את רוצה} משרה מלאה או חצי משרה. {ענה|עני}.
+  - ar: بدّو كهربجي.
+    heTranslit: בִּדּוֹ כַּהְרַבְּגִ'י.
+  - ar: بدنا كهربجي.
+    heTranslit: בִּדְנַא כַּהְרַבְּגִ'י.
+  promptHe: 'אום סמיר אומרת שהאור לא עובד, ושואלת מה לעשות. {ענה|עני}: צריך חשמלאי.'

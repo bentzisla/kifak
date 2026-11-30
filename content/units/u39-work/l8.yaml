@@ -1,122 +1,155 @@
 id: u39.l8
-type: grammar
-titleHe: בונים משפטים על העבודה
-newItems: []
+type: frame
+titleHe: במפעל ובעסק
+newItems:
+- w.3aamel
+- w.masna3
+- c.saaheb_eshshughol
+- w.mas2ool
+- w.warshe
+- w.maslaha
+- c.saa3aat_idaafiyye
 reviewItems:
-- c.la2eet_shughol
-- c.akhadt_tarqiye
-- c.tarakt_eshshughol
-- w.ziyaade
-- c.bdawwer_3ala_shughol
-- c.3indi_khibre
-- c.bahibb_shughli
-- w.mut3ib
+- w.axuuy
+- c.byishtghil
+- c.shift_leil
+- w.shughol
+- w.mneeh
+- w.immi
+- w.haifa
+- w.meen
+- w.hon
+- c.ishtaghalt
+- w.usbu3
+- w.3ammi
+- w.kbeer
+- w.3an
+- w.biddo
+- w.ta3baan
+- c.ma_tshiil_hamm
 exercises:
-- kind: tip_card
-  titleHe: מה קרה בעבודה
-  bodyHe: |-
-    מספרים מה השתנה, בעבר:
-    - {ar:لقيت شغل} = מצאתי עבודה
-    - {ar:أخدت ترقية} = קיבלתי קידום
-    - {ar:تركت الشغل} = עזבתי את העבודה
-    ומחברים עם {ar:بس} ו-{ar:لأنّو}.
-  examples:
-  - ar: تركت الشغل، لأنّو المعاش مش منيح.
-    heTranslit: תַרַכְּת אִשֻּׁע'וֹל, לַאַנּוּ אִלְמַעַאש מִש מְנִיח.
-    meaningHe: עזבתי את העבודה, כי המשכורת לא טובה.
-    speaker: shir
+- kind: intro_card
+  item: w.3aamel
+- kind: intro_card
+  item: w.masna3
 - kind: listen_select
   prompt:
-    ar: تركت الشغل، لأنّو المعاش مش منيح.
-    heTranslit: תַרַכְּת אִשֻּׁע'וֹל, לַאַנּוּ אִלְמַעַאש מִש מְנִיח.
-    speaker: shir
+    ar: أخوي عامل بمصنع، وبيشتغل شيفت ليل.
+    heTranslit: אַח'וּי עַאמֵל בְּמַצְנַע, וּבִּישְתְע'ֵל שִיפְת לֵיל.
+    speaker: majd
   options:
-  - עזבתי את העבודה, כי המשכורת לא טובה.
-  - מצאתי עבודה, והמשכורת טובה.
-  - קיבלתי קידום, אבל המשכורת לא השתנתה.
-  - אני עובדת, אבל אין משכורת.
+  - אחי פועל במפעל, והוא עובד במשמרת לילה.
+  - אחי מנהל במפעל, והוא עובד בבוקר.
+  - אחי מחפש עבודה במפעל.
+  - אבא שלי פועל במפעל, והוא עובד בלילה.
   answer: 0
-- kind: tile_build
-  promptHe: קיבלתי קידום ותוספת
-  answer:
-    ar: أخدت ترقية وزيادة.
-    heTranslit: אַחַ'דְת תַרְאִיֶה וּזְיַאדֶה.
-  distractors:
-  - مقابلة
-  - تركت
-- kind: tile_build
-  promptHe: עזבתי את העבודה, כי המשכורת לא טובה
-  answer:
-    ar: تركت الشغل، لأنّو المعاش مش منيح.
-    heTranslit: תַרַכְּת אִשֻּׁע'וֹל, לַאַנּוּ אִלְמַעַאש מִש מְנִיח.
-  distractors:
-  - لقيت
-  - خبرة
-- kind: fill_gap
-  sentence:
-    ar: لقيت شغل جديد بحيفا.
-    heTranslit: לַאֵית שֻׁע'וֹל גְ'דִיד בְּחֵיפַא.
+  explainHe: '{ar:عامل} = פועל, עובד, ו-{ar:مصنع} = מפעל. {ar:شيفت ليل} = משמרת לילה.'
+- kind: intro_card
+  item: c.saaheb_eshshughol
+- kind: intro_card
+  item: w.mas2ool
+- kind: tip_card
+  titleHe: פועל, מעסיק, אחראי
+  bodyHe: |-
+    {ar:عامل} = פועל, עובד. ולאישה: {ar:عاملة}.
+    {ar:صاحب الشغل} = המעסיק, הבוס. {ar:صاحب} כאן הוא "בעל", כמו בעל העסק, ולא "חבר".
+    {ar:المسؤول} = האחראי. לאישה: {ar:المسؤولة}.
+  examples:
+  - ar: صاحب الشغل منيح معي.
+    heTranslit: צַאחֵבּ אִשֻּׁע'וֹל מְנִיח מַעִי.
+    meaningHe: המעסיק טוב אליי.
+    speaker: majd
+  - ar: إمّي عاملة بمصنع بحيفا.
+    heTranslit: אִמִּי עַאמְלֶה בְּמַצְנַע בְּחֵיפַא.
+    meaningHe: אמא שלי פועלת במפעל בחיפה.
     speaker: gilad
-  gapIndex: 0
+- kind: read_select
+  prompt:
+    ar: مين المسؤول هون؟ بدّي أحكي مع صاحب الشغل.
+    heTranslit: מִין אִלְמַסְאוּל הוֹן? בִּדִּי אַחְכִּי מַע צַאחֵבּ אִשֻּׁע'וֹל.
+    speaker: karim
   options:
-  - لقيت
-  - تركت
-  - بدوّر
+  - מי האחראי כאן? אני רוצה לדבר עם המעסיק.
+  - מי העובד החדש? אני רוצה לדבר איתו.
+  - איפה המפעל? אני רוצה לעבוד שם.
+  - מי המעסיק? הוא לא כאן היום.
   answer: 0
-  meaningHe: מצאתי עבודה חדשה בחיפה.
-  explainHe: '{ar:لقيت} = מצאתי. העבודה כבר נמצאה.'
-- kind: say_he_to_ar
-  promptHe: מצאתי עבודה!
-  target:
-    ar: لقيت شغل!
-    heTranslit: לַאֵית שֻׁע'וֹל!
-- kind: say_he_to_ar
-  promptHe: אני מחפש עבודה, אבל אין לי ניסיון
-  target:
-    ar: بدوّر على شغل، بس ما عندي خبرة.
-    heTranslit: בְּדַוֵּר עַלַא שֻׁע'וֹל, בַּס מַא עִנְדִי חִ'בְּרַה.
-- kind: type_ar
-  promptHe: תוספת (במשכורת)
-  answers:
-  - زيادة
-- kind: translate_select
-  promptHe: אני אוהב את העבודה שלי, אבל היא מעייפת
-  options:
-  - ar: بحبّ شغلي، بس متعب.
-    heTranslit: בַּחִבּ שֻׁע'לִי, בַּס מֻתְעֵבּ.
-  - ar: تركت شغلي، لأنّو متعب.
-    heTranslit: תַרַכְּת שֻׁע'לִי, לַאַנּוּ מֻתְעֵבּ.
-  - ar: شغلي منيح كتير.
-    heTranslit: שֻׁע'לִי מְנִיח כְּתִיר.
-  - ar: بدوّر على شغل.
-    heTranslit: בְּדַוֵּר עַלַא שֻׁע'וֹל.
-  answer: 0
+  explainHe: '{ar:المسؤول} = האחראי, ו-{ar:صاحب الشغل} = המעסיק, הבוס.'
+- kind: intro_card
+  item: w.warshe
+- kind: intro_card
+  item: w.maslaha
+- kind: intro_card
+  item: c.saa3aat_idaafiyye
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: عامل
+      heTranslit: עַאמֵל
+    he: פועל
+  - ar:
+      ar: مصنع
+      heTranslit: מַצְנַע
+    he: מפעל
+  - ar:
+      ar: مسؤول
+      heTranslit: מַסְאוּל
+    he: אחראי
+  - ar:
+      ar: ورشة
+      heTranslit: וַרְשֶה
+    he: סדנה
+  - ar:
+      ar: مصلحة
+      heTranslit: מַצְלַחַה
+    he: עסק
 - kind: tile_build
-  promptHe: אני עובד חצי משרה, ובלילה אני לומד
+  promptHe: עבדתי שעות נוספות השבוע
   answer:
-    ar: بشتغل نصّ دوام، وبالليل بدرس.
-    heTranslit: בַּשְתְע'ֵל נֻצּ דַוַאם, וּבִּלֵּיל בַּדְרֻס.
+    ar: اشتغلت ساعات إضافية هاد الأسبوع.
+    heTranslit: אִשְׁתַעַ'לְת סַאעַאת אִצַ'אפִיֶּה הַאד אִלְאֻסְבּוּע.
   distractors:
-  - شيفت
-  - كامل
-- kind: speak
-  target:
-    ar: لقيت شغل جديد.
-    heTranslit: לַאֵית שֻׁע'וֹל גְ'דִיד.
-  promptHe: 'אמרו בקול: מצאתי עבודה חדשה.'
+  - مصنع
+  - ورشة
+- kind: listen_type
+  audio:
+    ar: عمّي عندو ورشة كبيرة بحيفا.
+    heTranslit: עַמִּי עִנְדוֹ וַרְשֶה כְּבִּירֶה בְּחֵיפַא.
+    speaker: gilad
+  answers:
+  - عمي عندو ورشة كبيرة بحيفا
+  meaningHe: (גלעד) לדוד שלי יש סדנה גדולה בחיפה.
+- kind: type_ar
+  promptHe: מפעל
+  answers:
+  - مصنع
+  answersTranslit:
+  - מצנע
 - kind: say_he_to_ar
-  promptHe: אני מחכה כבר שעה
+  promptHe: אני {האחראי|האחראית} על משמרת הלילה
   target:
-    ar: صارلي ساعة بستنّى.
-    heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא.
+    ar: أنا المسؤول عن شيفت الليل. / أنا المسؤولة عن شيفت الليل.
+    heTranslit: אַנַא אִלְמַסְאוּל עַן שִיפְת אִלֵּיל. / אַנַא אִלְמַסְאוּלֶה עַן שִיפְת אִלֵּיל.
+    byGender:
+      m:
+        ar: أنا المسؤول عن شيفت الليل.
+        heTranslit: אַנַא אִלְמַסְאוּל עַן שִיפְת אִלֵּיל.
+      f:
+        ar: أنا المسؤولة عن شيفت الليل.
+        heTranslit: אַנַא אִלְמַסְאוּלֶה עַן שִיפְת אִלֵּיל.
+- kind: say_he_to_ar
+  promptHe: המעסיק רוצה שעות נוספות
+  target:
+    ar: صاحب الشغل بدّو ساعات إضافية.
+    heTranslit: צַאחֵבּ אִשֻּׁע'וֹל בִּדּוֹ סַאעַאת אִצַ'אפִיֶּה.
 - kind: speak_respond
   questionAudio:
-    ar: شو صار مع الشغل؟
-    heTranslit: שוּ צַאר מַע אִשֻּׁע'וֹל?
-    speaker: shir
+    ar: صاحب الشغل بدّو منّي ساعات إضافية، بس أنا تعبان.
+    heTranslit: צַאחֵבּ אִשֻּׁע'וֹל בִּדּוֹ מִנִּי סַאעַאת אִצַ'אפִיֶּה, בַּס אַנַא תַּעְבַּאן.
+    speaker: majd
   expected:
-  - ar: لقيت شغل!
-    heTranslit: לַאֵית שֻׁע'וֹל!
-  - ar: أخدت ترقية!
-    heTranslit: אַחַ'דְת תַרְאִיֶה!
-  promptHe: 'שיר שואלת מה קרה עם העבודה. {ספר|ספרי}: מצאתי עבודה!'
+  - ar: احكي مع صاحب الشغل.
+    heTranslit: אִחְכִּי מַע צַאחֵבּ אִשֻּׁע'וֹל.
+  - ar: ما تشيل همّ، احكي معو.
+    heTranslit: מַא תְשִיל הַם, אִחְכִּי מַעוֹ.
+  promptHe: 'מג''ד מספר שהמעסיק רוצה ממנו שעות נוספות, והוא עייף. {אמור|אמרי} לו: דבר עם המעסיק.'

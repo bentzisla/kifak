@@ -1,0 +1,142 @@
+id: u39.l16
+type: grammar
+titleHe: לפי שעה, בחודש
+newItems: []
+reviewItems:
+- c.bissaa3a
+- w.ma3aash
+- w.shekel
+- w.usbu3
+- w.shahr
+- c.kam_saa3a_bil_usbu3
+- c.addesh_elma3aash
+exercises:
+- kind: tip_card
+  titleHe: 'ב־ + ה־: לשעה, בחודש'
+  bodyHe: |-
+    כמה לפי זמן: {ar:بـ} + {ar:الـ}:
+    - {ar:بالساعة} = לשעה
+    - {ar:بالأسبوع} = בשבוע
+    - {ar:بالشهر} = בחודש
+  examples:
+  - ar: تلاتين شيكل بالساعة.
+    heTranslit: תְלַאתִין שֵיכֶּל בִּסַּאעַה.
+    meaningHe: שלושים שקל לשעה.
+    speaker: abu_samir
+  - ar: بشتغل أربعين ساعة بالأسبوع.
+    heTranslit: בַּשְתְע'ֵל אַרְבְּעִין סַאעַה בִּלְאֻסְבּוּע.
+    meaningHe: אני עובד ארבעים שעות בשבוע.
+    speaker: gilad
+- kind: listen_select
+  prompt:
+    ar: بشتغل أربعين ساعة بالأسبوع.
+    heTranslit: בַּשְתְע'ֵל אַרְבְּעִין סַאעַה בִּלְאֻסְבּוּע.
+    speaker: gilad
+  options:
+  - אני עובד ארבעים שעות בשבוע.
+  - אני עובד ארבעה ימים בשבוע.
+  - אני מרוויח ארבעים שקל לשעה.
+  - אני עובד ארבע שעות ביום.
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: تلاتين شيكل بالساعة.
+    heTranslit: תְלַאתִין שֵיכֶּל בִּסַּאעַה.
+    speaker: abu_samir
+  gapIndex: 2
+  options:
+  - بالساعة
+  - الساعة
+  - ساعة
+  answer: 0
+  meaningHe: שלושים שקל לשעה.
+  explainHe: 'לשעה = {ar:بالساعة}: {ar:ب} + {ar:الساعة}.'
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بالساعة
+      heTranslit: בִּסַּאעַה
+    he: לשעה
+  - ar:
+      ar: بالأسبوع
+      heTranslit: בִּלְאֻסְבּוּע
+    he: בשבוע
+  - ar:
+      ar: بالشهر
+      heTranslit: בִּשַּׁהְר
+    he: בחודש
+  - ar:
+      ar: معاش
+      heTranslit: מַעַאש
+    he: משכורת
+- kind: tile_build
+  promptHe: שלושים שקל לשעה
+  answer:
+    ar: تلاتين شيكل بالساعة.
+    heTranslit: תְלַאתִין שֵיכֶּל בִּסַּאעַה.
+  distractors:
+  - ساعة
+  - معاش
+- kind: say_he_to_ar
+  promptHe: אני {עובד|עובדת} ארבעים שעות בשבוע
+  target:
+    ar: بشتغل أربعين ساعة بالأسبوع.
+    heTranslit: בַּשְתְע'ֵל אַרְבְּעִין סַאעַה בִּלְאֻסְבּוּע.
+- kind: tile_build
+  promptHe: אני עובדת עשרים שעות בשבוע (סמירה)
+  answer:
+    ar: بشتغل عشرين ساعة بالأسبوع.
+    heTranslit: בַּשְתְע'ֵל עִשְרִין סַאעַה בִּלְאֻסְבּוּע.
+  distractors:
+  - بالشهر
+  - شيكل
+- kind: type_ar
+  promptHe: לשעה
+  answers:
+  - بالساعة
+  answersTranslit:
+  - בסאעה
+- kind: translate_select
+  promptHe: כמה המשכורת בחודש?
+  options:
+  - ar: قدّيش المعاش بالشهر؟
+    heTranslit: אַדֵּיש אִלְמַעַאש בִּשַּׁהְר?
+  - ar: قدّيش الساعة؟
+    heTranslit: אַדֵּיש אִסַּאעַה?
+  - ar: كم ساعة بالأسبوع؟
+    heTranslit: כַּם סַאעַה בִּלְאֻסְבּוּע?
+  - ar: قدّيش بالساعة؟
+    heTranslit: אַדֵּיש בִּסַּאעַה?
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: כמה המשכורת בחודש, עם השעות הנוספות?
+  target:
+    ar: قدّيش المعاش بالشهر، مع الساعات الإضافية؟
+    heTranslit: אַדֵּיש אִלְמַעַאש בִּשַּׁהְר, מַע אִסַּאעַאת אִלְאִצַ'אפִיֶּה?
+- kind: listen_select
+  prompt:
+    ar: بشتغل نصّ دوام، عشرين ساعة بالأسبوع.
+    heTranslit: בַּשְתְע'ֵל נֻצּ דַוַאם, עִשְרִין סַאעַה בִּלְאֻסְבּוּע.
+    speaker: samira
+  options:
+  - אני עובדת חצי משרה, עשרים שעות בשבוע.
+  - אני עובדת משרה מלאה, ארבעים שעות בשבוע.
+  - אני עובדת עשרים יום בחודש.
+  - אני מרוויחה עשרים שקל לשעה.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: באמת שאני לא יודע
+  target:
+    ar: والله ما بعرف.
+    heTranslit: וַלְלַה מַא בַּעְרֵף.
+- kind: speak_respond
+  questionAudio:
+    ar: قدّيش المعاش بالساعة؟
+    heTranslit: אַדֵּיש אִלְמַעַאש בִּסַּאעַה?
+    speaker: majd
+  expected:
+  - ar: تلاتين شيكل بالساعة.
+    heTranslit: תְלַאתִין שֵיכֶּל בִּסַּאעַה.
+  - ar: أربعين شيكل بالساعة.
+    heTranslit: אַרְבְּעִין שֵיכֶּל בִּסַּאעַה.
+  promptHe: 'מג''ד שואל כמה המשכורת שלך לשעה. {ענה|עני}: שלושים שקל לשעה.'

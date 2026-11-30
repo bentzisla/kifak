@@ -1,160 +1,148 @@
 id: u39.l9
-type: story
-titleHe: כרים קיבל קידום
-newItems: []
+type: frame
+titleHe: חוזה, מס ופנסיה
+newItems:
+- c.ista2alt
+- c.taradoo
+- w.3a2d
+- w.ta2meen
+- w.dareebe
+- w.taqaa3od
+- w.bataale
 reviewItems:
-- c.akhadt_tarqiye
-- w.ziyaade
+- w.masna3
+- w.ishreen
+- w.sana
+- w.maslaha
+- w.adeem
+- w.sinteen
+- w.abl
+- w.leesh
+- c.3mil
+- w.abuuy
+- w.mit2aa3ed
 - w.ma3aash
-- c.mabrook
-- c.allah_ybaarik_feek
-- c.bahibb_shughli
-- c.shift_leil
-- w.zahqaan
-- c.wala_yhimmak
+- w.mneeh
+- c.laannu
+- c.ma_fi
+- w.sahbi
+- w.elyom
+- c.shu_saar
 exercises:
-- kind: story
-  titleHe: כרים קיבל קידום
-  sceneHe: הפסקת צהריים בחברת ההייטק בחיפה. כרים יוצא מישיבה עם רנא ורץ לגלעד.
-  lines:
-  - speaker: karim
-    text:
-      ar: جلعاد! أخدت ترقية!
-      heTranslit: גִ'לְעַאד! אַחַ'דְת תַרְאִיֶה!
-    phrases:
-    - ar: جلعاد!
-      he: גלעד!
-    - ar: أخدت ترقية!
-      he: קיבלתי קידום!
-    check:
-      kind: meaning
-      promptHe: מה קרה לכרים?
-      optionsHe:
-      - הוא קיבל קידום
-      - הוא עזב את העבודה
-      - הוא מצא עבודה חדשה
-      - הוא עייף
-      answer: 0
-  - speaker: gilad
-    text:
-      ar: شو؟ والله؟ مبروك!
-      heTranslit: שוּ? וַלְלַה? מַבְּרוּכּ!
-    phrases:
-    - ar: شو؟ والله؟
-      he: מה? באמת?
-    - ar: مبروك!
-      he: מזל טוב!
-  - speaker: karim
-    text:
-      ar: الله يبارك فيك. رنا حكت معي اليوم الصبح.
-      heTranslit: אַלְלַה יְבַּארִכּ פִיכּ. רַנַא חַכַת מַעִי אִלְיוֹם אִצֻּבְּח.
-    phrases:
-    - ar: الله يبارك فيك.
-      he: תודה (ה' יברך אותך).
-    - ar: رنا حكت معي اليوم الصبح.
-      he: רנא דיברה איתי היום בבוקר.
-  - speaker: gilad
-    text:
-      ar: وفي زيادة بالمعاش؟
-      heTranslit: וּפִי זְיַאדֶה בִּלְמַעַאש?
-    phrases:
-    - ar: وفي زيادة بالمعاش؟
-      he: ויש תוספת במשכורת?
-    check:
-      kind: build
-      distractors:
-      - ترقية
-      - خبرة
-  - speaker: karim
-    text:
-      ar: آه، في زيادة. بس كمان في شغل كتير.
-      heTranslit: אַהּ, פִי זְיַאדֶה. בַּס כַּמַאן פִי שֻׁע'וֹל כְּתִיר.
-    phrases:
-    - ar: آه، في زيادة.
-      he: כן, יש תוספת.
-    - ar: بس كمان في شغل كتير.
-      he: אבל יש גם הרבה עבודה.
-    check:
-      kind: meaning
-      promptHe: מה עוד בא עם הקידום?
-      optionsHe:
-      - הרבה עבודה
-      - חופשה
-      - משרד חדש
-      - פחות שעות
-      answer: 0
-  - speaker: gilad
-    text:
-      ar: أكيد. وإنتَ مبسوط؟
-      heTranslit: אַכִּיד. וּאִנְתֶה מַבְּסוּט?
-    phrases:
-    - ar: أكيد.
-      he: ברור.
-    - ar: وإنتَ مبسوط؟
-      he: ואתה מרוצה?
-  - speaker: karim
-    text:
-      ar: آه، بحبّ شغلي. بس ما بدّي شيفت ليل!
-      heTranslit: אַהּ, בַּחִבּ שֻׁע'לִי. בַּס מַא בִּדִּי שִיפְת לֵיל!
-    phrases:
-    - ar: آه، بحبّ شغلي.
-      he: כן, אני אוהב את העבודה שלי.
-    - ar: بس ما بدّي شيفت ليل!
-      he: אבל אני לא רוצה משמרת לילה!
-  - speaker: gilad
-    text:
-      ar: ولا يهمّك، أنا معك.
-      heTranslit: וַלַא יְהִמַּכּ, אַנַא מַעַכּ.
-    phrases:
-    - ar: ولا يهمّك،
-      he: אל תדאג,
-    - ar: أنا معك.
-      he: אני איתך.
-  - speaker: karim
-    text:
-      ar: يسلمو يا جلعاد. وإنتَ؟ كيف الشغل؟
-      heTranslit: יִסְלַמוּ יַא גִ'לְעַאד. וּאִנְתֶה? כִּיף אִשֻּׁע'וֹל?
-    phrases:
-    - ar: يسلمو يا جلعاد.
-      he: תודה, גלעד.
-    - ar: وإنتَ؟ كيف الشغل؟
-      he: ואתה? איך העבודה?
-    check:
-      kind: reply
-      distractors:
-      - ar: أخدت ترقية!
-        heTranslit: אַחַ'דְת תַרְאִיֶה!
-      - ar: إيمتى ببلّش؟
-        heTranslit: אֵימְתַא בְּבַּלֵּש?
-  - speaker: gilad
-    text:
-      ar: منيح، الحمد لله. بس أنا زهقان شوي.
-      heTranslit: מְנִיח, אִלְחַמְדִלְלַה. בַּס אַנַא זַהְאַאן שְוַיּ.
-    phrases:
-    - ar: منيح، الحمد لله.
-      he: טוב, ברוך השם.
-    - ar: بس أنا زهقان شوي.
-      he: אבל קצת משעמם לי.
-- kind: translate_select
-  promptHe: מה קיבל כרים חוץ מהקידום?
+- kind: intro_card
+  item: c.ista2alt
+- kind: intro_card
+  item: c.taradoo
+- kind: listen_select
+  prompt:
+    ar: استقلت من المصنع من عشرين سنة، وفتحت مصلحة لحالي.
+    heTranslit: אִסְתַאַלְת מִן אִלְמַצְנַע מִן עִשְׁרִין סִנֶה, וּפַתַחְת מַצְלַחַה לַחַאלִי.
+    speaker: abu_samir
   options:
-  - ar: زيادة بالمعاش.
-    heTranslit: זְיַאדֶה בִּלְמַעַאש.
-  - ar: شيفت ليل.
-    heTranslit: שִיפְת לֵיל.
-  - ar: شغل جديد.
-    heTranslit: שֻׁע'וֹל גְ'דִיד.
-  - ar: مقابلة.
-    heTranslit: מֻאַאבְּלֶה.
+  - התפטרתי מהמפעל לפני עשרים שנה, ופתחתי עסק משלי.
+  - פיטרו אותי מהמפעל לפני עשרים שנה, ופתחתי עסק.
+  - עבדתי במפעל עשרים שנה, ועכשיו אני בפנסיה.
+  - התפטרתי מהעסק שלי, ועכשיו אני עובד במפעל.
   answer: 0
+  explainHe: '{ar:استقلت} = התפטרתי: אבו סמיר החליט לעזוב. ו-{ar:من عشرين سنة} = לפני עשרים שנה.'
+- kind: tip_card
+  titleHe: התפטרתי, פיטרו אותו
+  bodyHe: |-
+    {ar:استقلت} = התפטרתי: אני החלטתי לעזוב.
+    {ar:طردوه} = פיטרו אותו: מישהו אחר החליט. וכמו בעברית, לא אומרים מי פיטר: "פיטרו אותו".
+  examples:
+  - ar: استقلت من الشغل القديم قبل سنتين.
+    heTranslit: אִסְתַאַלְת מִן אִשֻּׁע'וֹל אִלְאַדִים אַבְּל סִנְתֵין.
+    meaningHe: התפטרתי מהעבודה הקודמת לפני שנתיים.
+    speaker: gilad
+  - ar: ليش طردوه؟ شو عمل؟
+    heTranslit: לֵיש טַרַדוּה? שוּ עִמִל?
+    meaningHe: למה פיטרו אותו? מה הוא עשה?
+    speaker: samira
+- kind: intro_card
+  item: w.3a2d
+- kind: intro_card
+  item: w.ta2meen
+- kind: read_select
+  prompt:
+    ar: في عقد لسنة، وفي تأمين كمان.
+    heTranslit: פִי עַאְד לְסִנֶה, וּפִי תַאְמִין כַּמַאן.
+    speaker: rana
+  options:
+  - יש חוזה לשנה, ויש גם ביטוח.
+  - אין חוזה, אבל יש ביטוח.
+  - יש חוזה לחודש, בלי ביטוח.
+  - יש ביטוח לשנה, בלי חוזה.
+  answer: 0
+  explainHe: '{ar:عقد} = חוזה, ו-{ar:تأمين} = ביטוח. {ar:لسنة} = לשנה.'
+- kind: intro_card
+  item: w.dareebe
+- kind: intro_card
+  item: w.taqaa3od
+- kind: intro_card
+  item: w.bataale
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: طردوه
+      heTranslit: טַרַדוּה
+    he: פיטרו אותו
+  - ar:
+      ar: عقد
+      heTranslit: עַאְד
+    he: חוזה
+  - ar:
+      ar: تأمين
+      heTranslit: תַאְמִין
+    he: ביטוח
+  - ar:
+      ar: ضريبة
+      heTranslit: צַ'רִיבֶּה
+    he: מס
+  - ar:
+      ar: بطالة
+      heTranslit: בַּטַאלֶה
+    he: אבטלה
+- kind: tile_build
+  promptHe: אבא שלי בפנסיה כבר שנתיים, ויש לו פנסיה טובה
+  answer:
+    ar: أبوي متقاعد من سنتين، وعندو معاش تقاعد منيح.
+    heTranslit: אַבּוּי מִתְאַאעֶד מִן סִנְתֵין, וּעִנְדוֹ מַעַאש תַאַאעֹד מְנִיח.
+  distractors:
+  - بطالة
+  - ضريبة
+- kind: listen_type
+  audio:
+    ar: المعاش منيح، بس الضريبة كتير.
+    heTranslit: אִלְמַעַאש מְנִיח, בַּס אִצַּ'רִיבֶּה כְּתִיר.
+    speaker: karim
+  answers:
+  - المعاش منيح بس الضريبة كتير
+  meaningHe: (כרים) המשכורת טובה, אבל המס גבוה.
+- kind: type_ar
+  promptHe: חוזה
+  answers:
+  - عقد
+  answersTranslit:
+  - עאד
+- kind: say_he_to_ar
+  promptHe: התפטרתי, כי אין ביטוח
+  target:
+    ar: استقلت، لأنّو ما في تأمين.
+    heTranslit: אִסְתַאַלְת, לַאַנּוּ מַא פִי תַאְמִין.
+- kind: say_he_to_ar
+  promptHe: יש הרבה אבטלה, ואין עבודה
+  target:
+    ar: في بطالة كتير، وما في شغل.
+    heTranslit: פִי בַּטַאלֶה כְּתִיר, וּמַא פִי שֻׁע'וֹל.
 - kind: speak_respond
   questionAudio:
-    ar: جلعاد، أخدت ترقية!
-    heTranslit: גִ'לְעַאד, אַחַ'דְת תַרְאִיֶה!
-    speaker: karim
+    ar: صاحبي طردوه من الشغل اليوم.
+    heTranslit: צַאחְבִּי טַרַדוּה מִן אִשֻּׁע'וֹל אִלְיוֹם.
+    speaker: gilad
   expected:
-  - ar: مبروك!
-    heTranslit: מַבְּרוּכּ!
-  - ar: شو؟ والله؟ مبروك!
-    heTranslit: שוּ? וַלְלַה? מַבְּרוּכּ!
-  promptHe: '{ענה|עני} כמו גלעד: מה? באמת? מזל טוב!'
+  - ar: ليش طردوه؟
+    heTranslit: לֵיש טַרַדוּה?
+  - ar: ليش؟ شو صار؟
+    heTranslit: לֵיש? שוּ צַאר?
+  promptHe: 'גלעד מספר שפיטרו היום את החבר שלו. {שאל|שאלי}: למה פיטרו אותו?'

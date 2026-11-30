@@ -1,172 +1,148 @@
 id: u39.l6
-type: story
-titleHe: הראיון של מג'ד
-newItems: []
+type: intro
+titleHe: מגישים מועמדות
+newItems:
+- c.addamt_talab
+- c.seera_zaatiyye
+- w.shahaade
+- w.tadreeb
+- c.twazzaft
+- w.mihne
 reviewItems:
-- c.bdawwer_3ala_shughol
-- c.ihkeeli_3an_halak
-- c.bat3allam_bsur3a
-- c.ma_3indi_khibre
-- c.nuss_dawaam
-- c.addesh_elma3aash
-- c.bissaa3a
-- c.emta_bballish
-- c.mabrook
+- w.wazeefe
+- w.mustashfa
+- w.jaam3a
+- w.shirke
+- w.kbeer
+- w.jdeed
+- w.imeel
+- w.shahr
+- w.ba3d
+- w.helw
+- w.mut3ib
+- c.3milt
+- w.biddha
+- w.eele
 exercises:
-- kind: story
-  titleHe: הראיון של מג'ד
-  sceneHe: בוקר בבית הקפה של אבו סמיר בעכו. מג'ד, בן 17, בא לראיון לעבודת קיץ.
-  lines:
-  - speaker: abu_samir
-    text:
-      ar: أهلا مجد! يعني بدّك شغل عندي بالصيف؟
-      heTranslit: אַהְלַן מַג'ְד! יַעְנִי בִּדַּכּ שֻׁע'וֹל עִנְדִי בִּצֵּיף?
-    phrases:
-    - ar: أهلا مجد!
-      he: שלום מג'ד!
-    - ar: يعني بدّك شغل عندي بالصيف؟
-      he: אז אתה רוצה עבודה אצלי בקיץ?
-  - speaker: majd
-    text:
-      ar: آه، بدوّر على شغل بالصيف.
-      heTranslit: אַהּ, בְּדַוֵּר עַלַא שֻׁע'וֹל בִּצֵּיף.
-    phrases:
-    - ar: آه،
-      he: כן,
-    - ar: بدوّر على شغل بالصيف.
-      he: אני מחפש עבודה בקיץ.
-    check:
-      kind: meaning
-      promptHe: מה מג'ד מחפש?
-      optionsHe:
-      - עבודה בקיץ
-      - בית קפה
-      - חבר
-      - מקום לשבת
-      answer: 0
-  - speaker: abu_samir
-    text:
-      ar: منيح. احكيلي عن حالك.
-      heTranslit: מְנִיח. אִחְכִּילִי עַן חַאלַכּ.
-    phrases:
-    - ar: منيح.
-      he: טוב.
-    - ar: احكيلي عن حالك.
-      he: ספר לי על עצמך.
-  - speaker: majd
-    text:
-      ar: عمري سبعطعش سنة، وبتعلّم بسرعة.
-      heTranslit: עֻמְרִי סַבַּעְטַעְש סַנֶה, וּבַּתְעַלַּם בְּסֻרְעַה.
-    phrases:
-    - ar: عمري سبعطعش سنة،
-      he: אני בן שבע עשרה,
-    - ar: وبتعلّم بسرعة.
-      he: ואני לומד מהר.
-    check:
-      kind: build
-      distractors:
-      - خبرة
-      - شيفت
-  - speaker: abu_samir
-    text:
-      ar: عندك خبرة؟
-      heTranslit: עִנְדַכּ חִ'בְּרַה?
-    phrases:
-    - ar: عندك خبرة؟
-      he: יש לך ניסיון?
-  - speaker: majd
-    text:
-      ar: لا، ما عندي خبرة. بس بحبّ الناس.
-      heTranslit: לַא, מַא עִנְדִי חִ'בְּרַה. בַּס בַּחִבּ אִנַּאס.
-    phrases:
-    - ar: لا، ما عندي خبرة.
-      he: לא, אין לי ניסיון.
-    - ar: بس بحبّ الناس.
-      he: אבל אני אוהב אנשים.
-  - speaker: abu_samir
-    text:
-      ar: ما في مشكلة. نصّ دوام، الصبح بس.
-      heTranslit: מַא פִי מֻשְכְּלֶה. נֻצּ דַוַאם, אִצֻּבְּח בַּס.
-    phrases:
-    - ar: ما في مشكلة.
-      he: אין בעיה.
-    - ar: نصّ دوام، الصبح بس.
-      he: חצי משרה, רק בבוקר.
-  - speaker: majd
-    text:
-      ar: وقدّيش المعاش؟
-      heTranslit: וּאַדֵּיש אִלְמַעַאש?
-    phrases:
-    - ar: وقدّيش المعاش؟
-      he: וכמה המשכורת?
-    check:
-      kind: reply
-      distractors:
-      - ar: أخدت ترقية.
-        heTranslit: אַחַ'דְת תַרְאִיֶה.
-      - ar: تركت الشغل.
-        heTranslit: תַרַכְּת אִשֻּׁע'וֹל.
-  - speaker: abu_samir
-    text:
-      ar: تلاتين شيكل بالساعة.
-      heTranslit: תְלַאתִין שֵיכֶּל בִּסַּאעַה.
-    phrases:
-    - ar: تلاتين شيكل بالساعة.
-      he: שלושים שקל לשעה.
-    check:
-      kind: meaning
-      promptHe: כמה מג'ד ירוויח?
-      optionsHe:
-      - שלושים שקל לשעה
-      - שלושים שקל ליום
-      - שלוש מאות שקל
-      - עשרים שקל לשעה
-      answer: 0
-  - speaker: majd
-    text:
-      ar: تمام! إيمتى ببلّش؟
-      heTranslit: תַמַאם! אֵימְתַא בְּבַּלֵּש?
-    phrases:
-    - ar: تمام!
-      he: מצוין!
-    - ar: إيمتى ببلّش؟
-      he: מתי אני מתחיל?
-  - speaker: abu_samir
-    text:
-      ar: بكرا الساعة تمانية. ومبروك!
-      heTranslit: בֻּכְּרַא אִסַּאעַה תְמַאנְיֶה. וּמַבְּרוּכּ!
-    phrases:
-    - ar: بكرا الساعة تمانية.
-      he: מחר בשמונה.
-    - ar: ومبروك!
-      he: ומזל טוב!
-- kind: translate_select
-  promptHe: מתי מג'ד מתחיל לעבוד?
+- kind: intro_card
+  item: c.addamt_talab
+- kind: intro_card
+  item: c.seera_zaatiyye
+- kind: listen_select
+  prompt:
+    ar: قدّمت طلب على وظيفة بالمستشفى.
+    heTranslit: אַדַּמְת טַלַבּ עַלַא וַטִ'יפֶה בִּלְמֻסְתַשְׁפַא.
+    speaker: shir
   options:
-  - ar: بكرا الساعة تمانية.
-    heTranslit: בֻּכְּרַא אִסַּאעַה תְמַאנְיֶה.
-  - ar: اليوم بالليل.
-    heTranslit: אִלְיוֹם בִּלֵּיל.
-  - ar: الأسبوع الجاي.
-    heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי.
-  - ar: بعد بكرا.
-    heTranslit: בַּעְד בֻּכְּרַא.
+  - הגשתי מועמדות למשרה בבית החולים.
+  - מצאתי עבודה בבית החולים.
+  - עזבתי את העבודה בבית החולים.
+  - יש לי ראיון בבית החולים.
   answer: 0
+  explainHe: '{ar:قدّمت طلب على وظيفة} = הגשתי בקשה (מועמדות) למשרה. "מצאתי עבודה" הוא {ar:لقيت شغل}.'
+- kind: tip_card
+  titleHe: הגשתי בקשה, קורות חיים
+  bodyHe: |-
+    {ar:قدّمت طلب} = הגשתי בקשה. למשרה מגישים "על": {ar:قدّمت طلب على وظيفة}.
+    {ar:سيرة ذاتية} = קורות חיים. ושלי: {ar:سيرتي الذاتية}, עם ת לפני הסיומת, כמו {ar:عيلة} ו-{ar:عيلتي}.
+  examples:
+  - ar: قدّمت طلب على وظيفة جديدة.
+    heTranslit: אַדַּמְת טַלַבּ עַלַא וַטִ'יפֶה גְ'דִידֶה.
+    meaningHe: הגשתי מועמדות למשרה חדשה.
+    speaker: gilad
+  - ar: رنا بدّها سيرتي الذاتية بالإيميل.
+    heTranslit: רַנַא בִּדְּהַא סִירְתִי אִזַּאתִיֶּה בִּלְאִימֵיל.
+    meaningHe: רנא רוצה את קורות החיים שלי במייל.
+    speaker: karim
+- kind: intro_card
+  item: w.shahaade
+- kind: intro_card
+  item: w.tadreeb
+- kind: read_select
+  prompt:
+    ar: عندي شهادة من الجامعة، وعملت تدريب بشركة كبيرة.
+    heTranslit: עִנְדִי שַהַאדֶה מִן אִלְגַ'אמְעַה, וּעְמִלְת תַדְרִיבּ בִּשִׁרְכֶּה כְּבִּירֶה.
+    speaker: rana
+  options:
+  - יש לי תואר מהאוניברסיטה, ועברתי הכשרה בחברה גדולה.
+  - אין לי תואר, אבל יש לי ניסיון בחברה גדולה.
+  - אני לומדת באוניברסיטה, ועובדת בחברה גדולה.
+  - יש לי ראיון מחר בחברה גדולה.
+  answer: 0
+  explainHe: '{ar:شهادة} = תעודה או תואר, ו-{ar:عملت تدريب} = עשיתי הכשרה (או התמחות).'
+- kind: intro_card
+  item: c.twazzaft
+- kind: intro_card
+  item: w.mihne
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: قدّمت طلب
+      heTranslit: אַדַּמְת טַלַבּ
+    he: הגשתי בקשה
+  - ar:
+      ar: سيرة ذاتية
+      heTranslit: סִירַה זַאתִיֶּה
+    he: קורות חיים
+  - ar:
+      ar: شهادة
+      heTranslit: שַהַאדֶה
+    he: תעודה
+  - ar:
+      ar: توظّفت
+      heTranslit: תְוַטַּ'פְת
+    he: התקבלתי לעבודה
+  - ar:
+      ar: مهنة
+      heTranslit: מִהְנֶה
+    he: מקצוע
+- kind: tile_build
+  promptHe: הגשתי בקשה, ואחרי חודש התקבלתי לעבודה!
+  answer:
+    ar: قدّمت طلب، وبعد شهر توظّفت!
+    heTranslit: אַדַּמְת טַלַבּ, וּבַּעְד שַהְר תְוַטַּ'פְת!
+  distractors:
+  - شهادة
+  - تدريب
+- kind: listen_type
+  audio:
+    ar: مهنتي حلوة كتير، بس متعبة.
+    heTranslit: מִהְנְתִי חִלְוֶה כְּתִיר, בַּס מֻתְעִבֶּה.
+    speaker: dr_nadia
+  answers:
+  - مهنتي حلوة كتير بس متعبة
+  meaningHe: (ד״ר נאדיה) המקצוע שלי מאוד יפה, אבל מעייף.
+- kind: type_ar
+  promptHe: תעודה
+  answers:
+  - شهادة
+  answersTranslit:
+  - שהאדה
+- kind: say_he_to_ar
+  promptHe: הגשתי בקשה, אבל אין לי תעודה
+  target:
+    ar: قدّمت طلب، بس ما عندي شهادة.
+    heTranslit: אַדַּמְת טַלַבּ, בַּס מַא עִנְדִי שַהַאדֶה.
+- kind: say_he_to_ar
+  promptHe: התקבלתי לעבודה בחברה גדולה!
+  target:
+    ar: توظّفت بشركة كبيرة!
+    heTranslit: תְוַטַּ'פְת בִּשִׁרְכֶּה כְּבִּירֶה!
 - kind: speak_respond
   questionAudio:
-    ar: عندك خبرة؟ / عندِك خبرة؟
-    heTranslit: עִנְדַכּ חִ'בְּרַה? / עִנְדִכּ חִ'בְּרַה?
-    speaker: abu_samir
+    ar: عندك شهادة؟ / عندِك شهادة؟
+    heTranslit: עִנְדַכּ שַהַאדֶה? / עִנְדִכּ שַהַאדֶה?
+    speaker: rana
     byGender:
       m:
-        ar: عندك خبرة؟
-        heTranslit: עִנְדַכּ חִ'בְּרַה?
+        ar: عندك شهادة؟
+        heTranslit: עִנְדַכּ שַהַאדֶה?
       f:
-        ar: عندِك خبرة؟
-        heTranslit: עִנְדִכּ חִ'בְּרַה?
+        ar: عندِك شهادة؟
+        heTranslit: עִנְדִכּ שַהַאדֶה?
   expected:
-  - ar: لا، ما عندي خبرة. بس بتعلّم بسرعة.
-    heTranslit: לַא, מַא עִנְדִי חִ'בְּרַה. בַּס בַּתְעַלַּם בְּסֻרְעַה.
-  - ar: آه، عندي خبرة.
-    heTranslit: אַהּ, עִנְדִי חִ'בְּרַה.
-  promptHe: '{ענה|עני} כמו מג''ד: אין לי ניסיון, אבל אני לומד מהר.'
+  - ar: آه، عندي شهادة من الجامعة.
+    heTranslit: אַהּ, עִנְדִי שַהַאדֶה מִן אִלְגַ'אמְעַה.
+  - ar: لا، بس عملت تدريب.
+    heTranslit: לַא, בַּס עְמִלְת תַדְרִיבּ.
+  promptHe: 'רנא שואלת אם יש לך תעודה. {ענה|עני}: כן, יש לי תואר מהאוניברסיטה.'

@@ -100,10 +100,10 @@ exercises:
   answersTranslit:
   - אימתא
 - kind: say_he_to_ar
-  promptHe: אני לומד מהר
+  promptHe: אני {לומד|לומדת} מהר, ואני {אוהב|אוהבת} את העבודה
   target:
-    ar: بتعلّم بسرعة.
-    heTranslit: בַּתְעַלַּם בְּסֻרְעַה.
+    ar: بتعلّم بسرعة، وبحبّ الشغل.
+    heTranslit: בַּתְעַלַּם בְּסֻרְעַה, וּבַּחִבּ אִשֻּׁע'וֹל.
 - kind: speak_respond
   questionAudio:
     ar: عندك خبرة؟ / عندِك خبرة؟

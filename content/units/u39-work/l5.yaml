@@ -47,7 +47,7 @@ exercises:
     - ar: إيمتى ببلّش؟
       heTranslit: אֵימְתַא בְּבַּלֵּש?
     answer: 0
-    hintHe: '{ברך|ברכי} אותו על העבודה, ו{שאל|שאלי} מה יש לו.'
+    hintHe: יישר כוח! מה יש לך?
   - speaker: gilad
     text:
       ar: أنا تعبان. كان عندي شيفت ليل.
@@ -80,7 +80,7 @@ exercises:
       ar: ولا يهمّك. يلّا، روح نام!
       heTranslit: וַלַא יְהִמַּכּ. יַלַּא, רוּח נַאם!
     userTask: speak
-    hintHe: '{אמור|אמרי}: אל תדאג. יאללה, לך לישון!'
+    hintHe: אל תדאג. יאללה, לך לישון!
 - kind: translate_select
   promptHe: העבודה מעייפת
   options:
@@ -111,10 +111,17 @@ exercises:
   answers:
   - متعب
 - kind: say_he_to_ar
-  promptHe: לא קרה כלום
+  promptHe: לא קרה כלום, אני רק {עייף|עייפה}
   target:
-    ar: ما في إشي.
-    heTranslit: מַא פִי אִשִי.
+    ar: ما في إشي، بس أنا تعبان. / ما في إشي، بس أنا تعبانة.
+    heTranslit: מַא פִי אִשִי, בַּס אַנַא תַּעְבַּאן. / מַא פִי אִשִי, בַּס אַנַא תַּעְבַּאנֶה.
+    byGender:
+      m:
+        ar: ما في إشي، بس أنا تعبان.
+        heTranslit: מַא פִי אִשִי, בַּס אַנַא תַּעְבַּאן.
+      f:
+        ar: ما في إشي، بس أنا تعبانة.
+        heTranslit: מַא פִי אִשִי, בַּס אַנַא תַּעְבַּאנֶה.
 - kind: speak_respond
   questionAudio:
     ar: شغلك منيح؟ / شغلِك منيح؟
