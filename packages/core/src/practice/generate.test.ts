@@ -68,6 +68,8 @@ const REFERENT = [
   'w.muhaaseb', 'w.mas2ool',
   // u40: a fiancé(e), and who is invited; divorced, widowed, "he / she died", "he / she raised" (said of a third person)
   'w.khateeb', 'w.ma3zoom', 'w.mtallaq', 'w.armal', 'c.maat', 'c.rabba',
+  // u50: expired, original, official (said of a document, masculine or feminine)
+  'w.mintihi', 'w.asli', 'w.rasmi',
 ];
 const twoForms = (i: LexiconItem) => !i.text.byGender && !hasBlank(i) && parts(i.text.ar).length > 1;
 const askedOf = (i: LexiconItem): { text: ArText; he: string } =>

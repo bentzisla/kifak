@@ -38,14 +38,14 @@ exercises:
   item: c.meen_akhir_wahad
 - kind: listen_select
   prompt:
-    ar: مين آخر واحد؟
-    heTranslit: מִין אַאח'ִר וַאחַד?
+    ar: صباح الخير، مين آخر واحد؟
+    heTranslit: צַבַּאח אִלְח'ֵיר, מִין אַאח'ִר וַאחַד?
     speaker: abu_samir
   options:
-  - מי אחרון?
-  - מי ראשון?
-  - איפה התור?
-  - מי הפקיד?
+  - בוקר טוב, מי אחרון?
+  - בוקר טוב, מי ראשון?
+  - בוקר טוב, איפה התור?
+  - בוקר טוב, מי הפקיד?
   answer: 0
 - kind: intro_card
   item: w.baladiyye

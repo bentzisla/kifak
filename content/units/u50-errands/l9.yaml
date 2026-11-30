@@ -1,151 +1,149 @@
 id: u50.l9
-type: story
-titleHe: גלעד איבד את הכרטיס
-newItems: []
+type: frame
+titleHe: קנס, עיכוב ובית משפט
+newItems:
+- w.mukhaalafe
+- c.dafa3t
+- w.wasl
+- w.mahkame
+- w.qaanoon
+- c.laghet
+- w.ta2kheer
 reviewItems:
-- c.dayya3t
-- w.kart
+- c.3ala_hasab
+- w.maw3ed
+- c.laannu
+- w.mareed
+- f.mumkin_n2ajjil_X
+- w.bukra
+- w.bareed
+- w.tard
+- c.lissa_ma_ija
 - w.bank
-- c.irja3_bukra
-- w.hawiyye
-- c.biddi_ashab_fluus
-- c.ma_tkhaaf
-- c.ana_ma3ak
+- w.mu3aamale
+- c.biddi_adfa3
 exercises:
-- kind: story
-  titleHe: גלעד איבד את הכרטיס
-  sceneHe: הפסקת צהריים במשרד בחיפה. גלעד מחפש משהו בכל הכיסים.
-  lines:
-  - speaker: karim
-    text:
-      ar: جلعاد، شو مالك؟
-      heTranslit: גִ'לְעַאד, שוּ מַאלַכּ?
-    phrases:
-    - ar: جلعاد، شو مالك؟
-      he: גלעד, מה יש לך?
-  - speaker: gilad
-    text:
-      ar: ضيّعت كرت البنك!
-      heTranslit: צַ'יַּעְת כַּרְת אִלְבַּנְכּ!
-    phrases:
-    - ar: ضيّعت كرت البنك!
-      he: איבדתי את הכרטיס של הבנק!
-    check:
-      kind: meaning
-      promptHe: מה גלעד איבד?
-      optionsHe:
-      - את כרטיס הבנק
-      - את תעודת הזהות
-      - את הטלפון
-      - את המפתח
-      answer: 0
-  - speaker: karim
-    text:
-      ar: ما تخاف. احكي مع البنك.
-      heTranslit: מַא תְח'ַאף. אִחְכִּי מַע אִלְבַּנְכּ.
-    phrases:
-    - ar: ما تخاف.
-      he: אל תפחד.
-    - ar: احكي مع البنك.
-      he: דבר עם הבנק.
-  - speaker: gilad
-    text:
-      ar: 'حكيت. الموظّف قال: ارجع بكرا مع الهويّة.'
-      heTranslit: 'חַכֵּית. אִלְמְוַט''ַּף אַאל: אִרְגַ''ע בֻּכְּרַא מַע אִלְהֻוִיֶּה.'
-    phrases:
-    - ar: حكيت.
-      he: דיברתי.
-    - ar: 'الموظّف قال: ارجع بكرا مع الهويّة.'
-      he: 'הפקיד אמר: תחזור מחר עם תעודת הזהות.'
-    check:
-      kind: build
-      distractors:
-      - طرد
-      - طابع
-  - speaker: karim
-    text:
-      ar: طيّب، ما في مشكلة.
-      heTranslit: טַיֶּבּ, מַא פִי מֻשְכְּלֶה.
-    phrases:
-    - ar: طيّب، ما في مشكلة.
-      he: טוב, אין בעיה.
-  - speaker: gilad
-    text:
-      ar: بس بدّي أسحب فلوس اليوم، وما معي ولا شيكل!
-      heTranslit: בַּס בִּדִּי אַסְחַבּ פְלוּס אִלְיוֹם, וּמַא מַעִי וַלַא שֵיכֶּל!
-    phrases:
-    - ar: بس بدّي أسحب فلوس اليوم،
-      he: אבל אני צריך למשוך כסף היום,
-    - ar: وما معي ولا شيكل!
-      he: ואין לי אף שקל!
-    check:
-      kind: meaning
-      promptHe: למה גלעד לחוץ?
-      optionsHe:
-      - אין לו כסף היום
-      - הבנק סגור
-      - הוא מאחר לישיבה
-      - הוא איבד את תעודת הזהות
-      answer: 0
-  - speaker: karim
-    text:
-      ar: ولا يهمّك، أنا معك. قدّيش بدّك؟
-      heTranslit: וַלַא יְהִמַּכּ, אַנַא מַעַכּ. אַדֵּיש בִּדַּכּ?
-    phrases:
-    - ar: ولا يهمّك، أنا معك.
-      he: אל תדאג, אני איתך.
-    - ar: قدّيش بدّك؟
-      he: כמה אתה צריך?
-    check:
-      kind: reply
-      distractors:
-      - ar: وصل الطرد.
-        heTranslit: וִצֵל אִטַּרְד.
-      - ar: ألف مبروك!
-        heTranslit: אַלְף מַבְּרוּכּ!
-  - speaker: gilad
-    text:
-      ar: ميّة شيكل بس، لبكرا.
-      heTranslit: מִיֶּה שֵיכֶּל בַּס, לְבֻּכְּרַא.
-    phrases:
-    - ar: ميّة شيكل بس، لبكرا.
-      he: רק מאה שקל, עד מחר.
-  - speaker: karim
-    text:
-      ar: تفضّل.
-      heTranslit: תְפַצַּ'ל.
-    phrases:
-    - ar: تفضّل.
-      he: בבקשה.
-  - speaker: gilad
-    text:
-      ar: يسلمو يا كريم! لولاك...
-      heTranslit: יִסְלַמוּ יַא כַּרִים! לַוְלַאכּ...
-    phrases:
-    - ar: يسلمو يا كريم!
-      he: תודה, כרים!
-    - ar: لولاك...
-      he: אלמלא אתה...
-- kind: translate_select
-  promptHe: מה גלעד צריך להביא מחר לבנק?
+- kind: intro_card
+  item: w.mukhaalafe
+- kind: intro_card
+  item: c.dafa3t
+- kind: intro_card
+  item: w.wasl
+- kind: listen_select
+  prompt:
+    ar: دفعت المخالفة، وهاد الوصل.
+    heTranslit: דַפַעְת אִלְמֻח'ַאלַפֶה, וּהַאד אִלְוַצְל.
+    speaker: gilad
   options:
-  - ar: الهويّة.
-    heTranslit: אִלְהֻוִיֶּה.
-  - ar: الكرت.
-    heTranslit: אִלְכַּרְת.
-  - ar: ميّة شيكل.
-    heTranslit: מִיֶּה שֵיכֶּל.
-  - ar: طرد.
-    heTranslit: טַרְד.
+  - שילמתי את הדוח, והנה הקבלה.
+  - שילמתי את הדוח, אבל איבדתי את הקבלה.
+  - עוד לא שילמתי את הדוח, הנה הוא.
+  - שילמתי את האגרה, והנה הקבלה.
   answer: 0
+  explainHe: '{ar:دفعت} = שילמתי, {ar:المخالفة} = הדוח (הקנס), ו-{ar:الوصل} = הקבלה. {ar:وهاد} = והנה, וזה.'
+- kind: intro_card
+  item: w.mahkame
+- kind: intro_card
+  item: w.qaanoon
+- kind: read_select
+  prompt:
+    ar: المخالفة مش حسب القانون، وأنا بروح على المحكمة!
+    heTranslit: אִלְמֻח'ַאלַפֶה מִש חַסַבּ אִלְאַאנוּן, וּאַנַא בְּרוּח עַלַא אִלְמַחְכַּמֶה!
+    speaker: gilad
+  options:
+  - הדוח לא לפי החוק, ואני הולך לבית המשפט!
+  - הדוח לפי החוק, ואני לא הולך לבית המשפט.
+  - הדוח לא לפי החוק, ואני הולך לעירייה!
+  - שילמתי את הדוח, כי ככה החוק.
+  answer: 0
+  explainHe: '{ar:حسب القانون} = לפי החוק, ו-{ar:المحكمة} = בית המשפט. {ar:بروح على} = אני הולך ל-.'
+- kind: intro_card
+  item: c.laghet
+- kind: intro_card
+  item: w.ta2kheer
+- kind: tip_card
+  titleHe: ביטלתי או דחיתי?
+  bodyHe: |-
+    {ar:لغيت} = ביטלתי: התור כבר לא קיים.
+    ואם רק רוצים להזיז אותו, שואלים {ar:ممكن نأجّل؟} = אפשר לדחות?
+  examples:
+  - ar: لغيت الموعد، لأنّو كنت مريض.
+    heTranslit: לַע'ֵית אִלְמַוְעֵד, לַאַנּוּ כֻּנְת מַרִיץ'.
+    meaningHe: ביטלתי את התור, כי הייתי חולה.
+    speaker: karim
+  - ar: ممكن نأجّل الموعد لبكرا؟
+    heTranslit: מֻמְכִּן נְאַגֵּ'ל אִלְמַוְעֵד לַבֻּכְּרַא?
+    meaningHe: אפשר לדחות את התור למחר?
+    speaker: samira
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مخالفة
+      heTranslit: מֻח'ַאלַפֶה
+    he: דוח (קנס)
+  - ar:
+      ar: وصل
+      heTranslit: וַצְל
+    he: קבלה
+  - ar:
+      ar: محكمة
+      heTranslit: מַחְכַּמֶה
+    he: בית משפט
+  - ar:
+      ar: قانون
+      heTranslit: אַאנוּן
+    he: חוק
+  - ar:
+      ar: تأخير
+      heTranslit: תַאְח'ִיר
+    he: עיכוב
+- kind: tile_build
+  promptHe: ביטלתי את התור, כי יש עיכוב
+  answer:
+    ar: لغيت الموعد، لأنّو في تأخير.
+    heTranslit: לַע'ֵית אִלְמַוְעֵד, לַאַנּוּ פִי תַאְח'ִיר.
+  distractors:
+  - محكمة
+  - وصل
+- kind: listen_type
+  audio:
+    ar: في تأخير بالبريد، والطرد لسّا ما إجا.
+    heTranslit: פִי תַאְח'ִיר בִּלְבַּרִיד, וּאִטַּרְד לִסַּא מַא אִגַ'א.
+    speaker: umm_samir
+  answers:
+  - في تأخير بالبريد والطرد لسا ما إجا
+  meaningHe: (אום סמיר) יש עיכוב בדואר, והחבילה עוד לא הגיעה.
+- kind: type_ar
+  promptHe: חוק
+  answers:
+  - قانون
+  answersTranslit:
+  - אאנון
+- kind: say_he_to_ar
+  promptHe: ביטלתי את התור בבנק
+  target:
+    ar: لغيت الموعد بالبنك.
+    heTranslit: לַע'ֵית אִלְמַוְעֵד בִּלְבַּנְכּ.
+- kind: say_he_to_ar
+  promptHe: לפי החוק, צריך קבלה
+  target:
+    ar: على حسب القانون، لازم وصل.
+    heTranslit: עַלַא חַסַבּ אִלְאַאנוּן, לַאזִם וַצְל.
 - kind: speak_respond
   questionAudio:
-    ar: ضيّعت كرت البنك!
-    heTranslit: צַ'יַּעְת כַּרְת אִלְבַּנְכּ!
-    speaker: gilad
+    ar: ليش لغيت الموعد؟ / ليش لغيتي الموعد؟
+    heTranslit: לֵיש לַע'ֵית אִלְמַוְעֵד? / לֵיש לַע'ֵיתִי אִלְמַוְעֵד?
+    speaker: karim
+    byGender:
+      m:
+        ar: ليش لغيت الموعد؟
+        heTranslit: לֵיש לַע'ֵית אִלְמַוְעֵד?
+      f:
+        ar: ليش لغيتي الموعد؟
+        heTranslit: לֵיש לַע'ֵיתִי אִלְמַוְעֵד?
   expected:
-  - ar: ما تخاف. احكي مع البنك.
-    heTranslit: מַא תְח'ַאף. אִחְכִּי מַע אִלְבַּנְכּ.
-  - ar: ولا يهمّك، أنا معك.
-    heTranslit: וַלַא יְהִמַּכּ, אַנַא מַעַכּ.
-  promptHe: 'גלעד איבד את הכרטיס. {הרגע|הרגיעי} אותו כמו כרים: אל תפחד, דבר עם הבנק.'
+  - ar: لأنّو في تأخير بالمعاملة.
+    heTranslit: לַאַנּוּ פִי תַאְח'ִיר בִּלְמֻעַאמַלֶה.
+  - ar: في تأخير بالمعاملة.
+    heTranslit: פִי תַאְח'ִיר בִּלְמֻעַאמַלֶה.
+  promptHe: 'כרים שואל למה ביטלת את התור. {ענה|עני}: כי יש עיכוב בהליך.'

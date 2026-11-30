@@ -19,12 +19,12 @@ exercises:
   item: c.uktub_ismak
 - kind: listen_select
   prompt:
-    ar: في غلط بالحساب.
-    heTranslit: פִי ע'ַלַט בִּלְחְסַאבּ.
+    ar: أكيد في غلط بالحساب.
+    heTranslit: אַכִּיד פִי ע'ַלַט בִּלְחְסַאבּ.
     speaker: gilad
   options:
-  - יש טעות בחשבון.
-  - אין כסף בחשבון.
+  - בטוח יש טעות בחשבון.
+  - בטוח אין כסף בחשבון.
   - החשבון נסגר.
   - פתחתי חשבון.
   answer: 0
@@ -54,7 +54,7 @@ exercises:
     - ar: مين آخر واحد؟
       heTranslit: מִין אַאח'ִר וַאחַד?
     answer: 0
-    hintHe: '{אמור|אמרי} שיש טעות בחשבון.'
+    hintHe: שלום. יש טעות בחשבון.
   - speaker: gilad
     text:
       ar: طيّب. معك الهويّة؟ / طيّب. معِك الهويّة؟
@@ -91,7 +91,7 @@ exercises:
     distractors:
     - طرد
     - كرت
-    hintHe: איפה אני חותם?
+    hintHe: איפה {אני חותם|אני חותמת}?
   - speaker: gilad
     text:
       ar: وقّع هون. بكرا كلّ إشي منيح. / وقّعي هون. بكرا كلّ إشي منيح.
@@ -108,7 +108,7 @@ exercises:
       ar: يسلمو كتير!
       heTranslit: יִסְלַמוּ כְּתִיר!
     userTask: speak
-    hintHe: '{אמור|אמרי}: תודה רבה!'
+    hintHe: תודה רבה!
 - kind: translate_select
   promptHe: יש טעות בחשבון
   options:
@@ -122,10 +122,10 @@ exercises:
     heTranslit: אִלְחְסַאבּ לַוּ סַמַחְת.
   answer: 0
 - kind: say_he_to_ar
-  promptHe: יש טעות
+  promptHe: יש טעות בטופס
   target:
-    ar: في غلط.
-    heTranslit: פִי ע'ַלַט.
+    ar: في غلط بالورقة.
+    heTranslit: פִי ע'ַלַט בִּלְוַרַאַה.
 - kind: tile_build
   promptHe: '{כתוב|כתבי} את השם שלך כאן'
   answer:

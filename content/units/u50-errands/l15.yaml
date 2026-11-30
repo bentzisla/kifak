@@ -1,0 +1,181 @@
+id: u50.l15
+type: real_life
+titleHe: בסניף הדואר
+newItems: []
+reviewItems:
+- w.tard
+- c.wisil_ettard
+- c.3abbi_elwara2a
+- w.taabe3
+- c.uktub_ismak
+- c.waqqe3_hon
+- w.3unwaan
+- c.meen_akhir_wahad
+exercises:
+- kind: tip_card
+  titleHe: לאסוף חבילה
+  bodyHe: |-
+    באים עם תעודת זהות, ושואלים:
+    - {ar:وصل الطرد؟} = הגיעה החבילה?
+    הפקיד אומר: {ar:اكتب اسمك} ו-{ar:وقّع هون}.
+  examples:
+  - ar: وصل طرد باسمي؟
+    heTranslit: וִצֵל טַרְד בִּאִסְמִי?
+    meaningHe: הגיעה חבילה על שמי?
+    speaker: shir
+- kind: dialogue
+  lines:
+  - speaker: shir
+    text:
+      ar: أهلا. إجا دورك. / أهلا. إجا دورِك.
+      heTranslit: אַהְלַן. אִגַ'א דוֹרַכּ. / אַהְלַן. אִגַ'א דוֹרִכּ.
+      byGender:
+        m:
+          ar: أهلا. إجا دورك.
+          heTranslit: אַהְלַן. אִגַ'א דוֹרַכּ.
+        f:
+          ar: أهلا. إجا دورِك.
+          heTranslit: אַהְלַן. אִגַ'א דוֹרִכּ.
+  - speaker: user
+    text:
+      ar: مرحبا. وصل الطرد؟
+      heTranslit: מַרְחַבַּא. וִצֵל אִטַּרְד?
+    userTask: say
+    hintHe: שלום. הגיעה החבילה?
+  - speaker: shir
+    text:
+      ar: شو اسمك؟ / شو اسمِك؟
+      heTranslit: שוּ אִסְמַכּ? / שוּ אִסְמִכּ?
+      byGender:
+        m:
+          ar: شو اسمك؟
+          heTranslit: שוּ אִסְמַכּ?
+        f:
+          ar: شو اسمِك؟
+          heTranslit: שוּ אִסְמִכּ?
+  - speaker: user
+    text:
+      ar: اسمي دانيال. / اسمي دانيالا.
+      heTranslit: אִסְמִי דַּאנְיַאל. / אִסְמִי דַּאנְיַאלַא.
+      byGender:
+        m:
+          ar: اسمي دانيال.
+          heTranslit: אִסְמִי דַּאנְיַאל.
+        f:
+          ar: اسمي دانيالا.
+          heTranslit: אִסְמִי דַּאנְיַאלַא.
+    userTask: select
+    options:
+    - ar: اسمي دانيال. / اسمي دانيالا.
+      heTranslit: אִסְמִי דַּאנְיַאל. / אִסְמִי דַּאנְיַאלַא.
+      byGender:
+        m:
+          ar: اسمي دانيال.
+          heTranslit: אִסְמִי דַּאנְיַאל.
+        f:
+          ar: اسمي دانيالا.
+          heTranslit: אִסְמִי דַּאנְיַאלַא.
+    - ar: ضيّعت الكرت.
+      heTranslit: צַ'יַּעְת אִלְכַּרְת.
+    - ar: بدّي طابع.
+      heTranslit: בִּדִּי טַאבֵּע.
+    answer: 0
+    hintHe: '{קוראים לי דניאל.|קוראים לי דניאלה.}'
+  - speaker: shir
+    text:
+      ar: آه، وصل. عبّي الورقة، واكتب اسمك. / آه، وصل. عبّي الورقة، واكتبي اسمِك.
+      heTranslit: אַהּ, וִצֵל. עַבִּי אִלְוַרַאַה, וּאֻכְּתֹבּ אִסְמַכּ. / אַהּ, וִצֵל. עַבִּי אִלְוַרַאַה, וּאֻכְּתְבִּי אִסְמִכּ.
+      byGender:
+        m:
+          ar: آه، وصل. عبّي الورقة، واكتب اسمك.
+          heTranslit: אַהּ, וִצֵל. עַבִּי אִלְוַרַאַה, וּאֻכְּתֹבּ אִסְמַכּ.
+        f:
+          ar: آه، وصل. عبّي الورقة، واكتبي اسمِك.
+          heTranslit: אַהּ, וִצֵל. עַבִּי אִלְוַרַאַה, וּאֻכְּתְבִּי אִסְמִכּ.
+  - speaker: user
+    text:
+      ar: وين بوقّع؟
+      heTranslit: וֵין בְּוַאֵּע?
+    userTask: tile_build
+    distractors:
+    - طرد
+    - حساب
+    hintHe: איפה {אני חותם|אני חותמת}?
+  - speaker: shir
+    text:
+      ar: هون. وهاد الطرد.
+      heTranslit: הוֹן. וּהַאד אִטַּרְד.
+  - speaker: user
+    text:
+      ar: يسلمو كتير!
+      heTranslit: יִסְלַמוּ כְּתִיר!
+    userTask: speak
+    hintHe: תודה רבה!
+- kind: listen_select
+  prompt:
+    ar: آه، وصل الطرد مبارح.
+    heTranslit: אַהּ, וִצֵל אִטַּרְד מְבַּארֵח.
+    speaker: shir
+  options:
+  - כן, החבילה הגיעה אתמול.
+  - לא, החבילה לא הגיעה אתמול.
+  - החבילה תגיע מחר.
+  - אין חבילה על שמך.
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: شير بتشتغل بالبوسطة، ودانيال بدّو طرد.
+    heTranslit: שִׁיר בְּתִשְתְע'ֵל בִּלְבּוֹסְטַה, וּדַּאנְיַאל בִּדּוֹ טַרְד.
+  options:
+  - שיר עובדת בדואר, ודניאל רוצה חבילה.
+  - שיר שלחה חבילה לדניאל.
+  - דניאל עובד בדואר.
+  - שיר ודניאל בתור בבנק.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: הגיעה החבילה?
+  target:
+    ar: وصل الطرد؟
+    heTranslit: וִצֵל אִטַּרְד?
+- kind: tile_build
+  promptHe: '{מלא|מלאי} את הטופס, ו{כתוב|כתבי} את השם שלך'
+  answer:
+    ar: عبّي الورقة، واكتب اسمك. / عبّي الورقة، واكتبي اسمِك.
+    heTranslit: עַבִּי אִלְוַרַאַה, וּאֻכְּתֹבּ אִסְמַכּ. / עַבִּי אִלְוַרַאַה, וּאֻכְּתְבִּי אִסְמִכּ.
+    byGender:
+      m:
+        ar: عبّي الورقة، واكتب اسمك.
+        heTranslit: עַבִּי אִלְוַרַאַה, וּאֻכְּתֹבּ אִסְמַכּ.
+      f:
+        ar: عبّي الورقة، واكتبي اسمِك.
+        heTranslit: עַבִּי אִלְוַרַאַה, וּאֻכְּתְבִּי אִסְמִכּ.
+  distractors:
+  - طابع
+  - حساب
+- kind: type_ar
+  promptHe: בול
+  answers:
+  - طابع
+- kind: say_he_to_ar
+  promptHe: מי אחרון בתור?
+  target:
+    ar: مين آخر واحد بالدور؟
+    heTranslit: מִין אַאח'ִר וַאחַד בִּדּוֹר?
+- kind: speak_respond
+  questionAudio:
+    ar: شو بدّك اليوم؟ / شو بدّك اليوم؟
+    heTranslit: שוּ בִּדַּכּ אִלְיוֹם? / שוּ בִּדִּכּ אִלְיוֹם?
+    speaker: shir
+    byGender:
+      m:
+        ar: شو بدّك اليوم؟
+        heTranslit: שוּ בִּדַּכּ אִלְיוֹם?
+      f:
+        ar: شو بدّك اليوم؟
+        heTranslit: שוּ בִּדִּכּ אִלְיוֹם?
+  expected:
+  - ar: وصل الطرد؟
+    heTranslit: וִצֵל אִטַּרְד?
+  - ar: بدّي طابع.
+    heTranslit: בִּדִּי טַאבֵּע.
+  promptHe: שיר בדלפק שואלת מה {אתה צריך|את צריכה}. {שאל|שאלי} אם החבילה הגיעה.

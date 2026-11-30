@@ -1043,47 +1043,47 @@ words:
   - { level: B1, ar: حلّ, he: פתרון, plan: u42 }
   # B1+ (Section 6, docs/07 §5); its full list is still to write. These are the words the B1 list planned for the
   # errands and trips units, which ADR 0034 moved from u41-u42 to u50-u51.
-  # Planned: u50 (סידורים ובירוקרטיה, docs/07 §5)
+  # u50 (סידורים ובירוקרטיה, docs/07 §5): every planned word is taught (2026-11-30)
   - { level: B1+, ar: بلدية, he: עירייה, items: [w.baladiyye] }
-  - { level: B1+, ar: بريد, he: דואר, plan: u50 }
-  - { level: B1+, ar: دور, he: תור, plan: u50 }
-  - { level: B1+, ar: طلب, he: בקשה, plan: u50 }
-  - { level: B1+, ar: نموذج, he: טופס, plan: u50 }
+  - { level: B1+, ar: بريد, he: דואר, items: [w.bareed] }
+  - { level: B1+, ar: دور, he: תור, items: [c.ween_eddor], lemma: true }
+  - { level: B1+, ar: طلب, he: בקשה, items: [c.addamt_talab] }
+  - { level: B1+, ar: نموذج, he: טופס, items: [w.namoozaj] }
   - { level: B1+, ar: توقيع, he: חתימה, items: [w.tawqee3] }
-  - { level: B1+, ar: وقّع, he: חתם, plan: u50 }
-  - { level: B1+, ar: جواز سفر, he: דרכון, plan: u50 }
-  - { level: B1+, ar: رخصة, he: רישיון, plan: u50 }
-  - { level: B1+, ar: شهادة ميلاد, he: תעודת לידה, plan: u50 }
-  - { level: B1+, ar: ختم, he: חותמת, plan: u50 }
+  - { level: B1+, ar: وقّع, he: חתם, items: [c.waqqe3_hon] }
+  - { level: B1+, ar: جواز سفر, he: דרכון, items: [w.jawaaz_safar] }
+  - { level: B1+, ar: رخصة, he: רישיון, items: [w.rukhsa] }
+  - { level: B1+, ar: شهادة ميلاد, he: תעודת לידה, items: [c.shahaadet_milaad] }
+  - { level: B1+, ar: ختم, he: חותמת, items: [w.khatm] }
   - { level: B1+, ar: نسخة, he: העתק, items: [w.nuskha] }
-  - { level: B1+, ar: أصلي, he: מקורי, plan: u50 }
-  - { level: B1+, ar: رسوم, he: אגרה, plan: u50 }
-  - { level: B1+, ar: وصل, he: קבלה (על תשלום), plan: u50 }
+  - { level: B1+, ar: أصلي, he: מקורי, items: [w.asli] }
+  - { level: B1+, ar: رسوم, he: אגרה, items: [w.rusoom] }
+  - { level: B1+, ar: وصل, he: קבלה (על תשלום), items: [w.wasl] }
   - { level: B1+, ar: حساب, he: חשבון, items: [w.hsaab] }
-  - { level: B1+, ar: حوالة, he: העברה (בנקאית), plan: u50 }
-  - { level: B1+, ar: قرض, he: הלוואה, plan: u50 }
-  - { level: B1+, ar: شيك, he: "צ'ק", plan: u50 }
-  - { level: B1+, ar: سحب, he: משך (כסף), plan: u50 }
-  - { level: B1+, ar: مخالفة, he: "דוח, קנס", plan: u50 }
-  - { level: B1+, ar: طابع, he: בול, plan: u50 }
+  - { level: B1+, ar: حوالة, he: העברה (בנקאית), items: [w.hawaale] }
+  - { level: B1+, ar: قرض, he: הלוואה, items: [w.qard] }
+  - { level: B1+, ar: شيك, he: "צ'ק", items: [w.sheek] }
+  - { level: B1+, ar: سحب, he: משך (כסף), items: [c.biddi_ashab_fluus], lemma: true }
+  - { level: B1+, ar: مخالفة, he: "דוח, קנס", items: [w.mukhaalafe] }
+  - { level: B1+, ar: طابع, he: בול, items: [w.taabe3] }
   - { level: B1+, ar: طرد, he: חבילה, items: [w.tard] }
-  - { level: B1+, ar: مغلّف, he: מעטפה, plan: u50 }
-  - { level: B1+, ar: عبّى, he: מילא (טופס), plan: u50 }
-  - { level: B1+, ar: قدّم, he: הגיש, plan: u50 }
-  - { level: B1+, ar: استلم, he: קיבל (לידיו), plan: u50 }
-  - { level: B1+, ar: جدّد, he: חידש, plan: u50 }
-  - { level: B1+, ar: ألغى, he: ביטל, plan: u50 }
-  - { level: B1+, ar: أجّل, he: דחה, plan: u50 }
-  - { level: B1+, ar: تأخير, he: עיכוב, plan: u50 }
-  - { level: B1+, ar: محكمة, he: בית משפט, plan: u50 }
-  - { level: B1+, ar: قانون, he: חוק, plan: u50 }
-  - { level: B1+, ar: رسمي, he: רשמי, plan: u50 }
-  - { level: B1+, ar: معاملة, he: "טיפול בבקשה, הליך", plan: u50 }
-  - { level: B1+, ar: تأمين وطني, he: ביטוח לאומי, plan: u50 }
+  - { level: B1+, ar: مغلّف, he: מעטפה, items: [w.mghallaf] }
+  - { level: B1+, ar: عبّى, he: מילא (טופס), items: [c.3abbi_elwara2a] }
+  - { level: B1+, ar: قدّم, he: הגיש, items: [c.addamt_talab], lemma: true }
+  - { level: B1+, ar: استلم, he: קיבל (לידיו), items: [c.istalamt], lemma: true }
+  - { level: B1+, ar: جدّد, he: חידש, items: [c.biddi_ajaddid], lemma: true }
+  - { level: B1+, ar: ألغى, he: ביטל, items: [c.laghet], lemma: true }
+  - { level: B1+, ar: أجّل, he: דחה, items: [f.mumkin_n2ajjil_X], lemma: true }
+  - { level: B1+, ar: تأخير, he: עיכוב, items: [w.ta2kheer] }
+  - { level: B1+, ar: محكمة, he: בית משפט, items: [w.mahkame] }
+  - { level: B1+, ar: قانون, he: חוק, items: [w.qaanoon] }
+  - { level: B1+, ar: رسمي, he: רשמי, items: [w.rasmi] }
+  - { level: B1+, ar: معاملة, he: "טיפול בבקשה, הליך", items: [w.mu3aamale] }
+  - { level: B1+, ar: تأمين وطني, he: ביטוח לאומי, items: [c.etta2meen_elwatani], lemma: true }
   - { level: B1+, ar: كهربا, he: חשמל, items: [w.kahraba] }
-  - { level: B1+, ar: موافقة, he: אישור, plan: u50 }
+  - { level: B1+, ar: موافقة, he: אישור, items: [w.muwaafaqa] }
   - { level: B1+, ar: ناقص, he: חסר, items: [c.naa2esni_wara2a, c.naa2sak, c.naa2so], lemma: true }
-  - { level: B1+, ar: منتهي, he: "פג תוקף, נגמר", plan: u50 }
+  - { level: B1+, ar: منتهي, he: "פג תוקף, נגמר", items: [w.mintihi] }
   # Planned: u51 (טיולים ומזג אוויר, docs/07 §5)
   - { level: B1+, ar: طقس, he: מזג אוויר, plan: u51 }
   - { level: B1+, ar: شتّت, he: ירד גשם, plan: u51 }

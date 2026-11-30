@@ -86,10 +86,10 @@ exercises:
   - طرد
   - حساب
 - kind: say_he_to_ar
-  promptHe: איבדתי את הכרטיס
+  promptHe: איבדתי את הכרטיס אתמול
   target:
-    ar: ضيّعت الكرت.
-    heTranslit: צַ'יַּעְת אִלְכַּרְת.
+    ar: ضيّعت الكرت مبارح.
+    heTranslit: צַ'יַּעְת אִלְכַּרְת מְבַּארֵח.
 - kind: say_he_to_ar
   promptHe: חסר לי מסמך
   target:

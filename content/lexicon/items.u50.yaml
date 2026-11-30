@@ -390,3 +390,398 @@ items:
   tags:
   - u50
   reviewStatus: draft
+- id: w.jawaaz_safar
+  kind: word
+  text:
+    ar: جواز سفر
+    heTranslit: ג'ַוַאז סַפַר
+  he:
+  - דרכון
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u50.l6
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.mintihi
+  kind: word
+  text:
+    ar: منتهي / منتهية
+    heTranslit: מִנְתִהִי / מִנְתִהְיֶה
+  he:
+  - פג תוקף / פגת תוקף
+  - נגמר / נגמרה
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u50.l6
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.rukhsa
+  kind: word
+  text:
+    ar: رخصة
+    heTranslit: רֻח'ְצַה
+  he:
+  - רישיון
+  - רישיון נהיגה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u50.l6
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.biddi_ajaddid
+  kind: chunk
+  text:
+    ar: بدّي أجدّد
+    heTranslit: בִּדִּי אַג'ַדֵּד
+  he:
+  - אני רוצה לחדש
+  - אני צריך לחדש
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u50.l6
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.shahaadet_milaad
+  kind: chunk
+  text:
+    ar: شهادة ميلاد
+    heTranslit: שַהַאדֶת מִילַאד
+  he:
+  - תעודת לידה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u50.l6
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.asli
+  kind: word
+  text:
+    ar: أصلي / أصليّة
+    heTranslit: אַצְלִי / אַצְלִיֶּה
+  he:
+  - מקורי / מקורית
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u50.l6
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.rasmi
+  kind: word
+  text:
+    ar: رسمي / رسميّة
+    heTranslit: רַסְמִי / רַסְמִיֶּה
+  he:
+  - רשמי / רשמית
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u50.l6
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.bareed
+  kind: word
+  text:
+    ar: بريد
+    heTranslit: בַּרִיד
+  he:
+  - דואר
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u50.l7
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.mghallaf
+  kind: word
+  text:
+    ar: مغلّف
+    heTranslit: מְע'ַלַּף
+  he:
+  - מעטפה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u50.l7
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.istalamt
+  kind: chunk
+  text:
+    ar: استلمت
+    heTranslit: אִסְתַלַמְת
+  he:
+  - קיבלתי (לידיים)
+  - אספתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u50.l7
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.hawaale
+  kind: word
+  text:
+    ar: حوالة
+    heTranslit: חַוַאלֶה
+  he:
+  - העברה (בנקאית)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u50.l7
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.sheek
+  kind: word
+  text:
+    ar: شيك
+    heTranslit: שֵיכּ
+  he:
+  - צ'ק
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u50.l7
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.qard
+  kind: word
+  text:
+    ar: قرض
+    heTranslit: אַרְצ'
+  he:
+  - הלוואה
+  importance: 3
+  pos: noun
+  hearAlso:
+  - ar: قرض
+    heTranslit: קַרְצ'
+    region: גם כך אומרים, עם ק, כמו במילים "גבוהות"
+  audio: []
+  introducedIn: u50.l7
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.etta2meen_elwatani
+  kind: chunk
+  text:
+    ar: التأمين الوطني
+    heTranslit: אִתַּאְמִין אִלְוַטַנִי
+  he:
+  - הביטוח הלאומי
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u50.l8
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.mu3aamale
+  kind: word
+  text:
+    ar: معاملة
+    heTranslit: מֻעַאמַלֶה
+  he:
+  - הליך (במשרד), טיפול בבקשה
+  - תיק (בבירוקרטיה)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u50.l8
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.namoozaj
+  kind: word
+  text:
+    ar: نموذج
+    heTranslit: נַמוּזַג'
+  he:
+  - טופס
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u50.l8
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.khatm
+  kind: word
+  text:
+    ar: ختم
+    heTranslit: ח'ַתְם
+  he:
+  - חותמת
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u50.l8
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.muwaafaqa
+  kind: word
+  text:
+    ar: موافقة
+    heTranslit: מֻוַאפַאַה
+  he:
+  - אישור
+  - הסכמה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u50.l8
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.rusoom
+  kind: word
+  text:
+    ar: رسوم
+    heTranslit: רֻסוּם
+  he:
+  - אגרה
+  - דמי (טיפול, רישום)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u50.l8
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.haaris
+  kind: word
+  text:
+    ar: حارس
+    heTranslit: חַארֵס
+  he:
+  - שומר, מאבטח
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u50.l8
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.mukhaalafe
+  kind: word
+  text:
+    ar: مخالفة
+    heTranslit: מֻח'ַאלַפֶה
+  he:
+  - דוח (קנס)
+  - קנס
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u50.l9
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.dafa3t
+  kind: chunk
+  text:
+    ar: دفعت
+    heTranslit: דַפַעְת
+  he:
+  - שילמתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u50.l9
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.wasl
+  kind: word
+  text:
+    ar: وصل
+    heTranslit: וַצְל
+  he:
+  - קבלה (על תשלום)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u50.l9
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.mahkame
+  kind: word
+  text:
+    ar: محكمة
+    heTranslit: מַחְכַּמֶה
+  he:
+  - בית משפט
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u50.l9
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.qaanoon
+  kind: word
+  text:
+    ar: قانون
+    heTranslit: אַאנוּן
+  he:
+  - חוק
+  importance: 2
+  pos: noun
+  hearAlso:
+  - ar: قانون
+    heTranslit: קַאנוּן
+    region: גם כך אומרים, עם ק, כמו במילים "גבוהות"
+  audio: []
+  introducedIn: u50.l9
+  tags:
+  - u50
+  reviewStatus: draft
+- id: c.laghet
+  kind: chunk
+  text:
+    ar: لغيت
+    heTranslit: לַע'ֵית
+  he:
+  - ביטלתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u50.l9
+  tags:
+  - u50
+  reviewStatus: draft
+- id: w.ta2kheer
+  kind: word
+  text:
+    ar: تأخير
+    heTranslit: תַאְח'ִיר
+  he:
+  - עיכוב
+  - איחור
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u50.l9
+  tags:
+  - u50
+  reviewStatus: draft

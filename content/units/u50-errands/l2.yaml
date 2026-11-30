@@ -83,12 +83,12 @@ exercises:
   answers:
   - حساب
 - kind: say_he_to_ar
-  promptHe: אני רוצה למשוך כסף
+  promptHe: אני רוצה למשוך מאתיים שקל
   target:
-    ar: بدّي أسحب فلوس.
-    heTranslit: בִּדִּי אַסְחַבּ פְלוּס.
+    ar: بدّي أسحب ميتين شيكل.
+    heTranslit: בִּדִּי אַסְחַבּ מִיתֵין שֵיכֶּל.
 - kind: say_he_to_ar
-  promptHe: באמת שאני לא יודע
+  promptHe: באמת שאני לא {יודע|יודעת}
   target:
     ar: والله ما بعرف.
     heTranslit: וַלְלַה מַא בַּעְרֵף.

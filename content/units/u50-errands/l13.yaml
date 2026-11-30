@@ -1,0 +1,151 @@
+id: u50.l13
+type: story
+titleHe: גלעד איבד את הכרטיס
+newItems: []
+reviewItems:
+- c.dayya3t
+- w.kart
+- w.bank
+- c.irja3_bukra
+- w.hawiyye
+- c.biddi_ashab_fluus
+- c.ma_tkhaaf
+- c.ana_ma3ak
+exercises:
+- kind: story
+  titleHe: גלעד איבד את הכרטיס
+  sceneHe: הפסקת צהריים במשרד בחיפה. גלעד מחפש משהו בכל הכיסים.
+  lines:
+  - speaker: karim
+    text:
+      ar: جلعاد، شو مالك؟
+      heTranslit: גִ'לְעַאד, שוּ מַאלַכּ?
+    phrases:
+    - ar: جلعاد، شو مالك؟
+      he: גלעד, מה יש לך?
+  - speaker: gilad
+    text:
+      ar: ضيّعت كرت البنك!
+      heTranslit: צַ'יַּעְת כַּרְת אִלְבַּנְכּ!
+    phrases:
+    - ar: ضيّعت كرت البنك!
+      he: איבדתי את הכרטיס של הבנק!
+    check:
+      kind: meaning
+      promptHe: מה גלעד איבד?
+      optionsHe:
+      - את כרטיס הבנק
+      - את תעודת הזהות
+      - את הטלפון
+      - את המפתח
+      answer: 0
+  - speaker: karim
+    text:
+      ar: ما تخاف. احكي مع البنك.
+      heTranslit: מַא תְח'ַאף. אִחְכִּי מַע אִלְבַּנְכּ.
+    phrases:
+    - ar: ما تخاف.
+      he: אל תפחד.
+    - ar: احكي مع البنك.
+      he: דבר עם הבנק.
+  - speaker: gilad
+    text:
+      ar: 'حكيت. الموظّف قال: ارجع بكرا مع الهويّة.'
+      heTranslit: 'חַכֵּית. אִלְמְוַט''ַּף אַאל: אִרְגַ''ע בֻּכְּרַא מַע אִלְהֻוִיֶּה.'
+    phrases:
+    - ar: حكيت.
+      he: דיברתי.
+    - ar: 'الموظّف قال: ارجع بكرا مع الهويّة.'
+      he: 'הפקיד אמר: תחזור מחר עם תעודת הזהות.'
+    check:
+      kind: build
+      distractors:
+      - طرد
+      - طابع
+  - speaker: karim
+    text:
+      ar: طيّب، ما في مشكلة.
+      heTranslit: טַיֶּבּ, מַא פִי מֻשְכְּלֶה.
+    phrases:
+    - ar: طيّب، ما في مشكلة.
+      he: טוב, אין בעיה.
+  - speaker: gilad
+    text:
+      ar: بس بدّي أسحب فلوس اليوم، وما معي ولا شيكل!
+      heTranslit: בַּס בִּדִּי אַסְחַבּ פְלוּס אִלְיוֹם, וּמַא מַעִי וַלַא שֵיכֶּל!
+    phrases:
+    - ar: بس بدّي أسحب فلوس اليوم،
+      he: אבל אני צריך למשוך כסף היום,
+    - ar: وما معي ولا شيكل!
+      he: ואין לי אף שקל!
+    check:
+      kind: meaning
+      promptHe: למה גלעד לחוץ?
+      optionsHe:
+      - אין לו כסף היום
+      - הבנק סגור
+      - הוא מאחר לישיבה
+      - הוא איבד את תעודת הזהות
+      answer: 0
+  - speaker: karim
+    text:
+      ar: ولا يهمّك، أنا معك. قدّيش بدّك؟
+      heTranslit: וַלַא יְהִמַּכּ, אַנַא מַעַכּ. אַדֵּיש בִּדַּכּ?
+    phrases:
+    - ar: ولا يهمّك، أنا معك.
+      he: אל תדאג, אני איתך.
+    - ar: قدّيش بدّك؟
+      he: כמה אתה צריך?
+    check:
+      kind: reply
+      distractors:
+      - ar: وصل الطرد.
+        heTranslit: וִצֵל אִטַּרְד.
+      - ar: ألف مبروك!
+        heTranslit: אַלְף מַבְּרוּכּ!
+  - speaker: gilad
+    text:
+      ar: ميّة شيكل بس، لبكرا.
+      heTranslit: מִיֶּה שֵיכֶּל בַּס, לְבֻּכְּרַא.
+    phrases:
+    - ar: ميّة شيكل بس، لبكرا.
+      he: רק מאה שקל, עד מחר.
+  - speaker: karim
+    text:
+      ar: تفضّل.
+      heTranslit: תְפַצַּ'ל.
+    phrases:
+    - ar: تفضّل.
+      he: בבקשה.
+  - speaker: gilad
+    text:
+      ar: يسلمو يا كريم! لولاك...
+      heTranslit: יִסְלַמוּ יַא כַּרִים! לַוְלַאכּ...
+    phrases:
+    - ar: يسلمو يا كريم!
+      he: תודה, כרים!
+    - ar: لولاك...
+      he: אלמלא אתה...
+- kind: translate_select
+  promptHe: מה גלעד צריך להביא מחר לבנק?
+  options:
+  - ar: الهويّة.
+    heTranslit: אִלְהֻוִיֶּה.
+  - ar: الكرت.
+    heTranslit: אִלְכַּרְת.
+  - ar: ميّة شيكل.
+    heTranslit: מִיֶּה שֵיכֶּל.
+  - ar: طرد.
+    heTranslit: טַרְד.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: ضيّعت كرت البنك!
+    heTranslit: צַ'יַּעְת כַּרְת אִלְבַּנְכּ!
+    speaker: gilad
+  expected:
+  - ar: ما تخاف. احكي مع البنك.
+    heTranslit: מַא תְח'ַאף. אִחְכִּי מַע אִלְבַּנְכּ.
+  - ar: ولا يهمّك، أنا معك.
+    heTranslit: וַלַא יְהִמַּכּ, אַנַא מַעַכּ.
+  promptHe: 'גלעד איבד את הכרטיס. {הרגע|הרגיעי} אותו כמו כרים: אל תפחד, דבר עם הבנק.'

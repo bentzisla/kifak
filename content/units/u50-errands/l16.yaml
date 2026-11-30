@@ -1,0 +1,140 @@
+id: u50.l16
+type: grammar
+titleHe: לפתוח, למשוך, לשלוח
+newItems: []
+reviewItems:
+- c.biddi_aftah_hsaab
+- c.biddi_ashab_fluus
+- c.bib3at
+- c.biddi_adfa3
+- c.biddi_a3mal_maw3ed
+- f.biddi_X
+- w.hsaab
+exercises:
+- kind: tip_card
+  titleHe: '{ar:بدّي} + פועל'
+  bodyHe: |-
+    מה רוצים לעשות: {ar:بدّي} + פועל בלי {ar:ب}:
+    - {ar:بدّي أفتح} = אני רוצה לפתוח
+    - {ar:بدّي أسحب} = אני רוצה למשוך
+    - {ar:بدّي أبعت} = אני רוצה לשלוח
+  examples:
+  - ar: بدّي أبعت طرد لحيفا.
+    heTranslit: בִּדִּי אַבְּעַת טַרְד לְחֵיפַא.
+    meaningHe: אני רוצה לשלוח חבילה לחיפה.
+    speaker: shir
+- kind: listen_select
+  prompt:
+    ar: بدّي أبعت طرد لحيفا.
+    heTranslit: בִּדִּי אַבְּעַת טַרְד לְחֵיפַא.
+    speaker: shir
+  options:
+  - אני רוצה לשלוח חבילה לחיפה.
+  - הגיעה חבילה מחיפה.
+  - אני רוצה לנסוע לחיפה.
+  - שלחתי חבילה לחיפה.
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: بدّي أسحب فلوس.
+    heTranslit: בִּדִּי אַסְחַבּ פְלוּס.
+    speaker: gilad
+  gapIndex: 1
+  options:
+  - أسحب
+  - أفتح
+  - أبعت
+  answer: 0
+  meaningHe: אני רוצה למשוך כסף.
+  explainHe: למשוך = {ar:أسحب}. אחרי {ar:بدّي} בא הפועל בלי {ar:ب}.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بدّي أفتح
+      heTranslit: בִּדִּי אַפְתַח
+    he: אני רוצה לפתוח
+  - ar:
+      ar: بدّي أسحب
+      heTranslit: בִּדִּי אַסְחַבּ
+    he: אני רוצה למשוך
+  - ar:
+      ar: بدّي أبعت
+      heTranslit: בִּדִּי אַבְּעַת
+    he: אני רוצה לשלוח
+  - ar:
+      ar: بدّي أدفع
+      heTranslit: בִּדִּי אַדְפַע
+    he: אני רוצה לשלם
+- kind: tile_build
+  promptHe: אני רוצה לשלוח חבילה לחיפה
+  answer:
+    ar: بدّي أبعت طرد لحيفا.
+    heTranslit: בִּדִּי אַבְּעַת טַרְד לְחֵיפַא.
+  distractors:
+  - أسحب
+  - حساب
+- kind: say_he_to_ar
+  promptHe: אני רוצה לפתוח חשבון בבנק
+  target:
+    ar: بدّي أفتح حساب بالبنك.
+    heTranslit: בִּדִּי אַפְתַח חְסַאבּ בִּלְבַּנְכּ.
+- kind: translate_select
+  promptHe: אני רוצה לשלם
+  options:
+  - ar: بدّي أدفع.
+    heTranslit: בִּדִּי אַדְפַע.
+  - ar: بدّي أسحب فلوس.
+    heTranslit: בִּדִּי אַסְחַבּ פְלוּס.
+  - ar: بدّي أفتح حساب.
+    heTranslit: בִּדִּי אַפְתַח חְסַאבּ.
+  - ar: بدّي أبعت رسالة.
+    heTranslit: בִּדִּי אַבְּעַת רִסַאלֶה.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: אני רוצה לשלוח מכתב לאמא שלי
+  target:
+    ar: بدّي أبعت رسالة لإمّي.
+    heTranslit: בִּדִּי אַבְּעַת רִסַאלֶה לְאִמִּי.
+- kind: type_ar
+  promptHe: אני רוצה
+  answers:
+  - بدّي
+  - بدي
+  answersTranslit:
+  - בדי
+- kind: tile_build
+  promptHe: אני רוצה לקבוע תור בעירייה
+  answer:
+    ar: بدّي أعمل موعد بالبلديّة.
+    heTranslit: בִּדִּי אַעְמַל מַוְעֵד בִּלְבַּלַדִיֶּה.
+  distractors:
+  - أسحب
+  - طرد
+- kind: say_he_to_ar
+  promptHe: באמת שאני לא {יודע|יודעת}
+  target:
+    ar: والله ما بعرف.
+    heTranslit: וַלְלַה מַא בַּעְרֵף.
+- kind: speak
+  target:
+    ar: بدّي أسحب فلوس.
+    heTranslit: בִּדִּי אַסְחַבּ פְלוּס.
+  promptHe: 'אמרו בקול: אני רוצה למשוך כסף.'
+- kind: speak_respond
+  questionAudio:
+    ar: أهلا، تفضّل. شو بدّك؟ / أهلا، تفضّلي. شو بدّك؟
+    heTranslit: אַהְלַן, תְפַצַּ'ל. שוּ בִּדַּכּ? / אַהְלַן, תְפַצַּ'לִי. שוּ בִּדִּכּ?
+    speaker: rana
+    byGender:
+      m:
+        ar: أهلا، تفضّل. شو بدّك؟
+        heTranslit: אַהְלַן, תְפַצַּ'ל. שוּ בִּדַּכּ?
+      f:
+        ar: أهلا، تفضّلي. شو بدّك؟
+        heTranslit: אַהְלַן, תְפַצַּ'לִי. שוּ בִּדִּכּ?
+  expected:
+  - ar: بدّي أفتح حساب.
+    heTranslit: בִּדִּי אַפְתַח חְסַאבּ.
+  - ar: بدّي أسحب فلوس.
+    heTranslit: בִּדִּי אַסְחַבּ פְלוּס.
+  promptHe: הפקידה שואלת מה {אתה רוצה|את רוצה}. {ענה|עני} מה {אתה רוצה|את רוצה} לעשות.

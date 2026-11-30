@@ -25,14 +25,14 @@ exercises:
   item: c.wisil_ettard
 - kind: listen_select
   prompt:
-    ar: وصل الطرد؟
-    heTranslit: וִצֵל אִטַּרְד?
+    ar: وصل الطرد من إمّي؟
+    heTranslit: וִצֵל אִטַּרְד מִן אִמִּי?
     speaker: shir
   options:
-  - החבילה הגיעה?
-  - שלחת את החבילה?
-  - איפה המכתב?
-  - הדואר פתוח?
+  - החבילה מאמא שלי הגיעה?
+  - שלחת את החבילה לאמא שלי?
+  - איפה המכתב מאמא שלי?
+  - אמא שלי בדואר?
   answer: 0
 - kind: intro_card
   item: c.3abbi_elwara2a
@@ -95,10 +95,10 @@ exercises:
   answers:
   - طرد
 - kind: say_he_to_ar
-  promptHe: החבילה הגיעה?
+  promptHe: החבילה מחיפה הגיעה?
   target:
-    ar: وصل الطرد؟
-    heTranslit: וִצֵל אִטַּרְד?
+    ar: وصل الطرد من حيفا؟
+    heTranslit: וִצֵל אִטַּרְד מִן חֵיפַא?
 - kind: say_he_to_ar
   promptHe: אני מחכה כבר שעה
   target:
@@ -133,4 +133,4 @@ exercises:
     heTranslit: בִּדִּי טַאבֵּע.
   - ar: بستنّى طرد.
     heTranslit: בַּסְתַנַּא טַרְד.
-  promptHe: 'שיר שואלת מה {אתה צריך|את צריכה} מהדואר. {ענה|עני}: אני צריך בול.'
+  promptHe: 'שיר שואלת מה {אתה צריך|את צריכה} מהדואר. {ענה|עני}: {אני צריך|אני צריכה} בול.'

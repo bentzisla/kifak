@@ -1,135 +1,149 @@
 id: u50.l8
-type: grammar
-titleHe: חסר לי, חסר לו
-newItems: []
+type: frame
+titleHe: טפסים ואישורים
+newItems:
+- c.etta2meen_elwatani
+- w.mu3aamale
+- w.namoozaj
+- w.khatm
+- w.muwaafaqa
+- w.rusoom
+- w.haaris
 reviewItems:
+- c.lissa
+- w.jahez
+- w.mwazzaf
+- c.3abbi_elwara2a
+- w.baladiyye
+- w.mudeer
+- w.addesh
+- c.biddi_ajaddid
+- w.jawaaz_safar
+- w.bab
+- c.naa2sak
 - c.naa2esni_wara2a
-- w.wara2a
-- w.nuskha
-- w.hawiyye
-- c.dayya3t
-- w.kart
-- c.fi_ghalat
 exercises:
-- kind: tip_card
-  titleHe: חסר + סיומת
-  bodyHe: |-
-    {ar:ناقص} עם סיומת אומר למי חסר:
-    - {ar:ناقصني} = חסר לי
-    - {ar:ناقصك} = חסר לך
-    - {ar:ناقصو} = חסר לו
-  examples:
-  - ar: أبوي ناقصو ورقة.
-    heTranslit: אַבּוּי נַאאְצוֹ וַרַאַה.
-    meaningHe: לאבא שלי חסר מסמך.
-    speaker: samira
-  - ar: ناقصني ورقة.
-    heTranslit: נַאאְצְנִי וַרַאַה.
-    meaningHe: חסר לי מסמך.
-    speaker: abu_samir
-  - ar: ناقصك ورقة.
-    heTranslit: נַאאְצַכּ וַרַאַה.
-    meaningHe: חסר לך מסמך.
-    speaker: rana
+- kind: intro_card
+  item: c.etta2meen_elwatani
+- kind: intro_card
+  item: w.mu3aamale
 - kind: listen_select
   prompt:
-    ar: أبوي ناقصو ورقة.
-    heTranslit: אַבּוּי נַאאְצוֹ וַרַאַה.
-    speaker: samira
+    ar: المعاملة بالتأمين الوطني لسّا مش جاهزة.
+    heTranslit: אִלְמֻעַאמַלֶה בִּתַּאְמִין אִלְוַטַנִי לִסַּא מִש ג'ַאהְזֶה.
+    speaker: umm_samir
   options:
-  - לאבא שלי חסר מסמך.
-  - לי חסר מסמך.
-  - אבא שלי איבד את המסמך.
-  - לאבא שלי יש מסמך.
+  - ההליך בביטוח הלאומי עוד לא מוכן.
+  - ההליך בביטוח הלאומי כבר מוכן.
+  - הטופס של הביטוח הלאומי עוד לא מוכן.
+  - ההליך בעירייה עוד לא מוכן.
   answer: 0
-- kind: fill_gap
-  sentence:
-    ar: ناقصني نسخة من الهويّة.
-    heTranslit: נַאאְצְנִי נֻסְח'ַה מִן אִלְהֻוִיֶּה.
+  explainHe: '{ar:المعاملة} = ההליך, הטיפול בבקשה שלך במשרד, ו-{ar:التأمين الوطني} = הביטוח הלאומי. {ar:لسّا مش جاهزة} = עוד לא מוכנה.'
+- kind: intro_card
+  item: w.namoozaj
+- kind: intro_card
+  item: w.khatm
+- kind: read_select
+  prompt:
+    ar: 'الموظّف قال: عبّي النموذج، وبعدين لازم ختم من البلديّة.'
+    heTranslit: "אִלְמְוַט'ַּף אָאל: עַבִּי אִנַּמוּזַג', וּבַּעְדֵין לַאזִם ח'ַתְם מִן אִלְבַּלַדִיֶּה."
     speaker: abu_samir
-  gapIndex: 0
   options:
-  - ناقصني
-  - ناقصو
-  - ضيّعت
+  - 'הפקיד אמר: מלא את הטופס, ואחר כך צריך חותמת מהעירייה.'
+  - 'הפקיד אמר: מלא את הטופס, ולא צריך חותמת.'
+  - 'הפקיד אמר: חתום על הטופס, ותחזור מחר.'
+  - הפקיד מילא את הטופס, ושם עליו חותמת של העירייה.
   answer: 0
-  meaningHe: חסר לי העתק של תעודת הזהות.
-  explainHe: '{ar:ناقصني} = חסר לי: {ar:ني} = לי.'
+  explainHe: '{ar:النموذج} = הטופס, ו-{ar:ختم} = חותמת. {ar:عبّي} = מלא, כמו ב-{ar:عبّي الورقة}.'
+- kind: intro_card
+  item: w.muwaafaqa
+- kind: intro_card
+  item: w.rusoom
+- kind: intro_card
+  item: w.haaris
+- kind: tip_card
+  titleHe: הטופס צריך חותמת
+  bodyHe: |-
+    {ar:بدّي} = אני רוצה, וגם אני צריך.
+    וכך גם על דברים: {ar:بدّو} (על מילה בזכר) ו-{ar:بدها} (על מילה בנקבה) = צריך, צריכה.
+  examples:
+  - ar: النموذج بدّو ختم.
+    heTranslit: אִנַּמוּזַג' בִּדּוֹ ח'ַתְם.
+    meaningHe: הטופס צריך חותמת.
+    speaker: abu_samir
+  - ar: المعاملة بدها موافقة.
+    heTranslit: אִלְמֻעַאמַלֶה בִּדְּהַא מֻוַאפַאַה.
+    meaningHe: ההליך צריך אישור.
+    speaker: umm_samir
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: نموذج
+      heTranslit: נַמוּזַג'
+    he: טופס
+  - ar:
+      ar: ختم
+      heTranslit: ח'ַתְם
+    he: חותמת
+  - ar:
+      ar: موافقة
+      heTranslit: מֻוַאפַאַה
+    he: אישור
+  - ar:
+      ar: رسوم
+      heTranslit: רֻסוּם
+    he: אגרה
+  - ar:
+      ar: حارس
+      heTranslit: חַארֵס
+    he: שומר
 - kind: tile_build
-  promptHe: חסר לי העתק של תעודת הזהות
+  promptHe: הטופס צריך חותמת ואישור מהמנהל
   answer:
-    ar: ناقصني نسخة من الهويّة.
-    heTranslit: נַאאְצְנִי נֻסְח'ַה מִן אִלְהֻוִיֶּה.
+    ar: النموذج بدّو ختم وموافقة من المدير.
+    heTranslit: אִנַּמוּזַג' בִּדּוֹ ח'ַתְם וּמֻוַאפַאַה מִן אִלְמֻדִיר.
   distractors:
-  - ناقصو
-  - طرد
-- kind: say_he_to_ar
-  promptHe: לאבא שלי חסר מסמך
-  target:
-    ar: أبوي ناقصو ورقة.
-    heTranslit: אַבּוּי נַאאְצוֹ וַרַאַה.
-- kind: translate_select
-  promptHe: חסר לך מסמך
-  options:
-  - ar: ناقصك ورقة.
-    heTranslit: נַאאְצַכּ וַרַאַה.
-  - ar: ناقصني ورقة.
-    heTranslit: נַאאְצְנִי וַרַאַה.
-  - ar: ناقصو ورقة.
-    heTranslit: נַאאְצוֹ וַרַאַה.
-  - ar: معك ورقة.
-    heTranslit: מַעַכּ וַרַאַה.
-  answer: 0
-- kind: tile_build
-  promptHe: איבדתי את הכרטיס, ויש טעות בחשבון
-  answer:
-    ar: ضيّعت الكرت، وفي غلط بالحساب.
-    heTranslit: צַ'יַּעְת אִלְכַּרְת, וּפִי ע'ַלַט בִּלְחְסַאבּ.
-  distractors:
-  - طابع
-  - ناقصو
-- kind: say_he_to_ar
-  promptHe: חסר לי מסמך
-  target:
-    ar: ناقصني ورقة.
-    heTranslit: נַאאְצְנִי וַרַאַה.
-- kind: type_ar
-  promptHe: העתק
+  - رسوم
+  - حارس
+- kind: listen_type
+  audio:
+    ar: قدّيش الرسوم عشان أجدّد الجواز؟
+    heTranslit: אַדֵּיש אִרֻּסוּם עַשַּׁאן אַג'ַדֵּד אִלְג'ַוַאז?
+    speaker: karim
   answers:
-  - نسخة
-- kind: tile_build
-  promptHe: אני רוצה לפתוח חשבון, אבל חסר לי מסמך
-  answer:
-    ar: بدّي أفتح حساب، بس ناقصني ورقة.
-    heTranslit: בִּדִּי אַפְתַח חְסַאבּ, בַּס נַאאְצְנִי וַרַאַה.
-  distractors:
-  - طرد
-  - ناقصك
+  - قديش الرسوم عشان أجدد الجواز
+  meaningHe: (כרים) כמה האגרה כדי לחדש את הדרכון?
+- kind: type_ar
+  promptHe: חותמת
+  answers:
+  - ختم
+  answersTranslit:
+  - ח'תם
 - kind: say_he_to_ar
-  promptHe: על הראש שלי (בשמחה)
+  promptHe: יש שומר בדלת
   target:
-    ar: على عيني.
-    heTranslit: עַלַא עֵינִי.
-- kind: speak
+    ar: في حارس على الباب.
+    heTranslit: פִי חַארֵס עַלַא אִלְבַּאבּ.
+- kind: say_he_to_ar
+  promptHe: '{אני צריך|אני צריכה} את האישור מהביטוח הלאומי'
   target:
-    ar: ناقصني ورقة.
-    heTranslit: נַאאְצְנִי וַרַאַה.
-  promptHe: 'אמרו בקול: חסר לי מסמך.'
+    ar: بدّي الموافقة من التأمين الوطني.
+    heTranslit: בִּדִּי אִלְמֻוַאפַאַה מִן אִתַּאְמִין אִלְוַטַנִי.
 - kind: speak_respond
   questionAudio:
-    ar: شو ناقصك؟ / شو ناقصِك؟
-    heTranslit: שוּ נַאאְצַכּ? / שוּ נַאאְצִכּ?
-    speaker: rana
+    ar: شو ناقصك للمعاملة؟ / شو ناقصِك للمعاملة؟
+    heTranslit: שוּ נַאאְצַכּ לַלְמֻעַאמַלֶה? / שוּ נַאאְצִכּ לַלְמֻעַאמַלֶה?
+    speaker: abu_samir
     byGender:
       m:
-        ar: شو ناقصك؟
-        heTranslit: שוּ נַאאְצַכּ?
+        ar: شو ناقصك للمعاملة؟
+        heTranslit: שוּ נַאאְצַכּ לַלְמֻעַאמַלֶה?
       f:
-        ar: شو ناقصِك؟
-        heTranslit: שוּ נַאאְצִכּ?
+        ar: شو ناقصِك للمعاملة؟
+        heTranslit: שוּ נַאאְצִכּ לַלְמֻעַאמַלֶה?
   expected:
-  - ar: ناقصني نسخة من الهويّة.
-    heTranslit: נַאאְצְנִי נֻסְח'ַה מִן אִלְהֻוִיֶּה.
-  - ar: ناقصني ورقة.
-    heTranslit: נַאאְצְנִי וַרַאַה.
-  promptHe: 'הפקידה שואלת מה חסר לך. {ענה|עני}: חסר לי העתק של תעודת הזהות.'
+  - ar: ناقصني ختم من البلديّة.
+    heTranslit: נַאאְצְנִי ח'ַתְם מִן אִלְבַּלַדִיֶּה.
+  - ar: ناقصني الموافقة.
+    heTranslit: נַאאְצְנִי אִלְמֻוַאפַאַה.
+  promptHe: 'אבו סמיר שואל מה חסר לך כדי לגמור את ההליך. {ענה|עני}: חסרה לי חותמת מהעירייה.'

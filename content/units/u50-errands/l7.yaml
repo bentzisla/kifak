@@ -1,201 +1,147 @@
 id: u50.l7
-type: listening
-titleHe: מה אומרים בדלפק
-newItems: []
+type: frame
+titleHe: מעטפה, צ'ק והלוואה
+newItems:
+- w.bareed
+- w.mghallaf
+- c.istalamt
+- w.sheek
+- w.hawaale
+- w.qard
 reviewItems:
-- c.waqqe3_hon
-- c.3abbi_elwara2a
-- c.irja3_bukra
-- c.ija_dorak
-- w.hawiyye
-- c.laazem_tistanna
-- w.nuskha
+- c.biddi_ab3at
+- w.immi
+- w.haifa
+- c.ba3atatli
+- c.lissa
+- w.tard
+- w.bank
+- c.akhadt
+- w.ard
+- w.fluus
+- w.mbareh
+- w.bosta
+- w.hsaab
 exercises:
-- kind: tip_card
-  titleHe: מקשיבים לפקיד
-  bodyHe: |-
-    הפקיד מדבר מהר. מקשיבים לפועל:
-    - {ar:عبّي} = מלא, {ar:وقّع} = חתום
-    - {ar:ارجع} = חזור, {ar:استنّى} = חכה
-    ולמה שחסר: {ar:هويّة}, {ar:نسخة}, {ar:ورقة}.
-  examples:
-  - ar: عبّي الورقة، ووقّع هون.
-    heTranslit: עַבִּי אִלְוַרַאַה, וּוַאֵע הוֹן.
-    meaningHe: מלא את הטופס, וחתום כאן.
-    speaker: rana
+- kind: intro_card
+  item: w.bareed
+- kind: intro_card
+  item: w.mghallaf
 - kind: listen_select
   prompt:
-    ar: عبّي الورقة، ووقّع هون.
-    heTranslit: עַבִּי אִלְוַרַאַה, וּוַאֵע הוֹן.
-    speaker: rana
+    ar: بدّي أبعت المغلّف بالبريد لإمّي بحيفا.
+    heTranslit: בִּדִּי אַבְּעַת אִלְמְע'ַלַּף בִּלְבַּרִיד לְאִמִּי בְּחֵיפַא.
+    speaker: shir
   options:
-  - מלא את הטופס, וחתום כאן.
-  - קח את הטופס, וחזור מחר.
-  - חתום כאן, ושלם.
-  - הטופס כבר מלא.
+  - אני רוצה לשלוח את המעטפה בדואר לאמא שלי בחיפה.
+  - אני רוצה לשלוח את החבילה בדואר לאמא שלי בחיפה.
+  - אמא שלי שלחה לי מעטפה בדואר מחיפה.
+  - אני רוצה לתת את המעטפה לאמא שלי בחיפה.
   answer: 0
-- kind: listen_select
-  prompt:
-    ar: لازم نسخة من الهويّة.
-    heTranslit: לַאזִם נֻסְח'ַה מִן אִלְהֻוִיֶּה.
-    speaker: rana
-  options:
-  - צריך העתק של תעודת הזהות.
-  - צריך תמונה לתעודת הזהות.
-  - תעודת הזהות לא בתוקף.
-  - איבדת את תעודת הזהות.
-  answer: 0
-- kind: listen_type
-  audio:
-    ar: وقّع هون.
-    heTranslit: וַאֵע הוֹן.
-    speaker: rana
-  answers:
-  - وقع هون
-  - وقّع هون
-  meaningHe: חתום כאן.
-- kind: dialogue
-  lines:
-  - speaker: rana
-    text:
-      ar: أهلا! إجا دورك. / أهلا! إجا دورِك.
-      heTranslit: אַהְלַן! אִגַ'א דוֹרַכּ. / אַהְלַן! אִגַ'א דוֹרִכּ.
-      byGender:
-        m:
-          ar: أهلا! إجا دورك.
-          heTranslit: אַהְלַן! אִגַ'א דוֹרַכּ.
-        f:
-          ar: أهلا! إجا دورِك.
-          heTranslit: אַהְלַן! אִגַ'א דוֹרִכּ.
-  - speaker: user
-    text:
-      ar: مرحبا. بدّي أفتح حساب.
-      heTranslit: מַרְחַבַּא. בִּדִּי אַפְתַח חְסַאבּ.
-    userTask: say
-    hintHe: שלום. אני רוצה לפתוח חשבון.
-  - speaker: rana
-    text:
-      ar: تمام. معك هويّة؟ / تمام. معِك هويّة؟
-      heTranslit: תַמַאם. מַעַכּ הֻוִיֶּה? / תַמַאם. מַעִכּ הֻוִיֶּה?
-      byGender:
-        m:
-          ar: تمام. معك هويّة؟
-          heTranslit: תַמַאם. מַעַכּ הֻוִיֶּה?
-        f:
-          ar: تمام. معِك هويّة؟
-          heTranslit: תַמַאם. מַעִכּ הֻוִיֶּה?
-  - speaker: user
-    text:
-      ar: آه، ومعي نسخة كمان.
-      heTranslit: אַהּ, וּמַעִי נֻסְח'ַה כַּמַאן.
-    userTask: select
-    options:
-    - ar: آه، ومعي نسخة كمان.
-      heTranslit: אַהּ, וּמַעִי נֻסְח'ַה כַּמַאן.
-    - ar: وصل الطرد.
-      heTranslit: וִצֵל אִטַּרְד.
-    - ar: مين آخر واحد؟
-      heTranslit: מִין אַאח'ִר וַאחַד?
-    answer: 0
-    hintHe: '{ענה|עני} שיש לך, וגם העתק.'
-  - speaker: rana
-    text:
-      ar: ممتاز. عبّي الورقة.
-      heTranslit: מֻמְתַאז. עַבִּי אִלְוַרַאַה.
-  - speaker: user
-    text:
-      ar: وين بوقّع؟
-      heTranslit: וֵין בְּוַאֵּע?
-    userTask: tile_build
-    distractors:
-    - حساب
-    - طابع
-    hintHe: איפה אני חותם?
-  - speaker: rana
-    text:
-      ar: هون. وبكرا بيوصل الكرت.
-      heTranslit: הוֹן. וּבֻּכְּרַא בְּיוּצַל אִלְכַּרְת.
-  - speaker: user
-    text:
-      ar: يسلمو!
-      heTranslit: יִסְלַמוּ!
-    userTask: speak
-    hintHe: '{אמור|אמרי}: תודה!'
+  explainHe: '{ar:المغلّف} = המעטפה, ו-{ar:بالبريد} = בדואר. {ar:البريد} הוא שירות הדואר, ואת הסניף קוראים גם {ar:البوسطة}.'
+- kind: intro_card
+  item: c.istalamt
+- kind: intro_card
+  item: w.sheek
 - kind: read_select
   prompt:
-    ar: أبو سمير راح على البلديّة، بس ناقصو ورقة.
-    heTranslit: אַבּוּ סְמִיר רַאח עַלַא אִלְבַּלַדִיֶּה, בַּס נַאאְצוֹ וַרַאַה.
-  options:
-  - אבו סמיר הלך לעירייה, אבל חסר לו מסמך.
-  - אבו סמיר קיבל מסמך מהעירייה.
-  - אבו סמיר הלך לבנק.
-  - לאבו סמיר יש את כל המסמכים.
-  answer: 0
-- kind: tile_build_he
-  prompt:
-    ar: ضيّعت كرت البنك.
-    heTranslit: צַ'יַּעְת כַּרְת אִלְבַּנְכּ.
+    ar: إمّي بعتتلي شيك بالبريد، بس لسّا ما استلمتو.
+    heTranslit: אִמִּי בַּעַתַתְלִי שֵיכּ בִּלְבַּרִיד, בַּס לִסַּא מַא אִסְתַלַמְתוֹ.
     speaker: shir
-  answerHe: איבדתי את הכרטיס של הבנק
-  distractorsHe:
-  - החבילה
-  - מצאתי
-- kind: type_ar
-  promptHe: מסמך
-  answers:
-  - ورقة
-- kind: say_he_to_ar
-  promptHe: '{מלא|מלאי} את הטופס'
-  target:
-    ar: عبّي الورقة.
-    heTranslit: עַבִּי אִלְוַרַאַה.
-- kind: translate_select
-  promptHe: צריך העתק של תעודת הזהות
   options:
-  - ar: لازم نسخة من الهويّة.
-    heTranslit: לַאזִם נֻסְח'ַה מִן אִלְהֻוִיֶּה.
-  - ar: ضيّعت الهويّة.
-    heTranslit: צַ'יַּעְת אִלְהֻוִיֶּה.
-  - ar: معي الهويّة.
-    heTranslit: מַעִי אִלְהֻוִיֶּה.
-  - ar: وين الهويّة؟
-    heTranslit: וֵין אִלְהֻוִיֶּה?
+  - אמא שלי שלחה לי צ'ק בדואר, אבל עוד לא קיבלתי אותו.
+  - אמא שלי שלחה לי צ'ק בדואר, וקיבלתי אותו אתמול.
+  - שלחתי לאמא שלי צ'ק בדואר, אבל היא עוד לא קיבלה אותו.
+  - אמא שלי שלחה לי מעטפה בדואר, אבל עוד לא קיבלתי אותה.
   answer: 0
+  explainHe: '{ar:شيك} = צ''ק, ו-{ar:استلمتو} = קיבלתי אותו: {ar:استلمت} ועוד {ar:ـو}, אותו. {ar:لسّا ما} = עוד לא.'
+- kind: intro_card
+  item: w.hawaale
+- kind: intro_card
+  item: w.qard
+- kind: tip_card
+  titleHe: הלוואה או רצפה?
+  bodyHe: |-
+    {ar:قرض} (הלוואה) נשמעת בדיוק כמו {ar:أرض} (רצפה, אדמה): ה-{ar:ق} נהגית א, ושתי המילים נשמעות אַרְצ'. מה שבא לפני ואחרי מבהיר במה מדובר.
+    במילים "גבוהות" כמו זו שומעים לפעמים גם ק: קַרְצ'.
+  examples:
+  - ar: أخدت قرض من البنك.
+    heTranslit: אַחַ'דְת אַרְצ' מִן אִלְבַּנְכּ.
+    meaningHe: לקחתי הלוואה מהבנק.
+    speaker: karim
+  - ar: الفلوس على الأرض.
+    heTranslit: אִלְפְלוּס עַלַא אִלְאַרְצ'.
+    meaningHe: הכסף על הרצפה.
+    speaker: judy
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بريد
+      heTranslit: בַּרִיד
+    he: דואר
+  - ar:
+      ar: مغلّف
+      heTranslit: מְע'ַלַּף
+    he: מעטפה
+  - ar:
+      ar: شيك
+      heTranslit: שֵיכּ
+    he: צ'ק
+  - ar:
+      ar: حوالة
+      heTranslit: חַוַאלֶה
+    he: העברה בנקאית
+  - ar:
+      ar: قرض
+      heTranslit: אַרְצ'
+    he: הלוואה
 - kind: tile_build
-  promptHe: '{חתום|חתמי} כאן, ו{חזור|חזרי} מחר'
+  promptHe: כל חודש אני עושה העברה לאמא שלי
   answer:
-    ar: وقّع هون، وارجع بكرا. / وقّعي هون، وارجعي بكرا.
-    heTranslit: וַאֵע הוֹן, וּאִרְגַ'ע בֻּכְּרַא. / וַאְעִי הוֹן, וּאִרְגְ'עִי בֻּכְּרַא.
-    byGender:
-      m:
-        ar: وقّع هون، وارجع بكرا.
-        heTranslit: וַאֵע הוֹן, וּאִרְגַ'ע בֻּכְּרַא.
-      f:
-        ar: وقّعي هون، وارجعي بكرا.
-        heTranslit: וַאְעִי הוֹן, וּאִרְגְ'עִי בֻּכְּרַא.
+    ar: كلّ شهر بعمل حوالة لإمّي.
+    heTranslit: כֻּלּ שַהְר בַּעְמַל חַוַאלֶה לְאִמִּי.
   distractors:
-  - طرد
-  - حساب
+  - قرض
+  - شيك
+- kind: listen_type
+  audio:
+    ar: لسّا ما استلمت الطرد من البريد.
+    heTranslit: לִסַּא מַא אִסְתַלַמְת אִטַּרְד מִן אִלְבַּרִיד.
+    speaker: gilad
+  answers:
+  - لسا ما استلمت الطرد من البريد
+  meaningHe: (גלעד) עוד לא קיבלתי את החבילה מהדואר.
+- kind: type_ar
+  promptHe: צ'ק
+  answers:
+  - شيك
+  answersTranslit:
+  - שיכ
 - kind: say_he_to_ar
-  promptHe: הלוואי! אבל אני לא יכול היום.
+  promptHe: קיבלתי את המעטפה אתמול
   target:
-    ar: يا ريت! بس ما بقدر اليوم.
-    heTranslit: יַא רֵית! בַּס מַא בַּאְדַר אִלְיוֹם.
+    ar: استلمت المغلّف مبارح.
+    heTranslit: אִסְתַלַמְת אִלְמְע'ַלַּף מְבַּארֵח.
+- kind: say_he_to_ar
+  promptHe: אני רוצה הלוואה מהבנק
+  target:
+    ar: بدّي قرض من البنك.
+    heTranslit: בִּדִּי אַרְצ' מִן אִלְבַּנְכּ.
 - kind: speak_respond
   questionAudio:
-    ar: معك هويّة؟ / معِك هويّة؟
-    heTranslit: מַעַכּ הֻוִיֶּה? / מַעִכּ הֻוִיֶּה?
-    speaker: rana
+    ar: استلمت الشيك؟ / استلمتي الشيك؟
+    heTranslit: אִסְתַלַמְת אִשֵּיכּ? / אִסְתַלַמְתִי אִשֵּיכּ?
+    speaker: umm_samir
     byGender:
       m:
-        ar: معك هويّة؟
-        heTranslit: מַעַכּ הֻוִיֶּה?
+        ar: استلمت الشيك؟
+        heTranslit: אִסְתַלַמְת אִשֵּיכּ?
       f:
-        ar: معِك هويّة؟
-        heTranslit: מַעִכּ הֻוִיֶּה?
+        ar: استلمتي الشيك؟
+        heTranslit: אִסְתַלַמְתִי אִשֵּיכּ?
   expected:
-  - ar: آه، تفضّلي.
-    heTranslit: אַהּ, תְפַצַּ'לִי.
-  - ar: لا، ضيّعت الهويّة.
-    heTranslit: לַא, צַ'יַּעְת אִלְהֻוִיֶּה.
-  promptHe: 'הפקידה שואלת אם יש לך תעודת זהות. {ענה|עני}: כן, בבקשה.'
+  - ar: آه، استلمتو مبارح.
+    heTranslit: אַהּ, אִסְתַלַמְתוֹ מְבַּארֵח.
+  - ar: لا، لسّا ما استلمت إشي.
+    heTranslit: לַא, לִסַּא מַא אִסְתַלַמְת אִשִי.
+  promptHe: 'אום סמיר שואלת אם קיבלת את הצ''ק. {ענה|עני}: כן, קיבלתי אותו אתמול.'
