@@ -254,6 +254,12 @@ export interface ItemOutcome {
   /** ADR 0019 §3: a recognition exercise (a choice, a match, a gap) answered the item right; `hard` unless recall evidence exists. */
   recognized?: boolean;
   /**
+   * The item was wrong in a recall exercise (or a story's or dialogue's recall task). Without it a `wrong` came only from
+   * recognition exercises (a choice, a match): a mis-tap there on a well-known word is weak evidence (`GradeContext.recognitionOnly`
+   * on an `again`; bug hunt 2026-11-29).
+   */
+  wrongRecall?: boolean;
+  /**
    * ADR 0027 §2a: the item was said aloud from memory and the recognizer heard it, on a first try with no hint (a
    * `say_he_to_ar`, or a dialogue `say` line). "I said it right" does not set it: the app did not hear the answer.
    */
@@ -497,11 +503,17 @@ function markItems(
   outcomes: Record<ItemId, ItemOutcome>,
   ids: readonly ItemId[],
   verdict: Verdict,
+  evidence: Evidence = 'recall',
 ): Record<ItemId, ItemOutcome> {
   const next = { ...outcomes };
   for (const id of ids) {
     const prev = next[id] ?? NO_OUTCOME;
-    next[id] = { ...prev, wrong: prev.wrong || verdict === 'wrong', almost: prev.almost || verdict === 'almost' };
+    next[id] = {
+      ...prev,
+      wrong: prev.wrong || verdict === 'wrong',
+      almost: prev.almost || verdict === 'almost',
+      ...(verdict === 'wrong' && evidence === 'recall' ? { wrongRecall: true } : {}),
+    };
   }
   return next;
 }
@@ -516,11 +528,16 @@ function markHinted(outcomes: Record<ItemId, ItemOutcome>, ids: readonly ItemId[
  * `credit.weak` of an `almost` answer (a typo, "I said it right", a pass after a recognizer miss) is effortful recall: `almost`
  * (hard). Of a wrong answer it is an item the diff did not blame: `weak`, no evidence either way (decision D10, audit C5).
  */
-function markConstituents(outcomes: Record<ItemId, ItemOutcome>, credit: ConstituentCredit, verdict: Verdict): Record<ItemId, ItemOutcome> {
+function markConstituents(
+  outcomes: Record<ItemId, ItemOutcome>,
+  credit: ConstituentCredit,
+  verdict: Verdict,
+  evidence: Evidence = 'recall',
+): Record<ItemId, ItemOutcome> {
   const next = { ...outcomes };
   for (const id of credit.good) next[id] = next[id] ?? NO_OUTCOME;
   for (const id of credit.weak) next[id] = { ...(next[id] ?? NO_OUTCOME), ...(verdict === 'almost' ? { almost: true } : { weak: true }) };
-  for (const id of credit.wrong) next[id] = { ...(next[id] ?? NO_OUTCOME), wrong: true };
+  for (const id of credit.wrong) next[id] = { ...(next[id] ?? NO_OUTCOME), wrong: true, ...(evidence === 'recall' ? { wrongRecall: true } : {}) };
   return next;
 }
 
@@ -564,7 +581,7 @@ function markExercise(
     result.blamed && revealed.size > 0
       ? { ...blamed, wrong: blamed.wrong.filter((id) => !revealed.has(id)), weak: [...blamed.weak, ...blamed.wrong.filter((id) => revealed.has(id))] }
       : blamed;
-  let marked = markConstituents(markItems(outcomes, whole, result.verdict), credit, result.verdict);
+  let marked = markConstituents(markItems(outcomes, whole, result.verdict, evidence), credit, result.verdict, evidence);
   if (result.verdict !== 'correct') return marked;
   // ADR 0020 §3, §5: an item a hint showed (all of them when the answer was found with a hint) was not produced from memory:
   // `hinted` (no grade, decision D10), no evidence, no latency.

@@ -849,15 +849,17 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
     });
 
     it('holds for a fresh install too (no baseline at all)', async () => {
-      await play(lesson('u01.l1'), summary({ grades: [['w.a', 'good'], ['w.b', 'good']] }), at(5, 8));
-      await play(lesson('u01.l2'), summary({ grades: [['w.a', 'again']] }), at(6, 8));
-      await play({ kind: 'review' }, summary({ grades: [['w.b', 'hard']] }), at(7, 8));
+      // December: a plain `hard` from before LEGACY_HARD_BEFORE replays as a recognition, which no live grade today is.
+      const dec = (day: number, hour: number) => new Date(Date.UTC(2026, 11, day, hour));
+      await play(lesson('u01.l1'), summary({ grades: [['w.a', 'good'], ['w.b', 'good']] }), dec(5, 8));
+      await play(lesson('u01.l2'), summary({ grades: [['w.a', 'again']] }), dec(6, 8));
+      await play({ kind: 'review' }, summary({ grades: [['w.b', 'hard']] }), dec(7, 8));
 
       const events = await repo.listEvents();
       expect(events.every((e) => e.type === 'session')).toBe(true);
       expect(deriveCards(events)).toEqual(await repo.getCards());
-      expect(deriveSummary(events, '2026-10-07').streak).toEqual(await repo.getStreak());
-      expect(deriveSummary(events, '2026-10-07').totalXp).toBe(await repo.totalXp());
+      expect(deriveSummary(events, '2026-12-07').streak).toEqual(await repo.getStreak());
+      expect(deriveSummary(events, '2026-12-07').totalXp).toBe(await repo.totalXp());
     });
   });
 

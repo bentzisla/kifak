@@ -613,7 +613,8 @@ const STEPS: PathStep[] = ['u01', 'u02', 'u03'].flatMap((unitId): PathStep[] => 
   { kind: 'checkpoint', unitId },
 ]);
 const DAY0 = '2026-09-01';
-const DAY0_MS = Date.UTC(2026, 8, 1);
+// After LEGACY_HARD_BEFORE, so a plain `hard` replays as it was graded (a legacy one has its own test).
+const DAY0_MS = Date.UTC(2026, 11, 1);
 const DAY_MS = 86_400_000;
 const iso = (ms: number): string => new Date(ms).toISOString();
 
@@ -850,5 +851,34 @@ describe('deriveIntroduced (ADR 0019 §4)', () => {
     expect(isTestOutCompletion(skipped)).toBe(true);
     expect(isTestOutCompletion(session('l2', at(day, 12), { completedStep: true, xp: 2, newItems: ['w.x'] }))).toBe(false);
     expect(deriveIntroduced([skipped, session('u', at(day, 11), { sessionKind: 'unittest', xp: 15, newItems: [] })]).has('w.skipped')).toBe(false);
+  });
+});
+
+describe('a plain hard from before decision D10 keeps the difficulty in a replay (bug hunt 2026-11-29)', () => {
+  const day = (d: string) => at(d);
+  const plain = (reviews: ReviewEntry[]) => replayCard({ reviews: reviews.map((r) => ({ ...r, day: r.at.slice(0, 10) })) });
+  const asLegacy = (reviews: ReviewEntry[], legacy: (r: ReviewEntry) => boolean) =>
+    replayCard({ reviews: reviews.map((r) => ({ ...r, day: r.at.slice(0, 10), ...(legacy(r) ? { legacyHard: true as const } : {}) })) });
+  const old = [rev('w.laa', 'good', day('2026-10-01')), rev('w.laa', 'hard', day('2026-10-04')), rev('w.laa', 'hard', day('2026-10-09'))];
+
+  it('before LEGACY_HARD_BEFORE: the hard keeps the difficulty', () => {
+    const events = old.map((r, i) => session(`s${i}`, r.at, { reviews: [r] }));
+    const card = deriveCards(events)['w.laa']!;
+    expect(card).toEqual(asLegacy(old, (r) => r.grade === 'hard'));
+    expect(card.difficulty).toBe(plain(old.slice(0, 1))!.difficulty);
+    // ... but the hards still moved the schedule, as they did live.
+    expect(card.reps).toBe(plain(old)!.reps);
+    expect(card.stability).not.toBe(plain(old.slice(0, 1))!.stability);
+  });
+
+  it('from the log’s first recognitionOnly entry on, a plain hard is an effortful answer again', () => {
+    const marker = { ...rev('w.other', 'hard', day('2026-10-06')), recognitionOnly: true as const };
+    const events = [...old.map((r, i) => session(`s${i}`, r.at, { reviews: [r] })), session('m', marker.at, { reviews: [marker] })];
+    expect(deriveCards(events)['w.laa']).toEqual(asLegacy(old, (r) => r.grade === 'hard' && r.at < marker.at));
+  });
+
+  it('after LEGACY_HARD_BEFORE nothing changes', () => {
+    const late = [rev('w.laa', 'good', day('2026-11-20')), rev('w.laa', 'hard', day('2026-11-24'))];
+    expect(deriveCards(late.map((r, i) => session(`s${i}`, r.at, { reviews: [r] })))['w.laa']).toEqual(plain(late));
   });
 });
