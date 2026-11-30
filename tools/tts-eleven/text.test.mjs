@@ -149,6 +149,12 @@ test('--vowel: a final ة goes out as the heTranslit sounds it, ه for -a and ت
   assert.equal(vt('مشكلة', 'מֻשְכְּלֶה'), 'مُشْكْلِهْ');
 });
 
+test('--vowel: the name of God goes out as written (it came out اَلْلَهْ, u36-u40 round 2)', () => {
+  assert.equal(vt('الله يرحمو.', 'אַלְלַה יִרְחַמוֹ.'), 'الله يِرْحَمُو.');
+  assert.equal(vt('والله؟ مبروك!', 'וַלְלַה? מַבְּרוּכּ!'), 'والله؟ مَبْرُوكْ!');
+  assert.equal(vt('الحمد لله.', 'אִלְחַמְד לִלַּה.'), 'اِلْحَمْدْ لله.');
+});
+
 test('--rules / --vowel: آه before a comma gets a full stop (a sigh otherwise)', () => {
   assert.equal(vt('آه، بستنّاك', 'אַהּ, בַּסְתַנַּאכּ'), 'أه. بَسْتَنَّاكْ');
   assert.equal(rt('آه، بدّي', 'אַהּ, בִּדִּי'), 'أه. بدّي');

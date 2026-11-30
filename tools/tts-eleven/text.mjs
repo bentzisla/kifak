@@ -115,6 +115,10 @@ export function vowelize(arWord, heWord) {
 const prefixAssimilated = /^[א-ת][ְ-ׇֻׁׂ]*([א-ת])[ְ-ׇֻׁׂ]*ּ/;
 const sunHe = { س: 'ס', ش: 'ש', ص: 'צ', ض: 'צ', ز: 'ז', ر: 'ר', د: 'ד', ذ: 'דז', ن: 'נ', ظ: 'טז', ت: 'ת', ث: 'ת', ط: 'ט' };
 export function vowelizeWord(arWord, heWord) {
+  // The name of God (الله, والله, بالله, لله) goes out as written. Vowelled from אַלְלַה / וַלְלַה it came out اَلْلَهْ and
+  // وَالْلَهْ, a spelling no one had heard (10 lines of u36-u40 round 2, 2026-11-30), while the bare word is in the clips
+  // Ben passed since u01.
+  if (/لله$/.test(arWord.replace(/[ً-ْ]/g, ''))) return arWord;
   const sun = heWord.match(startsAssimilated);
   const art = arWord.match(/^ال([^\sً-ْ])/);
   if (sun && sun[1] !== 'ל' && art && !sunLetters.includes(art[1])) {
