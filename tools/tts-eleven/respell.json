@@ -1789,5 +1789,68 @@
   "send": "تْوَضَّفْتْ",
   "heard": false,
   "note": "I got hired (u39.l6, 2026-11-30); ظ said z, so ض, as in وظيفة and موظّفة (the ט' sound Ben approved, u12 catch-up, 2026-10-24). Not heard yet."
+ },
+ {
+  "ar": "نقوط",
+  "heTranslit": "נְאוּט",
+  "send": "نْأُوطْ",
+  "heard": false,
+  "note": "money given to the bride and groom at a wedding (u40.l9, 2026-11-30); ق a glottal stop. The vowelling sent نْأْوطْ (sukun on the hamza, so the long u was lost), as the heTranslit carries the u on the וּ; the row gives the hamza its u. Not heard yet: wip-takes/u40/alt-r2.json sends the same lines with نْءُوطْ for Ben to compare."
+ },
+ {
+  "ar": "قاعة",
+  "heTranslit": "אַאעַה",
+  "send": "آعَه",
+  "heard": false,
+  "note": "hall (u40.l9, 2026-11-30); ق a glottal stop before a long a. --qaf gives أاعة, the case FIXES.md lists as coming out wrong; آ as in آعْدين (قاعدين, u33). Not heard yet: wip-takes/u40/alt-r2.json sends the same lines with أاعة (the --qaf spelling without the fatha, as in مِتْأاعِدْ) for Ben to compare."
+ },
+ {
+  "ar": "القاعة",
+  "heTranslit": "אִלְאַאעַה",
+  "send": "اِلْآعَه",
+  "heard": false,
+  "note": "the hall (u40.l9, 2026-11-30); see قاعة. Not heard yet."
+ },
+ {
+  "ar": "بقاعة",
+  "heTranslit": "בְּאַאעַה",
+  "send": "بْآعَه",
+  "heard": false,
+  "note": "in a hall (u40.l14, l17, 2026-11-30); see قاعة. Not heard yet."
+ },
+ {
+  "ar": "بالقاعة",
+  "heTranslit": "בִּלְאַאעַה",
+  "send": "بِالْآعَه",
+  "heard": false,
+  "note": "in the hall (u40.l14, 2026-11-30); see قاعة. Not heard yet."
+ },
+ {
+  "ar": "تقاليد",
+  "heTranslit": "תַאַאלִיד",
+  "send": "تَأالِيدْ",
+  "heard": false,
+  "note": "traditions (u40.l8, 2026-11-30); ق a glottal stop before a long a. The vowelling sent تَأَالِيدْ; the row drops the fatha on the hamza, as in مِتْأاعِدْ (متقاعد, which Ben picked over مِتْآعِدْ, u12 catch-up). Not heard yet: wip-takes/u40/alt-r2.json sends the same lines with تَآلِيدْ for Ben to compare."
+ },
+ {
+  "ar": "التقاليد",
+  "heTranslit": "אִתַּאַאלִיד",
+  "send": "إِتَّأالِيدْ",
+  "heard": false,
+  "note": "the traditions (u40.l14, 2026-11-30); see تقاليد. Not heard yet."
+ },
+ {
+  "ar": "اتطلّقوا",
+  "heTranslit": "אִתְטַלַּאוּ",
+  "send": "اِتْطَلَّأُوا",
+  "heard": false,
+  "note": "they divorced (u40.l7, 2026-11-30); ق a glottal stop. The vowelling left the word plain (اتطلّأوا, which can be read -ʔawa); the row gives it its vowels. Not heard yet."
+ },
+ {
+  "ar": "مطلّق",
+  "heTranslit": "מְטַלַּא",
+  "send": "مْطَلَّأْ",
+  "heard": false,
+  "note": "divorced (m), u40.l7, 2026-11-30. Alone (the intro of مطلّق / مطلّقة) neither --qaf nor the vowelling touches it, as the heTranslit holds both forms, so it went out with ق; the row writes the glottal stop. Not heard yet."
  }
 ]
