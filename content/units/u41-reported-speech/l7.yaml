@@ -1,0 +1,188 @@
+id: u41.l7
+type: listening
+titleHe: מי אמר למי?
+newItems: []
+reviewItems:
+- c.aalli_innu
+- c.aalatli_innu
+- c.hakaali
+- c.ultillo
+- c.sa2alni_iza
+- c.sa2alto_iza
+- c.talab_minni
+- c.talabt_minno
+- g.told_to
+- g.inno_pron
+- c.shu_asdak
+- c.asdi
+- w.bakeer
+- w.bank
+- w.maktab
+- w.kaman
+- w.asha
+- w.hafle
+exercises:
+- kind: tip_card
+  titleHe: לי או לו?
+  bodyHe: |-
+    באוזן ההבדל הוא לפעמים רק בסוף המילה, ממש כמו בעברית: {ar:قالّي} נגמר ב"לי" (הוא אמר לי), ו-{ar:قلتلّو} נגמר ב"לו" (אמרתי לו). כך גם {ar:سألني} = שאל אותי, ו-{ar:سألتو} = שאלתי אותו.
+    הקשיבו גם לפועל שאחרי: {ar:قالّي إنّو جاي} = אמר לי שהוא בא, ו-{ar:قلتلّو ييجي} = אמרתי לו שיבוא.
+  examples:
+  - ar: قالّي إنّو جاي.
+    heTranslit: אָאלִּי אִנּוּ גַ'אי.
+    meaningHe: הוא אמר לי שהוא בא.
+    speaker: gilad
+  - ar: قلتلّو ييجي.
+    heTranslit: אֻלְתִלּוֹ יִיגִ'י.
+    meaningHe: אמרתי לו שיבוא.
+    speaker: karim
+- kind: listen_select
+  prompt:
+    ar: رنا قالتلي إنّها رح تيجي بعد شوي.
+    heTranslit: רַנַא אָאלַתְלִי אִנְּהַא רַח תִּיגִ'י בַּעְד שְוַיּ.
+    speaker: shir
+  options:
+  - רנא אמרה לי שהיא תבוא עוד מעט.
+  - אמרתי לרנא שתבוא עוד מעט.
+  - רנא אמרה לי שהיא לא תבוא.
+  - רנא שאלה אותי אם אבוא עוד מעט.
+  answer: 0
+  explainHe: '{ar:قالتلي إنّها} = היא אמרה לי שהיא, ו-{ar:رح تيجي بعد شوي} = תבוא עוד מעט.'
+- kind: listen_select
+  prompt:
+    ar: سألتو إذا بدّو قهوة، وقالّي لا.
+    heTranslit: סַאַלְתוֹ אִזַא בִּדּוֹ אַהְוֶה, וּאָאלִּי לַא.
+    speaker: karim
+  options:
+  - שאלתי אותו אם הוא רוצה קפה, והוא אמר לי שלא.
+  - הוא שאל אותי אם אני רוצה קפה, ואמרתי שלא.
+  - שאלתי אותו אם הוא רוצה תה, והוא אמר שכן.
+  - הוא ביקש ממני להכין קפה.
+  answer: 0
+  explainHe: '{ar:سألتو} נגמר ב"ו": שאלתי {b:אותו}. ו-{ar:قالّي} נגמר ב"לי": הוא אמר {b:לי}.'
+- kind: listen_type
+  audio:
+    ar: قلتلّو ييجي على العشا.
+    heTranslit: אֻלְתִלּוֹ יִיגִ'י עַלַא אִלְעַשַא.
+    speaker: umm_samir
+  answers:
+  - قلتلّو ييجي على العشا
+  meaningHe: (אום סמיר) אמרתי לו שיבוא לארוחת הערב.
+- kind: dialogue
+  lines:
+  - speaker: majd
+    text:
+      ar: سميرة قالتلي إنّو الحفلة مش بالبيت.
+      heTranslit: סַמִירַה אָאלַתְלִי אִנּוּ אִלְחַפְלֶה מִש בִּלְבֵּית.
+  - speaker: user
+    text:
+      ar: شو قصدك؟ وين الحفلة؟
+      heTranslit: שוּ אַצְדַכּ? וֵין אִלְחַפְלֶה?
+    userTask: select
+    options:
+    - ar: شو قصدك؟ وين الحفلة؟
+      heTranslit: שוּ אַצְדַכּ? וֵין אִלְחַפְלֶה?
+    - ar: يا ربّ!
+      heTranslit: יַא רַבּ!
+    - ar: هيك سمعت.
+      heTranslit: הֵיכּ סְמִעְת.
+    answer: 0
+    hintHe: למה אתה מתכוון? איפה המסיבה?
+  - speaker: majd
+    text:
+      ar: قصدي، الحفلة على البحر!
+      heTranslit: אַצְדִי, אִלְחַפְלֶה עַלַא אִלְבַּחְר!
+  - speaker: user
+    text:
+      ar: على البحر؟ متأكّد؟
+      heTranslit: עַלַא אִלְבַּחְר? מִתְאַכֵּד?
+    userTask: say
+    hintHe: על הים? אתה בטוח?
+  - speaker: majd
+    text:
+      ar: آه، سميرة حكتلي، وطلبت منّي أجي بكّير.
+      heTranslit: אַהּ, סַמִירַה חַכַּתְלִי, וּטַלַבַּת מִנִּי אַגִ'י בַּכִּיר.
+  - speaker: user
+    text:
+      ar: طيّب، أنا كمان بجي بكّير.
+      heTranslit: טַיֵּבּ, אַנַא כַּמַאן בַּג'ִי בַּכִּיר.
+    userTask: tile_build
+    distractors:
+    - بيجي
+    - هون
+    hintHe: טוב, גם אני אבוא מוקדם.
+- kind: listen_select
+  prompt:
+    ar: رنا طلبت منّي أستنّى جنب البنك.
+    heTranslit: רַנַא טַלַבַּת מִנִּי אַסְתַנַּא גַ'נְבּ אִלְבַּנְכּ.
+    speaker: gilad
+  options:
+  - רנא ביקשה ממני לחכות ליד הבנק.
+  - ביקשתי מרנא לחכות ליד הבנק.
+  - רנא אמרה לי שהיא מחכה ליד הבנק.
+  - רנא ביקשה ממני לבוא לבנק.
+  answer: 0
+  explainHe: '{ar:طلبت منّي} = היא ביקשה ממני, ו-{ar:أستنّى} = שאחכה. {ar:جنب البنك} = ליד הבנק.'
+- kind: type_ar
+  promptHe: שאלתי אותו אם
+  answers:
+  - سألتو إذا
+  answersTranslit:
+  - סאלתו אזא
+- kind: read_select
+  prompt:
+    ar: حكالي إنّو مسافر، وما قالّي وين.
+    heTranslit: חַכַּאלִי אִנּוּ מְסַאפֵר, וּמַא אָאלִּי וֵין.
+    speaker: shir
+  options:
+  - הוא סיפר לי שהוא נוסע, ולא אמר לי לאן.
+  - הוא סיפר לי שהוא נוסע לחיפה.
+  - סיפרתי לו שאני נוסעת.
+  - הוא שאל אותי לאן אני נוסעת.
+  answer: 0
+  explainHe: '{ar:حكالي إنّو مسافر} = הוא סיפר לי שהוא נוסע, ו-{ar:ما قالّي وين} = לא אמר לי לאן.'
+- kind: listen_type
+  audio:
+    ar: طلبت منّو ييجي على المكتب.
+    heTranslit: טַלַבְּת מִנּוֹ יִיגִ'י עַלַא אִלְמַכְתַבּ.
+    speaker: rana
+  answers:
+  - طلبت منّو ييجي على المكتب
+  meaningHe: (רנא) ביקשתי ממנו שיבוא למשרד.
+- kind: tile_build_he
+  prompt:
+    ar: قالتلي إنّها جاية بكرا الصبح.
+    heTranslit: אָאלַתְלִי אִנְּהַא גַ'איֶּה בֻּכְּרַא אִצֻּבְּח.
+    speaker: shir
+  answerHe: היא אמרה לי שהיא באה מחר בבוקר
+  distractorsHe:
+  - אמרתי
+  - בערב
+- kind: say_he_to_ar
+  promptHe: היא אמרה לי שהיא עייפה
+  target:
+    ar: قالتلي إنّها تعبانة.
+    heTranslit: אָאלַתְלִי אִנְּהַא תַּעְבַּאנֶה.
+- kind: say_he_to_ar
+  promptHe: הוא שאל אותי אם {אני בא|אני באה} מחר
+  target:
+    ar: سألني إذا جاي بكرا. / سألني إذا جاية بكرا.
+    heTranslit: סַאַלְנִי אִזַא גַ'אי בֻּכְּרַא. / סַאַלְנִי אִזַא גַ'איֶּה בֻּכְּרַא.
+    byGender:
+      m:
+        ar: سألني إذا جاي بكرا.
+        heTranslit: סַאַלְנִי אִזַא גַ'אי בֻּכְּרַא.
+      f:
+        ar: سألني إذا جاية بكرا.
+        heTranslit: סַאַלְנִי אִזַא גַ'איֶּה בֻּכְּרַא.
+- kind: speak_respond
+  questionAudio:
+    ar: جلعاد جاي على الاجتماع؟
+    heTranslit: גִ'לְעַאד גַ'אי עַלַא אִלְאִגְ'תִמַאע?
+    speaker: rana
+  expected:
+  - ar: آه، سألتو، وقالّي إنّو جاي.
+    heTranslit: אַהּ, סַאַלְתוֹ, וּאָאלִּי אִנּוּ גַ'אי.
+  - ar: آه، قالّي إنّو جاي.
+    heTranslit: אַהּ, אָאלִּי אִנּוּ גַ'אי.
+  promptHe: 'רנא שואלת אם גלעד בא לישיבה. {ענה|עני}: כן, שאלתי אותו, והוא אמר לי שהוא בא.'

@@ -1018,21 +1018,21 @@ words:
   - { level: B1, ar: شهر عسل, he: ירח דבש, items: [c.shahr_3asal] }
   - { level: B1, ar: جنازة, he: הלוויה, items: [w.jnaaze] }
   - { level: B1, ar: تحضيرات, he: הכנות, items: [w.tahdiiraat] }
-  # Planned: u41 (הוא אמר לי ש…, docs/07 §5; ADR 0034): conversation words no list had (ADR 0034 §4)
-  - { level: B1, ar: قالّي إنّو, he: "אמר לי ש…", plan: u41 }
-  - { level: B1, ar: حكالي, he: סיפר לי, plan: u41 }
-  - { level: B1, ar: بيقولوا إنّو, he: "אומרים ש…", plan: u41 }
-  - { level: B1, ar: سألني إذا, he: שאל אותי אם, plan: u41 }
-  - { level: B1, ar: طلب منّي, he: ביקש ממני, plan: u41 }
-  - { level: B1, ar: كلام, he: "דיבור, מה שנאמר", plan: u41 }
-  - { level: B1, ar: شو قصدك؟, he: "למה אתה מתכוון?", plan: u41 }
-  - { level: B1, ar: شو اسمو, he: "איך קוראים לזה (כשמילה בורחת)", plan: u41 }
-  - { level: B1, ar: الإشي اللي, he: "הדבר הזה ש… (כשאין מילה)", plan: u41 }
-  - { level: B1, ar: يا جماعة, he: "חבר'ה (פנייה לקבוצה)", plan: u41 }
-  - { level: B1, ar: موجود, he: "נמצא, פה", plan: u41 }
-  - { level: B1, ar: عيب, he: "לא יפה, בושה", plan: u41 }
-  - { level: B1, ar: روّق, he: תירגע, plan: u41 }
-  - { level: B1, ar: يا ربّ, he: "הלוואי, אלוהים", plan: u41 }
+  # u41 (הוא אמר לי ש…, docs/07 §5; ADR 0034): conversation words no list had (ADR 0034 §4); every planned word is taught (2026-11-30)
+  - { level: B1, ar: قالّي إنّو, he: "אמר לי ש…", items: [c.aalli_innu] }
+  - { level: B1, ar: حكالي, he: סיפר לי, items: [c.hakaali] }
+  - { level: B1, ar: بيقولوا إنّو, he: "אומרים ש…", items: [c.b2oolu_innu] }
+  - { level: B1, ar: سألني إذا, he: שאל אותי אם, items: [c.sa2alni_iza] }
+  - { level: B1, ar: طلب منّي, he: ביקש ממני, items: [c.talab_minni] }
+  - { level: B1, ar: كلام, he: "דיבור, מה שנאמר", items: [w.kalaam] }
+  - { level: B1, ar: شو قصدك؟, he: "למה אתה מתכוון?", items: [c.shu_asdak] }
+  - { level: B1, ar: شو اسمو, he: "איך קוראים לזה (כשמילה בורחת)", items: [c.shu_ismu] }
+  - { level: B1, ar: الإشي اللي, he: "הדבר הזה ש… (כשאין מילה)", items: [c.il2ishi_illi] }
+  - { level: B1, ar: يا جماعة, he: "חבר'ה (פנייה לקבוצה)", items: [c.ya_jamaa3a] }
+  - { level: B1, ar: موجود, he: "נמצא, פה", items: [w.mawjood] }
+  - { level: B1, ar: عيب, he: "לא יפה, בושה", items: [w.3eib] }
+  - { level: B1, ar: روّق, he: תירגע, items: [c.rawwi2] }
+  - { level: B1, ar: يا ربّ, he: "הלוואי, אלוהים", items: [c.ya_rabb] }
   # Planned: u42 (כמה זמן? התחיל, המשיך, הפסיק, docs/07 §5; ADR 0034)
   - { level: B1, ar: صارلي, he: "כבר (זמן) ש…", plan: u42 }
   - { level: B1, ar: من زمان, he: "מזמן, הרבה זמן", plan: u42 }

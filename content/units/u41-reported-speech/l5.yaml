@@ -1,0 +1,204 @@
+id: u41.l5
+type: real_life
+titleHe: חבר'ה, כרים פה?
+newItems:
+- c.ya_jamaa3a
+- w.mawjood
+- w.3eib
+- c.rawwi2
+- c.ya_rabb
+reviewItems:
+- c.b2oolu_innu
+- c.kalaam_faadi
+- c.meen_aallak
+- c.aalli_innu
+- c.aalatli_innu
+- c.marhaba
+- c.habibi
+- c.tamam
+- c.alhamdulillah
+- c.inshallah
+- c.alo
+- w.mareed
+- w.asha
+- w.soo
+- w.majnoon
+- w.wallah
+- w.akeed
+- w.telefon
+- w.tayyeb_ok
+- w.yaani
+- w.hek
+- w.jiraan
+exercises:
+- kind: intro_card
+  item: c.ya_jamaa3a
+- kind: intro_card
+  item: w.mawjood
+- kind: listen_select
+  prompt:
+    ar: يا جماعة، أبو سمير مش موجود هلّق.
+    heTranslit: יַא גַ'מַאעַה, אַבּוּ סַמִיר מִש מַוְג'וּד הַלַּא.
+    speaker: umm_samir
+  options:
+  - חבר'ה, אבו סמיר לא נמצא עכשיו.
+  - חבר'ה, אבו סמיר בא עכשיו.
+  - חבר'ה, איפה אבו סמיר?
+  - אבו סמיר, החבר'ה לא פה עכשיו.
+  answer: 0
+  explainHe: '{ar:يا جماعة} = חבר''ה, פנייה לכמה אנשים. {ar:مش موجود} = לא נמצא, לא פה.'
+- kind: intro_card
+  item: w.3eib
+- kind: intro_card
+  item: c.rawwi2
+- kind: intro_card
+  item: c.ya_rabb
+- kind: tip_card
+  titleHe: הלוואי ש־
+  bodyHe: '{ar:يا ربّ} לבד = הלוואי, בעזרת השם. ואם רוצים לומר הלוואי ש־, אחריו בא הפועל בצורת הבקשה, כמו אחרי {ar:بدّي}: {ar:يا ربّ ييجي} = הלוואי שיבוא.'
+  examples:
+  - ar: يا ربّ ييجي على العشا.
+    heTranslit: יַא רַבּ יִיגִ'י עַלַא אִלְעַשַא.
+    meaningHe: הלוואי שיבוא לארוחת הערב.
+    speaker: umm_samir
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: يا جماعة
+      heTranslit: יַא גַ'מַאעַה
+    he: חבר'ה
+  - ar:
+      ar: موجود
+      heTranslit: מַוְג'וּד
+    he: נמצא, פה
+  - ar:
+      ar: عيب
+      heTranslit: עֵיבּ
+    he: לא יפה, בושה
+  - ar:
+      ar: روّق
+      heTranslit: רַוֵּא
+    he: תירגע
+  - ar:
+      ar: يا ربّ
+      heTranslit: יַא רַבּ
+    he: הלוואי
+- kind: dialogue
+  lines:
+  - speaker: user
+    text:
+      ar: مرحبا يا جماعة! كريم موجود؟
+      heTranslit: מַרְחַבַּא יַא גַ'מַאעַה! כַּרִים מַוְג'וּד?
+    userTask: say
+    hintHe: שלום, חבר'ה! כרים פה?
+  - speaker: gilad
+    text:
+      ar: لا، مش موجود. بقولو إنّو مريض.
+      heTranslit: לַא, מִש מַוְג'וּד. בִּאוּלוּ אִנּוּ מַרִיץ'.
+  - speaker: user
+    text:
+      ar: مين قالّك؟
+      heTranslit: מִין אָאלַּכּ?
+    userTask: select
+    options:
+    - ar: مين قالّك؟
+      heTranslit: מִין אָאלַּכּ?
+    - ar: شو اسمو؟
+      heTranslit: שוּ אִסְמוֹ?
+    - ar: يا ربّ!
+      heTranslit: יַא רַבּ!
+    answer: 0
+    hintHe: מי אמר לך?
+  - speaker: gilad
+    text:
+      ar: شير حكتلي. بس أنا شفتو مبارح بالبحر، وكان تمام.
+      heTranslit: שִיר חַכַּתְלִי. בַּס אַנַא שֻפְתוֹ מְבַּארֵח בִּלְבַּחְר, וּכַּאן תַמַאם.
+  - speaker: user
+    text:
+      ar: يعني هاد كلام فاضي؟
+      heTranslit: יַעְנִי הַאד כַּלַאם פַאצִ'י?
+    userTask: say
+    hintHe: אז זה שטויות?
+  - speaker: gilad
+    text:
+      ar: أكيد! والله شير مجنونة!
+      heTranslit: אַכִּיד! וַלְלַה שִיר מַגְ'נוּנֶה!
+  - speaker: user
+    text:
+      ar: روّق يا جلعاد، عيب!
+      heTranslit: רַוֵּא יַא גִ'לְעַאד, עֵיבּ!
+    userTask: select
+    options:
+    - ar: روّق يا جلعاد، عيب!
+      heTranslit: רַוֵּא יַא גִ'לְעַאד, עֵיבּ!
+    - ar: يا جماعة، كريم موجود؟
+      heTranslit: יַא גַ'מַאעַה, כַּרִים מַוְג'וּד?
+    - ar: قصدي إنّو كريم مريض.
+      heTranslit: אַצְדִי אִנּוּ כַּרִים מַרִיץ'.
+    answer: 0
+    hintHe: תירגע, גלעד, זה לא יפה!
+  - speaker: gilad
+    text:
+      ar: طيّب، طيّب. احكي مع كريم بالتلفون.
+      heTranslit: טַיֵּבּ, טַיֵּבּ. אִחְכִּי מַע כַּרִים בִּתִּלִפוֹן.
+  - speaker: user
+    text:
+      ar: كريم قالّي إنّو تمام، وجاي بعد شوي.
+      heTranslit: כַּרִים אָאלִּי אִנּוּ תַמַאם, וּגַ'אי בַּעְד שְוַיּ.
+    userTask: tile_build
+    distractors:
+    - قالتلي
+    - مريض
+    hintHe: כרים אמר לי שהוא בסדר, ושהוא בא עוד מעט.
+  - speaker: gilad
+    text:
+      ar: الحمد لله! إن شاء الله ييجي على العشا.
+      heTranslit: אִלְחַמְדִלְלַה! אִנְשַאלְלַה יִיגִ'י עַלַא אִלְעַשַא.
+  - speaker: user
+    text:
+      ar: يا ربّ!
+      heTranslit: יַא רַבּ!
+    userTask: say
+    hintHe: הלוואי!
+- kind: translate_select
+  promptHe: סמירה לא פה, היא בעבודה
+  options:
+  - ar: سميرة مش موجودة، هي بالشغل.
+    heTranslit: סַמִירַה מִש מַוְג'וּדֶה, הִיֶּה בִּשֻּׁע'וֹל.
+  - ar: سميرة موجودة، هي بالبيت.
+    heTranslit: סַמִירַה מַוְג'וּדֶה, הִיֶּה בִּלְבֵּית.
+  - ar: سميرة قالتلي إنّها بالشغل.
+    heTranslit: סַמִירַה אָאלַתְלִי אִנְּהַא בִּשֻּׁע'וֹל.
+  - ar: سميرة مش جاية على الشغل.
+    heTranslit: סַמִירַה מִש גַ'איֶּה עַלַא אִשֻּׁע'וֹל.
+  answer: 0
+  explainHe: 'על אישה {ar:موجودة}: {ar:مش موجودة} = היא לא פה. {ar:قالتلي إنّها بالشغل} = היא אמרה לי שהיא בעבודה, ו-{ar:مش جاية} = היא לא באה.'
+- kind: say_he_to_ar
+  promptHe: תירגעי, שיר. זה שטויות
+  target:
+    ar: روّقي يا شير، هاد كلام فاضي.
+    heTranslit: רַוְּאִי יַא שִיר, הַאד כַּלַאם פַאצִ'י.
+- kind: tile_build
+  promptHe: לא יפה לדבר ככה על השכנים
+  answer:
+    ar: عيب تحكي هيك عن الجيران.
+    heTranslit: עֵיבּ תִחְכִּי הֵיכּ עַן אִלְגִ'ירַאן.
+  distractors:
+  - بحكي
+  - هون
+- kind: say_he_to_ar
+  promptHe: הלוואי שסמירה תבוא למסיבה
+  target:
+    ar: يا ربّ تيجي سميرة على الحفلة.
+    heTranslit: יַא רַבּ תִּיגִ'י סַמִירַה עַלַא אִלְחַפְלֶה.
+- kind: speak_respond
+  questionAudio:
+    ar: ألو، مرحبا. أبو سمير موجود؟
+    heTranslit: אַלוֹ, מַרְחַבַּא. אַבּוּ סַמִיר מַוְג'וּד?
+    speaker: karim
+  expected:
+  - ar: لا، مش موجود. هو بالسوق.
+    heTranslit: לַא, מִש מַוְג'וּד. הֻוֶּה בִּסּוּא.
+  - ar: لا، مش موجود.
+    heTranslit: לַא, מִש מַוְג'וּד.
+  promptHe: 'כרים מתקשר לבית הקפה ושואל אם אבו סמיר נמצא. {ענה|עני}: לא, הוא לא פה, הוא בשוק.'

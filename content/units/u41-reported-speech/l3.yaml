@@ -1,0 +1,161 @@
+id: u41.l3
+type: grammar
+titleHe: אומרים ש…
+newItems:
+- g.inno_pron
+- c.b2oolu_innu
+- w.kalaam
+- c.kalaam_faadi
+- c.heik_smi3t
+- c.meen_aallak
+reviewItems:
+- g.reported_speech
+- g.innu
+- c.aalatli_innu
+- c.smi3t_innu
+- c.shu_aallak
+- c.ultillo
+- c.itjawwaz
+- c.raah
+- w.mareed
+- w.ta3baan
+- w.msaafer
+- w.matam
+- w.jdeed
+- w.ghali
+- w.jiraan
+- w.imti7aan
+- w.mbareh
+- w.bukra
+exercises:
+- kind: intro_card
+  item: g.inno_pron
+- kind: tip_card
+  titleHe: שאני, שאתה, שהיא
+  bodyHe: |-
+    {ar:إنّو} (ש־) מתאים תמיד, אבל אפשר גם לחבר אליו את מי שמדברים עליו: {ar:إنّي} = שאני, {ar:إنّك} = שאתה, {ar:إنِّك} = שאת, {ar:إنّها} = שהיא.
+    {ar:بقولو إنّو} = אומרים ש־, כשלא אומרים מי אמר.
+  examples:
+  - ar: قلتلّو إنّي مريض.
+    heTranslit: אֻלְתִלּוֹ אִנִּי מַרִיץ'.
+    meaningHe: אמרתי לו שאני חולה.
+    speaker: gilad
+  - ar: شير، سمعت إنِّك مسافرة بكرا.
+    heTranslit: שִיר, סְמִעְת אִנִּכּ מְסַאפְרַה בֻּכְּרַא.
+    meaningHe: שיר, שמעתי שאת נוסעת מחר.
+    speaker: samira
+- kind: intro_card
+  item: c.b2oolu_innu
+- kind: listen_select
+  prompt:
+    ar: بقولو إنّو المطعم الجديد غالي كتير.
+    heTranslit: בִּאוּלוּ אִנּוּ אִלְמַטְעַם אִלְג'דִיד ע'ַאלִי כְּתִיר.
+    speaker: umm_samir
+  options:
+  - אומרים שהמסעדה החדשה יקרה מאוד.
+  - אומרים שהמסעדה החדשה טעימה מאוד.
+  - אמרתי להם שהמסעדה החדשה יקרה מאוד.
+  - שמעתי שהמסעדה החדשה סגורה היום.
+  answer: 0
+  explainHe: '{ar:بقولو إنّو} = אומרים ש־, בלי לומר מי. {ar:غالي كتير} = יקר מאוד.'
+- kind: intro_card
+  item: w.kalaam
+- kind: intro_card
+  item: c.kalaam_faadi
+- kind: intro_card
+  item: c.heik_smi3t
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بقولو إنّو
+      heTranslit: בִּאוּלוּ אִנּוּ
+    he: אומרים ש…
+  - ar:
+      ar: كلام فاضي
+      heTranslit: כַּלַאם פַאצִ'י
+    he: שטויות
+  - ar:
+      ar: هيك سمعت
+      heTranslit: הֵיכּ סְמִעְת
+    he: ככה שמעתי
+  - ar:
+      ar: قالتلي إنّها
+      heTranslit: אָאלַתְלִי אִנְּהַא
+    he: היא אמרה לי שהיא
+  - ar:
+      ar: قلتلّو إنّي
+      heTranslit: אֻלְתִלּוֹ אִנִּי
+    he: אמרתי לו שאני
+- kind: fill_gap
+  sentence:
+    ar: رنا قالتلي إنّها راحت على البحر.
+    heTranslit: רַנַא אָאלַתְלִי אִנְּהַא רַאחַת עַלַא אִלְבַּחְר.
+    speaker: gilad
+  gapIndex: 2
+  options:
+  - إنّها
+  - إنّي
+  - إنّك
+  answer: 0
+  meaningHe: רנא אמרה לי שהיא הלכה לים.
+  explainHe: '{ar:راحت} = היא הלכה, ולכן {ar:إنّها} = שהיא. עם {ar:إنّي} (שאני) או {ar:إنّك} (שאתה) היה בא {ar:رحت}.'
+- kind: intro_card
+  item: c.meen_aallak
+- kind: what_would_you_say
+  situationHe: כרים מספר לך משהו מפתיע על השכנים, ו{אתה רוצה|את רוצה} לדעת ממי הוא שמע את זה. מה {תשאל|תשאלי}?
+  options:
+  - ar: مين قالّك؟
+    heTranslit: מִין אָאלַּכּ?
+  - ar: شو قالّك؟
+    heTranslit: שוּ אָאלַּכּ?
+  - ar: هيك سمعت.
+    heTranslit: הֵיכּ סְמִעְת.
+  - ar: وين الجيران؟
+    heTranslit: וֵין אִלְגִ'ירַאן?
+  answer: 0
+  explainHe: '{ar:مين قالّك؟} = מי אמר לך? {ar:شو قالّك؟} שואל מה אמרו לו ולא מי, ו-{ar:هيك سمعت} = ככה שמעתי, תשובה ולא שאלה.'
+- kind: tile_build
+  promptHe: אומרים שהיא נוסעת מחר
+  answer:
+    ar: بقولو إنّها مسافرة بكرا.
+    heTranslit: בִּאוּלוּ אִנְּהַא מְסַאפְרַה בֻּכְּרַא.
+  distractors:
+  - إنّي
+  - قالّي
+- kind: listen_type
+  audio:
+    ar: هيك سمعت من سميرة مبارح.
+    heTranslit: הֵיכּ סְמִעְת מִן סַמִירַה מְבַּארֵח.
+    speaker: majd
+  answers:
+  - هيك سمعت من سميرة مبارح
+  meaningHe: (מג'ד) ככה שמעתי מסמירה אתמול.
+- kind: type_ar
+  promptHe: שטויות
+  answers:
+  - كلام فاضي
+  answersTranslit:
+  - כלאם פאצ'י
+- kind: say_he_to_ar
+  promptHe: שמעתי שאתה עייף היום
+  target:
+    ar: سمعت إنّك تعبان اليوم.
+    heTranslit: סְמִעְת אִנַּכּ תַּעְבַּאן אִלְיוֹם.
+- kind: say_he_to_ar
+  promptHe: שמעתי שכרים התחתן
+  target:
+    ar: سمعت إنّو كريم اتجوّز.
+    heTranslit: סְמִעְת אִנּוּ כַּרִים אִתְג'ַוַּז.
+- kind: speak_respond
+  questionAudio:
+    ar: بقولو إنّو الامتحان بكرا الصبح!
+    heTranslit: בִּאוּלוּ אִנּוּ אִלְאִמְתִחַאן בֻּכְּרַא אִצֻּבְּח!
+    speaker: shir
+  expected:
+  - ar: مين قالِّك؟ هاد كلام فاضي.
+    heTranslit: מִין אָאלִּכּ? הַאד כַּלַאם פַאצִ'י.
+  - ar: مين قالِّك؟
+    heTranslit: מִין אָאלִּכּ?
+  - ar: هاد كلام فاضي.
+    heTranslit: הַאד כַּלַאם פַאצִ'י.
+  promptHe: 'שיר שמעה שהמבחן מחר בבוקר. {שאל|שאלי} אותה מי אמר לה, ו{תגיד|תגידי} שזה שטויות.'

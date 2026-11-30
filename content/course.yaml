@@ -205,6 +205,7 @@ sections:
     dir: u40-family-life
   - id: u41
     titleHe: הוא אמר לי ש…
+    dir: u41-reported-speech
   - id: u42
     titleHe: כמה זמן? התחיל, המשיך, הפסיק
   checkpoint:

@@ -68,6 +68,8 @@ const REFERENT = [
   'w.muhaaseb', 'w.mas2ool',
   // u40: a fiancé(e), and who is invited; divorced, widowed, "he / she died", "he / she raised" (said of a third person)
   'w.khateeb', 'w.ma3zoom', 'w.mtallaq', 'w.armal', 'c.maat', 'c.rabba',
+  // u41: "here, around" (said of a third person: كريم موجود؟)
+  'w.mawjood',
   // u50: expired, original, official (said of a document, masculine or feminine)
   'w.mintihi', 'w.asli', 'w.rasmi',
   // u51: sunny, cloudy, warm, wet, dry (said of the weather or a thing); a tourist, a guide (a man or a woman)

@@ -1,0 +1,462 @@
+items:
+- id: g.reported_speech
+  kind: grammar
+  text:
+    ar: قالّي إنّو جاي · قالتلي إنّو تعبانة · حكالي إنّو مريض · سمعت إنّو مسافر
+    heTranslit: אָאלִּי אִנּוּ גַ'אי · אָאלַתְלִי אִנּוּ תַּעְבַּאנֶה · חַכַּאלִי אִנּוּ מַרִיץ' · סְמִעְת אִנּוּ מְסַאפֵר
+  he:
+  - 'דיבור עקיף: {ar:قالّي إنّو} (אמר לי ש־) ואחריו המשפט, בגוף שמתאים, כמו בעברית'
+  heExamples:
+  - הוא אמר לי שהוא בא
+  - היא אמרה לי שהיא עייפה
+  - הוא סיפר לי שהוא חולה
+  - שמעתי שהוא בנסיעה
+  importance: 1
+  audio: []
+  introducedIn: u41.l1
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.aalli_innu
+  kind: chunk
+  text:
+    ar: قالّي إنّو
+    heTranslit: אָאלִּי אִנּוּ
+  he:
+  - הוא אמר לי ש…
+  importance: 1
+  pos: phrase
+  hearAlso:
+  - ar: قلّي إنّو
+    heTranslit: אַלִּי אִנּוּ
+    region: בדיבור מהיר, בתנועה קצרה; התשובה הנדרשת אָאלִּי
+  audio: []
+  introducedIn: u41.l1
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.aalatli_innu
+  kind: chunk
+  text:
+    ar: قالتلي إنّو
+    heTranslit: אָאלַתְלִי אִנּוּ
+  he:
+  - היא אמרה לי ש…
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u41.l1
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.hakaali
+  kind: chunk
+  text:
+    ar: حكالي
+    heTranslit: חַכַּאלִי
+  he:
+  - הוא סיפר לי
+  - הוא אמר לי
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u41.l1
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.hakatli
+  kind: chunk
+  text:
+    ar: حكتلي
+    heTranslit: חַכַּתְלִי
+  he:
+  - היא סיפרה לי
+  - היא אמרה לי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u41.l1
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.smi3t_innu
+  kind: chunk
+  text:
+    ar: سمعت إنّو
+    heTranslit: סְמִעְת אִנּוּ
+  he:
+  - שמעתי ש…
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u41.l1
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.shu_aallak
+  kind: chunk
+  text:
+    ar: شو قالّك؟ / شو قالِّك؟
+    heTranslit: שוּ אָאלַּכּ? / שוּ אָאלִּכּ?
+    byGender:
+      m:
+        ar: شو قالّك؟
+        heTranslit: שוּ אָאלַּכּ?
+      f:
+        ar: شو قالِّك؟
+        heTranslit: שוּ אָאלִּכּ?
+  he:
+  - מה אמר לך?
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u41.l1
+  tags:
+  - u41
+  reviewStatus: draft
+- id: g.told_to
+  kind: grammar
+  text:
+    ar: قلتلّو ييجي · قلتلّو ما ييجي · طلب منّي أستنّى · سألني إذا جاي
+    heTranslit: אֻלְתִלּוֹ יִיגִ'י · אֻלְתִלּוֹ מַא יִיגִ'י · טַלַבּ מִנִּי אַסְתַנַּא · סַאַלְנִי אִזַא גַ'אי
+  he:
+  - 'אמר לו ש־, ביקש ש־: אחריהם צורת הבקשה, בלי ב, כמו אחרי {ar:بدّي}. שאל אם: {ar:سأل} + {ar:إذا}'
+  heExamples:
+  - אמרתי לו שיבוא
+  - אמרתי לו שלא יבוא
+  - הוא ביקש ממני שאחכה
+  - הוא שאל אותי אם אני בא
+  importance: 1
+  audio: []
+  introducedIn: u41.l2
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.sa2alni_iza
+  kind: chunk
+  text:
+    ar: سألني إذا
+    heTranslit: סַאַלְנִי אִזַא
+  he:
+  - הוא שאל אותי אם
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u41.l2
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.sa2alto_iza
+  kind: chunk
+  text:
+    ar: سألتو إذا
+    heTranslit: סַאַלְתוֹ אִזַא
+  he:
+  - שאלתי אותו אם
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u41.l2
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.talab_minni
+  kind: chunk
+  text:
+    ar: طلب منّي
+    heTranslit: טַלַבּ מִנִּי
+  he:
+  - הוא ביקש ממני
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u41.l2
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.talabt_minno
+  kind: chunk
+  text:
+    ar: طلبت منّو
+    heTranslit: טַלַבְּת מִנּוֹ
+  he:
+  - ביקשתי ממנו
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u41.l2
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.ultillo_ma_yiiji
+  kind: chunk
+  text:
+    ar: قلتلّو ما ييجي
+    heTranslit: אֻלְתִלּוֹ מַא יִיגִ'י
+  he:
+  - אמרתי לו שלא יבוא
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u41.l2
+  tags:
+  - u41
+  reviewStatus: draft
+- id: g.inno_pron
+  kind: grammar
+  text:
+    ar: إنّي · إنّك · إنّو · إنّها
+    heTranslit: אִנִּי · אִנַּכּ · אִנּוּ · אִנְּהַא
+  he:
+  - '{ar:إنّو} עם כינוי: שאני, שאתה, שהוא, שהיא'
+  heExamples:
+  - שאני
+  - שאתה, שאת
+  - שהוא, ש־
+  - שהיא
+  importance: 2
+  audio: []
+  introducedIn: u41.l3
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.b2oolu_innu
+  kind: chunk
+  text:
+    ar: بقولو إنّو
+    heTranslit: בִּאוּלוּ אִנּוּ
+  he:
+  - אומרים ש…
+  importance: 1
+  pos: phrase
+  acceptedVariants:
+  - بيقولوا إنّو
+  audio: []
+  introducedIn: u41.l3
+  tags:
+  - u41
+  reviewStatus: draft
+- id: w.kalaam
+  kind: word
+  text:
+    ar: كلام
+    heTranslit: כַּלַאם
+  he:
+  - דיבור, מילים, מה שנאמר
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u41.l3
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.kalaam_faadi
+  kind: chunk
+  text:
+    ar: كلام فاضي
+    heTranslit: כַּלַאם פַאצִ'י
+  he:
+  - שטויות, דיבורים ריקים
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u41.l3
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.meen_aallak
+  kind: chunk
+  text:
+    ar: مين قالّك؟ / مين قالِّك؟
+    heTranslit: מִין אָאלַּכּ? / מִין אָאלִּכּ?
+    byGender:
+      m:
+        ar: مين قالّك؟
+        heTranslit: מִין אָאלַּכּ?
+      f:
+        ar: مين قالِّك؟
+        heTranslit: מִין אָאלִּכּ?
+  he:
+  - מי אמר לך?
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u41.l3
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.heik_smi3t
+  kind: chunk
+  text:
+    ar: هيك سمعت
+    heTranslit: הֵיכּ סְמִעְת
+  he:
+  - ככה שמעתי
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u41.l3
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.shu_asdak
+  kind: chunk
+  text:
+    ar: شو قصدك؟ / شو قصدِك؟
+    heTranslit: שוּ אַצְדַכּ? / שוּ אַצְדִכּ?
+    byGender:
+      m:
+        ar: شو قصدك؟
+        heTranslit: שוּ אַצְדַכּ?
+      f:
+        ar: شو قصدِك؟
+        heTranslit: שוּ אַצְדִכּ?
+  he:
+  - למה {אתה מתכוון|את מתכוונת}?
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u41.l4
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.asdi
+  kind: chunk
+  text:
+    ar: قصدي
+    heTranslit: אַצְדִי
+  he:
+  - אני מתכוון, כלומר
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u41.l4
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.shu_ismu
+  kind: chunk
+  text:
+    ar: شو اسمو
+    heTranslit: שוּ אִסְמוֹ
+  he:
+  - איך קוראים לזה (כשמילה בורחת)
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u41.l4
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.il2ishi_illi
+  kind: chunk
+  text:
+    ar: الإشي اللي
+    heTranslit: אִלְאִשִי אִלִּי
+  he:
+  - הדבר הזה ש… (כשאין מילה)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u41.l4
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.ma_fhimt_3aleik
+  kind: chunk
+  text:
+    ar: ما فهمت عليك / ما فهمت عليكِ
+    heTranslit: מַא פְהִמְת עַלֵיכּ / מַא פְהִמְת עַלֵיכִּ
+    byGender:
+      m:
+        ar: ما فهمت عليك
+        heTranslit: מַא פְהִמְת עַלֵיכּ
+      f:
+        ar: ما فهمت عليكِ
+        heTranslit: מַא פְהִמְת עַלֵיכִּ
+  he:
+  - לא הבנתי אותך, לא הבנתי למה התכוונת
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u41.l4
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.ya_jamaa3a
+  kind: chunk
+  text:
+    ar: يا جماعة
+    heTranslit: יַא גַ'מַאעַה
+  he:
+  - חבר'ה (פנייה לקבוצה)
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u41.l5
+  tags:
+  - u41
+  reviewStatus: draft
+- id: w.mawjood
+  kind: word
+  text:
+    ar: موجود / موجودة
+    heTranslit: מַוְג'וּד / מַוְג'וּדֶה
+  he:
+  - נמצא, פה / נמצאת, פה
+  importance: 1
+  pos: adj
+  audio: []
+  introducedIn: u41.l5
+  tags:
+  - u41
+  reviewStatus: draft
+- id: w.3eib
+  kind: word
+  text:
+    ar: عيب
+    heTranslit: עֵיבּ
+  he:
+  - לא יפה, בושה
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u41.l5
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.rawwi2
+  kind: chunk
+  text:
+    ar: روّق / روّقي
+    heTranslit: רַוֵּא / רַוְּאִי
+    byGender:
+      m:
+        ar: روّق
+        heTranslit: רַוֵּא
+      f:
+        ar: روّقي
+        heTranslit: רַוְּאִי
+  he:
+  - '{תירגע|תירגעי}'
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u41.l5
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.ya_rabb
+  kind: chunk
+  text:
+    ar: يا ربّ
+    heTranslit: יַא רַבּ
+  he:
+  - הלוואי, בעזרת השם
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u41.l5
+  tags:
+  - u41
+  reviewStatus: draft

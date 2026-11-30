@@ -1,0 +1,196 @@
+id: u41.l11
+type: real_life
+titleHe: הודעה לכרים
+newItems: []
+reviewItems:
+- g.reported_speech
+- g.told_to
+- c.aalatli_innu
+- c.aalli_innu
+- c.sa2alto_iza
+- c.talab_minni
+- c.ultillo
+- c.shu_aallak
+- c.shu_asdak
+- c.ma_fhimt_3aleik
+- c.asdi
+- w.mawjood
+- c.rinn_3alayy
+- w.maashi
+- w.ijtimaa3
+- w.bank
+- w.sa3a
+- c.alo
+- c.ahlen
+exercises:
+- kind: tip_card
+  titleHe: להעביר הודעה
+  bodyHe: |-
+    כשמעבירים הודעה, מספרים מה נאמר: {ar:رنا قالتلي إنّو} = רנא אמרה לי ש־, ו-{ar:قالت إنّو لازم تيجي} = היא אמרה שאתה צריך לבוא.
+    וכשלא הבנת, שואלים לפני שמעבירים: {ar:ما فهمت عليكِ. شو قصدِك؟} = לא הבנתי אותך. למה את מתכוונת?
+- kind: dialogue
+  lines:
+  - speaker: rana
+    text:
+      ar: وين كريم؟ مش موجود؟
+      heTranslit: וֵין כַּרִים? מִש מַוְג'וּד?
+  - speaker: user
+    text:
+      ar: لا، مش موجود. راح على البنك.
+      heTranslit: לַא, מִש מַוְג'וּד. רַאח עַלַא אִלְבַּנְכּ.
+    userTask: say
+    hintHe: לא, הוא לא פה. הוא הלך לבנק.
+  - speaker: rana
+    text:
+      ar: طيّب. الاجتماع بكرا صار الساعة عشرة، مش تسعة.
+      heTranslit: טַיֵּבּ. אִלְאִגְ'תִמַאע בֻּכְּרַא צַאר אִסַּאעַה עַשְׁרַה, מִש תִסְעַה.
+  - speaker: user
+    text:
+      ar: ما فهمت عليكِ. شو قصدِك؟
+      heTranslit: מַא פְהִמְת עַלֵיכִּ. שוּ אַצְדִכּ?
+    userTask: select
+    options:
+    - ar: ما فهمت عليكِ. شو قصدِك؟
+      heTranslit: מַא פְהִמְת עַלֵיכִּ. שוּ אַצְדִכּ?
+    - ar: مبروك!
+      heTranslit: מַבְּרוּכּ!
+    - ar: يا ربّ!
+      heTranslit: יַא רַבּ!
+    answer: 0
+    hintHe: לא הבנתי אותך. למה את מתכוונת?
+  - speaker: rana
+    text:
+      ar: قصدي، الاجتماع مش الساعة تسعة. الساعة عشرة.
+      heTranslit: אַצְדִי, אִלְאִגְ'תִמַאע מִש אִסַּאעַה תִסְעַה. אִסַּאעַה עַשְׁרַה.
+  - speaker: user
+    text:
+      ar: ماشي، برنّ عليه هلّق.
+      heTranslit: מַאשִי, בַּרִנּ עַלֵיה הַלַּא.
+    userTask: tile_build
+    distractors:
+    - عليّ
+    - بكرا
+    hintHe: בסדר, אני מתקשר{|ת} אליו עכשיו.
+  - speaker: rana
+    text:
+      ar: وكمان، لازم ييجي مع الكمبيوتر.
+      heTranslit: וּכַּמַאן, לַאזִם יִיגִ'י מַע אִלְכּוֹמְפְּיוּטֶר.
+  - speaker: user
+    text:
+      ar: ماشي. أنا بحكي معو.
+      heTranslit: מַאשִי. אַנַא בַּחְכִּי מַעוֹ.
+    userTask: say
+    hintHe: בסדר. אני אדבר איתו.
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: ألو؟ أهلين!
+      heTranslit: אַלוֹ? אַהְלֵין!
+  - speaker: user
+    text:
+      ar: كريم، رنا قالتلي إنّو الاجتماع بكرا الساعة عشرة.
+      heTranslit: כַּרִים, רַנַא אָאלַתְלִי אִנּוּ אִלְאִגְ'תִמַאע בֻּכְּרַא אִסַּאעַה עַשְׁרַה.
+    userTask: say
+    hintHe: כרים, רנא אמרה לי שהישיבה מחר בשעה עשר.
+  - speaker: karim
+    text:
+      ar: عشرة؟ مش تسعة؟
+      heTranslit: עַשְׁרַה? מִש תִסְעַה?
+  - speaker: user
+    text:
+      ar: لا، قالت عشرة، مش تسعة.
+      heTranslit: לַא, אָאלַת עַשְׁרַה, מִש תִסְעַה.
+    userTask: select
+    options:
+    - ar: لا، قالت عشرة، مش تسعة.
+      heTranslit: לַא, אָאלַת עַשְׁרַה, מִש תִסְעַה.
+    - ar: سألتو إذا جاي.
+      heTranslit: סַאַלְתוֹ אִזַא גַ'אי.
+    - ar: هيك سمعت من سميرة.
+      heTranslit: הֵיכּ סְמִעְת מִן סַמִירַה.
+    answer: 0
+    hintHe: לא, היא אמרה עשר, לא תשע.
+  - speaker: karim
+    text:
+      ar: وشو قالت كمان؟
+      heTranslit: וּשוּ אָאלַת כַּמַאן?
+  - speaker: user
+    text:
+      ar: قالت إنّو لازم تيجي مع الكمبيوتر.
+      heTranslit: אָאלַת אִנּוּ לַאזִם תִּיגִ'י מַע אִלְכּוֹמְפְּיוּטֶר.
+    userTask: tile_build
+    distractors:
+    - ييجي
+    - قالّي
+    hintHe: היא אמרה שאתה צריך לבוא עם המחשב.
+  - speaker: karim
+    text:
+      ar: آه، طيّب. يسلمو!
+      heTranslit: אַהּ, טַיֵּבּ. יִסְלַמוּ!
+- kind: listen_select
+  prompt:
+    ar: رنا طلبت منّي أجي مع الكمبيوتر الساعة عشرة.
+    heTranslit: רַנַא טַלַבַּת מִנִּי אַגִ'י מַע אִלְכּוֹמְפְּיוּטֶר אִסַּאעַה עַשְׁרַה.
+    speaker: karim
+  options:
+  - רנא ביקשה ממני לבוא עם המחשב בשעה עשר.
+  - ביקשתי מרנא לבוא עם המחשב בשעה עשר.
+  - רנא אמרה לי שהישיבה בשעה תשע.
+  - רנא שאלה אותי אם יש לי מחשב.
+  answer: 0
+  explainHe: '{ar:طلبت منّي} = היא ביקשה ממני, ו-{ar:أجي} = שאבוא, בצורת הבקשה.'
+- kind: read_select
+  prompt:
+    ar: قلتلّو إنّو الاجتماع صار الساعة عشرة، وهو قالّي ماشي.
+    heTranslit: אֻלְתִלּוֹ אִנּוּ אִלְאִגְ'תִמַאע צַאר אִסַּאעַה עַשְׁרַה, וּהֻוֶּה אָאלִּי מַאשִי.
+    speaker: gilad
+  options:
+  - אמרתי לו שהישיבה עברה לשעה עשר, והוא אמר לי בסדר.
+  - הוא אמר לי שהישיבה בשעה עשר, ואמרתי לו בסדר.
+  - שאלתי אותו אם הישיבה בשעה עשר.
+  - אמרתי לו שאין ישיבה, והוא אמר לי בסדר.
+  answer: 0
+  explainHe: '{ar:قلتلّو إنّو} = אמרתי לו ש־, ו-{ar:صار الساعة عشرة} = עבר לשעה עשר. {ar:وهو قالّي ماشي} = והוא אמר לי בסדר.'
+- kind: say_he_to_ar
+  promptHe: שאלתי אותו אם הוא בא לישיבה
+  target:
+    ar: سألتو إذا جاي على الاجتماع.
+    heTranslit: סַאַלְתוֹ אִזַא גַ'אי עַלַא אִלְאִגְ'תִמַאע.
+- kind: tile_build
+  promptHe: אמרתי לו שיבוא עם המחשב
+  answer:
+    ar: قلتلّو ييجي مع الكمبيوتر.
+    heTranslit: אֻלְתִלּוֹ יִיגִ'י מַע אִלְכּוֹמְפְּיוּטֶר.
+  distractors:
+  - بيجي
+  - قالتلي
+- kind: type_ar
+  promptHe: לא הבנתי אותך (לגבר)
+  answers:
+  - ما فهمت عليك
+  answersTranslit:
+  - מא פהמת עליכ
+- kind: say_he_to_ar
+  promptHe: היא ביקשה ממני לדבר איתו
+  target:
+    ar: طلبت منّي أحكي معو.
+    heTranslit: טַלַבַּת מִנִּי אַחְכִּי מַעוֹ.
+- kind: speak_respond
+  questionAudio:
+    ar: حكيت مع كريم؟ شو قالّك؟ / حكيتي مع كريم؟ شو قالِّك؟
+    heTranslit: חַכֵּית מַע כַּרִים? שוּ אָאלַּכּ? / חַכֵּיתִי מַע כַּרִים? שוּ אָאלִּכּ?
+    speaker: rana
+    byGender:
+      m:
+        ar: حكيت مع كريم؟ شو قالّك؟
+        heTranslit: חַכֵּית מַע כַּרִים? שוּ אָאלַּכּ?
+      f:
+        ar: حكيتي مع كريم؟ شو قالِّك؟
+        heTranslit: חַכֵּיתִי מַע כַּרִים? שוּ אָאלִּכּ?
+  expected:
+  - ar: آه، قالّي إنّو جاي الساعة عشرة.
+    heTranslit: אַהּ, אָאלִּי אִנּוּ גַ'אי אִסַּאעַה עַשְׁרַה.
+  - ar: آه، قالّي ماشي.
+    heTranslit: אַהּ, אָאלִּי מַאשִי.
+  promptHe: 'רנא שואלת אם דיברת עם כרים, ומה הוא אמר. {ענה|עני}: כן, הוא אמר לי שהוא בא בשעה עשר.'
