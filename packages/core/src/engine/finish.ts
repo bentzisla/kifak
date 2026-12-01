@@ -21,6 +21,8 @@ export interface ItemGrade {
    * ADR 0019 §3 as amended by decision D10: the `hard` comes only from recognition (no recall in the session). Whoever applies
    * the grade turns it into `good` for a card that does not exist or was never reviewed (`settleRecognitionGrade`) and
    * otherwise passes it to `review`, which moves the card only when it is due and never changes its difficulty.
+   * On an `again` (bug hunt 2026-11-29): the item was wrong only in recognition exercises (a choice, a match), never in a recall
+   * one. `review` takes such a miss on a well-known card as a likely mis-tap: no lapse, no difficulty change, due by tomorrow.
    */
   recognitionOnly?: true;
   /** ADR 0027 §2a: the grade is `good` or `easy` and the item was said aloud from memory, heard by the recognizer (`ItemOutcome.spoken`). */
@@ -215,7 +217,7 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
               ? 'hard'
               : undefined;
     if (grade === undefined) return [];
-    const recognitionOnly = grade === 'hard' && !o.almost && !o.slow;
+    const recognitionOnly = (grade === 'hard' && !o.almost && !o.slow) || (grade === 'again' && !o.wrongRecall);
     return [{
       itemId,
       grade,

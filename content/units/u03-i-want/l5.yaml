@@ -34,12 +34,15 @@ reviewItems:
 - w.laa
 exercises:
 - kind: listen_select
-  prompt: c.la_shukran
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt c.la_shukran
+  prompt:
+    ar: لأ، شكرا. ما بدّي شي
+    heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי שִי
   options:
-  - לא, תודה
-  - על לא דבר
-  - בבקשה (הנה, קח)
-  - 'מה {אתה|את} רוצה?'
+  - לא, תודה. אני לא רוצה כלום
+  - אני רוצה קפה וקצת חלב
+  - סמירה רוצה חלב
+  - אני לא רוצה סוכר
   answer: 0
 - kind: listen_select
   # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.biddha

@@ -101,21 +101,27 @@ exercises:
       heTranslit: עַלַא אִלְחַ'טּ
     he: על הקו
 - kind: listen_select
-  prompt: c.ma3i
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt c.ma3i
+  prompt:
+    ar: المفتاح معي في البيت. بس مين معي على الخطّ؟
+    heTranslit: אִלְמִפְתַאח מַעִי פִי אִלְבֵּית. בַּס מִין מַעִי עַלַא אִלְחַ'טּ?
   options:
-  - אצלי, איתי
-  - מי על הקו
-  - הלו
-  - מספר
+  - המפתח אצלי בבית. מי על הקו?
+  - המפתח לא אצלי. מי על הקו?
+  - סמירה איתך על הקו
+  - הלו? מי מדבר?
   answer: 0
   explainHe: "{ar:معي} פירושה \"איתי\" או \"אצלי\". כשעונים לטלפון לא אומרים {ar:معي} והשם."
 - kind: listen_select
-  prompt: w.telefon
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.telefon
+  prompt:
+    ar: التلفون أربعمية شيكل
+    heTranslit: אִתִּלִפוֹן אַרְבַּעְמִיֶּה שֵיכֶּל
   options:
-  - נייד
-  - מספר
-  - טלפון
-  - רגע
+  - הכיסא ארבע מאות שקל
+  - הטלפון אלף שקל
+  - הטלפון ארבע מאות שקל
+  - המפתח אצלי בבית
   answer: 2
 - kind: translate_select
   promptHe: "סמירה מתקשרת לכרים ומציגה את עצמה. מה היא אומרת?"

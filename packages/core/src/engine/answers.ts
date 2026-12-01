@@ -9,6 +9,8 @@ import {
   nearestDiff,
   wordDiff,
   normalizeArabic,
+  normalizeArabicShadda,
+  shaddaDistance,
   knownWordTokens,
   normalizeTranslit,
   otherGenderArabic,
@@ -264,16 +266,45 @@ function slashForms(item: LexiconItem): ArText[] {
   return translits.length === ars.length ? ars.map((ar, i) => ({ ar, heTranslit: translits[i]! })) : [];
 }
 
+/** Every form an item is looked up by (`lexiconIndex`). */
+function lookupForms(item: LexiconItem): ArText[] {
+  return [...allForms(item.text), ...slashForms(item)];
+}
+
+/**
+ * Of the items `ar` normalizes to (`lexiconIndex`), the ones whose form spells its shaddas most closely: على is `w.3ala`
+ * and عليّ is `c.3alayy`, خلص `w.khalas` and خلّص `c.khallis`. `normalizeArabic` drops the shadda, so without this every
+ * such pair was one word: an answer graded both cards and a clip or transliteration could come from the other item.
+ * A tie (same spelling, سكّر of `w.sukkar` and `c.sakker`) keeps them all.
+ */
+function closestByShadda(ar: string, ids: readonly ItemId[], lexicon: Record<string, LexiconItem>): ItemId[] {
+  if (ids.length < 2) return [...ids];
+  const key = lexiconKey(ar);
+  const marked = normalizeArabicShadda(ar.replace(BLANK, BLANK_TOKEN));
+  const distance = (id: ItemId): number => {
+    const item = lexicon[id];
+    let best = Number.POSITIVE_INFINITY;
+    for (const form of item ? lookupForms(item) : []) {
+      if (lexiconKey(form.ar) !== key) continue;
+      best = Math.min(best, shaddaDistance(marked, normalizeArabicShadda(form.ar.replace(BLANK, BLANK_TOKEN))));
+    }
+    return best;
+  };
+  const scored = ids.map((id) => ({ id, d: distance(id) }));
+  const min = Math.min(...scored.map((x) => x.d));
+  return scored.filter((x) => x.d === min).map((x) => x.id);
+}
+
 /**
  * Lexicon items having a form (base, either gender variant, or one form of an "A / B" text that `lexiconIndex` keeps) whose
- * normalized Arabic equals `ar`; one entry per item: its first matching form.
+ * normalized Arabic equals `ar`, of those the closest in shadda (`closestByShadda`); one entry per item: its first matching form.
  */
 function lexiconFormsFor(ar: string, lexicon: Record<string, LexiconItem>): { item: LexiconItem; form: ArText }[] {
   const target = lexiconKey(ar);
   const out: { item: LexiconItem; form: ArText }[] = [];
-  for (const id of lexiconIndex(lexicon).get(target) ?? []) {
+  for (const id of closestByShadda(ar, lexiconIndex(lexicon).get(target) ?? [], lexicon)) {
     const item = lexicon[id];
-    const form = item && [...allForms(item.text), ...slashForms(item)].find((f) => lexiconKey(f.ar) === target);
+    const form = item && lookupForms(item).find((f) => lexiconKey(f.ar) === target);
     if (item && form) out.push({ item, form });
   }
   return out;
@@ -308,7 +339,9 @@ function lexiconIndex(lexicon: Record<string, LexiconItem>): Map<string, ItemId[
 }
 
 /**
- * Item ids whose text.ar / byGender ar equals one of the given Arabic strings (best-effort).
+ * Item ids whose text.ar / byGender ar equals one of the given Arabic strings (best-effort). Of homographs that only a
+ * shadda tells apart, the one the string spells (`closestByShadda`), before `introducedBefore` is applied: عليّ never
+ * credits `w.3ala`, even while `c.3alayy` is not introduced yet.
  * With `opts.introducedBefore`, only the items it accepts are kept (see `TestedItemsOptions`): of several items sharing the
  * Arabic, the one already introduced; a single item that is introduced only later is not credited either (ENG-06: a
  * sentence that happens to be a later item's text, خمسة شيكل before g.number_noun is taught).
@@ -322,7 +355,7 @@ export function itemsForArabic(
   const introduced = opts?.introducedBefore;
   const out: ItemId[] = [];
   for (const t of texts) {
-    const matches = idx.get(lexiconKey(t)) ?? [];
+    const matches = closestByShadda(t, idx.get(lexiconKey(t)) ?? [], lexicon);
     for (const id of introduced ? matches.filter(introduced) : matches) if (!out.includes(id)) out.push(id);
   }
   return out;

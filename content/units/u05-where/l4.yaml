@@ -110,12 +110,15 @@ exercises:
   - הבית שם, משמאל
   answer: 0
 - kind: listen_select
-  prompt: c.areeb_min
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt c.areeb_min
+  prompt:
+    ar: البيت قريب من السوق
+    heTranslit: אִלְבֵּית אַרִיבּ מִן אִסּוּא
   options:
-  - 'קרוב ל___'
-  - 'רחוק מ___'
-  - 'איפה ___'
-  - 'כאן'
+  - הבית קרוב לשוק
+  - הבית רחוק מהשוק
+  - איפה הבנק? הוא לא רחוק
+  - הרחוב שם
   answer: 0
 - kind: say_he_to_ar
   promptHe: איפה התחנה?
