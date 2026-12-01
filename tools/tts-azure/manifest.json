@@ -10723,7 +10723,8 @@
     "ttsText": "عِنْدِي حَرَارَه وِأَحَّه مِن يُومِين.",
     "heTranslit": "עִנְדִי חַרַארַה וְאַחַּה מִן יוֹמֵין.",
     "sources": [
-      "u32.l2#12:tile_build"
+      "u32.l2#12:tile_build",
+      "u32.l2#13:listen_type"
     ]
   },
   {
@@ -13982,7 +13983,8 @@
     "ttsText": "إِتِّلِفُون أَرْبَعْمِيِّه شِيكِل",
     "heTranslit": "אִתִּלִפוֹן אַרְבַּעְמִיֶּה שֵיכֶּל",
     "sources": [
-      "u06.l6#13:tile_build"
+      "u06.l6#13:tile_build",
+      "u15.l1#14:listen_select"
     ]
   },
   {
@@ -17287,6 +17289,7 @@
     "ttsText": "إِلْبِيت أَرِيب مِن إِسُّوأ",
     "heTranslit": "אִלְבֵּית אַרִיבּ מִן אִסּוּא",
     "sources": [
+      "u05.l4#12:listen_select",
       "u05.l4#7:tile_build",
       "u05.l5#9:say_he_to_ar"
     ]
@@ -37536,6 +37539,7 @@
     "heTranslit": "לַאא, שֻכְּרַן. מַא בִּדִּי שִי",
     "sources": [
       "deep.u03.d5#check0:tile_build",
+      "u03.l5#0:listen_select",
       "u03.l5#6:tile_build",
       "u09.l1#15:say_he_to_ar"
     ]
@@ -47594,7 +47598,8 @@
     "ttsText": "إِلْمِفْتَاح مَعِي فِي إِلْبِيت. بَس مِين مَعِي عَلَا إِلْخَطّ؟",
     "heTranslit": "אִלְמִפְתַאח מַעִי פִי אִלְבֵּית. בַּס מִין מַעִי עַלַא אִלְחַ'טּ?",
     "sources": [
-      "u15.l1#10:read_select"
+      "u15.l1#10:read_select",
+      "u15.l1#13:listen_select"
     ]
   },
   {
