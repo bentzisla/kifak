@@ -694,6 +694,13 @@ items:
   he:
   - מקרר
   pos: noun
+  # The teacher's notebook (2026-12-02 pass, docs/curriculum/audit/native-teacher-2026-12-02.md §4): البرّاد = מקרר.
+  acceptedVariants:
+  - برّاد
+  hearAlso:
+  - ar: برّاد
+    heTranslit: בַּרַּאד
+    region: גם "מקרר", כך במחברת של המורה מהגליל
   audio: []
   introducedIn: u14.l8
   tags:
@@ -725,6 +732,14 @@ items:
   msaContrast:
     ar: ضوء
     note: "בכתב עם {ar:ء}; אומרים {ar:ضو}"
+  # The teacher's notebook (2026-12-02 pass, docs/curriculum/audit/native-teacher-2026-12-02.md §4): هذا النور in her
+  # tab on the definite article.
+  acceptedVariants:
+  - نور
+  hearAlso:
+  - ar: نور
+    heTranslit: נוּר
+    region: גם "אור" (כמו ב"בוקר האור"); במחברת של המורה מהגליל
   audio: []
   introducedIn: u14.l8
   tags:

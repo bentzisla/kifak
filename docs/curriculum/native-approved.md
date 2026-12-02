@@ -2,7 +2,7 @@
 
 [ADR 0030](../adr/0030-teacher-forms-are-native-approved.md): an item is `reviewStatus: native_approved`, `reviewedBy: teacher-galilee` when its taught Arabic is a form Ben's teacher wrote or said and her lesson notes record it. The mark covers the Arabic form and its meaning, not the transliteration, the clip, the variants or the sentences. She speaks Galilee Arabic.
 
-**176 items**: 83 from the first pass (2026-11-14) over the two notes files ([first pass](audit/native-teacher-2026-10-23.md), [second pass](audit/native-teacher-2026-11-03.md)), and 93 from matching her whole notebook word by word (2026-11-28, [notebook match](audit/native-teacher-notebook-2026-11-28.md); rows whose note starts with "notebook"). Add a row in the PR that marks an item; remove it in the PR that edits the item's Arabic.
+**180 items**: 83 from the first pass (2026-11-14) over the two notes files ([first pass](audit/native-teacher-2026-10-23.md), [second pass](audit/native-teacher-2026-11-03.md)), 93 from matching her whole notebook word by word (2026-11-28, [notebook match](audit/native-teacher-notebook-2026-11-28.md); rows whose note starts with "notebook"), and 4 from her lesson of 2026-12-02 ([third pass](audit/native-teacher-2026-12-02.md); rows whose note starts with "2026-12-02"). Add a row in the PR that marks an item; remove it in the PR that edits the item's Arabic.
 
 | Item | First taught | Taught form | The note that supports it |
 |---|---|---|---|
@@ -131,6 +131,7 @@
 | `w.sayyaara` | u13.l1 | سيّارة | notebook, "Sounds" |
 | `w.itaar` | u13.l7 | قطار | notebook, "Sounds" |
 | `w.laween` | u13.l7 | لوين | notebook, "Question words" |
+| `w.taree2` | u13.l8 | طريق | 2026-12-02, "Words from the lesson" (طَريق, a road or path, beside طَريقة, a method) |
 | `w.ghurfe` | u14.l1 | غرفة | notebook, "Sounds" |
 | `w.maktab` | u14.l1 | مكتب | notebook, "Pronouns" |
 | `w.madrase` | u14.l1 | مدرسة | notebook, "How are you and getting to know someone" |
@@ -146,10 +147,12 @@
 | `w.ta3baan` | u16.l3 | تعبان / تعبانة | notebook, "How are you and getting to know someone" |
 | `w.mabsoot` | u16.l3 | مبسوط / مبسوطة | notebook, "How are you and getting to know someone" |
 | `w.mareed` | u16.l3 | مريض / مريضة | notebook, "How are you and getting to know someone" |
+| `w.jism` | u16.l10 | جسم | 2026-12-02, "Words from the lesson" |
 | `c.batmarran` | u16.l11 | بتمرّن | notebook, "Time and weekdays" |
 | `w.humme` | u17.l3 | هنّي | first pass, "Applied to the course", row `w.humme`; first pass, new material, "Pronouns" |
 | `c.wala_ishi` | u19.l5 | ولا إشي | notebook, "Greetings and courtesy" |
 | `c.usbu3_eljay` | u20.l4 | الأسبوع الجاي | first pass, "She also confirmed, with no change" |
+| `c.ba3d_bukra` | u20.l4 | بعد بكرا | 2026-12-02, "Time and weekdays" |
 | `w.sha3r` | u21.l1 | شعر | notebook, "The definite article" |
 | `w.shatreen` | u21.l2 | شاطرين | notebook, "Pronouns" |
 | `w.akbar` | u21.l4 | أكبر | notebook, "Pronouns" |
@@ -160,6 +163,7 @@
 | `w.naas` | u22.l4 | ناس | second pass, row G9 |
 | `c.kunna` | u22.l4 | كنّا | notebook, "Time and weekdays" |
 | `c.3ashaan_hek` | u24.l2 | عشان هيك | notebook, "Holidays" |
+| `w.lamma` | u24.l3 | لمّا | 2026-12-02, "Words from the lesson" |
 | `c.akher_usbu3` | u24.l5 | آخر الأسبوع | first pass, "She also confirmed, with no change" |
 | `c.allah_y3afeek` | u25.l1 | الله يعافيك / الله يعافيكِ | first pass, "She also confirmed, with no change" |
 | `c.ya3teek_el3afye` | u25.l1 | يعطيك العافية / يعطيكِ العافية | first pass, "She also confirmed, with no change" |
@@ -194,4 +198,4 @@
 | `w.sa3teen`, `w.elmaghrib` and the 60 or so words listed in the [notebook match](audit/native-teacher-notebook-2026-11-28.md) §3 | The form appears in her notebook only inside another phrase or in a sentence with no translation. |
 | Items with a masculine and a feminine form of which the notes record one (`w.faahem`, `w.mit2aa3ed`, `w.mumtaaz`, `w.hadi`, `w.ahmar`, `w.bayyaa3`, `w.muallim`, `w.mubarmij`, `w.doktor`, `w.faadi`, `w.taweel`, `w.jdeed`, `w.mudeer`, `w.kbeer`, `c.tfaddal`, `c.law_samaht`, `c.tisbah_3ala_kheer`) | Marked when the notes record both forms. |
 
-The whole notebook was matched on 2026-11-28 (open item I51, closed). New notes from her are matched the same way (ADR 0030 §5).
+The whole notebook was matched on 2026-11-28 (open item I51, closed), and again with her lesson of 2026-12-02 ([third pass](audit/native-teacher-2026-12-02.md)). That pass found 43 more items her notes support on branches not merged yet (§2 there, open item I58): they are marked in the PR that brings them to `main`. New notes from her are matched the same way (ADR 0030 §5).

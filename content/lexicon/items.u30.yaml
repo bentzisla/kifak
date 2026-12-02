@@ -169,6 +169,8 @@ items:
   - אין בעיה
   importance: 1
   pos: phrase
+  acceptedVariants:
+  - فش مشكلة
   msaContrast:
     ar: لا مشكلة
     note: "נשמע כמו ספר; בדיבור {ar:مش مشكلة}"
@@ -176,6 +178,9 @@ items:
   - ar: مش مشكلة
     heTranslit: מִש מִשְכְּלֶה
     region: הגייה נפוצה גם כך
+  - ar: فش مشكلة
+    heTranslit: פִש מֻשְכְּלֶה
+    region: '"אין בעיה"; במחברת של המורה מהגליל, לצד "לא בעיה"'
   audio: []
   introducedIn: u30.l3
   tags:

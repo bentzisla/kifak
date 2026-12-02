@@ -23,6 +23,9 @@ describe('dialectVariants', () => {
     expect(ok('مكنش في ناس', 'ما كان في ناس')).toBe('correct');
     expect(ok('فش حليب', 'ما في حليب')).toBe('correct');
     expect(ok('مفش حليب', 'ما في حليب')).toBe('correct');
+    // The teacher's مَصارش إشي (2026-12-02 notebook): ما shortened to م before a past verb too.
+    expect(ok('مصارش إشي', 'ما صار إشي')).toBe('correct');
+    expect(ok('מַצַארְש אִשִי', 'מַא צַאר אִשִי', 'translit')).toBe('correct');
   });
 
   it('leaves ما alone where it is not negation', () => {

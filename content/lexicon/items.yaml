@@ -215,10 +215,17 @@ items:
   - מה שלומך? (לגבר) / מה שלומך? (לאישה)
   - מה נשמע?
   pos: phrase
+  # The teacher's notebook (2026-12-02 pass, docs/curriculum/audit/native-teacher-2026-12-02.md §4): كيف إنت؟, "to a
+  # man and to a woman".
+  acceptedVariants:
+  - كيف إنت؟
   hearAlso:
   - ar: كيف الحال؟
     heTranslit: כִּיף אִלְחַאל
     region: בכל מקום, "מה המצב?"
+  - ar: كيف إنت؟
+    heTranslit: כִּיף אִנְתֶה
+    region: לגבר ולאישה באותה צורה, במחברת של המורה מהגליל
   audio:
   - voiceId: samira
     file: c.keefak.samira.m4a
