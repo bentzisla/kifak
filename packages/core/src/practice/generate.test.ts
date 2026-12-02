@@ -30,10 +30,11 @@ const GENDERS: Gender[] = ['m', 'f'];
  * Test-side copy of what a generated exercise asks of an item (open item N5): an item written as two forms "A / B" (no
  * `byGender`) is asked in its first form, with the first part of an "A / B" `he[0]`, else `he[0]`; any other item as is.
  * c.ilo (إلو / إلها) keeps both: إلو is c.alo's ألو؟ once normalized, so an answer could not be told apart; w.tayyeb (طيّب / طيّبة)
- * keeps both since u30's w.tayyeb_ok is طيّب, and u30's w.saahbi (صاحبي / صاحبتي) since u07 has صاحبي.
+ * keeps both since u30's w.tayyeb_ok is طيّب, u30's w.saahbi (صاحبي / صاحبتي) since u07 has صاحبي, and u17's c.darast
+ * (درست / درس) since u08's w.dars (a lesson) is درس.
  */
 const parts = (s: string) => s.split(' / ');
-const CLASHING = new Set(['c.ilo', 'w.tayyeb', 'w.saahbi']);
+const CLASHING = new Set(['c.ilo', 'w.tayyeb', 'w.saahbi', 'c.darast']);
 /**
  * CC-X01: items whose two forms follow a third person, the thing described or the listener, never the learner, so they are
  * "A / B" items without byGender: a generated review asks every learner the same form with that form's own Hebrew and plays the

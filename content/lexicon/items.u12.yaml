@@ -1311,3 +1311,106 @@ items:
   - u12
   reviewStatus: native_approved
   reviewedBy: teacher-galilee
+# ADR 0023 catch-up (u12.l13): the teacher's شو بتعمل بحياتك؟ (notes of 2026-10-23; one form, so not marked), علم الحاسوب
+# and إيطالي (third pass §5).
+- id: c.shu_bti3mal_bihayaatak
+  kind: chunk
+  importance: 2
+  text:
+    ar: شو بتعمل بحياتك؟ / شو بتعملي بحياتِك؟
+    heTranslit: שוּ בְּתִעְמַל בְּחַיַאתַכּ? / שוּ בְּתִעְמְלִי בְּחַיַאתִכּ?
+    byGender:
+      m:
+        ar: شو بتعمل بحياتك؟
+        heTranslit: שוּ בְּתִעְמַל בְּחַיַאתַכּ?
+      f:
+        ar: شو بتعملي بحياتِك؟
+        heTranslit: שוּ בְּתִעְמְלִי בְּחַיַאתִכּ?
+  he:
+  - "{מה אתה עושה בחיים?|מה את עושה בחיים?}"
+  pos: phrase
+  audio: []
+  introducedIn: u12.l13
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.3ilm_elhasoob
+  kind: chunk
+  importance: 3
+  text:
+    ar: علم الحاسوب
+    heTranslit: עִלְם אִלְחַאסוּבּ
+  he:
+  - מדעי המחשב
+  pos: phrase
+  audio: []
+  introducedIn: u12.l13
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.itali
+  kind: word
+  importance: 3
+  text:
+    ar: إيطالي
+    heTranslit: אִיטַאלִי
+  he:
+  - איטלקית (השפה)
+  - איטלקי
+  pos: noun
+  audio: []
+  introducedIn: u12.l13
+  tags:
+  - u12
+  reviewStatus: draft
+# ADR 0023 catch-up (u12.l14): أغنية, the singular of the taught أغاني (she writes الغُنّاي: hear-also and accepted,
+# native backlog N14), حلقة (her notes of 2026-10-23, ADR 0030) and بعزف for her عزف على (the id PR #330 uses in u42.l5).
+- id: w.ughniye
+  kind: word
+  importance: 2
+  text:
+    ar: أغنية
+    heTranslit: אֻע'ְנִיֶה
+  he:
+  - שיר
+  pos: noun
+  hearAlso:
+  - ar: غنّاي
+    heTranslit: ע'ֻנַּאי
+    region: נשמע גם
+  acceptedVariants:
+  - غنّاي
+  audio: []
+  introducedIn: u12.l14
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.7al2a
+  kind: word
+  importance: 3
+  text:
+    ar: حلقة
+    heTranslit: חַלְאַה
+  he:
+  - פרק (בסדרה)
+  pos: noun
+  audio: []
+  introducedIn: u12.l14
+  tags:
+  - u12
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
+- id: c.ba3zif
+  kind: chunk
+  text:
+    ar: بعزف
+    heTranslit: בַּעְזֵף
+  he:
+  - אני {מנגן|מנגנת}
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u12.l14
+  tags:
+  - u12
+  reviewStatus: draft

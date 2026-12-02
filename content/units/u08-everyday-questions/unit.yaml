@@ -55,6 +55,8 @@ newItems:
 - c.biddi_akun_mirtah
 - c.biddi_a2dar_ahki_3arabi
 - c.illi_hawalayy
+- w.dars
+- w.tarjame
 grammarTip:
   titleHe: מילת השאלה פותחת
   bodyHe: |-
@@ -86,6 +88,7 @@ lessons:
 - l7
 - l8
 - l9
+- l10
 checkpoint:
   promptHe: 'פגשת את סמירה בבית קפה. {ברך|ברכי} אותה ו{שאל|שאלי} מה נשמע, {ספר|ספרי} מאיפה {אתה|את}, ו{שאל|שאלי} אותה שאלה אחת מכל מילת שאלה: מה, מי, איך, מתי, למה.'
   turns:

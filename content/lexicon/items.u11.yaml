@@ -839,3 +839,64 @@ items:
   tags:
   - u11
   reviewStatus: draft
+# ADR 0023 catch-up (u11.l10): four time phrases of the teacher (third pass §5). وجه الصبح, على بين and ما عدا are in her
+# notes of 2026-10-23 (ADR 0030; على بين is "meanwhile" there, notebook match §3); شو اليوم؟ comes from her older tabs.
+- id: c.shu_elyom
+  kind: chunk
+  importance: 2
+  text:
+    ar: شو اليوم؟
+    heTranslit: שוּ אִלְיוֹם?
+  he:
+  - איזה יום היום?
+  pos: phrase
+  audio: []
+  introducedIn: u11.l10
+  tags:
+  - u11
+  reviewStatus: draft
+- id: c.wijh_issubh
+  kind: chunk
+  importance: 3
+  text:
+    ar: وجه الصبح
+    heTranslit: וִגְ'ה אִצֻּבְּח
+  he:
+  - לפנות בוקר
+  pos: phrase
+  audio: []
+  introducedIn: u11.l10
+  tags:
+  - u11
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
+- id: c.3ala_bein
+  kind: chunk
+  importance: 3
+  text:
+    ar: على بين
+    heTranslit: עַלַא בֵּין
+  he:
+  - בינתיים
+  pos: phrase
+  audio: []
+  introducedIn: u11.l10
+  tags:
+  - u11
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
+- id: c.ma_3ada
+  kind: chunk
+  importance: 3
+  text:
+    ar: ما عدا
+    heTranslit: מַא עַדַא
+  he:
+  - חוץ מ-
+  pos: phrase
+  audio: []
+  introducedIn: u11.l10
+  tags:
+  - u11
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee

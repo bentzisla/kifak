@@ -1,0 +1,190 @@
+# Catch-up lesson (ADR 0023; the teacher's notebook, third pass §5): درس "a lesson" and ترجمة "a translation", both from
+# her classroom words (notes of 2026-10-23), beside the classroom words of u08.l6-l8. Uses only u01-u08.
+# TODO(native): عندي درس عربي هلّق, في ترجمة؟, بدّي ترجمة لهاي الجملة, الدرس كلّه بالعربي: natural as written?
+id: u08.l10
+type: intro
+titleHe: "שיעור ותרגום"
+newItems:
+- w.dars
+- w.tarjame
+reviewItems:
+- c.tarjimli
+- w.tamreen
+- w.jumle
+- w.kilme
+- w.su2al
+- w.jawab
+- w.emta
+- w.hallaq
+- c.shu_bta3mal
+- c.shu_elakhbar
+- c.maa_meen
+- w.muallim
+- w.nasra
+- c.mashallah
+- w.mumtaaz
+- w.hek
+- w.baadeen
+- w.fi
+exercises:
+- kind: intro_card
+  item: w.dars
+- kind: listen_select
+  prompt: w.dars
+  options:
+  - שיעור
+  - תרגיל
+  - שאלה
+  - משפט
+  answer: 0
+- kind: intro_card
+  item: w.tarjame
+- kind: tip_card
+  titleHe: "שתי מילים לכל מי שלומד ערבית"
+  bodyHe: |-
+    שתי מילים שתשמעו בכל שיעור ערבית, וגם תצטרכו לבקש:
+    - {ar:درس} (דַרְס) = שיעור. {ar:عندي درس عربي} (עִנְדִי דַרְס עַרַבִּי) = יש לי שיעור ערבית, ועם {ar:ال} (אִלְ) בהתחלה: {ar:الدرس} (אִדַּרְס) = השיעור. ה-{ar:ل} נבלעת ב-{ar:د}, כמו ב-{ar:الصيدلية} (אִצַּיְדַלִיֶּה).
+    - {ar:ترجمة} (תַרְגַ'מֶה) = תרגום. היא נשמעת כמעט כמו "תרגום" בעברית, והיא מאותו שורש של {ar:ترجملي} (תַרְגִ'מְלִי) = תתרגם לי, שכבר מכירים.
+  examples:
+  - ar: عندي درس عربي هلّق.
+    heTranslit: עִנְדִי דַרְס עַרַבִּי הַלַּא.
+    meaningHe: יש לי עכשיו שיעור ערבית.
+  - ar: في ترجمة؟
+    heTranslit: פִי תַרְגַ'מֶה?
+    meaningHe: יש תרגום?
+- kind: listen_select
+  prompt: w.tarjame
+  options:
+  - תרגום
+  - תרגיל
+  - משפט
+  - תשובה
+  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: درس
+      heTranslit: דַרְס
+    he: שיעור
+  - ar:
+      ar: ترجمة
+      heTranslit: תַרְגַ'מֶה
+    he: תרגום
+  - ar:
+      ar: تمرين
+      heTranslit: תַמְרִין
+    he: תרגיל
+  - ar:
+      ar: جملة
+      heTranslit: ג'ֻמְלֶה
+    he: משפט
+  - ar:
+      ar: سؤال
+      heTranslit: סֻאַאל
+    he: שאלה
+- kind: fill_gap
+  sentence:
+    ar: عندي درس عربي هلّق.
+    heTranslit: עִנְדִי דַרְס עַרַבִּי הַלַּא.
+  gapIndex: 1
+  options:
+  - درس
+  - ترجمة
+  - جواب
+  answer: 0
+  meaningHe: יש לי עכשיו שיעור ערבית.
+  explainHe: |-
+    {ar:درس} (דַרְס) = שיעור, ולכן {ar:عندي درس عربي} (עִנְדִי דַרְס עַרַבִּי) = יש לי שיעור ערבית.
+    שתי המילים האחרות לא מתאימות:
+    - {ar:ترجمة} (תַרְגַ'מֶה) = תרגום. "יש לי תרגום ערבית עכשיו" זה לא מה שרוצים להגיד.
+    - {ar:جواب} (ג'ַוַאבּ) = תשובה. "יש לי תשובה ערבית עכשיו" גם זה לא מה שרוצים להגיד.
+- kind: read_select
+  prompt:
+    ar: في ترجمة؟
+    heTranslit: פִי תַרְגַ'מֶה?
+    speaker: samira
+  options:
+  - יש תרגום?
+  - יש תרגיל?
+  - יש שיעור?
+  - יש תשובה?
+  answer: 0
+- kind: tile_build
+  promptHe: אני רוצה תרגום למשפט הזה.
+  answer:
+    ar: بدّي ترجمة لهاي الجملة.
+    heTranslit: בִּדִּי תַרְגַ'מֶה לְהַאי אִלְג'ֻמְלֶה.
+  distractors:
+  - درس
+  - كلمة
+  - هاد
+- kind: type_ar
+  promptHe: איך אומרים {b:שיעור}?
+  answers:
+  - درس
+- kind: say_he_to_ar
+  promptHe: מתי השיעור?
+  target:
+    ar: إيمتى الدرس؟
+    heTranslit: אֵימְתַא אִדַּרְס?
+- kind: say_he_to_ar
+  promptHe: יש תרגום?
+  target:
+    ar: في ترجمة؟
+    heTranslit: פִי תַרְגַ'מֶה?
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: شو الأخبار؟ شو بتعمل هلّق؟ / شو الأخبار؟ شو بتعملي هلّق؟
+      heTranslit: שוּ אִלְאַח'ְבַּאר? שוּ בְּתִעְמַל הַלַּא? / שוּ אִלְאַח'ְבַּאר? שוּ בְּתִעְמְלִי הַלַּא?
+      byGender:
+        m:
+          ar: شو الأخبار؟ شو بتعمل هلّق؟
+          heTranslit: שוּ אִלְאַח'ְבַּאר? שוּ בְּתִעְמַל הַלַּא?
+        f:
+          ar: شو الأخبار؟ شو بتعملي هلّق؟
+          heTranslit: שוּ אִלְאַח'ְבַּאר? שוּ בְּתִעְמְלִי הַלַּא?
+  - speaker: user
+    text:
+      ar: عندي درس عربي هلّق.
+      heTranslit: עִנְדִי דַרְס עַרַבִּי הַלַּא.
+    userTask: say
+    hintHe: 'יש לי עכשיו שיעור ערבית.'
+  - speaker: samira
+    text:
+      ar: ما شاء الله! مع مين؟
+      heTranslit: מַאשַאלְלַה! מַע מִין?
+  - speaker: user
+    text:
+      ar: مع معلّمة من الناصرة.
+      heTranslit: מַע מְעַלֵּמֶה מִן אִנַּאצְרַה.
+    userTask: speak
+    hintHe: 'עם מורה מנצרת.'
+  - speaker: samira
+    text:
+      ar: وفي ترجمة بالدرس؟
+      heTranslit: וּפִי תַרְגַ'מֶה בִּדַּרְס?
+  - speaker: user
+    text:
+      ar: شوي. الدرس كلّه بالعربي!
+      heTranslit: שְוַיּ. אִדַּרְס כֻּלּוֹ בִּלְעַרַבִּי!
+    userTask: speak
+    hintHe: 'קצת. השיעור כולו בערבית!'
+  - speaker: samira
+    text:
+      ar: ممتاز! هيك أحسن.
+      heTranslit: מֻמְתַאז! הֵיכּ אַחְסַן.
+- kind: speak_respond
+  questionAudio:
+    ar: إيمتى الدرس؟
+    heTranslit: אֵימְתַא אִדַּרְס?
+    speaker: samira
+  expected:
+  - ar: هلّق
+    heTranslit: הַלַּא
+  - ar: الدرس هلّق
+    heTranslit: אִדַּרְס הַלַּא
+  - ar: بعدين
+    heTranslit: בַּעְדֵין
+  promptHe: 'סמירה שואלת מתי השיעור. {ענה|עני} לה: עכשיו, או אחר כך.'

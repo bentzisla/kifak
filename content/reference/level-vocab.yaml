@@ -676,8 +676,8 @@ words:
   - { level: A2, ar: دراسة, he: לימודים, items: [w.diraase] }
   - { level: A2, ar: ضغط, he: "עומס, לחץ", items: [w.daghet] }
   - { level: A2, ar: بيانو, he: פסנתר, items: [w.piano] }
-  - { level: B1, ar: عزف, he: ניגן, catchUp: u12 }
-  - { level: B1, ar: حلقة, he: פרק (בסדרה), catchUp: u12 }
+  - { level: B1, ar: عزف, he: ניגן, items: [c.ba3zif], lemma: true }
+  - { level: B1, ar: حلقة, he: פרק (בסדרה), items: [w.7al2a] }
   - { level: A2, ar: اتمرّن, he: התאמן, items: [c.batmarran], lemma: true }
   - { level: A2, ar: مليان, he: מלא, catchUp: u21 }
   - { level: A2, ar: واطي, he: נמוך, catchUp: u21 }
@@ -784,24 +784,24 @@ words:
   # later unit teaches it when it is written. The level is the word's difficulty, not its unit's. The lesson that
   # teaches a word sets its spelling and transliteration, and teaches a plural with its singular.
   # Catch-up lessons in released units
-  - { level: B1, ar: تعارف, he: היכרות, catchUp: u02 }
-  - { level: A1, ar: أهل, he: "הורים, משפחה", catchUp: u07 }
-  - { level: A2, ar: درس, he: שיעור, catchUp: u08 }
-  - { level: B1, ar: ترجمة, he: תרגום, catchUp: u08 }
-  - { level: B1, ar: تحلاية, he: קינוח, catchUp: u09 }
-  - { level: A2, ar: نوع, he: סוג, catchUp: u10 }
-  - { level: B1, ar: أنواع, he: סוגים, catchUp: u10 }
-  - { level: B1, ar: بسطة, he: דוכן, catchUp: u10 }
-  - { level: B1, ar: مشتريات, he: קניות, catchUp: u10 }
-  - { level: B1, ar: باقي, he: "השאר, מה שנשאר", catchUp: u10 }
-  - { level: A2, ar: شو اليوم, he: "איזה יום היום?", catchUp: u11 }
-  - { level: B1, ar: وجه الصبح, he: לפנות בוקר, catchUp: u11 }
-  - { level: B1, ar: على بين, he: בינתיים, catchUp: u11 }
-  - { level: B1, ar: ما عدا, he: חוץ מ-, catchUp: u11 }
-  - { level: A2, ar: شو بتعمل بحياتك, he: "מה אתה עושה בחיים?", catchUp: u12 }
-  - { level: B1, ar: إيطالي, he: "איטלקית, איטלקי", catchUp: u12 }
-  - { level: A2, ar: أغنية, he: שיר, catchUp: u12 }   # the singular of the taught أغاني; she writes الغُنّاي (N14)
-  - { level: B1, ar: علم الحاسوب, he: מדעי המחשב, catchUp: u12 }   # the field of study; the device is كمبيوتر (w.kompyuter)
+  - { level: B1, ar: تعارف, he: היכרות, items: [w.ta3aaruf] }
+  - { level: A1, ar: أهل, he: "הורים, משפחה", items: [w.ahl, c.keef_elahl] }
+  - { level: A2, ar: درس, he: שיעור, items: [w.dars] }
+  - { level: B1, ar: ترجمة, he: תרגום, items: [w.tarjame] }
+  - { level: B1, ar: تحلاية, he: קינוח, items: [w.ta7laaye] }
+  - { level: A2, ar: نوع, he: סוג, items: [w.naw3] }
+  - { level: B1, ar: أنواع, he: סוגים, items: [w.anwaa3] }
+  - { level: B1, ar: بسطة, he: דוכן, items: [w.basta] }
+  - { level: B1, ar: مشتريات, he: קניות, items: [w.mushtarayaat] }
+  - { level: B1, ar: باقي, he: "השאר, מה שנשאר", items: [w.baa2i] }
+  - { level: A2, ar: شو اليوم, he: "איזה יום היום?", items: [c.shu_elyom] }
+  - { level: B1, ar: وجه الصبح, he: לפנות בוקר, items: [c.wijh_issubh] }
+  - { level: B1, ar: على بين, he: בינתיים, items: [c.3ala_bein] }
+  - { level: B1, ar: ما عدا, he: חוץ מ-, items: [c.ma_3ada] }
+  - { level: A2, ar: شو بتعمل بحياتك, he: "מה אתה עושה בחיים?", items: [c.shu_bti3mal_bihayaatak] }
+  - { level: B1, ar: إيطالي, he: "איטלקית, איטלקי", items: [w.itali] }
+  - { level: A2, ar: أغنية, he: שיר, items: [w.ughniye] }   # the singular of the taught أغاني; she writes الغُنّاي (N14)
+  - { level: B1, ar: علم الحاسوب, he: מדעי המחשב, items: [c.3ilm_elhasoob] }   # the field of study; the device is كمبيوتر (w.kompyuter)
   - { level: B1, ar: روحة, he: "הלוך, הדרך לשם", catchUp: u13 }
   - { level: B1, ar: رجعة, he: "חזור, הדרך חזרה", catchUp: u13 }
   - { level: B1, ar: قطع, he: "חצה (כביש)", catchUp: u13 }
@@ -848,8 +848,8 @@ words:
   - { level: B1, ar: نصح, he: "המליץ, יעץ", catchUp: u28 }
   - { level: B1, ar: بشكل عام, he: באופן כללי, catchUp: u28 }
   - { level: B1, ar: أغلب, he: רוב, catchUp: u28 }
-  - { level: B1, ar: طريقة, he: "דרך, שיטה", catchUp: u34 }
-  - { level: B1, ar: نادى على, he: קרא ל-, catchUp: u34 }
+  - { level: B1, ar: طريقة, he: "דרך, שיטה", items: [w.tareeqa] }
+  - { level: B1, ar: نادى على, he: קרא ל-, items: [c.naadi_3ala], lemma: true }
   # Units that PR #330 writes
   - { level: B1, ar: ببيّن, he: "אני נראה (עייף, חולה)", plan: u38 }
   - { level: B1, ar: زواج, he: "נישואים, חתונה", plan: u40 }

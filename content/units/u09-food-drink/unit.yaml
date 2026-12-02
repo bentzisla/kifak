@@ -91,6 +91,7 @@ newItems:
 - w.ka3ke
 - c.ajabni
 - c.ajabak
+- w.ta7laaye
 grammarTip:
   titleHe: בדי + פועל, בלי "ל-"
   bodyHe: |-
@@ -131,3 +132,4 @@ lessons:
 - l7
 - l8
 - l10
+- l11

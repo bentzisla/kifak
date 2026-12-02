@@ -1,0 +1,235 @@
+# Catch-up lesson (ADR 0023; the teacher's notebook, third pass §5): أغنية "a song", the singular of the taught أغاني
+# (she writes الغُنّاي: hear-also غنّاي, native backlog N14), حلقة / حلقات "an episode" and عزف على "played (an
+# instrument)" from her notes of 2026-10-23, taught as بعزف (c.ba3zif, the id PR #330 uses in u42). Uses only u01-u12.
+# Reuses نوع, أنواع (u10), شو اليوم؟ and على بين (u11).
+# TODO(native): بعزف على البيانو for "I play the piano" (her عزف على; PR #330 has بعزف عود, without على);
+# بالمسلسل في عشرين حلقة; أيّ نوع موسيقى؟; بحبّ كل أنواع الموسيقى: natural as written?
+id: u12.l14
+type: intro
+titleHe: "שיר, פרק ונגינה"
+newItems:
+- w.ughniye
+- w.7al2a
+- c.ba3zif
+reviewItems:
+- w.aghani
+- c.baghanni
+- w.museeqa
+- w.musalsal
+- w.piano
+- c.bil3ab
+- c.bisma3
+- c.bashoof
+- c.shu_bta3mal
+- f.bahibb_X
+- w.kull
+- w.naw3
+- w.anwaa3
+- c.shu_elyom
+- c.3ala_bein
+- w.emta
+- w.hallaq
+- w.ishreen
+- w.walad
+- w.wlad
+exercises:
+- kind: intro_card
+  item: w.ughniye
+- kind: tip_card
+  titleHe: "שיר אחד, הרבה שירים"
+  bodyHe: |-
+    כבר מכירים את {ar:أغاني} (אַע'ַאנִי) = שירים. שיר אחד הוא {ar:أغنية} (אֻע'ְנִיֶה).
+    מה שמבלבל: מאחד להרבה לא מוסיפים סיומת כמו "-ים" בעברית. המילה כולה משנה צורה, כמו {ar:ولد} (וַלַד) = ילד ו-{ar:ولاد} (וְלַאד) = ילדים.
+    שתיהן מאותו שורש של {ar:بغنّي} (בַּע'ַנִּי) = אני {שר|שרה}. ותשמעו גם {ar:غنّاي} (ע'ֻנַּאי), עוד צורה של שיר אחד.
+  examples:
+  - ar: أغنية
+    heTranslit: אֻע'ְנִיֶה
+    meaningHe: שיר
+  - ar: بحبّ هاي الأغنية كتير.
+    heTranslit: בַּחִבּ הַאי אִלְאֻע'ְנִיֶה כְּתִיר.
+    meaningHe: 'אני {אוהב|אוהבת} את השיר הזה מאוד.'
+- kind: listen_select
+  prompt: w.ughniye
+  options:
+  - שיר
+  - שירים
+  - מוזיקה
+  - פסנתר
+  answer: 0
+- kind: intro_card
+  item: w.7al2a
+- kind: listen_select
+  prompt: w.7al2a
+  options:
+  - פרק (בסדרה)
+  - סדרה
+  - משחק
+  - שיר
+  answer: 0
+- kind: intro_card
+  item: c.ba3zif
+- kind: tip_card
+  titleHe: "פרק בסדרה, ונגינה בפסנתר"
+  bodyHe: |-
+    - {ar:حلقة} (חַלְאַה) = פרק בסדרה. כבר מכירים את {ar:مسلسل} (מֻסַלְסַל) = סדרה: {ar:بالمسلسل في عشرين حلقة} (בִּלְמֻסַלְסַל פִי עִשְׁרִין חַלְאַה) = בסדרה יש עשרים פרקים. אחרי {ar:عشرين} (עִשְׁרִין) = עשרים, {ar:حلقة} נשארת ביחיד, כמו {ar:عشرين شيكل} (עִשְׁרִין שֵיכֶּל) = עשרים שקל. מילה במילה: "עשרים פרק".
+    - {ar:بعزف} (בַּעְזֵף) = אני {מנגן|מנגנת}: {ar:بعزف على البيانو} (בַּעְזֵף עַלַא אִלְבְּיַאנוֹ) = אני {מנגן|מנגנת} בפסנתר.
+    מה שמבלבל: בעברית מנגנים "ב"פסנתר, ובערבית מנגנים "על" הפסנתר. מילה במילה: "אני {מנגן|מנגנת} על הפסנתר".
+  examples:
+  - ar: بالمسلسل في عشرين حلقة.
+    heTranslit: בִּלְמֻסַלְסַל פִי עִשְׁרִין חַלְאַה.
+    speaker: samira
+    meaningHe: בסדרה יש עשרים פרקים.
+  - ar: بعزف على البيانو.
+    heTranslit: בַּעְזֵף עַלַא אִלְבְּיַאנוֹ.
+    meaningHe: 'אני {מנגן|מנגנת} בפסנתר.'
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: أغنية
+      heTranslit: אֻע'ְנִיֶה
+    he: שיר
+  - ar:
+      ar: أغاني
+      heTranslit: אַע'ַאנִי
+    he: שירים
+  - ar:
+      ar: حلقة
+      heTranslit: חַלְאַה
+    he: פרק (בסדרה)
+  - ar:
+      ar: مسلسل
+      heTranslit: מֻסַלְסַל
+    he: סדרה
+  - ar:
+      ar: بعزف
+      heTranslit: בַּעְזֵף
+    he: אני {מנגן|מנגנת}
+- kind: fill_gap
+  sentence:
+    ar: بعزف على البيانو كل يوم.
+    heTranslit: בַּעְזֵף עַלַא אִלְבְּיַאנוֹ כֻּלּ יוֹם.
+  gapIndex: 0
+  options:
+  - بعزف
+  - بلعب
+  - بغنّي
+  answer: 0
+  meaningHe: 'אני {מנגן|מנגנת} בפסנתר כל יום.'
+  explainHe: |-
+    {ar:بعزف} (בַּעְזֵף) = אני {מנגן|מנגנת}, ומנגנים "על" הפסנתר: {ar:بعزف على البيانو} (בַּעְזֵף עַלַא אִלְבְּיַאנוֹ) = אני {מנגן|מנגנת} בפסנתר.
+    שתי המילים האחרות לא מתאימות:
+    - {ar:بلعب} (בִּלְעַבּ) = אני {משחק|משחקת}: כדורגל או משחק, לא פסנתר.
+    - {ar:بغنّي} (בַּע'ַנִּי) = אני {שר|שרה}. שרים בקול, לא על פסנתר.
+- kind: read_select
+  prompt:
+    ar: بالمسلسل في عشرين حلقة.
+    heTranslit: בִּלְמֻסַלְסַל פִי עִשְׁרִין חַלְאַה.
+    speaker: samira
+  options:
+  - בסדרה יש עשרים פרקים.
+  - בסדרה יש עשרים שירים.
+  - יש עשרים סדרות.
+  - הסדרה מתחילה בעשרים.
+  answer: 0
+- kind: tile_build
+  promptHe: הפרק הזה טוב מאוד.
+  answer:
+    ar: هاي الحلقة كتير منيحة.
+    heTranslit: הַאי אִלְחַלְאַה כְּתִיר מְנִיחַה.
+  distractors:
+  - هاد
+  - مسلسل
+  - منيح
+- kind: type_ar
+  promptHe: איך אומרים {b:שיר} (אחד)?
+  answers:
+  - أغنية
+- kind: say_he_to_ar
+  promptHe: 'אני {מנגן|מנגנת} בפסנתר.'
+  target:
+    ar: بعزف على البيانو.
+    heTranslit: בַּעְזֵף עַלַא אִלְבְּיַאנוֹ.
+- kind: say_he_to_ar
+  promptHe: 'אני {אוהב|אוהבת} את השיר הזה מאוד.'
+  target:
+    ar: بحبّ هاي الأغنية كتير.
+    heTranslit: בַּחִבּ הַאי אִלְאֻע'ְנִיֶה כְּתִיר.
+- kind: dialogue
+  lines:
+  - speaker: majd
+    text:
+      ar: شو بتعمل هلّق؟ / شو بتعملي هلّق؟
+      heTranslit: שוּ בְּתִעְמַל הַלַּא? / שוּ בְּתִעְמְלִי הַלַּא?
+      byGender:
+        m:
+          ar: شو بتعمل هلّق؟
+          heTranslit: שוּ בְּתִעְמַל הַלַּא?
+        f:
+          ar: شو بتعملي هلّق؟
+          heTranslit: שוּ בְּתִעְמְלִי הַלַּא?
+  - speaker: user
+    text:
+      ar: بعزف على البيانو.
+      heTranslit: בַּעְזֵף עַלַא אִלְבְּיַאנוֹ.
+    userTask: speak
+    hintHe: 'אני {מנגן|מנגנת} בפסנתר.'
+  - speaker: majd
+    text:
+      ar: حلو! أيّ نوع موسيقى؟
+      heTranslit: חִלוּ! אַיּ נוֹע מוּסִיאַא?
+  - speaker: user
+    text:
+      ar: بحبّ كل أنواع الموسيقى!
+      heTranslit: בַּחִבּ כֻּלּ אַנְוַאע אִלְמוּסִיאַא!
+    userTask: say
+    hintHe: 'אני {אוהב|אוהבת} את כל סוגי המוזיקה!'
+  - speaker: majd
+    text:
+      ar: وأنا كمان! والمسلسل؟ في حلقة اليوم.
+      heTranslit: וּאַנַא כַּמַאן! וּאִלְמֻסַלְסַל? פִי חַלְאַה אִלְיוֹם.
+  - speaker: user
+    text:
+      ar: إيمتى الحلقة؟
+      heTranslit: אֵימְתַא אִלְחַלְאַה?
+    userTask: select
+    hintHe: 'מתי הפרק?'
+    options:
+    - ar: إيمتى الحلقة؟
+      heTranslit: אֵימְתַא אִלְחַלְאַה?
+    - ar: وين الأغنية؟
+      heTranslit: וֵין אִלְאֻע'ְנִיֶה?
+    - ar: شو اليوم؟
+      heTranslit: שוּ אִלְיוֹם?
+    answer: 0
+  - speaker: majd
+    text:
+      ar: الساعة تسعة.
+      heTranslit: אִסַּאעַה תִסְעַה.
+  - speaker: user
+    text:
+      ar: تمام. على بين، بعزف شوي.
+      heTranslit: תַמַאם. עַלַא בֵּין, בַּעְזֵף שְוַיּ.
+    userTask: say
+    hintHe: 'בסדר. בינתיים, אני {מנגן|מנגנת} קצת.'
+- kind: speak_respond
+  questionAudio:
+    ar: شو بتعمل بالمسا؟ / شو بتعملي بالمسا؟
+    heTranslit: שוּ בְּתִעְמַל בִּלְמַסַא? / שוּ בְּתִעְמְלִי בִּלְמַסַא?
+    speaker: samira
+    byGender:
+      m:
+        ar: شو بتعمل بالمسا؟
+        heTranslit: שוּ בְּתִעְמַל בִּלְמַסַא?
+      f:
+        ar: شو بتعملي بالمسا؟
+        heTranslit: שוּ בְּתִעְמְלִי בִּלְמַסַא?
+  expected:
+  - ar: بعزف على البيانو
+    heTranslit: בַּעְזֵף עַלַא אִלְבְּיַאנוֹ
+  - ar: بسمع أغاني
+    heTranslit: בִּסְמַע אַע'ַאנִי
+  - ar: بسمع موسيقى
+    heTranslit: בִּסְמַע מוּסִיאַא
+  - ar: بشوف مسلسل
+    heTranslit: בַּשׁוּף מֻסַלְסַל
+  promptHe: 'סמירה שואלת מה {אתה עושה|את עושה} בערב. {ספר|ספרי} לה: נגינה, שירים או סדרה.'

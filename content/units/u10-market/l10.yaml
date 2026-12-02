@@ -1,0 +1,242 @@
+# Catch-up lesson (ADR 0023; the teacher's notebook, third pass §5): five market words of hers. بسطة "a stall" (notes of
+# 2026-10-23), نوع / أنواع "kind, kinds", مشتريات "shopping, purchases", and باقي "the rest" (her lesson of 2026-12-02),
+# here the rest of the money, the change. Uses only u01-u10.
+# TODO(native): شو في أنواع؟, البسطة اللي هناك أرخص, بدّك كيس للمشتريات؟, وهاد الباقي: natural as written? Is مشتريات
+# everyday speech, or would a speaker say أغراض at the market?
+id: u10.l10
+type: intro
+titleHe: "בדוכן בשוק"
+newItems:
+- w.basta
+- w.naw3
+- w.anwaa3
+- w.mushtarayaat
+- w.baa2i
+reviewItems:
+- w.soo
+- w.dukkan
+- w.kees
+- w.zeitun
+- c.nuss_keelo
+- w.arkhas
+- w.tani
+- c.baakhud
+- c.biddi_ashtri
+- c.ihmil
+- c.jeeb
+- c.shu_biddak
+- c.keef_elahl
+- c.alhamdulillah
+- w.fakke
+- w.si3r
+- w.bbalash
+- w.khamsta3sh
+- w.ishreen
+- w.khamse
+- w.shekel
+- c.tfaddal
+- c.law_samaht
+- w.hunak
+- w.wlad
+- w.walad
+exercises:
+- kind: intro_card
+  item: w.basta
+- kind: intro_card
+  item: w.naw3
+- kind: intro_card
+  item: w.anwaa3
+- kind: tip_card
+  titleHe: "דוכן, סוג, סוגים"
+  bodyHe: |-
+    שלוש מילים לשוק:
+    - {ar:بسطة} (בַּסְטַה) = דוכן, השולחן של מוכר בשוק או ברחוב: {ar:البسطة اللي هناك} (אִלְבַּסְטַה אִלִּי הֻנַאכּ) = הדוכן שם.
+    - {ar:نوع} (נוֹע) = סוג: {ar:في نوع ثاني؟} (פִי נוֹע תַאנִי?) = יש סוג אחר?
+    - {ar:أنواع} (אַנְוַאע) = סוגים: {ar:شو في أنواع؟} (שוּ פִי אַנְוַאע?) = אילו סוגים יש?
+    מה שמבלבל: {ar:أنواع} לא מקבלת סיומת של רבים כמו "-ים" בעברית. המילה כולה משנה צורה, כמו ש-{ar:ولد} (וַלַד) = ילד נהיה {ar:ولاد} (וְלַאד) = ילדים.
+  examples:
+  - ar: شو في أنواع؟
+    heTranslit: שוּ פִי אַנְוַאע?
+    meaningHe: אילו סוגים יש?
+  - ar: في أنواع كتير. هاد النوع أرخص.
+    heTranslit: פִי אַנְוַאע כְּתִיר. הַאד אִנּוֹע אַרְחַ'צ.
+    speaker: abu_samir
+    meaningHe: יש הרבה סוגים. הסוג הזה זול יותר.
+- kind: listen_select
+  prompt: w.basta
+  options:
+  - דוכן
+  - חנות
+  - שקית
+  - שוק
+  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بسطة
+      heTranslit: בַּסְטַה
+    he: דוכן
+  - ar:
+      ar: نوع
+      heTranslit: נוֹע
+    he: סוג
+  - ar:
+      ar: أنواع
+      heTranslit: אַנְוַאע
+    he: סוגים
+  - ar:
+      ar: دكّان
+      heTranslit: דֻכַּאן
+    he: חנות
+  - ar:
+      ar: كيس
+      heTranslit: כִּיס
+    he: שקית
+- kind: fill_gap
+  sentence:
+    ar: في نوع ثاني؟
+    heTranslit: פִי נוֹע תַאנִי?
+  gapIndex: 1
+  options:
+  - نوع
+  - أنواع
+  - كيس
+  answer: 0
+  meaningHe: יש סוג אחר?
+  explainHe: |-
+    {ar:نوع} (נוֹע) = סוג, ולכן {ar:في نوع ثاني؟} (פִי נוֹע תַאנִי?) = יש סוג אחר?
+    שתי המילים האחרות לא מתאימות:
+    - {ar:أنواع} (אַנְוַאע) = סוגים, הרבה. היא לא מסתדרת עם {ar:ثاني} (תַאנִי) = אחר, שמדבר על דבר אחד.
+    - {ar:كيس} (כִּיס) = שקית. "יש שקית אחרת?" היא שאלה אחרת.
+- kind: tile_build
+  promptHe: הדוכן שם זול יותר.
+  answer:
+    ar: البسطة اللي هناك أرخص.
+    heTranslit: אִלְבַּסְטַה אִלִּי הֻנַאכּ אַרְחַ'צ.
+  distractors:
+  - هون
+  - دكّان
+  - نوع
+- kind: say_he_to_ar
+  promptHe: יש סוג אחר?
+  target:
+    ar: في نوع ثاني؟
+    heTranslit: פִי נוֹע תַאנִי?
+- kind: intro_card
+  item: w.mushtarayaat
+- kind: intro_card
+  item: w.baa2i
+- kind: tip_card
+  titleHe: "הקניות, והכסף שחוזר"
+  bodyHe: |-
+    עוד שתי מילים לסוף הקנייה:
+    - {ar:مشتريات} (מֻשְתַרַיַאת) = קניות, כל מה שקניתם. היא מאותו שורש של {ar:بدّي أشتري} (בִּדִּי אַשְתְרִי) = אני רוצה לקנות.
+    - {ar:باقي} (בַּאאִי) = השאר, מה שנשאר. בשוק {ar:الباقي} (אִלְבַּאאִי) הוא שאר הכסף שלכם, מה שהמוכר מחזיר: שילמתם עשרים על משהו שעולה חמישה עשר, ו{ar:الباقي} הוא חמישה.
+  examples:
+  - ar: احملي المشتريات يا جودي!
+    heTranslit: אִחְמְלִי אִלְמֻשְתַרַיַאת יַא ג'וּדִי!
+    speaker: umm_samir
+    meaningHe: תסחבי את הקניות, ג'ודי!
+  - ar: وهاد الباقي، خمسة شيكل.
+    heTranslit: וּהַאד אִלְבַּאאִי, ח'ַמְסֶה שֵיכֶּל.
+    speaker: abu_samir
+    meaningHe: והנה העודף, חמישה שקלים.
+- kind: read_select
+  prompt:
+    ar: احملي المشتريات يا جودي!
+    heTranslit: אִחְמְלִי אִלְמֻשְתַרַיַאת יַא ג'וּדִי!
+    speaker: umm_samir
+  options:
+  - תסחבי את הקניות, ג'ודי!
+  - תביאי את השקית, ג'ודי!
+  - תקני פירות, ג'ודי!
+  - תשלמי במזומן, ג'ודי!
+  answer: 0
+- kind: listen_select
+  prompt: w.baa2i
+  options:
+  - השאר, מה שנשאר
+  - כסף קטן
+  - המחיר
+  - בחינם
+  answer: 0
+- kind: type_ar
+  promptHe: איך אומרים {b:סוגים}?
+  answers:
+  - أنواع
+- kind: say_he_to_ar
+  promptHe: '{אמור|אמרי} למוכר ששכח להחזיר לך כסף: איפה העודף?'
+  target:
+    ar: وين الباقي؟
+    heTranslit: וֵין אִלְבַּאאִי?
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: أهلين! كيف الأهل؟
+      heTranslit: אַהְלֵין! כִּיף אִלְאַהְל?
+  - speaker: user
+    text:
+      ar: الحمد لله. بدّي زيتون، شو في أنواع؟
+      heTranslit: אִלְחַמְדִלְלַה. בִּדִּי זֵיתוּן, שוּ פִי אַנְוַאע?
+    userTask: say
+    hintHe: 'ברוך השם. אני רוצה זיתים, אילו סוגים יש?'
+  - speaker: abu_samir
+    text:
+      ar: في أنواع كتير. هاد النوع أرخص.
+      heTranslit: פִי אַנְוַאע כְּתִיר. הַאד אִנּוֹע אַרְחַ'צ.
+  - speaker: user
+    text:
+      ar: باخد نص كيلو من هاد النوع.
+      heTranslit: בַּאח'ֻד נֻצּ כִּילוֹ מִן הַאד אִנּוֹע.
+    userTask: speak
+    hintHe: 'אקח חצי קילו מהסוג הזה.'
+  - speaker: abu_samir
+    text:
+      ar: خمسطعش شيكل. بدّك كيس للمشتريات؟ / خمسطعش شيكل. بدِّك كيس للمشتريات؟
+      heTranslit: ח'ַמְסְטַעְש שֵיכֶּל. בִּדַּכּ כִּיס לִלְמֻשְתַרַיַאת? / ח'ַמְסְטַעְש שֵיכֶּל. בִּדִּכּ כִּיס לִלְמֻשְתַרַיַאת?
+      byGender:
+        m:
+          ar: خمسطعش شيكل. بدّك كيس للمشتريات؟
+          heTranslit: ח'ַמְסְטַעְש שֵיכֶּל. בִּדַּכּ כִּיס לִלְמֻשְתַרַיַאת?
+        f:
+          ar: خمسطعش شيكل. بدِّك كيس للمشتريات؟
+          heTranslit: ח'ַמְסְטַעְש שֵיכֶּל. בִּדִּכּ כִּיס לִלְמֻשְתַרַיַאת?
+  - speaker: user
+    text:
+      ar: آه، لو سمحت. تفضّل، عشرين.
+      heTranslit: אַהּ, לַו סַמַחְתּ. תְפַצַּ'ל, עִשְׁרִין.
+    userTask: select
+    hintHe: 'כן, בבקשה. הנה, עשרים.'
+    options:
+    - ar: آه، لو سمحت. تفضّل، عشرين.
+      heTranslit: אַהּ, לַו סַמַחְתּ. תְפַצַּ'ל, עִשְׁרִין.
+    - ar: لأ، شكرا. ما بدّي زيتون.
+      heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי זֵיתוּן.
+    - ar: آه، لو سمحت. وين الباقي؟
+      heTranslit: אַהּ, לַו סַמַחְתּ. וֵין אִלְבַּאאִי?
+    answer: 0
+  - speaker: abu_samir
+    text:
+      ar: وهاد الباقي، خمسة شيكل.
+      heTranslit: וּהַאד אִלְבַּאאִי, ח'ַמְסֶה שֵיכֶּל.
+- kind: speak_respond
+  questionAudio:
+    ar: عندي أنواع كتير. أيّ نوع بدّك؟ / عندي أنواع كتير. أيّ نوع بدِّك؟
+    heTranslit: עִנְדִי אַנְוַאע כְּתִיר. אַיּ נוֹע בִּדַּכּ? / עִנְדִי אַנְוַאע כְּתִיר. אַיּ נוֹע בִּדִּכּ?
+    speaker: abu_samir
+    byGender:
+      m:
+        ar: عندي أنواع كتير. أيّ نوع بدّك؟
+        heTranslit: עִנְדִי אַנְוַאע כְּתִיר. אַיּ נוֹע בִּדַּכּ?
+      f:
+        ar: عندي أنواع كتير. أيّ نوع بدِّك؟
+        heTranslit: עִנְדִי אַנְוַאע כְּתִיר. אַיּ נוֹע בִּדִּכּ?
+  expected:
+  - ar: هاد النوع
+    heTranslit: הַאד אִנּוֹע
+  - ar: بدّي هاد النوع
+    heTranslit: בִּדִּי הַאד אִנּוֹע
+  - ar: باخد هاد النوع
+    heTranslit: בַּאח'ֻד הַאד אִנּוֹע
+  promptHe: 'אבו סמיר מראה לך כמה סוגים של זיתים. {אמור|אמרי} לו שאת הסוג הזה {אתה רוצה|את רוצה}.'

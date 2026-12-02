@@ -791,3 +791,32 @@ items:
     tags:
       - u07
     reviewStatus: draft
+  # ADR 0023 catch-up (u07.l10): the teacher's أهل "parents, family" (third pass §5), taught with the possessive endings.
+  - id: w.ahl
+    kind: word
+    importance: 2
+    text:
+      ar: أهل
+      heTranslit: אַהְל
+    he:
+      - הורים, משפחה
+    pos: noun
+    audio: []
+    introducedIn: u07.l10
+    tags:
+      - u07
+    reviewStatus: draft
+  - id: c.keef_elahl
+    kind: chunk
+    importance: 2
+    text:
+      ar: كيف الأهل؟
+      heTranslit: כִּיף אִלְאַהְל?
+    he:
+      - מה שלום המשפחה?
+    pos: phrase
+    audio: []
+    introducedIn: u07.l10
+    tags:
+      - u07
+    reviewStatus: draft
