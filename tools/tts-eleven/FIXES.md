@@ -59,7 +59,8 @@ document how ElevenLabs sound problems were solved").
 | شو في ما في؟ | v3 with the vowels: `شو فِي ما فِي؟` | v4 with `؟؟`, `شو في، ما في؟` | u07/u08 round 2, Ben 2026-11-29 |
 | فهمت alone, heard fahimt | v4 `فِهِمْت` (4261db03a23d376e) | v4 `فْهِمْت`, `فْهِمْتْ`, `فهِمْت` | u07/u08 round 3, Ben 2026-11-29 |
 | A gap between two words (كريم منيح.) | The plain text on v3 (d3d44edb1bf21e31) | v4 `كريم مْنِيح.`, `كَرِيم مْنِيحْ.`, `كريم منيح`; a linking vowel and the fully vowelled phrase were offered and not picked | u07/u08 round 3, Ben 2026-11-29 |
-| الشغل broken: a gap before it and an odd sound | Keep the article as `ال`: `الشُّغُل` (the row), plain `الشغل` or `الشُّغْل`. One accepted take of each in the test; record 5–6 takes | `إشّغل`, `إشّغُل`, `إشّغُول` (the sun-letter rewrite, since limited to ت/ث/ط), `اِشُّغُل` | u18 catch-up, Ben 2026-11-29/30 |
+| الشغل broken: a gap before it and an odd sound | Plain `الشغل` (no row): in the spelling test Ben accepted one take each of `الشغل`, `الشُّغُل` and `الشُّغْل`, then in all five u18 lines he picked a v4 take of plain `الشغل` over `الشُّغُل` / `الشُّغْل` (2026-12-02), and passed 15 more clips with it | `إشّغل`, `إشّغُل`, `إشّغُول` (the sun-letter rewrite, since limited to ت/ث/ط), `اِشُّغُل` | u18 catch-up, Ben 2026-11-29 to 12-02 |
+| 1sg and 3fsg past spelled alike (تركت: tarakt / tarkat) | Two rows on the same Arabic, told apart by the heTranslit: `تَرَكْتْ` (תַרַכְּת), `تَرْكَتْ` (תַרְכַת) | The plain spelling, read either way | u18 catch-up, Ben 2026-11-29/12-02 |
 
 ## Open
 

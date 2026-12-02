@@ -35,5 +35,133 @@
   "take": "t1",
   "ar": "تركنا جودي عند سميرة ورحنا على عكّا.",
   "sent": "تركنا جودي عِنْدْ سميرة ورحنا على عكّا."
+ },
+ {
+  "key": "fcb0a5cb84992c06",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كريم ترك الشغل.",
+  "sent": "كريم ترك الشغل."
+ },
+ {
+  "key": "21a067aeaac2cb76",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أنا تركت الشغل.",
+  "sent": "أنا تَرَكْتْ الشغل."
+ },
+ {
+  "key": "ff25eeb13a8ec699",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "شو صار؟ ليش تركت الشغل؟",
+  "sent": "شو صار؟ ليش تركتْ الشغل؟"
+ },
+ {
+  "key": "421c177bfe04ad0d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "إمّي كمان تركت الشغل.",
+  "sent": "إمّي كمان تَرْكَتْ الشغل."
+ },
+ {
+  "key": "2781b6198826f649",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كريم ترك الشغل وراح على البيت.",
+  "sent": "كريم ترك الشغل وراح على البيتْ."
+ },
+ {
+  "key": "a86f3af51ebf2801",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تركت",
+  "sent": "تركت"
+ },
+ {
+  "key": "bc8eb3787e939eb2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تركت المفتاح بالسيّارة.",
+  "sent": "تركتْ إلْمِفْتاحْ بالسيّارة."
+ },
+ {
+  "key": "0555321ced677533",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تركنا حيفا.",
+  "sent": "تركنا حيفا."
+ },
+ {
+  "key": "2e7398239f910478",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ترك",
+  "sent": "ترك"
+ },
+ {
+  "key": "a859757fe07ee57a",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو قالت؟",
+  "sent": "شو أالتْ؟"
+ },
+ {
+  "key": "43f77be0c15b2098",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم ترك حيفا وراح على القدس.",
+  "sent": "كريم ترك حيفا وراح على الأُدْس."
+ },
+ {
+  "key": "a345263a7b3ee9b3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رحنا على حيفا.",
+  "sent": "رحنا على حيفا."
+ },
+ {
+  "key": "082289270b51f8c4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شفنا حيفا.",
+  "sent": "شفنا حيفا."
+ },
+ {
+  "key": "23ae42cdca25751f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جينا من حيفا.",
+  "sent": "جينا من حيفا."
  }
 ]

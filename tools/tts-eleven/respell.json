@@ -1610,10 +1610,33 @@
   "note": "the house; plain, إلْبيت and اِلْبيت were heard il-bētu, البيتْ was not picked; إلْبيتْ picked (u05, Ben 2026-11-05)."
  },
  {
-  "ar": "الشغل",
-  "heTranslit": "אִשֻּׁע'וֹל",
-  "send": "الشُّغُل",
-  "heard": true,
-  "note": "the work. The old --rules form إشّغل, and إشّغُل / إشّغُول, broke: a gap before the word and an odd sound in every u18 take (Ben, 2026-11-29). u18 spelling test (Ben, 2026-11-30, v4, three takes each, one pick per spelling): he accepted a take of plain الشغل (t3), of الشُّغُل (t1) and of الشُّغْل (t1), none of اِشُّغُل. الشُّغُل is the one that shows the vowels of the heTranslit. The takes he did not choose were not judged, so make several."
+  "ar": "عند",
+  "heTranslit": "עִנְד",
+  "send": "عِنْدْ",
+  "note": "u18 catch-up, Ben 2026-11-29/12-02: he picked عِنْدْ (60e2a374d83bb2b3 t1 v4, e618c71e82adb048 t1 v4)."
+ },
+ {
+  "ar": "تعبان",
+  "heTranslit": "תַּעְבַּאן",
+  "send": "تَعْبانْ",
+  "note": "u18 catch-up, Ben 2026-11-29/12-02: he picked تَعْبانْ (4c33028ef5fd59b3 t1 v4)."
+ },
+ {
+  "ar": "قالت",
+  "heTranslit": "אָאלַת",
+  "send": "آلَتْ",
+  "note": "u18 catch-up, Ben 2026-11-29/12-02: he picked آلَتْ (65f20d74db2d83d7 t4 v3)."
+ },
+ {
+  "ar": "تركت",
+  "heTranslit": "תַרַכְּת",
+  "send": "تَرَكْتْ",
+  "note": "u18 catch-up, Ben 2026-11-29/12-02: he picked تَرَكْتْ (21a067aeaac2cb76 t1 v4)."
+ },
+ {
+  "ar": "تركت",
+  "heTranslit": "תַרְכַת",
+  "send": "تَرْكَتْ",
+  "note": "u18 catch-up, Ben 2026-11-29/12-02: he picked تَرْكَتْ (421c177bfe04ad0d t1 v4)."
  }
 ]
