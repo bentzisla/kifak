@@ -160,5 +160,32 @@
   "take": "t0",
   "ar": "ما شفت.",
   "sent": "ما شفتْ."
+ },
+ {
+  "key": "67f0d1ecc342a449",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "ما فهمت كلّ إشي",
+  "sent": "ما فهمتْ كُلّ إشي"
+ },
+ {
+  "key": "da0b8b48e5452d7c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t5",
+  "ar": "ولا حدا. أكلت كلّ إشي!",
+  "sent": "ولا حدا. أكلتْ كل إشي!"
+ },
+ {
+  "key": "eb372f5a4cf6d830",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آه، كلّ يوم.",
+  "sent": "آه، كُلّ يوم."
  }
 ]
