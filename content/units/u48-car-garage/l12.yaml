@@ -9,6 +9,7 @@ reviewItems:
 - w.la7add
 - c.t2akhkhart
 - w.baaeed
+- w.masbah
 exercises:
 - kind: tip_card
   titleHe: משפט שלם על הדרך
@@ -60,6 +61,14 @@ exercises:
   target:
     ar: هاد البيت قديم، وهاي السيّارة جديدة.
     heTranslit: הַאד אִלְבֵּית אַדִים, וְהַאי אִסַּיַּארַה ג'דִידֶה.
+- kind: listen_type
+  audio:
+    ar: الكراج جنب المسبح الكبير، بعد الإشارة.
+    heTranslit: אִלְכַּרַאג' גַ'נְבּ אִלְמַסְבַּח אִלְכְּבִּיר, בַּעְד אִלְאִשַׁארַה.
+    speaker: majd
+  answers:
+  - الكراج جنب المسبح الكبير، بعد الإشارة
+  meaningHe: (מג'ד) המוסך ליד הבריכה הגדולה, אחרי הרמזור.
 - kind: read_select
   prompt:
     ar: إذا ضو البنزين ولّع، لا تستنّى، روح على المحطّة.

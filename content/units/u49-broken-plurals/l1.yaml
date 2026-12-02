@@ -15,6 +15,7 @@ reviewItems:
 - w.tawle
 - w.matbakh
 - c.iftah
+- w.khabbaaz
 exercises:
 - kind: intro_card
   item: g.broken_plural
@@ -160,6 +161,14 @@ exercises:
   distractors:
   - كراسي
   - مفاتيح
+- kind: listen_type
+  audio:
+    ar: في خبّاز جديد بالحارة، والخبز طيّب كتير.
+    heTranslit: פִי ח'ַבַּאז גְ'דִיד בִּלְחַארַה, וּאִלְח'ֻבְּז טַיֵּבּ כְּתִיר.
+    speaker: samira
+  answers:
+  - في خبّاز جديد بالحارة، والخبز طيّب كتير
+  meaningHe: (סמירה) יש אופה חדש בשכונה, והלחם טעים מאוד.
 - kind: type_ar
   promptHe: כיסאות
   answers:

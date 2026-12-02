@@ -9,6 +9,7 @@ reviewItems:
 - w.elkhamis
 - w.tawle
 - c.habibi
+- w.kaateb
 exercises:
 - kind: tip_card
   titleHe: הטלפון של סמירה לא שותק
@@ -114,6 +115,14 @@ exercises:
   target:
     ar: عندي امتحان بكرا.
     heTranslit: עִנְדִי אִמְתִחַאן בֻּכְּרַא.
+- kind: listen_type
+  audio:
+    ar: اشتريت كتاب جديد بالمكتبة، والكاتب صاحبي!
+    heTranslit: אִשְתַרֵית כְּתַאבּ גְ'דִיד בִּלְמַכְּתַבֶּה, וּאִלְכַּאתֵבּ צַאחְבִּי!
+    speaker: karim
+  answers:
+  - اشتريت كتاب جديد بالمكتبة، والكاتب صاحبي
+  meaningHe: (כרים) קניתי ספר חדש בחנות הספרים, והסופר הוא חבר שלי!
 - kind: tile_build
   promptHe: התלמידים הולכים הביתה בשתיים
   answer:

@@ -9,6 +9,7 @@ reviewItems:
 - c.min_fatra
 - c.dall_yistanna
 - c.arkab_bisklet
+- w.jidr
 exercises:
 - kind: tip_card
   titleHe: פתיחות שמתאימות לכל משפט
@@ -118,6 +119,11 @@ exercises:
   - كهربا
   answersTranslit:
   - כהרבא
+- kind: say_he_to_ar
+  promptHe: דרך אגב, לא הכרתי את המילה, אבל הבנתי מהשורש
+  target:
+    ar: على فكرة، ما عرفت الكلمة، بس فهمت من الجذر.
+    heTranslit: עַלַא פִכְּרַה, מַא עְרִפְת אִלְכִּלְמֶה, בַּס פְהִמְת מִן אִלְגִ'דְר.
 - kind: tile_build
   promptHe: בקיצור, ניקיתי וסידרתי את כל הבית
   answer:
