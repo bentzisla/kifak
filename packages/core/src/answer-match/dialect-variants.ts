@@ -5,9 +5,10 @@
  *
  *  - Future: رح is taught, راح (the teacher's spelling: راح يبدا، راح أزور) is accepted. Only رح becomes راح, never the
  *    other way: a candidate's راح is the verb "went".
- *  - Negation with ش (the teacher's ما بحكيش، مكنش، فش; docs/native-review-backlog.md D11): for ما + word, the word
- *    with ش (ما بحكيش), the two written together (مابحكيش، مبحكيش), and a present verb without ما (بحكيش). ما في also as
- *    فش / مفش / ما فيش, ما كان also as مكنش. Not after قبل، بعد، كل، شو and the other words where ما is not negation.
+ *  - Negation with ش (the teacher's ما بحكيش، مكنش، مصارش، فش; docs/native-review-backlog.md D11): for ما + word, the
+ *    word with ش (ما بحكيش), the two written together (مابحكيش، مبحكيش، مصارش), and a present verb without ما (بحكيش).
+ *    ما في also as فش / مفش / ما فيش, ما كان also as مكنش. Not after قبل، بعد، كل، شو and the other words where ما is
+ *    not negation.
  *  - "Last" after a time word: اللي فات also as الماضي / هداك, اللي فاتت also as الماضية / هديك (الأسبوع اللي فات =
  *    الأسبوع هداك).
  *  - كيفك also as كيف حالك (and كيفكو as كيف حالكو, …).
@@ -84,8 +85,8 @@ const arNegation: Rewrite = perWord(
     const prev = i > 0 ? w[i - 1]! : '';
     const x = w[i + 1]!;
     if (AR_MA_NOT_NEGATION.has(prev) || AR_MA_FIXED.has(x) || x.endsWith('ش') || x.length < 2) return undefined;
-    const forms = [[`${x}ش`], [`ما${x}ش`]];
-    if (x.startsWith('ب')) forms.push([`م${x}ش`], [`${x}ش`]);
+    const forms = [[`${x}ش`], [`ما${x}ش`], [`م${x}ش`]];
+    if (x.startsWith('ب')) forms.push([`${x}ش`]);
     if (x === 'في') forms.push(['فش'], ['مفش'], ['مافيش']);
     if (x === 'كان') forms.push(['مكنش'], ['مكانش']);
     // [x + ش] keeps ما; the others replace both words.
@@ -134,8 +135,8 @@ const heNegation: Rewrite = perWord(
     if (w[i] !== 'מא' || i + 1 >= w.length) return undefined;
     const x = w[i + 1]!;
     if (x.endsWith('ש') || x.length < 2) return undefined;
-    const forms = [['מא', `${x}ש`], [`מא${x}ש`]];
-    if (x.startsWith('ב')) forms.push([`מ${x}ש`], [`${x}ש`]);
+    const forms = [['מא', `${x}ש`], [`מא${x}ש`], [`מ${x}ש`]];
+    if (x.startsWith('ב')) forms.push([`${x}ש`]);
     if (x === 'פי') forms.push(['פש'], ['מפש'], ['מאפיש']);
     if (x === 'כאנ') forms.push(['מכנש'], ['מכאנש']);
     return forms;

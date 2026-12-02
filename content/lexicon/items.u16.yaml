@@ -687,7 +687,8 @@ items:
   introducedIn: u16.l10
   tags:
   - u16
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 # TODO(native): رشح — רַשַח = נזלת, ליד برد (צינון). عندي رشح טבעי?
 - id: w.rasheh
   kind: word

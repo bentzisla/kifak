@@ -105,6 +105,10 @@ items:
       - ar: كدّيش
         heTranslit: כַּדֵּיש
         region: כפרי/משולש (ק→k)
+      # The teacher's notebook (2026-12-02 pass, docs/curriculum/audit/native-teacher-2026-12-02.md §4).
+      - ar: قدّي
+        heTranslit: אַדֵּי
+        region: קיצור, לכמות שלא סופרים; במחברת של המורה מהגליל
     introducedIn: u06.l1
     audio: []
     tags:

@@ -326,6 +326,13 @@ items:
   he:
   - ליד
   pos: prep
+  # The teacher's notebook (2026-12-02 pass, docs/curriculum/audit/native-teacher-2026-12-02.md §4): حدّ = ליד / גבול.
+  acceptedVariants:
+  - حدّ
+  hearAlso:
+  - ar: حدّ
+    heTranslit: חַדּ
+    region: גם "ליד" (וגם "גבול"), בגליל; במחברת של המורה
   audio: []
   introducedIn: u13.l3
   tags:
@@ -717,7 +724,8 @@ items:
   introducedIn: u13.l8
   tags:
   - u13
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: w.zahme
   kind: word
   importance: 2

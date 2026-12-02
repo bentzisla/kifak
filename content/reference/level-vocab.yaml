@@ -777,6 +777,123 @@ words:
   - { level: B1, ar: عنوان, he: כתובת, items: [w.3unwaan] }
   - { level: B1, ar: برد, he: קור, items: [w.bard] }
   - { level: B1, ar: صيف, he: קיץ, items: [w.seef] }
+  # From the teacher's lesson notes, third pass (2026-12-02; docs/curriculum/audit/native-teacher-2026-12-02.md §5):
+  # every word of her notebook that no unit teaches, in the unit whose topic it belongs to (Ben, 2026-12-02: "כל מילה
+  # שתיכנס במקומה הנכון בקורס"; ADR 0030 §5). A released unit teaches it in a catch-up lesson (catchUp, ADR 0023);
+  # a unit of u35-u51, which PR #330 writes, teaches it or moves it on purpose before that branch merges (plan); a
+  # later unit teaches it when it is written. The level is the word's difficulty, not its unit's. The lesson that
+  # teaches a word sets its spelling and transliteration, and teaches a plural with its singular.
+  # Catch-up lessons in released units
+  - { level: B1, ar: تعارف, he: היכרות, catchUp: u02 }
+  - { level: A1, ar: أهل, he: "הורים, משפחה", catchUp: u07 }
+  - { level: A2, ar: درس, he: שיעור, catchUp: u08 }
+  - { level: B1, ar: ترجمة, he: תרגום, catchUp: u08 }
+  - { level: B1, ar: تحلاية, he: קינוח, catchUp: u09 }
+  - { level: A2, ar: نوع, he: סוג, catchUp: u10 }
+  - { level: B1, ar: أنواع, he: סוגים, catchUp: u10 }
+  - { level: B1, ar: بسطة, he: דוכן, catchUp: u10 }
+  - { level: B1, ar: مشتريات, he: קניות, catchUp: u10 }
+  - { level: B1, ar: باقي, he: "השאר, מה שנשאר", catchUp: u10 }
+  - { level: A2, ar: شو اليوم, he: "איזה יום היום?", catchUp: u11 }
+  - { level: B1, ar: وجه الصبح, he: לפנות בוקר, catchUp: u11 }
+  - { level: B1, ar: على بين, he: בינתיים, catchUp: u11 }
+  - { level: B1, ar: ما عدا, he: חוץ מ-, catchUp: u11 }
+  - { level: A2, ar: شو بتعمل بحياتك, he: "מה אתה עושה בחיים?", catchUp: u12 }
+  - { level: B1, ar: إيطالي, he: "איטלקית, איטלקי", catchUp: u12 }
+  - { level: A2, ar: أغنية, he: שיר, catchUp: u12 }   # the singular of the taught أغاني; she writes الغُنّاي (N14)
+  - { level: B1, ar: علم الحاسوب, he: מדעי המחשב, catchUp: u12 }   # the field of study; the device is كمبيوتر (w.kompyuter)
+  - { level: B1, ar: روحة, he: "הלוך, הדרך לשם", catchUp: u13 }
+  - { level: B1, ar: رجعة, he: "חזור, הדרך חזרה", catchUp: u13 }
+  - { level: B1, ar: قطع, he: "חצה (כביש)", catchUp: u13 }
+  - { level: B1, ar: كيلومتر, he: קילומטר, catchUp: u13 }
+  - { level: B1, ar: دار, he: "בית, דירה", catchUp: u14 }
+  - { level: B1, ar: أثاث, he: רהיטים, catchUp: u14 }
+  - { level: B1, ar: مرتّب, he: מסודר, catchUp: u14 }
+  - { level: B1, ar: حيوان أليف, he: חיית מחמד, catchUp: u14 }
+  - { level: B2, ar: سلّم, he: סולם, catchUp: u14 }
+  - { level: B2, ar: بستان, he: "בוסתן, מטע", catchUp: u14 }
+  - { level: B1, ar: فضّى, he: "פינה (זמן, מקום)", catchUp: u15 }
+  - { level: B1, ar: ركبة, he: ברך, catchUp: u16 }
+  - { level: B1, ar: كفّ إجر, he: כף רגל, catchUp: u16 }
+  - { level: B1, ar: بالمرّة, he: "בכלל (לא)", catchUp: u19 }
+  - { level: B1, ar: حابب, he: "רוצה, מעוניין ל-", catchUp: u20 }
+  - { level: A2, ar: ذكي, he: חכם, catchUp: u21 }
+  - { level: B1, ar: مشهور, he: מפורסם, catchUp: u21 }
+  - { level: B1, ar: رايق, he: "רגוע, נינוח", catchUp: u21 }
+  - { level: B1, ar: كالعادة, he: כרגיל, catchUp: u22 }
+  - { level: A2, ar: قدرت, he: יכולתי, catchUp: u23 }
+  - { level: B1, ar: صار لازم, he: "הגיע הזמן ש-, כבר צריך", catchUp: u23 }
+  - { level: B1, ar: زيّ ما لازم, he: כמו שצריך, catchUp: u23 }
+  - { level: A2, ar: ثاني يوم, he: למחרת, catchUp: u24 }
+  - { level: B1, ar: بداية, he: התחלה, catchUp: u24 }
+  - { level: B1, ar: الأخير, he: האחרון, catchUp: u24 }
+  - { level: B1, ar: فـ, he: "אז (בראש מילה)", catchUp: u24 }
+  - { level: B1, ar: جيش, he: צבא, catchUp: u24 }
+  - { level: A2, ar: نهارك أسعد, he: "יום טוב גם לך (תשובה)", catchUp: u25 }
+  - { level: A2, ar: وإيديك, he: "וגם ידיך (תשובה לתודה על אוכל)", catchUp: u25 }
+  - { level: B1, ar: ريحة, he: ריח, catchUp: u26 }
+  - { level: A2, ar: سنة جديدة مباركة, he: שנה טובה, catchUp: u27 }
+  - { level: A2, ar: كنيس, he: בית כנסת, catchUp: u27 }
+  - { level: A2, ar: يهودي, he: יהודי, catchUp: u27 }
+  - { level: B1, ar: ليلة العيد, he: ערב החג, catchUp: u27 }
+  - { level: B1, ar: رمز, he: סמל, catchUp: u27 }
+  - { level: B1, ar: رموز, he: סמלים, catchUp: u27 }
+  - { level: B1, ar: عروض, he: מופעים, catchUp: u27 }
+  - { level: B1, ar: هدوء, he: שקט, catchUp: u27 }
+  - { level: B1, ar: مركز الثقافة, he: מרכז התרבות, catchUp: u27 }
+  - { level: B2, ar: رواق, he: רוגע, catchUp: u27 }
+  - { level: B2, ar: غفر, he: "סלח (בעיקר על אלוהים)", catchUp: u27 }
+  - { level: B1, ar: مشوّق, he: "מעניין, מותח", catchUp: u28 }
+  - { level: B1, ar: ممتع, he: "מהנה, כיפי", catchUp: u28 }
+  - { level: B1, ar: نصح, he: "המליץ, יעץ", catchUp: u28 }
+  - { level: B1, ar: بشكل عام, he: באופן כללי, catchUp: u28 }
+  - { level: B1, ar: أغلب, he: רוב, catchUp: u28 }
+  - { level: B1, ar: طريقة, he: "דרך, שיטה", catchUp: u34 }
+  - { level: B1, ar: نادى على, he: קרא ל-, catchUp: u34 }
+  # Units that PR #330 writes
+  - { level: B1, ar: ببيّن, he: "אני נראה (עייף, חולה)", plan: u38 }
+  - { level: B1, ar: زواج, he: "נישואים, חתונה", plan: u40 }
+  - { level: B1, ar: دهب, he: זהב, plan: u40 }
+  - { level: B1, ar: بدا, he: התחיל, plan: u42 }
+  - { level: B1, ar: عايش, he: חי, plan: u42 }
+  - { level: B1, ar: أساس, he: בסיס, plan: u42 }
+  - { level: B1+, ar: مجموعة, he: קבוצה, plan: u45 }
+  - { level: B1+, ar: جمع, he: אסף, plan: u45 }
+  - { level: B2, ar: جمّع, he: "אגר, צבר", plan: u45 }
+  - { level: B2, ar: مجتمع, he: "חברה (ציבור)", plan: u45 }
+  - { level: B1+, ar: دروس, he: שיעורים, plan: u49 }
+  - { level: B1+, ar: مواضيع, he: נושאים, plan: u49 }
+  - { level: B1+, ar: جمل, he: משפטים, plan: u49 }
+  - { level: B1+, ar: كلمات, he: מילים, plan: u49 }
+  - { level: B1+, ar: أسئلة, he: שאלות, plan: u49 }
+  - { level: B1+, ar: أجوبة, he: תשובות, plan: u49 }
+  - { level: B1+, ar: تمارين, he: תרגילים, plan: u49 }
+  - { level: B1+, ar: امتحانات, he: מבחנים, plan: u49 }
+  - { level: B1+, ar: لوح, he: "לוח (בכיתה)", plan: u49 }
+  - { level: B1+, ar: مدرسة ابتدائيّة, he: בית ספר יסודי, plan: u49 }
+  - { level: B1+, ar: مدرسة إعداديّة, he: חטיבת ביניים, plan: u49 }
+  - { level: B1+, ar: مدرسة ثانويّة, he: תיכון, plan: u49 }
+  - { level: B1+, ar: إشيا, he: דברים, plan: u49 }
+  - { level: B1+, ar: أعياد, he: חגים, plan: u49 }
+  - { level: B1+, ar: شركا, he: שותפים, plan: u49 }
+  - { level: B1+, ar: جمل, he: גמל, plan: u51 }
+  - { level: B1+, ar: ظلّ, he: צל, plan: u51 }
+  - { level: B1+, ar: مغارة, he: מערה, plan: u51 }
+  # Later units. U52 gains the sub-topic "כושר, משקל ותזונה" (docs/07 §5).
+  - { level: B1+, ar: وزن, he: משקל, plan: u52 }
+  - { level: B1+, ar: دهنيّات, he: שומנים, plan: u52 }
+  - { level: B1+, ar: نسبة, he: "אחוז, יחס", plan: u52 }
+  - { level: B1+, ar: ضعف, he: חולשה, plan: u52 }
+  - { level: B1+, ar: تدريبات, he: אימונים, plan: u52 }
+  - { level: B1+, ar: نتايج, he: תוצאות, plan: u52 }
+  - { level: B1+, ar: دكتور عام, he: "רופא כללי, רופא משפחה", plan: u52 }
+  - { level: B1+, ar: استشار, he: התייעץ, plan: u52 }
+  - { level: B1+, ar: أوجاع, he: כאבים, plan: u52 }
+  - { level: B2, ar: من وأنا, he: מאז שהייתי, plan: u57 }
+  - { level: B2, ar: رئيس الحكومة, he: ראש הממשלה, plan: u60 }
+  - { level: B2, ar: مصدر, he: "מקור (של ידיעה)", plan: u60 }
+  - { level: B2, ar: سلسلة, he: "סדרה (של ספרים), שרשרת", plan: u60 }
+  - { level: B2, ar: صنوبر, he: צנובר, plan: u61 }
   # Taught by u34 (הוראות ואיסורים, docs/07 §5). The kitchen words planned for it move to U61 (תהליכים, מתכונים ומטבח,
   # ADR 0034, Ben 2026-11-29): level B2, plan u61.
   - { level: B1, ar: اوعى, he: "היזהר, שלא...", items: [c.iwa] }

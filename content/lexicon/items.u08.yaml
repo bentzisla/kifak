@@ -193,6 +193,10 @@ items:
     - ar: عشان
       heTranslit: עַשַּׁאן
       region: נפוץ מאוד, "כי / בשביל"
+    # The teacher's notebook (2026-12-02 pass, docs/curriculum/audit/native-teacher-2026-12-02.md §4): عشنّه = عشان + إنّه.
+    - ar: عشان إنّو
+      heTranslit: עַשַּׁאן אִנּוּ
+      region: '"כי", ובקיצור עַשִנּוּ; במחברת של המורה מהגליל'
   audio: []
   introducedIn: u08.l2
   tags:

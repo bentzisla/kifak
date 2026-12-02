@@ -256,7 +256,8 @@ items:
   introducedIn: u24.l3
   tags:
   - u24
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: f.lamma_X
   kind: frame
   importance: 3

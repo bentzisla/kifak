@@ -247,6 +247,12 @@ items:
   - '{שים לב|שימי לב}'
   importance: 1
   pos: phrase
+  # The teacher's notebook (2026-12-02 pass, docs/curriculum/audit/native-teacher-2026-12-02.md §4): دير بالك عحالك
+  # "take care of yourself", when parting.
+  hearAlso:
+  - ar: دير بالك ع حالك / ديري بالِك ع حالِك
+    heTranslit: דִיר בַּאלַכּ עַ חַאלַכּ / דִירִי בַּאלִכּ עַ חַאלִכּ
+    region: '"שמור על עצמך" בפרידה, במחברת של המורה מהגליל'
   audio: []
   introducedIn: u34.l2
   tags:

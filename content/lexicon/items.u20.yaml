@@ -367,7 +367,8 @@ items:
   introducedIn: u20.l4
   tags:
   - u20
-  reviewStatus: draft
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
 - id: f.ba3d_bukra_X
   kind: frame
   importance: 2
