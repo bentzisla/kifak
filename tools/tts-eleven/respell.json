@@ -2001,5 +2001,41 @@
   "heTranslit": "תַרְכַת",
   "send": "تَرْكَتْ",
   "note": "u18 catch-up, Ben 2026-11-29/12-02: he picked تَرْكَتْ (421c177bfe04ad0d t1 v4)."
+ },
+ {
+  "ar": "قلتلّو",
+  "heTranslit": "אֻלְתִלּוֹ",
+  "send": "أُلْتِلُّو",
+  "note": "I told him; ألتلّو (the --qaf form) was marked in 9 u35 lines; the full vowelling won in 8143ca4f12c9020b, af201c0cdbf19491, 1dffac195330788b (t1, v4; u35 r1, Ben 2026-12-02). In the word list f3c38fcaf5ff2bc7 (separated by ·) it was still heard altillo."
+ },
+ {
+  "ar": "قلتلها",
+  "heTranslit": "אֻלְתִלְהַא",
+  "send": "أُلْتِلْهَا",
+  "note": "I told her; ألتلها was marked in 4 u35 lines; the full vowelling won in 5da26a1ed426ce91 (t1, v4; u35 r1, Ben 2026-12-02)."
+ },
+ {
+  "ar": "قلّي",
+  "heTranslit": "אֻלִּי",
+  "send": "أُلِّي",
+  "note": "he told me; ألّي was marked twice in u35; the full vowelling won in 38286339d2e6fa71 (t1, v4; u35 r1, Ben 2026-12-02)."
+ },
+ {
+  "ar": "مفاجأة",
+  "heTranslit": "מְפַאגַ'אַה",
+  "send": "مْفَاجَأَه",
+  "note": "surprise; plain مفاجأة was marked in 4 u35 lines; the full vowelling won in 3da1ec78a0496627, a5e4a35480299df6, ad4afc6b0e59dff4 (t1, v4; u35 r1, Ben 2026-12-02)."
+ },
+ {
+  "ar": "جبتلّك",
+  "heTranslit": "ג'ִבְּתִלַּכּ",
+  "send": "جِبْتِلَّكْ",
+  "note": "I brought you (m); جبتلّك هديِّهْ was marked (u35); the full vowelling won in 2d18195bfe1ba09e (t2, v4) and ad4afc6b0e59dff4 (t1, v4; u35 r1, Ben 2026-12-02)."
+ },
+ {
+  "ar": "جبتلِّك",
+  "heTranslit": "ג'ִבְּתִלִּכּ",
+  "send": "جِبْتِلِّكْ",
+  "note": "I brought you (f); the full vowelling won in a5e4a35480299df6 (t1, v4; u35 r1, Ben 2026-12-02)."
  }
 ]

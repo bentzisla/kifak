@@ -75,11 +75,11 @@ items:
   kind: chunk
   text:
     ar: بتعرفني؟ / بتعرفيني؟
-    heTranslit: בְּתַעְרְפְנִי? / בְּתַעְרְפִינִי?
+    heTranslit: בְּתַעְרִפְנִי? / בְּתַעְרְפִינִי?
     byGender:
       m:
         ar: بتعرفني؟
-        heTranslit: בְּתַעְרְפְנִי?
+        heTranslit: בְּתַעְרִפְנִי?
       f:
         ar: بتعرفيني؟
         heTranslit: בְּתַעְרְפִינִי?
