@@ -38,8 +38,9 @@ export const DAY_MS = 86_400_000;
 /**
  * Raised whenever replaying the same event log gives other cards (`deriveCards`): the app then rebuilds its cards from the log
  * once (`rescheduleIfOutdated` in the app). 2 (1.10.84): a legacy plain `hard` keeps the difficulty (`LEGACY_HARD_BEFORE`).
+ * 3 (1.10.85): a merged item's history counts for its target (`MERGED_ITEMS`).
  */
-export const SCHEDULE_VERSION = 2;
+export const SCHEDULE_VERSION = 3;
 /** From this stability a miss only in recognition exercises is weak evidence (`review`); below it, a plain `again`. */
 export const WEAK_MISS_STABILITY_DAYS = 7;
 const RATINGS = { again: Rating.Again, hard: Rating.Hard, good: Rating.Good, easy: Rating.Easy } as const;
