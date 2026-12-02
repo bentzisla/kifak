@@ -6,8 +6,11 @@ import type { ReviewEntry, SyncEvent } from './types';
 /** Applies one grade to a card. Injectable because importance-weighted schedulers (ADR 0008) replace plain FSRS later. */
 export type ReviewFn = (card: CardJson, grade: Grade, now: Date, ctx?: GradeContext) => CardJson;
 
-/** A review to replay: the wire entry plus the local day of the session that wrote it (`SessionEvent.localDay`). */
-export type DatedReview = ReviewEntry & { day?: LocalDay };
+/**
+ * A review to replay: the wire entry plus the local day of the session that wrote it (`SessionEvent.localDay`), and
+ * `legacyHard` for a plain `hard` from before decision D10 (`LEGACY_HARD_BEFORE`).
+ */
+export type DatedReview = ReviewEntry & { day?: LocalDay; legacyHard?: true };
 
 /** Worst grade first: when two reviews share an instant, any fixed order works as long as every device uses it. */
 const GRADE_ORDER: Record<Grade, number> = { again: 0, hard: 1, good: 2, easy: 3 };
@@ -54,11 +57,48 @@ export function replayCard(input: {
     const ctx: GradeContext = {
       ...(r.recognitionOnly ? { recognitionOnly: true } : {}),
       ...(r.day !== undefined && r.day === lastDay ? { sameDay: true } : {}),
+      ...(r.legacyHard ? { keepDifficulty: true } : {}),
     };
     card = apply(before, r.grade, now, ctx);
     if (card.last_review !== before.last_review) lastDay = r.day;
   }
   return card;
+}
+
+/**
+ * Before decision D10 (1.10.31, 2026-11-11) a right answer in a choice or a match was written as a plain `hard`, which raised
+ * the card's difficulty every time: Ben's لا got 33 of them (bug hunt 2026-11-29). Such an entry is replayed with the
+ * schedule step it had and without its difficulty step (`GradeContext.keepDifficulty`): D10's rule, weak evidence never
+ * raises difficulty. (Replayed as `recognitionOnly` instead, it would no longer move a card before its due date, and on Ben's
+ * log 36 fewer words were well known.) An entry is from that time when it is older than the log's first `recognitionOnly`
+ * entry (the first session of an app with D10), and older than this date in any case (every device had D10 by then).
+ */
+export const LEGACY_HARD_BEFORE = '2026-11-14T00:00:00.000Z';
+
+/**
+ * Lexicon items merged into another: the old id is no longer in the lexicon, and a replay (`deriveCards`) credits its
+ * reviews and baselines to the new one. ضغط was taught twice, as `w.daghet` in u12 ("pressure, load") and `w.daght` in u32
+ * ("blood pressure"), so one answer graded two cards of the same word (bug hunt 2026-11-29).
+ */
+export const MERGED_ITEMS: Readonly<Record<string, string>> = { 'w.daght': 'w.daghet' };
+
+/** The id an item's history counts for: its `MERGED_ITEMS` target, else itself. */
+export function mergedItemId(itemId: string): string {
+  return Object.hasOwn(MERGED_ITEMS, itemId) ? MERGED_ITEMS[itemId]! : itemId;
+}
+
+/** Where `deriveCards` stops reading a plain `hard` as a legacy recognition (`LEGACY_HARD_BEFORE`), in ms. */
+export function legacyHardCutoff(events: readonly SyncEvent[]): number {
+  let cut = Date.parse(LEGACY_HARD_BEFORE);
+  for (const e of events) {
+    if (e.type !== 'session') continue;
+    for (const r of e.reviews) {
+      if (!r.recognitionOnly) continue;
+      const t = Date.parse(r.at);
+      if (Number.isFinite(t) && t < cut) cut = t;
+    }
+  }
+  return cut;
 }
 
 /** Total order on baselines of one item: more advanced card first (reps, last_review), then latest (createdAt, id). */
@@ -88,19 +128,24 @@ function compareBaselines(
  * `reviewForItem` (e.g. `id => reviewFor(importanceOf(lexicon[id]))`) wins over `review`.
  * With `itemIds`, only those items are computed (replay just the items touched by newly pulled events).
  * Items with neither a baseline nor a review are absent from the result.
+ * A plain `hard` from before decision D10 keeps the card's difficulty (`LEGACY_HARD_BEFORE`).
+ * An item of `MERGED_ITEMS` is replayed as its target (in `itemIds` too).
  */
 export function deriveCards(
   events: readonly SyncEvent[],
   opts: { review?: ReviewFn; reviewForItem?: (itemId: string) => ReviewFn; itemIds?: ReadonlySet<string> } = {},
 ): Record<string, CardJson> {
-  const { itemIds } = opts;
-  const wanted = (itemId: string): boolean => !itemIds || itemIds.has(itemId);
+  const wantedIds = opts.itemIds && new Set([...opts.itemIds].map(mergedItemId));
+  const wanted = (itemId: string): boolean => !wantedIds || wantedIds.has(itemId);
   const baselines = new Map<string, { at: string; id: string; card: CardJson }>();
   const reviews = new Map<string, DatedReview[]>();
+  // Over every event, also when only some items are replayed (`itemIds`), so every device and every replay agree.
+  const legacyBefore = legacyHardCutoff(events);
 
   for (const e of uniqueEvents(events)) {
     if (e.type === 'baseline') {
-      for (const [itemId, card] of Object.entries(e.cards)) {
+      for (const [rawId, card] of Object.entries(e.cards)) {
+        const itemId = mergedItemId(rawId);
         if (!wanted(itemId)) continue;
         const cur = baselines.get(itemId);
         // The max of a total order, so it is the same whatever order the baselines arrive in.
@@ -110,8 +155,10 @@ export function deriveCards(
       }
     } else if (e.type === 'session') {
       for (const entry of e.reviews) {
-        if (!wanted(entry.itemId)) continue;
-        const r: DatedReview = { ...entry, day: e.localDay };
+        const itemId = mergedItemId(entry.itemId);
+        if (!wanted(itemId)) continue;
+        const legacy = entry.grade === 'hard' && !entry.recognitionOnly && Date.parse(entry.at) < legacyBefore;
+        const r: DatedReview = { ...entry, itemId, day: e.localDay, ...(legacy ? { legacyHard: true as const } : {}) };
         const list = reviews.get(r.itemId);
         if (list) list.push(r);
         else reviews.set(r.itemId, [r]);

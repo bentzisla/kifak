@@ -11,6 +11,7 @@ import {
   lessonXpV2,
   newCard,
   recordActivity,
+  provenItems,
   review,
   reviewFor,
   toLocalDay,
@@ -827,13 +828,16 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
       expect(sameDay['w.a']).toEqual(first['w.a']);
       expect(sameDay['w.b']!.reps).toBe(first['w.b']!.reps);
       expect(sameDay['w.b']!.due).toBe(new Date(at(6, 10)).toISOString());
-      // A recognition-only `hard` on a card whose only grade is its intro is its first graded answer: applied and logged as `good`.
+      // A recognition-only `hard` on a card whose only grade is its intro is its first graded answer: applied and logged as
+      // `good`, still marked `recognitionOnly` so the proven level does not count it (ADR 0027 §2).
       await play({ kind: 'review' }, summary({ itemGrades: [{ itemId: 'w.a', grade: 'hard', recognitionOnly: true }] }), at(6, 8));
       const firstGraded = (await repo.getCards(['w.a']))['w.a']!;
       expect(firstGraded.reps).toBe(first['w.a']!.reps + 1);
+      expect(firstGraded).toEqual(review(first['w.a']!, 'good', at(6, 8)));
       let events = await repo.listEvents();
       let last = events[events.length - 1]!;
-      expect(last.type === 'session' && last.reviews).toEqual([{ itemId: 'w.a', grade: 'good', at: at(6, 8).toISOString() }]);
+      expect(last.type === 'session' && last.reviews).toEqual([{ itemId: 'w.a', grade: 'good', at: at(6, 8).toISOString(), recognitionOnly: true }]);
+      expect(provenItems([last], await repo.getCards(), at(6, 9)).has('w.a')).toBe(false);
       // A recognition-only `hard` the next day, before that card is due, changes nothing but is logged as such.
       await play({ kind: 'review' }, summary({ itemGrades: [{ itemId: 'w.a', grade: 'hard', recognitionOnly: true }] }), at(7, 8));
       expect((await repo.getCards(['w.a']))['w.a']).toEqual(firstGraded);
@@ -845,15 +849,17 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
     });
 
     it('holds for a fresh install too (no baseline at all)', async () => {
-      await play(lesson('u01.l1'), summary({ grades: [['w.a', 'good'], ['w.b', 'good']] }), at(5, 8));
-      await play(lesson('u01.l2'), summary({ grades: [['w.a', 'again']] }), at(6, 8));
-      await play({ kind: 'review' }, summary({ grades: [['w.b', 'hard']] }), at(7, 8));
+      // December: a plain `hard` from before LEGACY_HARD_BEFORE replays as a recognition, which no live grade today is.
+      const dec = (day: number, hour: number) => new Date(Date.UTC(2026, 11, day, hour));
+      await play(lesson('u01.l1'), summary({ grades: [['w.a', 'good'], ['w.b', 'good']] }), dec(5, 8));
+      await play(lesson('u01.l2'), summary({ grades: [['w.a', 'again']] }), dec(6, 8));
+      await play({ kind: 'review' }, summary({ grades: [['w.b', 'hard']] }), dec(7, 8));
 
       const events = await repo.listEvents();
       expect(events.every((e) => e.type === 'session')).toBe(true);
       expect(deriveCards(events)).toEqual(await repo.getCards());
-      expect(deriveSummary(events, '2026-10-07').streak).toEqual(await repo.getStreak());
-      expect(deriveSummary(events, '2026-10-07').totalXp).toBe(await repo.totalXp());
+      expect(deriveSummary(events, '2026-12-07').streak).toEqual(await repo.getStreak());
+      expect(deriveSummary(events, '2026-12-07').totalXp).toBe(await repo.totalXp());
     });
   });
 
@@ -867,6 +873,13 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
       const onlyExisting = await gradeItems(repo, summary({ grades: [['w.has', 'hard'], ['w.never', 'good']] }), at(6, 8), { existingOnly: true });
       expect(onlyExisting).toEqual([{ itemId: 'w.has', grade: 'hard' }]);
       expect(Object.keys(await repo.getCards()).sort()).toEqual(['w.has', 'w.new']);
+    });
+
+    it('existingOnly still creates the cards of items the session introduced (allowNew: a missed word in a review)', async () => {
+      const result = summary({ grades: [['w.missed', 'good'], ['w.other', 'good']] });
+      const applied = await gradeItems(repo, result, at(6, 8), { existingOnly: true, allowNew: ['w.missed'] });
+      expect(applied).toEqual([{ itemId: 'w.missed', grade: 'good' }]);
+      expect(Object.keys(await repo.getCards())).toEqual(['w.missed']);
     });
 
     it('does nothing without grades', async () => {

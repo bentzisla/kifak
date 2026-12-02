@@ -16,7 +16,7 @@ import { importanceOfId } from '../importance';
 import { newId } from '../ids';
 import { writeSession } from '../persist';
 import { noteUsage } from '../usage';
-import { buildReview, buildReviewOfFirst } from './buildReview';
+import { buildReview, reviewableOf, withMissed } from './buildReview';
 import { afterSaved, getRepo, goalFor, loadRecentXpDays, loadXpHistory, reviewStatesOf, snapshotOf, today } from './helpers';
 import { outcomeOf, type SessionOutcome } from './outcome';
 import { sectionRefreshState } from './refresh';
@@ -110,9 +110,10 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
     }
     const due = rankByPriority(states.filter((s) => isDue(s.card, now)), now, importanceOfId);
     const extra = due.length === 0;
+    // A few words added to lessons already played come first (`withMissed`), with their intro card.
     const lesson = extra
-      ? buildReview(get(), cards, pickExtraPracticeItems(states, EXTRA_PRACTICE_ITEMS, { importanceOf: importanceOfId, now }).map((p) => p.itemId), now)
-      : buildReviewOfFirst(get(), cards, due.map((p) => p.itemId), now);
+      ? buildReview(get(), cards, withMissed(get(), cards, pickExtraPracticeItems(states, EXTRA_PRACTICE_ITEMS, { importanceOf: importanceOfId, now }).map((p) => p.itemId), now), now)
+      : buildReview(get(), cards, withMissed(get(), cards, reviewableOf(get(), cards, due.map((p) => p.itemId), now).slice(0, PRACTICE_MAX_ITEMS), now), now);
     const patch = reviewPatch(lesson, cards, now, extra, { kind: 'practice' });
     set(patch);
     return patch.reviewLesson;
@@ -151,7 +152,8 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
       return undefined;
     }
     const origin: ReviewOrigin = { kind: 'reviewStep', unitId: gate.unitId, stepId: gate.stepId };
-    const patch = reviewPatch(buildReview(state, state.cards, items.slice(0, PRACTICE_MAX_ITEMS), now), state.cards, now, false, origin);
+    const picked = withMissed(state, state.cards, items.slice(0, PRACTICE_MAX_ITEMS), now);
+    const patch = reviewPatch(buildReview(state, state.cards, picked, now), state.cards, now, false, origin);
     set(patch);
     return patch.reviewLesson;
   },

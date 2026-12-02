@@ -44,6 +44,8 @@ export interface GenerateItemExerciseInput {
   skipSpeaking?: boolean;
   /** Always generate a select (recognition) exercise, whatever the stability: used to re-teach a leech. */
   recognitionOnly?: boolean;
+  /** Generate a recall (production) exercise whatever the stability: a re-taught leech's second exercise (`buildReviewLesson`). */
+  production?: boolean;
 }
 
 // ---- what is asked --------------------------------------------------------------------------------
@@ -271,7 +273,7 @@ export function generateContrastExercise(input: GenerateContrastInput): Exercise
 /** The kinds to try, best first, limited to the enabled ones. Recognition never falls back to typing (too hard for a weak item). */
 function kindOrder(input: GenerateItemExerciseInput, canHear: boolean): GeneratedKind[] {
   const { itemId, seed, stability, recognitionOnly } = input;
-  const production = !recognitionOnly && stability !== undefined && stability >= GENERATE_PRODUCTION_STABILITY_DAYS;
+  const production = !recognitionOnly && (input.production === true || (stability !== undefined && stability >= GENERATE_PRODUCTION_STABILITY_DAYS));
   let kinds: GeneratedKind[];
   if (production) {
     // With speaking off `say_he_to_ar` is still built, then played as `type_ar` (see `generateItemExercise`), which needs `type_ar`

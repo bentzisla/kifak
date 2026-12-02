@@ -488,3 +488,41 @@ describe('decision D10: weak evidence and one update a day (ADR 0019 §3 as amen
     expect(live.lapses).toBe(0);
   });
 });
+
+describe('a miss only in recognition exercises (bug hunt 2026-11-29)', () => {
+  const t = new Date('2026-12-01T08:00:00Z');
+  const at = (n: number): Date => new Date(t.getTime() + n * 86_400_000);
+  let strong = review(newCard(t), 'good', t);
+  for (const n of [3, 10, 25]) strong = review(strong, 'good', at(n));
+
+  it('on a well-known card: no lapse, same stability and difficulty, due by tomorrow', () => {
+    expect(strong.stability).toBeGreaterThanOrEqual(7);
+    const next = review(strong, 'again', at(30), { recognitionOnly: true });
+    expect(next.lapses).toBe(strong.lapses);
+    expect(next.stability).toBe(strong.stability);
+    expect(next.difficulty).toBe(strong.difficulty);
+    expect(next.last_review).toBe(strong.last_review);
+    expect(Date.parse(next.due)).toBe(at(31).getTime());
+  });
+
+  it('a recall miss is still a lapse', () => {
+    const next = review(strong, 'again', at(30));
+    expect(next.lapses).toBe(strong.lapses + 1);
+    expect(next.difficulty).toBeGreaterThan(strong.difficulty);
+  });
+
+  it('on a card that is not well known yet: a plain again', () => {
+    const young = review(newCard(t), 'again', t);
+    expect(young.stability).toBeLessThan(7);
+    expect(review(young, 'again', at(3), { recognitionOnly: true })).toEqual(review(young, 'again', at(3)));
+  });
+
+  it('replays the same way from the event log', () => {
+    const reviews = [
+      { itemId: 'w.x', grade: 'good' as const, at: t.toISOString(), day: '2026-12-01' },
+      ...[3, 10, 25].map((n) => ({ itemId: 'w.x', grade: 'good' as const, at: at(n).toISOString(), day: at(n).toISOString().slice(0, 10) })),
+      { itemId: 'w.x', grade: 'again' as const, at: at(30).toISOString(), day: at(30).toISOString().slice(0, 10), recognitionOnly: true as const },
+    ];
+    expect(replayCard({ reviews })).toEqual(review(strong, 'again', at(30), { recognitionOnly: true }));
+  });
+});

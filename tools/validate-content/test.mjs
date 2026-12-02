@@ -507,6 +507,19 @@ const sec5 = (edit) => edit('units/u01-test/unit.yaml', (d) => { d.section = 5; 
 const longStory = (fix) => storyLesson(fix, sec5);
 check('listen: true is an error before Section 5', hasErr(storyLesson((s) => { s.listen = true; }), /is for Section 5 on/));
 check('listen: true passes in Section 5', longStory((s) => { s.listen = true; }).code === 0, JSON.stringify(longStory((s) => { s.listen = true; }).json.errors));
+{
+  // ADR 0028 §2 (Ben, 2026-11-29): from Section 5 a listening prompt is a sentence of 4+ words, also in the intro lesson.
+  const short = /listening prompt is a sentence of at least 4 words/;
+  const before = run(validDir);
+  check('a word as a listening prompt is no warning before Section 5', !hasWarn(before, short));
+  // The fixture renamed u01 → u35 (the rule is for units written after it).
+  const asU34 = (tmp) => { for (const f of fs.readdirSync(tmp, { recursive: true })) { const p = path.join(tmp, f); if (/\.ya?ml$/.test(f) && fs.statSync(p).isFile()) fs.writeFileSync(p, fs.readFileSync(p, 'utf-8').replace(/\bu01\b/g, 'u35')); } };
+  check('a word as a listening prompt is no warning in a Section 5 unit before u35', !hasWarn(mutated((edit) => sec5(edit)), short));
+  const sec5only = mutated((edit, tmp) => { asU34(tmp); sec5(edit); });
+  check('a word as a listening prompt warns from Section 5', hasWarn(sec5only, short) && sec5only.json.warnings.filter((w) => short.test(w.message)).some((w) => /listen_type/.test(w.message)), JSON.stringify(sec5only.json.warnings.map((w) => w.message)));
+  const sentence = mutated((edit, tmp) => { asU34(tmp); sec5(edit); edit(L1, (d) => { for (const e of d.exercises) { if (e.kind === 'listen_select') e.prompt = { ar: 'مرحبا مرحبا مرحبا مرحبا', heTranslit: 'מַרְחַבַּא מַרְחַבַּא מַרְחַבַּא מַרְחַבַּא' }; } }); });
+  check('a 4-word sentence as a listening prompt passes in Section 5', !sentence.json.warnings.some((w) => short.test(w.message) && w.file.includes('l1.yaml') && /listen_select/.test(w.message)), JSON.stringify(sentence.json.warnings.filter((w) => short.test(w.message))));
+}
 check('a Section 5 story lesson may ask two questions', longStory((s, d) => { d.exercises.splice(2, 0, rs()); }).code === 0);
 check('a Section 5 story lesson may not ask four questions', hasErr(longStory((s, d) => { d.exercises.splice(2, 0, rs(), rs(), rs()); }), /story lesson must hold exactly/));
 check('a Section 5 story may have 20 lines and three speakers', (() => {

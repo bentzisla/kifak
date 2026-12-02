@@ -6,7 +6,7 @@ import {
 import { newCard, review, reviewFor, type CardJson, type Grade } from '../srs';
 import {
   deriveCards, deriveCompletedSteps, deriveLessonBest, derivePath, deriveStreak, deriveSummary, deriveXpByDay,
-  deriveIntroduced, deriveSectionRefreshes, isTestOutCompletion, mergePrefs, parseStepId, replayCard, stepIdOf,
+  deriveIntroduced, deriveSectionRefreshes, isTestOutCompletion, MERGED_ITEMS, mergedItemId, mergePrefs, parseStepId, replayCard, stepIdOf,
   type AccountPrefs, type BaselineEvent, type PrefsEvent, type ReviewEntry, type SessionEvent, type SyncEvent,
 } from './index';
 import { sortEvents, uniqueEvents } from './order';
@@ -613,7 +613,8 @@ const STEPS: PathStep[] = ['u01', 'u02', 'u03'].flatMap((unitId): PathStep[] => 
   { kind: 'checkpoint', unitId },
 ]);
 const DAY0 = '2026-09-01';
-const DAY0_MS = Date.UTC(2026, 8, 1);
+// After LEGACY_HARD_BEFORE, so a plain `hard` replays as it was graded (a legacy one has its own test).
+const DAY0_MS = Date.UTC(2026, 11, 1);
 const DAY_MS = 86_400_000;
 const iso = (ms: number): string => new Date(ms).toISOString();
 
@@ -850,5 +851,61 @@ describe('deriveIntroduced (ADR 0019 §4)', () => {
     expect(isTestOutCompletion(skipped)).toBe(true);
     expect(isTestOutCompletion(session('l2', at(day, 12), { completedStep: true, xp: 2, newItems: ['w.x'] }))).toBe(false);
     expect(deriveIntroduced([skipped, session('u', at(day, 11), { sessionKind: 'unittest', xp: 15, newItems: [] })]).has('w.skipped')).toBe(false);
+  });
+});
+
+describe('a plain hard from before decision D10 keeps the difficulty in a replay (bug hunt 2026-11-29)', () => {
+  const day = (d: string) => at(d);
+  const plain = (reviews: ReviewEntry[]) => replayCard({ reviews: reviews.map((r) => ({ ...r, day: r.at.slice(0, 10) })) });
+  const asLegacy = (reviews: ReviewEntry[], legacy: (r: ReviewEntry) => boolean) =>
+    replayCard({ reviews: reviews.map((r) => ({ ...r, day: r.at.slice(0, 10), ...(legacy(r) ? { legacyHard: true as const } : {}) })) });
+  const old = [rev('w.laa', 'good', day('2026-10-01')), rev('w.laa', 'hard', day('2026-10-04')), rev('w.laa', 'hard', day('2026-10-09'))];
+
+  it('before LEGACY_HARD_BEFORE: the hard keeps the difficulty', () => {
+    const events = old.map((r, i) => session(`s${i}`, r.at, { reviews: [r] }));
+    const card = deriveCards(events)['w.laa']!;
+    expect(card).toEqual(asLegacy(old, (r) => r.grade === 'hard'));
+    expect(card.difficulty).toBe(plain(old.slice(0, 1))!.difficulty);
+    // ... but the hards still moved the schedule, as they did live.
+    expect(card.reps).toBe(plain(old)!.reps);
+    expect(card.stability).not.toBe(plain(old.slice(0, 1))!.stability);
+  });
+
+  it('from the log’s first recognitionOnly entry on, a plain hard is an effortful answer again', () => {
+    const marker = { ...rev('w.other', 'hard', day('2026-10-06')), recognitionOnly: true as const };
+    const events = [...old.map((r, i) => session(`s${i}`, r.at, { reviews: [r] })), session('m', marker.at, { reviews: [marker] })];
+    expect(deriveCards(events)['w.laa']).toEqual(asLegacy(old, (r) => r.grade === 'hard' && r.at < marker.at));
+  });
+
+  it('after LEGACY_HARD_BEFORE nothing changes', () => {
+    const late = [rev('w.laa', 'good', day('2026-11-20')), rev('w.laa', 'hard', day('2026-11-24'))];
+    expect(deriveCards(late.map((r, i) => session(`s${i}`, r.at, { reviews: [r] })))['w.laa']).toEqual(plain(late));
+  });
+});
+
+describe('a merged item counts for its target (MERGED_ITEMS, bug hunt 2026-11-29)', () => {
+  const day = (d: string) => at(d);
+  const plain = (reviews: ReviewEntry[]) => replayCard({ reviews: reviews.map((r) => ({ ...r, day: r.at.slice(0, 10) })) });
+
+  it('replays the old id’s reviews and baseline as the target, and drops the old id', () => {
+    expect(MERGED_ITEMS['w.daght']).toBe('w.daghet');
+    const reviews = [rev('w.daghet', 'good', day('2026-11-20')), rev('w.daght', 'good', day('2026-11-24')), rev('w.daghet', 'again', day('2026-11-28'))];
+    const cards = deriveCards(reviews.map((r, i) => session(`s${i}`, r.at, { reviews: [r] })));
+    expect(Object.keys(cards)).toEqual(['w.daghet']);
+    expect(cards['w.daghet']).toEqual(plain(reviews.map((r) => ({ ...r, itemId: 'w.daghet' }))));
+    const fromBaseline = deriveCards([baseline('b', day('2026-11-01'), { cards: { 'w.daght': newCard(new Date(day('2026-10-01'))) } })]);
+    expect(Object.keys(fromBaseline)).toEqual(['w.daghet']);
+  });
+
+  it('one answer that graded both ids in a session moves the card once', () => {
+    const both = session('s', day('2026-11-24'), { reviews: [rev('w.daghet', 'good', day('2026-11-24')), rev('w.daght', 'good', day('2026-11-24'))] });
+    expect(deriveCards([both])['w.daghet']).toEqual(plain([rev('w.daghet', 'good', day('2026-11-24'))]));
+  });
+
+  it('itemIds may name either id', () => {
+    const events = [session('s', day('2026-11-24'), { reviews: [rev('w.daght', 'good', day('2026-11-24'))] })];
+    expect(Object.keys(deriveCards(events, { itemIds: new Set(['w.daght']) }))).toEqual(['w.daghet']);
+    expect(Object.keys(deriveCards(events, { itemIds: new Set(['w.daghet']) }))).toEqual(['w.daghet']);
+    expect(mergedItemId('w.ya')).toBe('w.ya');
   });
 });

@@ -85,7 +85,7 @@ if (mode === 'mark') {
     if (!l) throw new Error(`no line ${key}`);
     const takes = log
       .filter((t) => t.key === key && t.take >= minTake)
-      .map((t) => `<div class="take"><div class="tl">ניסיון ${t.take}${t.voice ? ` · ${esc(voiceName(t.voice, voiceMap))}` : ''}${t.text !== l.ar ? ` · נשלח: <span dir="rtl" class="arsm">${esc(t.text)}</span>` : ''}</div>
+      .map((t) => `<div class="take"><div class="tl">ניסיון ${t.take}${t.voice ? ` · ${esc(voiceName(t.voice, voiceMap))}` : ''}${t.model ? ` · ${esc(t.model.replace(/^eleven_/, ''))}` : ''}${t.text !== l.ar ? ` · נשלח: <span dir="rtl" class="arsm">${esc(t.text)}</span>` : ''}</div>
     ${player(join(dir, t.file))}<button class="pick" data-v="${t.file}">זה</button></div>`)
       .join('');
     const app = join('apps/mobile/assets/audio/tts', `${key}.mp3`);

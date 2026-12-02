@@ -129,8 +129,8 @@
  {
   "ar": "كل",
   "heTranslit": "כֻּלּ",
-  "send": "كول",
-  "note": "every; read as kill (u22) كُلّ and كُلْ mostly still kill; كول worked in 2 of 3 lines (u22)."
+  "send": "كُلّ",
+  "note": "every; read as kill (u22) كُلّ and كُلْ mostly still kill; كول worked in 2 of 3 lines (u22). u19 catch-up 2026-12-02: كول heard kōl (a long o); Ben picked كُلّ v4 in 2 of 3 lines (67f0d1ecc342a449 t2, eb372f5a4cf6d830 t1) and plain كل v4 in the third (da0b8b48e5452d7c t5); كول on v3 won none. So neither spelling is reliable: كُلّ lost to كول in u12, u22 and u33. Record about six takes."
  },
  {
   "ar": "بروح",
@@ -685,8 +685,8 @@
  {
   "ar": "كلّ",
   "heTranslit": "כֻּלּ",
-  "send": "كول",
-  "note": "every; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake. In u12.l11 كُلّ يوم was heard kulla yōm; كول worked (Ben 2026-10-28). u33 2026-11-05: كُلّ was heard wrong again in v4; Ben picked كول in both كلّ يوم lines.",
+  "send": "كُلّ",
+  "note": "every; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake. In u12.l11 كُلّ يوم was heard kulla yōm; كول worked (Ben 2026-10-28). u33 2026-11-05: كُلّ was heard wrong again in v4; Ben picked كول in both كلّ يوم lines. u19 catch-up 2026-12-02: كول heard kōl (a long o); Ben picked كُلّ v4 in 2 of 3 lines (67f0d1ecc342a449 t2, eb372f5a4cf6d830 t1) and plain كل v4 in the third (da0b8b48e5452d7c t5); كول on v3 won none. So neither spelling is reliable: كُلّ lost to كول in u12, u22 and u33. Record about six takes.",
   "heard": true
  },
  {
@@ -1871,8 +1871,7 @@
   "ar": "قالت",
   "heTranslit": "אָאלַת",
   "send": "آلَتْ",
-  "heard": false,
-  "note": "she said (u50.l14, l17, 2026-11-30); ق a glottal stop before a long a, as in قال sent آل (u18, where أال was not chosen). The vowelling sends أَالَتْ; u38 and u43 sent أالت, not picked yet. Not heard yet: wip-takes/u50/alt-r2.json sends the same lines with أالَتْ for Ben to compare."
+  "note": "she said. u18 catch-up, Ben 2026-11-29/12-02: he picked آلَتْ (65f20d74db2d83d7 t4 v3). u50.l14, l17 (2026-11-30): ق a glottal stop before a long a, as in قال sent آل (u18, where أال was not chosen); the vowelling sends أَالَتْ; u38 and u43 sent أالت, not picked yet; wip-takes/u50/alt-r2.json sends the same lines with أالَتْ for Ben to compare."
  },
  {
   "ar": "منظر",
@@ -1978,5 +1977,29 @@
   "send": "شَاءْ",
   "heard": false,
   "note": "will (of God), in ما شاء الله, whose heTranslit is one word (מַאשַאלְלַה) for three Arabic words, so the line is not aligned and goes out plain; مَا شَاءْ الله won 4 of 5 lines in u07/u08 round 2 (FIXES.md, Ben 2026-11-29). With the row for شاء it sends that spelling (u42.l5, l6, l8, l13, 2026-11-30). Not heard yet."
+ },
+ {
+  "ar": "عند",
+  "heTranslit": "עִנְד",
+  "send": "عِنْدْ",
+  "note": "u18 catch-up, Ben 2026-11-29/12-02: he picked عِنْدْ (60e2a374d83bb2b3 t1 v4, e618c71e82adb048 t1 v4)."
+ },
+ {
+  "ar": "تعبان",
+  "heTranslit": "תַּעְבַּאן",
+  "send": "تَعْبانْ",
+  "note": "u18 catch-up, Ben 2026-11-29/12-02: he picked تَعْبانْ (4c33028ef5fd59b3 t1 v4)."
+ },
+ {
+  "ar": "تركت",
+  "heTranslit": "תַרַכְּת",
+  "send": "تَرَكْتْ",
+  "note": "u18 catch-up, Ben 2026-11-29/12-02: he picked تَرَكْتْ (21a067aeaac2cb76 t1 v4)."
+ },
+ {
+  "ar": "تركت",
+  "heTranslit": "תַרְכַת",
+  "send": "تَرْكَتْ",
+  "note": "u18 catch-up, Ben 2026-11-29/12-02: he picked تَرْكَتْ (421c177bfe04ad0d t1 v4)."
  }
 ]

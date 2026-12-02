@@ -35,6 +35,14 @@ const scheduler = fsrs(generatorParameters(SHORT_TERM));
 /** One scheduler per importance tier (ADR 0008 §2), built on first use. Tier 3 is the stock scheduler. */
 const tierSchedulers = new Map<Importance, FSRS>([[DEFAULT_IMPORTANCE, scheduler]]);
 export const DAY_MS = 86_400_000;
+/**
+ * Raised whenever replaying the same event log gives other cards (`deriveCards`): the app then rebuilds its cards from the log
+ * once (`rescheduleIfOutdated` in the app). 2 (1.10.84): a legacy plain `hard` keeps the difficulty (`LEGACY_HARD_BEFORE`).
+ * 3 (1.10.86): a merged item's history counts for its target (`MERGED_ITEMS`).
+ */
+export const SCHEDULE_VERSION = 3;
+/** From this stability a miss only in recognition exercises is weak evidence (`review`); below it, a plain `again`. */
+export const WEAK_MISS_STABILITY_DAYS = 7;
 const RATINGS = { again: Rating.Again, hard: Rating.Hard, good: Rating.Good, easy: Rating.Easy } as const;
 
 function toJson(card: Card): CardJson {
@@ -97,14 +105,29 @@ export interface GradeContext {
    * to a day from now at the latest (the first grade of the day stays the card's review; `reps` counts days).
    */
   sameDay?: boolean;
+  /**
+   * A plain `hard` from before decision D10, when a recognition was written that way (`LEGACY_HARD_BEFORE`, replay only): the
+   * schedule step of a `hard`, without its difficulty step.
+   */
+  keepDifficulty?: boolean;
 }
 
 export function review(card: CardJson, grade: Grade, now: Date, opts: ReviewOptions = {}): CardJson {
   const reviewed = card.state !== State.New && card.last_review !== null;
-  if (opts.sameDay && reviewed) {
-    if (grade !== 'again' || opts.recognitionOnly) return card;
+  const byTomorrow = (): CardJson => {
     const tomorrow = now.getTime() + DAY_MS;
     return Date.parse(card.due) > tomorrow ? { ...card, due: new Date(tomorrow).toISOString() } : card;
+  };
+  if (opts.sameDay && reviewed) {
+    if (grade !== 'again' || opts.recognitionOnly) return card;
+    return byTomorrow();
+  }
+  // A miss only in recognition exercises on a well-known card (bug hunt 2026-11-29): a choice or a match on a word asked again
+  // and again is tapped fast, and Ben's مرحبا and لا collected lapses from mis-taps. It is a doubt, not a lapse: the card
+  // keeps its stability, difficulty and lapses and is due by tomorrow, where a recall exercise settles it.
+  if (opts.recognitionOnly && grade === 'again' && reviewed && card.stability >= WEAK_MISS_STABILITY_DAYS) return byTomorrow();
+  if (opts.keepDifficulty && grade === 'hard' && reviewed && !opts.recognitionOnly) {
+    return { ...scheduleOf(card, 'hard', now, opts.importance), difficulty: card.difficulty };
   }
   if (opts.recognitionOnly && grade === 'hard' && reviewed) {
     if (!isDue(card, now)) return card;

@@ -128,9 +128,13 @@ exercises:
   - رح
   - شو
 - kind: listen_type
-  audio: w.ahha
+  # a whole sentence the learner already met (ADR 0028 §2, I47); was the short prompt w.ahha
+  audio:
+    ar: عندي حرارة وقحّة من يومين.
+    heTranslit: עִנְדִי חַרַארַה וְאַחַּה מִן יוֹמֵין.
   answers:
-  - قحّة
+  - عندي حرارة وقحّة من يومين
+  meaningHe: יש לי חום ושיעול כבר יומיים
 - kind: say_he_to_ar
   promptHe: יש לי כאב ראש, ואני {מסוחרר|מסוחררת}
   target:
