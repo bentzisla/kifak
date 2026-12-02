@@ -17,23 +17,10 @@ describe('provenItems (ADR 0027 §2)', () => {
   it('counts a good or easy grade outside the session that introduced the item', () => {
     const events: SyncEvent[] = [
       session({ newItems: ['w.a', 'w.b'], reviews: [r('w.a', 'good'), r('w.b', 'good')] }), // the intro lesson proves nothing
-      session({ sessionKind: 'review', localDay: '2026-11-02', reviews: [r('w.a', 'good'), r('w.c', 'easy'), r('w.d', 'hard'), r('w.e', 'again')] }),
+      session({ sessionKind: 'review', reviews: [r('w.a', 'good'), r('w.c', 'easy'), r('w.d', 'hard'), r('w.e', 'again')] }),
     ];
     const cards = Object.fromEntries(['w.a', 'w.b', 'w.c', 'w.d', 'w.e'].map((id) => [id, fresh()]));
     expect([...provenItems(events, cards, t0)].sort()).toEqual(['w.a', 'w.c']);
-  });
-
-  it('a recall on the day of the intro proves nothing; the next day it does (ADR 0027 §2, amended 2026-12-02)', () => {
-    const intro = session({ newItems: ['w.a'], reviews: [r('w.a', 'good')] });
-    const sameDay = session({ sessionKind: 'review', reviews: [r('w.a', 'good'), r('w.c', 'good')] });
-    const cards = { 'w.a': fresh(), 'w.c': fresh() };
-    // w.c has no intro in the log (a test-out or a baseline): any day counts.
-    expect([...provenItems([intro, sameDay], cards, t0)]).toEqual(['w.c']);
-    const nextDay = session({ sessionKind: 'review', localDay: '2026-11-02', reviews: [r('w.a', 'good')] });
-    expect(provenItems([intro, sameDay, nextDay], cards, t0).has('w.a')).toBe(true);
-    const spoken = (localDay: string) => session({ sessionKind: 'review', localDay, reviews: [{ ...r('w.a', 'good'), skill: 'speaking' as const }] });
-    expect(spokenItems([intro, spoken('2026-11-01')], cards, t0).size).toBe(0);
-    expect(spokenItems([intro, spoken('2026-11-02')], cards, t0).has('w.a')).toBe(true);
   });
 
   it('a hard grade (hint, retry, lenient pass) never proves', () => {

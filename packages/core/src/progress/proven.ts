@@ -49,40 +49,20 @@ export type LevelVocab = {
 };
 
 /**
- * The local day each item was first introduced on (the first session that lists it in `newItems`). A recall that day is
- * still short-term memory: it proves nothing (ADR 0027 §2, amended 2026-12-02).
- */
-function introDays(events: readonly SyncEvent[]): Map<string, string> {
-  const days = new Map<string, string>();
-  for (const e of events) {
-    if (e.type !== 'session') continue;
-    for (const id of e.newItems ?? []) if (!days.has(id)) days.set(id, e.localDay);
-  }
-  return days;
-}
-
-/** A session that may prove `itemId`: not the one that introduced it, and on a later local day than its introduction. */
-function provesAfterIntro(e: { newItems?: readonly string[] | undefined; localDay: string }, itemId: string, intro: ReadonlyMap<string, string>): boolean {
-  if (e.newItems?.includes(itemId)) return false;
-  const day = intro.get(itemId);
-  return day === undefined || e.localDay > day;
-}
-
-/**
  * Items the learner has proven: graded `good` or `easy` by recall (first try, no hint, no lenient pass; not a recognition-only
- * answer that `settleRecognitionGrade` made a `good`) in a session other than the one that introduced them and on a later
- * local day, or carried in by a baseline in FSRS's review state; and not fading now (retrievability at least
- * `CORE_AT_RISK_R`). An item without a card is not proven (it was reset or never learned on this store).
+ * answer that `settleRecognitionGrade` made a `good`) in a session other than the
+ * one that introduced them, or carried in by a baseline in FSRS's review state; and not fading now (retrievability at
+ * least `CORE_AT_RISK_R`). An item without a card is not proven (it was reset or never learned on this store).
  */
 export function provenItems(events: readonly SyncEvent[], cards: Readonly<Record<string, CardJson>>, now: Date): Set<string> {
   const graded = new Set<string>();
-  const intro = introDays(events);
   for (const e of events) {
     if (e.type === 'baseline') {
       for (const [itemId, card] of Object.entries(e.cards)) if (card.state === REVIEW_STATE) graded.add(itemId);
     } else if (e.type === 'session') {
+      const introduced = new Set(e.newItems ?? []);
       // A `good` settled from a recognition (`recognitionOnly`, `settleRecognitionGrade`) is no recall: it proves nothing.
-      for (const r of e.reviews) if ((r.grade === 'good' || r.grade === 'easy') && !r.recognitionOnly && provesAfterIntro(e, r.itemId, intro)) graded.add(r.itemId);
+      for (const r of e.reviews) if ((r.grade === 'good' || r.grade === 'easy') && !r.recognitionOnly && !introduced.has(r.itemId)) graded.add(r.itemId);
     }
   }
   return notFading(graded, cards, now);
@@ -91,16 +71,16 @@ export function provenItems(events: readonly SyncEvent[], cards: Readonly<Record
 /**
  * Items the learner has said aloud from memory (ADR 0027 §2a): graded `good` or `easy` with `skill: 'speaking'`, which the
  * app writes only when the recognizer heard a `say_he_to_ar` or a dialogue `say` line right on a first try with no hint
- * ("I said it right" grades `hard` and never counts), in a session other than the one that introduced them and on a later
- * local day, and not fading now. A baseline carries no spoken evidence.
+ * ("I said it right" grades `hard` and never counts), in a session other than the one that introduced them, and not
+ * fading now. A baseline carries no spoken evidence.
  */
 export function spokenItems(events: readonly SyncEvent[], cards: Readonly<Record<string, CardJson>>, now: Date): Set<string> {
   const said = new Set<string>();
-  const intro = introDays(events);
   for (const e of events) {
     if (e.type !== 'session') continue;
+    const introduced = new Set(e.newItems ?? []);
     for (const r of e.reviews) {
-      if (r.skill === 'speaking' && (r.grade === 'good' || r.grade === 'easy') && provesAfterIntro(e, r.itemId, intro)) said.add(r.itemId);
+      if (r.skill === 'speaking' && (r.grade === 'good' || r.grade === 'easy') && !introduced.has(r.itemId)) said.add(r.itemId);
     }
   }
   return notFading(said, cards, now);

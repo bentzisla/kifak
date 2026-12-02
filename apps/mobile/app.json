@@ -2,7 +2,7 @@
   "expo": {
     "name": "כיפכ",
     "slug": "kifak",
-    "version": "1.10.85",
+    "version": "1.10.86",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "kifak",
