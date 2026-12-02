@@ -61,6 +61,7 @@ document how ElevenLabs sound problems were solved").
 | A gap between two words (كريم منيح.) | The plain text on v3 (d3d44edb1bf21e31) | v4 `كريم مْنِيح.`, `كَرِيم مْنِيحْ.`, `كريم منيح`; a linking vowel and the fully vowelled phrase were offered and not picked | u07/u08 round 3, Ben 2026-11-29 |
 | الشغل broken: a gap before it and an odd sound | Plain `الشغل` (no row): in the spelling test Ben accepted one take each of `الشغل`, `الشُّغُل` and `الشُّغْل`, then in all five u18 lines he picked a v4 take of plain `الشغل` over `الشُّغُل` / `الشُّغْل` (2026-12-02), and passed 15 more clips with it | `إشّغل`, `إشّغُل`, `إشّغُول` (the sun-letter rewrite, since limited to ت/ث/ط), `اِشُّغُل` | u18 catch-up, Ben 2026-11-29 to 12-02 |
 | 1sg and 3fsg past spelled alike (تركت: tarakt / tarkat) | Two rows on the same Arabic, told apart by the heTranslit: `تَرَكْتْ` (תַרַכְּת), `تَرْكَتْ` (תַרְכַת) | The plain spelling, read either way | u18 catch-up, Ben 2026-11-29/12-02 |
+| كلّ heard kōl with the كول row | `كُلّ` on v4 (2 of 3 lines), plain `كل` on v4 (1). The rows now send `كُلّ`, but كول won before (u12, u22, u33): record about 6 takes | `كول` (v3) | u19 catch-up, Ben 2026-12-02 |
 
 ## Open
 
