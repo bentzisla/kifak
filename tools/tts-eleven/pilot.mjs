@@ -25,7 +25,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { speak, requireVoices } from './request.mjs';
-import { makeTextOf, textOptions } from './text.mjs';
+import { makeTextOf, optionsRecord, textOptions } from './text.mjs';
 import { loadVoiceMap, splitPending, voiceForLine } from './voice-map.mjs';
 import { loadApplied } from '../tts-azure/eleven-only.mjs';
 
@@ -43,7 +43,9 @@ const model = opt('model') ?? 'eleven_v4';
 // 2026-11-15 to 2026-11-24; FIXES.md).
 const questionModel = opt('question-model');
 const modelFor = (text) => (questionModel && /[?؟][\s.!"»]*$/.test(text) ? questionModel : model);
-const textOf = makeTextOf(textOptions(args, opt));
+const options = textOptions(args, opt);
+const textOf = makeTextOf(options);
+const opts = optionsRecord(options);
 const key = process.env.ELEVENLABS_API_KEY;
 if (!linesPath || !outDir || linesPath.startsWith('--') || outDir.startsWith('--')) {
   throw new Error('usage: pilot.mjs <lines.json> <out dir> [--m <voice id>] [--f <voice id>]');
@@ -77,7 +79,7 @@ for (const line of lines) {
     process.exit(1);
   }
   writeFileSync(file, audio);
-  sent[line.key] = { text, model: modelFor(text), voice: voice.id, ...(voice.pending ? { pending: true } : {}) };
+  sent[line.key] = { text, model: modelFor(text), voice: voice.id, opts, at: new Date().toISOString(), ...(voice.pending ? { pending: true } : {}) };
   writeFileSync(sentPath, JSON.stringify(sent, null, 1) + '\n');
   chars += text.length;
   made += 1;

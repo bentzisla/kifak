@@ -219,7 +219,24 @@ export function respellHits(line, respell = []) {
   return hits;
 }
 
-// The options both scripts take: --text, --qaf, --tha, --imala, --rules, --respell <file>.
+/**
+ * The options every new take is made with today (README; FIXES.md: full vowelling read off the heTranslit won where a
+ * respelling had failed). stale.mjs compares each take Ben has not heard yet with this text, so a take made before a
+ * fix is made again before it reaches a listening page (Ben, 2026-12-02).
+ */
+export const STANDARD_ARGS = ['--respell', 'tools/tts-eleven/respell.json', '--qaf', '--imala', '--rules', '--vowel', '--tha'];
+
+/** What a take records about how its text was made (pilot.mjs and retake.mjs write it next to the text). */
+export const optionsRecord = (o) => ({
+  qaf: !!o.qaf,
+  tha: !!o.tha,
+  imala: !!o.imala,
+  rules: !!o.rules,
+  vowel: !!o.vowel,
+  respell: (o.respell?.length ?? 0) > 0,
+});
+
+// The options both scripts take: --text, --qaf, --tha, --imala, --rules, --vowel, --respell <file>.
 export const textOptions = (args, opt) => ({
   field: opt('text') ?? 'ar',
   qaf: args.includes('--qaf'),
