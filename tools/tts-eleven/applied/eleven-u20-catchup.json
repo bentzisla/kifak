@@ -1,0 +1,533 @@
+[
+ {
+  "key": "6253f8f23417ba8e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شمس",
+  "sent": "شمس"
+ },
+ {
+  "key": "e1295eb3fda8a421",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هوا",
+  "sent": "هوا"
+ },
+ {
+  "key": "cce67dc2c797dc98",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شتا",
+  "sent": "شتا"
+ },
+ {
+  "key": "c3521b60881d0f00",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح تشتّي",
+  "sent": "رح تشتّي"
+ },
+ {
+  "key": "e05ffb9cdb1f53bc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم في شمس.",
+  "sent": "اليوم في شمس."
+ },
+ {
+  "key": "9198fcb0efd8819f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في الشتا في شتا كتير.",
+  "sent": "في الشتا في شتا كتير."
+ },
+ {
+  "key": "bf86f3f78fb0403e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بكرا رح تشتّي.",
+  "sent": "بكرا رح تشتّي."
+ },
+ {
+  "key": "9245f1447075bcfe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم في شتا.",
+  "sent": "اليوم في شتا."
+ },
+ {
+  "key": "ab871fe6e0a55ab0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بكرا رح أسبح.",
+  "sent": "بكرا رح أسبح."
+ },
+ {
+  "key": "d3afa307b4dffaba",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في هوا وغيم، ما في شمس",
+  "sent": "في هوا وغيم، ما في شمس"
+ },
+ {
+  "key": "5ab1e74894204f47",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في القدس في غيم وهوا. بكرا رح تشتّي.",
+  "sent": "في الأُدْس في غيم وهوا. بكرا رح تشتّي."
+ },
+ {
+  "key": "176cff4e128f0341",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بكرا مش رح أروح على البحر.",
+  "sent": "بكرا مش رح أروح على البحر."
+ },
+ {
+  "key": "52a5d978d6358599",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا نشوف. في الشتا في شتا كتير!",
+  "sent": "يلّا نشوف. في الشتا في شتا كتير!"
+ },
+ {
+  "key": "ccb00d62e4c7a420",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ربيع",
+  "sent": "ربيع"
+ },
+ {
+  "key": "c546ae71b20a6d27",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خريف",
+  "sent": "خريف"
+ },
+ {
+  "key": "6ff9618efb228dbc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جبل",
+  "sent": "جبل"
+ },
+ {
+  "key": "e96a6fd3647b08f6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ثلج",
+  "sent": "تلج"
+ },
+ {
+  "key": "eaf94896dd33a452",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في الربيع",
+  "sent": "في الربيع"
+ },
+ {
+  "key": "e2f3d52e5cba12fd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في الخريف",
+  "sent": "في الخريف"
+ },
+ {
+  "key": "451622dc52f75f88",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في الصيف",
+  "sent": "في الصيف"
+ },
+ {
+  "key": "740d2e1ef55c8eea",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في الشتا",
+  "sent": "في الشتا"
+ },
+ {
+  "key": "b3d3098d6005354d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في الخريف في هوا وغيم.",
+  "sent": "في الخريف في هوا وغيم."
+ },
+ {
+  "key": "31dc4fe1eab0d4a2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في ثلج على الجبل.",
+  "sent": "في تلج على الجبل."
+ },
+ {
+  "key": "fa1fd27ceda9a156",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في الشتا رح نروح على الجبل.",
+  "sent": "في الشتا رح نروح على الجبل."
+ },
+ {
+  "key": "ea15c47662dd0c67",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو رح تعملي في الشتا؟",
+  "sent": "شو رح تِعِمْلي في الشتا؟"
+ },
+ {
+  "key": "5de51a61e93514e0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ناوي أروح على الجبل.",
+  "sent": "ناوي أروح على الجبل."
+ },
+ {
+  "key": "6703a14a468e300b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلو! في ثلج على الجبل في الشتا.",
+  "sent": "حلو! في تلج على الجبل في الشتا."
+ },
+ {
+  "key": "453c8f4166415176",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا بحبّ الربيع. الطقس حلو.",
+  "sent": "أنا بحبّ الربيع. إطّأس حلو."
+ },
+ {
+  "key": "6862307e8a2cabb7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وأنا بحبّ الخريف.",
+  "sent": "وأنا بحبّ الخريف."
+ },
+ {
+  "key": "60f56b7c05c5ab3e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أوّل مبارح",
+  "sent": "أوّل مبارح"
+ },
+ {
+  "key": "b11bf07a741c673b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قرّرت",
+  "sent": "أرّرتْ"
+ },
+ {
+  "key": "2a59887b92d33408",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "علطول",
+  "sent": "علطول"
+ },
+ {
+  "key": "b28ccfde0088f340",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قرّرت أروح على حيفا.",
+  "sent": "أرّرتْ أروح على حيفا."
+ },
+ {
+  "key": "0790dc22d60338b2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أوّل مبارح رحت على الشغل.",
+  "sent": "أوّل مبارح رُحْت على الشغل."
+ },
+ {
+  "key": "ab46d19b8572a73b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح أجي علطول.",
+  "sent": "رح أَجِي علطول."
+ },
+ {
+  "key": "02907a11b914a63c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في شمس.",
+  "sent": "ما في شمس."
+ },
+ {
+  "key": "86b0b3bdcee1ac30",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أوّل مبارح.",
+  "sent": "أوّل مبارح."
+ },
+ {
+  "key": "c79cead1c8442f9b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قرّرت أروح على حيفا علطول",
+  "sent": "أرّرتْ أروح على حيفا علطول"
+ },
+ {
+  "key": "0e75724d0ec18722",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا ريت أروح على البحر!",
+  "sent": "يا ريتْ أروح على البحر!"
+ },
+ {
+  "key": "9fbb689a387d6ce4",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مبارح رحت على عكّا.",
+  "sent": "مبارح رُوحْتْ على عكّا."
+ },
+ {
+  "key": "f45aeef9e1d84b0c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا رحت على عكّا أوّل مبارح!",
+  "sent": "أنا رُوحْتْ على عكّا أوّل مبارح!"
+ },
+ {
+  "key": "f0728c4747006c92",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "بعد بكرا رح أروح على الجبل. بدّك تروح معي؟",
+  "sent": "بَعْدْ بكرا رح أروح على الجبل. بِدَّك تروح معي؟"
+ },
+ {
+  "key": "be3cae510b618efe",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "بعد بكرا رح أروح على الجبل. بدِّك تروحي معي؟",
+  "sent": "بَعْدْ بكرا رح أروح على الجبل. بِدِّك تروحي معي؟"
+ },
+ {
+  "key": "9b574c16a4f3e1ce",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا ريت! بس مش رح أروح، عندي شغل.",
+  "sent": "يا ريت! بس مش رح أروح، عندي شغل."
+ },
+ {
+  "key": "b76bb3e883533f7f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "يلّا نشوف. الأسبوع الجاي؟",
+  "sent": "يلّا نشوف. الأسبوع الجاي؟"
+ },
+ {
+  "key": "313f08e93ad6a189",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام! قرّرت أروح معكِ الأسبوع الجاي.",
+  "sent": "تمام! أرّرتْ أروح معِك الأسبوع الجاي."
+ },
+ {
+  "key": "8744877ec4f97fb8",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلو! يلّا، مع السلامة.",
+  "sent": "حلو! يلّا، مع السلامِهْ."
+ },
+ {
+  "key": "e7de1e6aa39fad37",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشهر الجاي",
+  "sent": "الشهر الجاي"
+ },
+ {
+  "key": "8ed3e5b985f8715b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السنة الجاية",
+  "sent": "السنِهْ الجايِهْ"
+ },
+ {
+  "key": "17e2f4028baed8d4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برّا البلاد",
+  "sent": "برّا البلاد"
+ },
+ {
+  "key": "342dd1351435dc6a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح أتخرّج",
+  "sent": "رح أتخرّج"
+ },
+ {
+  "key": "450de2e39521b38c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشهر الجاي رح أروح برّا البلاد.",
+  "sent": "الشهر الجاي رح أروح برّا البلاد."
+ },
+ {
+  "key": "259393ed0d8680f4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح أروح برّا البلاد بالصيف.",
+  "sent": "رح أروح برّا البلاد بالصيف."
+ },
+ {
+  "key": "5d77db8c7043f6ea",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشهر الجاي رح أروح على البحر.",
+  "sent": "الشهر الجاي رح أروح على البحر."
+ },
+ {
+  "key": "727d3599c6b1c6e4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السنة الجاية رح أتخرّج.",
+  "sent": "السنِهْ الجايِهْ رح أتخرّج."
+ },
+ {
+  "key": "028afc5a2c8fef41",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح أتخرّج، إن شاء الله!",
+  "sent": "رح أتخرّج، إن شاء الله!"
+ },
+ {
+  "key": "feab56ac6b165424",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو ناوي؟",
+  "sent": "شو ناوي؟"
+ },
+ {
+  "key": "34c0b038b6dd43bc",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وبعدين؟",
+  "sent": "وبعدين؟"
+ },
+ {
+  "key": "25d371c41ad994f8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح أروح برّا البلاد، إن شاء الله.",
+  "sent": "رح أروح برّا البلاد، إن شاء الله."
+ }
+]
