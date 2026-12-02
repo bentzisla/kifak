@@ -241,20 +241,6 @@ items:
   tags:
   - u32
   reviewStatus: draft
-- id: w.daght
-  kind: word
-  text:
-    ar: ضغط
-    heTranslit: צַ'עְ'ט
-  he:
-  - לחץ דם
-  importance: 3
-  pos: noun
-  audio: []
-  introducedIn: u32.l3
-  tags:
-  - u32
-  reviewStatus: draft
 - id: w.tahaleel
   kind: word
   text:
