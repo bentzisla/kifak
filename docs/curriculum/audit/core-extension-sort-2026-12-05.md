@@ -79,6 +79,9 @@ come after its level's last unit.
 - **From u25 the row is B1**, whatever Oxford says (23 rows): Section 3 completes no level, so a word taught there is
   known by B1's last unit, not by A2's.
 
+Ben confirmed on 2026-12-05 that the Oxford core rows count in their level from now on, before their lessons are
+written (he was asked about the 56 of A2, §5).
+
 The 49 rows whose level changed say "Oxford A1" or "Oxford A2" in their comment, so the rule can be undone by hand:
 
 - **A1 → A2 (26):** منطقة (area), صرف (spend), الثنين (both), حسّن (improve), خلال (during), عتمة (the dark), مرّات كتير
@@ -157,7 +160,10 @@ the furthest toward the level a learner can show today: taught words over all wo
 - **A2 could not be proven before and cannot be yet.** 146 of its core words wait for a catch-up lesson and 41 may
   stay untaught, so the lessons must teach at least 105 of them, about 18 lessons: 98 of the 146 are in u17–u24, 27 in
   u02–u16 and 21 after u24 (§3). Until then the 56 Oxford core rows lower A2's ceiling from 83% to 72%: a learner who
-  has proven every taught A2 word shows 72% of the way, where the old list showed 81%.
+  has proven every taught A2 word shows 72% of the way, where the old list showed 81%. Ben chose this on 2026-12-05
+  over keeping the 56 rows out of the file until their lessons are written (358 rows, 55 of the 90 waiting words to
+  teach, about 10 lessons, a ceiling of 83%): the list says everything A2 needs, as B1's planned words already count
+  against B1 (ADR 0027).
 - **B1** waits for u35–u42, as before.
 
 ## 6. The close calls
@@ -278,11 +284,13 @@ path lesson does not test an item that only extension lessons introduce.
 
 ## 9. What is left
 
-- Ben's word on the close calls (§6) and on the level rule (§3).
+- Ben's word on the close calls (§6), and on the 21 A2 core rows of the level list that wait in units after u24 (§3).
+  Decided: the Oxford core rows count in their level now (Ben, 2026-12-05; §5).
 - PR #357's rows get their marks (§7) when it meets this branch. PR #330 turns `plan` rows of u35–u51 into `items`
   rows: the `extra: true` marks stay on them, and an Oxford extension row planned for one of its units becomes a
   `catchUp` row there.
-- The path's catch-up lessons for the 184 core rows (§4), A2's units first (§5).
+- The path's catch-up lessons for the 184 core rows (§4). A2's come first: at least 105 of its 146 waiting words,
+  about 18 lessons, before A2 can be proven (§5).
 - The three lessons of §8 and the content work each needs before it moves.
 - `tools/importance` still reads every row with `items`, so an extension word keeps the tier of its level.
 - The unit templates, and what PR #330 does with u39, u40, u50 and u51 (§8).
