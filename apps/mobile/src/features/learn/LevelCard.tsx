@@ -1,14 +1,16 @@
-import { heG, SCALE_LEVELS, type Level } from '@app/core';
+import { heG, levelExtras, SCALE_LEVELS, type Level } from '@app/core';
+import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
-import { textAlignStart } from '@/features/lesson/components/layout';
+import { rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
 
 import { useAppStore } from '@/data';
-import { AppText, Card, fonts, mk, mockBg2, useTheme } from '@/ui';
+import { AppText, Card, Icon, fonts, mk, mockBg2, useTheme } from '@/ui';
 
 import { CAN_DO, formatMonths, formatPaceMinutes, IN_ISRAEL, iso, LADDER_NAME, levelGapText, MEANING } from './levelFormat';
 import { useLevel, type LearnerLevel } from './useLevel';
+import { usePathLine } from './usePathLine';
 
 /**
  * The learner's level map (`/level`, "הרמה שלי", ADR 0027): one CEFR scale with two flagged markers: the
@@ -32,6 +34,10 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
     <View style={{ gap: theme.space.s5 }} testID={testID}>
       <Summary est={est} learned={learned} provenLevel={provenLevel} />
       <DualScale material={material} proven={proven} />
+      {/* ADR 0035 §5: the label stays CEFR, and says what it measures. */}
+      <AppText variant="heSmall" color="textSecondary" testID="level-speaking-note">
+        הרמה כאן היא רמת דיבור: מה אפשר לעשות בשיחה, לא כל מילה של הרמה.
+      </AppText>
       {est.openCatchUp > 0 ? (
         <AppText variant="heSmall" color="textSecondary" testID="level-catch-up">
           {est.openCatchUp === 1 ? 'שיעור השלמה אחד פתוח: "למדת עד" יעלה רמה אחריו.' : `${est.openCatchUp} שיעורי השלמה פתוחים: "למדת עד" יעלה רמה אחריהם.`}
@@ -39,6 +45,7 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
       ) : null}
       <LevelLadder material={material} proven={proven} selected={shown} onSelect={setPicked} />
       <MeaningCard level={shown} />
+      <LevelGoals level={shown} />
       <Gaps est={est} />
       <Card variant="flat" style={{ gap: theme.space.s3 }} testID="level-estimate">
         <AppText variant="heBodyStrong">
@@ -262,6 +269,66 @@ function MeaningCard({ level }: { level: Level }) {
       <AppText variant="heCaption" color="textTertiary">
         לפי טבלת ההערכה העצמית של CEFR. זה תיאור הרמה, לא בדיקה שלך.
       </AppText>
+    </Card>
+  );
+}
+
+/**
+ * A level's speaking goals (ADR 0035 §5, ADR 0036 §2), each marked once every path step of its units is done, and its
+ * extension words as one separate line that opens the extension area: never a level and never a share of one.
+ */
+function LevelGoals({ level }: { level: Level }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const router = useRouter();
+  const line = usePathLine();
+  if (level === 'Pre-A1') return null;
+  const goals = line.goals.filter((g) => g.goal.level === level);
+  const extras = levelExtras(level, line.extensions);
+  if (goals.length === 0 && !extras) return null;
+  return (
+    <Card variant="outlined" style={{ gap: theme.space.s3 }} testID="level-goals">
+      {goals.length > 0 ? <AppText variant="heBodyStrong">{`יעדי הדיבור של ${iso(level)}`}</AppText> : null}
+      {goals.map((g) => {
+        const reached = g.state === 'reached';
+        return (
+          <View
+            key={g.goal.id}
+            testID={`level-goal-${g.goal.id}`}
+            accessible
+            accessibilityLabel={`${g.goal.he}${reached ? ', עכשיו אפשר' : ''}`}
+            style={{ flexDirection: rowFromRight, alignItems: 'flex-start', gap: theme.space.s3 }}
+          >
+            {/* The path's goal mark (ADR 0036 §2): a yellow diamond once reached, a hollow one before. */}
+            <View style={{ width: 18, height: 22, alignItems: 'center', justifyContent: 'center' }}>
+              <View style={{ width: 11, height: 11, transform: [{ rotate: '45deg' }], backgroundColor: reached ? c.mark : c.bg, borderWidth: 2, borderColor: reached ? c.text : c.outline }} />
+            </View>
+            <AppText variant="heBody" color={reached ? 'text' : 'textSecondary'} style={{ flex: 1 }}>
+              {g.goal.he}
+            </AppText>
+          </View>
+        );
+      })}
+      {extras ? (
+        <Pressable
+          testID="level-extras"
+          accessibilityRole="button"
+          onPress={() => router.push({ pathname: '/extras/[level]', params: { level } })}
+          style={({ pressed }) => ({
+            flexDirection: rowFromRight,
+            alignItems: 'center',
+            gap: theme.space.s2,
+            minHeight: 44,
+            ...(goals.length > 0 ? { borderTopWidth: 1, borderTopColor: c.border, paddingTop: theme.space.s3 } : {}),
+            opacity: pressed ? 0.75 : 1,
+          })}
+        >
+          <AppText variant="heSmall" color="textSecondary" style={{ flex: 1 }}>
+            {`מילים לפי נושא: ${extras.wordsLearned} מתוך ${extras.words}`}
+          </AppText>
+          <Icon name="chevron" size={16} color="textSecondary" />
+        </Pressable>
+      ) : null}
     </Card>
   );
 }

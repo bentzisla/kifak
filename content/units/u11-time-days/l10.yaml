@@ -1,0 +1,246 @@
+# Catch-up lesson (ADR 0023; the teacher's notebook, third pass §5): her ما عدا "except" (notes of 2026-10-23, ADR 0030),
+# and three core rows of the level list that waited for u11 (ADR 0035): خلال "within, during", آخر فترة "lately" and عتمة
+# "darkness". Her وجه الصبح and على بين, and شو اليوم؟ from her older tabs, are extension words (the sort of 2026-12-05)
+# and wait for an extension lesson. Uses only u01-u11.
+# TODO(native): كيفَك آخر فترة؟, آخر فترة ما عندي وقت, رح أجي خلال الأسبوع / خلال ساعة, تعال قبل العتمة: natural as
+# written? Is عتمة said ʕatme (עַתְמֶה) in the Galilee?
+id: u11.l10
+type: intro
+titleHe: "מתי לבוא?"
+newItems:
+- c.ma_3ada
+- w.khilaal
+- c.aakhir_fatra
+- w.3atme
+reviewItems:
+- w.ayy
+- w.yom
+- w.eljum3a
+- w.usbu3
+- w.sa3a
+- w.abl
+- w.ba3d
+- w.el3asr
+- w.leel
+- w.bukra
+- w.emta
+- w.waat
+- f.endi_X
+- f.endak_X
+- c.ta3al
+- c.rah_aji
+- c.ma_biddi
+- c.keefak
+- c.ahlen
+- c.ahlan_wa_sahlan
+- c.alhamdulillah
+- c.tamam
+- w.bas
+exercises:
+- kind: intro_card
+  item: c.ma_3ada
+- kind: intro_card
+  item: w.khilaal
+- kind: tip_card
+  titleHe: "חוץ מ-, ובמהלך"
+  bodyHe: |-
+    שתי מילים כדי לקבוע מתי:
+    - {ar:ما عدا} (מַא עַדַא) = חוץ מ-: {ar:أيّ يوم ما عدا الجمعة} (אַיּ יוֹם מַא עַדַא אִלְג'ֻמְעַה) = כל יום חוץ מיום שישי. ה-{ar:ما} שבה לא אומרת "לא" כמו ב-{ar:ما بدّي} (מַא בִּדִּי) = אני לא רוצה: {ar:ما عدا} היא ביטוי אחד.
+    - {ar:خلال} (ח'ִלַאל) = תוך, במהלך: {ar:خلال الأسبوع} (ח'ִלַאל אִלְאֻסְבּוּע) = במהלך השבוע.
+    מה שמבלבל: {ar:بعد ساعة} (בַּעְד סַאעַה) = בעוד שעה, ו-{ar:خلال ساعة} (ח'ִלַאל סַאעַה) = תוך שעה. מי שאומר {ar:رح أجي خلال ساعة} (רַח אַגִ'י ח'ִלַאל סַאעַה) יכול להגיע גם קודם.
+  examples:
+  - ar: تعال أيّ يوم، ما عدا الجمعة.
+    heTranslit: תַעַאל אַיּ יוֹם, מַא עַדַא אִלְג'ֻמְעַה.
+    speaker: abu_samir
+    meaningHe: בוא בכל יום, חוץ מיום שישי.
+  - ar: رح أجي خلال ساعة.
+    heTranslit: רַח אַגִ'י ח'ִלַאל סַאעַה.
+    meaningHe: אבוא תוך שעה.
+- kind: fill_gap
+  sentence:
+    ar: رح أجي خلال الأسبوع.
+    heTranslit: רַח אַגִ'י ח'ִלַאל אִלְאֻסְבּוּע.
+  gapIndex: 2
+  options:
+  - خلال
+  - قبل
+  - بعد
+  answer: 0
+  meaningHe: אבוא במהלך השבוע.
+  explainHe: |-
+    {ar:خلال} (ח'ִלַאל) = במהלך, ולכן {ar:رح أجي خلال الأسبوع} (רַח אַגִ'י ח'ִלַאל אִלְאֻסְבּוּע) = אבוא במהלך השבוע.
+    שתי המילים האחרות משנות את הזמן:
+    - {ar:قبل} (אַבְּל) = לפני. "אבוא לפני השבוע" זה לא מה שאומרים.
+    - {ar:بعد} (בַּעְד) = אחרי. "אבוא אחרי השבוע" זה כבר זמן אחר.
+- kind: read_select
+  prompt:
+    ar: تعال أيّ يوم، ما عدا الجمعة.
+    heTranslit: תַעַאל אַיּ יוֹם, מַא עַדַא אִלְג'ֻמְעַה.
+    speaker: abu_samir
+  options:
+  - בוא בכל יום, חוץ מיום שישי.
+  - בוא ביום שישי, לא בשבת.
+  - בוא מחר אחר הצהריים.
+  - בוא בכל יום שישי.
+  answer: 0
+- kind: intro_card
+  item: c.aakhir_fatra
+- kind: intro_card
+  item: w.3atme
+- kind: tip_card
+  titleHe: "לאחרונה, ולפני החושך"
+  bodyHe: |-
+    עוד שתי מילים של זמן:
+    - {ar:آخر فترة} (אַאח'ִר פַתְרַה) = לאחרונה. מילה במילה: "התקופה האחרונה", כמו בעברית. {ar:آخر فترة ما عندي وقت} (אַאח'ִר פַתְרַה מַא עִנְדִי וַאְת) = לאחרונה אין לי זמן.
+    - {ar:عتمة} (עַתְמֶה) = חושך: {ar:قبل العتمة} (אַבְּל אִלְעַתְמֶה) = לפני החושך, לפני שמחשיך.
+    מה שמבלבל: {ar:آخر} (אַאח'ִר) = אחרון, אבל {ar:آخر فترة} לא מדברת על משהו שנגמר. היא התקופה שעד היום, ממש כמו "לאחרונה".
+  examples:
+  - ar: آخر فترة ما عندي وقت.
+    heTranslit: אַאח'ִר פַתְרַה מַא עִנְדִי וַאְת.
+    meaningHe: לאחרונה אין לי זמן.
+  - ar: تعال قبل العتمة.
+    heTranslit: תַעַאל אַבְּל אִלְעַתְמֶה.
+    speaker: abu_samir
+    meaningHe: בוא לפני החושך.
+- kind: listen_select
+  prompt:
+    ar: آخر فترة ما عندي وقت.
+    heTranslit: אַאח'ִר פַתְרַה מַא עִנְדִי וַאְת.
+    speaker: judy
+  options:
+  - לאחרונה אין לי זמן.
+  - אין לי זמן בערב.
+  - לאחרונה יש לי הרבה זמן.
+  - בסוף השבוע אין לי זמן.
+  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ما عدا
+      heTranslit: מַא עַדַא
+    he: חוץ מ-
+  - ar:
+      ar: خلال
+      heTranslit: ח'ִלַאל
+    he: במהלך
+  - ar:
+      ar: آخر فترة
+      heTranslit: אַאח'ִר פַתְרַה
+    he: לאחרונה
+  - ar:
+      ar: عتمة
+      heTranslit: עַתְמֶה
+    he: חושך
+  - ar:
+      ar: بالليل
+      heTranslit: בִּלֵּיל
+    he: בלילה
+- kind: tile_build
+  promptHe: '{אמור|אמרי} לכרים: בוא לפני החושך.'
+  answer:
+    ar: تعال قبل العتمة.
+    heTranslit: תַעַאל אַבְּל אִלְעַתְמֶה.
+  distractors:
+  - بعد
+  - خلال
+  - الليل
+- kind: type_ar
+  promptHe: איך אומרים {b:חוץ מ-}?
+  answers:
+  - ما عدا
+  answersTranslit:
+  - מַא עַדַא
+  - מא עדא
+- kind: say_he_to_ar
+  promptHe: לאחרונה אין לי זמן.
+  target:
+    ar: آخر فترة ما عندي وقت.
+    heTranslit: אַאח'ִר פַתְרַה מַא עִנְדִי וַאְת.
+- kind: say_he_to_ar
+  promptHe: אבוא תוך שעה.
+  target:
+    ar: رح أجي خلال ساعة.
+    heTranslit: רַח אַגִ'י ח'ִלַאל סַאעַה.
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: أهلين! كيفَك آخر فترة؟ / أهلين! كيفِك آخر فترة؟
+      heTranslit: אַהְלֵין! כִּיפַכּ אַאח'ִר פַתְרַה? / אַהְלֵין! כִּיפִכּ אַאח'ִר פַתְרַה?
+      byGender:
+        m:
+          ar: أهلين! كيفَك آخر فترة؟
+          heTranslit: אַהְלֵין! כִּיפַכּ אַאח'ִר פַתְרַה?
+        f:
+          ar: أهلين! كيفِك آخر فترة؟
+          heTranslit: אַהְלֵין! כִּיפִכּ אַאח'ִר פַתְרַה?
+  - speaker: user
+    text:
+      ar: الحمد لله. آخر فترة ما عندي وقت.
+      heTranslit: אִלְחַמְדִלְלַה. אַאח'ִר פַתְרַה מַא עִנְדִי וַאְת.
+    userTask: say
+    hintHe: 'ברוך השם. לאחרונה אין לי זמן.'
+  - speaker: abu_samir
+    text:
+      ar: تعال أيّ يوم، ما عدا الجمعة. / تعالي أيّ يوم، ما عدا الجمعة.
+      heTranslit: תַעַאל אַיּ יוֹם, מַא עַדַא אִלְג'ֻמְעַה. / תַעַאלִי אַיּ יוֹם, מַא עַדַא אִלְג'ֻמְעַה.
+      byGender:
+        m:
+          ar: تعال أيّ يوم، ما عدا الجمعة.
+          heTranslit: תַעַאל אַיּ יוֹם, מַא עַדַא אִלְג'ֻמְעַה.
+        f:
+          ar: تعالي أيّ يوم، ما عدا الجمعة.
+          heTranslit: תַעַאלִי אַיּ יוֹם, מַא עַדַא אִלְג'ֻמְעַה.
+  - speaker: user
+    text:
+      ar: تمام، رح أجي خلال الأسبوع.
+      heTranslit: תַמַאם, רַח אַגִ'י ח'ִלַאל אִלְאֻסְבּוּע.
+    userTask: select
+    hintHe: 'בסדר, אבוא במהלך השבוע.'
+    options:
+    - ar: تمام، رح أجي خلال الأسبوع.
+      heTranslit: תַמַאם, רַח אַגִ'י ח'ִלַאל אִלְאֻסְבּוּע.
+    - ar: تمام، رح أجي الجمعة.
+      heTranslit: תַמַאם, רַח אַגִ'י אִלְג'ֻמְעַה.
+    - ar: آخر فترة ما بدّي أجي.
+      heTranslit: אַאח'ִר פַתְרַה מַא בִּדִּי אַגִ'י.
+    answer: 0
+  - speaker: abu_samir
+    text:
+      ar: أهلا وسهلا! بس تعال قبل العتمة. / أهلا وسهلا! بس تعالي قبل العتمة.
+      heTranslit: אַהְלַן וּסַהְלַן! בַּס תַעַאל אַבְּל אִלְעַתְמֶה. / אַהְלַן וּסַהְלַן! בַּס תַעַאלִי אַבְּל אִלְעַתְמֶה.
+      byGender:
+        m:
+          ar: أهلا وسهلا! بس تعال قبل العتمة.
+          heTranslit: אַהְלַן וּסַהְלַן! בַּס תַעַאל אַבְּל אִלְעַתְמֶה.
+        f:
+          ar: أهلا وسهلا! بس تعالي قبل العتمة.
+          heTranslit: אַהְלַן וּסַהְלַן! בַּס תַעַאלִי אַבְּל אִלְעַתְמֶה.
+  - speaker: user
+    text:
+      ar: تمام، رح أجي العصر.
+      heTranslit: תַמַאם, רַח אַגִ'י אִלְעַצְר.
+    userTask: speak
+    hintHe: 'בסדר, אבוא אחר הצהריים.'
+- kind: speak_respond
+  questionAudio:
+    ar: إيمتى عندَك وقت؟ / إيمتى عندِك وقت؟
+    heTranslit: אֵימְתַא עִנְדַכּ וַאְת? / אֵימְתַא עִנְדִכּ וַאְת?
+    speaker: judy
+    byGender:
+      m:
+        ar: إيمتى عندَك وقت؟
+        heTranslit: אֵימְתַא עִנְדַכּ וַאְת?
+      f:
+        ar: إيمتى عندِك وقت؟
+        heTranslit: אֵימְתַא עִנְדִכּ וַאְת?
+  expected:
+  - ar: أيّ يوم، ما عدا الجمعة
+    heTranslit: אַיּ יוֹם, מַא עַדַא אִלְג'ֻמְעַה
+  - ar: خلال الأسبوع
+    heTranslit: ח'ִלַאל אִלְאֻסְבּוּע
+  - ar: بكرا العصر
+    heTranslit: בֻּכְּרַא אִלְעַצְר
+  - ar: آخر فترة ما عندي وقت
+    heTranslit: אַאח'ִר פַתְרַה מַא עִנְדִי וַאְת
+  promptHe: 'ג''ודי שואלת מתי יש לך זמן. {ענה|עני} לה.'

@@ -27,6 +27,15 @@ describe('heroTitle', () => {
   });
 });
 
+describe('an extension lesson in the path (ADR 0036 §6)', () => {
+  it('is named by its own title, and says it is extra words', () => {
+    expect(heroTitle({ kind: 'extra', lessonId: 'u21.l9' }, { lessonTitle: 'עוד צבעים' })).toBe('עוד צבעים');
+    expect(heroTitle({ kind: 'extra', lessonId: 'u21.l9' })).toBe('שיעור 9');
+    expect(heroSubtitle('extra', {})).toBe(`מילים נוספות, כ-${LESSON_MINUTES} דקות`);
+    expect(heroDetail('extra', { unitLabel: 'יחידה 21' })).toBe(`מילים נוספות · יחידה 21 · ${LESSON_MINUTES}\u00A0דק׳`);
+  });
+});
+
 describe('heroSubtitle', () => {
   it('says what comes and how long it takes, in one phrase', () => {
     expect(heroSubtitle('lesson', {})).toBe('השיעור הבא, כ-5 דקות');

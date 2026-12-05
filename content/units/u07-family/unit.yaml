@@ -60,6 +60,9 @@ newItems:
   - w.3ammti
   - w.khalti
   - c.ibn_khali
+  - w.ahl
+  - c.keef_elahl
+  - w.ittnein
 grammarTip:
   titleHe: "כינויי קניין: שלי, שלך, שלו, שלה"
   bodyHe: |-
@@ -90,6 +93,7 @@ lessons:
   - l7
   - l8
   - l9
+  - l10
 checkpoint:
   promptHe: "אבו סמיר מראה לך תמונה של המשפחה שלו. {הגב|הגיבי} בנימוס, {שאל|שאלי} איך קוראים לבת שלו, ו{ספר|ספרי} על המשפחה שלך: אם יש לך ילדים, ומי האחים שלך."
   turns:

@@ -19,6 +19,7 @@ import { arabicTiles, normalizeArabic, stripHebrewForTiles } from './answer-norm
 import { checkTranslitTree } from './translit-check.mjs';
 import { countNewCombinations, formatNewCombinations, warnFewNewCombinations } from './new-combinations.mjs';
 import { checkLevelVocab } from './level-vocab.mjs';
+import { checkSpeakingGoals } from './speaking-goals.mjs';
 import { isReadingLetter, lettersNotIn } from './letters.mjs';
 
 const LEXICON_KINDS = ['word', 'chunk', 'frame', 'grammar'];
@@ -346,6 +347,71 @@ function lessonOrder(id) {
   return m ? Number(m[1]) * 1000 + Number(m[2]) : null;
 }
 
+// ---------- Extension lessons (ADR 0035 §3) ----------
+
+/**
+ * Every unit's extension lessons (`extras`), read before any lesson is validated: lesson id -> { unitId, pos } (`pos`, its
+ * place in `extras`). A unit.yaml that does not parse is reported by the main pass.
+ */
+function readExtraLessons(unitsDir) {
+  const out = new Map();
+  if (!fs.existsSync(unitsDir)) return out;
+  for (const dir of fs.readdirSync(unitsDir).sort()) {
+    const file = path.join(unitsDir, dir, 'unit.yaml');
+    if (!fs.existsSync(file)) continue;
+    let unit;
+    try { unit = loadYaml(file); } catch { continue; }
+    if (!isObj(unit) || !isStr(unit.id) || !Array.isArray(unit.extras)) continue;
+    unit.extras.forEach((key, pos) => { if (isStr(key)) out.set(`${unit.id}.${key}`, { unitId: unit.id, pos }); });
+  }
+  return out;
+}
+
+/** An extension lesson opens once its unit's path is done: it may use every path item of its unit (`u21` -> 21999). */
+const unitEndOrder = (unitId) => {
+  const m = /^u(\d+)$/.exec(unitId || '');
+  return m ? Number(m[1]) * 1000 + 999 : null;
+};
+
+/**
+ * ADR 0035 §3: whether a lesson may use an item that `introducedIn` introduces. A path lesson (`extra` undefined, `lessonOrd`
+ * its own order) sees the path lessons up to itself and never an extension lesson. An extension lesson (`extra`, `lessonOrd`
+ * its unit's end) sees the path lessons up to its unit's end and its own unit's extension lessons up to itself.
+ */
+function introducedBefore(ctx, introducedIn, lessonOrd, extra) {
+  const from = ctx.extraLessons.get(introducedIn);
+  if (from) return !!extra && extra.unitId === from.unitId && from.pos <= extra.pos;
+  const ord = lessonOrder(introducedIn);
+  return lessonOrd === null || ord === null || ord <= lessonOrd;
+}
+
+/** The lexicon a lesson may draw known words from (`introducedBefore`'s rule for extension items); cached per view. */
+function visibleLexicon(ctx, extra) {
+  if (ctx.extraLessons.size === 0) return ctx.lexicon;
+  const key = extra ? `${extra.unitId}#${extra.pos}` : 'path';
+  ctx.lexiconViews ??= new Map();
+  let view = ctx.lexiconViews.get(key);
+  if (!view) {
+    view = new Map([...ctx.lexicon].filter(([, { item }]) => {
+      const from = ctx.extraLessons.get(item && item.introducedIn);
+      return !from || (!!extra && from.unitId === extra.unitId && from.pos <= extra.pos);
+    }));
+    ctx.lexiconViews.set(key, view);
+  }
+  return view;
+}
+
+/** Where an item of an extension lesson may not be used: the message of `introducedBefore`'s failures. */
+function notVisibleMessage(ctx, kind, id, introducedIn, extra) {
+  const from = ctx.extraLessons.get(introducedIn);
+  if (from) {
+    return extra
+      ? `${kind} uses ${id}, which the extension lesson ${introducedIn} introduces: an extension lesson uses only its own unit's earlier extension lessons (ADR 0035 §3)`
+      : `${kind} tests ${id}, which only the extension lesson ${introducedIn} introduces: a path lesson never tests an extension lesson's item (ADR 0035 §3)`;
+  }
+  return `${kind} tests ${id} which is introduced later (${introducedIn})`;
+}
+
 // ---------- Validation ----------
 
 function validateLexiconItem(item, file, idx, ctx) {
@@ -474,6 +540,20 @@ function validateUnit(ctx, file, unit) {
     });
   }
   if (!Array.isArray(unit.lessons) || unit.lessons.length === 0) report.error(file, 'lessons', 'Unit.lessons must be a non-empty array');
+  // ADR 0035 §3: extension lessons, off the path. Keys like the path lessons' (l9 -> u21.l9), none on both lists.
+  if (unit.extras !== undefined) {
+    if (!Array.isArray(unit.extras)) report.error(file, 'extras', 'Unit.extras must be a list of lesson files (l9, l10, ...)');
+    else {
+      const seen = new Set();
+      unit.extras.forEach((key, i) => {
+        if (!isStr(key) || !/^l\d+$/.test(key)) report.error(file, `extras[${i}]`, `an extension lesson is named like a lesson file (l9), got ${JSON.stringify(key)}`);
+        else if (seen.has(key)) report.error(file, `extras[${i}]`, `${key} is listed twice in extras`);
+        else if (Array.isArray(unit.lessons) && unit.lessons.includes(key)) report.error(file, `extras[${i}]`, `${key} is in both lessons and extras: a lesson is on the path or beside it (ADR 0035 §3)`);
+        seen.add(key);
+      });
+      if (unit.section === 0 && unit.extras.length > 0) report.error(file, 'extras', 'Section 0 has no extension lessons (ADR 0035 §3: they hold extension words of a unit\'s topic)');
+    }
+  }
   // ADR 0025 §8: a reading unit (Section 0, `readingDrill: true`) declares the letters it teaches.
   if (unit.readingDrill !== undefined && typeof unit.readingDrill !== 'boolean') {
     report.error(file, 'readingDrill', 'Unit.readingDrill must be true or false');
@@ -1075,7 +1155,7 @@ function recallKnownStems(ctx, index, introAt, lessonOrd) {
     const entry = ctx.lexicon.get(id);
     if (entry && index - at >= SAY_HE_TO_AR_MIN_GAP) taughtHere.set(id, entry);
   }
-  return new Set([...lexiconStemsAt(ctx.lexicon, lessonOrd - 1), ...lexiconStemsAt(taughtHere, null), ...ctx.charStemSet]);
+  return new Set([...lexiconStemsAt(ctx.lessonLexicon ?? ctx.lexicon, lessonOrd - 1), ...lexiconStemsAt(taughtHere, null), ...ctx.charStemSet]);
 }
 
 /** The shared rule of ADR 0017 §5 and ADR 0021 §4: every word of every string is taught before it is recalled. */
@@ -1105,7 +1185,7 @@ function sayLineStrings(line) {
 function speakLineRecallable(ctx, line, lessonOrd) {
   if (lessonOrd === null || !isObj(line) || line.speaker !== 'user' || line.userTask !== 'speak' || !isObj(line.text)) return false;
   ctx.charStemSet ??= characterStems([...ctx.characters.values()]);
-  const known = new Set([...lexiconStemsAt(ctx.lexicon, lessonOrd - 1), ...ctx.charStemSet]);
+  const known = new Set([...lexiconStemsAt(ctx.lessonLexicon ?? ctx.lexicon, lessonOrd - 1), ...ctx.charStemSet]);
   return sayLineStrings(line).every((ar) => isComposedOfKnown(ar, known));
 }
 
@@ -1351,7 +1431,10 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
     report.error(file, 'exercises', 'grammar_tip exercise but unit.yaml has no grammarTip');
   }
 
-  const lessonOrd = lessonOrder(lesson.id) ?? lessonOrder(unit && unit.id ? `${unit.id}.${fileLessonKey}` : '');
+  // ADR 0035 §3: an extension lesson opens after its unit's path, and only its own unit's extension lessons come before it.
+  const extra = ctx.extraLessons.get(isStr(lesson.id) ? lesson.id : `${unit && unit.id}.${fileLessonKey}`);
+  const lessonOrd = extra ? unitEndOrder(extra.unitId) : lessonOrder(lesson.id) ?? lessonOrder(unit && unit.id ? `${unit.id}.${fileLessonKey}` : '');
+  ctx.lessonLexicon = visibleLexicon(ctx, extra);
   const introed = new Set();
   const introAt = new Map(); // item id -> index of its intro_card in this lesson
   const allIntros = new Set(exercises.filter((e) => isObj(e) && e.kind === 'intro_card').map((e) => e.item));
@@ -1366,9 +1449,10 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
       if (!entry) report.error(file, where, `intro_card references unknown item: ${ex.item}`);
       // TCP-04: an intro card of an item that a LATER lesson introduces teaches what FSRS, warm-ups and deriveIntroduced
       // still treat as unseen, and lets the rest of this lesson test it without any other error.
-      const introOrd = entry ? lessonOrder(entry.item.introducedIn) : null;
-      if (lessonOrd !== null && introOrd !== null && introOrd > lessonOrd) {
-        report.error(file, where, `intro_card of ${ex.item}, which is introduced later (${entry.item.introducedIn}): introduce it in this lesson (newItems + introducedIn) or move the card`);
+      if (entry && !introducedBefore(ctx, entry.item.introducedIn, lessonOrd, extra)) {
+        report.error(file, where, ctx.extraLessons.has(entry.item.introducedIn)
+          ? `intro_card of ${ex.item}, which the extension lesson ${entry.item.introducedIn} introduces: ${extra ? 'an extension lesson shows only its own unit\'s earlier ones' : 'a path lesson never teaches an extension lesson\'s item'} (ADR 0035 §3)`
+          : `intro_card of ${ex.item}, which is introduced later (${entry.item.introducedIn}): introduce it in this lesson (newItems + introducedIn) or move the card`);
       }
       introed.add(ex.item);
       if (!introAt.has(ex.item)) introAt.set(ex.item, i);
@@ -1395,9 +1479,8 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
         report.error(file, where, `${ex.kind} uses newItem ${id} before its intro_card`);
         continue;
       }
-      const introOrd = lessonOrder(entry.item.introducedIn);
-      if (lessonOrd !== null && introOrd !== null && introOrd > lessonOrd) {
-        report.error(file, where, `${ex.kind} tests ${id} which is introduced later (${entry.item.introducedIn})`);
+      if (!introducedBefore(ctx, entry.item.introducedIn, lessonOrd, extra)) {
+        report.error(file, where, notVisibleMessage(ctx, ex.kind, id, entry.item.introducedIn, extra));
       }
     }
   });
@@ -1670,6 +1753,7 @@ export function validate(contentDir, options = {}) {
     lexicon: new Map(),
     characters: new Map(),
     sayHeToArCoverage: options.sayHeToArCoverage ?? SAY_HE_TO_AR_COVERAGE,
+    extraLessons: new Map(), // ADR 0035 §3: lesson id -> { unitId, pos } of every unit's extension lessons
   };
   const hebrewCopy = []; // { file, data }: files whose Hebrew text is linted but that hold no lesson Arabic
 
@@ -1732,6 +1816,8 @@ export function validate(contentDir, options = {}) {
 
   // Units and lessons
   const unitsDir = path.join(contentDir, 'units');
+  ctx.extraLessons = readExtraLessons(unitsDir);
+  const unitData = new Map(); // unit id -> unit.yaml, for the speaking goals (ADR 0036 §2)
   if (fs.existsSync(unitsDir)) {
     for (const unitDir of fs.readdirSync(unitsDir).sort()) {
       const unitPath = path.join(unitsDir, unitDir);
@@ -1742,15 +1828,19 @@ export function validate(contentDir, options = {}) {
       try { unit = loadYaml(unitFile); } catch (e) { report.error(rel(unitFile), '', e.message); continue; }
       validateUnit(ctx, rel(unitFile), unit);
       unitIds.set(unitDir, isObj(unit) ? unit.id : undefined);
+      if (isObj(unit) && isStr(unit.id)) unitData.set(unit.id, unit);
       if (isObj(unit) && Array.isArray(unit.frames)) unit.frames.forEach((id) => frameItems.add(id));
       validateCheckpoint(ctx, rel(unitFile), unit || {});
       checkArTexts(unit, '', rel(unitFile), report, ctx.characters);
       lintFiles.push({ file: rel(unitFile), data: unit });
 
       const listed = Array.isArray(unit && unit.lessons) ? unit.lessons : [];
+      // ADR 0035 §3: the unit's extension lessons, off the path. Same lesson rules; checked after the path lessons.
+      const extrasListed = Array.isArray(unit && unit.extras) ? unit.extras.filter((k) => isStr(k) && !listed.includes(k)) : [];
       const onDisk = fs.readdirSync(unitPath).filter((f) => /^l\d+\.yaml$/.test(f));
       for (const f of onDisk) {
-        if (!listed.includes(f.replace(/\.yaml$/, ''))) report.warn(`units/${unitDir}/${f}`, '', 'Lesson file not listed in unit.lessons');
+        const key = f.replace(/\.yaml$/, '');
+        if (!listed.includes(key) && !extrasListed.includes(key)) report.warn(`units/${unitDir}/${f}`, '', 'Lesson file not listed in unit.lessons or unit.extras');
       }
       const loadedLessons = [];
       for (const key of listed) {
@@ -1768,6 +1858,23 @@ export function validate(contentDir, options = {}) {
         } catch (e) { report.error(rel(lf), '', e.message); }
       }
       warnUngradedNewItems(ctx, loadedLessons, unit);
+      const loadedExtras = [];
+      for (const key of extrasListed) {
+        const lf = path.join(unitPath, `${key}.yaml`);
+        if (!fs.existsSync(lf)) { report.error(rel(unitFile), 'extras', `Lesson file missing: ${key}.yaml`); continue; }
+        try {
+          const lesson = loadYaml(lf);
+          if (isObj(lesson)) loadedExtras.push({ file: rel(lf), lesson });
+          validateLesson(ctx, rel(lf), lesson, unit, key);
+          if (isObj(unit) && isStr(unit.id) && isObj(lesson)) {
+            unitLessons.push({ id: `${unit.id}.${key}`, file: rel(lf), newItems: Array.isArray(lesson.newItems) ? lesson.newItems : [] });
+          }
+          checkArTexts(lesson, '', rel(lf), report, ctx.characters);
+          lintFiles.push({ file: rel(lf), data: lesson });
+        } catch (e) { report.error(rel(lf), '', e.message); }
+      }
+      warnUngradedNewItems(ctx, loadedExtras, unit);
+      ctx.lessonLexicon = undefined;
       const deepPath = path.join(unitPath, 'deep.yaml');
       if (fs.existsSync(deepPath)) {
         try {
@@ -1803,7 +1910,11 @@ export function validate(contentDir, options = {}) {
   report.newCombinations = countNewCombinations(comboUnits, [...ctx.lexicon.values()].flatMap(({ item }) => practiceStrings([item.text, item.hearAlso, item.acceptedVariants])));
   warnFewNewCombinations(report.newCombinations, report);
   warnNotRecycled(ctx, recallUnits);
-  checkLevelVocab(contentDir, ctx.lexicon, new Set(unitIds.values()), report);
+  checkLevelVocab(contentDir, ctx.lexicon, new Set(unitIds.values()), report, ctx.extraLessons);
+  const courseOrder = isObj(course) && Array.isArray(course.sections)
+    ? course.sections.flatMap((sec) => (isObj(sec) && Array.isArray(sec.units) ? sec.units : []).map((u) => (isObj(u) ? u.id : undefined))).filter(isStr)
+    : [...unitData.keys()].sort();
+  checkSpeakingGoals(contentDir, { lexicon: ctx.lexicon, extraLessons: ctx.extraLessons, units: unitData }, courseOrder, report);
 
   // Hebrew copy of course.yaml (titles) and characters.yaml (names, descriptions): markup and slash-gender rules.
   for (const { file, data } of hebrewCopy) {
@@ -1845,14 +1956,16 @@ export function validate(contentDir, options = {}) {
       try { unit = loadYaml(unitFile); } catch { continue; }
       // Section 0's minimal pairs are words for the ear only, never lexicon items (docs/07 U00).
       const listed = Array.isArray(unit && unit.lessons) && unit.section !== 0 ? unit.lessons : [];
-      for (const key of listed) {
+      const extras = Array.isArray(unit && unit.extras) && unit.section !== 0 ? unit.extras.filter(isStr) : [];
+      for (const key of [...listed, ...extras]) {
         const lf = path.join(unitPath, `${key}.yaml`);
         if (!fs.existsSync(lf)) continue;
         let lesson;
         try { lesson = loadYaml(lf); } catch { continue; }
         const lessonId = (lesson && lesson.id) || (unit && unit.id ? `${unit.id}.${key}` : key);
-        const lessonOrd = lessonOrder(lessonId);
-        const known = new Set([...lexiconStemsAt(ctx.lexicon, lessonOrd), ...charStemSet]);
+        const extra = ctx.extraLessons.get(lessonId);
+        const lessonOrd = extra ? unitEndOrder(extra.unitId) : lessonOrder(lessonId);
+        const known = new Set([...lexiconStemsAt(visibleLexicon(ctx, extra), lessonOrd), ...charStemSet]);
         checkLessonTokenComposition(lesson, rel(lf), known, (f, where, msg) => report.warn(f, where, msg));
       }
       // Checkpoint turns live on the unit

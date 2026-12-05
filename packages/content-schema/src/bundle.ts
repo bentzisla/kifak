@@ -1,8 +1,14 @@
 import { z } from "zod";
-import { Character, Course, DeepChapter, Lesson, LexiconItem, Unit } from "./schema";
+import { Character, Course, DeepChapter, Lesson, LexiconItem, SpeakingGoal, Unit } from "./schema";
 
 // `deepChapters` (ADR 0026): the unit's deep.yaml; absent when it has none. Older apps ignore it.
-export const CourseUnitBundle = Unit.extend({ lessonsData: z.array(Lesson), deepChapters: z.array(DeepChapter).optional() });
+// `extrasData` (ADR 0035 §3): the unit's extension lessons (`extras`), in that order; absent when it has none. They are
+// kept apart from `lessonsData`, which is the path (`lessonOrder`), so an older app never sees them.
+export const CourseUnitBundle = Unit.extend({
+  lessonsData: z.array(Lesson),
+  extrasData: z.array(Lesson).optional(),
+  deepChapters: z.array(DeepChapter).optional(),
+});
 
 /**
  * ADR 0027 §2: the level word list (`content/reference/level-vocab.yaml`) as the app proves a learner against it: each
@@ -22,6 +28,8 @@ export const CourseBundle = z.strictObject({
   lexicon: z.record(z.string(), LexiconItem),
   units: z.array(CourseUnitBundle), // only units that have content on disk
   levelVocab: LevelVocab.optional(),
+  /** ADR 0036 §2: `content/reference/speaking-goals.yaml`, in path order. The core pack carries it too; older apps ignore it. */
+  speakingGoals: z.array(SpeakingGoal).optional(),
 });
 export type CourseBundle = z.infer<typeof CourseBundle>;
 
@@ -37,3 +45,4 @@ export function lessonOrder(bundle: CourseBundle): string[] {
 export const CharactersFile = z.strictObject({ characters: z.array(Character) });
 export const LexiconFile = z.strictObject({ items: z.array(LexiconItem) });
 export const DeepFile = z.strictObject({ chapters: z.array(DeepChapter) });
+export const SpeakingGoalsFile = z.strictObject({ goals: z.array(SpeakingGoal) });

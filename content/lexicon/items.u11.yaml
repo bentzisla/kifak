@@ -839,3 +839,62 @@ items:
   tags:
   - u11
   reviewStatus: draft
+# ADR 0023 catch-up (u11.l10): the teacher's ما عدا "except" (notes of 2026-10-23, ADR 0030), and three core rows of the
+# level list that waited for u11 (ADR 0035): خلال "within, during", آخر فترة "lately" and عتمة "darkness".
+- id: c.ma_3ada
+  kind: chunk
+  importance: 3
+  text:
+    ar: ما عدا
+    heTranslit: מַא עַדַא
+  he:
+  - חוץ מ-
+  pos: phrase
+  audio: []
+  introducedIn: u11.l10
+  tags:
+  - u11
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
+- id: w.khilaal
+  kind: word
+  importance: 2
+  text:
+    ar: خلال
+    heTranslit: ח'ִלַאל
+  he:
+  - תוך, במהלך
+  pos: prep
+  audio: []
+  introducedIn: u11.l10
+  tags:
+  - u11
+  reviewStatus: draft
+- id: c.aakhir_fatra
+  kind: chunk
+  importance: 2
+  text:
+    ar: آخر فترة
+    heTranslit: אַאח'ִר פַתְרַה
+  he:
+  - לאחרונה, בתקופה האחרונה
+  pos: phrase
+  audio: []
+  introducedIn: u11.l10
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.3atme
+  kind: word
+  importance: 2
+  text:
+    ar: عتمة
+    heTranslit: עַתְמֶה
+  he:
+  - חושך
+  pos: noun
+  audio: []
+  introducedIn: u11.l10
+  tags:
+  - u11
+  reviewStatus: draft

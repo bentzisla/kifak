@@ -110,6 +110,11 @@ newItems:
 - c.barba7
 - c.bakhsar
 - c.ba7dar
+- w.ughniye
+- w.hiwaayti
+- c.marraat_ktiir
+- w.dawra
+- w.tajrube
 grammarTip:
   titleHe: ב- לפני הפועל מסמנת הווה, לא עתיד
   bodyHe: |-
@@ -163,3 +168,4 @@ lessons:
 - l10
 - l11
 - l12
+- l13

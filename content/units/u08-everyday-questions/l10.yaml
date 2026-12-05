@@ -1,0 +1,243 @@
+# Catch-up lesson (ADR 0023): درس "a lesson", one of the teacher's classroom words (her notes of 2026-10-23, ADR 0030;
+# third pass §5), and three core rows of the level list that waited for u08 (ADR 0035): لمين "whose", مستوى "a level",
+# taught as مستواي "my level", and حسّن "to improve", taught as بدّي أحسّن. Beside the classroom words of u08.l6-l9. Uses
+# only u01-u08.
+# TODO(native): عندي درس عربي هلّق, بدّي أحسّن مستواي بالعربي, مستواك منيح, لمين هاد الجوّال؟ / هاد لكريم: natural as
+# written? And is لمين said limīn or lamīn (written לְמִין)?
+id: u08.l10
+type: intro
+titleHe: "בשיעור ערבית"
+newItems:
+- w.dars
+- c.biddi_a7assin
+- w.mustawaay
+- w.lameen
+reviewItems:
+- c.3ashan_ahki_ahsan
+- c.biddi_ahki_3arabi
+- c.bahki_3arabi_shway
+- w.tamreen
+- w.jumle
+- w.meen
+- c.meen_hada
+- w.hada
+- w.jawwal
+- f.endi_X
+- f.endak_X
+- w.emta
+- w.hallaq
+- w.mneeh
+- w.shukran
+- w.bas
+- c.mashallah
+- c.ahlen
+- w.aah
+- w.tayyeb_ok
+exercises:
+- kind: intro_card
+  item: w.dars
+- kind: listen_select
+  prompt: w.dars
+  options:
+  - שיעור
+  - תרגיל
+  - שאלה
+  - משפט
+  answer: 0
+- kind: intro_card
+  item: c.biddi_a7assin
+- kind: intro_card
+  item: w.mustawaay
+- kind: tip_card
+  titleHe: "לשפר את הרמה"
+  bodyHe: |-
+    {ar:بدّي أحسّن} (בִּדִּי אַחַסִּן) = אני רוצה לשפר, ו-{ar:مستواي} (מֻסְתַוַאי) = הרמה שלי. ביחד: {ar:بدّي أحسّن مستواي بالعربي} (בִּדִּי אַחַסִּן מֻסְתַוַאי בִּלְעַרַבִּי) = אני רוצה לשפר את הרמה שלי בערבית.
+    - {ar:مستوى} (מֻסְתַוַא) = רמה. הסיומת {ar:ي} אומרת שלי, כמו ב-{ar:أختي} (אֻח'ְתִי) = אחותי. ה-{ar:ى} שבסוף המילה נכתבת {ar:ا} לפני הסיומת, והצליל אַ נשאר.
+    - {ar:مستواك} (מֻסְתַוַאכּ) = הרמה שלך, ולאישה {ar:مستواكِ} (מֻסְתַוַאכִּי).
+    מה שמבלבל: כבר מכירים את {ar:عشان أحكي أحسن} (עַשַּׁאן אַחְכִּי אַחְסַן) = כדי לדבר יותר טוב. {ar:أحسن} (אַחְסַן) = יותר טוב, ו-{ar:أحسّن} (אַחַסִּן) = שאשפר. אותן אותיות ושני דברים שונים: ב-{ar:أحسّن} יש שדה, וה-ס כפולה. משפרים, כדי שיהיה יותר טוב.
+  examples:
+  - ar: بدّي أحسّن مستواي بالعربي.
+    heTranslit: בִּדִּי אַחַסִּן מֻסְתַוַאי בִּלְעַרַבִּי.
+    meaningHe: אני רוצה לשפר את הרמה שלי בערבית.
+  - ar: مستواي منيح، بس بدّي أحكي أحسن.
+    heTranslit: מֻסְתַוַאי מְנִיח, בַּס בִּדִּי אַחְכִּי אַחְסַן.
+    meaningHe: הרמה שלי טובה, אבל אני רוצה לדבר יותר טוב.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: درس
+      heTranslit: דַרְס
+    he: שיעור
+  - ar:
+      ar: مستواي
+      heTranslit: מֻסְתַוַאי
+    he: הרמה שלי
+  - ar:
+      ar: بدّي أحسّن
+      heTranslit: בִּדִּי אַחַסִּן
+    he: אני רוצה לשפר
+  - ar:
+      ar: تمرين
+      heTranslit: תַמְרִין
+    he: תרגיל
+  - ar:
+      ar: جملة
+      heTranslit: ג'ֻמְלֶה
+    he: משפט
+- kind: fill_gap
+  sentence:
+    ar: بدّي أحسّن مستواي بالعربي.
+    heTranslit: בִּדִּי אַחַסִּן מֻסְתַוַאי בִּלְעַרַבִּי.
+  gapIndex: 1
+  options:
+  - أحسّن
+  - أحسن
+  - أحكي
+  answer: 0
+  meaningHe: אני רוצה לשפר את הרמה שלי בערבית.
+  explainHe: |-
+    {ar:أحسّن} (אַחַסִּן) = שאשפר, ולכן {ar:بدّي أحسّن مستواي} (בִּדִּי אַחַסִּן מֻסְתַוַאי) = אני רוצה לשפר את הרמה שלי.
+    שתי המילים האחרות לא מתאימות:
+    - {ar:أحسن} (אַחְסַן) = יותר טוב, בלי ס כפולה. "אני רוצה יותר טוב את הרמה שלי" זה לא משפט.
+    - {ar:أحكي} (אַחְכִּי) = שאדבר. "אני רוצה לדבר את הרמה שלי" גם זה לא משפט.
+- kind: intro_card
+  item: w.lameen
+- kind: tip_card
+  titleHe: "של מי?"
+  bodyHe: |-
+    {ar:لمين؟} (לְמִין?) = של מי? היא בנויה מ-{ar:ل} (לְ) ומ-{ar:مين} (מִין) = מי, בדיוק כמו "למי זה?" בעברית: {ar:لمين هاد الجوّال؟} (לְמִין הַאד אִלְג'ַוַּאל?) = של מי הנייד הזה?
+    גם בתשובה באה {ar:ل} לפני השם: {ar:هاد لكريم} (הַאד לְכַּרִים) = זה של כרים.
+    מה שמבלבל: {ar:مين هاد؟} (מִין הַאד?) = מי זה?, ו-{ar:لمين هاد؟} (לְמִין הַאד?) = של מי זה? רק האות שבהתחלה משנה את השאלה.
+  examples:
+  - ar: لمين هاد الجوّال؟
+    heTranslit: לְמִין הַאד אִלְג'ַוַּאל?
+    speaker: samira
+    meaningHe: של מי הנייד הזה?
+  - ar: هاد لكريم.
+    heTranslit: הַאד לְכַּרִים.
+    meaningHe: זה של כרים.
+- kind: listen_select
+  prompt:
+    ar: لمين هاد الجوّال؟
+    heTranslit: לְמִין הַאד אִלְג'ַוַּאל?
+    speaker: samira
+  options:
+  - של מי הנייד הזה?
+  - מי זה?
+  - איפה הנייד שלי?
+  - יש לך נייד?
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: عندي درس عربي هلّق، بدّي أحسّن مستواي.
+    heTranslit: עִנְדִי דַרְס עַרַבִּי הַלַּא, בִּדִּי אַחַסִּן מֻסְתַוַאי.
+  options:
+  - יש לי עכשיו שיעור ערבית, אני רוצה לשפר את הרמה שלי.
+  - יש לי עכשיו שיעור ערבית, והרמה שלי טובה.
+  - אין לי עכשיו שיעור, אבל אני רוצה לשפר את הרמה שלי.
+  - יש לי עכשיו תרגיל בערבית, והוא קשה.
+  answer: 0
+- kind: tile_build
+  promptHe: של מי הנייד הזה?
+  answer:
+    ar: لمين هاد الجوّال؟
+    heTranslit: לְמִין הַאד אִלְג'ַוַּאל?
+  distractors:
+  - مين
+  - مع
+  - هاي
+- kind: type_ar
+  promptHe: איך אומרים {b:הרמה שלי}?
+  answers:
+  - مستواي
+  answersTranslit:
+  - מֻסְתַוַאי
+  - מסתואי
+- kind: say_he_to_ar
+  promptHe: אני רוצה לשפר את הרמה שלי בערבית.
+  target:
+    ar: بدّي أحسّن مستواي بالعربي.
+    heTranslit: בִּדִּי אַחַסִּן מֻסְתַוַאי בִּלְעַרַבִּי.
+- kind: say_he_to_ar
+  promptHe: מתי השיעור?
+  target:
+    ar: إيمتى الدرس؟
+    heTranslit: אֵימְתַא אִדַּרְס?
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: أهلين! عندَك درس هلّق؟ / أهلين! عندِك درس هلّق؟
+      heTranslit: אַהְלֵין! עִנְדַכּ דַרְס הַלַּא? / אַהְלֵין! עִנְדִכּ דַרְס הַלַּא?
+      byGender:
+        m:
+          ar: أهلين! عندَك درس هلّق؟
+          heTranslit: אַהְלֵין! עִנְדַכּ דַרְס הַלַּא?
+        f:
+          ar: أهلين! عندِك درس هلّق؟
+          heTranslit: אַהְלֵין! עִנְדִכּ דַרְס הַלַּא?
+  - speaker: user
+    text:
+      ar: آه، عندي درس عربي هلّق.
+      heTranslit: אַהּ, עִנְדִי דַרְס עַרַבִּי הַלַּא.
+    userTask: say
+    hintHe: 'כן, יש לי עכשיו שיעור ערבית.'
+  - speaker: samira
+    text:
+      ar: ما شاء الله! مستواك منيح. / ما شاء الله! مستواكِ منيح.
+      heTranslit: מַאשַאלְלַה! מֻסְתַוַאכּ מְנִיח. / מַאשַאלְלַה! מֻסְתַוַאכִּי מְנִיח.
+      byGender:
+        m:
+          ar: ما شاء الله! مستواك منيح.
+          heTranslit: מַאשַאלְלַה! מֻסְתַוַאכּ מְנִיח.
+        f:
+          ar: ما شاء الله! مستواكِ منيح.
+          heTranslit: מַאשַאלְלַה! מֻסְתַוַאכִּי מְנִיח.
+  - speaker: user
+    text:
+      ar: شكرا، بس بدّي أحكي أحسن.
+      heTranslit: שֻכְּרַן, בַּס בִּדִּי אַחְכִּי אַחְסַן.
+    userTask: speak
+    hintHe: 'תודה, אבל אני רוצה לדבר יותר טוב.'
+  - speaker: samira
+    text:
+      ar: لمين هاد الجوّال؟
+      heTranslit: לְמִין הַאד אִלְג'ַוַּאל?
+  - speaker: user
+    text:
+      ar: هاد لكريم.
+      heTranslit: הַאד לְכַּרִים.
+    userTask: select
+    hintHe: 'זה של כרים.'
+    options:
+    - ar: هاد لكريم.
+      heTranslit: הַאד לְכַּרִים.
+    - ar: مع كريم.
+      heTranslit: מַע כַּרִים.
+    - ar: مين هاد؟
+      heTranslit: מִין הַאד?
+    answer: 0
+  - speaker: samira
+    text:
+      ar: طيّب، مع السلامة!
+      heTranslit: טַיֵּבּ, מַע אִסַּלַאמֶה!
+- kind: speak_respond
+  questionAudio:
+    ar: شو مستواك بالعربي؟ / شو مستواكِ بالعربي؟
+    heTranslit: שוּ מֻסְתַוַאכּ בִּלְעַרַבִּי? / שוּ מֻסְתַוַאכִּי בִּלְעַרַבִּי?
+    speaker: samira
+    byGender:
+      m:
+        ar: شو مستواك بالعربي؟
+        heTranslit: שוּ מֻסְתַוַאכּ בִּלְעַרַבִּי?
+      f:
+        ar: شو مستواكِ بالعربي؟
+        heTranslit: שוּ מֻסְתַוַאכִּי בִּלְעַרַבִּי?
+  expected:
+  - ar: مستواي منيح
+    heTranslit: מֻסְתַוַאי מְנִיח
+  - ar: بحكي عربيّ شوي
+    heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
+  - ar: بدّي أحسّن مستواي
+    heTranslit: בִּדִּי אַחַסִּן מֻסְתַוַאי
+  promptHe: 'סמירה שואלת מה הרמה שלך בערבית. {ענה|עני} לה.'

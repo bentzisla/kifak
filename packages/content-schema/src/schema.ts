@@ -135,6 +135,9 @@ export const Unit = z.strictObject({
   grammarTip: z.strictObject({ titleHe: z.string(), bodyHe: z.string(), examples: z.array(ArText) }).optional(),
   cultureCards: z.array(z.strictObject({ titleHe: z.string(), bodyHe: z.string() })).optional(),
   lessons: z.array(z.string()),
+  // ADR 0035 §3, ADR 0036 §4: extension lessons, off the path (`lessons` is the path). Their files sit next to the unit's
+  // lessons; ids follow on from the path lessons' (u21.l9, u21.l10…). Older apps never read them (bundle: `extrasData`).
+  extras: z.array(z.string()).optional(),
   checkpoint: SpeakingChallenge.optional(),
   // ADR 0015 §1a: each character (and a story's narrator) speaks with its own voice; clip keys `char:<id>|…` (schema 5).
   characterVoices: z.boolean().optional(),
@@ -296,3 +299,23 @@ export const Character = z.strictObject({
   avatar: z.string().optional(),
 });
 export type Character = z.infer<typeof Character>;
+
+/**
+ * A speaking goal (ADR 0036 §2, ADR 0035 §4): something a speaker at the level does in a conversation, drawn on the path
+ * after its last unit. `content/reference/speaking-goals.yaml`; the validator checks the rules (ranges, order, taught
+ * sentences).
+ */
+export const SpeakingGoal = z.strictObject({
+  /** `a2.yesterday`: the level in lower case, a dot, then [a-z0-9.-]. */
+  id: z.string().regex(/^(a1|a2|b1|b2)\.[a-z0-9][a-z0-9.-]*$/),
+  level: z.enum(["A1", "A2", "B1", "B2"]),
+  /** The task, in the infinitive (no gender): "לספר מה עשית אתמול, ומה לא". */
+  he: z.string().min(1),
+  /** The units that teach it, in path order; the goal is reached when every path step of them is done. */
+  units: z.array(z.string()).min(1),
+  /** One of `units` whose checkpoint asks for the task. */
+  checkpoint: z.string().optional(),
+  /** One or two lexicon items that do the task, taught by a path lesson at or before the last unit. */
+  say: z.array(ItemId).min(1).max(2),
+});
+export type SpeakingGoal = z.infer<typeof SpeakingGoal>;

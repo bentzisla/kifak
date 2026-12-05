@@ -830,3 +830,64 @@ items:
   tags:
   - u10
   reviewStatus: draft
+# ADR 0023 catch-up (u10.l10): three market words of the teacher (third pass §5): باقي "the rest" from her lesson of
+# 2026-12-02 (ADR 0030), نوع and أنواع from her older tabs; and بيستاهل "it's worth it", a core row of the level list
+# that waited for u10 (ADR 0035).
+- id: w.naw3
+  kind: word
+  importance: 2
+  text:
+    ar: نوع
+    heTranslit: נוֹע
+  he:
+  - סוג
+  pos: noun
+  audio: []
+  introducedIn: u10.l10
+  tags:
+  - u10
+  reviewStatus: draft
+- id: w.anwaa3
+  kind: word
+  importance: 3
+  text:
+    ar: أنواع
+    heTranslit: אַנְוַאע
+  he:
+  - סוגים
+  pos: noun
+  audio: []
+  introducedIn: u10.l10
+  tags:
+  - u10
+  reviewStatus: draft
+- id: w.baa2i
+  kind: word
+  importance: 2
+  text:
+    ar: باقي
+    heTranslit: בַּאאִי
+  he:
+  - השאר, מה שנשאר
+  pos: noun
+  audio: []
+  introducedIn: u10.l10
+  tags:
+  - u10
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
+# TODO(native): بيستاهل (בְּיִסְתַאהַל) "it's worth it", as in غالي، بس بيستاهل; or حرزان / مش حرزانة (the level list's note)?
+- id: c.byistahal
+  kind: chunk
+  importance: 2
+  text:
+    ar: بيستاهل
+    heTranslit: בְּיִסְתַאהַל
+  he:
+  - שווה את זה, כדאי
+  pos: verb
+  audio: []
+  introducedIn: u10.l10
+  tags:
+  - u10
+  reviewStatus: draft

@@ -2,7 +2,7 @@
 
 [ADR 0030](../adr/0030-teacher-forms-are-native-approved.md): an item is `reviewStatus: native_approved`, `reviewedBy: teacher-galilee` when its taught Arabic is a form Ben's teacher wrote or said and her lesson notes record it. The mark covers the Arabic form and its meaning, not the transliteration, the clip, the variants or the sentences. She speaks Galilee Arabic.
 
-**180 items**: 83 from the first pass (2026-11-14) over the two notes files ([first pass](audit/native-teacher-2026-10-23.md), [second pass](audit/native-teacher-2026-11-03.md)), 93 from matching her whole notebook word by word (2026-11-28, [notebook match](audit/native-teacher-notebook-2026-11-28.md); rows whose note starts with "notebook"), and 4 from her lesson of 2026-12-02 ([third pass](audit/native-teacher-2026-12-02.md); rows whose note starts with "2026-12-02"). Add a row in the PR that marks an item; remove it in the PR that edits the item's Arabic.
+**184 items**: 83 from the first pass (2026-11-14) over the two notes files ([first pass](audit/native-teacher-2026-10-23.md), [second pass](audit/native-teacher-2026-11-03.md)), 93 from matching her whole notebook word by word (2026-11-28, [notebook match](audit/native-teacher-notebook-2026-11-28.md); rows whose note starts with "notebook"), 4 from her lesson of 2026-12-02 ([third pass](audit/native-teacher-2026-12-02.md); rows whose note starts with "2026-12-02"), and 4 that the catch-up lessons for her words (third pass §5) teach in the form her notes record: 2 from the first pass's new material, 2 from her lesson of 2026-12-02. Her other §5 words that her notes record (تعارف, ترجمة, بسطة, وجه الصبح, على بين, حلقة) are extension words ([sort of 2026-12-05](audit/core-extension-sort-2026-12-05.md)) and get their rows with the extension lessons that teach them (ADR 0035). Add a row in the PR that marks an item; remove it in the PR that edits the item's Arabic.
 
 | Item | First taught | Taught form | The note that supports it |
 |---|---|---|---|
@@ -70,6 +70,7 @@
 | `c.mafhoom` | u08.l8 | مفهوم | first pass, new material, "Classroom words" |
 | `w.tamreen` | u08.l8 | تمرين | first pass, new material, "Classroom words" |
 | `w.waadeh` | u08.l8 | واضح | first pass, new material, "Classroom words" |
+| `w.dars` | u08.l10 | درس | first pass, new material, "Classroom words" (درس / دروس) |
 | `w.khubz` | u09.l1 | خبز | notebook, "Sounds" |
 | `c.sahhteen` | u09.l3 | صحّتين | first pass, "She also confirmed, with no change" |
 | `w.zaaki` | u09.l3 | زاكي / زاكية | notebook, "Pronouns" |
@@ -85,6 +86,7 @@
 | `w.amees` | u10.l9 | قميص | first pass, new material, "Travel (Greece)" |
 | `w.shante` | u10.l9 | شنطة | first pass, new material, "Travel (Greece)" |
 | `w.awa3i` | u10.l9 | أواعي | notebook, "Holidays" |
+| `w.baa2i` | u10.l10 | باقي | 2026-12-02: باقي "the rest" |
 | `w.sa3a` | u11.l1 | ساعة | first pass, "She also confirmed, with no change" |
 | `w.elduhr` | u11.l2 | الظهر | first pass, "Applied to the course", row `w.leel` |
 | `w.elmasa` | u11.l2 | المسا | first pass, "Applied to the course", row `w.leel` |
@@ -109,6 +111,7 @@
 | `w.shahreen` | u11.l9 | شهرين | first pass, new material, "Time"; second pass, row G7 |
 | `w.sinteen` | u11.l9 | سنتين | first pass, "Applied to the course", row `w.sana`; first pass, new material, "Time"; second pass, row G7 |
 | `w.usbu3een` | u11.l9 | أسبوعين | first pass, new material, "Time"; second pass, row G7 |
+| `c.ma_3ada` | u11.l10 | ما عدا | first pass, new material, "Time" |
 | `w.shughol` | u12.l1 | شغل | notebook, "How are you and getting to know someone" |
 | `w.shirke` | u12.l1 | شركة | notebook, "Pronouns" |
 | `w.ibri` | u12.l2 | عبراني | first pass, "Later the same day" |
@@ -186,6 +189,7 @@
 | `w.mawdoo3` | u31.l1 | موضوع | first pass, new material, "Classroom words" |
 | `c.awwal_marra` | u32.l1 | أوّل مرّة | notebook, "Words from the lesson" |
 | `w.waja3` | u32.l2 | وجع | notebook, "Words from the lesson" |
+| `w.tareeqa` | u34.l14 | طريقة | 2026-12-02: طَريقة "a way, a method", beside طَريق "a road" |
 
 ## Looked at and not marked
 

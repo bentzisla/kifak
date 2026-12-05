@@ -85,6 +85,9 @@ let itemHintChecked = false;
 async function openRow(id) {
   const close = p.locator('[data-testid="whats-new-close"]:visible').first();
   if (await close.count()) await close.click({ timeout: 2000 }).catch(() => {});
+  // A session that closes a level leads to its level end (ADR 0036 §7): close it, back to Today.
+  const levelEnd = p.locator('[data-testid="level-end-close"]:visible').first();
+  if (await levelEnd.count()) { await levelEnd.click({ timeout: 2000 }).catch(() => {}); await pause(600); }
   // The rows live on the path tab since the 2026-11 redesign.
   if (!(await p.locator(`[data-testid="lesson-row-${id}"]:visible`).count()) && (await p.locator('[data-testid="tab-path"]:visible').count())) {
     await p.locator('[data-testid="tab-path"]:visible').first().click(); await pause(600);

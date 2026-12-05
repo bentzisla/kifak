@@ -756,3 +756,64 @@ items:
   tags:
   - u08
   reviewStatus: draft
+# ADR 0023 catch-up (u08.l10): the teacher's درس "a lesson" (notes of 2026-10-23: درس / دروس, ADR 0030), and three core
+# rows of the level list that waited for u08 (ADR 0035): لمين "whose", مستوى "a level", taught as مستواي "my level" (as
+# أبوي teaches أب), and حسّن "to improve", taught as بدّي أحسّن.
+- id: w.dars
+  kind: word
+  importance: 2
+  text:
+    ar: درس
+    heTranslit: דַרְס
+  he:
+    - שיעור
+  pos: noun
+  audio: []
+  introducedIn: u08.l10
+  tags:
+    - u08
+  reviewStatus: native_approved
+  reviewedBy: teacher-galilee
+- id: w.lameen
+  kind: word
+  importance: 2
+  text:
+    ar: لمين
+    heTranslit: לְמִין
+  he:
+  - של מי?
+  pos: pron
+  audio: []
+  introducedIn: u08.l10
+  tags:
+  - u08
+  reviewStatus: draft
+- id: w.mustawaay
+  kind: word
+  importance: 2
+  text:
+    ar: مستواي
+    heTranslit: מֻסְתַוַאי
+  he:
+  - הרמה שלי
+  pos: noun
+  audio: []
+  introducedIn: u08.l10
+  tags:
+  - u08
+  reviewStatus: draft
+# TODO(native): بدّي أحسّن (אַחַסִּן) "I want to improve", as in بدّي أحسّن مستواي بالعربي: the everyday verb, or بدّي أقوّي?
+- id: c.biddi_a7assin
+  kind: chunk
+  importance: 2
+  text:
+    ar: بدّي أحسّن
+    heTranslit: בִּדִּי אַחַסִּן
+  he:
+  - אני רוצה לשפר
+  pos: verb
+  audio: []
+  introducedIn: u08.l10
+  tags:
+  - u08
+  reviewStatus: draft
