@@ -1,0 +1,116 @@
+# Speaking goals (ADR 0036 §2, ADR 0035 §4): what a speaker at each level does in spoken Levantine Arabic, 4–6 per
+# level, in path order. Checked by tools/validate-content (speaking-goals.mjs).
+#   he:         the task, in the infinitive (no gender): something to do in a conversation, never a grammar name. One
+#               line of a phone path, about 40 characters.
+#   units:      the units that teach it. The goal is reached when every path step of them is done, and the path draws
+#               it after the last one. Every written unit (u01–u34) leads to a goal, so the lessons left to the next
+#               goal are all the lessons on the way to it.
+#   checkpoint: the last unit's checkpoint, where it asks for the task. u16's (CP2) asks for the tasks of
+#               a1.restaurant-market and a1.work-home, which end before it, so no goal names it.
+#   say:        one or two lexicon items that do the task, taught by a path lesson at or before the last unit: whole
+#               utterances with no blank, whose first meaning reads right for a man and for a woman.
+# B1's last two goals name units that are not written yet (u36, u41 and u42 are titles in course.yaml; ADR 0034). Their
+# say is the taught sentence the unit grows out of (docs/07-syllabus.md §3): give each the unit's own sentence when the
+# unit is written, and look again then at how B1 is cut (u35 and u37–u40 lead to no goal).
+goals:
+  # A1 (u01–u16): a first conversation, and getting things done in a café, a market and on the way.
+  - id: a1.introduce
+    level: A1
+    he: לברך, לשאול מה נשמע ולהציג את עצמך
+    units: [u01, u02]
+    checkpoint: u02
+    say: [c.marhaba, c.shu_ismak]
+  - id: a1.cafe
+    level: A1
+    he: להזמין קפה, ולברר אם יש, איפה וכמה
+    units: [u03, u04, u05, u06]
+    checkpoint: u06
+    say: [c.ween_elhammam, w.addesh]
+  - id: a1.family-questions
+    level: A1
+    he: לספר על המשפחה, ולשאול מי, מה ולמה
+    units: [u07, u08]
+    checkpoint: u08
+    say: [c.shu_elakhbar, c.endak_wlad]
+  - id: a1.restaurant-market
+    level: A1
+    he: להזמין במסעדה, לקנות בשוק ולקבוע פגישה
+    units: [u09, u10, u11]
+    say: [c.alhisaab, c.fi_arkhas]
+  - id: a1.work-home
+    level: A1
+    he: לספר על העבודה והבית, ולשאול איך מגיעים
+    units: [u12, u13, u14]
+    say: [c.shu_shughlak, c.biddi_arawweh]
+  - id: a1.phone-health
+    level: A1
+    he: לנהל שיחת טלפון קצרה, ולומר מה כואב
+    units: [u15, u16]
+    say: [c.meen_ma3i, c.endi_sukhune]
+
+  # A2 (u17–u24): yesterday, tomorrow, people and places, and a short story told in order.
+  - id: a2.yesterday
+    level: A2
+    he: לספר מה עשית אתמול, ומה לא
+    units: [u17, u18, u19]
+    say: [c.ishtaghalt, c.lissa_ma_akalt]
+  - id: a2.plans
+    level: A2
+    he: לתכנן את מחר ואת השבוע הבא
+    units: [u20]
+    say: [c.shu_rah_ta3mal, c.nawi_arooh]
+  - id: a2.describe
+    level: A2
+    he: לתאר אנשים ומקומות, ולהשוות ביניהם
+    units: [u21]
+    say: [c.shu_shaklo]
+  - id: a2.how-it-was
+    level: A2
+    he: לספר איך היה, ומה היית עושה פעם
+    units: [u22]
+    say: [c.ween_kunt, c.keef_kaan]
+  - id: a2.permission
+    level: A2
+    he: לבקש רשות, לקבוע תור ולומר מה צריך
+    units: [u23]
+    say: [c.mumkin_adkhul, c.biddi_a3mal_maw3ed]
+  - id: a2.story
+    level: A2
+    he: לספר סיפור קצר על עצמך, לפי הסדר
+    units: [u24]
+    checkpoint: u24
+    say: [c.awwal_shi, c.3ashaan_hek]
+
+  # B1 (u25–u42): manners and opinions, work and the clinic, then conditions, what someone said and a whole experience.
+  - id: b1.guest
+    level: B1
+    he: להתארח בבית ערבי, ולברך בחגים ובשמחות
+    units: [u25, u26, u27]
+    say: [c.la_tghallib_halak, c.mabrook]
+  - id: b1.opinion
+    level: B1
+    he: להביע דעה, ולהתלונן בלי לריב
+    units: [u28, u29, u30]
+    say: [c.bra2yi, c.mish_ma3ool]
+  - id: b1.work-clinic
+    level: B1
+    he: להשתתף בישיבה בעבודה, ולהסתדר במרפאה
+    units: [u31, u32]
+    checkpoint: u32
+    say: [c.yalla_nballish, c.min_emta]
+  - id: b1.now
+    level: B1
+    he: לספר מה קורה עכשיו, ולתת הוראות
+    units: [u33, u34]
+    say: [c.shu_3am_bta3mal, c.la_tinsa]
+  - id: b1.if
+    level: B1
+    he: לתכנן לפי מה שיקרה, ולחלום בקול
+    units: [u36]
+    say: [c.iza_biddak]   # stands in until u36 is written
+  - id: b1.experience
+    level: B1
+    he: לספר חוויה ומה אמרו לך, גם כשמילה בורחת
+    units: [u41, u42]
+    checkpoint: u42
+    say: [c.saarli_sa3a_bastanna]   # stands in until u41 and u42 are written
