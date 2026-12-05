@@ -9,6 +9,8 @@
 import {
   addSpokenAnswers,
   CHALLENGE_WINDOW_SIZE,
+  LINE_CEFR_LEVELS,
+  LINE_LEVELS,
   MAX_CHALLENGE_LEVEL,
   SKILLS,
   emptyChallengeState,
@@ -16,6 +18,8 @@ import {
   type ChallengeSample,
   type ChallengeState,
   type LatencySample,
+  type LineCefrLevel,
+  type LineLevel,
   type LocalDay,
 } from '@app/core';
 
@@ -29,6 +33,8 @@ export const NUDGE_PREFS_KEY = 'nudge_prefs';
 export const SPOKEN_BY_DAY_KEY = 'spoken_by_day';
 export const HINT_COST_SEEN_KEY = 'hint_cost_seen';
 export const AUDIO_SPEED_KEY = 'audio_speed';
+export const EXTRAS_IN_PATH_KEY = 'extras_in_path';
+export const LEVEL_ENDS_SEEN_KEY = 'level_ends_seen';
 
 /** The history keeps this many of the most recent samples (`medianLatenciesByKind` only looks at the last 50 per kind). */
 export const LATENCY_HISTORY_MAX = 300;
@@ -189,4 +195,40 @@ export async function loadSpokenByDay(r: ProgressRepo): Promise<Record<LocalDay,
 export async function appendSpokenAnswers(r: ProgressRepo, day: LocalDay, count: number | undefined): Promise<void> {
   if (!count || count <= 0) return;
   await r.setKv(SPOKEN_BY_DAY_KEY, JSON.stringify(addSpokenAnswers(await loadSpokenByDay(r), day, count)));
+}
+
+/** A stored list of levels (JSON text): the `allowed` ones, each once, in line order; anything else reads as none. */
+function parseLevels<L extends LineLevel>(raw: string | null, allowed: readonly L[]): L[] {
+  const parsed = parseJson(raw);
+  if (!Array.isArray(parsed)) return [];
+  return allowed.filter((level) => parsed.includes(level));
+}
+
+/**
+ * ADR 0036 §6: the levels whose extension lessons the learner put in the path ("בתוך המסלול שלי"); every other level keeps
+ * them beside it, the default. Device-only, never synced (like the audio speed).
+ */
+export function parseExtrasInPath(raw: string | null): LineLevel[] {
+  return parseLevels(raw, LINE_LEVELS);
+}
+
+export async function loadExtrasInPath(r: ProgressRepo): Promise<LineLevel[]> {
+  return parseExtrasInPath(await r.getKv(EXTRAS_IN_PATH_KEY));
+}
+
+export async function saveExtrasInPath(r: ProgressRepo, levels: readonly LineLevel[]): Promise<void> {
+  await r.setKv(EXTRAS_IN_PATH_KEY, JSON.stringify(LINE_LEVELS.filter((level) => levels.includes(level))));
+}
+
+/** ADR 0036 §7: the CEFR levels whose level end was shown (it shows once). Device-only, never synced. */
+export function parseLevelEndsSeen(raw: string | null): LineCefrLevel[] {
+  return parseLevels(raw, LINE_CEFR_LEVELS);
+}
+
+export async function loadLevelEndsSeen(r: ProgressRepo): Promise<LineCefrLevel[]> {
+  return parseLevelEndsSeen(await r.getKv(LEVEL_ENDS_SEEN_KEY));
+}
+
+export async function saveLevelEndsSeen(r: ProgressRepo, levels: readonly LineCefrLevel[]): Promise<void> {
+  await r.setKv(LEVEL_ENDS_SEEN_KEY, JSON.stringify(LINE_CEFR_LEVELS.filter((level) => levels.includes(level))));
 }

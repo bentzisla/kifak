@@ -1,7 +1,9 @@
-import { resolve } from "node:path";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { lessonOrder } from "@app/content-schema";
-import { buildBundle } from "./build";
+import { buildBundle, readLevelVocab, readSpeakingGoals } from "./build";
 
 const bundle = buildBundle(resolve(__dirname, "../../../content"));
 
@@ -22,5 +24,69 @@ describe("buildBundle (real content)", () => {
   it("passes heExamples through (one Hebrew meaning per example)", () => {
     const item = bundle.lexicon["g.feel_agree"]!;
     expect(item.heExamples).toHaveLength(item.text.ar.split(" · ").length);
+  });
+});
+
+describe("readLevelVocab", () => {
+  it("leaves extension words out, so a level is proven on its core words (ADR 0035 §4)", () => {
+    const dir = mkdtempSync(join(tmpdir(), "level-vocab-"));
+    try {
+      mkdirSync(join(dir, "reference"));
+      writeFileSync(
+        join(dir, "reference", "level-vocab.yaml"),
+        [
+          "verifiable: [A1]",
+          "words:",
+          "  - { level: A1, ar: السلام, he: שלום, items: [w.salam] }",
+          "  - { level: A1, ar: هدول, he: אלה, catchUp: u01 }",
+          "  - { level: A1, ar: جوز, he: אגוזים, items: [w.joz], extra: true }",
+          "  - { level: A1, ar: متحف, he: מוזיאון, extra: true }",
+          "",
+        ].join("\n"),
+      );
+      expect(readLevelVocab(dir)).toEqual({
+        verifiable: ["A1"],
+        words: [
+          { level: "A1", items: ["w.salam"] },
+          { level: "A1", items: [] },
+        ],
+      });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("extension lessons and speaking goals (ADR 0035 §3, ADR 0036)", () => {
+  it("compiles a unit's extras into extrasData, off the path, and reads the goals file", () => {
+    const dir = mkdtempSync(join(tmpdir(), "extras-"));
+    try {
+      cpSync(resolve(__dirname, "../../../content"), dir, { recursive: true });
+      const unitFile = join(dir, "units", "u01-greetings", "unit.yaml");
+      writeFileSync(unitFile, readFileSync(unitFile, "utf8").replace("- l8\ncheckpoint:", "extras:\n- l8\ncheckpoint:"));
+      writeFileSync(
+        join(dir, "reference", "speaking-goals.yaml"),
+        ["goals:", "  - { id: a1.greet, level: A1, he: לברך ולשאול מה שלום, units: [u01], checkpoint: u01, say: [c.kifak] }", ""].join("\n"),
+      );
+      const built = buildBundle(dir);
+      const u01 = built.units.find((u) => u.id === "u01")!;
+      expect(u01.lessonsData.map((l) => l.id)).not.toContain("u01.l8");
+      expect(u01.extrasData?.map((l) => l.id)).toEqual(["u01.l8"]);
+      expect(lessonOrder(built)).not.toContain("u01.l8");
+      expect(built.speakingGoals).toEqual([{ id: "a1.greet", level: "A1", he: "לברך ולשאול מה שלום", units: ["u01"], checkpoint: "u01", say: ["c.kifak"] }]);
+      expect(readSpeakingGoals(dir)).toEqual(built.speakingGoals);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("leaves extrasData and speakingGoals out when there are none", () => {
+    const dir = mkdtempSync(join(tmpdir(), "no-goals-"));
+    try {
+      expect(readSpeakingGoals(dir)).toBeUndefined();
+      expect(bundle.units.every((u) => u.extrasData === undefined || u.extrasData.length > 0)).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

@@ -15,10 +15,14 @@ content/
   characters.yaml             # { characters: Character[] } (wrapper required): recurring cast (samira, abu_samir, umm_samir, karim, judy, sawwaq, user); the file is required
   lint/
     msa-blocklist.yaml        # MSA → colloquial replacements + regex rules (missing file = warning, MSA lint skipped)
+  reference/
+    level-vocab.yaml          # ADR 0022: each level's words; `extra: true` marks an extension word (ADR 0035 §2)
+    speaking-goals.yaml       # ADR 0036 §2: { goals: SpeakingGoal[] } (§2), 4–6 per level, in path order; optional
   units/
     u01-greetings/            # `<unitId>-<slug>`, named by `dir` in course.yaml
       unit.yaml               # Unit (§2): metadata, frames, grammar tip, culture cards, checkpoint
       l1.yaml … l5.yaml       # Lesson: ordered exercise lists; u09–u24 also l6.yaml (type: story, ADR 0013/0014)
+      l9.yaml …               # the unit's extension lessons (`extras`, ADR 0035 §3), keys following the path lessons'
       deep.yaml               # optional { chapters: DeepChapter[] }: the unit's deep-lesson chapters (ADR 0026), compiled into the unit as `deepChapters`
 ```
 
@@ -81,10 +85,20 @@ interface Unit {               // content/units/<dir>/unit.yaml
   grammarTip?: { titleHe: string; bodyHe: string; examples: ArText[] }; // bodyHe ≤ 40 words (validator error); required for any `grammar_tip` exercise in the unit's lessons
   cultureCards?: { titleHe: string; bodyHe: string }[];
   lessons: string[];           // ["l1", …]; non-empty; every listed file must exist; a lesson file not listed is a validator warning
+  extras?: string[];           // ADR 0035 §3: the unit's extension lessons, off the path (["l9", "l10"], keys following `lessons`, none on both lists): extension words of its topic. Compiled into the bundle as `extrasData`, apart from `lessonsData` (the path), so an older app never sees them; no schema version change. Not in Section 0
   checkpoint?: SpeakingChallenge;
   characterVoices?: boolean;   // ADR 0015 §1a: each character (and a story's narrator) speaks with its own voice: clip key `char:<id>|ttsText`; allowed on any unit (§1c, switched on with its picked takes), required from u27 (validator); schema 5
   readingDrill?: boolean;      // ADR 0025 §6: a reading unit (r01–r06): the Arabic prompt's transliteration and gloss stay hidden until answered, and a transliteration answer with a wrong letter is wrong (no "almost"); schema 7
   newLetters?: string[];       // ADR 0025 §4: the letters a reading unit teaches; a reading lesson may only use letters of its unit or an earlier reading unit (validator)
+}
+
+interface SpeakingGoal {       // content/reference/speaking-goals.yaml, ADR 0036 §2 (ADR 0035 §4); compiled into the bundle and the core pack as `speakingGoals`
+  id: string;                  // "a2.yesterday": the level in lower case, a dot, then [a-z0-9.-]; unique
+  level: "A1" | "A2" | "B1" | "B2";
+  he: string;                  // the task, in the infinitive (no gender, no markup, no Arabic): "לספר מה עשית אתמול, ומה לא"; one line of the path (≤ 48 characters, a warning past 40)
+  units: string[];             // the units that teach it, in path order, inside the level's range (A1 u01–u16, A2 u17–u24, B1 u25–u42, B2 u43–u62); each unit in one goal at most. Reached when every path step of them is done; the path draws it after the last one
+  checkpoint?: string;         // one of `units` whose checkpoint asks for the task
+  say: ItemId[];               // one or two lexicon items that do the task, taught by a path lesson at or before the last unit (not by an extension lesson); the app shows their Arabic in the learner's gender
 }
 
 interface Lesson {             // content/units/<dir>/<key>.yaml
@@ -231,7 +245,9 @@ author/LLM writes YAML ─▶ validate-content (hand-written structure + lint + 
 - Every lexicon item has an object `text`, a non-empty `he`, an array `audio`, a valid `kind`, a valid `reviewStatus`, an `introducedIn` of the form `uNN.lN`, and an `importance` (when present) that is an integer 1–5. A lexicon item with `byGender` whose `he` names a third person (הוא, היא, לו, לה, שלו, שלה …) or whose two forms differ as a third person (عنده / عندها, راح / راحت, بيقدر / بتقدر) is an error: `byGender` follows the learner, so such an item is written as "A / B" (CC-X01).
 - Every item tested in a lesson (through `intro_card.item` and an item-id `prompt` / `audio`) is `introducedIn` that lesson or an earlier one, and a `newItem` is not used before its own `intro_card`. An `intro_card` of an item `introducedIn` a later lesson is an error too (TCP-04, 2026-10-26: the card would teach what FSRS and warm-ups still treat as unseen).
 - `introducedIn` and the lessons' `newItems` agree: the lesson an item names lists it in `newItems`, and a lesson's `newItem` names that lesson (items in a unit's `frames` need no lesson).
-- Level vocabulary (ADR 0022, `reference/level-vocab.yaml`): every word has exactly one of `items` (existing lexicon ids), `plan` (a unit that does not exist yet) or `catchUp` (an existing unit whose catch-up lesson will teach it, ADR 0023); a `plan` after the level's last unit needs `late: true` (and `late` within the level is an error); once a unit of a level's section exists, the level has words; the file is required once a unit from u09 on exists. `verifiable` (optional) lists levels of the file whose list is complete, for the app's proven level ([ADR 0027](adr/0027-cefr-levels-two-markers.md)). Warnings: per level, how many words reach a learner after its last unit, and how many wait for a catch-up lesson.
+- Level vocabulary (ADR 0022, `reference/level-vocab.yaml`): every core word has exactly one of `items` (existing lexicon ids), `plan` (a unit that does not exist yet) or `catchUp` (an existing unit whose catch-up lesson will teach it, ADR 0023); a `plan` after the level's last unit needs `late: true` (and `late` within the level is an error); once a unit of a level's section exists, the level has core words; the file is required once a unit from u09 on exists. A word with `extra: true` is an extension word ([ADR 0035](adr/0035-speaking-path-and-extension-words.md) §2): it has at most one of `items`, `plan` or `catchUp` (the unit of its topic), never `late` or `belongs`, and it is in none of the counts; `extra` is `true` or absent. The bundle leaves extension words out, so the proven level counts core words only. `verifiable` (optional) lists levels of the file whose list is complete, for the app's proven level ([ADR 0027](adr/0027-cefr-levels-two-markers.md)). Warnings: per level, how many core words reach a learner after its last unit, and how many wait for a catch-up lesson.
+- Extension lessons (ADR 0035 §3, `extras`): each key is a lesson file like `l9`, listed once, never also in `lessons`, and none in Section 0. An extension lesson follows every lesson rule above and below. Its items stay off the path: a path lesson never tests, shows or teaches an item that only an extension lesson introduces, and an extension lesson uses the path (all of it up to its unit's end) and its own unit's earlier extension lessons only. A core word of the level list (no `extra: true`) taught only by extension lessons is an error. Errors.
+- Speaking goals (ADR 0036 §2, `reference/speaking-goals.yaml`, optional; `tools/validate-content/speaking-goals.mjs`): the file is `{ goals: [...] }` with only the keys of `SpeakingGoal` (§2); ids follow the pattern, start with their level and are unique; `he` as in §2; `units` are units of `course.yaml` (written or not) inside the level's range, in path order, each unit in one goal at most; the goals are in path order by their last unit; `checkpoint` is one of the goal's units and has a checkpoint; `say` has one or two existing lexicon items, introduced by a path lesson of a course unit at or before the goal's last unit; 4–6 goals per level that has any. Errors, except a `he` longer than 40 characters (a warning).
 - `course.yaml` `sections[].units` and the directories under `units/` agree: every listed `dir` exists and is `<id>` or `<id>-<name>`, every directory is listed, ids and dirs are unique, and `unit.yaml` `id` equals the listed id. A listed unit without `dir` is a placeholder. `enabledExerciseKinds`, when present, restricts the kinds an exercise may have; an unknown kind is always an error.
 - Unit: a non-empty `lessons` list whose files all exist, lesson `id` = `<unit id>.<file key>`, a valid lesson `type`, `grammarTip.bodyHe` ≤ 40 words, a `grammar_tip` exercise only in a unit that has a `grammarTip`, `characterVoices` a boolean, set to true from u27 (ADR 0015 §1a; an earlier unit may set it, §1c).
 

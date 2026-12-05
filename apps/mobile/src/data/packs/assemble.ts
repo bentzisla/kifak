@@ -66,7 +66,9 @@ function unitProblem(pack: unknown): string | undefined {
   if (!Array.isArray(unit.lessonsData)) return 'its unit has no lessonsData';
   // Packs built by a newer app can use exercise kinds this app has no player for: the whole unit is left out and the
   // bundled one is used (a half-playable unit is worse than the older one).
-  for (const lesson of unit.lessonsData as unknown[]) {
+  // Extension lessons (ADR 0035 §3) are played from the unit too, so they are held to the same rule.
+  const extras = Array.isArray(unit.extrasData) ? (unit.extrasData as unknown[]) : [];
+  for (const lesson of [...(unit.lessonsData as unknown[]), ...extras]) {
     const exercises = isRecord(lesson) ? lesson.exercises : undefined;
     if (!Array.isArray(exercises)) continue;
     for (const ex of exercises as unknown[]) {
@@ -160,6 +162,7 @@ export function assembleCourseWithReport(bundled: CourseBundle, packs: LoadedPac
   }
   for (const [id, unit] of byId) if (!placed.has(id)) units.push(unit);
 
+  const goals = core && Array.isArray(core.speakingGoals) ? core.speakingGoals : bundled.speakingGoals;
   used.core = core !== undefined;
   used.lexicon = lexicon !== undefined;
   used.units = [...downloaded.keys()];
@@ -172,6 +175,8 @@ export function assembleCourseWithReport(bundled: CourseBundle, packs: LoadedPac
       units,
       // ADR 0027 §2: the level word list comes only with the app's own build; packs do not carry it.
       ...(bundled.levelVocab ? { levelVocab: bundled.levelVocab } : {}),
+      // ADR 0036 §2: the goals of a downloaded core (so a unit that arrives as a pack brings its goal), else the bundled ones.
+      ...(goals ? { speakingGoals: goals } : {}),
     },
     ignored,
     used,

@@ -1,7 +1,19 @@
+import { LINE_CEFR_LEVELS, LINE_LEVELS, type LineCefrLevel, type LineLevel } from '@app/core';
 import type { StateCreator } from 'zustand';
 
 import { buildPath } from '../content';
-import { defaultNudgePrefs, loadEggDiscoveries, saveAudioSpeed, saveEggDiscoveries, saveHintCostSeen, saveNudgePrefs, type AudioSpeed, type NudgePrefs } from '../deviceState';
+import {
+  defaultNudgePrefs,
+  loadEggDiscoveries,
+  saveAudioSpeed,
+  saveEggDiscoveries,
+  saveExtrasInPath,
+  saveHintCostSeen,
+  saveLevelEndsSeen,
+  saveNudgePrefs,
+  type AudioSpeed,
+  type NudgePrefs,
+} from '../deviceState';
 import { newId } from '../ids';
 import { saveUsageConsent } from '../usage';
 import { loadPathState } from '../persist';
@@ -45,6 +57,17 @@ export type PrefsSlice = {
    */
   usageConsent: boolean;
   setUsageConsent(on: boolean): Promise<void>;
+
+  /**
+   * ADR 0036 §6: the levels whose extension lessons are in the learner's path (Continue plays them once the goal of their
+   * unit is reached), in line order; every other level keeps them beside the path, the default. Device-only, never synced.
+   */
+  extrasInPath: LineLevel[];
+  setExtrasInPath(level: LineLevel, on: boolean): Promise<void>;
+
+  /** ADR 0036 §7: the levels whose level end was shown (it shows once each). Device-only, never synced. */
+  levelEndsSeen: LineCefrLevel[];
+  markLevelEndSeen(level: LineCefrLevel): Promise<void>;
 };
 
 export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set, get) => ({
@@ -53,6 +76,8 @@ export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set
   hintCostSeen: false,
   audioSpeed: 'normal',
   usageConsent: true,
+  extrasInPath: [],
+  levelEndsSeen: [],
 
   async completeOnboarding(partial) {
     const prefs: UserPrefs = { ...get().prefs, ...partial, onboarded: true };
@@ -117,6 +142,22 @@ export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set
   async setUsageConsent(on) {
     set({ usageConsent: on });
     await saveUsageConsent(getRepo(), on);
+  },
+
+  async setExtrasInPath(level, on) {
+    const current = get().extrasInPath;
+    if (current.includes(level) === on) return;
+    const next = LINE_LEVELS.filter((l) => (l === level ? on : current.includes(l)));
+    set({ extrasInPath: next });
+    await saveExtrasInPath(getRepo(), next);
+  },
+
+  async markLevelEndSeen(level) {
+    const current = get().levelEndsSeen;
+    if (current.includes(level)) return;
+    const next = LINE_CEFR_LEVELS.filter((l) => l === level || current.includes(l));
+    set({ levelEndsSeen: next });
+    await saveLevelEndsSeen(getRepo(), next);
   },
 
   async setNudgePrefs(partial) {

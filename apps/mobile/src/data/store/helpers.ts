@@ -49,7 +49,7 @@ export function deviceTimeZone(): string {
 }
 
 /** Every lesson of the course as it reads now: `course` is rebuilt when the learner's gender changes, so never cache this. */
-export const allLessons = (): Lesson[] => course.units.flatMap((u) => u.lessonsData);
+export const allLessons = (): Lesson[] => course.units.flatMap((u) => [...u.lessonsData, ...(u.extrasData ?? [])]);
 
 export const today = (now: Date): string => toLocalDay(now, deviceTimeZone());
 

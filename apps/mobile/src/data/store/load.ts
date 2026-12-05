@@ -2,7 +2,7 @@ import { ACCOUNT_PREF_KEYS } from '@app/core';
 
 import { getAccountOwner } from '../accountOwner';
 import { buildPath } from '../content';
-import { loadAudioSpeed, loadChallengeState, loadHintCostSeen, loadLatencyHistory, loadNudgePrefs } from '../deviceState';
+import { loadAudioSpeed, loadChallengeState, loadExtrasInPath, loadHintCostSeen, loadLatencyHistory, loadLevelEndsSeen, loadNudgePrefs } from '../deviceState';
 import { newId } from '../ids';
 import { rescheduleIfOutdated } from '../schedule';
 import { effectiveIncludeSection0 } from '../readingTrack';
@@ -68,7 +68,25 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
   // Once after an update that replays the log differently (SCHEDULE_VERSION): the cards follow the new rules too.
   await rescheduleIfOutdated(r);
   const path = await loadPathState(r, steps);
-  const [streak, progress, challengeState, latencyHistory, recentLessonRuns, lessonSeconds, content, accountOwner, syncState, numbers, nudgePrefs, sectionRefreshes, hintCostSeen, audioSpeed, usageConsent] = await Promise.all([
+  const [
+    streak,
+    progress,
+    challengeState,
+    latencyHistory,
+    recentLessonRuns,
+    lessonSeconds,
+    content,
+    accountOwner,
+    syncState,
+    numbers,
+    nudgePrefs,
+    sectionRefreshes,
+    hintCostSeen,
+    audioSpeed,
+    usageConsent,
+    extrasInPath,
+    levelEndsSeen,
+  ] = await Promise.all([
     r.getStreak(),
     r.getLessonProgress(),
     loadChallengeState(r),
@@ -84,6 +102,8 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
     loadHintCostSeen(r),
     loadAudioSpeed(r),
     loadUsageConsent(r),
+    loadExtrasInPath(r),
+    loadLevelEndsSeen(r),
   ]);
   const signals = await loadSignals(r, now);
   return {
@@ -93,6 +113,8 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
     hintCostSeen,
     audioSpeed,
     usageConsent,
+    extrasInPath,
+    levelEndsSeen,
     ...numbers,
     prefs,
     steps,
