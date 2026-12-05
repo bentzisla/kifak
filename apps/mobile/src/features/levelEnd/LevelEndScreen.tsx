@@ -94,7 +94,7 @@ function LevelEnd({ level, lastUnit }: { level: LineCefrLevel; lastUnit: string 
               עכשיו אפשר
             </Text>
             {goals.map((g) => (
-              <View key={g.goal.id} style={{ flexDirection: 'row', alignItems: 'center', gap: mk(7) }}>
+              <View key={g.goal.id} testID={`level-end-goal-${g.goal.id}`} accessible accessibilityLabel={`${g.goal.he}${g.state === 'reached' ? ', הושג' : ''}`} style={{ flexDirection: 'row', alignItems: 'center', gap: mk(7) }}>
                 <View style={{ width: mk(16), height: mk(16), borderRadius: mk(8), alignItems: 'center', justifyContent: 'center', backgroundColor: g.state === 'reached' ? white : 'transparent', borderWidth: g.state === 'reached' ? 0 : 1.5, borderColor: white }}>
                   {g.state === 'reached' ? <Icon name="check" size={mk(9.5)} color={c.primaryFill} strokeWidth={3.5} /> : null}
                 </View>
