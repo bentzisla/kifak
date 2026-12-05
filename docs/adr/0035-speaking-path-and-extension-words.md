@@ -33,12 +33,12 @@ A lesson that teaches extension words is an **extension lesson**. It is listed u
 - Continue never plays it, the path never draws it, and it has no catch-up card, no "new" mark and no gate.
 - It never holds the level back (ADR 0023 §5 counts core words only).
 - The learner finds extension lessons in one place of their own, by topic (the unit they belong to), with the count of extension words learned. Practice does not push them.
-- A path lesson never tests an extension item unless the same lesson introduces it (`intro_card`); the validator checks this. Reviews use an extension item only once the learner has played its lesson, as for any item (`deriveIntroduced`).
+- A path lesson never tests an item that only extension lessons introduce; the validator checks this. The rule is about where an item is introduced, not about its row: an item of an extension row that a path lesson introduces stays a path item, as in the released lessons (the sort found 37 such items, reviewed by 44 released lessons; its record, PR #360, §8). Reviews use an item of an extension lesson only once the learner has played that lesson, as for any item (`deriveIntroduced`).
 - An extension lesson follows the same content rules as any lesson (≤ 7 new items, 12–16 exercises, ElevenLabs takes Ben picked).
 
 Older apps drop the unknown `extras` key, so they never see an extension lesson; no schema version change.
 
-A catch-up lesson already released whose words are now mostly extension words moves from `lessons` to `extras` under the same id, so a learner who played it keeps the completion.
+A catch-up lesson already released whose words are now mostly extension words moves from `lessons` to `extras` under the same id, so a learner who played it keeps the completion, once no path lesson depends on it: a path lesson introduces the core words it also teaches, and no later path lesson tests its extension words. Until then it stays on the path. The sort found three such lessons (u09.l7, u12.l8, u16.l10), and none can move as it is.
 
 ### 4. A level is what the learner can do in a conversation
 
@@ -54,8 +54,8 @@ The proven marker (ADR 0027 §2, §2a) counts core words only; from B1 its speak
 
 ## Consequences
 
-- Of the Oxford check's 682 rows, perhaps a quarter to a third are core (an estimate before the sort): 25–35 catch-up lessons on the path instead of about 110. The rest wait as extension rows and are written later, at low priority.
+- The sort (PR #360): 104 of the Oxford check's 682 rows are core (15%, under the quarter to a third this ADR first estimated), and the level list is 787 core and 277 extension rows. 184 core rows of released units wait for a catch-up lesson on the path, about 31 lessons instead of about 110. The extension rows wait for extension lessons, written later at low priority.
 - Some learners' proven level rises on update, because extension words stop counting against it; "What's new" says why.
 - Code: `extra` in the level file and its validator rules; `extras` in the unit schema and the course bundle; core-only counting in `packages/core/src/progress/proven.ts` and `packages/core/src/progress/catchUp.ts`; the extension area; the speaking tasks and the new lines on the level map.
-- Content: the sort of §2, then the moves of released catch-up lessons that §3 calls for.
+- Content: the sort of §2 (PR #360); a path lesson for the core words of the three lessons §3 names, before they move; then extension lessons for the extension rows, at low priority.
 - The pending Oxford rows (project files `coverage/oxford-patches/`) are not applied as they are; their rows enter after the sort, each core or `extra: true`.
