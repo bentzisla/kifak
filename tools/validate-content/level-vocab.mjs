@@ -41,8 +41,9 @@ const unitOf = (lessonId) => (typeof lessonId === 'string' ? lessonId.slice(0, 3
  * @param lexicon Map id -> { item, file } (validated lexicon)
  * @param unitIds the ids of the units that exist (unit.yaml `id`)
  * @param report Report (error / warn)
+ * @param extraLessons lesson id -> { unitId } of the units' extension lessons (ADR 0035 §3); a core word is taught on the path
  */
-export function checkLevelVocab(contentDir, lexicon, unitIds, report) {
+export function checkLevelVocab(contentDir, lexicon, unitIds, report, extraLessons = new Map()) {
   const file = LEVEL_VOCAB_FILE;
   const units = [...unitIds].filter((u) => typeof u === 'string' && UNIT_RE.test(u)).sort();
   const p = path.join(contentDir, file);
@@ -120,6 +121,10 @@ export function checkLevelVocab(contentDir, lexicon, unitIds, report) {
         if (w.level === 'A1' && !extra && entry.item.kind !== 'grammar' && entry.item.importance >= 4) report.warn(file, where, `${label}: A1 word, but ${id} has importance ${entry.item.importance}; an A1 word is tier 1-2 (tools/importance)`);
       }
       if (!extra && first && first > end) stats.taughtLate++;
+      // ADR 0035 §3: a core word is taught on the path; an extension lesson alone does not teach it.
+      if (!extra && known.length === w.items.length && known.every((e) => extraLessons.has(e.item.introducedIn))) {
+        report.error(file, where, `${label}: a core word, but only extension lessons teach it (${[...new Set(known.map((e) => e.item.introducedIn))].join(', ')}): teach it in a path lesson, or mark the row extra: true`);
+      }
       return;
     }
     if (!hasPlan) return; // an extension word that names no unit

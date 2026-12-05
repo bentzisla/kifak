@@ -104,6 +104,8 @@ export function createWalker(course, emit) {
         walk(unit.grammarTip, `${unit.id}:grammarTip`);
         walk(unit.checkpoint, `${unit.id}:checkpoint`);
         for (const l of Object.values(unit.lessonsData ?? {})) lesson(l);
+        // Extension lessons (ADR 0035 §3) are off the path but played: their lines need takes like any lesson's.
+        for (const l of unit.extrasData ?? []) lesson(l);
         for (const ch of unit.deepChapters ?? []) deepChapter(ch);
       }
     },

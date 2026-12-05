@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
-import { CharactersFile, Course, CourseBundle, DeepFile, Lesson, LexiconFile, Unit } from "@app/content-schema";
+import { CharactersFile, Course, CourseBundle, DeepFile, Lesson, LexiconFile, SpeakingGoalsFile, Unit } from "@app/content-schema";
 
 /**
  * The `msa` forms of `content/lint/msa-blocklist.yaml` (`replacements[].msa`), for the app's `msa` mistake type
@@ -30,6 +30,12 @@ export function readLevelVocab(contentDir: string): CourseBundle["levelVocab"] {
     .filter((w) => typeof w?.level === "string" && w.extra !== true)
     .map((w) => ({ level: w.level as string, items: Array.isArray(w.items) ? w.items.filter((i): i is string => typeof i === "string") : [] }));
   return { verifiable, words };
+}
+
+/** ADR 0036 §2: the speaking goals (`content/reference/speaking-goals.yaml`), or undefined when the file is missing. */
+export function readSpeakingGoals(contentDir: string): CourseBundle["speakingGoals"] {
+  const file = join(contentDir, "reference", "speaking-goals.yaml");
+  return existsSync(file) ? load(file, SpeakingGoalsFile).goals : undefined;
 }
 
 interface Schema<T> {
@@ -69,13 +75,24 @@ export function buildBundle(contentDir: string): CourseBundle {
     if (!existsSync(dir)) throw new Error(`course.yaml lists unit ${cu.id} with dir "${cu.dir}" but ${dir} does not exist`);
     const unit = load(join(dir, "unit.yaml"), Unit);
     const lessonsData = unit.lessons.map((l) => load(join(dir, `${l}.yaml`), Lesson));
+    // ADR 0035 §3: extension lessons go to `extrasData`, never `lessonsData` (the path).
+    const extrasData = unit.extras?.length ? unit.extras.map((l) => load(join(dir, `${l}.yaml`), Lesson)) : undefined;
     const deepFile = join(dir, "deep.yaml");
     const deepChapters = existsSync(deepFile) ? load(deepFile, DeepFile).chapters : undefined;
-    units.push({ ...unit, lessonsData, ...(deepChapters ? { deepChapters } : {}) });
+    units.push({ ...unit, lessonsData, ...(extrasData ? { extrasData } : {}), ...(deepChapters ? { deepChapters } : {}) });
   }
 
   const levelVocab = readLevelVocab(contentDir);
-  const result = CourseBundle.safeParse({ version: course.version, course, characters, lexicon, units, ...(levelVocab ? { levelVocab } : {}) });
+  const speakingGoals = readSpeakingGoals(contentDir);
+  const result = CourseBundle.safeParse({
+    version: course.version,
+    course,
+    characters,
+    lexicon,
+    units,
+    ...(levelVocab ? { levelVocab } : {}),
+    ...(speakingGoals ? { speakingGoals } : {}),
+  });
   if (!result.success) {
     const issues = result.error.issues.map((i) => `  ${i.path.join(".")}: ${i.message}`);
     throw new Error(`bundle\n${issues.join("\n")}`);

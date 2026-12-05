@@ -1376,5 +1376,99 @@ check('an item of an earlier lesson may be typed at once', !hasErr(reviewTyped, 
   check('new combinations: under a third warns from u34', warned('u34').length === 1 && /1 of 4 say_he_to_ar/.test(warned('u34')[0][2]), JSON.stringify(warned('u34')));
 }
 
+console.log('ADR 0035 §3: extension lessons, off the path');
+{
+  // u01's l2 beside the path: it introduces w.salam.
+  const asExtra = (edit) => edit('units/u01-test/unit.yaml', (d) => { d.lessons = ['l1']; d.extras = ['l2']; });
+  const readL2 = (tmp) => parse(fs.readFileSync(path.join(tmp, L2), 'utf-8'));
+  const write = (tmp, rel, data) => { fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true }); fs.writeFileSync(path.join(tmp, rel), stringify(data)); };
+  const ok = mutated(asExtra);
+  check('an extension lesson is held to the lesson rules and passes', ok.code === 0, JSON.stringify(ok.json?.errors));
+  check('an extension lesson file is not reported as unlisted', !ok.json?.warnings.some((w) => /not listed/.test(w.message)), JSON.stringify(ok.json?.warnings));
+  // l3, a path lesson after it, that tests w.salam without introducing it.
+  const testsExtra = mutated((edit, tmp) => {
+    asExtra(edit);
+    const l2 = readL2(tmp);
+    write(tmp, 'units/u01-test/l3.yaml', { ...l2, id: 'u01.l3', newItems: [], reviewItems: ['w.salam'], exercises: l2.exercises.filter((e) => e.kind !== 'intro_card') });
+    edit('units/u01-test/unit.yaml', (d) => { d.lessons = ['l1', 'l3']; });
+  });
+  check('a path lesson never tests an item only an extension lesson introduces', hasErr(testsExtra, /tests w\.salam, which only the extension lesson u01\.l2 introduces/), JSON.stringify(testsExtra.json?.errors));
+  const reintroduces = mutated((edit, tmp) => {
+    asExtra(edit);
+    write(tmp, 'units/u01-test/l3.yaml', { ...readL2(tmp), id: 'u01.l3', newItems: [] });
+    edit('units/u01-test/unit.yaml', (d) => { d.lessons = ['l1', 'l3']; });
+  });
+  check('a path lesson shows no intro card of an extension lesson\'s item', hasErr(reintroduces, /intro_card of w\.salam, which the extension lesson u01\.l2 introduces/), JSON.stringify(reintroduces.json?.errors));
+  // u02: its own extension lesson uses u01's extension item.
+  const otherUnit = mutated((edit, tmp) => {
+    asExtra(edit);
+    const l1 = parse(fs.readFileSync(path.join(tmp, L1), 'utf-8'));
+    const l2 = readL2(tmp);
+    write(tmp, 'units/u02-test/unit.yaml', { ...parse(fs.readFileSync(path.join(tmp, 'units/u01-test/unit.yaml'), 'utf-8')), id: 'u02', newItems: [], lessons: ['l1'], extras: ['l2'] });
+    write(tmp, 'units/u02-test/l1.yaml', { ...l1, id: 'u02.l1', newItems: [] });
+    write(tmp, 'units/u02-test/l2.yaml', { ...l2, id: 'u02.l2', newItems: [], reviewItems: ['w.salam'], exercises: l2.exercises.filter((e) => e.kind !== 'intro_card') });
+  });
+  check('an extension lesson never uses another unit\'s extension item', hasErr(otherUnit, /uses w\.salam, which the extension lesson u01\.l2 introduces/), JSON.stringify(otherUnit.json?.errors));
+  const both = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.extras = ['l2']; }));
+  check('a lesson is on the path or beside it, not both', hasErr(both, /l2 is in both lessons and extras/));
+  const missing = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.extras = ['l9']; }));
+  check('a missing extension lesson file is an error', hasErr(missing, /Lesson file missing: l9\.yaml/));
+  const badKey = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.extras = ['extra1']; }));
+  check('extras are named like lesson files', hasErr(badKey, /named like a lesson file/));
+  const vocab = (extra) => mutated((edit, tmp) => {
+    asExtra(edit);
+    fs.mkdirSync(path.join(tmp, 'reference'), { recursive: true });
+    fs.writeFileSync(path.join(tmp, 'reference', 'level-vocab.yaml'), stringify({ levels: { A1: ['u01', 'u16'] }, words: [
+      { level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.marhaba'] },
+      { level: 'A1', ar: 'السلام', he: 'שלום', items: ['w.salam'], ...(extra ? { extra: true } : {}) },
+    ] }));
+  });
+  check('a core word taught only by an extension lesson is an error', hasErr(vocab(false), /a core word, but only extension lessons teach it \(u01\.l2\)/), JSON.stringify(vocab(false).json?.errors));
+  check('an extension word may be taught by an extension lesson', !hasErr(vocab(true), /only extension lessons teach it/));
+}
+
+console.log('ADR 0036 §2: the speaking goals');
+{
+  const course = {
+    sections: [
+      { id: 1, titleHe: 'א', units: [{ id: 'u01', titleHe: 'א', dir: 'u01-test' }, ...['u02', 'u03', 'u04', 'u05', 'u06'].map((id) => ({ id, titleHe: id }))] },
+      { id: 3, titleHe: 'ג', units: [{ id: 'u17', titleHe: 'ג' }] },
+    ],
+  };
+  const goals = () => [
+    { id: 'a1.greet', level: 'A1', he: 'לברך ולשאול מה שלום', units: ['u01'], say: ['w.marhaba'] },
+    { id: 'a1.two', level: 'A1', he: 'משימה שנייה', units: ['u02'], say: ['w.salam'] },
+    { id: 'a1.three', level: 'A1', he: 'משימה שלישית', units: ['u03', 'u04'], say: ['w.salam'] },
+    { id: 'a1.four', level: 'A1', he: 'משימה רביעית', units: ['u05'], say: ['w.marhaba', 'w.salam'] },
+  ];
+  const withGoals = (change, more) => mutated((edit, tmp) => {
+    fs.writeFileSync(path.join(tmp, 'course.yaml'), stringify(course));
+    const gs = goals();
+    change?.(gs);
+    fs.mkdirSync(path.join(tmp, 'reference'), { recursive: true });
+    fs.writeFileSync(path.join(tmp, 'reference', 'speaking-goals.yaml'), stringify({ goals: gs }));
+    more?.(edit, tmp);
+  });
+  const goalErr = (r, re) => r.json && r.json.errors.some((e) => e.file === 'reference/speaking-goals.yaml' && re.test(e.message));
+  const good = withGoals();
+  check('a goals file by the rules passes', !good.json?.errors.some((e) => e.file === 'reference/speaking-goals.yaml'), JSON.stringify(good.json?.errors));
+  check('the id starts with its level', goalErr(withGoals((g) => { g[0].id = 'a2.greet'; }), /starts with its level/));
+  check('a unit outside the level is an error', goalErr(withGoals((g) => { g[3].units = ['u05', 'u17']; }), /u17 is outside A1/));
+  check('goals are in path order by their last unit', goalErr(withGoals((g) => { [g[1], g[2]] = [g[2], g[1]]; }), /in path order by their last unit/));
+  check('a unit leads to one goal at most', goalErr(withGoals((g) => { g[1].units = ['u01', 'u02']; }), /u01 is already in a1\.greet/));
+  check('a unit course.yaml does not list is an error', goalErr(withGoals((g) => { g[3].units = ['u05', 'u07']; }), /u07 is not a unit of course\.yaml/));
+  check('a level has 4-6 goals', goalErr(withGoals((g) => { g.pop(); }), /A1 has 3 goals/));
+  check('the task has no Arabic', goalErr(withGoals((g) => { g[0].he = 'לומר مرحبا'; }), /no Arabic/));
+  check('the task has no « » or markup', goalErr(withGoals((g) => { g[0].he = '{לברך|לברכי}'; }), /no « », markup/));
+  check('the task fits one line', goalErr(withGoals((g) => { g[0].he = 'א'.repeat(49); }), /49 characters, at most 48/));
+  check('say names one or two items', goalErr(withGoals((g) => { g[0].say = []; }), /one or two lexicon items/));
+  check('say names lexicon items', goalErr(withGoals((g) => { g[0].say = ['c.nope']; }), /unknown lexicon item "c\.nope"/));
+  check('a checkpoint is one of the goal\'s units', goalErr(withGoals((g) => { g[0].checkpoint = 'u02'; }), /checkpoint is one of its units/));
+  check('a checkpoint names a unit that has one', goalErr(withGoals((g) => { g[0].checkpoint = 'u01'; }), /u01 has no checkpoint/));
+  check('a sentence taught after the goal\'s last unit is an error', goalErr(withGoals((g) => { g[0].say = ['w.shu']; }, (edit) => edit('lexicon/items.yaml', (d) => { d.items.find((i) => i.id === 'w.shu').introducedIn = 'u03.l1'; })), /w\.shu is taught in u03\.l1, after the goal's last unit u01/));
+  check('a sentence of an extension lesson is an error', goalErr(withGoals(undefined, (edit) => edit('units/u01-test/unit.yaml', (d) => { d.lessons = ['l1']; d.extras = ['l2']; })), /w\.salam is taught by the extension lesson u01\.l2/));
+  check('no goals file, no goal checks', !mutated(() => {}).json?.errors.some((e) => e.file === 'reference/speaking-goals.yaml'));
+}
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);
