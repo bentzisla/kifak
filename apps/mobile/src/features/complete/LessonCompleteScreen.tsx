@@ -31,7 +31,7 @@ import { CharacterArt } from '@/features/characters/CharacterArt';
 import { fromMemoryLine } from '@/features/checkpoint/rubric';
 
 import { Celebration } from './Celebration';
-import { completeDestination } from './destination';
+import { completeDestination, levelEndOf } from './destination';
 import { AccuracyBandLine, SayableCard, WordPairRow, WorthAnotherLook } from './RecapBlocks';
 import { LessonStories } from './LessonStories';
 import { UnitMilestone } from './UnitMilestone';
@@ -55,6 +55,8 @@ export default function LessonCompleteScreen() {
   const challengeMode = useAppStore((s) => s.prefs.challenge);
   // Where a finished review was started from (Practice, or Learn for the section refresh): "סיום" returns there.
   const reviewOrigin = useAppStore((s) => s.reviewOrigin);
+  // ADR 0036 §7: the levels whose level end this device already showed.
+  const levelEndsSeen = useAppStore((s) => s.levelEndsSeen);
 
   // The XP number counts up from 0 and a burst of stars flies out of its badge, once, when the session went well (not on a
   // failed checkpoint, unit test or test-out). The success haptic fires with them.
@@ -122,6 +124,9 @@ export default function LessonCompleteScreen() {
   if (!last) return <Redirect href="/learn" />;
 
   const { summary, outcome } = last;
+  // ADR 0036 §7: the session closed a level, so "סיום" leads to its level end, which comes before the next lesson.
+  const levelEnd = levelEndOf(outcome?.levelClosed, levelEndsSeen);
+  const catchUpNext = nextCatchUp && !offerSave && !levelEnd ? nextCatchUp : undefined;
   const isReview = isReviewLessonId(last.lessonId);
   const isCheckpoint = isCheckpointLessonId(last.lessonId);
   // What the session earned (ADR 0008 §5, §7); the summary's own numbers only when persisting the result failed.
@@ -228,17 +233,17 @@ export default function LessonCompleteScreen() {
     <Button
       testID="complete-continue"
       title="סיום"
-      variant={nextCatchUp && !offerSave ? 'ghost' : 'ink'}
+      variant={catchUpNext ? 'ghost' : 'ink'}
       disabled={!armed}
       onPress={() => {
         if (!armed) return;
-        router.replace(completeDestination({ isReview, reviewOrigin, offerSave }));
+        router.replace(completeDestination({ isReview, reviewOrigin, offerSave, levelEnd }));
       }}
       fullWidth
     />
   );
   const action =
-    nextCatchUp && !offerSave ? (
+    catchUpNext ? (
       <View style={{ gap: theme.space.s2 }}>
         <Button
           testID="complete-next-catch-up"
@@ -246,7 +251,7 @@ export default function LessonCompleteScreen() {
           disabled={!armed}
           onPress={() => {
             if (!armed) return;
-            router.replace({ pathname: '/lesson/[id]', params: { id: nextCatchUp.lessonId, step: String(nextCatchUp.index) } });
+            router.replace({ pathname: '/lesson/[id]', params: { id: catchUpNext.lessonId, step: String(catchUpNext.index) } });
           }}
           fullWidth
         />
@@ -479,9 +484,10 @@ export default function LessonCompleteScreen() {
           celebrate={celebrate}
           armed={armed}
           fade={fade}
-          nextCatchUp={nextCatchUp}
+          nextCatchUp={catchUpNext}
           offerSave={offerSave}
-          onFinish={() => router.replace(completeDestination({ isReview, reviewOrigin, offerSave }))}
+          levelEnd={levelEnd}
+          onFinish={() => router.replace(completeDestination({ isReview, reviewOrigin, offerSave, levelEnd }))}
         />
       </AccentProvider>
     );

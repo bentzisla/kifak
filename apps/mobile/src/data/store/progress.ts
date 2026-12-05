@@ -29,8 +29,9 @@ import { publishStatus, resetContentSync, settlePath } from './contentSync';
 import { afterSaved, getRepo, loadCardSnapshot, today } from './helpers';
 import { cardPatch, loadNumbers, loadStoreState } from './load';
 import { loadDerivedSignals } from './signals';
-import { outcomeOf, type SessionOutcome } from './outcome';
+import { levelClosedPatch, outcomeOf, type SessionOutcome } from './outcome';
 import { catchUpGateState } from './catchUp';
+import { pathLineState } from './pathLine';
 import { sectionRefreshState } from './refresh';
 import { reviewStepState } from './reviewStep';
 import { startSyncing, stopSyncing, syncingAs } from './syncRuntime';
@@ -159,7 +160,8 @@ export type ProgressSlice = {
   refreshDay(now?: Date): Promise<void>;
   /**
    * The Continue button's destination: the section refresh while its gate is closed (ADR 0009 §3), a review step (ADR
-   * 0019 §2), a catch-up lesson the next lesson needs (ADR 0023 §4), else the next path step. Due reviews never come first (ADR 0009 §2, withdrawn); they are on the Practice tab.
+   * 0019 §2), a catch-up lesson the next lesson needs (ADR 0023 §4), an extension lesson of a level the learner put in the
+   * path (ADR 0036 §6), else the next path step. Due reviews never come first (ADR 0009 §2, withdrawn); they are on the Practice tab.
    */
   continueAction(now?: Date): ContinueAction;
   /** Streak to display now (0 once a full day was missed). */
@@ -210,6 +212,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     const day = today(now);
     const streak = recordActivity(get().streak, day);
     const steps = get().steps;
+    const before = get().path;
     const written = await writeSession(r, {
       target: { kind: 'lesson', lessonId },
       result,
@@ -225,7 +228,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       ...(activeSeconds !== undefined ? { activeSeconds } : {}),
     });
     // Saved: from here on nothing rejects (see `afterSaved`).
-    const outcome = outcomeOf(written, get());
+    const outcome = { ...outcomeOf(written, get()), ...levelClosedPatch(steps, before, written) };
     set((s) => ({
       streak,
       // `written.nextIndex` is an index into `steps`; a content update may have replaced them meanwhile (settled below).
@@ -267,6 +270,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     const day = today(now);
     const streak = recordActivity(get().streak, day);
     const steps = get().steps;
+    const before = get().path;
     const written = await writeSession(r, {
       target: { kind: 'checkpoint', unitId },
       result,
@@ -287,7 +291,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     });
     get().scheduleContentRefresh(now);
     get().scheduleSync();
-    return outcomeOf(written, get());
+    return { ...outcomeOf(written, get()), ...levelClosedPatch(steps, before, written) };
   },
 
   async refreshDue(now = new Date()) {
@@ -309,6 +313,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       sectionRefresh: sectionRefreshState(state, now).gate,
       reviewStep: reviewStepState(state, now).gate,
       catchUp: catchUpGateState(state),
+      extras: pathLineState(state).gate,
     });
   },
 
@@ -372,6 +377,8 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
         remedyShown: [],
         remedyRequests: [],
         cardFeedback: [],
+        extrasInPath: [],
+        levelEndsSeen: [],
       });
       publishStatus();
     } finally {

@@ -79,20 +79,29 @@ describe("buildPacks", () => {
   it("puts the course structure, characters and version into core.<hash>.json", () => {
     expect(manifest.core.file).toMatch(/^core\.[0-9a-f]{16}\.json$/);
     const pack = json(files.get(manifest.core.file));
-    expect(pack).toEqual({ packVersion: 1, course: courseJson.course, characters: courseJson.characters, version: courseJson.version });
+    const goals = courseJson.speakingGoals ? { speakingGoals: courseJson.speakingGoals } : {};
+    expect(pack).toEqual({ packVersion: 1, course: courseJson.course, characters: courseJson.characters, version: courseJson.version, ...goals });
     // Together with the lexicon and the unit packs it is the whole bundle, except the level word list, which only the
-    // app's own build carries (ADR 0027 §2): nothing else of course.json is left out.
-    expect(Object.keys(pack)).toEqual(["packVersion", "course", "characters", "version"]);
+    // app's own build carries (ADR 0027 §2): nothing else of course.json is left out. The speaking goals (ADR 0036 §2)
+    // ride in the core pack.
+    expect(Object.keys(pack)).toEqual(["packVersion", "course", "characters", "version", ...Object.keys(goals)]);
     const rebuilt = {
       version: pack.version,
       course: pack.course,
       characters: pack.characters,
       lexicon: json(files.get(manifest.lexicon.file)).lexicon,
       units: manifest.order.map((id) => json(files.get(manifest.units[id]!.file)).unit),
+      ...(pack.speakingGoals ? { speakingGoals: pack.speakingGoals } : {}),
     };
     const { levelVocab, ...packed } = courseJson as typeof courseJson & { levelVocab?: unknown };
     expect(levelVocab).toBeDefined();
     expect(rebuilt).toEqual(packed);
+  });
+
+  it("carries the speaking goals in the core pack (ADR 0036 §2)", () => {
+    const speakingGoals = [{ id: "a1.greet", level: "A1" as const, he: "לברך", units: ["u01"], say: [itemU01] }];
+    const built = buildPacks({ ...input([]), bundle: { ...bundle, speakingGoals } });
+    expect(json(built.files.get(built.manifest.core.file)).speakingGoals).toEqual(speakingGoals);
   });
 
   it("puts each unit exactly as in course.json into units/<unitId>.<hash>.json", () => {

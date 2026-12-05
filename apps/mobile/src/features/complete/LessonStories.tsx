@@ -1,4 +1,4 @@
-import { dailyGoalProgress, resolveGender, type ChallengeMode, type SayableSentence, type SessionSummary, type TestOutOffer } from '@app/core';
+import { dailyGoalProgress, resolveGender, type ChallengeMode, type LineCefrLevel, type SayableSentence, type SessionSummary, type TestOutOffer } from '@app/core';
 import type { Gender, LexiconItem } from '@app/content-schema';
 import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
@@ -60,6 +60,8 @@ type Props = {
   /** The next catch-up lesson (ADR 0023) comes first when there is one. */
   nextCatchUp: { lessonId: string; index: number } | undefined;
   offerSave: boolean;
+  /** ADR 0036 §7: the session closed this level, so "סיום" leads to its level end instead of the next lesson. */
+  levelEnd?: LineCefrLevel;
   onFinish: () => void;
 };
 
@@ -76,10 +78,12 @@ export function LessonStories(p: Props) {
   const [accOpen, setAccOpen] = useState(false);
   const last = page === CARDS - 1;
 
-  // The next path lesson, after this one moved the path on (card 3).
+  // The next path lesson, after this one moved the path on (card 3): Continue's next lesson, or an extension lesson of a
+  // level the learner put in the path (ADR 0036 §6), which is played off the path's steps.
   const next = useContinueAction();
   const path = useAppStore((s) => s.path);
-  const nextLesson = next.kind === 'lesson' && next.lessonId !== p.lessonId ? getLesson(next.lessonId) : undefined;
+  const nextLesson = (next.kind === 'lesson' || next.kind === 'extra') && next.lessonId !== p.lessonId ? getLesson(next.lessonId) : undefined;
+  const nextStep = next.kind === 'extra' ? -1 : path.nextIndex;
 
   const go = (fn: () => void) => () => {
     if (p.armed) fn();
@@ -88,8 +92,8 @@ export function LessonStories(p: Props) {
     ? { label: 'הבא', testID: 'complete-next', onPress: () => setPage(page + 1) }
     : p.nextCatchUp && !p.offerSave
       ? { label: 'לשיעור ההשלמה הבא', testID: 'complete-next-catch-up', onPress: () => router.replace({ pathname: '/lesson/[id]', params: { id: p.nextCatchUp!.lessonId, step: String(p.nextCatchUp!.index) } }) }
-      : nextLesson && !p.offerSave
-        ? { label: 'לשיעור הבא', testID: 'complete-next-lesson', onPress: () => router.replace({ pathname: '/lesson/[id]', params: { id: nextLesson.id, step: String(path.nextIndex) } }) }
+      : nextLesson && !p.offerSave && !p.levelEnd
+        ? { label: 'לשיעור הבא', testID: 'complete-next-lesson', onPress: () => router.replace({ pathname: '/lesson/[id]', params: { id: nextLesson.id, step: String(nextStep) } }) }
         : { label: 'סיום', testID: 'complete-continue', onPress: p.onFinish };
   const secondary = last && primary.testID !== 'complete-continue' ? (primary.testID === 'complete-next-lesson' ? 'חזרה למסך היום' : 'סיום') : null;
 
@@ -112,7 +116,7 @@ export function LessonStories(p: Props) {
         ))}
       </View>
       <ScrollView key={page} style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: mk(14), paddingBottom: mk(16) }} showsVerticalScrollIndicator={false}>
-        {page === 0 ? <CanSayCard {...p} onAccuracy={() => setAccOpen(true)} /> : page === 1 ? <WeekCard {...p} /> : <NextCard {...p} nextLesson={nextLesson} />}
+        {page === 0 ? <CanSayCard {...p} onAccuracy={() => setAccOpen(true)} /> : page === 1 ? <WeekCard {...p} /> : <NextCard {...p} nextLesson={p.levelEnd ? undefined : nextLesson} nextExtra={next.kind === 'extra'} />}
       </ScrollView>
       <Animated.View testID="complete-footer" style={{ opacity: p.fade, paddingHorizontal: mk(16), paddingTop: mk(8), paddingBottom: Math.max(mk(16), insets.bottom + mk(6)), gap: mk(8) }}>
         <Pressable
@@ -358,7 +362,7 @@ function WeekCard(p: Props) {
 }
 
 /** Card 3: the next lesson on paper, the jump-ahead offer, the unit milestone, the sentence to say and the new words. */
-function NextCard(p: Props & { nextLesson: ReturnType<typeof getLesson> }) {
+function NextCard(p: Props & { nextLesson: ReturnType<typeof getLesson>; nextExtra: boolean }) {
   const s = useStoryStyles();
   const ink = usePaperInk();
   const gender = p.gender;
@@ -375,7 +379,7 @@ function NextCard(p: Props & { nextLesson: ReturnType<typeof getLesson> }) {
       </Text>
       {l ? (
         <Paper testID="complete-next-up" style={{ marginTop: mk(16), gap: mk(4) }}>
-          <Text style={[s.paperT, ink]}>{`השיעור הבא · ${LESSON_MINUTES} דק׳`}</Text>
+          <Text style={[s.paperT, ink]}>{`${p.nextExtra ? 'מילים נוספות' : 'השיעור הבא'} · ${LESSON_MINUTES} דק׳`}</Text>
           <Text style={[s.paperB, ink, { fontSize: mk(17), lineHeight: mk(24) }]}>{l.titleHe ?? ''}</Text>
           {arabic ? <PaperArabic text={arabic} /> : null}
         </Paper>
