@@ -229,7 +229,8 @@ Close among the core words: جيش (army), يهودي (Jewish), مشهور (famo
 
 ## 8. The released lessons
 
-**Catch-up lessons that teach mostly extension words** (ADR 0035 §3 moves such a lesson from `lessons` to `extras`):
+**Catch-up lessons that teach mostly extension words** (ADR 0035 §3 moves such a lesson from `lessons` to `extras`
+once no path lesson depends on it):
 
 | Lesson | Extension words | Core words it also teaches | Its words in other lessons |
 |---|---|---|---|
@@ -267,12 +268,13 @@ The other planned units are mostly core: u35 24 of 29, u36 27 of 29, u37 23 of 2
 vocabulary lessons are extension lessons. The unit templates (`delegation/unit-pack/FORMAT.md`,
 `delegation/templates/unit-spec.md`) still tell a unit to teach every word planned for it.
 
-**What "a path lesson never tests an extension item" should check** (ADR 0035 §3, a validator rule still to write).
-Of the 90 lexicon items that only extension rows name, 37 are reviewed by a released lesson other than the one that
-introduces them: 86 uses in 44 lessons (رز in nine lessons, بندورة in seven, تقرير in six, جبنة in five). A rule on "an
-item of an `extra: true` row" would fail all 44. These words are introduced on the path and their lessons stay there,
-so a learner on the path has met them. The rule that protects the learner is narrower: a path lesson does not test an
-item that only a lesson under `extras` introduces.
+**What the path's test rule checks** (ADR 0035 §3, a validator rule still to write). The ADR first said that a path
+lesson never tests an extension item unless the same lesson introduces it. Of the 90 lexicon items that only extension
+rows name, 37 are reviewed by a released lesson other than the one that introduces them: 86 uses in 44 lessons (رز in
+nine lessons, بندورة in seven, تقرير in six, جبنة in five). A rule on "an item of an `extra: true` row" would fail all
+44. These words are introduced on the path and their lessons stay there, so a learner on the path has met them. The
+rule that protects the learner is narrower, and §3 states it since its amendment of 2026-12-05, made on this count: a
+path lesson does not test an item that only extension lessons introduce.
 
 ## 9. What is left
 
