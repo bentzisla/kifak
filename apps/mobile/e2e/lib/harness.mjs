@@ -307,6 +307,8 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
   async function openRow(id) {
     const close = p.locator(sel('whats-new-close')).first();
     if (await close.count()) await close.click({ timeout: 2000 }).catch(() => {});
+    // A session that closes a level leads to its level end (ADR 0036 §7): close it, back to Today.
+    if (await visible('level-end-close')) { await click('level-end-close'); await pause(600); }
     // The rows live on the path tab since the 2026-11 redesign (Today holds Continue and the review).
     if (!(await visible('lesson-row-' + id)) && (await visible('tab-path'))) { await click('tab-path'); await pause(600); }
     await p.locator(sel('lesson-row-' + id)).first().click({ timeout: 8000 }); await pause(1000);

@@ -1,13 +1,31 @@
-import { doneReviewSteps, isReadingUnitId, lessonNameHe, resolveGender, stepIdOf, stepOpens, stepStatus, type PathStep, type StepStatus } from '@app/core';
+import {
+  doneReviewSteps,
+  isReadingUnitId,
+  lessonNameHe,
+  levelExtras,
+  lineLevelOfUnit,
+  lineStations,
+  measuredLessonMinutes,
+  plannedLessonsOfUnwrittenUnit,
+  resolveGender,
+  stepIdOf,
+  stepOpens,
+  stepStatus,
+  studyPace,
+  unitOfStep,
+  type LineLevel,
+  type PathStep,
+  type StepStatus,
+} from '@app/core';
 import { Image } from 'expo-image';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { course, finishedSectionId, getLesson, getUnit, lexicon, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled, openCatchUpLessons } from '@/data';
-import { AccentProvider, AppText, Card, Icon, Screen, accentForUnit, accents, elevation, fonts, surfaceShadow, mk, useNow, useTheme } from '@/ui';
-import { endEdge, endPadding, rowFromRight, startEdge, textAlignStart } from '@/features/lesson/components/layout';
+import { AccentProvider, AppText, Card, Icon, Screen, accentForUnit, accents, elevation, fonts, surfaceShadow, mk, mockBg2, useNow, useTheme } from '@/ui';
+import { endEdge, endPadding, rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
 import { AccountNotice } from '@/features/account/AccountNotice';
@@ -24,6 +42,11 @@ import { unitPose, useUnitHost } from './useUnitHost';
 import { ResumeCard } from './ResumeCard';
 import { DeepCard } from '@/features/deep/DeepCard';
 import { ContinuePath, unitIdOf, unitLabelHe, useContinueAction, useReviewFirst } from './ContinuePath';
+import { lineLevelShort } from './lineFormat';
+import { NextGoalCard } from './NextGoalCard';
+import { ExtrasRows, GoalRow, LineRow, Rail, SpurRow, StationRow, lineOf, type RailLine } from './PathLineView';
+import { pathRows, type RowPhase } from './pathRows';
+import { usePathLine } from './usePathLine';
 import { startReviewStep, startSectionRefresh, useRunContinue } from './useRunContinue';
 import { WeekStrip } from './WeekRow';
 import { WhatsNew } from './WhatsNew';
@@ -41,46 +64,6 @@ function useOpenLesson() {
 function useOpenCheckpoint() {
   const router = useRouter();
   return (unitId: string) => router.push({ pathname: '/checkpoint/[unitId]', params: { unitId } });
-}
-
-/** A part of the course as the mockup's path names it: "חלק 0 · מסלול הקריאה", "A1 · השיחה הראשונה". */
-function sectionName(section: { id: number; titleHe: string; cefr?: string }): string {
-  return section.id === 0 ? `חלק 0 · ${section.titleHe}` : section.cefr ? `${section.cefr.split('→').pop()!.trim()} · ${section.titleHe}` : section.titleHe;
-}
-
-function SectionBanner({
-  section,
-  doneUnits,
-  fraction,
-}: {
-  section: { id: number; titleHe: string; cefr?: string; units: { id: string }[] };
-  doneUnits: number;
-  fraction: number;
-}) {
-  const { theme, colorScheme } = useTheme();
-  const total = section.units.length;
-  const soon = total === 0;
-  const name = sectionName(section);
-  const count = soon ? 'היחידות יתפרסמו בהמשך' : doneUnits > 0 ? `${doneUnits} מתוך ${total} יחידות` : `${total} יחידות`;
-  // The mockup's path: each part of the course is a small chip ("A1 · השיחה הראשונה"), not a heading with a progress bar.
-  return (
-    <View
-      testID={`section-header-${section.id}`}
-      accessible
-      accessibilityRole="header"
-      accessibilityLabel={`${name}, ${count}, ${Math.round(fraction * 100)}%`}
-      style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3, flexWrap: 'wrap' }}
-    >
-      <View style={{ borderRadius: 999, paddingHorizontal: mk(10), paddingVertical: mk(3), backgroundColor: colorScheme === 'dark' ? theme.colors.surface : theme.colors.bgSunken }}>
-        <AppText variant="heSmall" style={{ fontFamily: 'Heebo_800ExtraBold', fontSize: mk(11), lineHeight: mk(16) }}>
-          {name}
-        </AppText>
-      </View>
-      <AppText variant="heCaption" color="textTertiary" style={{ fontSize: mk(11), lineHeight: mk(16) }}>
-        {count}
-      </AppText>
-    </View>
-  );
 }
 
 type UnitState = 'done' | 'current' | 'locked' | 'soon';
@@ -139,18 +122,15 @@ function TodayHeader() {
   );
 }
 
-/**
- * A floating button that scrolls to a row out of view, its arrow pointing to where the row is (Ben, 2026-10-24). With no
- * direction it leads back from another part of the course, and shows a target instead of an arrow (Ben, 2026-11-07).
- */
-function JumpPill({ label, direction, onPress, testID }: { label: string; direction?: 'up' | 'down'; onPress: () => void; testID: string }) {
+/** A floating button that scrolls to a row out of view, its arrow pointing to where the row is (Ben, 2026-10-24). */
+function JumpPill({ label, direction, onPress, testID }: { label: string; direction: 'up' | 'down'; onPress: () => void; testID: string }) {
   const { theme, colorScheme } = useTheme();
   return (
     <Pressable
       testID={testID}
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={direction ? `${label}, ${direction === 'up' ? 'למעלה' : 'למטה'}` : label}
+      accessibilityLabel={`${label}, ${direction === 'up' ? 'למעלה' : 'למטה'}`}
       style={({ pressed }) => ({
         flexDirection: 'row',
         alignItems: 'center',
@@ -163,13 +143,9 @@ function JumpPill({ label, direction, onPress, testID }: { label: string; direct
         ...surfaceShadow(elevation.shadowMd, colorScheme),
       })}
     >
-      {direction ? (
-        <View style={{ transform: [{ rotate: direction === 'up' ? '180deg' : '0deg' }] }}>
-          <Icon name="chevronDown" size={18} color="onPrimaryFill" />
-        </View>
-      ) : (
-        <Icon name="target" size={18} color="onPrimaryFill" />
-      )}
+      <View style={{ transform: [{ rotate: direction === 'up' ? '180deg' : '0deg' }] }}>
+        <Icon name="chevronDown" size={18} color="onPrimaryFill" />
+      </View>
       <AppText variant="heBodyStrong" color="onPrimaryFill" maxFontSizeMultiplier={1.4}>
         {label}
       </AppText>
@@ -189,9 +165,9 @@ function StepNode({ kind, status }: { kind: 'lesson' | 'checkpoint'; status: Ste
   return (
     <View
       style={{
-        width: mk(30),
-        height: mk(30),
-        borderRadius: mk(15),
+        width: mk(26),
+        height: mk(26),
+        borderRadius: mk(13),
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: done || current ? c.primaryFill : c.bg,
@@ -289,6 +265,9 @@ function PathRow({
             : 'סוף היחידה'
         : '';
   const testID = `lesson-row-${isLesson ? lessonId : `checkpoint-${step.kind === 'checkpoint' ? step.unitId : ''}`}`;
+  // The line (ADR 0036): solid behind, dashed ahead, split at the learner's place. A review or refresh that comes first is
+  // the place, so the current row is still ahead of it.
+  const line: RailLine = status === 'current' ? (reviewFirst ? 'dashed' : 'split') : status === 'locked' ? 'dashed' : 'solid';
 
   return (
     <Pressable
@@ -301,17 +280,13 @@ function PathRow({
       accessibilityRole="button"
       accessibilityHint={tappable ? undefined : LOCKED_HINT}
       style={{
-        // The mockup's `.ls`: dot, name over its Arabic, and a trailing chip.
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: mk(10),
-        paddingHorizontal: mk(4),
-        paddingVertical: mk(7),
         borderRadius: mk(18),
         backgroundColor: status === 'current' ? (colorScheme === 'dark' ? c.surface : c.bgSunken) : 'transparent',
       }}
     >
-      <StepNode kind={isLesson ? 'lesson' : 'checkpoint'} status={status} />
+      {/* The mockup's `.ls` on the line (ADR 0036): the node on the rail, the name over its Arabic, and a trailing chip. */}
+      <LineRow rail={<Rail line={line} node={<StepNode kind={isLesson ? 'lesson' : 'checkpoint'} status={status} />} />}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: mk(10), paddingVertical: mk(7), paddingEnd: mk(6) }}>
       <View style={{ flex: 1 }}>
         <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13.5), lineHeight: mk(19), color: status === 'locked' ? c.textTertiary : c.text, textAlign: textAlignStart, writingDirection: 'rtl' }}>{title}</Text>
         {arabic ? (
@@ -329,6 +304,8 @@ function PathRow({
         // The best accuracy, kept small at the end of a finished lesson.
         <Text accessibilityLabel={`הושלם, דיוק ${Math.round(best * 100)}%`} style={{ fontFamily: fonts.fontUi[700], fontSize: mk(11), color: c.textTertiary }}>{`${Math.round(best * 100)}%`}</Text>
       ) : null}
+      </View>
+      </LineRow>
     </Pressable>
   );
 }
@@ -483,12 +460,15 @@ function UnitCard({
   onLocked,
   catchUp,
   catchUpRef,
+  phase,
 }: {
   unitId: string;
   label: string;
   title: string;
   items: Item[];
   state: UnitState;
+  /** Where the unit is on the line (ADR 0036): behind the learner, the unit of the next step, or ahead. */
+  phase: RowPhase;
   doneCount: number;
   onOpen: (lessonId: string, i: number) => void;
   onOpenCheckpoint: (unitId: string) => void;
@@ -502,6 +482,8 @@ function UnitCard({
   const { theme } = useTheme();
   const c = theme.colors;
   const unit = getUnit(unitId);
+  const coverLine: RailLine = phase === 'ahead' ? 'dashed' : 'solid';
+  const afterLine: RailLine = phase === 'behind' ? 'solid' : 'dashed';
   // ADR 0019 §2: finished review steps stay on the path; the one that stands now is the current row.
   const steps = useAppStore((s) => s.steps);
   const sectionRefreshes = useAppStore((s) => s.sectionRefreshes);
@@ -540,7 +522,8 @@ function UnitCard({
 
   return (
     <View testID={`unit-header-${unitId}`}>
-      <View style={{ marginBottom: mk(8), borderRadius: mk(20), backgroundColor: soon ? c.bgSunken : 'transparent' }}>
+      <LineRow rail={<Rail line={coverLine} node={<UnitNode state={state} />} />}>
+      <View style={{ marginVertical: mk(4), borderRadius: mk(20), backgroundColor: soon ? c.bgSunken : 'transparent' }}>
         <Pressable
           disabled={soon}
           onPress={() => setOverride(!expanded)}
@@ -621,14 +604,15 @@ function UnitCard({
             )}
           </View>
         </Pressable>
+      </View>
+      </LineRow>
 
         {expanded && (
-          <View style={{ paddingHorizontal: mk(2), paddingTop: mk(4), paddingBottom: theme.space.s3, gap: theme.space.s4 }}>
+          <View style={{ paddingTop: mk(2), paddingBottom: theme.space.s2 }}>
             <View>
-              {/* The lessons hang on a dashed seam (the mockups' path). */}
-              <View style={{ position: 'absolute', top: mk(16), bottom: mk(16), [startEdge]: mk(2) + mk(4) + mk(15) - 1, borderStartWidth: 2, borderStyle: 'dashed', borderColor: c.border }} />
+              {/* The lessons hang on the line itself (ADR 0036), each node on the rail. */}
               {items.map(({ step, index }) => (
-                <View key={index} style={{ gap: theme.space.s2 }}>
+                <View key={index}>
                   <PathRow
                     step={step}
                     index={index}
@@ -638,11 +622,21 @@ function UnitCard({
                     anchorRef={anchorRef}
                     {...(step.kind === 'lesson' && step.lessonId === catchUp[0] ? { catchUpRef } : {})}
                   />
-                  {doneReviews.has(index) ? <ReviewStepRow state="done" count={0} onOpen={onReviewStep} /> : null}
-                  {standingAfter === stepIdOf(step) ? <ReviewStepRow state="current" count={first?.count ?? 0} onOpen={onReviewStep} /> : null}
+                  {doneReviews.has(index) ? (
+                    <LineRow rail={<Rail line="solid" />}>
+                      <ReviewStepRow state="done" count={0} onOpen={onReviewStep} />
+                    </LineRow>
+                  ) : null}
+                  {standingAfter === stepIdOf(step) ? (
+                    <LineRow rail={<Rail line="split" />}>
+                      <ReviewStepRow state="current" count={first?.count ?? 0} onOpen={onReviewStep} />
+                    </LineRow>
+                  ) : null}
                 </View>
               ))}
             </View>
+            <LineRow rail={<Rail line={afterLine} />}>
+            <View style={{ gap: theme.space.s3, paddingTop: theme.space.s2 }}>
             {(canDo.length > 0 || (unit?.cultureCards?.length ?? 0) > 0) && (
               <Pressable
                 testID={`unit-notes-${unitId}`}
@@ -675,19 +669,208 @@ function UnitCard({
               (unit?.cultureCards ?? []).map((card) => (
                 <CultureNote key={card.titleHe} title={card.titleHe} body={card.bodyHe} testID={`culture-${unitId}`} />
               ))}
+            </View>
+            </LineRow>
           </View>
         )}
-      </View>
     </View>
   );
 }
 
-/** Today (`/learn`, the first tab): greeting, Continue, the review card and the reading and sound lessons. */
+/**
+ * A unit's node on the line (ADR 0036): its colour with a check when finished, with a halo when it holds the next step,
+ * hollow ahead.
+ */
+function UnitNode({ state }: { state: UnitState }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const filled = state === 'done' || state === 'current';
+  return (
+    <View
+      style={{
+        width: mk(16),
+        height: mk(16),
+        borderRadius: mk(8),
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: filled ? c.primaryFill : c.bg,
+        borderWidth: filled ? 0 : 2,
+        borderColor: c.outline,
+        ...(state === 'current' ? { outlineWidth: mk(4), outlineColor: c.primarySoft, outlineStyle: 'solid' as const } : {}),
+      }}
+    >
+      {state === 'done' ? <Icon name="check" size={mk(9)} color="onPrimaryFill" strokeWidth={3.5} /> : null}
+    </View>
+  );
+}
+
+type LineUnit = { id: string; titleHe: string; label: string; items: Item[] };
+type LineSection = { id: number; units: LineUnit[] };
+
+/**
+ * The Path tab's line (ADR 0036): the levels' stations, the units of the open ones (the unit cards on the rail), each
+ * speaking goal after its last unit, a section's refresh, the extension lessons of a level in the path, and the spur to a
+ * level's extension words beside it.
+ */
+function PathLineRows(props: {
+  sections: readonly LineSection[];
+  statusOf: (items: Item[]) => UnitState;
+  isDone: (index: number) => boolean;
+  toggled: ReadonlyMap<LineLevel, boolean>;
+  onToggle: (level: LineLevel, open: boolean) => void;
+  onOpen: (lessonId: string, i: number) => void;
+  onOpenCheckpoint: (unitId: string) => void;
+  onLocked: () => void;
+  onContinue: () => void;
+  anchorRef: RefObject<View | null>;
+  catchUp: readonly string[];
+  catchUpRef: RefObject<View | null>;
+  goalRef: RefObject<View | null>;
+}) {
+  const { sections, statusOf, isDone } = props;
+  const steps = useAppStore((s) => s.steps);
+  const path = useAppStore((s) => s.path);
+  const extrasInPath = useAppStore((s) => s.extrasInPath);
+  const line = usePathLine();
+  const first = useReviewFirst();
+  const finishedSection = finishedSectionId(steps, path.nextIndex);
+
+  const units = useMemo(() => new Map(sections.flatMap((s) => s.units.map((u) => [u.id, { ...u, sectionId: s.id }] as const))), [sections]);
+  const stations = useMemo(
+    () =>
+      lineStations({
+        units: [...units.keys()],
+        steps,
+        state: path,
+        plannedSteps: (u) => plannedLessonsOfUnwrittenUnit(units.get(u)?.sectionId ?? 0),
+      }),
+    [units, steps, path],
+  );
+  // A section's refresh (ADR 0009 §3) stands after its last unit that has lessons: where the path leaves the section.
+  const sectionEnds = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const s of sections) {
+      const last = s.units.filter((u) => u.items.length > 0).at(-1);
+      if (last) m.set(last.id, s.id);
+    }
+    return m;
+  }, [sections]);
+  const frontierUnit = path.nextIndex < steps.length ? unitOfStep(steps[path.nextIndex]!) : undefined;
+  const rows = useMemo(
+    () =>
+      pathRows({
+        stations,
+        goals: line.goals,
+        extensions: line.extensions,
+        unitOrder: line.unitOrder,
+        inPath: new Set(extrasInPath),
+        sectionEnds,
+        frontierUnit,
+        writtenUnits: new Set([...units.values()].filter((u) => u.items.length > 0).map((u) => u.id)),
+        toggled: props.toggled,
+      }),
+    [stations, line, extrasInPath, sectionEnds, frontierUnit, units, props.toggled],
+  );
+  const lastLevel = stations.at(-1)?.level;
+  const currentLevel = stations.find((s) => s.state === 'current')?.level;
+
+  // The current level's time left at the learner's own pace: only when the pace comes from their history (ADR 0029 §1).
+  const recentXpDays = useAppStore((s) => s.recentXpDays);
+  const dailyGoalMinutes = useAppStore((s) => s.prefs.dailyGoalMinutes);
+  const lessonSeconds = useAppStore((s) => s.lessonSeconds);
+  const pace = useMemo(() => {
+    const lessonMinutes = measuredLessonMinutes(lessonSeconds);
+    const p = studyPace({ recentXpByDay: recentXpDays, dailyGoalMinutes, ...(lessonMinutes !== undefined ? { lessonMinutes } : {}) });
+    return { ...p, lessonMinutes: lessonMinutes ?? LESSON_MINUTES };
+  }, [recentXpDays, dailyGoalMinutes, lessonSeconds]);
+
+  const refreshState = (sectionId: number): 'locked' | 'current' | 'done' => {
+    if (first?.kind === 'refresh' && finishedSection === sectionId) return 'current';
+    const section = sections.find((s) => s.id === sectionId);
+    return section?.units.every((u) => u.items.every((i) => i.index < path.nextIndex)) ? 'done' : 'locked';
+  };
+
+  return (
+    <View testID="path-line">
+      {rows.map((row, i) => {
+        switch (row.kind) {
+          case 'station': {
+            const { station } = row;
+            const extras = levelExtras(station.level, line.extensions);
+            const inPath = extras !== undefined && extrasInPath.includes(station.level);
+            const extrasLeft = inPath && extras ? extras.lessons - extras.lessonsDone : 0;
+            const days =
+              station.state === 'current' && pace.fromHistory && !station.estimated
+                ? ((station.stepsLeft + extrasLeft) * pace.lessonMinutes) / pace.minutesPerDay
+                : undefined;
+            return (
+              <StationRow
+                key={row.key}
+                station={station}
+                open={row.open}
+                onToggle={() => props.onToggle(station.level, !row.open)}
+                first={i === 0}
+                last={station.level === lastLevel}
+                inPath={inPath}
+                {...(days !== undefined ? { days } : {})}
+                {...(extrasLeft > 0 ? { extrasLeft } : {})}
+              />
+            );
+          }
+          case 'unit': {
+            const u = units.get(row.unitId);
+            if (!u) return null;
+            return (
+              <AccentProvider key={row.key} accent={accentForUnit(u.id)}>
+                <UnitCard
+                  unitId={u.id}
+                  label={u.label}
+                  title={getUnit(u.id)?.titleHe ?? u.titleHe}
+                  items={u.items}
+                  state={statusOf(u.items)}
+                  phase={row.phase}
+                  doneCount={u.items.filter((it) => isDone(it.index)).length}
+                  onOpen={props.onOpen}
+                  onOpenCheckpoint={props.onOpenCheckpoint}
+                  onLocked={props.onLocked}
+                  anchorRef={props.anchorRef}
+                  catchUp={props.catchUp}
+                  catchUpRef={props.catchUpRef}
+                  onReviewStep={props.onContinue}
+                />
+              </AccentProvider>
+            );
+          }
+          case 'goal':
+            return <GoalRow key={row.key} goal={row.goal} phase={row.phase} {...(row.goal.state === 'next' ? { anchorRef: props.goalRef } : {})} />;
+          case 'refresh': {
+            const state = refreshState(row.sectionId);
+            return (
+              <LineRow key={row.key} rail={<Rail line={state === 'current' ? 'split' : lineOf(row.phase)} />}>
+                <View style={{ paddingVertical: mk(5) }}>
+                  <SectionRefreshRow state={state} count={first?.count ?? 0} onOpen={props.onContinue} />
+                </View>
+              </LineRow>
+            );
+          }
+          case 'extras':
+            return <ExtrasRows key={row.key} unitId={row.unitId} level={row.level} lessons={row.lessons} phase={row.phase} onLocked={props.onLocked} />;
+          case 'spur': {
+            const extras = levelExtras(row.level, line.extensions);
+            return extras ? <SpurRow key={row.key} level={row.level} extras={extras} phase={row.phase} topics={row.level === currentLevel} /> : null;
+          }
+        }
+      })}
+    </View>
+  );
+}
+
+/** Today (`/learn`, the first tab): greeting, Continue, the next speaking goal, the review card and the reading and sound lessons. */
 export default function TodayScreen() {
   return <LearnScreen variant="today" />;
 }
 
-/** The path (`/path`): every section and unit, the floating "next lesson" buttons. */
+/** The path (`/path`): the line by level (ADR 0036), its units, goals and extension words, the floating "next lesson" buttons. */
 export function PathScreen() {
   return <LearnScreen variant="path" />;
 }
@@ -710,11 +893,11 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
   const includeSection0 = useAppStore((s) => s.prefs.includeSection0);
   const continueNow = useContinueAction();
   const continueKind = continueNow.kind;
-  const first = useReviewFirst();
-  const finishedSection = finishedSectionId(steps, nextIndex);
   const scrollRef = useRef<ScrollView>(null);
   const contentRef = useRef<View>(null);
   const nextRowRef = useRef<View>(null);
+  // The next speaking goal on the line: where Today's goal card opens the path (ADR 0036 §3).
+  const goalRowRef = useRef<View>(null);
   const viewportH = useRef(0);
   const path = useAppStore((s) => s.path);
   // ADR 0023: the catch-up lessons (words or not); the first one is the "לשיעור ההשלמה" button's target.
@@ -724,6 +907,10 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
   const lastMeasure = useRef(0);
   // Where each target row is relative to the screen: shown as a floating button while it is out of view (Ben, 2026-10-24).
   const [away, setAway] = useState<{ next?: 'up' | 'down'; catchUp?: 'up' | 'down' }>({});
+  // The levels the learner opened or folded on the line (the current level is always open).
+  const [toggled, setToggled] = useState<ReadonlyMap<LineLevel, boolean>>(new Map());
+  const onToggleLevel = useCallback((level: LineLevel, on: boolean) => setToggled((m) => new Map(m).set(level, on)), []);
+  const { focus } = useLocalSearchParams<{ focus?: string }>();
 
   // A tap on a locked row says why nothing opened: a small note at the bottom for a few seconds.
   const [lockedNote, setLockedNote] = useState(false);
@@ -756,7 +943,6 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
     },
     [theme.space.s7],
   );
-  const jumpToNext = useCallback(() => jumpTo(nextRowRef, false), [jumpTo]);
 
   /** Which target rows are out of view, and on which side: measured on scroll (at most every 150 ms) and on layout. */
   const measureAway = useCallback(() => {
@@ -783,17 +969,31 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
     const t = setTimeout(measureAway, 500);
     return () => clearTimeout(t);
   }, [measureAway, nextIndex, catchUp]);
+  // Opening or folding a level moves the rows: say again which targets are out of view.
+  useEffect(() => {
+    const t = setTimeout(measureAway, 300);
+    return () => clearTimeout(t);
+  }, [measureAway, toggled]);
 
+  // Today's goal card opens the path at the next goal (`?focus=goal`); otherwise the path opens at the next lesson. Read
+  // through a ref, so clearing the parameter after the jump does not run the jump again (to the next lesson).
+  const focusRef = useRef(focus);
+  focusRef.current = focus;
   useFocusEffect(
     useCallback(() => {
-      const soon = setTimeout(jumpToNext, 0);
-      const later = setTimeout(jumpToNext, 400);
+      const toGoal = focusRef.current === 'goal';
+      const jump = () => jumpTo(toGoal && goalRowRef.current ? goalRowRef : nextRowRef, false);
+      const soon = setTimeout(jump, 0);
+      const later = setTimeout(() => {
+        jump();
+        if (toGoal) router.setParams({ focus: undefined });
+      }, 400);
       return () => {
         clearTimeout(soon);
         clearTimeout(later);
       };
       // eslint-disable-next-line react-hooks/exhaustive-deps -- nextIndex re-runs the jump when the path moves on
-    }, [jumpToNext, nextIndex]),
+    }, [jumpTo, nextIndex]),
   );
 
   // ADR 0009 §3 and ADR 0019 §2: the section refresh, or a review step inside the unit, comes before the next new step.
@@ -838,45 +1038,17 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
     return course.course.sections
       .filter((s) => includeSection0 || s.id !== 0)
       .map((s) => ({
-        ...s,
+        id: s.id,
         units: s.units
           .filter((u) => s.id !== 0 || isReadingUnitId(u.id))
-          .map((u) => ({ ...u, label: unitLabelHe(u.id) ?? '', items: byUnit.get(u.id) ?? [] })),
+          .map((u) => ({ id: u.id, titleHe: u.titleHe, label: unitLabelHe(u.id) ?? '', items: byUnit.get(u.id) ?? [] })),
       }));
   }, [byUnit, includeSection0]);
 
-  // The path shows one part of the course at a time (the mockup's "A1 · השיחה הראשונה ▾"): the part of the next step, or
-  // another the learner picks.
-  const currentSectionId = useMemo(() => {
-    const hit = sections.find((sec) => sec.units.some((u) => u.items.some((i) => i.index === nextIndex)));
-    return hit?.id ?? [...sections].reverse().find((sec) => sec.units.some((u) => u.items.some((i) => isDone(i.index))))?.id ?? sections[0]?.id;
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- isDone follows nextIndex
-  }, [sections, nextIndex]);
-  const [shownId, setShownId] = useState<number | undefined>(undefined);
-  const [pickerOpen, setPickerOpen] = useState(false);
-  const shown = sections.find((sec) => sec.id === (shownId ?? currentSectionId));
-  const nextSection = shown ? sections[sections.indexOf(shown) + 1] : undefined;
-  // Looking at another part of the course than the learner's own: a button leads back to their place (Ben, 2026-11-07).
-  const elsewhere = shown !== undefined && shown.id !== currentSectionId;
-  const returning = useRef(false);
-  const backToMyPlace = useCallback(() => {
-    returning.current = true;
-    setPickerOpen(false);
-    setShownId(undefined);
-  }, []);
-  useEffect(() => {
-    // Once the learner's part is on screen again, its next row is mounted: scroll to it.
-    if (!returning.current || elsewhere) return;
-    returning.current = false;
-    const t = setTimeout(() => jumpTo(nextRowRef, true), 50);
-    return () => clearTimeout(t);
-  }, [elsewhere, jumpTo]);
-  // Another part shows other rows: say again which targets are out of view.
-  useEffect(() => {
-    const t = setTimeout(measureAway, 300);
-    return () => clearTimeout(t);
-  }, [measureAway, shown?.id]);
-  const currentReadingUnit = shown?.id === 0 ? shown.units.find((u) => u.items.some((i) => i.index === nextIndex))?.id : undefined;
+  const frontierUnit = nextIndex < steps.length ? unitOfStep(steps[nextIndex]!) : undefined;
+  const currentReadingUnit = frontierUnit !== undefined && isReadingUnitId(frontierUnit) ? frontierUnit : undefined;
+  // The level the header's level-map button names: the level of the next step (none on Section 0's reading track).
+  const headerLevel = frontierUnit !== undefined ? lineLevelOfUnit(frontierUnit) : undefined;
 
   const statusOf = (items: Item[]): UnitState => {
     if (!items.length) return 'soon';
@@ -925,6 +1097,7 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
             <NudgeCard onGo={onContinue} />
             <ResumeCard />
             <ContinuePath onContinue={onContinue} />
+            <NextGoalCard />
             <DeepCard />
 
             {continueKind === 'finished' && (
@@ -937,125 +1110,67 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
             <MoreToPractice />
           </>
         ) : (
-          <View style={{ gap: mk(8) }}>
-            {/* The mockup's `.ptitle`: "המסלול" and, at its other end, the part of the course on show with ▾ to pick another. */}
-            <View style={{ flexDirection: rowFromRight, alignItems: 'flex-end', justifyContent: 'space-between' }}>
-              <AppText variant="heDisplay" accessibilityRole="header" style={{ fontFamily: 'Heebo_900Black', fontSize: mk(28), lineHeight: mk(36), letterSpacing: -0.8 }}>
-                המסלול
-              </AppText>
-              {shown ? (
+          <>
+            <View style={{ gap: mk(8) }}>
+              {/* The design's header: "המסלול" and, at its other end, the level of the next step and its level map. */}
+              <View style={{ flexDirection: rowFromRight, alignItems: 'flex-end', justifyContent: 'space-between' }}>
+                <AppText variant="heDisplay" accessibilityRole="header" style={{ fontFamily: 'Heebo_900Black', fontSize: mk(28), lineHeight: mk(36), letterSpacing: -0.8 }}>
+                  המסלול
+                </AppText>
                 <Pressable
-                  testID="path-section-picker"
+                  testID="path-level-map"
                   accessibilityRole="button"
-                  accessibilityState={{ expanded: pickerOpen }}
-                  accessibilityLabel={`${sectionName(shown)}, החלפת חלק`}
-                  onPress={() => setPickerOpen((v) => !v)}
+                  accessibilityLabel={headerLevel ? `מפת הרמה, ${lineLevelShort(headerLevel)}` : 'מפת הרמה'}
+                  onPress={() => router.push('/level')}
                   hitSlop={8}
-                  style={({ pressed }) => ({ borderRadius: 999, paddingHorizontal: mk(12), paddingVertical: mk(5), marginBottom: mk(4), backgroundColor: colorScheme === 'dark' ? theme.colors.surface : theme.colors.bgSunken, opacity: pressed ? 0.75 : 1 })}
+                  style={({ pressed }) => ({
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    gap: mk(4),
+                    minHeight: mk(26),
+                    paddingHorizontal: mk(10),
+                    marginBottom: mk(3),
+                    borderRadius: 999,
+                    backgroundColor: mockBg2(theme.colors, colorScheme),
+                    opacity: pressed ? 0.75 : 1,
+                  })}
                 >
-                  <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(17), color: theme.colors.text }}>{`${sectionName(shown)} ▾`}</Text>
+                  <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: mk(16), color: theme.colors.text }}>
+                    {headerLevel && headerLevel !== 'reading' ? `${lineLevelShort(headerLevel)} · מפת הרמה` : 'מפת הרמה'}
+                  </Text>
+                  <Icon name="chevron" size={mk(12)} color="text" strokeWidth={2.5} />
+                </Pressable>
+              </View>
+              {currentReadingUnit ? (
+                // The mockup's `.rtest`: one who already reads skips ahead through the unit's test.
+                <Pressable
+                  testID="path-reading-test"
+                  accessibilityRole="button"
+                  onPress={() => router.push({ pathname: '/unit-test/[unitId]', params: { unitId: currentReadingUnit } })}
+                  style={({ pressed }) => ({ flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'space-between', borderRadius: mk(18), borderWidth: 1.5, borderColor: theme.colors.border, paddingVertical: mk(10), paddingHorizontal: mk(14), opacity: pressed ? 0.75 : 1 })}
+                >
+                  <AppText style={{ fontFamily: fonts.fontUi[700], fontSize: mk(13), lineHeight: mk(18) }}>{'כבר {קורא|קוראת} ערבית?'}</AppText>
+                  <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13), lineHeight: mk(18), color: accents[accentForUnit(currentReadingUnit)][colorScheme].primary }}>{'למבחן היחידה ‹'}</Text>
                 </Pressable>
               ) : null}
             </View>
-            {pickerOpen ? (
-              <View testID="path-section-list" style={{ borderRadius: mk(18), borderWidth: 1, borderColor: theme.colors.border, overflow: 'hidden' }}>
-                {sections.map((sec, i) => (
-                  <Pressable
-                    key={sec.id}
-                    testID={`path-section-${sec.id}`}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected: sec.id === shown?.id }}
-                    onPress={() => {
-                      setShownId(sec.id);
-                      setPickerOpen(false);
-                    }}
-                    style={({ pressed }) => ({ paddingVertical: mk(10), paddingHorizontal: mk(14), borderTopWidth: i === 0 ? 0 : 1, borderTopColor: theme.colors.border, backgroundColor: pressed ? theme.colors.bgSunken : 'transparent' })}
-                  >
-                    <Text style={{ fontFamily: fonts.fontUi[sec.id === shown?.id ? 900 : 700], fontSize: mk(13), lineHeight: mk(19), color: sec.units.length ? theme.colors.text : theme.colors.textTertiary, textAlign: textAlignStart }}>
-                      {sectionName(sec)}
-                    </Text>
-                  </Pressable>
-                ))}
-              </View>
-            ) : null}
-            {shown?.id === 0 && currentReadingUnit ? (
-              // The mockup's `.rtest`: one who already reads skips ahead through the unit's test.
-              <Pressable
-                testID="path-reading-test"
-                accessibilityRole="button"
-                onPress={() => router.push({ pathname: '/unit-test/[unitId]', params: { unitId: currentReadingUnit } })}
-                style={({ pressed }) => ({ flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'space-between', borderRadius: mk(18), borderWidth: 1.5, borderColor: theme.colors.border, paddingVertical: mk(10), paddingHorizontal: mk(14), opacity: pressed ? 0.75 : 1 })}
-              >
-                <AppText style={{ fontFamily: fonts.fontUi[700], fontSize: mk(13), lineHeight: mk(18) }}>{'כבר {קורא|קוראת} ערבית?'}</AppText>
-                <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13), lineHeight: mk(18), color: accents[accentForUnit(currentReadingUnit)][colorScheme].primary }}>{'למבחן היחידה ‹'}</Text>
-              </Pressable>
-            ) : null}
-          </View>
+            <PathLineRows
+              sections={sections}
+              statusOf={statusOf}
+              isDone={isDone}
+              toggled={toggled}
+              onToggle={onToggleLevel}
+              onOpen={openStep}
+              onOpenCheckpoint={openStepCheckpoint}
+              onLocked={showLockedNote}
+              onContinue={onContinue}
+              anchorRef={nextRowRef}
+              catchUp={catchUp}
+              catchUpRef={catchUpRowRef}
+              goalRef={goalRowRef}
+            />
+          </>
         )}
-
-        {variant === 'path' && sections.filter((sec) => sec.id === shown?.id).map((section) => {
-          const states = section.units.map((u) => statusOf(u.items));
-          const doneUnits = states.filter((s) => s === 'done').length;
-          const fraction = section.units.length
-            ? section.units.reduce((sum, u) => {
-                const n = u.items.filter((i) => isDone(i.index)).length;
-                return sum + (u.items.length ? n / u.items.length : 0);
-              }, 0) / section.units.length
-            : 0;
-          return (
-            <View key={section.id} style={{ gap: theme.space.s3 }}>
-              <View style={{ position: 'absolute', opacity: 0 }} pointerEvents="none">
-                <SectionBanner section={section} doneUnits={doneUnits} fraction={fraction} />
-              </View>
-              <View>
-                {section.units.map((u, ui) => {
-                  const unit = getUnit(u.id);
-                  const doneCount = u.items.filter((i) => isDone(i.index)).length;
-                  return (
-                    <AccentProvider key={u.id} accent={accentForUnit(u.id)}>
-                      <UnitCard
-                        unitId={u.id}
-                        label={u.label}
-                        title={unit?.titleHe ?? u.titleHe}
-                        items={u.items}
-                        state={states[ui]!}
-                        doneCount={doneCount}
-                        onOpen={openStep}
-                        onOpenCheckpoint={openStepCheckpoint}
-                        onLocked={showLockedNote}
-                        anchorRef={nextRowRef}
-                        catchUp={catchUp}
-                        catchUpRef={catchUpRowRef}
-                        onReviewStep={onContinue}
-                      />
-                    </AccentProvider>
-                  );
-                })}
-              </View>
-              {section.units.some((u) => u.items.length > 0) ? (
-                <SectionRefreshRow
-                  state={
-                    first?.kind === 'refresh' && finishedSection === section.id
-                      ? 'current'
-                      : section.units.every((u) => u.items.every((i) => i.index < nextIndex))
-                        ? 'done'
-                        : 'locked'
-                  }
-                  count={first?.count ?? 0}
-                  onOpen={onContinue}
-                />
-              ) : null}
-              {nextSection?.units[0] ? (
-                // The mockup ends a part with the next part's first unit, faded: where the path goes on.
-                <Pressable testID="path-next-section" accessibilityRole="button" accessibilityLabel={`${sectionName(nextSection)}`} onPress={() => setShownId(nextSection.id)} style={{ opacity: 0.4 }}>
-                  <AccentProvider accent={accentForUnit(nextSection.units[0].id)}>
-                    <UnitCover unitId={nextSection.units[0].id} label={nextSection.units[0].label} title={getUnit(nextSection.units[0].id)?.titleHe ?? nextSection.units[0].titleHe} state="locked" big={false} />
-                  </AccentProvider>
-                </Pressable>
-              ) : null}
-            </View>
-          );
-        })}
       </View>
       {variant === 'today' ? (
         <>
@@ -1064,16 +1179,13 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
         </>
       ) : null}
     </Screen>
-    {variant === 'path' && !lockedNote && (elsewhere || away.next || (catchUp.length > 0 && away.catchUp)) ? (
+    {variant === 'path' && !lockedNote && (away.next || (catchUp.length > 0 && away.catchUp)) ? (
       <View
         testID="jump-buttons"
         pointerEvents="box-none"
         style={{ position: 'absolute', start: theme.space.gutter, end: theme.space.gutter, bottom: theme.space.s5, flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: theme.space.s2 }}
       >
-        {elsewhere ? (
-          <JumpPill testID="jump-my-place" label="חזרה למקום שלי" onPress={backToMyPlace} />
-        ) : null}
-        {!elsewhere && away.next ? (
+        {away.next ? (
           <JumpPill testID="jump-next" label="לשיעור הבא" direction={away.next} onPress={() => jumpTo(nextRowRef, true)} />
         ) : null}
         {catchUp.length > 0 && away.catchUp ? (
