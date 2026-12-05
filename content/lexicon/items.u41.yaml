@@ -389,6 +389,36 @@ items:
   tags:
   - u41
   reviewStatus: draft
+- id: c.ya_tara
+  kind: chunk
+  text:
+    ar: يا ترى
+    heTranslit: יַא תַרַא
+  he:
+  - מעניין אם…
+  - מעניין מה…, מעניין איפה…
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u41.l4
+  tags:
+  - u41
+  reviewStatus: draft
+- id: w.siyaase
+  kind: word
+  text:
+    ar: سياسة
+    heTranslit: סִיַאסֶה
+  he:
+  - פוליטיקה
+  - מדיניות
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u41.l4
+  tags:
+  - u41
+  reviewStatus: draft
 - id: c.ya_jamaa3a
   kind: chunk
   text:
@@ -460,6 +490,34 @@ items:
   he:
   - הלוואי, בעזרת השם
   importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u41.l5
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.harab
+  kind: chunk
+  text:
+    ar: هرب
+    heTranslit: הַרַבּ
+  he:
+  - הוא ברח
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u41.l5
+  tags:
+  - u41
+  reviewStatus: draft
+- id: c.i3taraf_innu
+  kind: chunk
+  text:
+    ar: اعترف إنّو
+    heTranslit: אִעְתַרַף אִנּוּ
+  he:
+  - הוא הודה ש…
+  importance: 2
   pos: phrase
   audio: []
   introducedIn: u41.l5

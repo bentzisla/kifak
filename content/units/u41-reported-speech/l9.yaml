@@ -22,6 +22,10 @@ reviewItems:
 - w.3inna
 - w.asha
 - w.ba7r
+- c.i3taraf_innu
+- c.ya_tara
+- w.siyaase
+- c.ija
 exercises:
 - kind: tip_card
   titleHe: אמר ש־, שאל אם, ביקש
@@ -96,6 +100,11 @@ exercises:
   distractors:
   - قالّي
   - سألتو
+- kind: say_he_to_ar
+  promptHe: הוא הודה שהוא שיקר לי
+  target:
+    ar: اعترف إنّو كذب عليّ.
+    heTranslit: אִעְתַרַף אִנּוּ כִּזִבּ עַלַיּ.
 - kind: translate_select
   promptHe: הוא שאל אותי אם אני רוצה ללכת לים
   options:
@@ -136,6 +145,11 @@ exercises:
   answersTranslit:
   - סאלני אזא
 - kind: say_he_to_ar
+  promptHe: הוא שאל אותי אם אני {אוהב|אוהבת} פוליטיקה
+  target:
+    ar: سألني إذا بحبّ السياسة.
+    heTranslit: סַאַלְנִי אִזַא בַּחִבּ אִסִּיַאסֶה.
+- kind: say_he_to_ar
   promptHe: הוא ביקש ממני לבוא מחר בבוקר
   target:
     ar: طلب منّي أجي بكرا الصبح.
@@ -145,6 +159,11 @@ exercises:
   target:
     ar: سألني إذا بدّي أروح على البحر.
     heTranslit: סַאַלְנִי אִזַא בִּדִּי אַרוּח עַלַא אִלְבַּחְר.
+- kind: say_he_to_ar
+  promptHe: מעניין למה הוא לא בא. הוא אמר לי שהוא בא
+  target:
+    ar: يا ترى ليش ما إجا؟ قالّي إنّو جاي.
+    heTranslit: יַא תַרַא לֵיש מַא אִגַ'א? אָאלִּי אִנּוּ גַ'אי.
 - kind: speak_respond
   questionAudio:
     ar: كريم جاي اليوم؟

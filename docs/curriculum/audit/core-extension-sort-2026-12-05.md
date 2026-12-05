@@ -143,7 +143,8 @@ words is a short lesson, so these may share a lesson with a neighbouring unit's 
 | u34 | 6 | | دفش, لمس, آمن, رفع, حذّر, غصب |
 
 Twelve more Oxford core rows are planned for PR #330's units: إلّا إذا in u36; لخبط, محرج, شجّع, طنّش and تعامل مع in
-u38; اعترف, يا ترى, هرب and سياسة in u41; أساسي and يا دوب in u42.
+u38; اعترف, يا ترى, هرب and سياسة in u41; أساسي and يا دوب in u42. The lessons of those units teach all twelve since
+2026-12-05: each row names its items.
 
 ## 5. The proven level
 

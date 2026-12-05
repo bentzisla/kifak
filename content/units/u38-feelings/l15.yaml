@@ -11,6 +11,7 @@ reviewItems:
 - c.ma_tiz3al
 - c.wala_yhimmak
 - w.istiraha
+- c.bit3aamal_ma3i
 exercises:
 - kind: tip_card
   titleHe: כשחבר עצוב
@@ -125,6 +126,14 @@ exercises:
     heTranslit: מַא תְח'ַאף. אִחְכִּי מַע רַנַא.
   distractors:
   - زعلان
+  - منها
+- kind: tile_build
+  promptHe: אל תפחד. רנא מתייחסת אליי יפה
+  answer:
+    ar: ما تخاف. رنا بتتعامل معي منيح.
+    heTranslit: מַא תְח'ַאף. רַנַא בְּתִתְעַאמַל מַעִי מְנִיח.
+  distractors:
+  - بيتعامل
   - منها
 - kind: say_he_to_ar
   promptHe: אני {מתגעגע|מתגעגעת} לאמא שלי

@@ -12,6 +12,8 @@ reviewItems:
 - c.ishta2tilha
 - c.leesh_za3laan
 - w.zahqaan
+- c.illa_iza
+- c.tannashni
 exercises:
 - kind: tip_card
   titleHe: ממני, ממך, ממנו, ממנה
@@ -136,6 +138,17 @@ exercises:
   target:
     ar: ليش زعلانة منّي؟ شو عملت؟
     heTranslit: לֵיש זַעְלַאנֶה מִנִּי? שוּ עְמִלְת?
+- kind: read_select
+  prompt:
+    ar: أنا مش زعلانة منّو، إلّا إذا طنّشني كمان مرّة.
+    heTranslit: אַנַא מִש זַעְלַאנֶה מִנּוֹ, אִלַּא אִזַא טַנַּשְנִי כַּמַאן מַרַּה.
+    speaker: samira
+  options:
+  - אני לא כועסת עליו, אלא אם הוא יתעלם ממני שוב.
+  - אני כועסת עליו, כי הוא התעלם ממני שוב.
+  - אני לא כועסת עליו, גם אם הוא יתעלם ממני שוב.
+  - הוא לא כועס עליי, אלא אם אתעלם ממנו שוב.
+  answer: 0
 - kind: speak_respond
   questionAudio:
     ar: سميرة لسّا زعلانة منّي؟

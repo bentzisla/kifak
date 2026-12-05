@@ -16,6 +16,7 @@ reviewItems:
 - c.alo
 - c.ta3al
 - w.bakeer
+- c.illa_iza
 exercises:
 - kind: tip_card
   titleHe: אם או לו?
@@ -123,6 +124,17 @@ exercises:
   - מג'ד, האוטובוס כבר הלך.
   - יאללה מג'ד, נלך ברגל.
   - מג'ד, אם נאחר, ניקח מונית.
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: أنا جاي على الحفلة، إلّا إذا عندي شغل.
+    heTranslit: אַנַא גַ'אי עַלַא אִלְחַפְלֶה, אִלַּא אִזַא עִנְדִי שֻׁע'וֹל.
+    speaker: gilad
+  options:
+  - אני בא למסיבה, אלא אם תהיה לי עבודה.
+  - אני בא למסיבה, גם אם תהיה לי עבודה.
+  - אני לא בא למסיבה, כי יש לי עבודה.
+  - אם תהיה לי עבודה, אבוא למסיבה.
   answer: 0
 - kind: read_select
   prompt:

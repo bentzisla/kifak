@@ -15,6 +15,7 @@ reviewItems:
 - c.mnrooh
 - c.nji7t
 - w.imti7aan
+- c.illa_iza
 exercises:
 - kind: tip_card
   titleHe: אם או לו?
@@ -120,6 +121,18 @@ exercises:
   target:
     ar: إذا شتّت، منضلّ بالبيت.
     heTranslit: אִזַא שַתַּת, מִנְצַ'ל בִּלְבֵּית.
+- kind: say_he_to_ar
+  promptHe: אני לא {הולך|הולכת}, אלא אם {תבוא|תבואי} איתי
+  target:
+    ar: ما بروح، إلّا إذا إجيت معي. / ما بروح، إلّا إذا إجيتي معي.
+    heTranslit: מַא בְּרוּח, אִלַּא אִזַא אִג'ִית מַעִי. / מַא בְּרוּח, אִלַּא אִזַא אִג'ִיתִי מַעִי.
+    byGender:
+      m:
+        ar: ما بروح، إلّا إذا إجيت معي.
+        heTranslit: מַא בְּרוּח, אִלַּא אִזַא אִג'ִית מַעִי.
+      f:
+        ar: ما بروح، إلّا إذا إجيتي معي.
+        heTranslit: מַא בְּרוּח, אִלַּא אִזַא אִג'ִיתִי מַעִי.
 - kind: listen_select
   prompt:
     ar: لو عندي وقت، كان رحت معك.

@@ -7,6 +7,8 @@ newItems:
 - c.asdi
 - c.shu_ismu
 - c.il2ishi_illi
+- c.ya_tara
+- w.siyaase
 reviewItems:
 - c.ma_fhimt
 - c.mish_qasdi
@@ -108,6 +110,35 @@ exercises:
   distractors:
   - بتشرب
   - قصدي
+- kind: intro_card
+  item: c.ya_tara
+- kind: intro_card
+  item: w.siyaase
+- kind: tip_card
+  titleHe: מעניין אם…
+  bodyHe: |-
+    רוצים לתהות בקול, בלי לחכות לתשובה? פותחים את השאלה ב-{ar:يا ترى} (יַא תַרַא), כמו "מעניין…" בעברית:
+    - {ar:يا ترى شو قصدو؟} (יַא תַרַא שוּ אַצְדוֹ) = מעניין למה הוא מתכוון.
+    - {ar:يا ترى وين كريم؟} (יַא תַרַא וֵין כַּרִים) = מעניין איפה כרים.
+    - {ar:يا ترى بيجي اليوم؟} (יַא תַרַא בִּיגִ'י אִלְיוֹם) = מעניין אם הוא יבוא היום.
+    שימו לב: אחרי {ar:يا ترى} באה שאלה רגילה, בלי שום שינוי. בעברית מוסיפים "אם" ("מעניין אם הוא יבוא"), ובערבית לא מוסיפים כלום.
+  examples:
+  - ar: يا ترى وين كريم؟
+    heTranslit: יַא תַרַא וֵין כַּרִים?
+    meaningHe: מעניין איפה כרים.
+    speaker: gilad
+  - ar: يا ترى بيجي اليوم؟
+    heTranslit: יַא תַרַא בִּיגִ'י אִלְיוֹם?
+    meaningHe: מעניין אם הוא יבוא היום.
+    speaker: shir
+- kind: tile_build
+  promptHe: מעניין למה הוא מתכוון. לפוליטיקה או לעבודה?
+  answer:
+    ar: يا ترى شو قصدو؟ السياسة ولّا الشغل؟
+    heTranslit: יַא תַרַא שוּ אַצְדוֹ? אִסִּיַאסֶה וַלַּא אִשֻּׁע'וֹל?
+  distractors:
+  - قصدي
+  - كلام
 - kind: say_he_to_ar
   promptHe: למה אתה מתכוון? לא הבנתי אותך
   target:

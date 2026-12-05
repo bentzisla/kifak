@@ -10,6 +10,8 @@ reviewItems:
 - c.ta3allamt
 - c.t2akhkhart
 - c.jarrabt
+- c.ya_doob
+- c.arkab_bisklet
 exercises:
 - kind: tip_card
   titleHe: לשמוע את הכפולה
@@ -136,6 +138,17 @@ exercises:
     - نضّفت
     - بسكليت
     hintHe: למדתי מהר.
+- kind: listen_select
+  prompt:
+    ar: يا دوب تعلّمت أركب بسكليت.
+    heTranslit: יַא דוֹבּ תְעַלַּמְת אַרְכַּבּ בִּסְכְּלֵית.
+    speaker: judy
+  options:
+  - רק עכשיו למדתי לרכוב על אופניים.
+  - מזמן למדתי לרכוב על אופניים.
+  - עוד לא למדתי לרכוב על אופניים.
+  - רק עכשיו תיקנתי את האופניים.
+  answer: 0
 - kind: read_select
   prompt:
     ar: 'مجد غيّر التلفون، بس بعدين قال: غيّرت رأيي!'

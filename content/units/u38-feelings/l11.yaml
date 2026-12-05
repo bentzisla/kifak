@@ -14,6 +14,8 @@ reviewItems:
 - c.ishta2tillak
 - c.alo
 - c.shu_maalak
+- c.tannashni
+- w.muhrij
 exercises:
 - kind: tip_card
   titleHe: שומעים הרגשה
@@ -134,6 +136,17 @@ exercises:
   - אנחנו כועסים עליך, מג'ד!
   - התגעגענו אליך, מג'ד!
   - אנחנו מודאגים, מג'ד!
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: قلتلها مرحبا، بس طنّشتني. كان محرج كتير!
+    heTranslit: אֻלְתִלְהַא מַרְחַבַּא, בַּס טַנַּשַתְנִי. כַּאן מֻחְרִג' כְּתִיר!
+    speaker: shir
+  options:
+  - אמרתי לה שלום, אבל היא התעלמה ממני. זה היה מביך מאוד!
+  - אמרתי לה שלום, והיא עודדה אותי. זה היה נחמד מאוד!
+  - היא אמרה לי שלום, אבל אני התעלמתי ממנה. היא כעסה מאוד!
+  - לא אמרתי לה שלום, כי התביישתי מאוד.
   answer: 0
 - kind: read_select
   prompt:

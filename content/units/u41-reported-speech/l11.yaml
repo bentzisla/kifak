@@ -22,6 +22,10 @@ reviewItems:
 - w.sa3a
 - c.alo
 - c.ahlen
+- c.ya_tara
+- c.harab
+- c.ya_jamaa3a
+- w.siyaase
 exercises:
 - kind: tip_card
   titleHe: להעביר הודעה
@@ -171,6 +175,11 @@ exercises:
   distractors:
   - بيجي
   - قالتلي
+- kind: say_he_to_ar
+  promptHe: מעניין אם כרים ברח מהישיבה
+  target:
+    ar: يا ترى كريم هرب من الاجتماع؟
+    heTranslit: יַא תַרַא כַּרִים הַרַבּ מִן אִלְאִגְ'תִמַאע?
 - kind: type_ar
   promptHe: לא הבנתי אותך (לגבר)
   answers:
@@ -182,6 +191,11 @@ exercises:
   target:
     ar: طلبت منّي أحكي معو.
     heTranslit: טַלַבַּת מִנִּי אַחְכִּי מַעוֹ.
+- kind: say_he_to_ar
+  promptHe: חבר'ה, בלי פוליטיקה בישיבה!
+  target:
+    ar: يا جماعة، بلا سياسة بالاجتماع!
+    heTranslit: יַא גַ'מַאעַה, בַּלַא סִיַאסֶה בִּלְאִגְ'תִמַאע!
 - kind: speak_respond
   questionAudio:
     ar: حكيت مع كريم؟ شو قالّك؟ / حكيتي مع كريم؟ شو قالِّك؟

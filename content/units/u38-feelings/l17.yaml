@@ -23,6 +23,8 @@ reviewItems:
 - w.aasef
 - c.tkhaana2na
 - c.wala_yhimmak
+- c.lakhbatni
+- w.muhrij
 exercises:
 - kind: tip_card
   titleHe: מילים חדשות, משפטים חדשים
@@ -143,6 +145,16 @@ exercises:
   target:
     ar: احكيلي عن مشاعرك.
     heTranslit: אִחְכִּילִי עַן מַשַאעְרַכּ.
+- kind: say_he_to_ar
+  promptHe: הוא בלבל אותי, ועכשיו אני לא {יודע|יודעת} מה לעשות
+  target:
+    ar: لخبطني، وهلّق ما بعرف شو أعمل.
+    heTranslit: לַחְ'בַּטְנִי, וּהַלַּא מַא בַּעְרֵף שוּ אַעְמַל.
+- kind: say_he_to_ar
+  promptHe: שכחתי את השם שלו. זה היה מביך מאוד!
+  target:
+    ar: نسيت اسمو. كان محرج كتير!
+    heTranslit: נְסִית אִסְמוֹ. כַּאן מֻחְרִג' כְּתִיר!
 - kind: type_ar
   promptHe: רגשות
   answers:

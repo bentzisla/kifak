@@ -10,6 +10,8 @@ reviewItems:
 - c.ista3malt
 - c.istanneit
 - c.ijtama3na
+- w.asaasi
+- c.ma_fi_kahraba
 exercises:
 - kind: tip_card
   titleHe: "מה אומרת ההתחלה"
@@ -69,6 +71,17 @@ exercises:
   answers:
   - ما في كهربا بكل البيت
   meaningHe: (כרים) אין חשמל בכל הבית!
+- kind: listen_select
+  prompt:
+    ar: ما في كهربا من الصبح. الكهربا إشي أساسي!
+    heTranslit: מַא פִי כַּהְרַבַּא מִן אִצֻּבְּח. אִלְכַּהְרַבַּא אִשִי אַסַאסִי!
+    speaker: karim
+  options:
+  - אין חשמל מהבוקר. חשמל הוא דבר בסיסי!
+  - החשמל חזר בבוקר. עכשיו הכול בסדר!
+  - אין חשמל מהבוקר, אבל זה לא נורא.
+  - אין מים מהבוקר. מים הם דבר בסיסי!
+  answer: 0
 - kind: listen_select
   prompt:
     ar: التلفون انكسر، وما بيشتغل.

@@ -64,6 +64,8 @@ const REFERENT = [
   'w.mitdaayi2', 'w.ghayraan', 'w.mistihi', 'w.2al2aan', 'w.fakhoor', 'w.zahqaan',
   'w.hazeen', 'w.mitwattir', 'w.masdoom', 'w.waathi2', 'w.hanoon', 'w.anaani', 'w.3aneed', 'w.sarii7', 'w.kazzaab',
   'c.ghaar_min', 'c.ma_tshiil_hamm',
+  // u38 core words (2026-12-05): confused; "he / she ignored me", "encouraged me", "confused me", "treats me" (a third person)
+  'w.mlakhbat', 'c.tannashni', 'c.shajja3ni', 'c.lakhbatni', 'c.bit3aamal_ma3i',
   // u39: an accountant, and who is responsible (the speaker, the listener or a third person)
   'w.muhaaseb', 'w.mas2ool',
   // u40: a fiancé(e), and who is invited; divorced, widowed, "he / she died", "he / she raised" (said of a third person)
@@ -72,6 +74,8 @@ const REFERENT = [
   'w.mawjood',
   // u42: "long time no see!", said to a man or a woman (D12)
   'c.min_zamaan_ma_shuftak',
+  // u42 core word (2026-12-05): basic, main (said of the thing described)
+  'w.asaasi',
   // u46: right and normal (said of the thing described); you know what?, what can I tell you, allow me, go on, can you
   // say it again?, I couldn't keep up with you (said to a man or a woman, D12)
   'w.mazboot', 'w.tabee3i', 'c.bti3ref_shu', 'c.shu_biddi_ahkeelak', 'c.ismahli', 'c.kammil', 'c.mumkin_t3eed', 'c.ma_li7i2t_3aleik',

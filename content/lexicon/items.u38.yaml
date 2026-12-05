@@ -227,6 +227,20 @@ items:
   tags:
   - u38
   reviewStatus: draft
+- id: w.muhrij
+  kind: word
+  text:
+    ar: محرج
+    heTranslit: מֻחְרִג'
+  he:
+  - מביך
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u38.l3
+  tags:
+  - u38
+  reviewStatus: draft
 - id: w.fakhoor
   kind: word
   text:
@@ -319,6 +333,34 @@ items:
   tags:
   - u38
   reviewStatus: draft
+- id: c.tannashni
+  kind: chunk
+  text:
+    ar: طنّشني / طنّشتني
+    heTranslit: טַנַּשְנִי / טַנַּשַתְנִי
+  he:
+  - הוא התעלם ממני / היא התעלמה ממני
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u38.l4
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.shajja3ni
+  kind: chunk
+  text:
+    ar: شجّعني / شجّعتني
+    heTranslit: שַגַּ'עְנִי / שַגַּ'עַתְנִי
+  he:
+  - הוא עודד אותי / היא עודדה אותי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u38.l4
+  tags:
+  - u38
+  reviewStatus: draft
 - id: w.zahqaan
   kind: word
   text:
@@ -349,6 +391,49 @@ items:
   he:
   - אל {תכעס|תכעסי}
   - אל {תיעלב|תיעלבי}
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u38.l5
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.mlakhbat
+  kind: word
+  text:
+    ar: ملخبط / ملخبطة
+    heTranslit: מְלַחְ'בַּט / מְלַחְ'בַּטַה
+  he:
+  - מבולבל / מבולבלת
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u38.l5
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.lakhbatni
+  kind: chunk
+  text:
+    ar: لخبطني / لخبطتني
+    heTranslit: לַחְ'בַּטְנִי / לַחְ'בַּטַתְנִי
+  he:
+  - הוא בלבל אותי / היא בלבלה אותי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u38.l5
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.bit3aamal_ma3i
+  kind: chunk
+  text:
+    ar: بيتعامل معي / بتتعامل معي
+    heTranslit: בִּיתְעַאמַל מַעִי / בְּתִתְעַאמַל מַעִי
+  he:
+  - הוא מתייחס אליי / היא מתייחסת אליי
+  - הוא מתנהג אליי / היא מתנהגת אליי
   importance: 2
   pos: phrase
   audio: []

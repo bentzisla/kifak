@@ -1917,23 +1917,23 @@ words:
   - { level: B1, ar: لزق, he: "להדביק, להידבק", catchUp: u34, extra: true }
   - { level: B1, ar: غصب, he: להכריח, catchUp: u34 }   # غصب عنّي = against my will
   - { level: B1, ar: وطّى, he: "להתכופף, להנמיך", catchUp: u34, extra: true }   # the verb of ممكن توطّي الصوت؟ (u29)
-  # u36 אם ולו (written on this branch: an extension word waits for the unit's extension lessons, a core word to be taught on its path; catchUp until then)
-  - { level: B1, ar: إلّا إذا, he: אלא אם, catchUp: u36 }
+  # u36 אם ולו (written on this branch: its core words are taught on its path; an extension word waits for the unit's extension lessons, catchUp until then)
+  - { level: B1, ar: إلّا إذا, he: אלא אם, items: [c.illa_iza] }
   - { level: B1, ar: خيالي, he: דמיוני, catchUp: u36, extra: true }
-  # u38 רגשות ויחסים (written on this branch: an extension word waits for the unit's extension lessons, a core word to be taught on its path; catchUp until then)
+  # u38 רגשות ויחסים (written on this branch: its core words are taught on its path; an extension word waits for the unit's extension lessons, catchUp until then)
   - { level: B1, ar: معجب, he: "מעריץ, מתפעל מ-", catchUp: u38, extra: true }
   - { level: B1, ar: نرفز, he: לעצבן, catchUp: u38, extra: true }   # بنرفز = annoying
-  - { level: B1, ar: لخبط, he: לבלבל, catchUp: u38 }   # ملخبط = confused
+  - { level: B1, ar: لخبط, he: לבלבל, items: [c.lakhbatni, w.mlakhbat], lemma: true }   # u38.l5 teaches لخبطني (he confused me) and ملخبط (confused)
   - { level: B1, ar: قاسي, he: "אכזרי, קשוח", catchUp: u38, extra: true }
   - { level: B1, ar: خاب أملي, he: התאכזבתי, catchUp: u38, extra: true }   # TODO(native): or انخذلت
-  - { level: B1, ar: محرج, he: מביך, catchUp: u38 }   # with مستحي (embarrassed), a u38 row
-  - { level: B1, ar: شجّع, he: לעודד, catchUp: u38 }   # مشجّع (fan) is in u12
-  - { level: B1, ar: طنّش, he: להתעלם, catchUp: u38 }
+  - { level: B1, ar: محرج, he: מביך, items: [w.muhrij] }   # with مستحي (embarrassed), a u38 row
+  - { level: B1, ar: شجّع, he: לעודד, items: [c.shajja3ni], lemma: true }   # u38.l4 teaches شجّعني (he encouraged me); مشجّع (fan) is in u12
+  - { level: B1, ar: طنّش, he: להתעלם, items: [c.tannashni], lemma: true }   # u38.l4 teaches طنّشني (he ignored me)
   - { level: B1, ar: وحيد, he: בודד, catchUp: u38, extra: true }
   - { level: B1, ar: رومانسي, he: רומנטי, catchUp: u38, extra: true }
   - { level: B1, ar: سعادة, he: אושר, catchUp: u38, extra: true }
   - { level: B1, ar: خوّف, he: להפחיד, catchUp: u38, extra: true }   # مخيف (scary) is in u21
-  - { level: B1, ar: تعامل مع, he: "להתייחס ל-, להתנהג אל", catchUp: u38 }   # بيتعامل معي منيح
+  - { level: B1, ar: تعامل مع, he: "להתייחס ל-, להתנהג אל", items: [c.bit3aamal_ma3i], lemma: true }   # u38.l5 teaches بيتعامل معي (he treats me)
   # u39 עבודה ופרנסה (written on this branch: an extension word waits for the unit's extension lessons, a core word to be taught on its path; catchUp until then)
   - { level: B1, ar: وكيل, he: "סוכן (ביטוח, נסיעות)", catchUp: u39, extra: true }
   - { level: B1, ar: اقتصاد, he: "כלכלה, כלכלי", catchUp: u39, extra: true }   # اقتصادي = economic
@@ -1955,11 +1955,11 @@ words:
   # u40 משפחה מורחבת ומעגל החיים (written on this branch: an extension word waits for the unit's extension lessons, a core word to be taught on its path; catchUp until then)
   - { level: B1, ar: دفن, he: לקבור, catchUp: u40, extra: true }
   - { level: B1, ar: ألماس, he: יהלום, catchUp: u40, extra: true }   # with دهب (gold), a u40 row
-  # u41 הוא אמר לי ש… (written on this branch: an extension word waits for the unit's extension lessons, a core word to be taught on its path; catchUp until then)
-  - { level: B1, ar: اعترف, he: "להודות (באשמה, בטעות)", catchUp: u41 }
+  # u41 הוא אמר לי ש… (written on this branch: its core words are taught on its path; an extension word waits for the unit's extension lessons, catchUp until then)
+  - { level: B1, ar: اعترف, he: "להודות (באשמה, בטעות)", items: [c.i3taraf_innu] }
   - { level: B1, ar: ادّعى, he: לטעון (בלי הוכחה), catchUp: u41, extra: true }   # بيدّعي إنّو
   - { level: B1, ar: انتشر, he: "להתפשט (שמועה, מחלה)", catchUp: u41, extra: true }
-  - { level: B1, ar: يا ترى, he: "מעניין אם, תוהה", catchUp: u41 }   # يا ترى بيجي؟
+  - { level: B1, ar: يا ترى, he: "מעניין אם, תוהה", items: [c.ya_tara] }   # يا ترى بيجي؟
   - { level: B1, ar: بالحرف, he: "מילה במילה, ציטוט", catchUp: u41, extra: true }   # قال بالحرف الواحد; TODO(native): or نقل عن
   - { level: B1, ar: اعتقل, he: "לעצור (משטרה), מעצר", catchUp: u41, extra: true }   # the everyday مسكوه (caught him) is مسك (u35)
   - { level: B1, ar: تحقيق, he: חקירה, catchUp: u41, extra: true }   # the noun of حقّق (investigate; also achieve, a u24 row)
@@ -1968,7 +1968,7 @@ words:
   - { level: B1, ar: بريء, he: "חף מפשע, תמים", catchUp: u41, extra: true }
   - { level: B1, ar: ضحيّة, he: קורבן, catchUp: u41, extra: true }
   - { level: B1, ar: عنيف, he: אלים, catchUp: u41, extra: true }   # عنف = violence
-  - { level: B1, ar: هرب, he: לברוח, catchUp: u41 }
+  - { level: B1, ar: هرب, he: לברוח, items: [c.harab] }
   - { level: B1, ar: نجا, he: "להינצל, לשרוד", catchUp: u41, extra: true }   # TODO(native): or نجي (niji)
   - { level: B1, ar: طخّ, he: לירות, catchUp: u41, extra: true }
   - { level: B1, ar: قنبلة, he: פצצה, catchUp: u41, extra: true }
@@ -1980,21 +1980,21 @@ words:
   - { level: B1, ar: صوّت, he: להצביע (בבחירות), catchUp: u41, extra: true }   # the root of صوت (voice)
   - { level: B1, ar: حملة, he: "קמפיין, מערכה", catchUp: u41, extra: true }
   - { level: B1, ar: مرشّح, he: מועמד, catchUp: u41, extra: true }
-  - { level: B1, ar: سياسة, he: "פוליטיקה, מדיניות", catchUp: u41 }
+  - { level: B1, ar: سياسة, he: "פוליטיקה, מדיניות", items: [w.siyaase] }
   - { level: B1, ar: سياسي, he: "פוליטי, פוליטיקאי", catchUp: u41, extra: true }
   - { level: B1, ar: شعب, he: "עם, אומה", catchUp: u41, extra: true }
   - { level: B1, ar: مظاهرة, he: הפגנה, catchUp: u41, extra: true }
   - { level: B1, ar: سلطة, he: "שלטון, סמכות, רשות", catchUp: u41, extra: true }   # sulṭa; سلطة (salaṭa, salad) is w.salata; السلطة is also the Palestinian Authority
   - { level: B1, ar: عالمي, he: עולמי, catchUp: u41, extra: true }
-  # u42 כמה זמן? התחיל, המשיך, הפסיק (written on this branch: an extension word waits for the unit's extension lessons, a core word to be taught on its path; catchUp until then)
-  - { level: B1, ar: أساسي, he: בסיסי, catchUp: u42 }   # with أساس (basis), a u42 row
+  # u42 כמה זמן? התחיל, המשיך, הפסיק (written on this branch: its core words are taught on its path; an extension word waits for the unit's extension lessons, catchUp until then)
+  - { level: B1, ar: أساسي, he: בסיסי, items: [w.asaasi] }   # with أساس (basis), a u42 row
   - { level: B1, ar: متواصل, he: "רציף, בלי הפסקה", catchUp: u42, extra: true }
   - { level: B1, ar: للأبد, he: "לנצח, לתמיד", catchUp: u42, extra: true }
   - { level: B1, ar: قليل لمّا, he: לעתים רחוקות, catchUp: u42, extra: true }   # قليل لمّا بشوفو
   - { level: B1, ar: نادر, he: נדיר, catchUp: u42, extra: true }
   - { level: B1, ar: بانتظام, he: באופן קבוע, catchUp: u42, extra: true }
   - { level: B1, ar: مرّة ورا مرّة, he: שוב ושוב, catchUp: u42, extra: true }
-  - { level: B1, ar: يا دوب, he: "בקושי, ממש עכשיו", catchUp: u42 }   # يا دوب وصلت
+  - { level: B1, ar: يا دوب, he: "בקושי, ממש עכשיו", items: [c.ya_doob] }   # يا دوب وصلت
   # u61 תהליכים, מתכונים ומטבח (B2): the kitchen, where ADR 0034 §2 moved it from u34. Oxford has these at B1;
   # as extension words they have no deadline.
   - { level: B1, ar: خبز, he: לאפות, plan: u61, extra: true }   # khabaz; خبز (khubz, bread) is w.khubz

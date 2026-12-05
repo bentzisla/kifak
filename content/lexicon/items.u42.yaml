@@ -507,3 +507,33 @@ items:
   tags:
   - u42
   reviewStatus: draft
+- id: c.ya_doob
+  kind: chunk
+  text:
+    ar: يا دوب
+    heTranslit: יַא דוֹבּ
+  he:
+  - בקושי
+  - רק עכשיו
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u42.l5
+  tags:
+  - u42
+  reviewStatus: draft
+- id: w.asaasi
+  kind: word
+  text:
+    ar: أساسي / أساسيّة
+    heTranslit: אַסַאסִי / אַסַאסִיֶּה
+  he:
+  - בסיסי / בסיסית
+  - עיקרי / עיקרית
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u42.l5
+  tags:
+  - u42
+  reviewStatus: draft

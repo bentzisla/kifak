@@ -468,6 +468,20 @@ items:
   tags:
   - u36
   reviewStatus: draft
+- id: c.illa_iza
+  kind: chunk
+  text:
+    ar: إلّا إذا
+    heTranslit: אִלַּא אִזַא
+  he:
+  - אלא אם
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l5
+  tags:
+  - u36
+  reviewStatus: draft
 - id: w.ihtimaal
   kind: word
   text:

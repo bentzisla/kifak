@@ -11,6 +11,8 @@ reviewItems:
 - w.ma3aash
 - c.bissaa3a
 - c.alo
+- c.lakhbatni
+- w.mudeer
 exercises:
 - kind: tip_card
   titleHe: מקשיבים להודעה
@@ -138,6 +140,17 @@ exercises:
   distractorsHe:
   - עזבתי
   - קידום
+- kind: listen_select
+  prompt:
+    ar: المدير لخبطني. قال دوام كامل، وبعدين قال نصّ دوام.
+    heTranslit: אִלְמֻדִיר לַחְ'בַּטְנִי. אָאל דַוַאם כַּאמֵל, וּבַּעְדֵין אָאל נֻצּ דַוַאם.
+    speaker: gilad
+  options:
+  - המנהל בלבל אותי. הוא אמר משרה מלאה, ואחר כך אמר חצי משרה.
+  - המנהל עודד אותי. הוא אמר משרה מלאה, עם משכורת טובה.
+  - המנהל התעלם ממני. הוא לא אמר כלום על המשרה.
+  - בלבלתי את המנהל. אמרתי משרה מלאה, ואחר כך חצי משרה.
+  answer: 0
 - kind: type_ar
   promptHe: ניסיון
   answers:
