@@ -3,7 +3,7 @@
 #   he:         the task, in the infinitive (no gender): something to do in a conversation, never a grammar name. One
 #               line of a phone path, about 40 characters.
 #   units:      the units that teach it. The goal is reached when every path step of them is done, and the path draws
-#               it after the last one. Every written unit (u01–u34) leads to a goal, so the lessons left to the next
+#               it after the last one. Every written unit (u01–u34) is in a goal, so the lessons left to the next
 #               goal are all the lessons on the way to it.
 #   checkpoint: the last unit's checkpoint, where it asks for the task. u16's (CP2) asks for the tasks of
 #               a1.restaurant-market and a1.work-home, which end before it, so no goal names it.
@@ -11,7 +11,7 @@
 #               utterances with no blank, whose first meaning reads right for a man and for a woman.
 # B1's last two goals name units that are not written yet (u36, u41 and u42 are titles in course.yaml; ADR 0034). Their
 # say is the taught sentence the unit grows out of (docs/07-syllabus.md §3): give each the unit's own sentence when the
-# unit is written, and look again then at how B1 is cut (u35 and u37–u40 lead to no goal).
+# unit is written, and look again then at how B1 is cut (u35 and u37–u40 are in no goal).
 goals:
   # A1 (u01–u16): a first conversation, and getting things done in a café, a market and on the way.
   - id: a1.introduce
