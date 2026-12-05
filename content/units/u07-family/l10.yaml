@@ -1,14 +1,22 @@
 # Catch-up lesson (ADR 0023; the teacher's notebook, third pass §5): أهل "parents, family", with the possessive
-# endings of this unit (أهلي, أهلَك) and the everyday question كيف الأهل؟. Uses only u01-u07.
+# endings of this unit (أهلي, أهلَك) and the everyday question كيف الأهل؟; and الثنين "both", a core row of the level
+# list that waited for u07 (ADR 0035). Uses only u01-u07.
 # TODO(native): أهلي heard as "my parents" first, and كيف الأهل؟ as the usual question after كيفك؟ (or كيف أهلك؟)?
 # TODO(native): أنا ساكن مع أهلي, هاد بيت أهلي, أهلي من عكّا: natural as written?
+# TODO(native): الثنين said it-tnēn (אִתְּנֵין), and إمّي وأبوي، الثنين من عكّا / لأ، الثنين من عكّا for "both": natural?
 id: u07.l10
 type: intro
 titleHe: "ההורים והמשפחה"
 newItems:
 - w.ahl
 - c.keef_elahl
+- w.ittnein
 reviewItems:
+- w.itnen
+- w.immi
+- w.abuuy
+- w.ukhti
+- w.nasra
 - w.eele
 - w.axuuy
 - w.ibni
@@ -113,6 +121,31 @@ exercises:
     - {ar:عندَك ولاد؟} (עִנְדַכּ וְלַאד?) = יש לך ילדים? לאבו סמיר יש בן בשם סמיר: זה מה שהשם שלו אומר, "אבא של סמיר".
     - {ar:وين الحمّام؟} (וֵין אִלְחַמַּאם?) = איפה השירותים? לא שואלים את זה מישהו שפוגשים ברחוב.
     - {ar:قدّيش عمرَك؟} (אַדֵּיש עֻמְרַכּ?) = בן כמה אתה? גם את זה לא שואלים איש מבוגר באמצע הרחוב.
+- kind: intro_card
+  item: w.ittnein
+- kind: tip_card
+  titleHe: "שתיים, ושניהם"
+  bodyHe: |-
+    כבר מכירים את {ar:اثنين} (אִתְנֵין) = שתיים. עם {ar:ال} (אִלְ) בהתחלה היא נהיית {ar:الثنين} (אִתְּנֵין) = שניהם, שתיהן. מילה במילה: "השניים", כמו בעברית "השניים מעכו".
+    מה שמבלבל: שתי המילים נשמעות כמעט אותו דבר. ב-{ar:الثنين} ה-{ar:ل} נבלעת ב-{ar:ث}, ולכן ה-ת כפולה, כמו ה-נ ב-{ar:الناصرة} (אִנַּאצְרַה).
+    ועוד הבדל מהעברית: בעברית "שניהם" לגברים ו"שתיהן" לנשים, ובערבית יש מילה אחת לכולם: לאבא ואמא, לשני אחים ולשתי אחיות.
+  examples:
+  - ar: إمّي وأبوي، الثنين من عكّا.
+    heTranslit: אִמִּי וּאַבּוּי, אִתְּנֵין מִן עַכַּא.
+    meaningHe: אמא ואבא שלי, שניהם מעכו.
+  - ar: أخوي وأختي، الثنين بحيفا.
+    heTranslit: אַח'וּי וּאֻח'ְתִי, אִתְּנֵין בְּחֵיפַא.
+    meaningHe: אחי ואחותי, שניהם בחיפה.
+- kind: read_select
+  prompt:
+    ar: إمّي وأبوي، الثنين من عكّا.
+    heTranslit: אִמִּי וּאַבּוּי, אִתְּנֵין מִן עַכַּא.
+  options:
+  - אמא ואבא שלי, שניהם מעכו.
+  - אמא ואבא שלי מעכו, ואני מחיפה.
+  - אמא שלי מעכו, ואבא שלי מחיפה.
+  - יש לי שני אחים בעכו.
+  answer: 0
 - kind: tile_build
   promptHe: זה הבית של ההורים שלי.
   answer:
@@ -146,6 +179,11 @@ exercises:
       f:
         ar: أهلي من عكّا، وأنا ساكنة بحيفا.
         heTranslit: אַהְלִי מִן עַכַּא, וּאַנַא סַאכְּנֶה בְּחֵיפַא.
+- kind: say_he_to_ar
+  promptHe: אחי ואחותי, שניהם בחיפה.
+  target:
+    ar: أخوي وأختي، الثنين بحيفا.
+    heTranslit: אַח'וּי וּאֻח'ְתִי, אִתְּנֵין בְּחֵיפַא.
 - kind: dialogue
   lines:
   - speaker: user
@@ -191,13 +229,13 @@ exercises:
           heTranslit: אַהְלִכּ מִן חֵיפַא?
   - speaker: user
     text:
-      ar: لأ، أهلي من عكّا.
-      heTranslit: לַאא, אַהְלִי מִן עַכַּא.
+      ar: لأ، الثنين من عكّا.
+      heTranslit: לַאא, אִתְּנֵין מִן עַכַּא.
     userTask: select
-    hintHe: 'לא, ההורים שלי מעכו.'
+    hintHe: 'לא, שניהם מעכו.'
     options:
-    - ar: لأ، أهلي من عكّا.
-      heTranslit: לַאא, אַהְלִי מִן עַכַּא.
+    - ar: لأ، الثنين من عكّا.
+      heTranslit: לַאא, אִתְּנֵין מִן עַכַּא.
     - ar: لأ، ابني من عكّا.
       heTranslit: לַאא, אִבְּנִי מִן עַכַּא.
     - ar: آه، أخوي بحيفا.

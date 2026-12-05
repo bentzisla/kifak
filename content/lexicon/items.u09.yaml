@@ -893,21 +893,3 @@ items:
   - u09
   reviewStatus: native_approved
   reviewedBy: teacher-galilee
-# ADR 0023 catch-up (u09.l11): the teacher's "dessert" (third pass §5). She writes تِحلاي; the course teaches تحلاية and
-# accepts her form as an answer (native backlog N15).
-- id: w.ta7laaye
-  kind: word
-  importance: 3
-  text:
-    ar: تحلاية
-    heTranslit: תִחְלַאיֶה
-  he:
-    - קינוח
-  pos: noun
-  acceptedVariants:
-    - تحلاي
-  audio: []
-  introducedIn: u09.l11
-  tags:
-    - u09
-  reviewStatus: draft

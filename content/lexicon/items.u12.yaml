@@ -1311,60 +1311,9 @@ items:
   - u12
   reviewStatus: native_approved
   reviewedBy: teacher-galilee
-# ADR 0023 catch-up (u12.l13): the teacher's شو بتعمل بحياتك؟ (notes of 2026-10-23; one form, so not marked), علم الحاسوب
-# and إيطالي (third pass §5).
-- id: c.shu_bti3mal_bihayaatak
-  kind: chunk
-  importance: 2
-  text:
-    ar: شو بتعمل بحياتك؟ / شو بتعملي بحياتِك؟
-    heTranslit: שוּ בְּתִעְמַל בְּחַיַאתַכּ? / שוּ בְּתִעְמְלִי בְּחַיַאתִכּ?
-    byGender:
-      m:
-        ar: شو بتعمل بحياتك؟
-        heTranslit: שוּ בְּתִעְמַל בְּחַיַאתַכּ?
-      f:
-        ar: شو بتعملي بحياتِك؟
-        heTranslit: שוּ בְּתִעְמְלִי בְּחַיַאתִכּ?
-  he:
-  - "{מה אתה עושה בחיים?|מה את עושה בחיים?}"
-  pos: phrase
-  audio: []
-  introducedIn: u12.l13
-  tags:
-  - u12
-  reviewStatus: draft
-- id: c.3ilm_elhasoob
-  kind: chunk
-  importance: 3
-  text:
-    ar: علم الحاسوب
-    heTranslit: עִלְם אִלְחַאסוּבּ
-  he:
-  - מדעי המחשב
-  pos: phrase
-  audio: []
-  introducedIn: u12.l13
-  tags:
-  - u12
-  reviewStatus: draft
-- id: w.itali
-  kind: word
-  importance: 3
-  text:
-    ar: إيطالي
-    heTranslit: אִיטַאלִי
-  he:
-  - איטלקית (השפה)
-  - איטלקי
-  pos: noun
-  audio: []
-  introducedIn: u12.l13
-  tags:
-  - u12
-  reviewStatus: draft
-# ADR 0023 catch-up (u12.l14): أغنية, the singular of the taught أغاني (she writes الغُنّاي: hear-also and accepted,
-# native backlog N14), حلقة (her notes of 2026-10-23, ADR 0030) and بعزف for her عزف على (the id PR #330 uses in u42.l5).
+# ADR 0023 catch-up (u12.l13): the teacher's أغنية, the singular of the taught أغاني (she writes الغُنّاي: hear-also and
+# accepted, native backlog N14), and four core rows of the level list that waited for u12 (ADR 0035): هواية "a hobby",
+# taught as هوايتي "my hobby" (as أبوي teaches أب), مرّات كتير "often", دورة "a course" and تجربة "an experience".
 - id: w.ughniye
   kind: word
   importance: 2
@@ -1381,36 +1330,66 @@ items:
   acceptedVariants:
   - غنّاي
   audio: []
-  introducedIn: u12.l14
+  introducedIn: u12.l13
   tags:
   - u12
   reviewStatus: draft
-- id: w.7al2a
+- id: w.hiwaayti
   kind: word
-  importance: 3
+  importance: 2
   text:
-    ar: حلقة
-    heTranslit: חַלְאַה
+    ar: هوايتي
+    heTranslit: הִוַאיְתִי
   he:
-  - פרק (בסדרה)
+  - התחביב שלי
   pos: noun
   audio: []
-  introducedIn: u12.l14
+  introducedIn: u12.l13
   tags:
   - u12
-  reviewStatus: native_approved
-  reviewedBy: teacher-galilee
-- id: c.ba3zif
+  reviewStatus: draft
+# TODO(native): مرّات كتير (מַרַּאת כְּתִיר) for "often", while مرّات alone is "sometimes" (hear-also of أحيانا, u12.l9).
+- id: c.marraat_ktiir
   kind: chunk
-  text:
-    ar: بعزف
-    heTranslit: בַּעְזֵף
-  he:
-  - אני {מנגן|מנגנת}
   importance: 2
-  pos: verb
+  text:
+    ar: مرّات كتير
+    heTranslit: מַרַּאת כְּתִיר
+  he:
+  - הרבה פעמים, לעתים קרובות
+  pos: adv
   audio: []
-  introducedIn: u12.l14
+  introducedIn: u12.l13
+  tags:
+  - u12
+  reviewStatus: draft
+# TODO(native): دورة said dōra (דוֹרַה, chosen) or dawra? And دورة بيانو, دورة عربي for a course: natural?
+- id: w.dawra
+  kind: word
+  importance: 2
+  text:
+    ar: دورة
+    heTranslit: דוֹרַה
+  he:
+  - קורס
+  pos: noun
+  audio: []
+  introducedIn: u12.l13
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.tajrube
+  kind: word
+  importance: 2
+  text:
+    ar: تجربة
+    heTranslit: תַג'ְרֻבֶּה
+  he:
+  - חוויה, ניסיון
+  - ניסוי
+  pos: noun
+  audio: []
+  introducedIn: u12.l13
   tags:
   - u12
   reviewStatus: draft

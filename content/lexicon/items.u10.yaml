@@ -830,23 +830,9 @@ items:
   tags:
   - u10
   reviewStatus: draft
-# ADR 0023 catch-up (u10.l10): five market words of the teacher (third pass §5). بسطة is in her notes of 2026-10-23 and
-# باقي "the rest" in her lesson of 2026-12-02 (ADR 0030); نوع, أنواع and مشتريات come from her older tabs.
-- id: w.basta
-  kind: word
-  importance: 3
-  text:
-    ar: بسطة
-    heTranslit: בַּסְטַה
-  he:
-  - דוכן
-  pos: noun
-  audio: []
-  introducedIn: u10.l10
-  tags:
-  - u10
-  reviewStatus: native_approved
-  reviewedBy: teacher-galilee
+# ADR 0023 catch-up (u10.l10): three market words of the teacher (third pass §5): باقي "the rest" from her lesson of
+# 2026-12-02 (ADR 0030), نوع and أنواع from her older tabs; and بيستاهل "it's worth it", a core row of the level list
+# that waited for u10 (ADR 0035).
 - id: w.naw3
   kind: word
   importance: 2
@@ -875,21 +861,6 @@ items:
   tags:
   - u10
   reviewStatus: draft
-# TODO(native): مشتريات (מֻשְתַרַיַאת) in everyday speech at the market, or أغراض?
-- id: w.mushtarayaat
-  kind: word
-  importance: 4
-  text:
-    ar: مشتريات
-    heTranslit: מֻשְתַרַיַאת
-  he:
-  - קניות (מה שקונים)
-  pos: noun
-  audio: []
-  introducedIn: u10.l10
-  tags:
-  - u10
-  reviewStatus: draft
 - id: w.baa2i
   kind: word
   importance: 2
@@ -905,3 +876,18 @@ items:
   - u10
   reviewStatus: native_approved
   reviewedBy: teacher-galilee
+# TODO(native): بيستاهل (בְּיִסְתַאהַל) "it's worth it", as in غالي، بس بيستاهل; or حرزان / مش حرزانة (the level list's note)?
+- id: c.byistahal
+  kind: chunk
+  importance: 2
+  text:
+    ar: بيستاهل
+    heTranslit: בְּיִסְתַאהַל
+  he:
+  - שווה את זה, כדאי
+  pos: verb
+  audio: []
+  introducedIn: u10.l10
+  tags:
+  - u10
+  reviewStatus: draft

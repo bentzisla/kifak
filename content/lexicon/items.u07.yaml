@@ -820,3 +820,19 @@ items:
     tags:
       - u07
     reviewStatus: draft
+  # A core row of the level list that waited for u07 (Oxford A1 "both"; ADR 0035), taught in u07.l10 beside أهل. Not the
+  # day: Monday is الاثنين (w.elitnen, u11).
+  - id: w.ittnein
+    kind: word
+    importance: 2
+    text:
+      ar: الثنين
+      heTranslit: אִתְּנֵין
+    he:
+      - שניהם, שתיהן
+    pos: pron
+    audio: []
+    introducedIn: u07.l10
+    tags:
+      - u07
+    reviewStatus: draft
