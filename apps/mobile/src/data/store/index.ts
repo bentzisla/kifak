@@ -19,6 +19,8 @@ export { finishedSectionId, sectionRefreshItems, sectionRefreshState, setSection
 export { reviewStepState, setReviewStepsEnabled } from './reviewStep';
 export { gateBeforeStep } from './routeGate';
 export { catchUpGateState, openCatchUpLessons, wordCatchUpLessons } from './catchUp';
+export { pathLineState } from './pathLine';
+export type { PathLine, PathLineInput } from './pathLine';
 export { chooseLessonSnapshot, clearLessonSnapshot, loadLessonSnapshot, saveLessonSnapshot, takeChosenLessonSnapshot } from './lessonSnapshot';
 export type { SectionRefreshState } from './refresh';
 export type { RecordTestOutInput, TestOutOutcome, TestOutSlice } from './testout';

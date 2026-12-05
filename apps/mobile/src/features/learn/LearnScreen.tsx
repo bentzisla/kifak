@@ -24,6 +24,7 @@ import { unitPose, useUnitHost } from './useUnitHost';
 import { ResumeCard } from './ResumeCard';
 import { DeepCard } from '@/features/deep/DeepCard';
 import { ContinuePath, unitIdOf, unitLabelHe, useContinueAction, useReviewFirst } from './ContinuePath';
+import { startReviewStep, startSectionRefresh, useRunContinue } from './useRunContinue';
 import { WeekStrip } from './WeekRow';
 import { WhatsNew } from './WhatsNew';
 
@@ -795,23 +796,10 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
     }, [jumpToNext, nextIndex]),
   );
 
-  /**
-   * ADR 0009 §3: the section refresh at the end of a section comes before the next new step, and the next section
-   * stays shut until it was played to the end. The gate only closes while a refresh can be built, so a build that still
-   * fails is a bug: it is logged and the step is NOT opened in its place.
-   */
-  const startRefresh = async () => {
-    const opened = await useAppStore.getState().startSectionRefresh(new Date());
-    if (opened) router.push('/review');
-    else console.warn('[refresh] the section refresh is due but no review could be built');
-  };
-
-  /** ADR 0019 §2: a review step inside the unit, while the review queue is heavy. Built only when one stands. */
-  const startReviewStep = async () => {
-    const opened = await useAppStore.getState().startReviewStep(new Date());
-    if (opened) router.push('/review');
-    else console.warn('[review step] a review step stands but no review could be built');
-  };
+  // ADR 0009 §3 and ADR 0019 §2: the section refresh, or a review step inside the unit, comes before the next new step.
+  const startRefresh = () => startSectionRefresh((href) => router.push(href));
+  const startReview = () => startReviewStep((href) => router.push(href));
+  const runContinue = useRunContinue();
 
   /** Opens the step at `index` through the gates: a finished step replays, the current step waits for the refresh or review step. */
   const openThroughGate = (index: number, open: () => void) => {
@@ -821,7 +809,7 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
     const review = reviewStepState(state, now).gate;
     if (stepOpens(gate, index, state.path.nextIndex, review)) return open();
     if (index !== state.path.nextIndex) return;
-    return gate.kind === 'refresh' ? startRefresh() : startReviewStep();
+    return gate.kind === 'refresh' ? startRefresh() : startReview();
   };
 
   const openStep = (lessonId: string, index: number) => openThroughGate(index, () => open(lessonId, index));
@@ -830,25 +818,7 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
     return openThroughGate(index, () => openCheckpoint(unitId));
   };
 
-  const onContinue = async () => {
-    const state = useAppStore.getState();
-    const action = state.continueAction();
-
-    switch (action.kind) {
-      case 'refresh':
-        return startRefresh();
-      case 'review':
-        return startReviewStep();
-      case 'lesson':
-        return open(action.lessonId, state.path.nextIndex);
-      case 'catchUp':
-        return open(action.lessonId, state.steps.findIndex((s) => s.kind === 'lesson' && s.lessonId === action.lessonId));
-      case 'checkpoint':
-        return openCheckpoint(action.unitId);
-      default:
-        return;
-    }
-  };
+  const onContinue = () => runContinue('push');
 
   // Steps grouped by unit, keeping the global step index.
   const byUnit = useMemo(() => {

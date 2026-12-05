@@ -9,6 +9,7 @@ import {
   nextGoal,
   goalOfUnit,
   goalProgress,
+  levelClosedBetween,
   levelClosedByStep,
   levelExtras,
   lineLevelOfUnit,
@@ -264,6 +265,23 @@ describe('levelClosedByStep (ADR 0036 §7)', () => {
     expect(levelClosedByStep(steps, 8)).toBeUndefined();
     expect(levelClosedByStep(steps, 12)).toBeUndefined();
     expect(levelClosedByStep(steps, 99)).toBeUndefined();
+  });
+});
+
+describe('levelClosedBetween (ADR 0036 §7)', () => {
+  it('is the level whose closing step a session completed', () => {
+    expect(levelClosedBetween(steps, { nextIndex: 3 }, { nextIndex: 4 })).toBe('A1');
+    expect(levelClosedBetween(steps, { nextIndex: 10 }, { nextIndex: 11 })).toBe('A2');
+  });
+
+  it('a unit test that jumps past the closing step closes the level too', () => {
+    expect(levelClosedBetween(steps, { nextIndex: 9 }, { nextIndex: 11 })).toBe('A2');
+  });
+
+  it('is none for a replay, a step that is not a closing one, or a closing step still ahead', () => {
+    expect(levelClosedBetween(steps, { nextIndex: 4 }, { nextIndex: 4 })).toBeUndefined();
+    expect(levelClosedBetween(steps, { nextIndex: 5 }, { nextIndex: 6 })).toBeUndefined();
+    expect(levelClosedBetween(steps, { nextIndex: 2 }, { nextIndex: 3 })).toBeUndefined();
   });
 });
 

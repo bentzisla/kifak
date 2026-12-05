@@ -7,7 +7,7 @@ import { writeTestOut } from '../persist';
 import { settlePath } from './contentSync';
 import { afterSaved, getRepo, today } from './helpers';
 import { loadNumbers } from './load';
-import { outcomeOf, type SessionOutcome } from './outcome';
+import { levelClosedPatch, outcomeOf, type SessionOutcome } from './outcome';
 import type { AppState } from './types';
 
 export type RecordTestOutInput = {
@@ -66,6 +66,7 @@ export const createTestOutSlice: StateCreator<AppState, [], [], TestOutSlice> = 
     const day = today(now);
     const streak = recordActivity(get().streak, day);
     const steps = get().steps;
+    const before = get().path;
     const written = await writeTestOut(r, {
       kind,
       unitId,
@@ -81,6 +82,7 @@ export const createTestOutSlice: StateCreator<AppState, [], [], TestOutSlice> = 
     });
     const outcome: TestOutOutcome = {
       ...outcomeOf(written, get()),
+      ...levelClosedPatch(steps, before, written),
       testOut: { passed: written.passed, completedLessons: written.completedLessons },
     };
 

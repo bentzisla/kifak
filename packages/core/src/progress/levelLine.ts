@@ -14,6 +14,8 @@ import { unitFinishedByStep } from './unitMilestone';
 
 /** A stop of the line: Section 0's reading track, the CEFR levels, and the deepening units past B2 (ADR 0027 §6). */
 export type LineLevel = 'reading' | 'A1' | 'A2' | 'B1' | 'B2' | 'deep';
+/** The line's levels, in order. */
+export const LINE_LEVELS: readonly LineLevel[] = ['reading', 'A1', 'A2', 'B1', 'B2', 'deep'];
 /** The CEFR levels of the line, in order (`LEVEL_LAST_UNIT` gives where each ends). */
 export const LINE_CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2'] as const;
 export type LineCefrLevel = (typeof LINE_CEFR_LEVELS)[number];
@@ -308,4 +310,16 @@ export function levelClosedByStep(steps: readonly PathStep[], index: number): Li
   const finish = unitFinishedByStep(steps, index);
   if (!finish) return undefined;
   return LINE_CEFR_LEVELS.find((level) => LEVEL_LAST_UNIT[level] === finish.unitId);
+}
+
+/**
+ * The level a session closed (ADR 0036 §7): the last step of its last unit (`levelClosedByStep`) was not done in `before`
+ * and is done in `after`. A replay closes nothing; a unit test that jumps past the step closes it too.
+ */
+export function levelClosedBetween(steps: readonly PathStep[], before: PathState, after: PathState): LineCefrLevel | undefined {
+  const byUnit = stepsByUnit(steps);
+  return LINE_CEFR_LEVELS.find((level) => {
+    const closing = byUnit.get(LEVEL_LAST_UNIT[level]!)?.at(-1);
+    return closing !== undefined && !isDone(before, closing) && isDone(after, closing);
+  });
 }
