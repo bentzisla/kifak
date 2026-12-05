@@ -1,7 +1,9 @@
-import { resolve } from "node:path";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { lessonOrder } from "@app/content-schema";
-import { buildBundle } from "./build";
+import { buildBundle, readLevelVocab } from "./build";
 
 const bundle = buildBundle(resolve(__dirname, "../../../content"));
 
@@ -22,5 +24,35 @@ describe("buildBundle (real content)", () => {
   it("passes heExamples through (one Hebrew meaning per example)", () => {
     const item = bundle.lexicon["g.feel_agree"]!;
     expect(item.heExamples).toHaveLength(item.text.ar.split(" · ").length);
+  });
+});
+
+describe("readLevelVocab", () => {
+  it("leaves extension words out, so a level is proven on its core words (ADR 0035 §4)", () => {
+    const dir = mkdtempSync(join(tmpdir(), "level-vocab-"));
+    try {
+      mkdirSync(join(dir, "reference"));
+      writeFileSync(
+        join(dir, "reference", "level-vocab.yaml"),
+        [
+          "verifiable: [A1]",
+          "words:",
+          "  - { level: A1, ar: السلام, he: שלום, items: [w.salam] }",
+          "  - { level: A1, ar: هدول, he: אלה, catchUp: u01 }",
+          "  - { level: A1, ar: جوز, he: אגוזים, items: [w.joz], extra: true }",
+          "  - { level: A1, ar: متحف, he: מוזיאון, extra: true }",
+          "",
+        ].join("\n"),
+      );
+      expect(readLevelVocab(dir)).toEqual({
+        verifiable: ["A1"],
+        words: [
+          { level: "A1", items: ["w.salam"] },
+          { level: "A1", items: [] },
+        ],
+      });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

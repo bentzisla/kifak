@@ -16,17 +16,18 @@ export function readMsaForms(contentDir: string): string[] {
 }
 
 /**
- * ADR 0027 §2: `content/reference/level-vocab.yaml` reduced to what the app proves a learner against: each word's level
- * and items (none for a `catchUp` or `plan` word), and the `verifiable` levels. Undefined when the file is missing. The
- * validator checks the file; this only copies it.
+ * ADR 0027 §2: `content/reference/level-vocab.yaml` reduced to what the app proves a learner against: each core word's
+ * level and items (none for a `catchUp` or `plan` word), and the `verifiable` levels. An extension word (`extra: true`)
+ * is left out: a level is proven on its core words only (ADR 0035 §4). Undefined when the file is missing. The validator
+ * checks the file; this only copies it.
  */
 export function readLevelVocab(contentDir: string): CourseBundle["levelVocab"] {
   const file = join(contentDir, "reference", "level-vocab.yaml");
   if (!existsSync(file)) return undefined;
-  const raw = parse(readFileSync(file, "utf-8")) as { verifiable?: unknown; words?: { level?: unknown; items?: unknown }[] } | null;
+  const raw = parse(readFileSync(file, "utf-8")) as { verifiable?: unknown; words?: { level?: unknown; items?: unknown; extra?: unknown }[] } | null;
   const verifiable = Array.isArray(raw?.verifiable) ? raw.verifiable.filter((l): l is string => typeof l === "string") : [];
   const words = (raw?.words ?? [])
-    .filter((w) => typeof w?.level === "string")
+    .filter((w) => typeof w?.level === "string" && w.extra !== true)
     .map((w) => ({ level: w.level as string, items: Array.isArray(w.items) ? w.items.filter((i): i is string => typeof i === "string") : [] }));
   return { verifiable, words };
 }

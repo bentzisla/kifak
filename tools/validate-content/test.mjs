@@ -1055,7 +1055,7 @@ const lvOk = levelVocab([
   { level: 'A2', ar: 'جامعة', he: 'אוניברסיטה', plan: 'u20' },
 ]);
 check('taught, planned and planned-late words pass', lvErrors(lvOk).length === 0, JSON.stringify(lvErrors(lvOk)));
-check('the late words of a level are counted in one warning', lvOk.json.warnings.some((w) => /1 of 2 A1 words reach learners after u16 \(0 taught late, 1 planned late\)/.test(w.message)));
+check('the late words of a level are counted in one warning', lvOk.json.warnings.some((w) => /1 of 2 A1 core words reach learners after u16 \(0 taught late, 1 planned late\)/.test(w.message)));
 check('a word planned for a unit that exists is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', plan: 'u01' }]), /planned for u01, which exists/));
 check('a word planned after its level without late: true is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', plan: 'u33' }]), /u33 is after u16.*late: true/));
 check('late: true within the level is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', plan: 'u12', late: true }]), /late: true but u12 is within A1/));
@@ -1071,7 +1071,7 @@ const lvTier = (importance) => mutated((edit, tmp) => {
 check('an A1 word whose item is tier 4-5 is a warning (CX-01)', hasWarn(lvTier(5), /A1 word, but w\.salam has importance 5/) && !hasWarn(lvTier(2), /A1 word, but/));
 const lvCatchUp = levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01' }]);
 check('a word waiting for a catch-up lesson in an existing unit passes (ADR 0023)', lvErrors(lvCatchUp).length === 0, JSON.stringify(lvErrors(lvCatchUp)));
-check('catch-up words are counted in one warning', lvCatchUp.json.warnings.some((w) => /1 of 1 A1 words wait for a catch-up lesson/.test(w.message)));
+check('catch-up words are counted in one warning', lvCatchUp.json.warnings.some((w) => /1 of 1 A1 core words wait for a catch-up lesson/.test(w.message)));
 check('catchUp for a unit that is not written is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u40' }]), /catchUp u40 is not a unit yet/));
 check('catchUp with items is an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'], catchUp: 'u01' }]), /exactly one of items/));
 check('catchUp with late or belongs is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01', belongs: 'u01' }]), /late and belongs are for plan only/));
@@ -1079,12 +1079,43 @@ check('a taught word that is not one of its items\' forms is an error (audit SRC
 const lvLemma = levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', items: ['w.salam'], lemma: true }]);
 check('lemma: true lets a dictionary form stand for the forms its items teach', lvErrors(lvLemma).length === 0, JSON.stringify(lvErrors(lvLemma)));
 check('lemma on a planned word is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01', lemma: true }]), /lemma is for a taught word/));
-check('a level whose section exists with no words is an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }], 'u17'), /units of A2's section \(u17-u24\) exist but no A2 words/));
+check('a level whose section exists with no words is an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }], 'u17'), /units of A2's section \(u17-u24\) exist but no A2 core words/));
 const lvVerifiable = (verifiable) => mutated((edit, tmp) => {
   fs.mkdirSync(path.join(tmp, 'reference'));
   writeY(tmp, 'reference/level-vocab.yaml', { levels: LEVELS, verifiable, words: [{ level: 'A1', ar: 'السلام', he: 'שלום', items: ['w.salam'] }] });
 });
 check('verifiable lists levels of the file (ADR 0027)', lvErrors(lvVerifiable(['A1', 'A2'])).length === 0 && hasErr(lvVerifiable(['B7']), /verifiable: "B7" is not one of/) && hasErr(lvVerifiable('A1'), /verifiable must be a list/));
+
+console.log('ADR 0035: extension words in the level vocabulary (extra: true)');
+const lvExtra = levelVocab([
+  { level: 'A1', ar: 'السلام', he: 'שלום', items: ['w.salam'], extra: true },
+  { level: 'A1', ar: 'هدول', he: 'אלה', extra: true },
+  { level: 'A1', ar: 'هداك', he: 'ההוא', plan: 'u33', extra: true },
+  { level: 'A2', ar: 'جامعة', he: 'אוניברסיטה', catchUp: 'u01', extra: true },
+]);
+check('an extension word passes taught, with no unit, planned after its level, or in a released unit', lvErrors(lvExtra).length === 0, JSON.stringify(lvErrors(lvExtra)));
+check('extension words are in no late or catch-up count', !lvExtra.json.warnings.some((w) => /reach learners after|wait for a catch-up lesson/.test(w.message)), JSON.stringify(lvExtra.json.warnings.filter((w) => w.file === 'reference/level-vocab.yaml')));
+const lvExtraMixed = levelVocab([
+  { level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01' },
+  { level: 'A1', ar: 'هداك', he: 'ההוא', catchUp: 'u01', extra: true },
+  { level: 'A1', ar: 'هديك', he: 'ההיא', plan: 'u33', late: true },
+  { level: 'A1', ar: 'هدوليك', he: 'ההם', plan: 'u33', extra: true },
+]);
+check('the catch-up count is of core words', lvExtraMixed.json.warnings.some((w) => /1 of 2 A1 core words wait for a catch-up lesson/.test(w.message)), JSON.stringify(lvExtraMixed.json.warnings.filter((w) => w.file === 'reference/level-vocab.yaml')));
+check('the late count is of core words', lvExtraMixed.json.warnings.some((w) => /1 of 2 A1 core words reach learners after u16 \(0 taught late, 1 planned late\)/.test(w.message)), JSON.stringify(lvExtraMixed.json.warnings.filter((w) => w.file === 'reference/level-vocab.yaml')));
+check('extra other than true is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01', extra: false }]), /extra is true or absent/));
+check('an extension word with two of items, plan and catchUp is an error', hasErr(levelVocab([{ level: 'A1', ar: 'السلام', he: 'שלום', items: ['w.salam'], catchUp: 'u01', extra: true }]), /at most one of items/));
+check('late on an extension word is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', plan: 'u33', late: true, extra: true }]), /an extension word has no deadline/));
+check('belongs on an extension word is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', plan: 'u33', belongs: 'u07', extra: true }]), /an extension word has no deadline/));
+check('an extension word planned for a unit that exists is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', plan: 'u01', extra: true }]), /planned for u01, which exists/));
+check('an extension word still names real items and one of their forms', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', items: ['w.nope'], extra: true }]), /unknown lexicon item w\.nope/) && hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', items: ['w.salam'], extra: true }]), /none of w\.salam teaches or accepts هدول/));
+const lvExtraTier = mutated((edit, tmp) => {
+  edit('lexicon/items.yaml', (d) => { d.items.find((i) => i.id === 'w.salam').importance = 5; });
+  fs.mkdirSync(path.join(tmp, 'reference'));
+  writeY(tmp, 'reference/level-vocab.yaml', { levels: LEVELS, words: [{ level: 'A1', ar: 'السلام', he: 'שלום', items: ['w.salam'], extra: true }] });
+});
+check('an A1 extension word is not held to tier 1-2', !hasWarn(lvExtraTier, /A1 word, but/));
+check('extension words alone are not a level\'s list', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', extra: true }, { level: 'A2', ar: 'هداك', he: 'ההוא', catchUp: 'u17' }], 'u17'), /units of A1's section \(u09-u16\) exist but no A1 core words are listed/));
 
 console.log('audit 2026-10-25: MSA in checkpoint tiles and select options; new items never graded (CX-05)');
 const cpTileMsa = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => {

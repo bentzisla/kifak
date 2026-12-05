@@ -2,6 +2,9 @@
 // CEFR level; every word is either taught (`items`: the lexicon items that teach it), planned (`plan`: a unit that
 // is not written yet) or waiting for a catch-up lesson in the released unit it belongs to (`catchUp`, ADR 0023). So a
 // unit cannot be written without the words planned for it, and no gap goes unrecorded.
+// ADR 0035 §2: a row with `extra: true` is an extension word (a word of one field that a speaker can do without); every
+// other row is core. An extension word has no deadline: it may name the unit of its topic (one of items, plan, catchUp)
+// or none, never `late` or `belongs`, and it is in no late or catch-up count.
 import fs from 'fs';
 import path from 'path';
 import { parse as parseYaml } from 'yaml';
@@ -9,7 +12,7 @@ import { normalizeArabic } from './answer-normalize.mjs';
 
 export const LEVEL_VOCAB_FILE = 'reference/level-vocab.yaml';
 const UNIT_RE = /^u\d\d$/;
-const WORD_KEYS = new Set(['level', 'ar', 'he', 'items', 'plan', 'catchUp', 'late', 'belongs', 'note', 'lemma']);
+const WORD_KEYS = new Set(['level', 'ar', 'he', 'items', 'plan', 'catchUp', 'late', 'belongs', 'note', 'lemma', 'extra']);
 /** Every Arabic form an item teaches or accepts: text (both genders, each side of "A / B"), hearAlso, acceptedVariants. */
 function itemForms(item) {
   const out = [];
@@ -67,7 +70,7 @@ export function checkLevelVocab(contentDir, lexicon, unitIds, report) {
   if (!Array.isArray(data.words)) report.error(file, 'words', 'words must be a list');
 
   const seen = new Set();
-  const perLevel = new Map(); // level -> { count, planned late, taught late }
+  const perLevel = new Map(); // level -> its core words: { count, planned late, taught late, catchUp }
   words.forEach((w, i) => {
     const where = `words[${i}]`;
     if (!w || typeof w !== 'object' || Array.isArray(w)) return report.error(file, where, 'a word is an object { level, ar, he, items | plan }');
@@ -82,21 +85,26 @@ export function checkLevelVocab(contentDir, lexicon, unitIds, report) {
     const end = levels[w.level][1];
     const stats = perLevel.get(w.level) ?? { count: 0, plannedLate: 0, taughtLate: 0, catchUp: 0 };
     perLevel.set(w.level, stats);
-    stats.count++;
+    if (w.extra !== undefined && w.extra !== true) report.error(file, where, `${label}: extra is true or absent (ADR 0035: true marks an extension word)`);
+    const extra = w.extra === true;
+    if (!extra) stats.count++;
     const hasItems = w.items !== undefined, hasPlan = w.plan !== undefined, hasCatchUp = w.catchUp !== undefined;
-    if (hasItems + hasPlan + hasCatchUp !== 1) return report.error(file, where, `${label}: give exactly one of items (the lexicon items that teach it), plan (an unwritten unit that will) or catchUp (the released unit whose catch-up lesson will)`);
+    if (extra) {
+      if (hasItems + hasPlan + hasCatchUp > 1) return report.error(file, where, `${label}: an extension word gives at most one of items, plan or catchUp (the unit of its topic)`);
+      if (w.late !== undefined || w.belongs !== undefined) report.error(file, where, `${label}: late and belongs do not go with extra: an extension word has no deadline (ADR 0035 §2)`);
+    } else if (hasItems + hasPlan + hasCatchUp !== 1) return report.error(file, where, `${label}: give exactly one of items (the lexicon items that teach it), plan (an unwritten unit that will) or catchUp (the released unit whose catch-up lesson will)`);
     if (!hasItems && w.lemma !== undefined) report.error(file, where, `${label}: lemma is for a taught word (items)`);
     if (hasCatchUp) {
       if (!UNIT_RE.test(w.catchUp)) return report.error(file, where, `${label}: catchUp must be a unit id like u07`);
       if (!unitIds.has(w.catchUp)) report.error(file, where, `${label}: catchUp ${w.catchUp} is not a unit yet; use plan for a unit that is not written`);
-      if (w.late !== undefined || w.belongs !== undefined) report.error(file, where, `${label}: late and belongs are for plan only (catchUp is where the word belongs)`);
-      stats.catchUp++;
+      if (!extra && (w.late !== undefined || w.belongs !== undefined)) report.error(file, where, `${label}: late and belongs are for plan only (catchUp is where the word belongs)`);
+      if (!extra) stats.catchUp++;
       return;
     }
     if (w.belongs !== undefined && !UNIT_RE.test(w.belongs)) report.error(file, where, `${label}: belongs must be a unit id like u07`);
     if (hasItems) {
       if (!Array.isArray(w.items) || w.items.length === 0) return report.error(file, where, `${label}: items must be a non-empty list of lexicon ids`);
-      if (w.late !== undefined) report.error(file, where, `${label}: late is only for a planned word (a taught word's unit is known)`);
+      if (!extra && w.late !== undefined) report.error(file, where, `${label}: late is only for a planned word (a taught word's unit is known)`);
       if (w.lemma !== undefined && w.lemma !== true) report.error(file, where, `${label}: lemma is true or absent`);
       const known = w.items.map((id) => lexicon.get(id)).filter(Boolean);
       if (w.lemma !== true && typeof w.ar === 'string' && known.length === w.items.length && !formsInclude(known.flatMap((e) => itemForms(e.item)), w.ar)) {
@@ -109,29 +117,31 @@ export function checkLevelVocab(contentDir, lexicon, unitIds, report) {
         const u = unitOf(entry.item.introducedIn);
         if (u && (!first || u < first)) first = u;
         // An A1 word is everyday core: its review weight should say so (audit CX-01; tools/importance tiers it 1-2).
-        if (w.level === 'A1' && entry.item.kind !== 'grammar' && entry.item.importance >= 4) report.warn(file, where, `${label}: A1 word, but ${id} has importance ${entry.item.importance}; an A1 word is tier 1-2 (tools/importance)`);
+        if (w.level === 'A1' && !extra && entry.item.kind !== 'grammar' && entry.item.importance >= 4) report.warn(file, where, `${label}: A1 word, but ${id} has importance ${entry.item.importance}; an A1 word is tier 1-2 (tools/importance)`);
       }
-      if (first && first > end) stats.taughtLate++;
+      if (!extra && first && first > end) stats.taughtLate++;
       return;
     }
+    if (!hasPlan) return; // an extension word that names no unit
     if (!UNIT_RE.test(w.plan)) return report.error(file, where, `${label}: plan must be a unit id like u33`);
     if (unitIds.has(w.plan)) {
       report.error(file, where, `${label} is planned for ${w.plan}, which exists: teach it there and list its items, or move plan to a later unit`);
     }
+    if (extra) return; // no deadline: the late rules are for core words
     if (w.plan > end && w.late !== true) report.error(file, where, `${label}: ${w.plan} is after ${end}, the last unit of ${w.level}; plan it earlier or mark it late: true`);
     if (w.plan <= end && w.late !== undefined) report.error(file, where, `${label}: late: true but ${w.plan} is within ${w.level} (ends ${end})`);
     if (w.plan > end) stats.plannedLate++;
   });
 
-  // A level's list must exist once its section is being written.
+  // A level's list must exist once its section is being written: its core words (extension words alone are no list).
   for (const [lv, [first, end]] of Object.entries(levels)) {
-    if (units.some((u) => u >= first) && !perLevel.has(lv)) {
-      report.error(file, `levels.${lv}`, `units of ${lv}'s section (${first}-${end}) exist but no ${lv} words are listed`);
+    if (units.some((u) => u >= first) && !perLevel.get(lv)?.count) {
+      report.error(file, `levels.${lv}`, `units of ${lv}'s section (${first}-${end}) exist but no ${lv} core words are listed`);
     }
     const s = perLevel.get(lv);
     if (s && s.plannedLate + s.taughtLate > 0) {
-      report.warn(file, `levels.${lv}`, `${s.plannedLate + s.taughtLate} of ${s.count} ${lv} words reach learners after ${end} (${s.taughtLate} taught late, ${s.plannedLate} planned late)`);
+      report.warn(file, `levels.${lv}`, `${s.plannedLate + s.taughtLate} of ${s.count} ${lv} core words reach learners after ${end} (${s.taughtLate} taught late, ${s.plannedLate} planned late)`);
     }
-    if (s && s.catchUp > 0) report.warn(file, `levels.${lv}`, `${s.catchUp} of ${s.count} ${lv} words wait for a catch-up lesson (ADR 0023)`);
+    if (s && s.catchUp > 0) report.warn(file, `levels.${lv}`, `${s.catchUp} of ${s.count} ${lv} core words wait for a catch-up lesson (ADR 0023)`);
   }
 }
