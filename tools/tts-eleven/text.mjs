@@ -199,8 +199,10 @@ export const makeTextOf = ({ field = 'ar', qaf = false, tha = false, imala = fal
   // آه before a comma comes out a drawn-out sigh; a full stop after it worked (FIXES.md, u09 catch-up; the u37 v6 run sent
   // آهْ، and Ben heard "אהההה" again, 2026-11-26).
   const ah = rules || vowel ? text.replace(/(^|\s)[آأ][َ]?هْ?،/g, '$1أه.') : text;
-  // An arrow in a comparison table is read as the word for arrow; a pause is meant.
-  return { text: ah.replaceAll('←', '،'), unheard };
+  // An arrow in a comparison table is read as the word for arrow; a pause is meant. The middle dot of a word list ran
+  // the words together (قلتلّو heard altillo, u35); a comma won both lists it was offered in (u35 r2, Ben 2026-12-05).
+  const listed = rules || vowel ? ah.replace(/\s*·\s*/g, '، ') : ah;
+  return { text: listed.replaceAll('←', '،'), unheard };
 };
 
 /**

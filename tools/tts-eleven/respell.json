@@ -1697,9 +1697,9 @@
  {
   "ar": "الصبح",
   "heTranslit": "אִצֻּבְּח",
-  "send": "إصُّبْحْ",
+  "send": "الصُّبْحْ",
   "heard": true,
-  "note": "the morning; the article rule's إصّبح was marked twice. إصُّبْحْ won for the narrator (5f1a45bfcfc87aa3.t1), إصُّبُح for Shir (3def3b197f04cd48.t2) (u36 r1, Ben 2026-11-26)."
+  "note": "the morning; the article rule's إصّبح was marked twice. إصُّبْحْ won for the narrator (5f1a45bfcfc87aa3.t1), إصُّبُح for Shir (3def3b197f04cd48.t2) (u36 r1, Ben 2026-11-26). u35 r2 (Ben 2026-12-05): إصُّبْحْ was heard with a gap before it (7a5ec28f42644601); الصُّبْحْ won there and in b522b650e6345dc9 (t3, Karim), إصُّبْحْ in 4d07d50e10bcc9ab (t1, Karim)."
  },
  {
   "ar": "تعالي",
@@ -2037,5 +2037,23 @@
   "heTranslit": "ג'ִבְּתִלִּכּ",
   "send": "جِبْتِلِّكْ",
   "note": "I brought you (f); the full vowelling won in a5e4a35480299df6 (t1, v4; u35 r1, Ben 2026-12-02)."
+ },
+ {
+  "ar": "بتعرفني",
+  "heTranslit": "בְּתַעְרִפְנִי",
+  "send": "بتعرِفني",
+  "note": "you (m) know me; the full vowelling بْتَعْرْفْنِي and بْتَعْرِفْنِي lost; بتعرِفني won on v3 (be5fb2875d0d129e t5; u35 r2, Ben 2026-12-05)."
+ },
+ {
+  "ar": "عجبها",
+  "heTranslit": "עַג'ַבְּהַא",
+  "send": "عَجَبْها",
+  "note": "she liked it; plain عجبها was heard with a g, عَجَبْهَا with a v; عَجَبْها won (0e47021b77502df3 t4; u35 r2, Ben 2026-12-05)."
+ },
+ {
+  "ar": "يسلّمِك",
+  "heTranslit": "יְסַלְּמִכּ",
+  "send": "يْسَلّْمِكْ",
+  "note": "(God) keep you (f); plain يسلّمِك was heard yisalamik; the full vowelling won in e68ae31a65373cec (t1) and 24c19a728fd0a094 (t2; u35 r2, Ben 2026-12-05), يْسَلّمِكْ lost."
  }
 ]
