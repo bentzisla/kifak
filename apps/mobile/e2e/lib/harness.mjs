@@ -41,11 +41,15 @@ export const loadCourse = (here) => JSON.parse(fs.readFileSync(path.resolve(here
 export const checkpointLinesOf = (unit) => unit.checkpoint.turns.map((l) => (l.speaker === 'user' && l.userTask === 'speak' && l.hintHe ? { ...l, userTask: 'say' } : l));
 export const checkpointLessonOf = (unit) => ({ id: 'checkpoint.' + unit.id, exercises: [{ kind: 'dialogue', lines: checkpointLinesOf(unit) }] });
 
-/** The units named by E2E_UNITS (default `fallback`); they must start at the first unit of the course and have no gap. */
+/**
+ * The units named by E2E_UNITS (default `fallback`); they must start at the first unit of the path and have no gap.
+ * Section 0 (u00 and the reading units r01–r06, first in the bundle) is off a new learner's path, as in course.web.mjs.
+ */
 export function unitsFromEnv(course, fallback) {
   const only = (process.env.E2E_UNITS || fallback).split(',').map((x) => x.trim()).filter(Boolean);
-  const units = course.units.filter((u) => only.includes(u.id));
-  if (units.length !== only.length || units.some((u, i) => u.id !== course.units[i].id)) {
+  const pathUnits = course.units.filter((u) => u.section !== 0);
+  const units = pathUnits.filter((u) => only.includes(u.id));
+  if (units.length !== only.length || units.some((u, i) => u.id !== pathUnits[i].id)) {
     console.log(`E2E_UNITS must name existing units starting at the first one: got ${only.join(',')}`);
     process.exit(2);
   }
