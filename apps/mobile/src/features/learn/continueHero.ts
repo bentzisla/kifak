@@ -25,7 +25,7 @@ export function heroMinutes(step: HeroStep): number {
 
 /**
  * The card's headline: the lesson's own name ("בבית הקפה", else "שיעור 3", a story "סיפור"), "נקודת ביקורת",
- * a catch-up lesson's own name too (ADR 0023 §4, its caption says "שיעור השלמה"), "רענון סוף החלק" (the `refresh` action, or `opts.refresh` for a caller that decided the refresh comes first itself)
+ * a catch-up lesson's own name too (ADR 0023 §4, its caption says "שיעור השלמה"), an extension lesson's too (ADR 0036 §6, "מילים נוספות"), "רענון סוף החלק" (the `refresh` action, or `opts.refresh` for a caller that decided the refresh comes first itself)
  * or "חזרה קצרה".
  */
 export function heroTitle(action: ContinueAction, opts: { refresh?: boolean; lessonType?: LessonTypeHe; lessonTitle?: string } = {}): string {
@@ -34,6 +34,7 @@ export function heroTitle(action: ContinueAction, opts: { refresh?: boolean; les
     case 'lesson':
       return opts.lessonTitle?.trim() || lessonNameHe(action.lessonId, opts.lessonType);
     case 'catchUp':
+    case 'extra':
       return opts.lessonTitle?.trim() || lessonNameHe(action.lessonId, opts.lessonType);
     case 'checkpoint':
       return 'נקודת ביקורת';
@@ -53,7 +54,16 @@ export function heroSubtitle(step: HeroStep, opts: { refreshCount?: number }): s
     const words = opts.refreshCount === 1 ? 'מילה אחת לרענון' : `${opts.refreshCount} מילים לרענון`;
     return `${words}, ${minutes}`;
   }
-  const what = step === 'checkpoint' ? 'סוף היחידה' : step === 'lesson' ? 'השיעור הבא' : step === 'catchUp' ? 'קודם שיעור השלמה' : undefined;
+  const what =
+    step === 'checkpoint'
+      ? 'סוף היחידה'
+      : step === 'lesson'
+        ? 'השיעור הבא'
+        : step === 'catchUp'
+          ? 'קודם שיעור השלמה'
+          : step === 'extra'
+            ? 'מילים נוספות'
+            : undefined;
   return what ? `${what}, ${minutes}` : minutes;
 }
 
@@ -75,7 +85,9 @@ export function heroDetail(step: HeroStep, opts: { refreshCount?: number; unitLa
           ? 'השיעור הבא'
           : step === 'catchUp'
             ? 'שיעור השלמה'
-            : undefined;
+            : step === 'extra'
+              ? 'מילים נוספות'
+              : undefined;
   return [what, opts.unitLabel, minutes].filter(Boolean).join(' · ');
 }
 

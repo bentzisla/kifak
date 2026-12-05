@@ -81,7 +81,8 @@ let unitsById = new Map<string, CourseUnit>();
 function rebuild() {
   course = courseFor(contentGender);
   lexicon = course.lexicon;
-  lessonsById = new Map(course.units.flatMap((u) => u.lessonsData.map((l) => [l.id, l] as const)));
+  // Path lessons and extension lessons (ADR 0035 §3, `extrasData`): both open by id, only the first are path steps.
+  lessonsById = new Map(course.units.flatMap((u) => [...u.lessonsData, ...(u.extrasData ?? [])].map((l) => [l.id, l] as const)));
   unitsById = new Map(course.units.map((u) => [u.id, u]));
 }
 rebuild();

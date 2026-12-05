@@ -20,6 +20,7 @@ import MapPin from 'lucide-react-native/icons/map-pin';
 import MessageCircle from 'lucide-react-native/icons/message-circle';
 import Mic from 'lucide-react-native/icons/mic';
 import Play from 'lucide-react-native/icons/play';
+import Plus from 'lucide-react-native/icons/plus';
 import Rabbit from 'lucide-react-native/icons/rabbit';
 import Repeat from 'lucide-react-native/icons/repeat';
 import Route from 'lucide-react-native/icons/route';
@@ -74,6 +75,7 @@ const ICONS = {
   chat: MessageCircle,
   mic: Mic,
   play: Play,
+  plus: Plus,
   fast: Rabbit,
   slow: Snail,
   sparkles: Sparkles,

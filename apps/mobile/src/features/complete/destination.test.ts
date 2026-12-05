@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { completeDestination } from './destination';
+import { completeDestination, levelEndOf } from './destination';
 
 /*
  * Regression: every finished review went to the Practice tab, including the section refresh that the Learn screen's
@@ -22,5 +22,17 @@ describe('completeDestination', () => {
   it('the "save your progress" offer comes first', () => {
     expect(completeDestination({ isReview: false, reviewOrigin: practice, offerSave: true })).toBe('/account?from=first-lesson');
     expect(completeDestination({ isReview: true, reviewOrigin: refresh, offerSave: true })).toBe('/account?from=first-lesson');
+  });
+  it('after the session that closed a level, its level end comes first, after the save offer (ADR 0036 §7)', () => {
+    expect(completeDestination({ isReview: false, reviewOrigin: practice, offerSave: false, levelEnd: 'A2' })).toBe('/level-end/A2');
+    expect(completeDestination({ isReview: false, reviewOrigin: practice, offerSave: true, levelEnd: 'A2' })).toBe('/account?from=first-lesson');
+  });
+});
+
+describe('levelEndOf (ADR 0036 §7)', () => {
+  it('is the level the session closed, once per device', () => {
+    expect(levelEndOf('A2', [])).toBe('A2');
+    expect(levelEndOf('A2', ['A1', 'A2'])).toBeUndefined();
+    expect(levelEndOf(undefined, [])).toBeUndefined();
   });
 });

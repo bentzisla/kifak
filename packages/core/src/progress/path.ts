@@ -4,6 +4,7 @@ import { isUnitTestLessonId, unitIdOfUnitTest } from '../engine/unittest';
 import type { ReviewStepGate } from './reviewStep';
 import type { CatchUpGate } from './catchUp';
 import type { SectionRefreshGate } from './sectionRefresh';
+import type { ExtrasGate } from './levelLine';
 
 export type PathStep =
   | { kind: 'lesson'; lessonId: string }
@@ -24,6 +25,8 @@ export type ContinueAction =
   | { kind: 'review'; unitId: string; stepId: string; count: number }
   /** A catch-up lesson the next lesson needs (ADR 0023 §4): played before it. */
   | { kind: 'catchUp'; lessonId: string }
+  /** An extension lesson of a level the learner put in the path, whose goal is reached (ADR 0036 §6): before the next step. */
+  | { kind: 'extra'; lessonId: string }
   | { kind: 'lesson'; lessonId: string }
   | { kind: 'checkpoint'; unitId: string }
   | { kind: 'finished' };
@@ -116,6 +119,15 @@ export function continueLabel(
       const detail = action.count === 1 ? 'מילה אחת לרענון' : `${action.count} מילים לרענון`;
       return { caption: 'רענון סוף החלק', detail, accessibilityLabel: `המשך, רענון סוף החלק, ${detail}` };
     }
+    case 'extra': {
+      // ADR 0036 §6: words of the unit's topic, chosen into the path; never before the goal the unit leads to.
+      const detail = unitDetail(meta.unitNumber, meta.unitTitleHe);
+      return {
+        caption: 'מילים נוספות',
+        ...(detail ? { detail } : {}),
+        accessibilityLabel: detail ? `המשך, מילים נוספות, ${detail}` : 'המשך, מילים נוספות',
+      };
+    }
     case 'catchUp': {
       // ADR 0023 §4: the next lesson uses words of this lesson, which the learner has not played yet.
       const detail = unitDetail(meta.unitNumber, meta.unitTitleHe);
@@ -195,6 +207,8 @@ export function continueAction(input: {
   reviewStep?: ReviewStepGate;
   /** A catch-up lesson the next lesson needs (`catchUpGate`, ADR 0023 §4): Continue plays it first. Absent: open. */
   catchUp?: CatchUpGate;
+  /** An extension lesson of a level in the path (`extrasGate`, ADR 0036 §6): after the catch-up lessons. Absent: open. */
+  extras?: ExtrasGate;
 }): ContinueAction {
   const { path, state } = input;
   const gate = input.sectionRefresh;
@@ -202,6 +216,7 @@ export function continueAction(input: {
   const review = input.reviewStep;
   if (review && review.kind === 'review') return { kind: 'review', unitId: review.unitId, stepId: review.stepId, count: review.count };
   if (input.catchUp?.kind === 'catchUp') return { kind: 'catchUp', lessonId: input.catchUp.lessonId };
+  if (input.extras?.kind === 'extra') return { kind: 'extra', lessonId: input.extras.lessonId };
   const step = path[state.nextIndex];
   if (!step) return { kind: 'finished' };
   return step.kind === 'lesson'

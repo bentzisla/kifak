@@ -51,6 +51,8 @@ export interface CorePack {
   course: CourseBundle["course"];
   characters: CourseBundle["characters"];
   version: CourseBundle["version"];
+  /** ADR 0036 §2: the speaking goals, so goals for units that arrive as packs arrive with them. Older apps ignore the key. */
+  speakingGoals?: CourseBundle["speakingGoals"];
 }
 
 export interface PackManifest {
@@ -149,7 +151,13 @@ export function buildPacks({ bundle, ttsRows, readClip, minAppVersion }: BuildPa
     }
   }
 
-  const corePack: CorePack = { packVersion: PACK_VERSION, course: bundle.course, characters: bundle.characters, version: bundle.version };
+  const corePack: CorePack = {
+    packVersion: PACK_VERSION,
+    course: bundle.course,
+    characters: bundle.characters,
+    version: bundle.version,
+    ...(bundle.speakingGoals ? { speakingGoals: bundle.speakingGoals } : {}),
+  };
   const core = put("core.<hash>.json", text(JSON.stringify(corePack)));
   const lexicon = put("lexicon.<hash>.json", text(JSON.stringify({ packVersion: PACK_VERSION, lexicon: bundle.lexicon })));
 
