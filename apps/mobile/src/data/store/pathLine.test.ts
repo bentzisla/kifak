@@ -65,6 +65,11 @@ describe('the in-path extension lessons', () => {
   });
 
   it('a course without extension lessons or goals changes nothing', () => {
+    // The bundled course has speaking goals (content/reference/speaking-goals.yaml): a core pack with none takes them out.
+    applyPacks({
+      core: { packVersion: 1, course: course.course, characters: course.characters, version: course.version, speakingGoals: [] },
+      units: [],
+    });
     useAppStore.setState({ steps: steps(), path: { nextIndex: afterU01() }, lessonProgress: {}, cards: {}, extrasInPath: ['A1'] });
     expect(store().continueAction()).toEqual({ kind: 'lesson', lessonId: 'u02.l1' });
     expect(pathLineState(store())).toMatchObject({ goals: [], extensions: [], gate: { kind: 'open' } });
