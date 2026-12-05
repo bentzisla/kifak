@@ -1,10 +1,14 @@
 import {
   SKILLS,
+  levelClosedBetween,
   levelsOf,
   type ChallengeLevel,
   type ChallengeMode,
   type ChallengeState,
   type CheckpointResult,
+  type LineCefrLevel,
+  type PathState,
+  type PathStep,
   type Skill,
 } from '@app/core';
 
@@ -35,6 +39,8 @@ export type SessionOutcome = {
   challengeLevels: Record<Skill, ChallengeLevel>;
   /** The skills whose level moved because of this session, for level-up / level-down chips. Empty in 'gentle' mode. */
   levelChanges: LevelChange[];
+  /** ADR 0036 §7: the level whose closing step this session completed (the screen after it is the level end). */
+  levelClosed?: LineCefrLevel;
 };
 
 export const zeroLevels = (): Record<Skill, ChallengeLevel> => ({ recognition: 0, production: 0, listening: 0, speaking: 0 });
@@ -54,6 +60,19 @@ export function outcomeOf(written: SessionWritten, state: { challengeState: Chal
     ...(written.checkpoint ? { checkpoint: written.checkpoint } : {}),
     ...levelOutcome(before, after, state.prefs.challenge),
   };
+}
+
+/**
+ * ADR 0036 §7: the outcome's `levelClosed`, from the path before the session (`before`, the store's) and after it (`written`).
+ * A replay, or a step on the path of steps a content update replaced meanwhile, closes nothing.
+ */
+export function levelClosedPatch(
+  steps: readonly PathStep[],
+  before: PathState,
+  written: Pick<SessionWritten, 'nextIndex' | 'newBefore'>,
+): Pick<SessionOutcome, 'levelClosed'> {
+  const level = levelClosedBetween(steps, before, { nextIndex: written.nextIndex, newBefore: written.newBefore });
+  return level ? { levelClosed: level } : {};
 }
 
 /** The levels a session is actually played at: all 0 in 'gentle' mode, whatever the stored state says. */

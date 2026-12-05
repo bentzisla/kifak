@@ -148,10 +148,36 @@ describe('assembleCourseWithReport: exercise kinds the app does not know', () =>
     expect(report.bundle.units.find((u) => u.id === 'u02')).toBe(bundled.units[1]);
   });
 
+  it('holds extension lessons (ADR 0035 §3) to the same rule', () => {
+    const server = makeBundle({ version: 'bundled', units: ['u01', 'u02', 'u03'], sections: [['u01', 'u02'], ['u03']], edited: ['u02'] });
+    const pack = unitPack(server, 'u02');
+    const extra = { ...(pack.unit.lessonsData[0] as object), id: 'u02.l9', exercises: [{ id: 'x', kind: 'some_future_kind' }] };
+    pack.unit = { ...pack.unit, extrasData: [extra as never] };
+    const report = assembleCourseWithReport(bundled, { units: [pack] });
+    expect(report.ignored).toEqual([{ pack: 'unit:u02', reason: expect.stringContaining('some_future_kind') }]);
+  });
+
   it('accepts a unit whose exercises are all known kinds', () => {
     const server = makeBundle({ version: 'bundled', units: ['u01', 'u02', 'u03'], sections: [['u01', 'u02'], ['u03']], edited: ['u02'] });
     const pack = unitPack(server, 'u02');
     (pack.unit.lessonsData[0] as unknown as { exercises: unknown[] }).exercises = [{ id: 'x', kind: 'story' }];
     expect(assembleCourseWithReport(bundled, { units: [pack] }).used.units).toEqual(['u02']);
+  });
+});
+
+describe('assembleCourseWithReport: speaking goals (ADR 0036 §2)', () => {
+  const goal = (id: string) => ({ id, level: 'A1' as const, he: 'לברך', units: ['u01'], say: ['w.x'] });
+  const withGoals = { ...bundled, speakingGoals: [goal('a1.bundled')] };
+
+  it('takes the goals of a downloaded core', () => {
+    const server = makeBundle({ version: 'v2', units: ['u01', 'u02', 'u03'], sections: [['u01', 'u02'], ['u03']] });
+    const out = assembleCourse(withGoals, { core: { ...corePack(server), speakingGoals: [goal('a1.server')] }, units: [] });
+    expect(out.speakingGoals?.map((g) => g.id)).toEqual(['a1.server']);
+  });
+
+  it('keeps the bundled goals when the core has none, or nothing replaces the core', () => {
+    const server = makeBundle({ version: 'v2', units: ['u01', 'u02', 'u03'], sections: [['u01', 'u02'], ['u03']], edited: ['u02'] });
+    expect(assembleCourse(withGoals, { core: corePack(server), units: [] }).speakingGoals?.map((g) => g.id)).toEqual(['a1.bundled']);
+    expect(assembleCourse(withGoals, { units: [unitPack(server, 'u02')] }).speakingGoals?.map((g) => g.id)).toEqual(['a1.bundled']);
   });
 });

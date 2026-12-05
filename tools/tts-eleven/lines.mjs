@@ -22,7 +22,8 @@ import { unitOfSource } from '../tts-azure/eleven-only.mjs';
 export function buildLines(course, target) {
   const unit = course.units.find((u) => target === u.id || target.startsWith(`${u.id}.`));
   if (!unit) throw new Error(`no unit for ${target}`);
-  const lessons = Object.values(unit.lessonsData ?? {}).filter((l) => l.id === target || target === unit.id);
+  // A unit's extension lessons (ADR 0035 §3) count as its lessons here: they need takes like any other.
+  const lessons = [...Object.values(unit.lessonsData ?? {}), ...(unit.extrasData ?? [])].filter((l) => l.id === target || target === unit.id);
   if (lessons.length === 0) throw new Error(`no lesson ${target}`);
 
   const rows = new Map();

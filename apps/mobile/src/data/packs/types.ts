@@ -46,6 +46,8 @@ export interface CorePack {
   course: CourseBundle['course'];
   characters: CourseBundle['characters'];
   version: CourseBundle['version'];
+  /** ADR 0036 §2: the speaking goals; absent from packs built before them. */
+  speakingGoals?: CourseBundle['speakingGoals'];
 }
 /** `lexicon.<hash>.json`. */
 export interface LexiconPack {

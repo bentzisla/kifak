@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { Image } from 'expo-image';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
-import { catchUpGateState, course, getLesson, lexicon, openCatchUpLessons, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
+import { catchUpGateState, course, getLesson, lexicon, openCatchUpLessons, pathLineState, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
 import { endEdge, endMargin, endPadding, rowFromRight } from '@/features/lesson/components/layout';
 import { useArabicAudio } from '@/features/audio';
 import { Breathe } from '@/features/characters/Breathe';
@@ -15,7 +15,7 @@ import { catchUpLine, heroDetail, heroSubtitle, heroTitle, waitingLine } from '.
 import { useUnitHost } from './useUnitHost';
 
 export function unitIdOf(action: ContinueAction): string | undefined {
-  if (action.kind === 'lesson' || action.kind === 'catchUp') return action.lessonId.split('.')[0];
+  if (action.kind === 'lesson' || action.kind === 'catchUp' || action.kind === 'extra') return action.lessonId.split('.')[0];
   if (action.kind === 'checkpoint' || action.kind === 'review') return action.unitId;
   return undefined;
 }
@@ -42,8 +42,9 @@ export function unitLabelHe(unitId: string): string | undefined {
 
 /**
  * The same decision as the store's `continueAction()` (core's `continueAction` over the section refresh gate, ADR 0009
- * §3, the review step and the catch-up gate, ADR 0023 §4), from the store fields it reads, so the caption always names where Continue really goes and the screen follows
- * every change of them.
+ * §3, the review step, the catch-up gate, ADR 0023 §4, and the extension lessons of a level in the path, ADR 0036 §6),
+ * from the store fields it reads, so the caption always names where Continue really goes and the screen follows every
+ * change of them.
  */
 export function useContinueAction(): ContinueAction {
   const steps = useAppStore((s) => s.steps);
@@ -52,6 +53,7 @@ export function useContinueAction(): ContinueAction {
   const lessonProgress = useAppStore((s) => s.lessonProgress);
   const sectionRefreshes = useAppStore((s) => s.sectionRefreshes);
   const introduced = useAppStore((s) => s.introduced);
+  const extrasInPath = useAppStore((s) => s.extrasInPath);
   return useMemo(
     () => {
       const input = { steps, path, cards, lessonProgress, sectionRefreshes, introduced };
@@ -62,9 +64,10 @@ export function useContinueAction(): ContinueAction {
         sectionRefresh: sectionRefreshState(input, now).gate,
         reviewStep: reviewStepState(input, now).gate,
         catchUp: catchUpGateState(input),
+        extras: pathLineState({ steps, path, lessonProgress, cards, extrasInPath }).gate,
       });
     },
-    [steps, path, cards, lessonProgress, sectionRefreshes, introduced],
+    [steps, path, cards, lessonProgress, sectionRefreshes, introduced, extrasInPath],
   );
 }
 
@@ -114,7 +117,8 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
   const dueCount = useAppStore((s) => s.dueCount);
   const action = useContinueAction();
   const unitId = unitIdOf(action);
-  const lesson = action.kind === 'lesson' || action.kind === 'catchUp' ? getLesson(action.lessonId) : undefined;
+  const startsLesson = action.kind === 'lesson' || action.kind === 'catchUp' || action.kind === 'extra';
+  const lesson = startsLesson ? getLesson(action.lessonId) : undefined;
   const steps = useAppStore((s) => s.steps);
   const path = useAppStore((s) => s.path);
   const host = useUnitHost(unitId);
@@ -210,10 +214,10 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
         testID="continue-path"
         accessibilityRole="button"
         accessibilityLabel={`המשך, ${title}${unitLabel !== undefined ? `, ${unitLabel}` : ''}, ${subtitle}`}
-        onPress={() => (action.kind === 'lesson' || action.kind === 'catchUp' ? zoom.start(onContinue) : onContinue())}
+        onPress={() => (startsLesson ? zoom.start(onContinue) : onContinue())}
         style={({ pressed }) => ({ height: mk(44), borderRadius: mk(22), backgroundColor: c.onPrimaryFill, alignItems: 'center', justifyContent: 'center', [endMargin]: art ? mk(84) * fit : 0, transform: [{ scale: pressed ? 0.97 : 1 }] })}
       >
-        <Text numberOfLines={1} style={[styles.go, { color: c.primaryFill, fontSize: mk(15) * fit }]}>{action.kind === 'lesson' || action.kind === 'catchUp' ? 'יאללה, מתחילים' : 'המשך'}</Text>
+        <Text numberOfLines={1} style={[styles.go, { color: c.primaryFill, fontSize: mk(15) * fit }]}>{startsLesson ? 'יאללה, מתחילים' : 'המשך'}</Text>
       </Pressable>
       {zoom.overlay}
     </View>
