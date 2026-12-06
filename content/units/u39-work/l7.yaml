@@ -1,0 +1,151 @@
+id: u39.l7
+type: frame
+titleHe: בעלי מקצוע
+newItems:
+- w.kahrabji
+- w.mawasirji
+- w.haddaad
+- w.dahheen
+- w.banna
+- w.muhaaseb
+- w.taajer
+reviewItems:
+- w.daw
+- w.shaghghaal
+- w.mayy
+- w.ard
+- c.biji
+- w.bukra
+- w.issobh
+- w.mneeh
+- w.ghali
+- c.jibt
+- c.tamam
+- c.lissa
+- w.3eed
+- w.abl
+- w.haifa
+- w.akka
+- w.ibni
+- w.biddo
+exercises:
+- kind: intro_card
+  item: w.kahrabji
+- kind: intro_card
+  item: w.mawasirji
+- kind: listen_select
+  prompt:
+    ar: الضو مش شغّال، بدنا كهربجي.
+    heTranslit: אִצַּ'ו מִש שַע'ַּאל, בִּדְנַא כַּהְרַבְּגִ'י.
+    speaker: umm_samir
+  options:
+  - האור לא עובד, אנחנו צריכים חשמלאי.
+  - האור לא עובד, אנחנו צריכים שרברב.
+  - המים לא עובדים, אנחנו צריכים שרברב.
+  - האור עובד, אנחנו לא צריכים חשמלאי.
+  answer: 0
+  explainHe: 'האור לא עובד, ולכן צריך חשמלאי: {ar:كهربجي} (כַּהְרַבְּגִ''י). שרברב הוא {ar:مواسرجي} (מַוַאסִרְגִ''י), ואותו מזמינים כשיש בעיה במים.'
+- kind: tip_card
+  titleHe: חשמלאי, שרברב
+  bodyHe: |-
+    בשמות של בעלי מקצוע יש שתי צורות שחוזרות, וכדאי להכיר אותן:
+    - הרבה מהם נגמרים ב-{ar:ـجي} (גִ'י): {ar:كهربجي} (כַּהְרַבְּגִ'י) = חשמלאי, {ar:مواسرجي} (מַוַאסִרְגִ'י) = שרברב.
+    - באחרים האות האמצעית מודגשת, בדיוק כמו בשמות מקצוע בעברית (נַגָּר, טַבָּח, צַבָּע): {ar:حدّاد} (חַדַּאד) = מסגר, {ar:دهّين} (דַהִּין) = צַבָּע, {ar:بنّا} (בַּנַּא) = בנאי.
+    המילה האחרונה כמעט זהה לעברית: בַּנַּא ובַנַּאי.
+  examples:
+  - ar: في مي على الأرض! بدنا مواسرجي.
+    heTranslit: פִי מַיּ עַלַא אִלְאַרְצ'! בִּדְנַא מַוַאסִרְגִ'י.
+    meaningHe: יש מים על הרצפה! אנחנו צריכים שרברב.
+    speaker: umm_samir
+  - ar: الكهربجي بيجي بكرا الصبح.
+    heTranslit: אִלְכַּהְרַבְּגִ'י בִּיגִ'י בֻּכְּרַא אִצֻּבְּח.
+    meaningHe: החשמלאי בא מחר בבוקר.
+    speaker: abu_samir
+- kind: intro_card
+  item: w.haddaad
+- kind: intro_card
+  item: w.dahheen
+- kind: intro_card
+  item: w.banna
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: كهربجي
+      heTranslit: כַּהְרַבְּגִ'י
+    he: חשמלאי
+  - ar:
+      ar: مواسرجي
+      heTranslit: מַוַאסִרְגִ'י
+    he: שרברב
+  - ar:
+      ar: حدّاد
+      heTranslit: חַדַּאד
+    he: מסגר
+  - ar:
+      ar: دهّين
+      heTranslit: דַהִּין
+    he: צַבָּע
+  - ar:
+      ar: بنّا
+      heTranslit: בַּנַּא
+    he: בנאי
+- kind: intro_card
+  item: w.muhaaseb
+- kind: intro_card
+  item: w.taajer
+- kind: read_select
+  prompt:
+    ar: أبو سمير تاجر بعكّا، وابنو محاسب بحيفا.
+    heTranslit: אַבּוּ סַמִיר תַאגֵ'ר בְּעַכַּא, וּאִבְּנוֹ מֻחַאסֵבּ בְּחֵיפַא.
+    speaker: karim
+  options:
+  - אבו סמיר סוחר בעכו, והבן שלו רואה חשבון בחיפה.
+  - אבו סמיר רואה חשבון בעכו, והבן שלו סוחר בחיפה.
+  - אבו סמיר חשמלאי בעכו, והבן שלו בנאי בחיפה.
+  - אבו סמיר סוחר בחיפה, והבן שלו עובד איתו.
+  answer: 0
+  explainHe: '{ar:تاجر} (תַאגֵ''ר) = סוחר, ו-{ar:محاسب} (מֻחַאסֵבּ) = רואה חשבון. {ar:ابنو} (אִבְּנוֹ) = הבן שלו: אבו סמיר הוא הסוחר, והבן הוא רואה החשבון.'
+- kind: tile_build
+  promptHe: אני רוצה חשמלאי טוב, לא יקר
+  answer:
+    ar: بدّي كهربجي منيح، مش غالي.
+    heTranslit: בִּדִּי כַּהְרַבְּגִ'י מְנִיח, מִש ע'ַאלִי.
+  distractors:
+  - مواسرجي
+  - دهّين
+- kind: listen_type
+  audio:
+    ar: جبت مواسرجي، وهلّق كلّ إشي تمام.
+    heTranslit: ג'ִבְּת מַוַאסִרְגִ'י, וְהַלַּא כֻּלּ אִשִי תַמַאם.
+    speaker: abu_samir
+  answers:
+  - جبت مواسرجي وهلق كل إشي تمام
+  - جبت مواسرجي وهلق كل اشي تمام
+  meaningHe: (אבו סמיר) הבאתי שרברב, ועכשיו הכול בסדר.
+- kind: type_ar
+  promptHe: חשמלאי
+  answers:
+  - كهربجي
+  answersTranslit:
+  - כהרבג'י
+- kind: say_he_to_ar
+  promptHe: אנחנו צריכים צַבָּע לפני החג
+  target:
+    ar: بدنا دهّين قبل العيد.
+    heTranslit: בִּדְנַא דַהִּין אַבְּל אִלְעִיד.
+- kind: say_he_to_ar
+  promptHe: הבאתי חשמלאי, אבל האור עדיין לא עובד
+  target:
+    ar: جبت كهربجي، بس الضو لسّا مش شغّال.
+    heTranslit: ג'ִבְּת כַּהְרַבְּגִ'י, בַּס אִצַּ'ו לִסַּא מִש שַע'ַּאל.
+- kind: speak_respond
+  questionAudio:
+    ar: الضو مش شغّال... شو نعمل؟
+    heTranslit: אִצַּ'ו מִש שַע'ַּאל... שוּ נַעְמַל?
+    speaker: umm_samir
+  expected:
+  - ar: بدّو كهربجي.
+    heTranslit: בִּדּוֹ כַּהְרַבְּגִ'י.
+  - ar: بدنا كهربجي.
+    heTranslit: בִּדְנַא כַּהְרַבְּגִ'י.
+  promptHe: 'אום סמיר אומרת שהאור לא עובד, ושואלת מה לעשות. {ענה|עני}: צריך חשמלאי.'

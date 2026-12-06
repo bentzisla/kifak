@@ -1,0 +1,136 @@
+id: u45.l6
+type: story
+titleHe: גלעד מנחש מילים בשוק
+newItems: []
+reviewItems:
+- g.maf3al
+- g.faa3il
+- w.mashroob
+- w.khabbaaz
+- c.shu_ya3ni_hal_kilme
+- w.jidr
+- c.ta3allamt
+- c.inbasatt_ana
+exercises:
+- kind: story
+  titleHe: גלעד מנחש מילים בשוק
+  sceneHe: שבת בבוקר בשוק של עכו. כרים מראה לגלעד את השוק, וגלעד מנסה לנחש מילים.
+  lines:
+  - speaker: karim
+    text:
+      ar: شوف، هون الخبّاز.
+      heTranslit: שוּף, הוֹן אִלְח'ַבַּאז.
+    phrases:
+    - ar: شوف،
+      he: תראה,
+    - ar: هون الخبّاز.
+      he: פה האופה.
+  - speaker: gilad
+    text:
+      ar: خبّاز؟ من خبز!
+      heTranslit: ח'ַבַּאז? מִן ח'ֻבְּז!
+    phrases:
+    - ar: خبّاز؟
+      he: אופה?
+    - ar: من خبز!
+      he: מ"לחם"!
+    check:
+      kind: meaning
+      promptHe: איך גלעד מנחש את המילה?
+      optionsHe:
+      - מהמילה "לחם"
+      - מהשלט
+      - מהמחיר
+      - הוא שואל את המוכר
+      answer: 0
+  - speaker: karim
+    text:
+      ar: برافو! هيك فهمت من الجذر.
+      heTranslit: בְּרַאפוֹ! הֵיכּ פְהִמְת מִן אִלְגִ'דְר.
+    phrases:
+    - ar: برافو!
+      he: כל הכבוד!
+    - ar: هيك فهمت من الجذر.
+      he: ככה הבנת מהשורש.
+  - speaker: gilad
+    text:
+      ar: 'وهون مكتوب: مشروب بارد.'
+      heTranslit: 'וּהוֹן מַכְּתוּבּ: מַשְרוּבּ בַּארֵד.'
+    phrases:
+    - ar: 'وهون مكتوب:'
+      he: 'ופה כתוב:'
+    - ar: مشروب بارد.
+      he: משקה קר.
+    check:
+      kind: build
+      distractors:
+      - مكسور
+      - كاتب
+  - speaker: karim
+    text:
+      ar: صح. مشروب، من شرب.
+      heTranslit: צַח. מַשְרוּבּ, מִן שִׁרִבּ.
+    phrases:
+    - ar: صح.
+      he: נכון.
+    - ar: مشروب، من شرب.
+      he: משקה, מ"שתה".
+  - speaker: gilad
+    text:
+      ar: يلّا، بدّي مشروب بارد.
+      heTranslit: יַלַּא, בִּדִּי מַשְרוּבּ בַּארֵד.
+    phrases:
+    - ar: يلّا،
+      he: יאללה,
+    - ar: بدّي مشروب بارد.
+      he: אני רוצה משקה קר.
+  - speaker: karim
+    text:
+      ar: وهاي الكلمة؟ مطبخ.
+      heTranslit: וּהַאי אִלְכִּלְמֶה? מַטְבַּח'.
+    phrases:
+    - ar: وهاي الكلمة؟
+      he: והמילה הזאת?
+    - ar: مطبخ.
+      he: מטבח.
+    check:
+      kind: reply
+      distractors:
+      - ar: أنا نصراوي.
+        heTranslit: אַנַא נַצְרַאוִי.
+      - ar: الكاسة مكسورة.
+        heTranslit: אִלְכַּאסֶה מַכְּסוּרַה.
+  - speaker: gilad
+    text:
+      ar: منيح! من طبخ، زيّ بالعبري. انبسطت!
+      heTranslit: מְנִיח! מִן טַבַּח', זַיּ בִּלְעִבְּרִי. אִנְבַּסַטְת!
+    phrases:
+    - ar: منيح! من طبخ،
+      he: טוב! מ"בישל",
+    - ar: زيّ بالعبري.
+      he: כמו בעברית.
+    - ar: انبسطت!
+      he: נהניתי!
+- kind: translate_select
+  promptHe: מה גלעד רוצה לקנות?
+  options:
+  - ar: مشروب بارد.
+    heTranslit: מַשְרוּבּ בַּארֵד.
+  - ar: خبز.
+    heTranslit: ח'ֻבְּז.
+  - ar: كتاب.
+    heTranslit: כְּתַאבּ.
+  - ar: كاسة.
+    heTranslit: כַּאסֶה.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: هون الخبّاز.
+    heTranslit: הוֹן אִלְח'ַבַּאז.
+    speaker: karim
+  expected:
+  - ar: خبّاز؟ من خبز!
+    heTranslit: ח'ַבַּאז? מִן ח'ֻבְּז!
+  - ar: شو يعني هاي الكلمة؟
+    heTranslit: שוּ יַעְנִי הַאי אִלְכִּלְמֶה?
+  promptHe: 'כרים מראה לך את האופה. {נחש|נחשי} מאיזו מילה זה בא: מ"לחם"!'

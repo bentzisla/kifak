@@ -642,6 +642,12 @@ const tatweel = arInOption('سـيكتب', realBlocklist);
 check('the real sa_prefix_tatweel pattern fires on سـيكتب', hasErr(tatweel, /pattern hit: sa_prefix_tatweel/), JSON.stringify(tatweel.json && tatweel.json.errors.slice(0, 2)));
 const noTatweel = arInOption('سيارة', realBlocklist);
 check('the real blocklist does not flag سيارة', !hasErr(noTatweel, /MSA/), JSON.stringify(noTatweel.json && noTatweel.json.errors.slice(0, 2)));
+for (const [label, ar] of [['bare قد + verb', 'قد ذهب'], ['vowelled قَدْ + verb', 'قَدْ ذَهَبَ']]) {
+  const r = arInOption(ar, realBlocklist);
+  check(`the real qad_past pattern fires on ${label} ("${ar}")`, hasErr(r, /pattern hit: qad_past/), JSON.stringify(r.json && r.json.errors.slice(0, 2)));
+}
+const qaddShadda = arInOption('تلفونك مش قدّ تلفوني', realBlocklist);
+check('qad_past (marked: true) passes colloquial قدّ with its shadda', !hasErr(qaddShadda, /MSA/), JSON.stringify(qaddShadda.json && qaddShadda.json.errors.slice(0, 2)));
 const brokenRegex = arInOption('مرحبا', (edit) => edit(BL, (d) => { d.patterns.push({ id: 'broken_one', regex: '([' }); }));
 check('an invalid blocklist regex is an error that names the pattern id', brokenRegex.code === 1 && brokenRegex.json.errors.some((e) => e.file === BL && /broken_one/.test(e.message)), JSON.stringify(brokenRegex.json && brokenRegex.json.errors.slice(0, 2)));
 const nonUnicodeRegex = arInOption('مرحبا', (edit) => edit(BL, (d) => { d.patterns.push({ id: 'legacy_escape', regex: 'a\\-b' }); }));
@@ -1312,6 +1318,7 @@ for (const [ar, he, why] of [
   ['بالآخر', 'בִּלְאַאכִר', 'آ as אא'],
   ['رح أجي، إن شاء الله.', 'רַח אַגִ׳י, אִנְשַאללַה', 'spacing in a set phrase'],
   ['والله ما بعرف.', 'וַלְלַה מַא בַּעְרַף', 'a word said otherwise than spelled'],
+  ['أنا واثقة فيك.', 'אַנַא וַאסְאַה פִיכּ', 'ث said s in a learned word'],
   ['ع الوقت', 'עַ לְוַאאְת', 'the article after a vowel'],
   ['كيفك؟', 'כִּיפַכּ / כִּיפִכּ', 'both address forms for one spelling'],
   ['الله يسلمك!', 'אַלְלַה יְסַלְמַכּ / יְסַלְמִכּ!', 'a later form giving only the changed word'],
@@ -1325,6 +1332,7 @@ check('MSA in Hebrew copy that names it as book Arabic is a declared contrast', 
 check('MSA in Hebrew copy with no such words is not', !MSA_CONTRAST_CUE.test('אומרים {ar:أريد} קפה.'));
 check('a possessive on a word listed with "my" is the same word', tokenKnown('أختها', new Set(['اختي'])) && tokenKnown('بدّك', new Set(['بدي'])));
 check('the feminine of a listed adjective is the same word', tokenKnown('قريبة', new Set(['قريب'])));
+check('a noun in ة with a suffix is the same word', tokenKnown('نفسيّتي', new Set(['نفسية'])) && tokenKnown('وصحبتنا', new Set(['صحبة'])) && !tokenKnown('كتبتو', new Set(['كتب'])));
 
 console.log('Pick before recall (Ben, 2026-11-27)');
 const PICK_FIRST = /from memory before any exercise where the learner picks it/;

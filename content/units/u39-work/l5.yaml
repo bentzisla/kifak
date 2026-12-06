@@ -1,0 +1,142 @@
+id: u39.l5
+type: real_life
+titleHe: יום עבודה ארוך
+newItems:
+- w.mut3ib
+- c.bahibb_shughli
+reviewItems:
+- w.ta3baan
+- c.shu_maalak
+- c.shift_leil
+- w.ma3aash
+- c.ya3teek_el3afye
+- c.wala_yhimmak
+- w.zahqaan
+exercises:
+- kind: intro_card
+  item: w.mut3ib
+- kind: intro_card
+  item: c.bahibb_shughli
+- kind: listen_select
+  prompt:
+    ar: الشغل متعب، بس بحبّ شغلي.
+    heTranslit: אִשֻּׁע'וֹל מֻתְעֵבּ, בַּס בַּחִבּ שֻׁע'לִי.
+    speaker: gilad
+  options:
+  - העבודה מעייפת, אבל אני אוהב את העבודה שלי.
+  - העבודה קלה, ואני אוהב אותה.
+  - אני עייף, ואני לא אוהב את העבודה.
+  - נמאס לי מהעבודה.
+  answer: 0
+- kind: dialogue
+  lines:
+  - speaker: gilad
+    text:
+      ar: مسا الخير...
+      heTranslit: מַסַא אִלְחֵ'יר...
+  - speaker: user
+    text:
+      ar: يعطيك العافية! شو مالك؟
+      heTranslit: יַעְטִיכּ אִלְעַאפְיֶה! שוּ מַאלַכּ?
+    userTask: select
+    options:
+    - ar: يعطيك العافية! شو مالك؟
+      heTranslit: יַעְטִיכּ אִלְעַאפְיֶה! שוּ מַאלַכּ?
+    - ar: أخدت ترقية.
+      heTranslit: אַחַ'דְת תַרְאִיֶה.
+    - ar: إيمتى ببلّش؟
+      heTranslit: אֵימְתַא בְּבַּלֵּש?
+    answer: 0
+    hintHe: יישר כוח! מה יש לך?
+  - speaker: gilad
+    text:
+      ar: أنا تعبان. كان عندي شيفت ليل.
+      heTranslit: אַנַא תַּעְבַּאן. כַּאן עִנְדִי שִיפְת לֵיל.
+  - speaker: user
+    text:
+      ar: شيفت ليل؟ يا حرام.
+      heTranslit: שִיפְת לֵיל? יַא חַרַאם.
+    userTask: say
+    hintHe: משמרת לילה? מסכן.
+  - speaker: gilad
+    text:
+      ar: آه، الشغل متعب، بس بحبّ شغلي.
+      heTranslit: אַהּ, אִשֻּׁע'וֹל מֻתְעֵבּ, בַּס בַּחִבּ שֻׁע'לִי.
+  - speaker: user
+    text:
+      ar: والمعاش منيح؟
+      heTranslit: וּאִלְמַעַאש מְנִיח?
+    userTask: tile_build
+    distractors:
+    - ترقية
+    - شيفت
+    hintHe: והמשכורת טובה?
+  - speaker: gilad
+    text:
+      ar: آه، الحمد لله.
+      heTranslit: אַהּ, אִלְחַמְדִלְלַה.
+  - speaker: user
+    text:
+      ar: ولا يهمّك. يلّا، روح نام!
+      heTranslit: וַלַא יְהִמַּכּ. יַלַּא, רוּח נַאם!
+    userTask: speak
+    hintHe: אל תדאג. יאללה, לך לישון!
+- kind: translate_select
+  promptHe: העבודה מעייפת
+  options:
+  - ar: الشغل متعب.
+    heTranslit: אִשֻּׁע'וֹל מֻתְעֵבּ.
+  - ar: الشغل منيح.
+    heTranslit: אִשֻּׁע'וֹל מְנִיח.
+  - ar: ما عندي شغل.
+    heTranslit: מַא עִנְדִי שֻׁע'וֹל.
+  - ar: بحبّ شغلي.
+    heTranslit: בַּחִבּ שֻׁע'לִי.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: אני אוהב את העבודה שלי
+  target:
+    ar: بحبّ شغلي.
+    heTranslit: בַּחִבּ שֻׁע'לִי.
+- kind: tile_build
+  promptHe: העבודה מעייפת, אבל אני אוהב את העבודה שלי
+  answer:
+    ar: الشغل متعب، بس بحبّ شغلي.
+    heTranslit: אִשֻּׁע'וֹל מֻתְעֵבּ, בַּס בַּחִבּ שֻׁע'לִי.
+  distractors:
+  - زهقان
+  - ليل
+- kind: type_ar
+  promptHe: מעייף
+  answers:
+  - متعب
+- kind: say_he_to_ar
+  promptHe: לא קרה כלום, אני רק {עייף|עייפה}
+  target:
+    ar: ما في إشي، بس أنا تعبان. / ما في إشي، بس أنا تعبانة.
+    heTranslit: מַא פִי אִשִי, בַּס אַנַא תַּעְבַּאן. / מַא פִי אִשִי, בַּס אַנַא תַּעְבַּאנֶה.
+    byGender:
+      m:
+        ar: ما في إشي، بس أنا تعبان.
+        heTranslit: מַא פִי אִשִי, בַּס אַנַא תַּעְבַּאן.
+      f:
+        ar: ما في إشي، بس أنا تعبانة.
+        heTranslit: מַא פִי אִשִי, בַּס אַנַא תַּעְבַּאנֶה.
+- kind: speak_respond
+  questionAudio:
+    ar: شغلك منيح؟ / شغلِك منيح؟
+    heTranslit: שֻׁע'לַכּ מְנִיח? / שֻׁע'לִכּ מְנִיח?
+    speaker: gilad
+    byGender:
+      m:
+        ar: شغلك منيح؟
+        heTranslit: שֻׁע'לַכּ מְנִיח?
+      f:
+        ar: شغلِك منيح؟
+        heTranslit: שֻׁע'לִכּ מְנִיח?
+  expected:
+  - ar: آه، بحبّ شغلي.
+    heTranslit: אַהּ, בַּחִבּ שֻׁע'לִי.
+  - ar: الشغل متعب، بس بحبّ شغلي.
+    heTranslit: אִשֻּׁע'וֹל מֻתְעֵבּ, בַּס בַּחִבּ שֻׁע'לִי.
+  promptHe: 'גלעד שואל אם העבודה שלך טובה. {ענה|עני}: מעייף, אבל אני אוהב.'

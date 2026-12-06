@@ -1,0 +1,50 @@
+[
+ {
+  "key": "c3ebf1c33b3207fd.t1",
+  "ar": "لو كنت محلِّك",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kuntu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c3ebf1c33b3207fd.t2",
+  "ar": "لو كنت محلِّك",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kuntu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c3ebf1c33b3207fd.t3",
+  "ar": "لو كنت محلِّك",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kuntu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ }
+]

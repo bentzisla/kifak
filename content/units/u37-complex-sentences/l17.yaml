@@ -1,0 +1,162 @@
+id: u37.l17
+type: story
+titleHe: מי בתמונה?
+newItems: []
+reviewItems:
+- w.shabb
+- c.illi_shufto
+- w.itaar
+- c.it3arrafna
+- c.kull_ma
+- c.ba3d_ma
+- w.sura
+- c.ihkeeli
+- w.latif
+exercises:
+- kind: story
+  titleHe: מי בתמונה?
+  sceneHe: ערב אצל סמירה. ג'ודי, האחיינית שלה, מסתכלת בטלפון של סמירה ורואה תמונה חדשה.
+  lines:
+  - speaker: judy
+    text:
+      ar: سميرة! مين الشبّ اللي بالصورة؟
+      heTranslit: סַמִירַה! מִין אִשַּבּ אִלִּי בִּצּוּרַה?
+    phrases:
+    - ar: سميرة!
+      he: סמירה!
+    - ar: مين الشبّ اللي بالصورة؟
+      he: מי הבחור שבתמונה?
+  - speaker: samira
+    text:
+      ar: هاد الشبّ اللي تعرّفت عليه بالقطار.
+      heTranslit: הַאד אִשַּבּ אִלִּי תְעַרַּפְת עַלֵיה בִּלְאַטַאר.
+    phrases:
+    - ar: هاد الشبّ
+      he: זה הבחור
+    - ar: اللي تعرّفت عليه بالقطار.
+      he: שהכרתי ברכבת.
+    check:
+      kind: meaning
+      promptHe: איפה סמירה הכירה את הבחור?
+      optionsHe:
+      - ברכבת
+      - באוניברסיטה
+      - בשוק
+      - במסיבה
+      answer: 0
+  - speaker: judy
+    text:
+      ar: بس قلتِ إنّك ما أخدتِ رقمو!
+      heTranslit: בַּס אֻלְתִ אִנִּכּ מַא אַחַ'דְתִי רַאְמוֹ!
+    phrases:
+    - ar: بس قلتِ
+      he: אבל אמרת
+    - ar: إنّك ما أخدتِ رقمو!
+      he: שלא לקחת את המספר שלו!
+  - speaker: samira
+    text:
+      ar: صح. بس بعد أسبوع، شفتو كمان مرّة بالجامعة.
+      heTranslit: צַח. בַּס בַּעְד אִסְבּוּע, שֻפְתוֹ כַּמַאן מַרַּה בִּלְגַ'אמְעַה.
+    phrases:
+    - ar: صح.
+      he: נכון.
+    - ar: بس بعد أسبوع،
+      he: אבל אחרי שבוע,
+    - ar: شفتو كمان مرّة بالجامعة.
+      he: ראיתי אותו שוב באוניברסיטה.
+    check:
+      kind: build
+      distractors:
+      - شفتها
+      - قبل
+  - speaker: judy
+    text:
+      ar: واو! وشو صار؟ احكيلي!
+      heTranslit: וַאוּ! וּשוּ צַאר? אִחְכִּילִי!
+    phrases:
+    - ar: واو! وشو صار؟
+      he: וואו! ומה קרה?
+    - ar: احكيلي!
+      he: ספרי לי!
+  - speaker: samira
+    text:
+      ar: حكينا ساعة، وبعد ما حكينا، أخدت رقمو.
+      heTranslit: חְכֵינַא סַאעַה, וּבַּעְד מַא חְכֵינַא, אַחַ'דְת רַאְמוֹ.
+    phrases:
+    - ar: حكينا ساعة،
+      he: דיברנו שעה,
+    - ar: وبعد ما حكينا،
+      he: ואחרי שדיברנו,
+    - ar: أخدت رقمو.
+      he: לקחתי את המספר שלו.
+    check:
+      kind: meaning
+      promptHe: מה קרה אחרי שדיברו?
+      optionsHe:
+      - היא לקחה את המספר שלו
+      - הם הלכו לים
+      - היא הלכה הביתה
+      - הוא שכח את הטלפון
+      answer: 0
+  - speaker: judy
+    text:
+      ar: وهو حلو؟
+      heTranslit: וּהֻוֶּה חִלוּ?
+    phrases:
+    - ar: وهو حلو؟
+      he: והוא חמוד?
+  - speaker: samira
+    text:
+      ar: جودي! إنتِ كتير بتحكي!
+      heTranslit: גִ'וּדִי! אִנְתִ כְּתִיר בְּתִחְכִּי!
+    phrases:
+    - ar: جودي!
+      he: ג'ודי!
+    - ar: إنتِ كتير بتحكي!
+      he: את מדברת יותר מדי!
+  - speaker: judy
+    text:
+      ar: بس إنتِ مبسوطة كتير هلّق!
+      heTranslit: בַּס אִנְתִ מַבְּסוּטַה כְּתִיר הַלַּא!
+    phrases:
+    - ar: بس إنتِ مبسوطة كتير هلّق!
+      he: אבל את מאוד שמחה עכשיו!
+  - speaker: samira
+    text:
+      ar: طيّب، طيّب... هو لطيف كتير.
+      heTranslit: טַיֶּבּ, טַיֶּבּ... הֻוֶּה לַטִיף כְּתִיר.
+    phrases:
+    - ar: طيّب، طيّب...
+      he: טוב, טוב...
+    - ar: هو لطيف كتير.
+      he: הוא נחמד מאוד.
+    check:
+      kind: reply
+      distractors:
+      - ar: قبل ما أروح.
+        heTranslit: אַבְּל מַא אַרוּח.
+      - ar: وين ما بدّك.
+        heTranslit: וֵין מַא בִּדַּכּ.
+- kind: translate_select
+  promptHe: איפה סמירה ראתה את הבחור מהרכבת בפעם השנייה?
+  options:
+  - ar: بالجامعة.
+    heTranslit: בִּלְגַ'אמְעַה.
+  - ar: بالقطار.
+    heTranslit: בִּלְאַטַאר.
+  - ar: بالسوق.
+    heTranslit: בִּסּוּא.
+  - ar: بالبحر.
+    heTranslit: בִּלְבַּחְר.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: مين الشبّ اللي بالصورة؟
+    heTranslit: מִין אִשַּבּ אִלִּי בִּצּוּרַה?
+    speaker: judy
+  expected:
+  - ar: الشبّ اللي تعرّفت عليه سميرة بالقطار.
+    heTranslit: אִשַּבּ אִלִּי תְעַרַּפַת עַלֵיה סַמִירַה בִּלְאַטַאר.
+  - ar: شبّ من القطار.
+    heTranslit: שַבּ מִן אִלְאַטַאר.
+  promptHe: '{ענה|עני} במשפט קצר: מי הבחור בתמונה? (הבחור שסמירה הכירה ברכבת)'

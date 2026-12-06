@@ -72,6 +72,10 @@ items:
   - יושב / יושבת
   importance: 2
   pos: adj
+  hearAlso:
+  - ar: كاعد
+    heTranslit: כַּאעֵד
+    region: כפרי/משולש (ق=k); התשובה הנדרשת אַאעֵד
   audio: []
   introducedIn: u33.l2
   tags:

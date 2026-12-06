@@ -1,0 +1,133 @@
+id: u37.l3
+type: frame
+titleHe: לפני שאני הולך
+newItems:
+- g.time_ma
+- c.la7add_ma
+- c.tool_ma
+- c.abl_ma_arooh
+- c.akhallis
+- c.ba3d_ma_khallast
+reviewItems:
+- c.qabl_ma
+- w.abl
+- w.ba3d
+- w.la7add
+- c.khallast
+- c.bashrab
+- w.shughol
+- c.istanna
+exercises:
+- kind: intro_card
+  item: g.time_ma
+- kind: tip_card
+  titleHe: לפני ש־, אחרי ש־
+  bodyHe: |-
+    כבר מכירים את {ar:قبل} (אַבְּל) = לפני ואת {ar:بعد} (בַּעְד) = אחרי. כדי להגיד "לפני ש־" ו"אחרי ש־", מוסיפים אחריהן {ar:ما} (מַא). היא ה"ש־", כמו ב-{ar:شو ما بدّك} (שוּ מַא בִּדַּכּ) = מה שאתה רוצה:
+    - {ar:قبل ما أروح} (אַבְּל מַא אַרוּח) = לפני שאני הולך
+    - {ar:بعد ما خلّصت} (בַּעְד מַא חַ'לַּצְת) = אחרי שגמרתי
+    - {ar:لحدّ ما تيجي} (לַחַדּ מַא תִיגִ'י) = עד שתבוא
+    - {ar:طول ما إنتَ هون} (טוּל מַא אִנְתֶה הוֹן) = כל זמן שאתה כאן
+    שימו לב לפועל שבא אחרי "לפני ש־": אומרים {ar:أروح} (אַרוּח), בלי {ar:ب} בהתחלה, ולא {ar:بروح} (בְּרוּח). מילה במילה זה "לפני ש־אלך". כך גם אחרי {ar:بدّي} (בִּדִּי) = אני רוצה: {ar:بدّي أروح} (בִּדִּי אַרוּח). בשני המקרים ההליכה עוד לא קרתה.
+  examples:
+  - ar: قبل ما أروح على الشغل، بشرب قهوة.
+    heTranslit: אַבְּל מַא אַרוּח עַלַא אִשֻּׁע'וֹל, בַּשְרַבּ אַהְוֶה.
+    meaningHe: לפני שאני הולך לעבודה, אני שותה קפה.
+    speaker: karim
+  - ar: بعد ما خلّصت، رحت على البيت.
+    heTranslit: בַּעְד מַא חַ'לַּצְת, רֻחְת עַלַא אִלְבֵּית.
+    meaningHe: אחרי שגמרתי, הלכתי הביתה.
+    speaker: samira
+- kind: listen_select
+  prompt:
+    ar: بعد ما خلّصت الشغل، رحت على البحر.
+    heTranslit: בַּעְד מַא חַ'לַּצְת אִשֻּׁע'וֹל, רֻחְת עַלַא אִלְבַּחְר.
+    speaker: karim
+  options:
+  - אחרי שגמרתי את העבודה, הלכתי לים.
+  - לפני העבודה, הלכתי לים.
+  - אחרי הים, הלכתי לעבודה.
+  - עד שגמרתי את העבודה, הייתי בים.
+  answer: 0
+- kind: intro_card
+  item: c.abl_ma_arooh
+- kind: intro_card
+  item: c.ba3d_ma_khallast
+- kind: intro_card
+  item: c.akhallis
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: قبل ما
+      heTranslit: אַבְּל מַא
+    he: לפני ש־
+  - ar:
+      ar: بعد ما
+      heTranslit: בַּעְד מַא
+    he: אחרי ש־
+  - ar:
+      ar: قبل ما أروح
+      heTranslit: אַבְּל מַא אַרוּח
+    he: לפני שאני הולך
+  - ar:
+      ar: بعد ما خلّصت
+      heTranslit: בַּעְד מַא חַ'לַּצְת
+    he: אחרי שגמרתי
+  - ar:
+      ar: كلّ ما
+      heTranslit: כֻּלּ מַא
+    he: כל פעם ש־
+- kind: intro_card
+  item: c.la7add_ma
+- kind: intro_card
+  item: c.tool_ma
+- kind: tile_build
+  promptHe: לפני שאני {הולך|הולכת}, אני {שותה|שותה} קפה
+  answer:
+    ar: قبل ما أروح، بشرب قهوة.
+    heTranslit: אַבְּל מַא אַרוּח, בַּשְרַבּ אַהְוֶה.
+  distractors:
+  - بعد
+  - لحدّ
+- kind: fill_gap
+  sentence:
+    ar: بستنّاك لحدّ ما تيجي.
+    heTranslit: בַּסְתַנַּאכּ לַחַדּ מַא תִיגִ'י.
+    speaker: samira
+  gapIndex: 1
+  options:
+  - لحدّ
+  - قبل
+  - بعد
+  answer: 0
+  meaningHe: אני אחכה לך עד שתבוא.
+  explainHe: |-
+    "עד" היא {ar:لحدّ} (לַחַדּ), ויחד עם {ar:ما} (מַא) היא "עד ש־": {ar:لحدّ ما تيجي} (לַחַדּ מַא תִיגִ'י) = עד שתבוא.
+    {ar:قبل ما} (אַבְּל מַא) = לפני ש־, ו-{ar:بعد ما} (בַּעְד מַא) = אחרי ש־.
+- kind: type_ar
+  promptHe: לפני ש־
+  answers:
+  - قبل ما
+  answersTranslit:
+  - אבל מא
+- kind: say_he_to_ar
+  promptHe: אחרי שגמרתי, שתיתי קפה עם כרים
+  target:
+    ar: بعد ما خلّصت، شربت قهوة مع كريم.
+    heTranslit: בַּעְד מַא חַ'לַּצְת, שְׁרִבְּת אַהְוֶה מַע כַּרִים.
+- kind: say_he_to_ar
+  promptHe: לפני שאני {הולך|הולכת}, אני {שותה|שותה} קפה
+  target:
+    ar: قبل ما أروح، بشرب قهوة.
+    heTranslit: אַבְּל מַא אַרוּח, בַּשְרַבּ אַהְוֶה.
+- kind: speak_respond
+  questionAudio:
+    ar: أنا جاي بعد شوي.
+    heTranslit: אַנַא גַ'אי בַּעְד שְוַיּ.
+    speaker: karim
+  expected:
+  - ar: آه، بستنّاك لحدّ ما تيجي.
+    heTranslit: אַהּ, בַּסְתַנַּאכּ לַחַדּ מַא תִיגִ'י.
+  - ar: أكيد، بستنّاك.
+    heTranslit: אַכִּיד, בַּסְתַנַּאכּ.
+  promptHe: 'כרים אומר שהוא בא עוד מעט. {ענה|עני}: אני {אחכה|אחכה} לך עד שתבוא.'

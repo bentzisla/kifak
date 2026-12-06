@@ -1,0 +1,167 @@
+id: u42.l4
+type: frame
+titleHe: חזר לשחק
+newItems:
+- c.battal_ydakhkhin
+- c.rije3_yil3ab
+- c.a3ad_yihki
+- c.hassayt
+- w.hall
+- c.ma_fi_hall
+- c.la2eet_hall
+reviewItems:
+- g.aspect
+- c.battal
+- c.ballash
+- c.rije3
+- c.rje3t
+- c.a3adt
+- c.bhiss_haali
+- c.mamnoo3_tdakhkhin
+- w.koora
+- c.bil3ab
+- w.shahr
+- w.sana
+- w.sa3teen
+- w.shughol
+- w.za3laan
+- w.shway
+- w.laazem
+- c.lissa
+- g.innu
+- c.saarlo
+exercises:
+- kind: intro_card
+  item: c.battal_ydakhkhin
+- kind: tip_card
+  titleHe: חזר לשחק, ישב ודיבר
+  bodyHe: |-
+    עוד שתי מילים שעובדות כמו {ar:بلّش} (בַּלַּש): אחריהן בא פועל בלי {ar:ب} בהתחלה.
+    - {ar:رجع} (רִגִ'ע) = חזר: {ar:رجع يلعب} (רִגִ'ע יִלְעַבּ) = הוא חזר לשחק. כלומר, הוא שוב משחק.
+    - {ar:قعد} (אַעַד) = ישב: {ar:قعد يحكي} (אַעַד יִחְכִּי) = הוא ישב ודיבר. אומרים את זה על מי שדיבר ודיבר, הרבה זמן.
+    ועוד מילה חדשה בשיעור: {ar:حسّيت} (חַסֵּית) = הרגשתי. אחריה בא {ar:إنّو} (אִנּוּ) = ש־, כמו אחרי {ar:سمعت} (סְמִעְת) = שמעתי:
+    - {ar:حسّيت إنّو زعلان} (חַסֵּית אִנּוּ זַעְלַאן) = הרגשתי שהוא כועס
+  examples:
+  - ar: مجد بطّل يلعب كورة، بس بعد سنة رجع يلعب.
+    heTranslit: מַג'ְד בַּטַּל יִלְעַבּ כּוֹרַה, בַּס בַּעְד סִנֶה רִגִ'ע יִלְעַבּ.
+    meaningHe: מג'ד הפסיק לשחק כדורגל, אבל אחרי שנה הוא חזר לשחק.
+    speaker: gilad
+  - ar: قعد يحكي ساعتين عن الشغل!
+    heTranslit: אַעַד יִחְכִּי סַאעְתֵין עַן אִשֻּׁע'וֹל!
+    meaningHe: הוא ישב ודיבר שעתיים על העבודה!
+    speaker: rana
+- kind: listen_select
+  prompt:
+    ar: أبو سمير بطّل يدخّن من شهر.
+    heTranslit: אַבּוּ סַמִיר בַּטַּל יְדַח'ֵּן מִן שַהְר.
+    speaker: umm_samir
+  options:
+  - אבו סמיר הפסיק לעשן לפני חודש.
+  - אבו סמיר התחיל לעשן לפני חודש.
+  - אבו סמיר מעשן כבר חודש.
+  - אבו סמיר חזר לעשן לפני חודש.
+  answer: 0
+  explainHe: |-
+    {ar:بطّل يدخّن} (בַּטַּל יְדַח'ֵּן) = הוא הפסיק לעשן, ו-{ar:من شهر} (מִן שַהְר) = לפני חודש.
+    "התחיל" זה {ar:بلّش} (בַּלַּש), ו"חזר" זה {ar:رجع} (רִגִ'ע). ו"מעשן כבר חודש" היו אומרים {ar:صارلو شهر بيدخّن} (צַארְלוֹ שַהְר בִּידַח'ֵּן).
+- kind: intro_card
+  item: c.rije3_yil3ab
+- kind: intro_card
+  item: c.a3ad_yihki
+- kind: intro_card
+  item: c.hassayt
+- kind: fill_gap
+  sentence:
+    ar: مجد رجع يلعب كورة بعد سنة.
+    heTranslit: מַג'ְד רִגִ'ע יִלְעַבּ כּוֹרַה בַּעְד סִנֶה.
+    speaker: gilad
+  gapIndex: 1
+  options:
+  - رجع
+  - بطّل
+  - قعد
+  answer: 0
+  meaningHe: מג'ד חזר לשחק כדורגל אחרי שנה.
+  explainHe: |-
+    במשפט כתוב "חזר לשחק", ו-{ar:رجع} (רִגִ'ע) = חזר.
+    {ar:بطّل} (בַּטַּל) = הפסיק, ההפך. ו-{ar:قعد} (אַעַד) = ישב: {ar:قعد يلعب} (אַעַד יִלְעַבּ) פירושו ששיחק ושיחק, ולא שחזר לשחק.
+- kind: intro_card
+  item: w.hall
+- kind: intro_card
+  item: c.ma_fi_hall
+- kind: intro_card
+  item: c.la2eet_hall
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بطّل يدخّن
+      heTranslit: בַּטַּל יְדַח'ֵּן
+    he: הוא הפסיק לעשן
+  - ar:
+      ar: رجع يلعب
+      heTranslit: רִגִ'ע יִלְעַבּ
+    he: הוא חזר לשחק
+  - ar:
+      ar: قعد يحكي
+      heTranslit: אַעַד יִחְכִּי
+    he: הוא ישב ודיבר
+  - ar:
+      ar: حسّيت
+      heTranslit: חַסֵּית
+    he: הרגשתי
+  - ar:
+      ar: ما في حلّ
+      heTranslit: מַא פִי חַל
+    he: אין פתרון
+- kind: what_would_you_say
+  situationHe: כרים אומר שאין מה לעשות עם הבעיה בעבודה, אבל {אתה חושב|את חושבת} שמצאת דרך. מה {תגיד|תגידי}?
+  options:
+  - ar: لقيت حلّ!
+    heTranslit: לַאֵית חַל!
+  - ar: ما في حلّ.
+    heTranslit: מַא פִי חַל.
+  - ar: حسّيت إنّو زعلان.
+    heTranslit: חַסֵּית אִנּוּ זַעְלַאן.
+  - ar: رجع يلعب.
+    heTranslit: רִגִ'ע יִלְעַבּ.
+  answer: 0
+  explainHe: |-
+    מצאתם דרך, ולכן {ar:لقيت حلّ} (לַאֵית חַל) = מצאתי פתרון. מילה במילה: {ar:لقيت} (לַאֵית) = מצאתי, {ar:حلّ} (חַל) = פתרון.
+    {ar:ما في حلّ} (מַא פִי חַל) = אין פתרון, וזה בדיוק מה שכרים אמר. ו-{ar:حسّيت إنّو زعلان} (חַסֵּית אִנּוּ זַעְלַאן) = הרגשתי שהוא כועס, וזה לא קשור לבעיה.
+- kind: tile_build
+  promptHe: הוא ישב ודיבר שעתיים על העבודה
+  answer:
+    ar: قعد يحكي ساعتين عن الشغل.
+    heTranslit: אַעַד יִחְכִּי סַאעְתֵין עַן אִשֻּׁע'וֹל.
+  distractors:
+  - رجع
+  - بحكي
+- kind: listen_type
+  audio:
+    ar: حسّيت إنّو زعلان منّي شوي.
+    heTranslit: חַסֵּית אִנּוּ זַעְלַאן מִנִּי שְוַיּ.
+    speaker: karim
+  answers:
+  - حسّيت إنّو زعلان منّي شوي
+  meaningHe: (כרים) הרגשתי שהוא קצת כועס עליי.
+- kind: say_he_to_ar
+  promptHe: הוא חזר לשחק כדורגל
+  target:
+    ar: رجع يلعب كورة.
+    heTranslit: רִגִ'ע יִלְעַבּ כּוֹרַה.
+- kind: say_he_to_ar
+  promptHe: אין פתרון, {אני צריך|אני צריכה} לחכות
+  target:
+    ar: ما في حلّ، لازم أستنّى.
+    heTranslit: מַא פִי חַל, לַאזִם אַסְתַנַּא.
+- kind: speak_respond
+  questionAudio:
+    ar: أبو سمير لسّا بيدخّن؟
+    heTranslit: אַבּוּ סַמִיר לִסַּא בִּידַח'ֵּן?
+    speaker: gilad
+  expected:
+  - ar: لأ، بطّل يدخّن من شهر.
+    heTranslit: לַאא, בַּטַּל יְדַח'ֵּן מִן שַהְר.
+  - ar: لأ، بطّل يدخّن.
+    heTranslit: לַאא, בַּטַּל יְדַח'ֵּן.
+  promptHe: 'גלעד שואל אם אבו סמיר עדיין מעשן. {ענה|עני}: לא, הוא הפסיק לעשן לפני חודש.'

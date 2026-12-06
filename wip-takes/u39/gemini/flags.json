@@ -1,0 +1,1121 @@
+[
+ {
+  "key": "021f14e59cb23a67",
+  "ar": "مقابلة",
+  "problems": [
+   0.5,
+   0.75
+  ],
+  "trusted": [
+   {
+    "word": "مقابلة",
+    "heard": "m'aabileh",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "مقابلة",
+    "heard": "ma'aabileh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c62a7fa57f9b8f1a",
+  "ar": "نصّ دوام",
+  "problems": [
+   0.6,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "نصّ",
+    "heard": "nuṣṣa",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "نصّ",
+    "heard": "nussa",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "7ff1b1bd7da88db7",
+  "ar": "عندي مقابلة بالليل.",
+  "problems": [
+   0.7,
+   0.75
+  ],
+  "trusted": [
+   {
+    "word": "مقابلة",
+    "heard": "ma'ābilih",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "مقابلة",
+    "heard": "ma'aabileh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "fed4a6da28701600",
+  "ar": "لقيت شغل · أخدت ترقية · تركت الشغل",
+  "problems": [
+   1,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "لقيت",
+    "heard": "la'ētu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "أخدت",
+    "heard": "aḫadtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tar'īh",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "تركت",
+    "heard": "taraktu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "لقيت",
+    "heard": "la'eetu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "أخدت",
+    "heard": "akhadtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tar'eeh",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "الشغل",
+    "heard": "ashghil",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "2fd606f7b4eda2f4",
+  "ar": "ترقية",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "ترقية",
+    "heard": "tar'īh",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tar'eeh",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "9b514fca848bcd71",
+  "ar": "تركت الشغل",
+  "problems": [
+   0.8,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "ashghil",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "fc284f04c16b4664",
+  "ar": "لقيت شغل عند أبو سمير!",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "شغل",
+    "heard": "shughla",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "لقيت",
+    "heard": "la'eeta",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "شغل",
+    "heard": "shughila",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "عند",
+    "heard": "'inda",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "لقيت",
+    "heard": "laqeita",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "1330933185820664",
+  "ar": "أخدت ترقية، وفي زيادة بالمعاش.",
+  "problems": [
+   0.95,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "أخدت",
+    "heard": "akhadtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tara'i",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tar'eeh",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "زيادة",
+    "heard": "ziyaadatihi",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "زيادة",
+    "heard": "ziyaadihi",
+    "kind": "other"
+   }
+  ]
+ },
+ {
+  "key": "39f597921fda0980",
+  "ar": "لقيت شغل.",
+  "problems": [
+   0.8,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "لقيت",
+    "heard": "la'eitu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "لقيت",
+    "heard": "la'eetu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "76f7f41f398df86d",
+  "ar": "تركت الشغل.",
+  "problems": [
+   0.8,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "ashghil",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "تركت",
+    "heard": "taraktu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "1536eeaab8c4fa12",
+  "ar": "أخدت ترقية!",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "أخدت",
+    "heard": "akhadtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tara'i",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tar'eeh",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "0885f9da186c8304",
+  "ar": "أخدت ترقية اليوم!",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "أخدت",
+    "heard": "akhadtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tar'eehi",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "ترقية",
+    "heard": "tara'ihi",
+    "kind": "other"
+   }
+  ]
+ },
+ {
+  "key": "cdf3c0c782666b72",
+  "ar": "الشغل متعب، بس بحبّ شغلي.",
+  "problems": [
+   0.8,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "eshghel",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "متعب",
+    "heard": "mut3ab",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "متعب",
+    "heard": "mut'ab",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "d10dabdaa3e8f587",
+  "ar": "مسا الخير...",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "مسا",
+    "heard": "masaa'u",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "1536f1aab8c4ff2b",
+  "ar": "أخدت ترقية.",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "أخدت",
+    "heard": "akhadtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tar'i",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tar'eeh",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a57f7380568a3298",
+  "ar": "آه، الشغل متعب، بس بحبّ شغلي.",
+  "problems": [
+   0.8,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "eshghel",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "متعب",
+    "heard": "mut3ab",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "متعب",
+    "heard": "mut'ab",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "2b9e1259e80c9d4e",
+  "ar": "الشغل متعب.",
+  "problems": [
+   0.7,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "esh-shaghel",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a30ad328502415de",
+  "ar": "الشغل منيح.",
+  "problems": [
+   0.7,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "esh-shaghel",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "db033c901a0178bf",
+  "ar": "الشغل متعب، بس بحبّ شغلي.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "eš-šaġel",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشغل",
+    "heard": "esh-shaghel",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a31eaafc2bc130a5",
+  "ar": "شغلِك منيح؟",
+  "problems": [
+   0.9,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "شغلِك",
+    "heard": "šoġlak",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "شغلِك",
+    "heard": "shughlak",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4c4fe0f0d5fb7218",
+  "ar": "ما في مشكلة. نصّ دوام، الصبح بس.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "الصبح",
+    "heard": "eṣbaḥ",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الصبح",
+    "heard": "asba7",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "دوام",
+    "heard": "ed-dawam",
+    "kind": "missing_or_extra_word"
+   }
+  ]
+ },
+ {
+  "key": "0e83bad81b514119",
+  "ar": "أخدت ترقية.",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "أخدت",
+    "heard": "axaḏtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tara'i",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "أخدت",
+    "heard": "akhadtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tar2eeh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "9793b42f6c8715f7",
+  "ar": "تركت الشغل.",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "išġel",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشغل",
+    "heard": "eshghel",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الشغل",
+    "heard": "...",
+    "kind": "pause"
+   }
+  ]
+ },
+ {
+  "key": "e0c3fce8e1b9fabb",
+  "ar": "بكرا الساعة تمانية.",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "الساعة",
+    "heard": "es-sā'et",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "تمانية",
+    "heard": "tmaaneeh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الساعة",
+    "heard": "es-saa3et",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "6779f38da7b112f5",
+  "ar": "بكرا الساعة عشرة عندك مقابلة.",
+  "problems": [
+   0.7,
+   0.5
+  ],
+  "trusted": [
+   {
+    "word": "الساعة",
+    "heard": "issaa3at",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الساعة",
+    "heard": "es-saa3at",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "fc66faff54645677",
+  "ar": "منتّصل فيك.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "منتّصل",
+    "heard": "muntasel",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "منتّصل",
+    "heard": "muntasil",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "2e047807304e52df",
+  "ar": "الشغل دوام كامل. عندك خبرة؟",
+  "problems": [
+   0.7,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "eshghel",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a6d4a6ff7c20ab7e",
+  "ar": "ممتاز. بكرا الساعة عشرة.",
+  "problems": [
+   0.7,
+   0.5
+  ],
+  "trusted": [
+   {
+    "word": "الساعة",
+    "heard": "issaa3at",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الساعة",
+    "heard": "es-saa3at",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "579aa05a7f6c12ba",
+  "ar": "بدّك دوام كامل ولّا نصّ دوام؟",
+  "problems": [
+   0.9,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "بدّك",
+    "heard": "biddik",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "كامل",
+    "heard": "kamen",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "6a4821de5ec5b5a7",
+  "ar": "تركت الشغل، لأنّو المعاش مش منيح.",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "ashghel",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "67f3888a12b07a71",
+  "ar": "أخدت ترقية وزيادة.",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "أخدت",
+    "heard": "akhattu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "أخدت",
+    "heard": "akhadtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tar2eeh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "ترقية",
+    "heard": "tar'eeh",
+    "kind": "other"
+   }
+  ]
+ },
+ {
+  "key": "c581f8b8005e0d19",
+  "ar": "تركت الشغل، لأنّو المعاش مش منيح.",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "ashghel",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "16ad429b40bf916c",
+  "ar": "لقيت شغل جديد بحيفا.",
+  "problems": [
+   1,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "شغل",
+    "heard": "shughlun",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "جديد",
+    "heard": "jadeedun",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "لقيت",
+    "heard": "laqeeta",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "5368d26bdb1db096",
+  "ar": "تركت شغلي، لأنّو متعب.",
+  "problems": [
+   0.8,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "تركت",
+    "heard": "taraktu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "30ca0a96aa9b0909",
+  "ar": "لقيت شغل جديد.",
+  "problems": [
+   0.85,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "شغل",
+    "heard": "shughlun",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "لقيت",
+    "heard": "laqeeta",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "2cf0e152bf64c484",
+  "ar": "جلعاد! أخدت ترقية!",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "أخدت",
+    "heard": "akhattu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "أخدت",
+    "heard": "akhadtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tar2eeh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "ترقية",
+    "heard": "tar'eeh",
+    "kind": "other"
+   }
+  ]
+ },
+ {
+  "key": "379c17f04ab67faa",
+  "ar": "أخدت ترقية!",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "أخدت",
+    "heard": "akhadtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tar'eeh",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tar2eeh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4d0acb2942d90a0b",
+  "ar": "مقابلة.",
+  "problems": [
+   0.85,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "مقابلة",
+    "heard": "ma'aabileh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "cb435ffa6cac7735",
+  "ar": "جلعاد، أخدت ترقية!",
+  "problems": [
+   0.95,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "أخدت",
+    "heard": "akhadti",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tar'eeh",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "أخدت",
+    "heard": "axatti",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "ترقية",
+    "heard": "tara'i",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "2949fe19737df272",
+  "ar": "أهلا وسهلا. احكيلي عن حالك.",
+  "problems": [
+   0.8,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "حالك",
+    "heard": "7aalik",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "6adc365ae6534087",
+  "ar": "ممتاز. الشغل دوام كامل.",
+  "problems": [
+   0.7,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "eshghol",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشغل",
+    "heard": "eshgel",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a12ffa73201f2fe0",
+  "ar": "المعاش منيح. منتّصل فيك بكرا.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "منتّصل",
+    "heard": "muntasel",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "منتّصل",
+    "heard": "muntasil",
+    "kind": "other"
+   }
+  ]
+ },
+ {
+  "key": "7688fc71ce6f181d",
+  "ar": "المعاش منيح. منتّصل فيكِ بكرا.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "منتّصل",
+    "heard": "muntasel",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "منتّصل",
+    "heard": "muntasil",
+    "kind": "other"
+   }
+  ]
+ },
+ {
+  "key": "3d6a19729f15a3bd",
+  "ar": "منتّصل فيك بكرا.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "منتّصل",
+    "heard": "muntasel",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "منتّصل",
+    "heard": "muntasil",
+    "kind": "other"
+   }
+  ]
+ },
+ {
+  "key": "064199c14ffa761c",
+  "ar": "آه. بشتغل نصّ دوام، وبدرس. الشغل متعب كتير.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "ashghel",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشغل",
+    "heard": "eshgel",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "5f97edc8455048e0",
+  "ar": "لو كنت محلّك، كان تركت الشغل.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "eshghel",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشغل",
+    "heard": "eshgel",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "268ca11c29c5bbe4",
+  "ar": "أخدت ترقية!",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "ترقية",
+    "heard": "tara'i",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "937bfe91bbeaba3a",
+  "ar": "لو كنت محلّك، كان تركت الشغل.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "ashghel",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشغل",
+    "heard": "eshgel",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ }
+]

@@ -1,0 +1,30 @@
+{
+ "e3eb6a3da8fbf340": {
+  "text": "اِلْمُدِيرْ لَخْبَطْنِي. آل دَوَامْ كَامِلْ، وبَعْدِينْ آل نُصّْ دَوَامْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:14:31.233Z"
+ },
+ "b50c51d6ac573abd": {
+  "text": "اِلْمُدِيرْ اِلْجْدِيدْ بِيتْعَامَلْ مَعِي مْنِيحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:14:32.363Z"
+ }
+}

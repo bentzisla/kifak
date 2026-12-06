@@ -1,0 +1,165 @@
+id: u38.l2
+type: frame
+titleHe: כועס עליו
+newItems:
+- g.min_feelings
+- f.za3laan_min_X
+- c.leesh_za3laan
+- c.za3alt
+- w.mitdaayi2
+- w.ghayraan
+reviewItems:
+- w.za3laan
+- c.shu_maalak
+- c.ma3lesh
+- w.sahbti
+- w.sahbi
+- c.ma_fi_ishi
+exercises:
+- kind: intro_card
+  item: g.min_feelings
+- kind: tip_card
+  titleHe: כועסים "מ־"
+  bodyHe: |-
+    כבר מכירים את {ar:زعلان} (זַעְלַאן) = כועס, נעלב. עכשיו רוצים להגיד על מי כועסים.
+    מה שמבלבל: בעברית כועסים "על" מישהו, ובערבית כועסים "מ־" מישהו, עם {ar:من} (מִן) = מ־. זה כמו "נעלבתי ממנו" בעברית.
+    - {ar:زعلان منّو} (זַעְלַאן מִנּוֹ) = כועס עליו. מילה במילה: "כועס ממנו".
+    - {ar:زعلانة منها} (זַעְלַאנֶה מִנְהַא) = כועסת עליה. מילה במילה: "כועסת ממנה".
+    - {ar:زعلان منّي؟} (זַעְלַאן מִנִּי) = אתה כועס עליי? מילה במילה: "כועס ממני?"
+    גם שתי המילים החדשות של השיעור באות עם {ar:من}: {ar:متضايق منّي} (מִתְצַ'איֵא מִנִּי) = מוטרד ממני, ו-{ar:غيران منّي} (ע'ַירַאן מִנִּי) = מקנא בי.
+  examples:
+  - ar: أنا زعلانة منها.
+    heTranslit: אַנַא זַעְלַאנֶה מִנְהַא.
+    meaningHe: אני כועסת עליה.
+    speaker: samira
+  - ar: إنتَ زعلان منّي؟
+    heTranslit: אִנְתֶה זַעְלַאן מִנִּי?
+    meaningHe: אתה כועס עליי?
+    speaker: karim
+- kind: intro_card
+  item: f.za3laan_min_X
+- kind: intro_card
+  item: c.leesh_za3laan
+- kind: listen_select
+  prompt:
+    ar: ليش زعلانة؟ إنتِ زعلانة منّي؟
+    heTranslit: לֵיש זַעְלַאנֶה? אִנְתִ זַעְלַאנֶה מִנִּי?
+    speaker: karim
+  options:
+  - למה את כועסת? את כועסת עליי?
+  - למה אתה כועס? אתה כועס עליה?
+  - את שמחה? את אוהבת אותי?
+  - למה את עייפה?
+  answer: 0
+- kind: intro_card
+  item: c.za3alt
+- kind: intro_card
+  item: w.mitdaayi2
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: زعلان منّو
+      heTranslit: זַעְלַאן מִנּוֹ
+    he: כועס עליו
+  - ar:
+      ar: زعلانة منها
+      heTranslit: זַעְלַאנֶה מִנְהַא
+    he: כועסת עליה
+  - ar:
+      ar: زعلت
+      heTranslit: זְעִלְת
+    he: נעלבתי
+  - ar:
+      ar: متضايق
+      heTranslit: מִתְצַ'איֵא
+    he: מוטרד
+  - ar:
+      ar: ليش زعلان؟
+      heTranslit: לֵיש זַעְלַאן?
+    he: למה אתה כועס?
+- kind: tile_build
+  promptHe: אני {כועס|כועסת} עליו
+  answer:
+    ar: أنا زعلان منّو. / أنا زعلانة منّو.
+    heTranslit: אַנַא זַעְלַאן מִנּוֹ. / אַנַא זַעְלַאנֶה מִנּוֹ.
+    byGender:
+      m:
+        ar: أنا زعلان منّو.
+        heTranslit: אַנַא זַעְלַאן מִנּוֹ.
+      f:
+        ar: أنا زعلانة منّو.
+        heTranslit: אַנַא זַעְלַאנֶה מִנּוֹ.
+  distractors:
+  - منها
+  - مبسوط
+- kind: intro_card
+  item: w.ghayraan
+- kind: listen_type
+  audio:
+    ar: زعلت منّو كتير، لأنّو ما إجا.
+    heTranslit: זְעִלְת מִנּוֹ כְּתִיר, לַאנּוּ מַא אִגַ'א.
+    speaker: samira
+  answers:
+  - زعلت منو كتير لأنو ما إجا
+  - زعلت منو كتير لانو ما اجا
+  meaningHe: נעלבתי ממנו מאוד, כי הוא לא בא.
+- kind: type_ar
+  promptHe: מוטרד
+  answers:
+  - متضايق
+  answersTranslit:
+  - מתצ'איא
+- kind: say_he_to_ar
+  promptHe: למה {אתה כועס|את כועסת}?
+  target:
+    ar: ليش زعلان؟ / ليش زعلانة؟
+    heTranslit: לֵיש זַעְלַאן? / לֵיש זַעְלַאנֶה?
+    byGender:
+      m:
+        ar: ليش زعلان؟
+        heTranslit: לֵיש זַעְלַאן?
+      f:
+        ar: ليش زعلانة؟
+        heTranslit: לֵיש זַעְלַאנֶה?
+- kind: say_he_to_ar
+  promptHe: אני {מוטרד|מוטרדת} מהעבודה
+  target:
+    ar: أنا متضايق من الشغل. / أنا متضايقة من الشغل.
+    heTranslit: אַנַא מִתְצַ'איֵא מִן אִשֻּׁע'וֹל. / אַנַא מִתְצַ'איְאַה מִן אִשֻּׁע'וֹל.
+    byGender:
+      m:
+        ar: أنا متضايق من الشغل.
+        heTranslit: אַנַא מִתְצַ'איֵא מִן אִשֻּׁע'וֹל.
+      f:
+        ar: أنا متضايقة من الشغل.
+        heTranslit: אַנַא מִתְצַ'איְאַה מִן אִשֻּׁע'וֹל.
+- kind: speak
+  target:
+    ar: شو مالك؟ ليش زعلان؟
+    heTranslit: שוּ מַאלַכּ? לֵיש זַעְלַאן?
+  promptHe: 'אמרו בקול לכרים: מה יש לך? למה אתה כועס?'
+- kind: speak_respond
+  questionAudio:
+    ar: إنتَ زعلان منّي؟ / إنتِ زعلانة منّي؟
+    heTranslit: אִנְתֶה זַעְלַאן מִנִּי? / אִנְתִ זַעְלַאנֶה מִנִּי?
+    speaker: samira
+    byGender:
+      m:
+        ar: إنتَ زعلان منّي؟
+        heTranslit: אִנְתֶה זַעְלַאן מִנִּי?
+      f:
+        ar: إنتِ زعلانة منّي؟
+        heTranslit: אִנְתִ זַעְלַאנֶה מִנִּי?
+  expected:
+  - ar: لا، مش زعلان منِّك. / لا، مش زعلانة منِّك.
+    heTranslit: לַא, מִש זַעְלַאן מִנִּכּ. / לַא, מִש זַעְלַאנֶה מִנִּכּ.
+    byGender:
+      m:
+        ar: لا، مش زعلان منِّك.
+        heTranslit: לַא, מִש זַעְלַאן מִנִּכּ.
+      f:
+        ar: لا، مش زعلانة منِّك.
+        heTranslit: לַא, מִש זַעְלַאנֶה מִנִּכּ.
+  - ar: لا، ما في إشي.
+    heTranslit: לַא, מַא פִי אִשִי.
+  promptHe: 'סמירה שואלת אם {אתה כועס|את כועסת} עליה. {ענה|עני}: לא, אני לא {כועס|כועסת} עלייך.'

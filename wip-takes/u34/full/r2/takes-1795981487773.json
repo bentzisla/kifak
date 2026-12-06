@@ -1,0 +1,18 @@
+[
+ {
+  "key": "4cd5d865086b7904",
+  "take": 3,
+  "file": "4cd5d865086b7904.t3.mp3",
+  "text": "اسمعي، دوقي الرز، يا سميرة.",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ {
+  "key": "572388a97f30965e",
+  "take": 3,
+  "file": "572388a97f30965e.t3.mp3",
+  "text": "دوق الرز!",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+]

@@ -1,0 +1,922 @@
+{
+ "917acde5acfa08a9": {
+  "text": "كسر · انكسر",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bbe7d2bafaf7e266": {
+  "text": "كسرت",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c2e921898b5b43d1": {
+  "text": "انكسر",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9436ec62750e8fa8": {
+  "text": "انكسرت",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "64e875f68e86e627": {
+  "text": "كاسِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8a4532cd7ecbaffb": {
+  "text": "كسرت الكاسِهْ!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "efe7429d09c60252": {
+  "text": "الصحن انكسر.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "ac83fe3b53b6bc0c": {
+  "text": "الكاسِهْ انكسرت.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "a15cdcf34b72277a": {
+  "text": "كسرت الكاسِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "af9e7576deb20354": {
+  "text": "الصحن انكسر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f28ea96541f9d5e5": {
+  "text": "كسرت الصحن.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b97acfa205cfc8ea": {
+  "text": "الكاسِهْ انكسرت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1d5fad9d8972c348": {
+  "text": "صلّحت الصحن.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "94e18319b5df8b59": {
+  "text": "شو صار؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "3f29655fbb53d7bb": {
+  "text": "آسف، كسرت الكاسِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "10de4ecb0bca9c25": {
+  "text": "آسفِهْ، كسرت الكاسِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "5c9abd8a74305f9a": {
+  "text": "انبسطت",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "563e8732beb10a73": {
+  "text": "كهربا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "abded5f0b7e852f1": {
+  "text": "انأطعت الكهربا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "cd5674f1364f2c5f": {
+  "text": "ما في كهربا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7a233a7a116762e1": {
+  "text": "انبسطت كتير بالحفلِهْ!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "cd5de267ae4dde3b": {
+  "text": "انأطعت الكهربا بالبيت.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "0a3ab79228dc6720": {
+  "text": "ما في كهربا بالبيت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9e356a2d5e76ad62": {
+  "text": "انبسطت كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "995a34989a73be68": {
+  "text": "انكسرت كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f65c9aa663a0a795": {
+  "text": "تعلّمت كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "601cb13b0c814725": {
+  "text": "تأخّرت كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f3f867087fc4d0ed": {
+  "text": "انأطعت الكهربا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "391526df48888403": {
+  "text": "ما في كهربا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d228a1acdcf25b79": {
+  "text": "كِيفْ كانت الحفلِهْ؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9e356d2d5e76b27b": {
+  "text": "انبسطت كتير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "54734922faf2017c": {
+  "text": "كانت حلوِهْ، انبسطت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "78b46abf8953e1c1": {
+  "text": "اشتغل · اجتمع",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5e8bb3b19a9cf021": {
+  "text": "اجتمعنا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "060dffb632013da9": {
+  "text": "الكمبيوتر ما بيشتغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e98b4ff1de18d7b1": {
+  "text": "انأطعت",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "63b9bc5c984746cd": {
+  "text": "التلفون ما بيشتغل.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "116458ffc8dcfd10": {
+  "text": "اجتمعنا عند ستّي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "55148136fd4a78a1": {
+  "text": "الكمبيوتر ما بيشتغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6037122e081bbbc3": {
+  "text": "الكمبيوتر انكسر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "76a44d10033de4f9": {
+  "text": "صلّحت الكمبيوتر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0e0de18cba58b9e4": {
+  "text": "التلفون ما بيشتغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4b14aca7e2cbeecd": {
+  "text": "اجتمعنا كُلْنا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "240dfa985bc85659": {
+  "text": "شو في؟ ليش ما بتشتغل؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5e3207840050371d": {
+  "text": "شو في؟ ليش ما بتشتغلي؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3b89af41716c8ede": {
+  "text": "استعمل · استنّى",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ee504b998c52b381": {
+  "text": "استعملت",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d40e21cd9a70876f": {
+  "text": "بستعمل",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dc9914dfd2313b75": {
+  "text": "استنّيت",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "774ff27fc7f179af": {
+  "text": "شمعة",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b7861b68018da7b9": {
+  "text": "استعملت برنامج جديد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "36829b7c77d1715e": {
+  "text": "بستنّى",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5f2ae9c789bfa4b6": {
+  "text": "استنّيت ساعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6128898484a386c9": {
+  "text": "بستنّى ساعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6067dee56902b5ea": {
+  "text": "تأخّرت ساعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4571d10e07eae557": {
+  "text": "اشتغلت ساعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d7602463eff528d5": {
+  "text": "ما في كهربا، استعملت شمعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3faaed3e5671bb2f": {
+  "text": "استنّيت ساعتين.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7790ea4076a4ca40": {
+  "text": "بستعمل التلفون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9f4342b2a98e3fae": {
+  "text": "أَدِّيش استنّيت؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "f4e2955f64de2368": {
+  "text": "أَدِّيش استنّيتي؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "3faaf23e5671c3ae": {
+  "text": "استنّيت ساعتين!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b8ba70cb1486aeb2": {
+  "text": "ساعدت",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "588fdc5161528ba3": {
+  "text": "بساعدك",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d70923cc8577efc4": {
+  "text": "بساعدِك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "be7d3ebbdb19b317": {
+  "text": "منتساعد",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2a66871543fa21ca": {
+  "text": "ما في كهربا. ساعدني، وين الشمعة؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "3492c1bf18f5cc02": {
+  "text": "عِنْدَكْ كهربا؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "539fe6ea0d453654": {
+  "text": "عندِكْ كهربا؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "c2b996df72b8962d": {
+  "text": "لأ، انأطعت الكهربا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "91b810b9ffd4fd09": {
+  "text": "وأنا كمان. وما بشوف إشي!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "9d3587b0c539d9d6": {
+  "text": "ما تخافي، بساعدِك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3962c470595d926e": {
+  "text": "الله يخلّيك. عِنْدَكْ شمعة؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "27822f2d526d8307": {
+  "text": "الله يخلّيكِ. عندِكْ شمعة؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "5890f2f3bb32515c": {
+  "text": "آه، هاي شمعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ddf671319e989fd3": {
+  "text": "يسلمو! منتساعد، هيك الجيران.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "c4ebd4a4d12c3c6f": {
+  "text": "أكيد!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "cefeeb485f432097": {
+  "text": "بساعدك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dc77be86caccaa9e": {
+  "text": "بساعدِك.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "3f99235454025ba3": {
+  "text": "ساعدني.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6b7c4513e0dab314": {
+  "text": "ساعدت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c884d2354cab89db": {
+  "text": "منتساعد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a77cdb2bd5801bcc": {
+  "text": "ساعدت الجيران.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7db9752e05587e52": {
+  "text": "ما بشوف إشي!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "902a277c2f16bfe4": {
+  "text": "هاي شمعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "07abdf0c8a628225": {
+  "text": "سميرة! انأطعت الكهربا!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "827632a45792bbff": {
+  "text": "كمان مرّة؟ والتلفون كمان ما بيشتغل.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "f194bc90dc0da899": {
+  "text": "وين الشمعة؟ ما بشوف إشي!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "104546c7fb391e1e": {
+  "text": "هاي الشمعة. ما تخافي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "250fc702573a3cde": {
+  "text": "آه! الكاسِهْ انكسرت!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "3c1653b628ab2c0c": {
+  "text": "ولا يْهِمِّك، أنا بساعدِك.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "475ae7fd61cb8c57": {
+  "text": "والجيران؟ عندهم كهربا؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "10a2b1edeec7fca6": {
+  "text": "لأ، ما في كهربا عند كول الجيران.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "08b266db147bbb10": {
+  "text": "انبسطت كتير!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "f91c8684e4a23b04": {
+  "text": "استعملت برنامج جديد.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "6a5bfbd2132b4d31": {
+  "text": "يلّا، منروح عند الجيران. منتساعد.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "5f04114a7265fdf8": {
+  "text": "عند الجيران.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6e2fa0dd485c3c5a": {
+  "text": "على الشغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "89682b5d2dc02db8": {
+  "text": "على البحر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ff19b4bf21c4112a": {
+  "text": "على الفندأ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "31054cbb897c02c6": {
+  "text": "انأطعت الكهربا!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "024a8affb03b0a6d": {
+  "text": "ما تخافي، أنا بساعدِك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "cf43bac52f667f18": {
+  "text": "وين الشمعة؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1864d39756a44e20": {
+  "text": "استنّيت ساعة، والباص ما إجا.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "993bc0b96d3401fb": {
+  "text": "انبسطت كتير، اجتمعنا كُلْنا عند ستّي.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "b1d9814a4ac0b90e": {
+  "text": "استعملت التلفون، لأنّو الكمبيوتر ما بيشتغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e9116178612887b2": {
+  "text": "ما في كهربا!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "64456bf74da1ca4c": {
+  "text": "التلفون انكسر، وما بيشتغل.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "ea217aa460504b56": {
+  "text": "كِيفْ كانْ الاجتماع؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c3521cf7d4ac4524": {
+  "text": "استنّيت ساعة، والكمبيوتر ما اشتغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d539b2900247a1de": {
+  "text": "يا حرام! وبعدين؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e6ab6b9f80c5f162": {
+  "text": "استعملت التلفون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3ac22dd218a197e5": {
+  "text": "برافو!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "92690c22fcca7338": {
+  "text": "بس انبسطت بالآخر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7a7059ec5c9c19e1": {
+  "text": "انأطعت الكهربا، واستعملت شمعة، واستنّيت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "192852c9dd952030": {
+  "text": "الكاسِهْ انكسرت، بس ولا يْهِمَّك.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "19ef3676180caef5": {
+  "text": "انبسطت كتير! اجتمعنا كُلْنا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8b4fc6436e329edc": {
+  "text": "انبسطت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b6bd9c9202e52ecb": {
+  "text": "الكاسِهْ انكسرت!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "199fe1a169ba349d": {
+  "text": "مين كسر الكاسِهْ؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "d772eca271b8193c": {
+  "text": "الصحن انكسر.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "35886ab59dcbd300": {
+  "text": "التلفون انكسر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "57203a8f1d092af1": {
+  "text": "كسرت التلفون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "abcaf41fd166b2fb": {
+  "text": "غيّرت التلفون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5978ca7da687a5d3": {
+  "text": "مين كسر الكاسِهْ؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "74cbf26cf206f31c": {
+  "text": "انأطعت الكهربا، والتلفون ما بيشتغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e2f9b3250e9f3eef": {
+  "text": "أنا كسرتها، آسف.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0db2d0e01d4ab7fd": {
+  "text": "أنا كسرتها، آسفِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "844e605d869dcbf1": {
+  "text": "جلعاد، اجتمعنا كُلْنا، بس الكمبيوتر ما بيشتغل!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b6ae86aa6bef4a66": {
+  "text": "استنّى، بجرّب.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "5944d6a4a0a98678": {
+  "text": "المدير بستنّى من نصّ ساعة!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f144a2652ee7ee6b": {
+  "text": "ولا يْهِمَّك. استعمل الكمبيوتر هاد.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "fba57d0ef69cd11d": {
+  "text": "آه، هيك اشتغل! يسلمو.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d507b86a34e89cf7": {
+  "text": "منتساعد يا زَلَمِهْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "bc3ad699205dc96e": {
+  "text": "بَعْدْ الاجتماع، المدير أال: انبسطت!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "198583f057e3e268": {
+  "text": "شفت؟ كول إشي منيح بالآخر.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "1caba98c13aa7bee": {
+  "text": "انأطعت الكهربا.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "a87945acfb35b911": {
+  "text": "كسرت الكاسِهْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "76f52b586c74a238": {
+  "text": "استنّى ساعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "060e08b632014cf4": {
+  "text": "الكمبيوتر ما بيشتغل!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4961e0ba1b63b7c4": {
+  "text": "ولا يْهِمَّك، بساعدك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8a864df46636ba19": {
+  "text": "استنّى، بجرّب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "66bd4113cb450662": {
+  "text": "ألو؟ شو المشكلِهْ؟",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "a043eb6133590093": {
+  "text": "جرّبت كول إشي؟",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "feb96407572e05e1": {
+  "text": "جرّبتي كول إشي؟",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "016977dc4344fc3e": {
+  "text": "آه، جرّبت كول إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9ab6058128e96b1f": {
+  "text": "طيّب، بيجي الفنّي بكرا.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "83f7db33c1f2ee1a": {
+  "text": "بكرا؟ استنّيت كول اليوم!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6b42646fa5499258": {
+  "text": "بعرف، معك حأ. بساعدك اليوم.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "01e5d7f1d6e80760": {
+  "text": "بعرف، معِك حأ. بساعدِك اليوم.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "94aac5826d04888c": {
+  "text": "يسلمو كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "00c16cc7e5286804": {
+  "text": "الفنّي بيجي بكرا الصبح.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "90467634827d1540": {
+  "text": "التلفون انكسر، واستعملت تلفون صاحبي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fcd25f5ccacd32de": {
+  "text": "استنّيت كول اليوم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0e324be9bc763cf6": {
+  "text": "جرّبت كول إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7ba107fc825b1227": {
+  "text": "شو المشكلِهْ؟",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "620c1aa89c8beb9d": {
+  "text": "ساعدت الجيران، وهيك منتساعد.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "17aab4c1931a2bd3": {
+  "text": "منتساعد، هيك الجيران.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "6d002e92e3e0d64e": {
+  "text": "اجتمعنا عند الجيران.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3d0482c5eb43590c": {
+  "text": "ساعدت إمّي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "26107be9b7d21093": {
+  "text": "ساعدت كول الجيران.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "63efcc14f8dc2119": {
+  "text": "استعملت شمعة، واستنّيت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c6c8a30bb6a01e6e": {
+  "text": "شو عْمِلْت لمّا انأطعت الكهربا؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "6090000b6aa30478": {
+  "text": "شو عملتي لمّا انأطعت الكهربا؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "ab0e53473b442a14": {
+  "text": "استعملت شمعة، وساعدت الجيران.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0959d35229a7dba1": {
+  "text": "استنّيت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d835c9e7d2287aa8": {
+  "text": "خالتو، انبسطت كتير اليوم!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "0fdf39da032a33f7": {
+  "text": "الحمد لله. اجتمعنا كُلْنا عشانك.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "a46e0aba9415b6bd": {
+  "text": "وشفتي الهديِّهْ؟ تلفون جديد!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "8945aeb5a0a7270d": {
+  "text": "آه، وبس انكسرت كاسِهْ وحدِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "21b7daf996243467": {
+  "text": "أنا كسرتها! آسفِهْ يا خالتو.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "7578a7723cff8965": {
+  "text": "انأطعت الكهربا.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "b9051c0aa55dff35": {
+  "text": "استعملت شمعة.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "052c1d130c82c916": {
+  "text": "ولا يْهِمِّك حبيبتي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "440055e5873cee27": {
+  "text": "يلّا، ساعديني بالبيت.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "af7987158172d7af": {
+  "text": "أكيد! منتساعد كُلْنا.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "3f2522e1223dfb3c": {
+  "text": "جودي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3ac3ba7f7db39ecf": {
+  "text": "سميرة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "13cfd9cd071083f1": {
+  "text": "كريم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "27d33652de93088c": {
+  "text": "مجد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7510138436240e13": {
+  "text": "انبسطت كتير اليوم!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "d81aea0f90528fff": {
+  "text": "الحمد لله! وأنا كمان انبسطت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ac84053b53b6c7f1": {
+  "text": "الكاسِهْ انكسرت!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "cbce66ab8dc408a6": {
+  "text": "انأطعت الكهربا، بس منتساعد.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ }
+}

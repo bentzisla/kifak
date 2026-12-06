@@ -1,0 +1,787 @@
+items:
+- id: g.engagement
+  kind: grammar
+  text:
+    ar: خطوبة · اتخطبوا · العريس · العروس
+    heTranslit: ח'ְטוּבֶּה · אִתְח'ַטַבּוּ · אִלְעַרִיס · אִלְעַרוּס
+  he:
+  - |-
+    קודם באה {ar:خطوبة} (ח'ְטוּבֶּה) = אירוסין, ואחריה {ar:عرس} (עֻרְס) = חתונה. {ar:اتخطبوا} (אִתְח'ַטַבּוּ) = הם התארסו, מאותו שורש של {ar:خطوبة}.
+    {ar:العريس} (אִלְעַרִיס) = החתן, ו-{ar:العروس} (אִלְעַרוּס) = הכלה. שתיהן מאותו שורש של {ar:عرس}.
+  importance: 1
+  heExamples:
+  - אירוסין
+  - התארסו
+  - החתן
+  - הכלה
+  audio: []
+  introducedIn: u40.l1
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.khutbe
+  kind: word
+  text:
+    ar: خطوبة
+    heTranslit: ח'ְטוּבֶּה
+  he:
+  - אירוסין
+  - מסיבת אירוסין
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u40.l1
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.itkhatabu
+  kind: chunk
+  text:
+    ar: اتخطبوا
+    heTranslit: אִתְח'ַטַבּוּ
+  he:
+  - הם התארסו
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u40.l1
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.khateeb
+  kind: word
+  text:
+    ar: خطيب / خطيبة
+    heTranslit: ח'ַטִיבּ / ח'ַטִיבֶּה
+  he:
+  - ארוס / ארוסה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u40.l1
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.allah_ytammim
+  kind: chunk
+  text:
+    ar: الله يتمّم بخير
+    heTranslit: אַלְלַה יְתַמֵּם בִּח'ֵיר
+  he:
+  - שיושלם בטוב (ברכה לאירוסין)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u40.l1
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.3arees
+  kind: word
+  text:
+    ar: عريس
+    heTranslit: עַרִיס
+  he:
+  - חתן
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u40.l1
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.3aroos
+  kind: word
+  text:
+    ar: عروس
+    heTranslit: עַרוּס
+  he:
+  - כלה
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u40.l1
+  tags:
+  - u40
+  reviewStatus: draft
+- id: g.in_laws
+  kind: grammar
+  text:
+    ar: حماي · حماتي · نسايب · جوز أختي · مرت أخوي
+    heTranslit: חַמַאי · חַמַאתִי · נְסַאיֵבּ · ג'וֹז אֻח'ְתִי · מַרְת אַח'וּי
+  he:
+  - |-
+    {ar:حماي} (חַמַאי) = חמי, ו-{ar:حماتي} (חַמַאתִי) = חמותי. אלה אותן מילים כמו בעברית: חם וחמות, עם "שלי" בסוף.
+    לגיס ולגיסה אין מילה אחת. אומרים של מי הם: {ar:جوز أختي} (ג'וֹז אֻח'ְתִי) = הבעל של אחותי, {ar:مرت أخوي} (מַרְת אַח'וּי) = אשתו של אחי.
+    {ar:نسايب} (נְסַאיֵבּ) = כל המשפחה של בן הזוג או של בת הזוג.
+  importance: 1
+  heExamples:
+  - חמי
+  - חמותי
+  - המחותנים
+  - גיסי
+  - גיסתי
+  audio: []
+  introducedIn: u40.l2
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.hamaay
+  kind: word
+  text:
+    ar: حماي
+    heTranslit: חַמַאי
+  he:
+  - חמי (אבא של בן הזוג)
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u40.l2
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.hamaati
+  kind: word
+  text:
+    ar: حماتي
+    heTranslit: חַמַאתִי
+  he:
+  - חמותי (אמא של בן הזוג)
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u40.l2
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.nsaayeb
+  kind: word
+  text:
+    ar: نسايب
+    heTranslit: נְסַאיֵבּ
+  he:
+  - מחותנים
+  - המשפחה של בן הזוג
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u40.l2
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.jooz_ukhti
+  kind: chunk
+  text:
+    ar: جوز أختي
+    heTranslit: ג'וֹז אֻח'ְתִי
+  he:
+  - גיסי (בעלה של אחותי)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u40.l2
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.mart_akhooy
+  kind: chunk
+  text:
+    ar: مرت أخوي
+    heTranslit: מַרְת אַח'וּי
+  he:
+  - גיסתי (אשתו של אחי)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u40.l2
+  tags:
+  - u40
+  reviewStatus: draft
+- id: g.birth
+  kind: grammar
+  text:
+    ar: حامل · جابت بنت · جابت ولد · مبروك ما إجاكم
+    heTranslit: חַאמֵל · גַ'אבַּת בִּנְת · גַ'אבַּת וַלַד · מַבְּרוּכּ מַא אִגַ'אכֻּם
+  he:
+  - |-
+    {ar:جابت بنت} (גַ'אבַּת בִּנְת) = היא ילדה בת. מילה במילה: "הביאה בת", כמו "הביאה ילדה לעולם" בעברית.
+    {ar:حامل} (חַאמֵל) = בהריון. ואחרי הלידה מברכים {ar:مبروك ما إجاكم} (מַבְּרוּכּ מַא אִגַ'אכֻּם) = מזל טוב על התינוק. מילה במילה: "מבורך מה שבא אליכם".
+  importance: 2
+  heExamples:
+  - בהריון
+  - ילדה בת
+  - ילדה בן
+  - מזל טוב על התינוק
+  audio: []
+  introducedIn: u40.l3
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.haamil
+  kind: word
+  text:
+    ar: حامل
+    heTranslit: חַאמֵל
+  he:
+  - בהריון
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u40.l3
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.jaabat_bint
+  kind: chunk
+  text:
+    ar: جابت بنت
+    heTranslit: גַ'אבַּת בִּנְת
+  he:
+  - היא ילדה בת
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u40.l3
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.jaabat_walad
+  kind: chunk
+  text:
+    ar: جابت ولد
+    heTranslit: גַ'אבַּת וַלַד
+  he:
+  - היא ילדה בן
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u40.l3
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.mabrook_ma_ijaakum
+  kind: chunk
+  text:
+    ar: مبروك ما إجاكم
+    heTranslit: מַבְּרוּכּ מַא אִגַ'אכֻּם
+  he:
+  - מזל טוב על התינוק
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u40.l3
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.yitrabba_b3izzkum
+  kind: chunk
+  text:
+    ar: يتربّى بعزّكم
+    heTranslit: יִתְרַבַּא בְּעִזְּכֻּם
+  he:
+  - שיגדל בכבודכם (התשובה)
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u40.l3
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.3azamoona
+  kind: chunk
+  text:
+    ar: عزمونا
+    heTranslit: עַזַמוּנַא
+  he:
+  - הזמינו אותנו
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u40.l4
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.ma3zoom
+  kind: word
+  text:
+    ar: معزوم / معزومة
+    heTranslit: מַעְזוּם / מַעְזוּמֶה
+  he:
+  - מוזמן / מוזמנת
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u40.l4
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.badle
+  kind: word
+  text:
+    ar: بدلة
+    heTranslit: בַּדְלֶה
+  he:
+  - חליפה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u40.l4
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.shu_albas
+  kind: chunk
+  text:
+    ar: شو ألبس؟
+    heTranslit: שוּ אַלְבַּס?
+  he:
+  - מה ללבוש?
+  - מה אני לובש?
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u40.l4
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.alf_mabrook
+  kind: chunk
+  text:
+    ar: ألف مبروك
+    heTranslit: אַלְף מַבְּרוּכּ
+  he:
+  - מזל טוב גדול
+  - אלף מזל טוב
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u40.l4
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.zaffe
+  kind: word
+  text:
+    ar: زفّة
+    heTranslit: זַפֶּה
+  he:
+  - תהלוכת החתן והכלה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l5
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.mnur2us
+  kind: chunk
+  text:
+    ar: منرقص
+    heTranslit: מְנֻרְאֻץ
+  he:
+  - אנחנו רוקדים
+  - נרקוד
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u40.l5
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.qaraayeb
+  kind: word
+  text:
+    ar: قرايب
+    heTranslit: אַרַאיֵבּ
+  he:
+  - קרובי משפחה
+  - קרובים
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u40.l6
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.bint_khaali
+  kind: chunk
+  text:
+    ar: بنت خالي
+    heTranslit: 'בִּנְת ח''ַאלִי'
+  he:
+  - בת הדוד שלי (מצד אמא)
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u40.l6
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.ibn_akhooy
+  kind: chunk
+  text:
+    ar: ابن أخوي
+    heTranslit: 'אִבְּן אַח''וּי'
+  he:
+  - האחיין שלי (הבן של אחי)
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u40.l6
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.kanne
+  kind: word
+  text:
+    ar: كنّة
+    heTranslit: כַּנֶּה
+  he:
+  - כלה (אשת הבן)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l6
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.sihr
+  kind: word
+  text:
+    ar: صهر
+    heTranslit: צִהְר
+  he:
+  - חתן (בעל הבת)
+  - גיס (בעל האחות)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l6
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.silfe
+  kind: word
+  text:
+    ar: سلفة
+    heTranslit: סִלְפֶה
+  he:
+  - גיסה (אשת אחיו של הבעל)
+  importance: 4
+  pos: noun
+  audio: []
+  introducedIn: u40.l6
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.to2am
+  kind: word
+  text:
+    ar: توأم
+    heTranslit: תוֹאַם
+  he:
+  - תאומים
+  - תאום, תאומה
+  importance: 3
+  pos: noun
+  acceptedVariants:
+  - توم
+  audio: []
+  introducedIn: u40.l6
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.wildat
+  kind: chunk
+  text:
+    ar: ولدت
+    heTranslit: וִלְדַת
+  he:
+  - היא ילדה
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u40.l7
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.a3zab
+  kind: word
+  text:
+    ar: أعزب
+    heTranslit: אַעְזַבּ
+  he:
+  - רווק
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u40.l7
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.mtallaq
+  kind: word
+  text:
+    ar: مطلّق / مطلّقة
+    heTranslit: מְטַלַּא / מְטַלְּאַה
+  he:
+  - גרוש / גרושה
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u40.l7
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.armal
+  kind: word
+  text:
+    ar: أرمل / أرملة
+    heTranslit: אַרְמַל / אַרְמַלֶה
+  he:
+  - אלמן / אלמנה
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u40.l7
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.ittallaqu
+  kind: chunk
+  text:
+    ar: اتطلّقوا
+    heTranslit: אִתְטַלַּאוּ
+  he:
+  - הם התגרשו
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u40.l7
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.maat
+  kind: chunk
+  text:
+    ar: مات / ماتت
+    heTranslit: מַאת / מַאתַת
+  he:
+  - הוא מת / היא מתה
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u40.l7
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.jnaaze
+  kind: word
+  text:
+    ar: جنازة
+    heTranslit: 'גְ''נַאזֶה'
+  he:
+  - הלוויה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l7
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.kbirt
+  kind: chunk
+  text:
+    ar: كبرت
+    heTranslit: כְּבִּרְת
+  he:
+  - גדלתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u40.l8
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.rabba
+  kind: chunk
+  text:
+    ar: ربّى / ربّت
+    heTranslit: רַבַּא / רַבַּת
+  he:
+  - הוא גידל / היא גידלה
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u40.l8
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.jeel
+  kind: word
+  text:
+    ar: جيل
+    heTranslit: 'ג''ִיל'
+  he:
+  - דור
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l8
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.3aadaat
+  kind: word
+  text:
+    ar: عادات
+    heTranslit: עַאדַאת
+  he:
+  - מנהגים
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l8
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.taqaaleed
+  kind: word
+  text:
+    ar: تقاليد
+    heTranslit: תַאַאלִיד
+  he:
+  - מסורת, מסורות
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l8
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.mahr
+  kind: word
+  text:
+    ar: مهر
+    heTranslit: מַהְר
+  he:
+  - מוהר (מה שהחתן נותן לכלה)
+  importance: 4
+  pos: noun
+  audio: []
+  introducedIn: u40.l8
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.khaatem
+  kind: word
+  text:
+    ar: خاتم
+    heTranslit: 'ח''ַאתֵם'
+  he:
+  - טבעת
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u40.l8
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.tahdiiraat
+  kind: word
+  text:
+    ar: تحضيرات
+    heTranslit: 'תַחְצִ''ירַאת'
+  he:
+  - הכנות
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l9
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.da3we
+  kind: word
+  text:
+    ar: دعوة
+    heTranslit: דַעְוֶה
+  he:
+  - הזמנה (לאירוע)
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u40.l9
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.qaa3a
+  kind: word
+  text:
+    ar: قاعة
+    heTranslit: אַאעַה
+  he:
+  - אולם
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l9
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.ma3aazeem
+  kind: word
+  text:
+    ar: معازيم
+    heTranslit: מַעַאזִים
+  he:
+  - המוזמנים, האורחים (באירוע)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l9
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.dabke
+  kind: word
+  text:
+    ar: دبكة
+    heTranslit: דַבְּכֶּה
+  he:
+  - דבקה (ריקוד עם)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u40.l9
+  tags:
+  - u40
+  reviewStatus: draft
+- id: w.nqoot
+  kind: word
+  text:
+    ar: نقوط
+    heTranslit: נְאוּט
+  he:
+  - 'נקוט: מתנת כסף לחתן ולכלה'
+  importance: 4
+  pos: noun
+  audio: []
+  introducedIn: u40.l9
+  tags:
+  - u40
+  reviewStatus: draft
+- id: c.shahr_3asal
+  kind: chunk
+  text:
+    ar: شهر عسل
+    heTranslit: שַהְר עַסַל
+  he:
+  - ירח דבש
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u40.l9
+  tags:
+  - u40
+  reviewStatus: draft

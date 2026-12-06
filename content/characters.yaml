@@ -71,3 +71,27 @@ characters:
   gender: f
   voiceId: rana
   descriptionHe: מנהלת הצוות של כרים בחברת ההייטק בחיפה, בת 38. עבודה, ישיבות ומשוב.
+- id: abu_khalil
+  nameAr: أبو خليل
+  nameHe: אבו ח'ליל
+  gender: m
+  voiceId: abu_khalil
+  descriptionHe: חקלאי זיתים מכפר במשולש, בן 70, חבר ותיק של אבו סמיר שמוכר לו שמן זית. מדבר מהר ובמבטא כפרי (ق נשמעת k, ו-ك לפעמים č).
+- id: fadi
+  nameAr: فادي
+  nameHe: פאדי
+  gender: m
+  voiceId: fadi
+  descriptionHe: מוכר בחנות טלפונים בנצרת, בן 28, חבר של מג'ד מהשכונה. מדבר מהר ומשכנע; טלפונים, מבצעים ומחירים.
+- id: abu_nabil
+  nameAr: أبو نبيل
+  nameHe: אבו נביל
+  gender: m
+  voiceId: abu_nabil
+  descriptionHe: מכונאי בן 55 עם מוסך בנצרת, ליד הצומת. רגוע וקצת קשוח, מסביר לאט מה מצא ומה זה יעלה; מג'ד עובד אצלו בקיץ.
+- id: muna
+  nameAr: منى
+  nameHe: מונא
+  gender: f
+  voiceId: muna
+  descriptionHe: המחנכת של ג'ודי בבית הספר בחיפה, בת 40. סבלנית, מדברת ברור ולאט, ומפרגנת לתלמידים, גם לאלה שמדברים הרבה בשיעור.

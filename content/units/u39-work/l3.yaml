@@ -1,0 +1,115 @@
+id: u39.l3
+type: frame
+titleHe: מצאתי, קיבלתי, עזבתי
+newItems:
+- g.work_change
+- c.la2eet_shughol
+- w.tarqiye
+- c.akhadt_tarqiye
+- w.ziyaade
+- c.tarakt_eshshughol
+- c.bissaa3a
+reviewItems:
+- c.akhadt
+- c.mabrook
+- w.ma3aash
+- w.shughol
+- w.mudeer
+- c.allah_ybaarik_feek
+- c.bdawwer_3ala_shughol
+exercises:
+- kind: intro_card
+  item: g.work_change
+- kind: intro_card
+  item: c.la2eet_shughol
+- kind: intro_card
+  item: c.tarakt_eshshughol
+- kind: listen_select
+  prompt:
+    ar: لقيت شغل عند أبو سمير!
+    heTranslit: לַאֵית שֻׁע'וֹל עִנְד אַבּוּ סְמִיר!
+    speaker: majd
+  options:
+  - מצאתי עבודה אצל אבו סמיר!
+  - אני מחפש עבודה אצל אבו סמיר.
+  - אבו סמיר מצא עבודה!
+  - עזבתי את העבודה אצל אבו סמיר.
+  answer: 0
+- kind: intro_card
+  item: w.tarqiye
+- kind: intro_card
+  item: c.akhadt_tarqiye
+- kind: intro_card
+  item: w.ziyaade
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ترقية
+      heTranslit: תַרְאִיֶה
+    he: קידום
+  - ar:
+      ar: زيادة
+      heTranslit: זְיַאדֶה
+    he: תוספת
+  - ar:
+      ar: لقيت شغل
+      heTranslit: לַאֵית שֻׁע'וֹל
+    he: מצאתי עבודה
+  - ar:
+      ar: معاش
+      heTranslit: מַעַאש
+    he: משכורת
+  - ar:
+      ar: تركت الشغل
+      heTranslit: תַרַכְּת אִשֻּׁע'וֹל
+    he: עזבתי את העבודה
+- kind: intro_card
+  item: c.bissaa3a
+- kind: fill_gap
+  sentence:
+    ar: أخدت ترقية، وفي زيادة بالمعاش.
+    heTranslit: אַחַ'דְת תַרְאִיֶה, וּפִי זְיַאדֶה בִּלְמַעַאש.
+    speaker: karim
+  gapIndex: 1
+  options:
+  - ترقية
+  - مقابلة
+  - خبرة
+  answer: 0
+  meaningHe: קיבלתי קידום, ויש תוספת במשכורת.
+  explainHe: |-
+    יש תוספת במשכורת, ולכן מה שקיבלו הוא קידום: {ar:ترقية} (תַרְאִיֶה). מילה במילה אומרים "לקחתי קידום".
+    {ar:مقابلة} (מֻאַאבְּלֶה) = ראיון, ו-{ar:خبرة} (חִ'בְּרַה) = ניסיון.
+- kind: tile_build
+  promptHe: מצאתי עבודה
+  answer:
+    ar: لقيت شغل.
+    heTranslit: לַאֵית שֻׁע'וֹל.
+  distractors:
+  - تركت
+  - ترقية
+- kind: type_ar
+  promptHe: קידום
+  answers:
+  - ترقية
+- kind: say_he_to_ar
+  promptHe: עזבתי את העבודה, ומצאתי עבודה חדשה
+  target:
+    ar: تركت الشغل، ولقيت شغل جديد.
+    heTranslit: תַרַכְּת אִשֻּׁע'וֹל, וּלַאֵית שֻׁע'וֹל גְ'דִיד.
+- kind: say_he_to_ar
+  promptHe: קיבלתי קידום!
+  target:
+    ar: أخدت ترقية!
+    heTranslit: אַחַ'דְת תַרְאִיֶה!
+- kind: speak_respond
+  questionAudio:
+    ar: أخدت ترقية اليوم!
+    heTranslit: אַחַ'דְת תַרְאִיֶה אִלְיוֹם!
+    speaker: karim
+  expected:
+  - ar: مبروك!
+    heTranslit: מַבְּרוּכּ!
+  - ar: والله؟ مبروك!
+    heTranslit: וַלְלַה? מַבְּרוּכּ!
+  promptHe: כרים מספר שקיבל קידום היום. {ברך|ברכי} אותו.

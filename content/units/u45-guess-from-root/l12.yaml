@@ -1,0 +1,139 @@
+id: u45.l12
+type: story
+titleHe: ג'ודי בבריכה
+newItems: []
+reviewItems:
+- w.masbah
+- w.madkhal
+- w.makhraj
+- w.mashroob
+- w.maksoor
+- w.laa3eb
+- c.inbasatt_ana
+- c.istanneit
+exercises:
+- kind: story
+  titleHe: ג'ודי בבריכה
+  sceneHe: יום חם של קיץ. סמירה לוקחת את ג'ודי לבריכה החדשה בחיפה.
+  lines:
+  - speaker: judy
+    text:
+      ar: خالتو، وين المدخل؟
+      heTranslit: ח'ַאלְתוּ, וֵין אִלְמַדְח'ַל?
+    phrases:
+    - ar: خالتو،
+      he: דודה,
+    - ar: وين المدخل؟
+      he: איפה הכניסה?
+  - speaker: samira
+    text:
+      ar: هون، جنب الموقف. استنّي شوي.
+      heTranslit: הוֹן, גַ'נְבּ אִלְמַוְאַף. אִסְתַנִּי שְוַיּ.
+    phrases:
+    - ar: هون، جنب الموقف.
+      he: פה, ליד החניון.
+    - ar: استنّي شوي.
+      he: חכי קצת.
+    check:
+      kind: meaning
+      promptHe: איפה הכניסה?
+      optionsHe:
+      - ליד החניון
+      - ליד הים
+      - בתוך הבריכה
+      - ליד היציאה
+      answer: 0
+  - speaker: judy
+    text:
+      ar: شو مكتوب هون؟
+      heTranslit: שוּ מַכְּתוּבּ הוֹן?
+    phrases:
+    - ar: شو مكتوب هون؟
+      he: מה כתוב פה?
+  - speaker: samira
+    text:
+      ar: 'مكتوب: ممنوع الأكل بالمسبح.'
+      heTranslit: 'מַכְּתוּבּ: מַמְנוּע אִלְאַכֶל בִּלְמַסְבַּח.'
+    phrases:
+    - ar: 'مكتوب:'
+      he: 'כתוב:'
+    - ar: ممنوع الأكل بالمسبح.
+      he: אסור לאכול בבריכה.
+    check:
+      kind: build
+      distractors:
+      - مسموح
+      - مكسور
+  - speaker: judy
+    text:
+      ar: والمشروب مسموح؟
+      heTranslit: וּאִלְמַשְרוּבּ מַסְמוּח?
+    phrases:
+    - ar: والمشروب مسموح؟
+      he: ומשקה מותר?
+  - speaker: samira
+    text:
+      ar: آه. وشوفي، هاد لاعب كورة!
+      heTranslit: אַהּ. וּשוּפִי, הַאד לַאעֵבּ כּוֹרַה!
+    phrases:
+    - ar: آه.
+      he: כן.
+    - ar: وشوفي، هاد لاعب كورة!
+      he: ותראי, זה שחקן כדורגל!
+    check:
+      kind: meaning
+      promptHe: את מי הן רואות?
+      optionsHe:
+      - שחקן כדורגל
+      - סופר
+      - את המורה של ג'ודי
+      - את כרים
+      answer: 0
+  - speaker: judy
+    text:
+      ar: لاعب؟ من لعب؟
+      heTranslit: לַאעֵבּ? מִן לִעִבּ?
+    phrases:
+    - ar: لاعب؟
+      he: שחקן?
+    - ar: من لعب؟
+      he: מ"שיחק"?
+  - speaker: samira
+    text:
+      ar: برافو، هاد الجذر! يلّا نروح على المسبح.
+      heTranslit: בְּרַאפוֹ, הַאד אִלְגִ'דְר! יַלַּא נְרוּח עַלַא אִלְמַסְבַּח.
+    phrases:
+    - ar: برافو، هاد الجذر!
+      he: כל הכבוד, זה השורש!
+    - ar: يلّا نروح على المسبح.
+      he: יאללה נלך לבריכה.
+    check:
+      kind: reply
+      distractors:
+      - ar: أنا نصراوي.
+        heTranslit: אַנַא נַצְרַאוִי.
+      - ar: الشبّاك مكسور.
+        heTranslit: אִשֻּׁבַּאכּ מַכְּסוּר.
+- kind: translate_select
+  promptHe: מה אסור בבריכה?
+  options:
+  - ar: الأكل.
+    heTranslit: אִלְאַכֶל.
+  - ar: المشروب.
+    heTranslit: אִלְמַשְרוּבּ.
+  - ar: اللعب.
+    heTranslit: אִלְלִעְבּ.
+  - ar: الكورة.
+    heTranslit: אִלְכּוֹרַה.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: شو مكتوب هون؟
+    heTranslit: שוּ מַכְּתוּבּ הוֹן?
+    speaker: judy
+  expected:
+  - ar: ممنوع الأكل بالمسبح.
+    heTranslit: מַמְנוּע אִלְאַכֶל בִּלְמַסְבַּח.
+  - ar: 'مكتوب: المخرج من هون.'
+    heTranslit: 'מַכְּתוּבּ: אִלְמַח''ְרַג'' מִן הוֹן.'
+  promptHe: 'ג''ודי שואלת מה כתוב בשלט. {קרא|קראי} לה: אסור לאכול בבריכה.'

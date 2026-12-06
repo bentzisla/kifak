@@ -187,20 +187,28 @@ sections:
     dir: u34-instructions
   - id: u35
     titleHe: אותו, לו, לי
+    dir: u35-object-pronouns
   - id: u36
     titleHe: אם ולו
+    dir: u36-if
   - id: u37
     titleHe: משפטים מורכבים
+    dir: u37-complex-sentences
   - id: u38
     titleHe: רגשות ויחסים
+    dir: u38-feelings
   - id: u39
     titleHe: עבודה ופרנסה
+    dir: u39-work
   - id: u40
     titleHe: משפחה מורחבת ומעגל החיים
+    dir: u40-family-life
   - id: u41
     titleHe: הוא אמר לי ש…
+    dir: u41-reported-speech
   - id: u42
     titleHe: כמה זמן? התחיל, המשיך, הפסיק
+    dir: u42-how-long
   checkpoint:
     id: cp5
     titleHe: 'Checkpoint 5: חוויה + תוכנית + פתרון בעיה (2–3 דקות)'
@@ -210,22 +218,31 @@ sections:
   units:
   - id: u43
     titleHe: שורשים ובניינים א'
+    dir: u43-roots-forms-1
   - id: u44
     titleHe: שורשים ובניינים ב'
+    dir: u44-roots-forms-2
   - id: u45
     titleHe: לנחש מילים מהשורש
+    dir: u45-guess-from-root
   - id: u46
     titleHe: ערבית בקצב אמיתי
+    dir: u46-real-speed
   - id: u47
     titleHe: טכנולוגיה והשוואה
+    dir: u47-tech-compare
   - id: u48
     titleHe: האוטו, המוסך והכביש
+    dir: u48-car-garage
   - id: u49
     titleHe: רבים שבורים
+    dir: u49-broken-plurals
   - id: u50
     titleHe: סידורים ובירוקרטיה
+    dir: u50-errands
   - id: u51
     titleHe: טיולים ומזג אוויר
+    dir: u51-trips-weather
   - id: u52
     titleHe: בריאות מתקדם
   checkpoint:

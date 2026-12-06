@@ -1,0 +1,323 @@
+items:
+- id: g.fa33al_tfa33al
+  kind: grammar
+  text:
+    ar: علّم · تعلّم
+    heTranslit: עַלַּם · תְעַלַּם
+  he:
+  - |-
+    {ar:علّم} (עַלַּם) = לימד, ו-{ar:تعلّم} (תְעַלַּם) = למד. אלה אותן אותיות, ורק {ar:ت} נוספה בהתחלה.
+    בעברית זה עובד אותו דבר: "לימד" מישהו אחר, ו"התלמד" בעצמו. ה-{ar:ت} היא ה-ת של "התלמד".
+  importance: 1
+  heExamples:
+  - לימד
+  - למד
+  audio: []
+  introducedIn: u43.l1
+  tags:
+  - u43
+  reviewStatus: draft
+- id: c.3allamni
+  kind: chunk
+  text:
+    ar: علّمني
+    heTranslit: עַלַּמְנִי
+  he:
+  - לימד אותי
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u43.l1
+  tags:
+  - u43
+  reviewStatus: draft
+- id: c.ta3allamt
+  kind: chunk
+  text:
+    ar: تعلّمت
+    heTranslit: תְעַלַּמְת
+  he:
+  - למדתי
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u43.l1
+  tags:
+  - u43
+  reviewStatus: draft
+- id: c.meen_3allamak
+  kind: chunk
+  text:
+    ar: مين علّمك؟ / مين علّمِك؟
+    heTranslit: מִין עַלַּמַכּ? / מִין עַלַּמִכּ?
+    byGender:
+      m:
+        ar: مين علّمك؟
+        heTranslit: מִין עַלַּמַכּ?
+      f:
+        ar: مين علّمِك؟
+        heTranslit: מִין עַלַּמִכּ?
+  he:
+  - מי לימד אותך?
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u43.l1
+  tags:
+  - u43
+  reviewStatus: draft
+- id: g.ghayyar_tghayyar
+  kind: grammar
+  text:
+    ar: غيّر · تغيّر
+    heTranslit: ע'ַיַּר · תְע'ַיַּר
+  he:
+  - |-
+    אותה שיטה, עם עוד פועל: {ar:غيّر} (ע'ַיַּר) = שינה, ו-{ar:تغيّر} (תְע'ַיַּר) = השתנה.
+    בלי {ar:ت}, מישהו משנה משהו אחר: {ar:غيّرت رأيي} (ע'ַיַּרְת רַאְיִי) = שיניתי את דעתי. עם {ar:ت}, הדבר משתנה בעצמו: {ar:كلّ إشي تغيّر} (כֻּלּ אִשִי תְע'ַיַּר) = הכול השתנה.
+  importance: 2
+  heExamples:
+  - שינה
+  - השתנה
+  audio: []
+  introducedIn: u43.l2
+  tags:
+  - u43
+  reviewStatus: draft
+- id: c.ghayyart
+  kind: chunk
+  text:
+    ar: غيّرت
+    heTranslit: ע'ַיַּרְת
+  he:
+  - שיניתי
+  - החלפתי
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u43.l2
+  tags:
+  - u43
+  reviewStatus: draft
+- id: c.kull_eshi_tghayyar
+  kind: chunk
+  text:
+    ar: كلّ إشي تغيّر
+    heTranslit: כֻּלּ אִשִי תְע'ַיַּר
+  he:
+  - הכול השתנה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u43.l2
+  tags:
+  - u43
+  reviewStatus: draft
+- id: c.ma_tghayyart
+  kind: chunk
+  text:
+    ar: ما تغيّرت / ما تغيّرتي
+    heTranslit: מַא תְע'ַיַּרְת / מַא תְע'ַיַּרְתִי
+    byGender:
+      m:
+        ar: ما تغيّرت
+        heTranslit: מַא תְע'ַיַּרְת
+      f:
+        ar: ما تغيّرتي
+        heTranslit: מַא תְע'ַיַּרְתִי
+  he:
+  - לא השתנית
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u43.l2
+  tags:
+  - u43
+  reviewStatus: draft
+- id: c.ghayyart_ra2yi
+  kind: chunk
+  text:
+    ar: غيّرت رأيي
+    heTranslit: ע'ַיַּרְת רַאְיִי
+  he:
+  - שיניתי את דעתי
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u43.l2
+  tags:
+  - u43
+  reviewStatus: draft
+- id: g.fa33al_house
+  kind: grammar
+  text:
+    ar: صلّح · نضّف · رتّب
+    heTranslit: צַלַּח · נַצַּ'ף · רַתַּבּ
+  he:
+  - |-
+    {ar:صلّح} (צַלַּח) = תיקן, {ar:نضّف} (נַצַּ'ף) = ניקה, {ar:رتّب} (רַתַּבּ) = סידר. בשלושתם האות האמצעית כפולה, עם שדה, ושומעים אותה ארוכה וחזקה.
+    גם בעברית יש לזה זכר: ב"תִּקֵּן", ב"נִקָּה" וב"סִדֵּר" יש דגש באות האמצעית, והוא נשאר מאותה הכפלה.
+  importance: 2
+  heExamples:
+  - תיקן
+  - ניקה
+  - סידר
+  audio: []
+  introducedIn: u43.l3
+  tags:
+  - u43
+  reviewStatus: draft
+- id: c.sallaht
+  kind: chunk
+  text:
+    ar: صلّحت
+    heTranslit: צַלַּחְת
+  he:
+  - תיקנתי
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u43.l3
+  tags:
+  - u43
+  reviewStatus: draft
+- id: c.naddaft
+  kind: chunk
+  text:
+    ar: نضّفت
+    heTranslit: נַצַּ'פְת
+  he:
+  - ניקיתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u43.l3
+  tags:
+  - u43
+  reviewStatus: draft
+- id: c.rattabt
+  kind: chunk
+  text:
+    ar: رتّبت
+    heTranslit: רַתַּבְּת
+  he:
+  - סידרתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u43.l3
+  tags:
+  - u43
+  reviewStatus: draft
+- id: c.bsalleh
+  kind: chunk
+  text:
+    ar: بصلّح
+    heTranslit: בַּצַלֵּח
+  he:
+  - אני {מתקן|מתקנת}
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u43.l3
+  tags:
+  - u43
+  reviewStatus: draft
+- id: c.arkab_bisklet
+  kind: chunk
+  text:
+    ar: أركب بسكليت
+    heTranslit: אַרְכַּבּ בִּסְכְּלֵית
+  he:
+  - לרכוב על אופניים
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u43.l4
+  tags:
+  - u43
+  reviewStatus: draft
+- id: c.t2akhkhart
+  kind: chunk
+  text:
+    ar: تأخّرت
+    heTranslit: תְאַחַּ'רְת
+  he:
+  - איחרתי
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u43.l4
+  tags:
+  - u43
+  reviewStatus: draft
+- id: c.ma_tit2akhkhar
+  kind: chunk
+  text:
+    ar: ما تتأخّر / ما تتأخّري
+    heTranslit: מַא תִתְאַחַּ'ר / מַא תִתְאַחַּ'רִי
+    byGender:
+      m:
+        ar: ما تتأخّر
+        heTranslit: מַא תִתְאַחַּ'ר
+      f:
+        ar: ما تتأخّري
+        heTranslit: מַא תִתְאַחַּ'רִי
+  he:
+  - אל {תאחר|תאחרי}
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u43.l4
+  tags:
+  - u43
+  reviewStatus: draft
+- id: c.t3awwadt
+  kind: chunk
+  text:
+    ar: تعوّدت
+    heTranslit: תְעַוַּדְת
+  he:
+  - התרגלתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u43.l4
+  tags:
+  - u43
+  reviewStatus: draft
+- id: c.jarrabt
+  kind: chunk
+  text:
+    ar: جرّبت
+    heTranslit: גַ'רַּבְּת
+  he:
+  - ניסיתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u43.l5
+  tags:
+  - u43
+  reviewStatus: draft
+- id: c.jarrib
+  kind: chunk
+  text:
+    ar: جرّب / جرّبي
+    heTranslit: גַ'רֵּבּ / גַ'רְּבִּי
+    byGender:
+      m:
+        ar: جرّب
+        heTranslit: גַ'רֵּבּ
+      f:
+        ar: جرّبي
+        heTranslit: גַ'רְּבִּי
+  he:
+  - '{נסה|נסי}'
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u43.l5
+  tags:
+  - u43
+  reviewStatus: draft

@@ -30,10 +30,12 @@ const GENDERS: Gender[] = ['m', 'f'];
  * Test-side copy of what a generated exercise asks of an item (open item N5): an item written as two forms "A / B" (no
  * `byGender`) is asked in its first form, with the first part of an "A / B" `he[0]`, else `he[0]`; any other item as is.
  * c.ilo (إلو / إلها) keeps both: إلو is c.alo's ألو؟ once normalized, so an answer could not be told apart; w.tayyeb (طيّب / طيّبة)
- * keeps both since u30's w.tayyeb_ok is طيّب, and u30's w.saahbi (صاحبي / صاحبتي) since u07 has صاحبي.
+ * keeps both since u30's w.tayyeb_ok is طيّب, and u30's w.saahbi (صاحبي / صاحبتي) since u07 has صاحبي. So do u17's c.inbasatt
+ * (انبسطت / انبسط), since u44's c.inbasatt_ana is انبسطت, and c.allah_ysalmak (الله يسلمَك / الله يسلمِك), since u35's
+ * c.allah_ysallmak (الله يسلّمك, the reply to سلّملي على) is its first form once normalized.
  */
 const parts = (s: string) => s.split(' / ');
-const CLASHING = new Set(['c.ilo', 'w.tayyeb', 'w.saahbi']);
+const CLASHING = new Set(['c.ilo', 'w.tayyeb', 'w.saahbi', 'c.inbasatt', 'c.allah_ysalmak']);
 /**
  * CC-X01: items whose two forms follow a third person, the thing described or the listener, never the learner, so they are
  * "A / B" items without byGender: a generated review asks every learner the same form with that form's own Hebrew and plays the
@@ -47,7 +49,7 @@ const REFERENT = [
   // the Arabic ending is the listener's, while the Hebrew verb was the speaker's (CD-07, CC-2002)
   'c.boo3dak', 'c.ma_bisma3ak', 'c.ana_ma3ak', 'c.elbaqiyye_b7ayatak',
   // formulas the learner says to someone: the ending follows the listener, so "A / B" with "(לגבר) / (לאישה)" (D12)
-  'c.ahlan_feek', 'c.keefak', 'c.allah_ysalmak', 'c.keef_umoorak', 'c.salamtak', 'c.ya3teek_el3afye', 'c.allah_y3afeek',
+  'c.ahlan_feek', 'c.keefak', 'c.keef_umoorak', 'c.salamtak', 'c.ya3teek_el3afye', 'c.allah_y3afeek',
   'c.3ala_albak', 'c.tislam_iidak', 'c.tikram', 'c.allah_yishfeek', 'c.allah_yin3im_3aleek', 'c.tisbah_3ala_kheer',
   'c.w_inta_min_ahlo', 'c.keef_sahhtak', 'c.allah_ykhalleek', 'c.elbeit_beitak', 'c.nawwart', 'c.wala_yhimmak', 'c.sharraftna',
   'c.w_inta_bkheer', 'c.allah_ybaarik_feek', 'c.3u2baal_3indak', 'c.7ayaatak_elbaaqye', 'c.brafo_3aleek', 'c.allah_y3eenak',
@@ -55,6 +57,34 @@ const REFERENT = [
   // u33: participles (the speaker, the listener or a third person)
   'w.qaa3ed', 'w.waaqef', 'w.naayem', 'w.saa7i', 'c.lissa_naayem', 'w.faahem', 'w.3aaref', 'c.faahem_3alayy', 'w.shaayef', 'w.saame3',
   'w.mistanni', 'w.taale3', 'w.raaje3', 'w.msaafer',
+  // u35: "I'll give it to you", "give it back to me", "I'll give it back to you": the ending follows the listener
+  'c.ba3teek_yaah', 'c.rajji3li_yaah', 'c.barajji3lak_yaah',
+  // u38: feelings and character, said of the speaker, the listener or a third person; "he / she was jealous of"; "don't
+  // worry" said to a man or a woman
+  'w.mitdaayi2', 'w.ghayraan', 'w.mistihi', 'w.2al2aan', 'w.fakhoor', 'w.zahqaan',
+  'w.hazeen', 'w.mitwattir', 'w.masdoom', 'w.waathi2', 'w.hanoon', 'w.anaani', 'w.3aneed', 'w.sarii7', 'w.kazzaab',
+  'c.ghaar_min', 'c.ma_tshiil_hamm',
+  // u38 core words (2026-12-05): confused; "he / she ignored me", "encouraged me", "confused me", "treats me" (a third person)
+  'w.mlakhbat', 'c.tannashni', 'c.shajja3ni', 'c.lakhbatni', 'c.bit3aamal_ma3i',
+  // u39: an accountant, and who is responsible (the speaker, the listener or a third person)
+  'w.muhaaseb', 'w.mas2ool',
+  // u40: a fiancé(e), and who is invited; divorced, widowed, "he / she died", "he / she raised" (said of a third person)
+  'w.khateeb', 'w.ma3zoom', 'w.mtallaq', 'w.armal', 'c.maat', 'c.rabba',
+  // u41: "here, around" (said of a third person: كريم موجود؟)
+  'w.mawjood',
+  // u42: "long time no see!", said to a man or a woman (D12)
+  'c.min_zamaan_ma_shuftak',
+  // u42 core word (2026-12-05): basic, main (said of the thing described)
+  'w.asaasi',
+  // u46: right and normal (said of the thing described); you know what?, what can I tell you, allow me, go on, can you
+  // say it again?, I couldn't keep up with you (said to a man or a woman, D12)
+  'w.mazboot', 'w.tabee3i', 'c.bti3ref_shu', 'c.shu_biddi_ahkeelak', 'c.ismahli', 'c.kammil', 'c.mumkin_t3eed', 'c.ma_li7i2t_3aleik',
+  // u47: fast, strong, light, heavy (said of the thing described); the prettiest one (a masculine or a feminine thing)
+  'w.saree3', 'w.qawi', 'w.khafeef', 'w.ta2eel', 'c.ahla_waahad',
+  // u50: expired, original, official (said of a document, masculine or feminine)
+  'w.mintihi', 'w.asli', 'w.rasmi',
+  // u51: sunny, cloudy, warm, wet, dry (said of the weather or a thing); a tourist, a guide (a man or a woman)
+  'w.mshammes', 'w.mghayyem', 'w.daafi', 'w.mablool', 'w.naashef', 'w.saayeh', 'w.murshed',
 ];
 const twoForms = (i: LexiconItem) => !i.text.byGender && !hasBlank(i) && parts(i.text.ar).length > 1;
 const askedOf = (i: LexiconItem): { text: ArText; he: string } =>
@@ -291,7 +321,7 @@ describe('items written as two forms "A / B" (open item N5)', () => {
   const items = wordsAndChunks.filter((i) => twoForms(i) && !CLASHING.has(i.id));
   const stt = (ex: Exercise, transcript: string) => checkAnswer(ex, { kind: 'stt', transcript }, { addressGender: 'm', lexicon }).verdict;
 
-  it('are the chunks of u08, u14, u16-u18, the m/f words of u30 and u33, the formulas said to a listener (D12), and the catch-up items of u14-u26 (ADR 0023)', () => {
+  it('are the chunks of u08, u14, u16-u18, the m/f words of u30, u33, u35, u38, u39 and u40, the formulas said to a listener (D12), and the catch-up items of u14-u26 (ADR 0023)', () => {
     expect(wordsAndChunks.filter(twoForms).map((i) => i.id).sort()).toEqual(
       [
         'c.3aleeh', 'c.3ind_doktor', 'c.darast', 'c.fataht', 'c.fiha', 'c.haka', 'c.ilo', 'c.li3ibt', 'c.ma_booja3ni', 'c.meen_hada', 'c.nimt', 'c.sabht', 'c.shribt', 'c.shu_hada', 'c.smi3t', 'c.surt', 'c.bijannin', 'w.mumtaaz', 'w.miskeen', 'w.saahbi', 'w.majnoon',
@@ -299,8 +329,8 @@ describe('items written as two forms "A / B" (open item N5)', () => {
         'w.ndeef', 'w.wisekh', 'w.maftooh', 'w.msakkar', 'c.bidhak', 'c.babki', 'c.bkhaaf', 'c.inbasatt', 'c.tmashsheet', 'c.tarakt', 'c.inwaladt', 'c.3isht', 'c.ballasht', 'c.kammalt', 'w.dayf', 'c.3azamt',
         // CC-X01: a third person, the thing described or the listener, written as "A / B" instead of byGender
         ...REFERENT,
-        // two forms, but one is another item's Arabic, so they keep the whole text
-        'w.tayyeb',
+        // two forms, but one is another item's Arabic, so they keep the whole text (c.inbasatt is in the catch-up list above)
+        'w.tayyeb', 'c.allah_ysalmak',
       ].filter((id) => lexicon[id]).sort(),
     );
   });

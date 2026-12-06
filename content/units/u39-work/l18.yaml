@@ -1,0 +1,158 @@
+id: u39.l18
+type: story
+titleHe: סמירה עייפה
+newItems: []
+reviewItems:
+- c.shift_leil
+- c.nuss_dawaam
+- w.mut3ib
+- w.ma3aash
+- c.law_kunt_mahallak
+- c.tarakt_eshshughol
+- c.bdawwer_3ala_shughol
+- w.ta3baan
+exercises:
+- kind: story
+  titleHe: סמירה עייפה
+  sceneHe: הפסקה בין שיעורים בבית הספר לסיעוד. שיר רואה שסמירה בקושי פוקחת עיניים.
+  lines:
+  - speaker: shir
+    text:
+      ar: سميرة، شو مالِك؟ إنتِ تعبانة؟
+      heTranslit: סַמִירַה, שוּ מַאלִכּ? אִנְתִ תַּעְבַּאנֶה?
+    phrases:
+    - ar: سميرة، شو مالِك؟
+      he: סמירה, מה יש לך?
+    - ar: إنتِ تعبانة؟
+      he: את עייפה?
+  - speaker: samira
+    text:
+      ar: آه، كان عندي شيفت ليل بالمستشفى.
+      heTranslit: אַהּ, כַּאן עִנְדִי שִיפְת לֵיל בִּלְמֻסְתַשְׁפַא.
+    phrases:
+    - ar: آه،
+      he: כן,
+    - ar: كان عندي شيفت ليل بالمستشفى.
+      he: הייתה לי משמרת לילה בבית החולים.
+    check:
+      kind: meaning
+      promptHe: למה סמירה עייפה?
+      optionsHe:
+      - הייתה לה משמרת לילה
+      - היה לה ראיון
+      - היא רבה עם שיר
+      - היא למדה כל הלילה
+      answer: 0
+  - speaker: shir
+    text:
+      ar: وبكرا عندِك شيفت كمان؟
+      heTranslit: וּבֻּכְּרַא עִנְדִכּ שִיפְת כַּמַאן?
+    phrases:
+    - ar: وبكرا عندِك شيفت كمان؟
+      he: ומחר יש לך עוד משמרת?
+  - speaker: samira
+    text:
+      ar: آه. بشتغل نصّ دوام، وبدرس. الشغل متعب كتير.
+      heTranslit: אַהּ. בַּשְתְע'ֵל נֻצּ דַוַאם, וּבַּדְרֻס. אִשֻּׁע'וֹל מֻתְעֵבּ כְּתִיר.
+    phrases:
+    - ar: آه. بشتغل نصّ دوام، وبدرس.
+      he: כן. אני עובדת חצי משרה, ולומדת.
+    - ar: الشغل متعب كتير.
+      he: העבודה מעייפת מאוד.
+    check:
+      kind: build
+      distractors:
+      - منيح
+      - ترقية
+  - speaker: shir
+    text:
+      ar: والمعاش منيح؟
+      heTranslit: וּאִלְמַעַאש מְנִיח?
+    phrases:
+    - ar: والمعاش منيح؟
+      he: והמשכורת טובה?
+  - speaker: samira
+    text:
+      ar: لا، المعاش مش كتير.
+      heTranslit: לַא, אִלְמַעַאש מִש כְּתִיר.
+    phrases:
+    - ar: لا، المعاش مش كتير.
+      he: לא, המשכורת לא הרבה.
+  - speaker: shir
+    text:
+      ar: لو كنت محلّك، كان تركت الشغل.
+      heTranslit: לַוּ כֻּנְת מַחַלִּכּ, כַּאן תַרַכְּת אִשֻּׁע'וֹל.
+    phrases:
+    - ar: لو كنت محلّك،
+      he: אילו הייתי במקומך,
+    - ar: كان تركت الشغل.
+      he: הייתי עוזבת את העבודה.
+    check:
+      kind: meaning
+      promptHe: מה שיר הייתה עושה?
+      optionsHe:
+      - עוזבת את העבודה
+      - לוקחת עוד משמרת
+      - מבקשת קידום
+      - הולכת לישון
+      answer: 0
+  - speaker: samira
+    text:
+      ar: بس لازم أشتغل...
+      heTranslit: בַּס לַאזִם אַשְׁתְעֵ'ל...
+    phrases:
+    - ar: بس لازم أشتغل...
+      he: אבל אני צריכה לעבוד...
+  - speaker: shir
+    text:
+      ar: طيّب. بدوّر معِك على شغل أحسن.
+      heTranslit: טַיֶּבּ. בְּדַוֵּר מַעִכּ עַלַא שֻׁע'וֹל אַחְסַן.
+    phrases:
+    - ar: طيّب.
+      he: טוב.
+    - ar: بدوّر معِك على شغل أحسن.
+      he: אחפש איתך עבודה טובה יותר.
+    check:
+      kind: reply
+      distractors:
+      - ar: أخدت ترقية!
+        heTranslit: אַחַ'דְת תַרְאִיֶה!
+      - ar: إيمتى ببلّش؟
+        heTranslit: אֵימְתַא בְּבַּלֵּש?
+  - speaker: samira
+    text:
+      ar: يسلمو يا شير!
+      heTranslit: יִסְלַמוּ יַא שִׁיר!
+    phrases:
+    - ar: يسلمو يا شير!
+      he: תודה, שיר!
+- kind: translate_select
+  promptHe: מה אמרה שיר לסמירה?
+  options:
+  - ar: لو كنت محلّك، كان تركت الشغل.
+    heTranslit: לַוּ כֻּנְת מַחַלִּכּ, כַּאן תַרַכְּת אִשֻּׁע'וֹל.
+  - ar: أخدت ترقية.
+    heTranslit: אַחַ'דְת תַרְאִיֶה.
+  - ar: عندي شيفت ليل.
+    heTranslit: עִנְדִי שִיפְת לֵיל.
+  - ar: لقيت شغل.
+    heTranslit: לַאֵית שֻׁע'וֹל.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: بتشتغل؟ / بتشتغلي؟
+    heTranslit: בִּתִשְתְע'ֵל? / בִּתִשְתְע'ְלִי?
+    speaker: shir
+    byGender:
+      m:
+        ar: بتشتغل؟
+        heTranslit: בִּתִשְתְע'ֵל?
+      f:
+        ar: بتشتغلي؟
+        heTranslit: בִּתִשְתְע'ְלִי?
+  expected:
+  - ar: آه، بشتغل نصّ دوام.
+    heTranslit: אַהּ, בַּשְתְע'ֵל נֻצּ דַוַאם.
+  - ar: لا، بدوّر على شغل.
+    heTranslit: לַא, בְּדַוֵּר עַלַא שֻׁע'וֹל.
+  promptHe: 'שיר שואלת אם {אתה עובד|את עובדת}. {ענה|עני} עליך: למשל, כן, חצי משרה.'

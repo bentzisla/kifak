@@ -1,0 +1,145 @@
+id: u36.l2
+type: frame
+titleHe: לו ידעתי
+newItems:
+- g.law_cond
+- c.law_ba3ref
+- c.kaan_ultillak
+- c.law_3indi_wa2t
+- c.kaan_ruht
+- c.law_kunt_mahallak
+reviewItems:
+- c.ma_kunt_ba3ref
+- g.kaan_past
+- c.ultillo
+- c.ruht
+- w.hafle
+- w.ba7r
+- c.ma3ak
+exercises:
+- kind: intro_card
+  item: g.law_cond
+- kind: tip_card
+  titleHe: לו
+  bodyHe: |-
+    רוצים להגיד "לו ידעתי, הייתי אומר לך". {ar:لو} (לַו) היא בדיוק המילה העברית "לו": מדברים על משהו שלא קרה.
+    כמו בעברית, במשפט יש שני חלקים. החלק הראשון פותח ב-{ar:لو}:
+    - {ar:لو بعرف} (לַו בַּעְרֵף) = לו ידעתי. מילה במילה: "לו אני יודע".
+    - {ar:لو عندي وقت} (לַו עִנְדִי וַאְת) = לו היה לי זמן. מילה במילה: "לו יש לי זמן".
+    החלק השני אומר מה היה קורה. הוא פותח ב-{ar:كان} (כַּאן) = היה, ואחריה בא פועל בעבר:
+    - {ar:كان قلتلّك} (כַּאן אֻלְתִלַּכּ) = הייתי אומר לך. מילה במילה: "היה אמרתי לך".
+    - {ar:كان رحت} (כַּאן רֻחְת) = הייתי הולך. מילה במילה: "היה הלכתי".
+  examples:
+  - ar: لو بعرف، كان قلتلّك.
+    heTranslit: לַו בַּעְרֵף, כַּאן אֻלְתִלַּכּ.
+    meaningHe: לו ידעתי, הייתי אומר לך.
+    speaker: karim
+  - ar: لو عندي وقت، كان رحت معك.
+    heTranslit: לַו עִנְדִי וַאְת, כַּאן רֻחְת מַעַכּ.
+    meaningHe: לו היה לי זמן, הייתי הולכת איתך.
+    speaker: samira
+- kind: intro_card
+  item: c.law_ba3ref
+- kind: intro_card
+  item: c.kaan_ultillak
+- kind: listen_select
+  prompt:
+    ar: لو بعرف إنّو الحفلة اليوم، كان إجيت.
+    heTranslit: לַו בַּעְרֵף אִנּוּ אִלְחַפְלֶה אִלְיוֹם, כַּאן אִג'ִית.
+    speaker: karim
+  options:
+  - לו ידעתי שהמסיבה היום, הייתי בא.
+  - אם המסיבה היום, אני אבוא.
+  - ידעתי שהמסיבה היום, ובאתי.
+  - לא ידעתי שיש מסיבה, אז לא באתי.
+  answer: 0
+- kind: intro_card
+  item: c.law_3indi_wa2t
+- kind: intro_card
+  item: c.kaan_ruht
+- kind: intro_card
+  item: c.law_kunt_mahallak
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: لو بعرف
+      heTranslit: לַו בַּעְרֵף
+    he: לו ידעתי
+  - ar:
+      ar: كان قلتلّك
+      heTranslit: כַּאן אֻלְתִלַּכּ
+    he: הייתי אומר לך
+  - ar:
+      ar: لو عندي وقت
+      heTranslit: לַו עִנְדִי וַאְת
+    he: לו היה לי זמן
+  - ar:
+      ar: كان رحت
+      heTranslit: כַּאן רֻחְת
+    he: הייתי הולך
+  - ar:
+      ar: لو كنت محلّك / لو كنت محلِّك
+      heTranslit: לַו כֻּנְת מַחַלַּכּ / לַו כֻּנְת מַחַלִּכּ
+      byGender:
+        m:
+          ar: لو كنت محلّك
+          heTranslit: לַו כֻּנְת מַחַלַּכּ
+        f:
+          ar: لو كنت محلِّك
+          heTranslit: לַו כֻּנְת מַחַלִּכּ
+    he: לו הייתי במקומך
+- kind: tile_build
+  promptHe: לו היה לי זמן, {הייתי הולך|הייתי הולכת} לים
+  answer:
+    ar: لو عندي وقت، كان رحت على البحر.
+    heTranslit: לַו עִנְדִי וַאְת, כַּאן רֻחְת עַלַא אִלְבַּחְר.
+  distractors:
+  - إذا
+  - منروح
+- kind: listen_type
+  audio:
+    ar: لو بعرف، كان قلتلها.
+    heTranslit: לַו בַּעְרֵף, כַּאן אֻלְתִלְהַא.
+    speaker: samira
+  answers:
+  - لو بعرف كان قلتلها
+  meaningHe: לו ידעתי, הייתי אומרת לה.
+- kind: type_ar
+  promptHe: לו ידעתי
+  answers:
+  - لو بعرف
+  answersTranslit:
+  - לו בערף
+- kind: say_he_to_ar
+  promptHe: לו ידעתי, {הייתי אומר|הייתי אומרת} לך (אומרים לכרים)
+  target:
+    ar: لو بعرف، كان قلتلّك.
+    heTranslit: לַו בַּעְרֵף, כַּאן אֻלְתִלַּכּ.
+- kind: say_he_to_ar
+  promptHe: לו הייתי במקומך, {הייתי הולך|הייתי הולכת} הביתה (אומרים לכרים)
+  target:
+    ar: لو كنت محلّك، كان رحت على البيت.
+    heTranslit: לַו כֻּנְת מַחַלַּכּ, כַּאן רֻחְת עַלַא אִלְבֵּית.
+- kind: speak
+  target:
+    ar: لو عندي وقت، كان رحت معك.
+    heTranslit: לַו עִנְדִי וַאְת, כַּאן רֻחְת מַעַכּ.
+  promptHe: 'אמרו בקול לכרים: לו היה לי זמן, {הייתי הולך|הייתי הולכת} איתך.'
+- kind: speak_respond
+  questionAudio:
+    ar: ليش ما إجيت على الحفلة؟ / ليش ما إجيتي على الحفلة؟
+    heTranslit: לֵיש מַא אִג'ִית עַלַא אִלְחַפְלֶה? / לֵיש מַא אִג'ִיתִי עַלַא אִלְחַפְלֶה?
+    speaker: karim
+    byGender:
+      m:
+        ar: ليش ما إجيت على الحفلة؟
+        heTranslit: לֵיש מַא אִג'ִית עַלַא אִלְחַפְלֶה?
+      f:
+        ar: ليش ما إجيتي على الحفلة؟
+        heTranslit: לֵיש מַא אִג'ִיתִי עַלַא אִלְחַפְלֶה?
+  expected:
+  - ar: ما كنت بعرف! لو بعرف، كان إجيت.
+    heTranslit: מַא כֻּנְת בַּעְרֵף! לַו בַּעְרֵף, כַּאן אִג'ִית.
+  - ar: لو عندي وقت، كان إجيت.
+    heTranslit: לַו עִנְדִי וַאְת, כַּאן אִג'ִית.
+  promptHe: 'כרים שואל למה לא באת למסיבה. {ענה|עני}: לא ידעתי! לו ידעתי, {הייתי בא|הייתי באה}.'

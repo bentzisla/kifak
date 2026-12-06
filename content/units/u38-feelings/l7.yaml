@@ -1,0 +1,154 @@
+id: u38.l7
+type: frame
+titleHe: התעצבנתי
+newItems:
+- c.sarrakh_3alayy
+- c.3assabt
+- c.bakrah
+- w.mazaaj
+- w.nafsiyye
+- c.ma_tshiil_hamm
+- c.ma_bat7ammal
+reviewItems:
+- w.m3assab
+- w.jaar
+- w.mbareh
+- c.shu_saar
+- w.leesh
+- c.ma_3milt
+- w.azme
+- w.issobh
+- w.shita
+- w.ba7r
+- w.ta3baan
+- c.shu_maalak
+- c.ana_ma3ak
+exercises:
+- kind: intro_card
+  item: c.sarrakh_3alayy
+- kind: intro_card
+  item: c.3assabt
+- kind: listen_select
+  prompt:
+    ar: مبارح جاري صرّخ عليّ، وأنا عصّبت كتير.
+    heTranslit: מְבַּארֵח גַ'ארִי צַרַּח' עַלַיּ, וּאַנַא עַצַּבְּת כְּתִיר.
+    speaker: gilad
+  options:
+  - אתמול השכן שלי צעק עליי, ואני התעצבנתי מאוד.
+  - אתמול צעקתי על השכן שלי, והוא התעצבן מאוד.
+  - אתמול השכן שלי עזר לי, ואני שמחתי מאוד.
+  - אתמול השכן שלי צעק על הילדים שלו.
+  answer: 0
+  explainHe: '{ar:صرّخ عليّ} (צַרַּח'' עַלַיּ) = הוא צעק עליי: מי שצעק הוא השכן. ו-{ar:عصّبت} (עַצַּבְּת) = התעצבנתי: מי שהתעצבן הוא מי שמספר.'
+- kind: tip_card
+  titleHe: התעצבנתי, הוא צעק עליי
+  bodyHe: |-
+    כבר מכירים {ar:معصّب} (מְעַצַּבּ) = עצבני. וכשמספרים מה קרה:
+    - {ar:عصّبت} (עַצַּבְּת) = התעצבנתי, וגם "התעצבנת" (לגבר)
+    - {ar:صرّخ عليّ} (צַרַּח' עַלַיּ) = הוא צעק עליי. צועקים "על", כמו בעברית.
+  examples:
+  - ar: ليش عصّبت؟ شو صار؟
+    heTranslit: לֵיש עַצַּבְּת? שוּ צַאר?
+    meaningHe: למה התעצבנת? מה קרה?
+    speaker: samira
+  - ar: صرّخ عليّ، وأنا ما عملت إشي!
+    heTranslit: צַרַּח' עַלַיּ, וּאַנַא מַא עְמִלְת אִשִי!
+    meaningHe: הוא צעק עליי, ואני לא עשיתי כלום!
+    speaker: judy
+- kind: intro_card
+  item: c.bakrah
+- kind: intro_card
+  item: w.mazaaj
+- kind: fill_gap
+  sentence:
+    ar: ما إلي مزاج أطلع اليوم.
+    heTranslit: מַא אִלִי מַזַאג' אַטְלַע אִלְיוֹם.
+    speaker: shir
+  gapIndex: 2
+  options:
+  - مزاج
+  - قلب
+  - شعور
+  answer: 0
+  meaningHe: (שיר) אין לי מצב רוח לצאת היום.
+  explainHe: |-
+    כשלא בא לכם לעשות משהו, אומרים {ar:ما إلي مزاج} (מַא אִלִי מַזַאג') = אין לי מצב רוח, אין לי חשק. אחריה בא מה שלא בא לכם לעשות: {ar:أطلع} (אַטְלַע) = לצאת.
+    שתי המילים האחרות לא מתאימות:
+    - {ar:قلب} (אַלְבּ) = לב. שיר מדברת על מצב הרוח שלה, ולא על הלב.
+    - {ar:شعور} (שֻעוּר) = הרגשה. "אין לי הרגשה לצאת היום" הוא לא משפט.
+- kind: intro_card
+  item: w.nafsiyye
+- kind: intro_card
+  item: c.ma_tshiil_hamm
+- kind: intro_card
+  item: c.ma_bat7ammal
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بكره
+      heTranslit: בַּכְרַהּ
+    he: אני שונא
+  - ar:
+      ar: مزاج
+      heTranslit: מַזַאג'
+    he: מצב רוח
+  - ar:
+      ar: نفسيّة
+      heTranslit: נַפְסִיֶּה
+    he: מצב נפשי
+  - ar:
+      ar: ما تشيل همّ
+      heTranslit: מַא תְשִיל הַם
+    he: אל תדאג
+  - ar:
+      ar: ما بتحمّل
+      heTranslit: מַא בַּתְחַמַּל
+    he: אני לא סובל
+- kind: tile_build
+  promptHe: אני {שונא|שונאת} את הגשם, אבל {אוהב|אוהבת} את הים
+  answer:
+    ar: بكره الشتا، بس بحبّ البحر.
+    heTranslit: בַּכְרַהּ אִשִּתַא, בַּס בַּחִבּ אִלְבַּחְר.
+  distractors:
+  - بكرا
+  - مزاج
+  explainHe: |-
+    {ar:بكره الشتا} (בַּכְרַהּ אִשִּתַא) = אני {שונא|שונאת} את הגשם, ו-{ar:بس بحبّ البحر} (בַּס בַּחִבּ אִלְבַּחְר) = אבל אני {אוהב|אוהבת} את הים.
+    מה שמבלבל: {ar:بكره} (בַּכְרַהּ) = אני {שונא|שונאת}, ו-{ar:بكرا} (בֻּכְּרַא) = מחר. הן נכתבות כמעט אותו דבר, אבל נשמעות אחרת: {ar:بكره} מתחילה ב-בַּ ונגמרת ב-ה, ו-{ar:بكرا} מתחילה ב-בֻּ.
+    {ar:مزاج} (מַזַאג') = מצב רוח, והיא לא שייכת למשפט הזה.
+- kind: listen_type
+  audio:
+    ar: نفسيّتي تعبانة اليوم، ما إلي مزاج أحكي.
+    heTranslit: נַפְסִיְּתִי תַּעְבַּאנֶה אִלְיוֹם, מַא אִלִי מַזַאג' אַחְכִּי.
+    speaker: samira
+  answers:
+  - نفسيتي تعبانة اليوم ما إلي مزاج أحكي
+  - نفسيتي تعبانة اليوم ما الي مزاج احكي
+  meaningHe: (סמירה) מצב הרוח שלי ירוד היום, אין לי חשק לדבר.
+- kind: say_he_to_ar
+  promptHe: התעצבנתי, כי הוא צעק עליי
+  target:
+    ar: عصّبت لأنّو صرّخ عليّ.
+    heTranslit: עַצַּבְּת לַאנּוּ צַרַּח' עַלַיּ.
+- kind: say_he_to_ar
+  promptHe: אני לא {סובל|סובלת} פקקים
+  target:
+    ar: ما بتحمّل الأزمة.
+    heTranslit: מַא בַּתְחַמַּל אִלְאַזְמֶה.
+- kind: type_ar
+  promptHe: מצב רוח
+  answers:
+  - مزاج
+  answersTranslit:
+  - מזאג'
+- kind: speak_respond
+  questionAudio:
+    ar: أنا معصّب اليوم، ما إلي مزاج.
+    heTranslit: אַנַא מְעַצַּבּ אִלְיוֹם, מַא אִלִי מַזַאג'.
+    speaker: karim
+  expected:
+  - ar: ما تشيل همّ، أنا معك.
+    heTranslit: מַא תְשִיל הַם, אַנַא מַעַכּ.
+  - ar: شو مالك؟ شو صار؟
+    heTranslit: שוּ מַאלַכּ? שוּ צַאר?
+  promptHe: 'כרים עצבני היום, ואין לו מצב רוח. {הרגע|הרגיעי} אותו: אל תדאג, אני איתך.'

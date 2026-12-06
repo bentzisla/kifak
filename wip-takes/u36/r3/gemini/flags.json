@@ -1,0 +1,198 @@
+[
+ {
+  "key": "29d4ffa4b73f801a.t2",
+  "ar": "لو كنت محلّك",
+  "problems": [
+   0.8,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kunti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c3ebf1c33b3207fd.t1",
+  "ar": "لو كنت محلِّك",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kuntu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c3ebf1c33b3207fd.t2",
+  "ar": "لو كنت محلِّك",
+  "problems": [
+   0.8,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kunti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "80765f20cd44c6b7.t1",
+  "ar": "لولاك، ما كنت عرفت.",
+  "problems": [
+   0.8,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kunta",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "80765f20cd44c6b7.t2",
+  "ar": "لولاك، ما كنت عرفت.",
+  "problems": [
+   0.8,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kunta",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "381e0cc07647304f.t1",
+  "ar": "لولاك، ما كنت عرفت.",
+  "problems": [
+   0.8,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kunta",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "381e0cc07647304f.t2",
+  "ar": "لولاك، ما كنت عرفت.",
+  "problems": [
+   0.8,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kunta",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "29d4ffa4b73f801a.t3",
+  "ar": "لو كنت محلّك",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kunta",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c3ebf1c33b3207fd.t3",
+  "ar": "لو كنت محلِّك",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kunta",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "80765f20cd44c6b7.t3",
+  "ar": "لولاك، ما كنت عرفت.",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "لولاك",
+    "heard": "lawlaki",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كنت",
+    "heard": "kunta",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "لولاك",
+    "heard": "lawlaaki",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "381e0cc07647304f.t3",
+  "ar": "لولاك، ما كنت عرفت.",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "لولاك",
+    "heard": "lawlaki",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كنت",
+    "heard": "kunta",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "لولاك",
+    "heard": "lawlaaki",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ }
+]

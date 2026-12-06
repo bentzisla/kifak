@@ -1,0 +1,34 @@
+[
+ {
+  "key": "29d4ffa4b73f801a",
+  "take": 3,
+  "file": "29d4ffa4b73f801a.t3.mp3",
+  "text": "لو كُنْت محلّك",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 3,
+  "file": "c3ebf1c33b3207fd.t3.mp3",
+  "text": "لو كُنْت محلِّك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "80765f20cd44c6b7",
+  "take": 3,
+  "file": "80765f20cd44c6b7.t3.mp3",
+  "text": "لولاك، ما كُنْت عرفتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "381e0cc07647304f",
+  "take": 3,
+  "file": "381e0cc07647304f.t3.mp3",
+  "text": "لولاك، ما كُنْت عرفتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "key": "be5fb2875d0d129e",
+  "take": 4,
+  "file": "be5fb2875d0d129e.t4.mp3",
+  "text": "بْتَعْرِفْنِي؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-02T17:03:20.471Z"
+ },
+ {
+  "key": "be5fb2875d0d129e",
+  "take": 5,
+  "file": "be5fb2875d0d129e.t5.mp3",
+  "text": "بتعرِفني؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-02T17:03:21.330Z"
+ }
+]

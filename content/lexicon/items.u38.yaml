@@ -1,0 +1,847 @@
+items:
+- id: g.ishta2t_l
+  kind: grammar
+  text:
+    ar: اشتقتلّك · اشتقتلّو · اشتقتلها · مشتاق
+    heTranslit: אִשְתַאְתִלַּכּ · אִשְתַאְתִלּוֹ · אִשְתַאְתִלְהַא · מִשְתַאא
+  he:
+  - |-
+    {ar:اشتقتلّك} (אִשְתַאְתִלַּכּ) = התגעגעתי אליך. מילה במילה: "התגעגעתי־לך", במילה אחת.
+    היא בנויה כמו {ar:قلتلّك} (אֻלְתִלַּכּ) = אמרתי לך: ל-{ar:اشتقت} (אִשְתַאְת) = התגעגעתי נדבק "לך", "לו" או "לה".
+  importance: 1
+  heExamples:
+  - התגעגעתי אליך
+  - התגעגעתי אליו
+  - התגעגעתי אליה
+  - מתגעגע
+  audio: []
+  introducedIn: u38.l1
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.ishta2tillak
+  kind: chunk
+  text:
+    ar: اشتقتلّك / اشتقتلِّك
+    heTranslit: אִשְתַאְתִלַּכּ / אִשְתַאְתִלִּכּ
+    byGender:
+      m:
+        ar: اشتقتلّك
+        heTranslit: אִשְתַאְתִלַּכּ
+      f:
+        ar: اشتقتلِّك
+        heTranslit: אִשְתַאְתִלִּכּ
+  he:
+  - התגעגעתי אליך
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u38.l1
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.ishta2tillo
+  kind: chunk
+  text:
+    ar: اشتقتلّو
+    heTranslit: אִשְתַאְתִלּוֹ
+  he:
+  - התגעגעתי אליו
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u38.l1
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.ishta2tilha
+  kind: chunk
+  text:
+    ar: اشتقتلها
+    heTranslit: אִשְתַאְתִלְהַא
+  he:
+  - התגעגעתי אליה
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u38.l1
+  tags:
+  - u38
+  reviewStatus: draft
+- id: g.min_feelings
+  kind: grammar
+  text:
+    ar: زعلان منّك · زعلان منّو · زعلانة منها · متضايق منّي
+    heTranslit: זַעְלַאן מִנַּכּ · זַעְלַאן מִנּוֹ · זַעְלַאנֶה מִנְהַא · מִתְצַ'איֵא מִנִּי
+  he:
+  - |-
+    מה שמבלבל: בעברית כועסים "על" מישהו, ובערבית כועסים "מ־" מישהו, עם {ar:من} (מִן) = מ־. זה כמו "נעלבתי ממנו" בעברית.
+    {ar:زعلان منّو} (זַעְלַאן מִנּוֹ) = כועס עליו. מילה במילה: "כועס ממנו".
+  importance: 1
+  heExamples:
+  - כועס עליך
+  - כועס עליו
+  - כועסת עליה
+  - מוטרד ממני
+  audio: []
+  introducedIn: u38.l2
+  tags:
+  - u38
+  reviewStatus: draft
+- id: f.za3laan_min_X
+  kind: frame
+  text:
+    ar: زعلان من ___ / زعلانة من ___
+    heTranslit: זַעְלַאן מִן ___ / זַעְלַאנֶה מִן ___
+  he:
+  - כועס על ___ / כועסת על ___
+  importance: 1
+  audio: []
+  introducedIn: u38.l2
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.leesh_za3laan
+  kind: chunk
+  text:
+    ar: ليش زعلان؟ / ليش زعلانة؟
+    heTranslit: לֵיש זַעְלַאן? / לֵיש זַעְלַאנֶה?
+    byGender:
+      m:
+        ar: ليش زعلان؟
+        heTranslit: לֵיש זַעְלַאן?
+      f:
+        ar: ليش زعلانة؟
+        heTranslit: לֵיש זַעְלַאנֶה?
+  he:
+  - למה {אתה כועס|את כועסת}?
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u38.l2
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.za3alt
+  kind: chunk
+  text:
+    ar: زعلت
+    heTranslit: זְעִלְת
+  he:
+  - נעלבתי
+  - כעסתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u38.l2
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.mitdaayi2
+  kind: word
+  text:
+    ar: متضايق / متضايقة
+    heTranslit: מִתְצַ'איֵא / מִתְצַ'איְאַה
+  he:
+  - מוטרד / מוטרדת
+  - לא נוח לו / לא נוח לה
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u38.l2
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.ghayraan
+  kind: word
+  text:
+    ar: غيران / غيرانة
+    heTranslit: ע'ַירַאן / ע'ַירַאנֶה
+  he:
+  - מקנא / מקנאה
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u38.l2
+  tags:
+  - u38
+  reviewStatus: draft
+- id: g.feelings
+  kind: grammar
+  text:
+    ar: مبسوط · زعلان · مستحي · قلقان · فخور
+    heTranslit: מַבְּסוּט · זַעְלַאן · מִסְתְחִי · אַלְאַאן · פַח'וּר
+  he:
+  - 'מילים של הרגשה מתארות אדם, כמו "שמח" או "כועס" בעברית. לאישה מוסיפים בסוף {ar:ة}, כמו ה-ה של "שמחה": {ar:مبسوط} (מַבְּסוּט) = שמח, {ar:مبسوطة} (מַבְּסוּטַה) = שמחה.'
+  importance: 2
+  heExamples:
+  - שמח
+  - כועס
+  - מתבייש
+  - מודאג
+  - גאה
+  audio: []
+  introducedIn: u38.l3
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.mistihi
+  kind: word
+  text:
+    ar: مستحي / مستحية
+    heTranslit: מִסְתְחִי / מִסְתַחְיֶה
+  he:
+  - מתבייש / מתביישת
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u38.l3
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.ma_tistihi
+  kind: chunk
+  text:
+    ar: ما تستحي
+    heTranslit: מַא תִסְתְחִי
+  he:
+  - אל {תתבייש|תתביישי}
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u38.l3
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.2al2aan
+  kind: word
+  text:
+    ar: قلقان / قلقانة
+    heTranslit: אַלְאַאן / אַלְאַאנֶה
+  he:
+  - מודאג / מודאגת
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u38.l3
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.muhrij
+  kind: word
+  text:
+    ar: محرج
+    heTranslit: מֻחְרִג'
+  he:
+  - מביך
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u38.l3
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.fakhoor
+  kind: word
+  text:
+    ar: فخور / فخورة
+    heTranslit: פַח'וּר / פַח'וּרַה
+  he:
+  - גאה / גאה (לאישה)
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u38.l3
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.fakhoreen_feek
+  kind: chunk
+  text:
+    ar: فخورين فيك / فخورين فيكِ
+    heTranslit: פַח'וּרִין פִיכּ / פַח'וּרִין פִיכִּ
+    byGender:
+      m:
+        ar: فخورين فيك
+        heTranslit: פַח'וּרִין פִיכּ
+      f:
+        ar: فخورين فيكِ
+        heTranslit: פַח'וּרִין פִיכִּ
+  he:
+  - אנחנו גאים בך
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u38.l3
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.tkhaana2na
+  kind: chunk
+  text:
+    ar: تخانقنا
+    heTranslit: תְח'אנַאְנַא
+  he:
+  - רבנו
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u38.l4
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.tsaalahna
+  kind: chunk
+  text:
+    ar: تصالحنا
+    heTranslit: תְצַאלַחְנַא
+  he:
+  - השלמנו
+  - התפייסנו
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u38.l4
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.sirr
+  kind: word
+  text:
+    ar: سرّ
+    heTranslit: סִרּ
+  he:
+  - סוד
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u38.l4
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.hakeetilha
+  kind: chunk
+  text:
+    ar: حكيتلها
+    heTranslit: חַכֵּיתִלְהַא
+  he:
+  - סיפרתי לה
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u38.l4
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.tannashni
+  kind: chunk
+  text:
+    ar: طنّشني / طنّشتني
+    heTranslit: טַנַּשְנִי / טַנַּשַתְנִי
+  he:
+  - הוא התעלם ממני / היא התעלמה ממני
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u38.l4
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.shajja3ni
+  kind: chunk
+  text:
+    ar: شجّعني / شجّعتني
+    heTranslit: שַגַּ'עְנִי / שַגַּ'עַתְנִי
+  he:
+  - הוא עודד אותי / היא עודדה אותי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u38.l4
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.zahqaan
+  kind: word
+  text:
+    ar: زهقان / زهقانة
+    heTranslit: זַהְאַאן / זַהְאַאנֶה
+  he:
+  - משועמם / משועממת
+  - נמאס לו / נמאס לה
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u38.l5
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.ma_tiz3al
+  kind: chunk
+  text:
+    ar: ما تزعل / ما تزعلي
+    heTranslit: מַא תִזְעַל / מַא תִזְעַלִי
+    byGender:
+      m:
+        ar: ما تزعل
+        heTranslit: מַא תִזְעַל
+      f:
+        ar: ما تزعلي
+        heTranslit: מַא תִזְעַלִי
+  he:
+  - אל {תכעס|תכעסי}
+  - אל {תיעלב|תיעלבי}
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u38.l5
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.mlakhbat
+  kind: word
+  text:
+    ar: ملخبط / ملخبطة
+    heTranslit: מְלַחְ'בַּט / מְלַחְ'בַּטַה
+  he:
+  - מבולבל / מבולבלת
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u38.l5
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.lakhbatni
+  kind: chunk
+  text:
+    ar: لخبطني / لخبطتني
+    heTranslit: לַחְ'בַּטְנִי / לַחְ'בַּטַתְנִי
+  he:
+  - הוא בלבל אותי / היא בלבלה אותי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u38.l5
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.bit3aamal_ma3i
+  kind: chunk
+  text:
+    ar: بيتعامل معي / بتتعامل معي
+    heTranslit: בִּיתְעַאמַל מַעִי / בְּתִתְעַאמַל מַעִי
+  he:
+  - הוא מתייחס אליי / היא מתייחסת אליי
+  - הוא מתנהג אליי / היא מתנהגת אליי
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u38.l5
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.hazeen
+  kind: word
+  text:
+    ar: حزين / حزينة
+    heTranslit: חַזִין / חַזִינֶה
+  he:
+  - עצוב / עצובה
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u38.l6
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.mitwattir
+  kind: word
+  text:
+    ar: متوتّر / متوتّرة
+    heTranslit: מִתְוַתֵּר / מִתְוַתְּרַה
+  he:
+  - לחוץ / לחוצה
+  - מתוח / מתוחה
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u38.l6
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.masdoom
+  kind: word
+  text:
+    ar: مصدوم / مصدومة
+    heTranslit: מַצְדוּם / מַצְדוּמֶה
+  he:
+  - המום / המומה
+  - בהלם
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u38.l6
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.shu3oor
+  kind: word
+  text:
+    ar: شعور
+    heTranslit: שֻעוּר
+  he:
+  - הרגשה
+  - תחושה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u38.l6
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.mashaa3er
+  kind: word
+  text:
+    ar: مشاعر
+    heTranslit: מַשַאעֵר
+  he:
+  - רגשות
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u38.l6
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.alb
+  kind: word
+  text:
+    ar: قلب
+    heTranslit: אַלְבּ
+  he:
+  - לב
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u38.l6
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.dam3a
+  kind: word
+  text:
+    ar: دمعة
+    heTranslit: דַמְעַה
+  he:
+  - דמעה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u38.l6
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.3assabt
+  kind: chunk
+  text:
+    ar: عصّبت
+    heTranslit: עַצַּבְּת
+  he:
+  - התעצבנתי
+  - כעסתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u38.l7
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.sarrakh_3alayy
+  kind: chunk
+  text:
+    ar: صرّخ عليّ
+    heTranslit: צַרַּח' עַלַיּ
+  he:
+  - הוא צעק עליי
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u38.l7
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.bakrah
+  kind: chunk
+  text:
+    ar: بكره
+    heTranslit: בַּכְרַהּ
+  he:
+  - אני {שונא|שונאת}
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u38.l7
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.mazaaj
+  kind: word
+  text:
+    ar: مزاج
+    heTranslit: מַזַאג'
+  he:
+  - מצב רוח
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u38.l7
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.nafsiyye
+  kind: word
+  text:
+    ar: نفسيّة
+    heTranslit: נַפְסִיֶּה
+  he:
+  - מצב רוח
+  - מצב נפשי
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u38.l7
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.ma_tshiil_hamm
+  kind: chunk
+  text:
+    ar: ما تشيل همّ / ما تشيلي همّ
+    heTranslit: מַא תְשִיל הַם / מַא תְשִילִי הַם
+  he:
+  - אל תדאג (לגבר) / אל תדאגי (לאישה)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u38.l7
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.ma_bat7ammal
+  kind: chunk
+  text:
+    ar: ما بتحمّل
+    heTranslit: מַא בַּתְחַמַּל
+  he:
+  - אני לא {סובל|סובלת}
+  - אני לא {יכול|יכולה} לסבול
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u38.l7
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.khnaa2a
+  kind: word
+  text:
+    ar: خناقة
+    heTranslit: חְ'נַאאַה
+  he:
+  - ריב
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u38.l8
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.i3tazart
+  kind: chunk
+  text:
+    ar: اعتذرت
+    heTranslit: אִעְתַזַרְת
+  he:
+  - התנצלתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u38.l8
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.3alaa2a
+  kind: word
+  text:
+    ar: علاقة
+    heTranslit: עַלַאאַה
+  he:
+  - קשר
+  - מערכת יחסים
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u38.l8
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.suhbe
+  kind: word
+  text:
+    ar: صحبة
+    heTranslit: צֻחְבֶּה
+  he:
+  - חברות
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u38.l8
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.jarahni
+  kind: chunk
+  text:
+    ar: جرحني
+    heTranslit: ג'ַרַחְנִי
+  he:
+  - הוא פגע בי
+  - הוא פצע אותי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u38.l8
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.waathi2
+  kind: word
+  text:
+    ar: واثق / واثقة
+    heTranslit: וַאסֵא / וַאסְאַה
+  he:
+  - סומך / סומכת (על מישהו)
+  - בטוח בעצמו / בטוחה בעצמה
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u38.l8
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.ghaar_min
+  kind: chunk
+  text:
+    ar: غار من / غارت من
+    heTranslit: ע'ַאר מִן / ע'ַארַת מִן
+  he:
+  - קינא ב־ / קינאה ב־
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u38.l8
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.hanoon
+  kind: word
+  text:
+    ar: حنون / حنونة
+    heTranslit: חַנוּן / חַנוּנֶה
+  he:
+  - חם ואוהב / חמה ואוהבת
+  - רך / רכה
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u38.l9
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.anaani
+  kind: word
+  text:
+    ar: أناني / أنانيّة
+    heTranslit: אַנַאנִי / אַנַאנִיֶּה
+  he:
+  - אנוכי / אנוכית
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u38.l9
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.sarii7
+  kind: word
+  text:
+    ar: صريح / صريحة
+    heTranslit: צַרִיח / צַרִיחַה
+  he:
+  - כן / כנה
+  - ישיר / ישירה
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u38.l9
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.3aneed
+  kind: word
+  text:
+    ar: عنيد / عنيدة
+    heTranslit: עַנִיד / עַנִידֶה
+  he:
+  - עקשן / עקשנית
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u38.l9
+  tags:
+  - u38
+  reviewStatus: draft
+- id: w.kazzaab
+  kind: word
+  text:
+    ar: كذّاب / كذّابة
+    heTranslit: כַּזַּאבּ / כַּזַּאבֶּה
+  he:
+  - שקרן / שקרנית
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u38.l9
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.kizib_3alayy
+  kind: chunk
+  text:
+    ar: كذب عليّ
+    heTranslit: כִּזִבּ עַלַיּ
+  he:
+  - הוא שיקר לי
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u38.l9
+  tags:
+  - u38
+  reviewStatus: draft
+- id: c.bihtamm_fiyy
+  kind: chunk
+  text:
+    ar: بيهتمّ فيّ
+    heTranslit: בִּיהְתַם פִיּ
+  he:
+  - הוא דואג לי
+  - אכפת לו ממני
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u38.l9
+  tags:
+  - u38
+  reviewStatus: draft

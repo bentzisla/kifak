@@ -1,0 +1,50 @@
+[
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 4,
+  "file": "c3ebf1c33b3207fd.t4.mp3",
+  "text": "لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 5,
+  "file": "c3ebf1c33b3207fd.t5.mp3",
+  "text": "لو كُنتْ، مَحَلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 6,
+  "file": "c3ebf1c33b3207fd.t6.mp3",
+  "text": "لو كُنْت مْحَلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 7,
+  "file": "c3ebf1c33b3207fd.t7.mp3",
+  "text": "لو كُنْت مْحَلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 8,
+  "file": "c3ebf1c33b3207fd.t8.mp3",
+  "text": "لو كُنتْ... محلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 9,
+  "file": "c3ebf1c33b3207fd.t9.mp3",
+  "text": "لو كُنتْ... محلِّك",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ }
+]

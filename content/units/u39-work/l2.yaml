@@ -1,0 +1,120 @@
+id: u39.l2
+type: frame
+titleHe: משכורת ושעות
+newItems:
+- g.salary_hours
+- w.ma3aash
+- c.addesh_elma3aash
+- c.dawaam_kaamil
+- c.nuss_dawaam
+- w.shift
+- c.shift_leil
+reviewItems:
+- w.dawaam
+- w.nuss
+- c.addesh_issa3a
+- w.leel
+- w.shekel
+- w.usbu3
+- w.shahr
+exercises:
+- kind: intro_card
+  item: g.salary_hours
+- kind: intro_card
+  item: w.ma3aash
+- kind: intro_card
+  item: c.addesh_elma3aash
+- kind: listen_select
+  prompt:
+    ar: قدّيش المعاش عند أبو سمير؟
+    heTranslit: אַדֵּיש אִלְמַעַאש עִנְד אַבּוּ סַמִיר?
+    speaker: majd
+  options:
+  - כמה המשכורת אצל אבו סמיר?
+  - מה השעה אצל אבו סמיר?
+  - כמה עולה הקפה אצל אבו סמיר?
+  - מתי אני מתחיל אצל אבו סמיר?
+  answer: 0
+- kind: intro_card
+  item: c.dawaam_kaamil
+- kind: intro_card
+  item: c.nuss_dawaam
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: معاش
+      heTranslit: מַעַאש
+    he: משכורת
+  - ar:
+      ar: دوام كامل
+      heTranslit: דַוַאם כַּאמֵל
+    he: משרה מלאה
+  - ar:
+      ar: نصّ دوام
+      heTranslit: נֻצּ דַוַאם
+    he: חצי משרה
+  - ar:
+      ar: شهر
+      heTranslit: שַהְר
+    he: חודש
+- kind: intro_card
+  item: w.shift
+- kind: intro_card
+  item: c.shift_leil
+- kind: translate_select
+  promptHe: יש לי משמרת לילה
+  options:
+  - ar: عندي شيفت ليل.
+    heTranslit: עִנְדִי שִיפְת לֵיל.
+  - ar: عندي دوام كامل.
+    heTranslit: עִנְדִי דַוַאם כַּאמֵל.
+  - ar: عندي مقابلة بالليل.
+    heTranslit: עִנְדִי מֻאַאבְּלֶה בִּלֵּיל.
+  - ar: ما عندي شغل.
+    heTranslit: מַא עִנְדִי שֻׁע'וֹל.
+  answer: 0
+- kind: tile_build
+  promptHe: אני עובד חצי משרה
+  answer:
+    ar: بشتغل نصّ دوام.
+    heTranslit: בַּשְתְע'ֵל נֻצּ דַוַאם.
+  distractors:
+  - كامل
+  - معاش
+- kind: type_ar
+  promptHe: משכורת
+  answers:
+  - معاش
+- kind: say_he_to_ar
+  promptHe: כמה המשכורת?
+  target:
+    ar: قدّيش المعاش؟
+    heTranslit: אַדֵּיש אִלְמַעַאש?
+- kind: say_he_to_ar
+  promptHe: אני עובד משרה מלאה
+  target:
+    ar: بشتغل دوام كامل.
+    heTranslit: בַּשְתְע'ֵל דַוַאם כַּאמֵל.
+- kind: say_he_to_ar
+  promptHe: באמת שאני לא יודע
+  target:
+    ar: والله ما بعرف.
+    heTranslit: וַלְלַה מַא בַּעְרֵף.
+- kind: speak_respond
+  questionAudio:
+    ar: بتشتغل دوام كامل؟ / بتشتغلي دوام كامل؟
+    heTranslit: בִּתִשְתְע'ֵל דַוַאם כַּאמֵל? / בִּתִשְתְע'ְלִי דַוַאם כַּאמֵל?
+    speaker: gilad
+    byGender:
+      m:
+        ar: بتشتغل دوام كامل؟
+        heTranslit: בִּתִשְתְע'ֵל דַוַאם כַּאמֵל?
+      f:
+        ar: بتشتغلي دوام كامل؟
+        heTranslit: בִּתִשְתְע'ְלִי דַוַאם כַּאמֵל?
+  expected:
+  - ar: لا، بشتغل نصّ دوام.
+    heTranslit: לַא, בַּשְתְע'ֵל נֻצּ דַוַאם.
+  - ar: آه، بشتغل دوام كامل.
+    heTranslit: אַהּ, בַּשְתְע'ֵל דַוַאם כַּאמֵל.
+  promptHe: 'גלעד שואל אם {אתה עובד|את עובדת} משרה מלאה. {ענה|עני}: לא, חצי משרה.'

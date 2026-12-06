@@ -1,0 +1,908 @@
+items:
+- id: g.weather
+  kind: grammar
+  text:
+    ar: الدنيا شوب · الدنيا برد · عم بتشتّي · في تلج
+    heTranslit: אִדִּנְיַא שוֹבּ · אִדִּנְיַא בַּרְד · עַם בִּתְשַתִּי · פִי תַלְג'
+  he:
+  - |-
+    רוצים להגיד איך בחוץ. יש שלוש דרכים, לפי מה שרוצים לספר:
+    - איך מרגישים: {ar:الدنيا شوب} (אִדִּנְיַא שוֹבּ) = חם, {ar:الدنيا برد} (אִדִּנְיַא בַּרְד) = קר
+    - מה יורד עכשיו: {ar:عم بتشتّي} (עַם בִּתְשַתִּי) = יורד גשם
+    - מה יש בחוץ: {ar:في تلج} (פִי תַלְג') = יש שלג
+    {ar:الدنيا} (אִדִּנְיַא) היא "העולם", ואתם מכירים אותה מ-{ar:هيك الدنيا} (הֵיכּ אִדִּנְיַא) = ככה זה בחיים. מילה במילה: "העולם חום" ו"העולם קור". בעברית אומרים סתם "חם", ובערבית אומרים גם מי חם: העולם.
+  importance: 1
+  heExamples:
+  - חם
+  - קר
+  - יורד גשם
+  - יש שלג
+  audio: []
+  introducedIn: u51.l1
+  tags:
+  - u51
+  reviewStatus: draft
+- id: c.eddinye_shob
+  kind: chunk
+  text:
+    ar: الدنيا شوب
+    heTranslit: אִדִּנְיַא שוֹבּ
+  he:
+  - חם (בחוץ)
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u51.l1
+  tags:
+  - u51
+  reviewStatus: draft
+- id: c.eddinye_bard
+  kind: chunk
+  text:
+    ar: الدنيا برد
+    heTranslit: אִדִּנְיַא בַּרְד
+  he:
+  - קר (בחוץ)
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u51.l1
+  tags:
+  - u51
+  reviewStatus: draft
+- id: c.3am_bitshatti
+  kind: chunk
+  text:
+    ar: عم بتشتّي
+    heTranslit: עַם בִּתְשַתִּי
+  he:
+  - יורד גשם
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u51.l1
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.talj
+  kind: word
+  text:
+    ar: تلج
+    heTranslit: תַלְג'
+  he:
+  - שלג
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u51.l1
+  tags:
+  - u51
+  reviewStatus: draft
+- id: c.fi_talj
+  kind: chunk
+  text:
+    ar: في تلج
+    heTranslit: פִי תַלְג'
+  he:
+  - יש שלג
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u51.l1
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.hawa
+  kind: word
+  text:
+    ar: هوا
+    heTranslit: הַוַא
+  he:
+  - רוח
+  - אוויר
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u51.l1
+  tags:
+  - u51
+  reviewStatus: draft
+- id: g.seasons
+  kind: grammar
+  text:
+    ar: شتا · ربيع · صيف · خريف
+    heTranslit: שִתַא · רַבִּיע · צֵיף · ח'ַרִיף
+  he:
+  - |-
+    ארבע העונות של השנה:
+    - {ar:شتا} (שִתַא) = חורף
+    - {ar:ربيع} (רַבִּיע) = אביב
+    - {ar:صيف} (צֵיף) = קיץ
+    - {ar:خريف} (ח'ַרִיף) = סתיו
+    את {ar:شتا} ואת {ar:صيف} כבר מכירים. {ar:شتا} היא גם "חורף" וגם "גשם", ולפי שאר המשפט מבינים למה הכוונה.
+    מה שמבלבל: {ar:خريف} נשמעת כמעט כמו "חורף", אבל היא סתיו.
+  importance: 2
+  heExamples:
+  - חורף
+  - אביב
+  - קיץ
+  - סתיו
+  audio: []
+  introducedIn: u51.l2
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.rabee3
+  kind: word
+  text:
+    ar: ربيع
+    heTranslit: רַבִּיע
+  he:
+  - אביב
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u51.l2
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.khareef
+  kind: word
+  text:
+    ar: خريف
+    heTranslit: ח'ַרִיף
+  he:
+  - סתיו
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u51.l2
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.ghaym
+  kind: word
+  text:
+    ar: غيم
+    heTranslit: ע'ֵים
+  he:
+  - עננים
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l2
+  tags:
+  - u51
+  reviewStatus: draft
+- id: c.keef_eljaw
+  kind: chunk
+  text:
+    ar: كيف الجوّ؟
+    heTranslit: כִּיף אִלְגַ'וּ?
+  he:
+  - איך מזג האוויר?
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u51.l2
+  tags:
+  - u51
+  reviewStatus: draft
+- id: c.eljaw_helu
+  kind: chunk
+  text:
+    ar: الجوّ حلو
+    heTranslit: אִלְגַ'וּ חִלוּ
+  he:
+  - מזג האוויר נעים
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u51.l2
+  tags:
+  - u51
+  reviewStatus: draft
+- id: g.booking
+  kind: grammar
+  text:
+    ar: حجزت · فندق · غرفة · ليلتين
+    heTranslit: חַגַ'זְת · פֻנְדֻא · ע'ֻרְפֶה · לֵילְתֵין
+  he:
+  - |-
+    רוצים להגיד שהזמנתם חדר במלון. אומרים {ar:حجزت} (חַגַ'זְת) = הזמנתי, אחריה מה הזמנתם, ובסוף לכמה זמן:
+    - {ar:حجزت فندق} (חַגַ'זְת פֻנְדֻא) = הזמנתי מלון
+    - {ar:حجزت غرفة} (חַגַ'זְת ע'ֻרְפֶה) = הזמנתי חדר
+    - {ar:حجزت غرفة ليلتين} (חַגַ'זְת ע'ֻרְפֶה לֵילְתֵין) = הזמנתי חדר לשני לילות
+    בעברית אומרים "לשני לילות", ובערבית אין כאן מילה ל"ל־": אומרים פשוט {ar:ليلتين} (לֵילְתֵין) = שני לילות.
+    מה שמבלבל: בעברית "להזמין" היא מילה אחת, ובערבית יש מילה אחרת לכל סוג של הזמנה:
+    - מקום, כמו חדר או מלון: {ar:حجزت} = הזמנתי
+    - אוכל: {ar:بدّي أطلب} (בִּדִּי אַטְלֻבּ) = אני רוצה להזמין, שכבר מכירים
+    - אורחים: {ar:عزمونا} (עַזַמוּנַא) = הזמינו אותנו, שכבר מכירים
+  importance: 2
+  heExamples:
+  - הזמנתי
+  - מלון
+  - חדר
+  - שני לילות
+  audio: []
+  introducedIn: u51.l3
+  tags:
+  - u51
+  reviewStatus: draft
+- id: c.hajazt
+  kind: chunk
+  text:
+    ar: حجزت
+    heTranslit: חַגַ'זְת
+  he:
+  - הזמנתי (מקום)
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u51.l3
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.funduq
+  kind: word
+  text:
+    ar: فندق
+    heTranslit: פֻנְדֻא
+  he:
+  - מלון
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u51.l3
+  tags:
+  - u51
+  reviewStatus: draft
+- id: c.hajazt_ghurfe
+  kind: chunk
+  text:
+    ar: حجزت غرفة
+    heTranslit: חַגַ'זְת ע'ֻרְפֶה
+  he:
+  - הזמנתי חדר
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u51.l3
+  tags:
+  - u51
+  reviewStatus: draft
+- id: c.biddi_ahjiz
+  kind: chunk
+  text:
+    ar: بدّي أحجز
+    heTranslit: בִּדִּי אַחְגִ'ז
+  he:
+  - אני רוצה להזמין (מקום)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u51.l3
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.leile
+  kind: word
+  text:
+    ar: ليلة
+    heTranslit: לֵילֶה
+  he:
+  - לילה (אחד)
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u51.l3
+  tags:
+  - u51
+  reviewStatus: draft
+- id: c.leilteen
+  kind: chunk
+  text:
+    ar: ليلتين
+    heTranslit: לֵילְתֵין
+  he:
+  - שני לילות
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u51.l3
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.rihle
+  kind: word
+  text:
+    ar: رحلة
+    heTranslit: רִחְלֶה
+  he:
+  - טיול
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u51.l4
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.jabal
+  kind: word
+  text:
+    ar: جبل
+    heTranslit: גַ'בַּל
+  he:
+  - הר
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u51.l4
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.tabee3a
+  kind: word
+  text:
+    ar: طبيعة
+    heTranslit: טַבִּיעַה
+  he:
+  - טבע
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u51.l4
+  tags:
+  - u51
+  reviewStatus: draft
+- id: c.ruhna_rihle
+  kind: chunk
+  text:
+    ar: رحنا رحلة
+    heTranslit: רֻחְנַא רִחְלֶה
+  he:
+  - יצאנו לטיול
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u51.l4
+  tags:
+  - u51
+  reviewStatus: draft
+- id: c.mnitmashsha
+  kind: chunk
+  text:
+    ar: منتمشّى
+    heTranslit: מְנִתְמַשַּׁא
+  he:
+  - נטייל (ברגל)
+  - אנחנו מטיילים
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u51.l4
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.shamsiyye
+  kind: word
+  text:
+    ar: شمسيّة
+    heTranslit: שַמְסִיֶּה
+  he:
+  - מטרייה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u51.l5
+  tags:
+  - u51
+  reviewStatus: draft
+- id: c.khod_jakeit
+  kind: chunk
+  text:
+    ar: خود جاكيت / خدي جاكيت
+    heTranslit: ח'וֹד גַ'אכֵּית / ח'ֻדִי גַ'אכֵּית
+    byGender:
+      m:
+        ar: خود جاكيت
+        heTranslit: ח'וֹד גַ'אכֵּית
+      f:
+        ar: خدي جاكيت
+        heTranslit: ח'ֻדִי גַ'אכֵּית
+  he:
+  - '{קח|קחי} מעיל'
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u51.l5
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.ta2s
+  kind: word
+  text:
+    ar: طقس
+    heTranslit: טַאְס
+  he:
+  - מזג האוויר (בתחזית)
+  importance: 2
+  pos: noun
+  hearAlso:
+  - ar: طقس
+    heTranslit: טַקְס
+    region: גם כך אומרים, עם ק, כמו במילים "גבוהות"
+  audio: []
+  introducedIn: u51.l6
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.mshammes
+  kind: word
+  text:
+    ar: مشمس / مشمسة
+    heTranslit: מְשַמֵּס / מְשַמְּסֶה
+  he:
+  - שמשי / שמשית
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u51.l6
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.mghayyem
+  kind: word
+  text:
+    ar: مغيّم / مغيّمة
+    heTranslit: מְע'ַיֵּם / מְע'ַיְּמֶה
+  he:
+  - מעונן / מעוננת
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u51.l6
+  tags:
+  - u51
+  reviewStatus: draft
+- id: c.darajet_elharara
+  kind: chunk
+  text:
+    ar: درجة الحرارة
+    heTranslit: דַרַגֶ'ת אִלְחַרַארַה
+  he:
+  - הטמפרטורה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u51.l6
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.rtoobe
+  kind: word
+  text:
+    ar: رطوبة
+    heTranslit: רְטוּבֶּה
+  he:
+  - לחות
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l6
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.daafi
+  kind: word
+  text:
+    ar: دافي / دافية
+    heTranslit: דַאפִי / דַאפְיֶה
+  he:
+  - חמים / חמימה
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u51.l6
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.fasl
+  kind: word
+  text:
+    ar: فصل
+    heTranslit: פַצְל
+  he:
+  - עונה (בשנה)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l6
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.3aasfe
+  kind: word
+  text:
+    ar: عاصفة
+    heTranslit: עַאצְפֶה
+  he:
+  - סערה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l7
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.ra3d
+  kind: word
+  text:
+    ar: رعد
+    heTranslit: רַעְד
+  he:
+  - רעם
+  - רעמים
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l7
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.barq
+  kind: word
+  text:
+    ar: برق
+    heTranslit: בַּרְא
+  he:
+  - ברק
+  - ברקים
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l7
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.dabaab
+  kind: word
+  text:
+    ar: ضباب
+    heTranslit: צַ'בַּאבּ
+  he:
+  - ערפל
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l7
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.mablool
+  kind: word
+  text:
+    ar: مبلول / مبلولة
+    heTranslit: מַבְּלוּל / מַבְּלוּלֶה
+  he:
+  - רטוב / רטובה
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u51.l7
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.naashef
+  kind: word
+  text:
+    ar: ناشف / ناشفة
+    heTranslit: נַאשֵף / נַאשְפֶה
+  he:
+  - יבש / יבשה
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u51.l7
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.waadi
+  kind: word
+  text:
+    ar: وادي
+    heTranslit: וַאדִי
+  he:
+  - ואדי
+  - נחל
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l8
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.nahr
+  kind: word
+  text:
+    ar: نهر
+    heTranslit: נַהְר
+  he:
+  - נהר
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l8
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.bhayra
+  kind: word
+  text:
+    ar: بحيرة
+    heTranslit: בְּחֵירַה
+  he:
+  - אגם
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l8
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.hirsh
+  kind: word
+  text:
+    ar: حرش
+    heTranslit: חִרְש
+  he:
+  - חורשה
+  - יער
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l8
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.sahra
+  kind: word
+  text:
+    ar: صحرا
+    heTranslit: צַחְרַא
+  he:
+  - מדבר
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l8
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.shatt
+  kind: word
+  text:
+    ar: شطّ
+    heTranslit: שַטּ
+  he:
+  - חוף (של ים)
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u51.l8
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.manzar
+  kind: word
+  text:
+    ar: منظر
+    heTranslit: מַנְט'ַר
+  he:
+  - נוף
+  - מראה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u51.l8
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.shajara
+  kind: word
+  text:
+    ar: شجرة
+    heTranslit: שַגַ'רַה
+  he:
+  - עץ
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u51.l9
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.warde
+  kind: word
+  text:
+    ar: وردة
+    heTranslit: וַרְדֶה
+  he:
+  - פרח
+  - ורד
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u51.l9
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.hajar
+  kind: word
+  text:
+    ar: حجر
+    heTranslit: חַגַ'ר
+  he:
+  - אבן
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l9
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.traab
+  kind: word
+  text:
+    ar: تراب
+    heTranslit: תְרַאבּ
+  he:
+  - עפר
+  - אדמה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l9
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.sama
+  kind: word
+  text:
+    ar: سما
+    heTranslit: סַמַא
+  he:
+  - שמיים
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u51.l9
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.amar
+  kind: word
+  text:
+    ar: قمر
+    heTranslit: אַמַר
+  he:
+  - ירח
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u51.l9
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.nijme
+  kind: word
+  text:
+    ar: نجمة
+    heTranslit: נִגְ'מֶה
+  he:
+  - כוכב
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l9
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.khariita
+  kind: word
+  text:
+    ar: خريطة
+    heTranslit: ח'ַרִיטַה
+  he:
+  - מפה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l10
+  tags:
+  - u51
+  reviewStatus: draft
+- id: c.di3na
+  kind: chunk
+  text:
+    ar: ضعنا
+    heTranslit: צִ'עְנַא
+  he:
+  - הלכנו לאיבוד
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u51.l10
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.murshed
+  kind: word
+  text:
+    ar: مرشد / مرشدة
+    heTranslit: מֻרְשֵד / מֻרְשְדֶה
+  he:
+  - מדריך / מדריכה (טיולים)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l10
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.saayeh
+  kind: word
+  text:
+    ar: سايح / سايحة
+    heTranslit: סַאיֵח / סַאיְחַה
+  he:
+  - תייר / תיירת
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l10
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.kheime
+  kind: word
+  text:
+    ar: خيمة
+    heTranslit: ח'ֵימֶה
+  he:
+  - אוהל
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l10
+  tags:
+  - u51
+  reviewStatus: draft
+- id: c.sawwart
+  kind: chunk
+  text:
+    ar: صوّرت
+    heTranslit: צַוַּרְת
+  he:
+  - צילמתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u51.l10
+  tags:
+  - u51
+  reviewStatus: draft
+- id: w.hdood
+  kind: word
+  text:
+    ar: حدود
+    heTranslit: חְדוּד
+  he:
+  - גבול
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u51.l10
+  tags:
+  - u51
+  reviewStatus: draft

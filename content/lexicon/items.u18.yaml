@@ -401,6 +401,9 @@ items:
   - ar: قَال
     heTranslit: קַאל
     region: ق כפרי = k/q; התשובה הנדרשת אָאל
+  - ar: كال
+    heTranslit: כַּאל
+    region: כפרי/משולש (ق=k), כמו אבו ח'ליל; התשובה הנדרשת אָאל
   audio: []
   introducedIn: u18.l4
   tags:
@@ -420,6 +423,9 @@ items:
   - ar: قُلت
     heTranslit: קֻלְת
     region: ق כפרי = k/q; התשובה הנדרשת אֻלְת
+  - ar: كلت
+    heTranslit: כֻּלְת
+    region: כפרי/משולש (ق=k); התשובה הנדרשת אֻלְת
   audio: []
   introducedIn: u18.l4
   tags:
@@ -434,6 +440,10 @@ items:
   he:
   - היא אמרה
   pos: verb
+  hearAlso:
+  - ar: كالت
+    heTranslit: כַּאלַת
+    region: כפרי/משולש (ق=k); התשובה הנדרשת אָאלַת
   audio: []
   introducedIn: u18.l4
   tags:

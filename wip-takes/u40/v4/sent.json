@@ -1,0 +1,907 @@
+{
+ "f28967800fd05adf": {
+  "text": "خطوبِهْ · اتخطبوا · العريس · العروس",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5792563599c91977": {
+  "text": "خطوبِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "cccf9db363108648": {
+  "text": "اتخطبوا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c89dbb42aea332a3": {
+  "text": "خطيب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bf4dc824ac4f9049": {
+  "text": "الله يتمّم بخير",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "823ca9ee717575a9": {
+  "text": "عريس",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4296bea250c9c1ca": {
+  "text": "عروس",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "eb5bc7738e53a95e": {
+  "text": "ابن خالي ورنا اتخطبوا!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "6ba9ded289dac811": {
+  "text": "ابن خالي وبنت من حيفا اتخطبوا!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "60bb7d50cb325f05": {
+  "text": "الله يتمّم بخير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b43ba75a49780d89": {
+  "text": "رمضان كريم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "972d8f30ce60339e": {
+  "text": "يعطيك العافيِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "36d12b68c967c9fc": {
+  "text": "هاد خطيب بنت عمّي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "64791d343f8ca06c": {
+  "text": "العروس حلوِهْ كتير.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "154f60d15514646b": {
+  "text": "اتخطبوا!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "60bb7e50cb3260b8": {
+  "text": "الله يتمّم بخير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "de04ab389969f697": {
+  "text": "مبروك! الله يتمّم بخير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8ab9f6b70b3cc3f3": {
+  "text": "حماي · حماتي · نسايب · جوز أختي · مرت أخوي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "68ba62ac6379afd2": {
+  "text": "حماي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0924db83db53de55": {
+  "text": "حماتي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a9a33975db85b8f6": {
+  "text": "نسايب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ea847e35b770c54e": {
+  "text": "جوز أختي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8aeff1e3df334788": {
+  "text": "مرت أخوي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ad91cf20cb4b4e98": {
+  "text": "حماتي ساكْنِهْ بالناصرة.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "a3e33968313eaca5": {
+  "text": "أختي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "426563e0aea86705": {
+  "text": "حماتي ساكْنِهْ بالناصرة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "15f4f6c0295a006b": {
+  "text": "جوز أختي من حيفا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "47a76f6e00e7c280": {
+  "text": "النسايب من حيفا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e6a220964e1dc256": {
+  "text": "مين هاد؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "7a5c803712abd1e7": {
+  "text": "هاد جوز أختي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "62acceb1530ab73d": {
+  "text": "هاد حماي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "eefdcdf2ba628f8a": {
+  "text": "حامل · جابت بنت · جابت ولد · مبروك ما إجاكم",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "950201a03d71ff16": {
+  "text": "حامل",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a53042fd1b6539b5": {
+  "text": "جابت بنت",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "02dceed202add1f3": {
+  "text": "جابت ولد",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e0eacb4377217e53": {
+  "text": "مبروك ما إجاكم",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "af8168d458abf685": {
+  "text": "يتربّى بعزّكم",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6ef1875e5e11d350": {
+  "text": "مرت أخوي حامل!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "eb6fc0befe7380ee": {
+  "text": "أختي جابت بنت مبارح.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "e4dbcbd2ac342491": {
+  "text": "يتربّى بعزّكم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ae394d39da1d5c69": {
+  "text": "عُءْبال عِنْدَكْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "86279b7ab9d9aaf5": {
+  "text": "أختي جابت ولد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5075d5a36de9dbb6": {
+  "text": "مبروك ما إجاكم!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e3c08c2fa7db1c17": {
+  "text": "مرت أخوي حامل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b1f0416d1d8e63ab": {
+  "text": "أختي جابت بنت!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "42976ddd56338dcb": {
+  "text": "والله؟ مبروك ما إجاكم!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "81174602522073de": {
+  "text": "عزمونا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "890ed16cb48bf435": {
+  "text": "معزوم",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "911621683b9992e4": {
+  "text": "بدلِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9d702c01795c3d03": {
+  "text": "شو ألبس؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1cf5036d703b2559": {
+  "text": "ألف مبروك",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a027bdc33a3b9ba9": {
+  "text": "عزمونا على العرس!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "93d6c5de0dd6c04b": {
+  "text": "أنا معزومِهْ على عرس بالناصرة!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "8919e19e5a6dac92": {
+  "text": "فستان",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "efb6d93a3c7499bc": {
+  "text": "شو ألبس على العرس؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d1367ed5b634ae9c": {
+  "text": "إيمتى العرس؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "34638465f465470f": {
+  "text": "مين العريس؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ee34f0e2f2a3cb24": {
+  "text": "وين العرس؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "39db370a60f4e431": {
+  "text": "عزمونا على العرس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0bc527b9121c682d": {
+  "text": "أنا معزوم على العرس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2bdee36b925c0ac7": {
+  "text": "أنا معزومِهْ على العرس.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "6f7a4af5b480aae8": {
+  "text": "ألف مبروك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2c4e581a3da445e3": {
+  "text": "إنْتِهْ معزوم على العرس؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "1471d998ff6b998e": {
+  "text": "إنتِ معزومِهْ على العرس؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "6dbe14cf627a72f5": {
+  "text": "آه، أنا معزوم! بس شو ألبس؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3ee1982375f3d789": {
+  "text": "آه، أنا معزومِهْ! بس شو ألبس؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "428ce907924643f8": {
+  "text": "آه، عزمونا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f1aa74671300628d": {
+  "text": "زفِّهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1d778fd7d3f9ca7b": {
+  "text": "منرأص",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3d50ac7133147598": {
+  "text": "الزفِّهْ إجت! يلّا، منرأص!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "9586aed2a0939a1d": {
+  "text": "تعال، هاد العريس، ابن خالي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "7cc5074f2e696d53": {
+  "text": "تعالي، هاد العريس، ابن خالي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "3719335caa675df8": {
+  "text": "إن شاء الله!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e7bcf9efda1d5d45": {
+  "text": "والعروس كمان هون. شو رأيك؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "8e4c6a03efd0937b": {
+  "text": "العروس حلوِهْ كتير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "cfab463145bde087": {
+  "text": "يلّا، الزفِّهْ إجت!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "f6f49ef6acd4df59": {
+  "text": "يلّا، منرأص!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ae395639da1d6bb4": {
+  "text": "عُءْبال عِنْدَكْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8e4c6703efd08e62": {
+  "text": "العروس حلوِهْ كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a43a1d8c79408e65": {
+  "text": "ما في إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "afe71c6754c0f9bf": {
+  "text": "سميرة، العرس بَعْدْ أسبوع، وفي شغل كتير!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "0939548003b8bb47": {
+  "text": "عرس ابن خالي؟ مين العروس؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "b552582efb3ca608": {
+  "text": "بنت من حيفا. اتخطبوا من سنِهْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "43fa0accc7e4ba05": {
+  "text": "الله يتمّم بخير! بس شو ألبس؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "de85f2725a5590bd": {
+  "text": "فستانِك الأزرأ حلو كتير.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "739ce606e566b17b": {
+  "text": "ماشي. وأبوي؟ عندو بدلِهْ؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "f12f00ec8808cb72": {
+  "text": "آه، بدلِهْ جديدِهْ. والزفِّهْ الساعة سبعة.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "70a24f4bb8158e91": {
+  "text": "يا سلام! منرأص كول الليل!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ae3dba19314cb08d": {
+  "text": "وبَعْدْ العرس، النسايب عزمونا على الغدا.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "d89a9a56083838ff": {
+  "text": "يتربّى بعزّكم.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "7cb1607cc5aed080": {
+  "text": "الله يرحمو.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "42d71735d32c8751": {
+  "text": "يا ريت! ألف مبروك لخالي!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "78e4cc22aeea3d0f": {
+  "text": "من سنِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5697d7d6783709a0": {
+  "text": "من أسبوع.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "72601bf4e702c899": {
+  "text": "مبارح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8f2f0b48db3d5123": {
+  "text": "بَعْدْ العرس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "849e3f572eae3d49": {
+  "text": "عرس ابن خالك بَعْدْ أسبوع!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "19efff9104fb9d6f": {
+  "text": "عرس ابن خالِك بَعْدْ أسبوع!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "39111edec3eadcb2": {
+  "text": "ألو؟ مرت أخوي جابت ولد!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "fa8e0dfb26943b06": {
+  "text": "حماي وحماتي عزمونا على الغدا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ce3fba5c62cb3885": {
+  "text": "أختي حامل.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "4a194770c80fd428": {
+  "text": "ألو! وين إنْتِهْ؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "bbd54985465f6f44": {
+  "text": "ألو! وين إنتِ؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "fa44e558d1595f54": {
+  "text": "بالبيت. شو صار؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b369f16942b16c4c": {
+  "text": "أختي وواحد من حيفا اتخطبوا!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "d0d77fc43fe50959": {
+  "text": "والله؟ الله يتمّم بخير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5075e0a36de9ee67": {
+  "text": "مبروك ما إجاكم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2b10195007f38a0f": {
+  "text": "والعرس بالصيف، وإنْتِهْ معزوم!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "fb7e936f8a7c9264": {
+  "text": "والعرس بالصيف، وإنْتي معزومِهْ!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "a452c35cb21798b3": {
+  "text": "يسلمو! بس شو ألبس؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b17ee21a0bd38054": {
+  "text": "ما في مشكلِهْ، في وَءْت!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "d7db9d644c91ae33": {
+  "text": "جلعاد مبسوط كتير، لأنّو في بيبي بالعيلِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5ca23924b3ec0fc3": {
+  "text": "جوز أختي بيشتغل بحيفا.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "9d4d19653a4c6393": {
+  "text": "النسايب عزمونا على الغدا.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "f0e005bdb710594e": {
+  "text": "أختي حامل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "550b617ea4f21fd5": {
+  "text": "عزمونا على الغدا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5782703c1ca10a13": {
+  "text": "أكلنا الغدا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "434e26df8828f41f": {
+  "text": "ما في غدى.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "efac01d94e5465d9": {
+  "text": "والله؟ مبروك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "409db8e53b7e9fae": {
+  "text": "مبروك ما إجاكم!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fd4b42d3190b4172": {
+  "text": "يتربّى بعزّكم.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "b67aa3b556224eba": {
+  "text": "سلامتك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "35afe2e075b1fd29": {
+  "text": "أختي جابت بنت، والبنت حلوِهْ كتير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ad27262a994deb05": {
+  "text": "صارلي ساعة بستنّى.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d1f059f11121e531": {
+  "text": "الله يبارِك فيك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "49228f1614bd15c9": {
+  "text": "شير، عندنا عرس بالعيلِهْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "43e2c136230be981": {
+  "text": "والله؟ ألف مبروك! مين العريس؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "1623002d93c856fe": {
+  "text": "ابن خالي. وإنْتي معزومِهْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "603ae1c2d0befd89": {
+  "text": "أنا؟ يسلمو! بس شو ألبس؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "813e41452d2408ad": {
+  "text": "فستان حلو، وبس. ما في مشكلِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "2ddc8680a92bbe6e": {
+  "text": "وفي زفِّهْ؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "91f2824e745e8b15": {
+  "text": "آه، وكُلْنا منرأص!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "a859fc91c2f6a8c2": {
+  "text": "بس أنا مستحيِهْ شوي...",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "48d105775517de83": {
+  "text": "يتربّى بعزّكم.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "ad6ccb639459180d": {
+  "text": "اتخطبوا!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "89ca60745d9f2494": {
+  "text": "ما تستحي! أنا معِك.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "fb466193cac60a37": {
+  "text": "تمام. وعُءْبال عندِكْ!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "0bf3c0bd3172ce6f": {
+  "text": "منرأص.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fd6eea789dabf908": {
+  "text": "العروس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8d6e3a6cced8c9d0": {
+  "text": "الفستان.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dbbd840579f08537": {
+  "text": "الغدا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0c77c79ac4fb3bef": {
+  "text": "إنْتِهْ كمان معزوم على العرس!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "68ad6ee27e85c50c": {
+  "text": "إنتِ كمان معزومِهْ على العرس!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "e6f4f6d939ecaae4": {
+  "text": "يسلمو! ألف مبروك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "335018d13a2f3ea1": {
+  "text": "تفَضَّلْ، هاي البنت!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "0c41fe48507ce527": {
+  "text": "تْفَضَّلِي، هاي البنت!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "4f274c1df63d0366": {
+  "text": "أهلا! تفَضَّلْ، هاي البنت!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "afe7206eda122bb8": {
+  "text": "أهلا! تْفَضَّلِي، هاي البنت!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "bdc9c77b49ce0027": {
+  "text": "ما شاء الله! مبروك ما إجاكم!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3e832a07431607c9": {
+  "text": "هاي هديِّهْ للبيبي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "38d470ff5c0e2227": {
+  "text": "يسلمو! ما في داعي!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "1ee9cdaf98445721": {
+  "text": "وكِيفْ أختك؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6da94bd9bfad87c6": {
+  "text": "منيحة، الحمد لله، بس تعبانة شوي.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "c46e10b633c176ab": {
+  "text": "أختي منيحة، بس تعبانِهْ شوي.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "1c2e8b1d840c90a5": {
+  "text": "في بيبي جديدِهْ بالعيلِهْ، وكريم معو هديِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9edaeb6d44a36267": {
+  "text": "كِيفْ أختك؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2e8af00e39be8292": {
+  "text": "شفت البنت؟ حلوِهْ؟",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ad676d7f545532ac": {
+  "text": "شفتي البنت؟ حلوِهْ؟",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "bedd5484e57fdca8": {
+  "text": "ما شاء الله، حلوة كتير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "082d4abab12ff25d": {
+  "text": "آه، حلوِهْ كتير! مبروك ما إجاكم!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7b00b55085add058": {
+  "text": "حماي ساكن بعكّا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "23fc4908164e4500": {
+  "text": "حماي ساكن بعكّا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b43e6c4d325b3d15": {
+  "text": "النسايب عزمونا على الغدا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7dd15dbf3568aee2": {
+  "text": "جوز أختي ومرت أخوي بالعرس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5875e8f5230b5f28": {
+  "text": "على عيني.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bf9421ddc2e2ee1a": {
+  "text": "وين الغدا بكرا؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "731972c94a670335": {
+  "text": "عند حماي وحماتي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "20be167d07df9510": {
+  "text": "النسايب عزمونا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fb3dbe31b3065464": {
+  "text": "كريم! أختي جابت بنت!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "0bf9039e3a8b2ba3": {
+  "text": "والله؟ مبروك ما إجاكم!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3fe79101c8d89009": {
+  "text": "وكِيفْ أختك؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "76fb622a9dd319d2": {
+  "text": "منيحة، الحمد لله. هِيِّهْ مبسوطة كتير، وجوزها كمان.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "7ea77548f384e60b": {
+  "text": "وإنْتِهْ؟ مبسوط؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0144f5f661fb08f4": {
+  "text": "آه! بس أختي بعيدِهْ، واشتأتلها.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "87812b4a22ba022f": {
+  "text": "روح لعندها آخر الأسبوع!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4fe267eb3ce4146f": {
+  "text": "فكرة حلوِهْ. بشتري هديِّهْ للبيبي.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "78ecb4487582ac74": {
+  "text": "وأنا كمان بشتري إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5de3e60ff770ad1e": {
+  "text": "بْروح لعند أختي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a56b0be0e7168638": {
+  "text": "بْروح على عرس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "62e970c50a2b1d56": {
+  "text": "بَشْتْغِل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f27c621141001513": {
+  "text": "بنام.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+}

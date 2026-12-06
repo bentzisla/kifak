@@ -1,0 +1,843 @@
+items:
+- id: g.iza_cond
+  kind: grammar
+  text:
+    ar: إذا بدّك · إذا في وقت · إذا شتّت · إذا إجيت
+    heTranslit: אִזַא בִּדַּכּ · אִזַא פִי וַאְת · אִזַא שַתַּת · אִזַא אִג'ִית
+  he:
+  - |-
+    {ar:إذا} (אִזַא) = אם. היא באה לפני משפט שלם, בדיוק כמו "אם" בעברית: {ar:إذا في وقت} (אִזַא פִי וַאְת) = אם יש זמן.
+    מה שמבלבל: אחרי {ar:إذا} הפועל בא לפעמים בעבר, גם כשמדברים על מה שעוד יקרה. {ar:إذا إجيت} (אִזַא אִג'ִית) = אם תבוא, מילה במילה "אם בָּאתָ".
+  importance: 1
+  heExamples:
+  - אם אתה רוצה
+  - אם יש זמן
+  - אם ירד גשם
+  - אם תבוא
+  audio: []
+  introducedIn: u36.l1
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.iza_fi_wa2t
+  kind: chunk
+  text:
+    ar: إذا في وقت
+    heTranslit: אִזַא פִי וַאְת
+  he:
+  - אם יש זמן
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l1
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.iza_ijeet
+  kind: chunk
+  text:
+    ar: إذا إجيت / إذا إجيتي
+    heTranslit: אִזַא אִג'ִית / אִזַא אִג'ִיתִי
+    byGender:
+      m:
+        ar: إذا إجيت
+        heTranslit: אִזַא אִג'ִית
+      f:
+        ar: إذا إجيتي
+        heTranslit: אִזַא אִג'ִיתִי
+  he:
+  - אם {תבוא|תבואי}
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l1
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.mnrooh
+  kind: chunk
+  text:
+    ar: منروح
+    heTranslit: מִנְרוּח
+  he:
+  - אנחנו הולכים
+  - נלך
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u36.l1
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.iza_shattat
+  kind: chunk
+  text:
+    ar: إذا شتّت
+    heTranslit: אִזַא שַתַּת
+  he:
+  - אם ירד גשם
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l1
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.shita
+  kind: word
+  text:
+    ar: شتا
+    heTranslit: שִתַא
+  he:
+  - גשם
+  - חורף
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u36.l1
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.mndall
+  kind: chunk
+  text:
+    ar: منضلّ
+    heTranslit: מִנְצַ'ל
+  he:
+  - נישאר
+  - אנחנו נשארים
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u36.l1
+  tags:
+  - u36
+  reviewStatus: draft
+- id: g.law_cond
+  kind: grammar
+  text:
+    ar: لو بعرف · لو عندي · لو كنت · كان قلتلّك · كان رحت
+    heTranslit: לַו בַּעְרֵף · לַו עִנְדִי · לַו כֻּנְת · כַּאן אֻלְתִלַּכּ · כַּאן רֻחְת
+  he:
+  - |-
+    {ar:لو} (לַו) היא בדיוק "לו" של העברית: מדברים על משהו שלא קרה.
+    במשפט כזה יש שני חלקים. בחלק השני באה {ar:كان} (כַּאן), ואחריה פועל בעבר: {ar:لو بعرف، كان قلتلّك} (לַו בַּעְרֵף, כַּאן אֻלְתִלַּכּ) = לו ידעתי, הייתי אומר לך. מילה במילה: "לו אני יודע, היה אמרתי לך".
+  importance: 1
+  heExamples:
+  - לו ידעתי
+  - לו היה לי
+  - לו הייתי
+  - הייתי אומר לך
+  - הייתי הולך
+  audio: []
+  introducedIn: u36.l2
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.law_ba3ref
+  kind: chunk
+  text:
+    ar: لو بعرف
+    heTranslit: לַו בַּעְרֵף
+  he:
+  - לו ידעתי
+  - אילו ידעתי
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l2
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.kaan_ultillak
+  kind: chunk
+  text:
+    ar: كان قلتلّك / كان قلتلِّك
+    heTranslit: כַּאן אֻלְתִלַּכּ / כַּאן אֻלְתִלִּכּ
+    byGender:
+      m:
+        ar: كان قلتلّك
+        heTranslit: כַּאן אֻלְתִלַּכּ
+      f:
+        ar: كان قلتلِّك
+        heTranslit: כַּאן אֻלְתִלִּכּ
+  he:
+  - '{הייתי אומר|הייתי אומרת} לך'
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l2
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.law_3indi_wa2t
+  kind: chunk
+  text:
+    ar: لو عندي وقت
+    heTranslit: לַו עִנְדִי וַאְת
+  he:
+  - לו היה לי זמן
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l2
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.kaan_ruht
+  kind: chunk
+  text:
+    ar: كان رحت
+    heTranslit: כַּאן רֻחְת
+  he:
+  - '{הייתי הולך|הייתי הולכת}'
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l2
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.law_kunt_mahallak
+  kind: chunk
+  text:
+    ar: لو كنت محلّك / لو كنت محلِّك
+    heTranslit: לַו כֻּנְת מַחַלַּכּ / לַו כֻּנְת מַחַלִּכּ
+    byGender:
+      m:
+        ar: لو كنت محلّك
+        heTranslit: לַו כֻּנְת מַחַלַּכּ
+      f:
+        ar: لو كنت محلِّك
+        heTranslit: לַו כֻּנְת מַחַלִּכּ
+  he:
+  - אילו הייתי במקומך
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l2
+  tags:
+  - u36
+  reviewStatus: draft
+- id: g.willa_lawla
+  kind: grammar
+  text:
+    ar: وإلّا · لولا · لولاك
+    heTranslit: וּאִלַּא · לַוְלַא · לַוְלַאכּ
+  he:
+  - |-
+    שתי מילים קצרות למשפטים עם תנאי.
+    {ar:وإلّا} (וּאִלַּא) = אחרת, ואם לא: {ar:يلّا، وإلّا منتأخّر} (יַלַּא, וּאִלַּא מְנִתְאַחַּ'ר) = יאללה, אחרת נאחר.
+    {ar:لولا} (לַוְלַא) = לולא, בלי. אחריה בא מי שעזר: {ar:لولاك} (לַוְלַאכּ) = בלעדיך.
+  importance: 2
+  heExamples:
+  - אחרת
+  - אלמלא
+  - בלעדיך
+  audio: []
+  introducedIn: u36.l3
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.willa
+  kind: chunk
+  text:
+    ar: وإلّا
+    heTranslit: וּאִלַּא
+  he:
+  - אחרת
+  - ואם לא
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l3
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.mnit2akhkhar
+  kind: chunk
+  text:
+    ar: منتأخّر
+    heTranslit: מְנִתְאַחַּ'ר
+  he:
+  - נאחר
+  - אנחנו מאחרים
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u36.l3
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.lawlaak
+  kind: chunk
+  text:
+    ar: لولاك / لولاكِ
+    heTranslit: לַוְלַאכּ / לַוְלַאכִּ
+    byGender:
+      m:
+        ar: لولاك
+        heTranslit: לַוְלַאכּ
+      f:
+        ar: لولاكِ
+        heTranslit: לַוְלַאכִּ
+  he:
+  - בלעדיך
+  - אלמלא {אתה|את}
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l3
+  tags:
+  - u36
+  reviewStatus: draft
+- id: f.lawla_X
+  kind: frame
+  text:
+    ar: لولا ___
+    heTranslit: לַוְלַא ___
+  he:
+  - אלמלא ___
+  - בלי ___
+  importance: 2
+  audio: []
+  introducedIn: u36.l3
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.3rift
+  kind: chunk
+  text:
+    ar: عرفت
+    heTranslit: עְרִפְת
+  he:
+  - ידעתי
+  - הבנתי
+  - גיליתי
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u36.l3
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.ma_kunt_3rift
+  kind: chunk
+  text:
+    ar: ما كنت عرفت
+    heTranslit: מַא כֻּנְת עְרִפְת
+  he:
+  - לא {הייתי יודע|הייתי יודעת}
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l3
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.lotto
+  kind: word
+  text:
+    ar: لوتو
+    heTranslit: לוֹתוֹ
+  he:
+  - לוטו
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u36.l4
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.rbiht
+  kind: chunk
+  text:
+    ar: ربحت
+    heTranslit: רְבִּחְת
+  he:
+  - זכיתי
+  - הרווחתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u36.l4
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.bsaafer
+  kind: chunk
+  text:
+    ar: بسافر
+    heTranslit: בְּסַאפֵר
+  he:
+  - אני {נוסע|נוסעת}
+  - אסע
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u36.l4
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.barra_lblaad
+  kind: chunk
+  text:
+    ar: برّا البلاد
+    heTranslit: בַּרַּא אִלְבְּלַאד
+  he:
+  - לחו"ל
+  - בחו"ל
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l4
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.bashtri
+  kind: chunk
+  text:
+    ar: بشتري
+    heTranslit: בַּשְתְרִי
+  he:
+  - אני {קונה|קונה}
+  - אקנה
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u36.l4
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.batruk
+  kind: chunk
+  text:
+    ar: بترك
+    heTranslit: בַּתְרֻכּ
+  he:
+  - אני {עוזב|עוזבת}
+  - אעזוב
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u36.l4
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.shu_mni3mal
+  kind: chunk
+  text:
+    ar: شو منعمل؟
+    heTranslit: שוּ מְנִעְמַל?
+  he:
+  - מה נעשה?
+  - מה אנחנו עושים?
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l5
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.3ala_hasab
+  kind: chunk
+  text:
+    ar: على حسب
+    heTranslit: עַלַא חַסַבּ
+  he:
+  - תלוי
+  - לפי
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l5
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.shams
+  kind: word
+  text:
+    ar: شمس
+    heTranslit: שַמְס
+  he:
+  - שמש
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u36.l5
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.illa_iza
+  kind: chunk
+  text:
+    ar: إلّا إذا
+    heTranslit: אִלַּא אִזַא
+  he:
+  - אלא אם
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l5
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.ihtimaal
+  kind: word
+  text:
+    ar: احتمال
+    heTranslit: אִחְתִמַאל
+  he:
+  - סיכוי
+  - אפשרות
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u36.l6
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.mustahiil
+  kind: word
+  text:
+    ar: مستحيل
+    heTranslit: מֻסְתַחִיל
+  he:
+  - בלתי אפשרי
+  - אין מצב
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u36.l6
+  tags:
+  - u36
+  reviewStatus: draft
+# TODO(native): حظّ (מזל): ẓ or ḍ in the Galilee? The heTranslit writes ظ as ט' (لحظة לַחְטַ'ה); حظّك حلو / حظِّك حلو ("you're lucky"), or عندك حظّ?
+- id: w.hazz
+  kind: word
+  text:
+    ar: حظّ
+    heTranslit: חַטּ'
+  he:
+  - מזל
+  importance: 2
+  pos: noun
+  msaContrast:
+    ar: حظّ سعيد
+    note: תרגום של "בהצלחה" ונשמע ספרותי; מאחלים {ar:بالتوفيق}
+  audio: []
+  introducedIn: u36.l6
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.fursa
+  kind: word
+  text:
+    ar: فرصة
+    heTranslit: פֻרְצַה
+  he:
+  - הזדמנות
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u36.l6
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.jaayze
+  kind: word
+  text:
+    ar: جايزة
+    heTranslit: גַ'איְזֶה
+  he:
+  - פרס
+  importance: 3
+  pos: noun
+  msaContrast:
+    ar: جائزة
+    note: הכתיב והצורה של הספרות
+  audio: []
+  introducedIn: u36.l6
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.twa22a3t
+  kind: chunk
+  text:
+    ar: توقّعت
+    heTranslit: תְוַאְאַעְת
+  he:
+  - ציפיתי
+  - חשבתי שיקרה
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u36.l6
+  tags:
+  - u36
+  reviewStatus: draft
+# TODO(native): حلم (חלום): ḥilm, ḥilim or ḥulum in the Galilee?
+- id: w.hilim
+  kind: word
+  text:
+    ar: حلم
+    heTranslit: חִלְם
+  he:
+  - חלום
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u36.l7
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.hlimt
+  kind: chunk
+  text:
+    ar: حلمت
+    heTranslit: חְלִמְת
+  he:
+  - חלמתי
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u36.l7
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.batmanna
+  kind: chunk
+  text:
+    ar: بتمنّى
+    heTranslit: בַּתְמַנַּא
+  he:
+  - אני מקווה
+  - הלוואי ש-
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u36.l7
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.amal
+  kind: word
+  text:
+    ar: أمل
+    heTranslit: אַמַל
+  he:
+  - תקווה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u36.l7
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.fa2iir
+  kind: word
+  text:
+    ar: فقير
+    heTranslit: פַאִיר
+  he:
+  - עני
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u36.l7
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.elmuhimm
+  kind: chunk
+  text:
+    ar: المهمّ
+    heTranslit: אִלְמֻהִם
+  he:
+  - העיקר
+  - הדבר החשוב
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u36.l7
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.khitta
+  kind: word
+  text:
+    ar: خطّة
+    heTranslit: ח'ִטַּה
+  he:
+  - תוכנית
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u36.l8
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.akhadt_araar
+  kind: chunk
+  text:
+    ar: أخدت قرار
+    heTranslit: אַחַ'דְת אַרַאר
+  he:
+  - החלטתי
+  - קיבלתי החלטה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l8
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.sabab
+  kind: word
+  text:
+    ar: سبب
+    heTranslit: סַבַּבּ
+  he:
+  - סיבה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u36.l8
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.3ala_hasab_ezzuroof
+  kind: chunk
+  text:
+    ar: على حسب الظروف
+    heTranslit: עַלַא חַסַבּ אִטּ'ֻרוּף
+  he:
+  - תלוי בנסיבות
+  - תלוי איך יהיה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l8
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.bhay_elhaale
+  kind: chunk
+  text:
+    ar: بهاي الحالة
+    heTranslit: בְּהַאי אִלְחַאלֶה
+  he:
+  - במקרה כזה
+  - אם כך
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l8
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.badal_ma
+  kind: chunk
+  text:
+    ar: بدل ما
+    heTranslit: בַּדַל מַא
+  he:
+  - במקום ש-
+  - במקום ל-
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l8
+  tags:
+  - u36
+  reviewStatus: draft
+- id: w.natiije
+  kind: word
+  text:
+    ar: نتيجة
+    heTranslit: נַתִיגֶ'ה
+  he:
+  - תוצאה
+  - ציון (של מבחן)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u36.l9
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.nji7t
+  kind: chunk
+  text:
+    ar: نجحت
+    heTranslit: נְג'ִחְת
+  he:
+  - הצלחתי
+  - עברתי (מבחן)
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u36.l9
+  tags:
+  - u36
+  reviewStatus: draft
+# TODO(native): فشلت (נכשלתי) for an exam: فشلت بالامتحان, or سقطت بالامتحان?
+- id: c.fshilt
+  kind: chunk
+  text:
+    ar: فشلت
+    heTranslit: פְשִלְת
+  he:
+  - נכשלתי
+  - לא הצלחתי
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u36.l9
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.ndimt
+  kind: chunk
+  text:
+    ar: ندمت
+    heTranslit: נְדִמְת
+  he:
+  - התחרטתי
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u36.l9
+  tags:
+  - u36
+  reviewStatus: draft
+- id: c.hatta_law
+  kind: chunk
+  text:
+    ar: حتّى لو
+    heTranslit: חַתַּא לַו
+  he:
+  - אפילו אם
+  - גם אם
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l9
+  tags:
+  - u36
+  reviewStatus: draft
+# TODO(native): على شرط ("בתנאי ש"): على شرط تيجي, على شرط إنّك تيجي, or بشرط?
+- id: c.3ala_shart
+  kind: chunk
+  text:
+    ar: على شرط
+    heTranslit: עַלַא שַרְט
+  he:
+  - בתנאי ש-
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u36.l9
+  tags:
+  - u36
+  reviewStatus: draft

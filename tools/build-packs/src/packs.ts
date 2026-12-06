@@ -24,7 +24,9 @@ export const PACK_VERSION = 1;
 // 6: dialogue `userTask: "say"` + `alsoAccept` (ADR 0021): an older app would show the hidden line as a `speak` line.
 // 7: `Unit.readingDrill` + `Unit.newLetters` (ADR 0025): an older app would show a reading drill's transliteration and
 //    give the answer away.
-export const CONTENT_SCHEMA_VERSION = 8;
+// 8: dialogue line `open` (an unscripted checkpoint turn, I44).
+// 9: a story with more than two speakers (ADR 0032 §3): an older player gives only two characters a face and a side.
+export const CONTENT_SCHEMA_VERSION = 9;
 
 /** The part of a tools/tts-azure/manifest.json row this build needs. */
 export interface TtsManifestRow {

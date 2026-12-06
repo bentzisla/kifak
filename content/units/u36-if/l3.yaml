@@ -1,0 +1,133 @@
+id: u36.l3
+type: frame
+titleHe: אחרת נאחר
+newItems:
+- g.willa_lawla
+- c.willa
+- c.mnit2akhkhar
+- c.lawlaak
+- f.lawla_X
+- c.3rift
+- c.ma_kunt_3rift
+reviewItems:
+- c.yalla
+- w.mit2akhkher
+- c.ma_kunt_ba3ref
+- c.mumkin_tsa3edni
+- w.ijtimaa3
+exercises:
+- kind: intro_card
+  item: g.willa_lawla
+- kind: tip_card
+  titleHe: אחרת, ובלעדיך
+  bodyHe: |-
+    שתי מילים קצרות שעוזרות לבנות משפט עם תנאי:
+    - {ar:وإلّا} (וּאִלַּא) = אחרת. מילה במילה: "ואם לא". אומרים אותה כשמזהירים: {ar:يلّا، وإلّا منتأخّر} (יַלַּא, וּאִלַּא מְנִתְאַחַּ'ר) = יאללה, אחרת נאחר.
+    - {ar:لولا} (לַוְלַא) = לולא, בלי. היא בנויה כמו "לולא" בעברית: {ar:لو} (לַו) = לו, ו-{ar:لا} (לַא) = לא. אחריה בא מי שעזר: {ar:لولا سميرة} (לַוְלַא סַמִירַה) = לולא סמירה, בלי סמירה.
+    כשמי שעזר הוא מי שמדברים איתו, מדביקים אותו לסוף המילה: {ar:لولاك} (לַוְלַאכּ) = לולא אתה, בלעדיך. לאישה אומרים {ar:لولاكِ} (לַוְלַאכִּ).
+    בחלק השני של המשפט באה {ar:ما كنت} (מַא כֻּנְת) = לא הייתי: {ar:لولاك، ما كنت عرفت} (לַוְלַאכּ, מַא כֻּנְת עְרִפְת) = בלעדיך, לא הייתי יודע. מילה במילה: "לא הייתי ידעתי".
+  examples:
+  - ar: يلّا، وإلّا منتأخّر!
+    heTranslit: יַלַּא, וּאִלַּא מְנִתְאַחַּ'ר!
+    meaningHe: יאללה, אחרת נאחר!
+    speaker: samira
+  - ar: لولاك، ما كنت عرفت.
+    heTranslit: לַוְלַאכּ, מַא כֻּנְת עְרִפְת.
+    meaningHe: בלעדיך, לא הייתי יודע.
+    speaker: karim
+- kind: intro_card
+  item: c.willa
+- kind: intro_card
+  item: c.mnit2akhkhar
+- kind: listen_select
+  prompt:
+    ar: يلّا بسرعة، وإلّا منتأخّر!
+    heTranslit: יַלַּא בְּסֻרְעַה, וּאִלַּא מְנִתְאַחַּ'ר!
+    speaker: samira
+  options:
+  - יאללה מהר, אחרת נאחר!
+  - לאט לאט, אנחנו לא מאחרים.
+  - יאללה מהר, איחרנו!
+  - אם נאחר, לא נורא.
+  answer: 0
+- kind: intro_card
+  item: c.lawlaak
+- kind: intro_card
+  item: f.lawla_X
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: وإلّا
+      heTranslit: וּאִלַּא
+    he: אחרת
+  - ar:
+      ar: منتأخّر
+      heTranslit: מְנִתְאַחַּ'ר
+    he: נאחר
+  - ar:
+      ar: لولاك
+      heTranslit: לַוְלַאכּ
+    he: בלעדיך
+  - ar:
+      ar: لو بعرف
+      heTranslit: לַו בַּעְרֵף
+    he: לו ידעתי
+  - ar:
+      ar: إذا في وقت
+      heTranslit: אִזַא פִי וַאְת
+    he: אם יש זמן
+- kind: intro_card
+  item: c.3rift
+- kind: intro_card
+  item: c.ma_kunt_3rift
+- kind: tile_build
+  promptHe: יאללה, אחרת נאחר
+  answer:
+    ar: يلّا، وإلّا منتأخّر.
+    heTranslit: יַלַּא, וּאִלַּא מְנִתְאַחַּ'ר.
+  distractors:
+  - لولا
+  - إذا
+- kind: fill_gap
+  sentence:
+    ar: لولا سميرة، ما كنت عرفت.
+    heTranslit: לַוְלַא סַמִירַה, מַא כֻּנְת עְרִפְת.
+    speaker: karim
+  gapIndex: 0
+  options:
+  - لولا
+  - لو
+  - إذا
+  answer: 0
+  meaningHe: בלי סמירה, לא הייתי יודע.
+  explainHe: |-
+    אחרי החסר בא רק שם, סמירה, ולא משפט שלם. לפני שם באה {ar:لولا} (לַוְלַא) = לולא, בלי: {ar:لولا سميرة} (לַוְלַא סַמִירַה) = בלי סמירה.
+    {ar:لو} (לַו) = לו ו-{ar:إذا} (אִזַא) = אם באות לפני משפט שלם, כמו {ar:لو بعرف} (לַו בַּעְרֵף) = לו ידעתי.
+- kind: say_he_to_ar
+  promptHe: בלעדיך, לא {הייתי יודע|הייתי יודעת} (אומרים לכרים)
+  target:
+    ar: لولاك، ما كنت عرفت.
+    heTranslit: לַוְלַאכּ, מַא כֻּנְת עְרִפְת.
+- kind: type_ar
+  promptHe: אחרת
+  answers:
+  - وإلّا
+  - وإلا
+  answersTranslit:
+  - ואלא
+- kind: say_he_to_ar
+  promptHe: מהר, אחרת נאחר לפגישה!
+  target:
+    ar: بسرعة، وإلّا منتأخّر على الاجتماع!
+    heTranslit: בְּסֻרְעַה, וּאִלַּא מְנִתְאַחַּ'ר עַלַא אִלְאִגְ'תִמַאע!
+- kind: speak_respond
+  questionAudio:
+    ar: منروح هلّق؟
+    heTranslit: מִנְרוּח הַלַּא?
+    speaker: karim
+  expected:
+  - ar: آه، يلّا، وإلّا منتأخّر!
+    heTranslit: אַהּ, יַלַּא, וּאִלַּא מְנִתְאַחַּ'ר!
+  - ar: يلّا، وإلّا منتأخّر.
+    heTranslit: יַלַּא, וּאִלַּא מְנִתְאַחַּ'ר.
+  promptHe: 'כרים שואל אם הולכים עכשיו. {ענה|עני}: כן, יאללה, אחרת נאחר!'

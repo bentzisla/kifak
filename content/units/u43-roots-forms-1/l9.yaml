@@ -1,0 +1,140 @@
+id: u43.l9
+type: story
+titleHe: הכול השתנה
+newItems: []
+reviewItems:
+- c.kull_eshi_tghayyar
+- c.ma_tghayyart
+- c.ghayyart
+- c.ghayyart_ra2yi
+- c.ta3allamt
+- c.t3awwadt
+- w.zamaan
+exercises:
+- kind: story
+  titleHe: הכול השתנה
+  sceneHe: גלעד חוזר לחיפה אחרי חמש שנים בחו"ל, ופוגש את כרים בבית קפה.
+  lines:
+  - speaker: karim
+    text:
+      ar: جلعاد! يا زلمة، ما تغيّرت!
+      heTranslit: גִ'לְעַאד! יַא זַלַמֶה, מַא תְע'ַיַּרְת!
+    phrases:
+    - ar: جلعاد! يا زلمة،
+      he: גלעד! בנאדם,
+    - ar: ما تغيّرت!
+      he: לא השתנית!
+    check:
+      kind: meaning
+      promptHe: מה כרים אומר לגלעד?
+      optionsHe:
+      - שהוא לא השתנה
+      - שהוא איחר
+      - שהוא החליף טלפון
+      - שהוא למד ערבית
+      answer: 0
+  - speaker: gilad
+    text:
+      ar: وإنتَ كمان! بس حيفا، كلّ إشي تغيّر.
+      heTranslit: וּאִנְתֶה כַּמַאן! בַּס חֵיפַא, כֻּלּ אִשִי תְע'ַיַּר.
+    phrases:
+    - ar: وإنتَ كمان!
+      he: גם אתה!
+    - ar: بس حيفا، كلّ إشي تغيّر.
+      he: אבל חיפה, הכול השתנה.
+  - speaker: karim
+    text:
+      ar: آه، زمان كان في هون مطعم زغير.
+      heTranslit: אַהּ, זַמַאן כַּאן פִי הוֹן מַטְעַם זְע'ִיר.
+    phrases:
+    - ar: آه،
+      he: כן,
+    - ar: زمان كان في هون مطعم زغير.
+      he: פעם היה פה מסעדה קטנה.
+  - speaker: gilad
+    text:
+      ar: وإنتَ؟ لسّا بنفس الشغل؟
+      heTranslit: וּאִנְתֶה? לִסַּא בִּנַפְס אִשֻּׁע'וֹל?
+    phrases:
+    - ar: وإنتَ؟
+      he: ואתה?
+    - ar: لسّا بنفس الشغل؟
+      he: עדיין באותה עבודה?
+  - speaker: karim
+    text:
+      ar: لأ، غيّرت الشغل، وتعلّمت كتير.
+      heTranslit: לַאא, ע'ַיַּרְת אִשֻּׁע'וֹל, וּתְעַלַּמְת כְּתִיר.
+    phrases:
+    - ar: لأ، غيّرت الشغل،
+      he: לא, החלפתי עבודה,
+    - ar: وتعلّمت كتير.
+      he: ולמדתי הרבה.
+    check:
+      kind: meaning
+      promptHe: מה כרים עשה?
+      optionsHe:
+      - החליף עבודה
+      - עבר לחו"ל
+      - פתח מסעדה
+      - קנה אופניים
+      answer: 0
+  - speaker: gilad
+    text:
+      ar: وأنا تعوّدت على البرد برّا.
+      heTranslit: וּאַנַא תְעַוַּדְת עַלַא אִלְבַּרְד בַּרַּא.
+    phrases:
+    - ar: وأنا تعوّدت
+      he: ואני התרגלתי
+    - ar: على البرد برّا.
+      he: לקור בחוץ (בחו"ל).
+  - speaker: karim
+    text:
+      ar: يعني بدّك تروح برّا كمان مرّة؟
+      heTranslit: יַעְנִי בִּדַּכּ תְרוּח בַּרַּא כַּמַאן מַרַּה?
+    phrases:
+    - ar: يعني بدّك تروح برّا كمان مرّة؟
+      he: אז אתה רוצה לנסוע לחו"ל שוב?
+  - speaker: gilad
+    text:
+      ar: كنت بدّي، بس غيّرت رأيي. حيفا أحلى!
+      heTranslit: כֻּנְת בִּדִּי, בַּס ע'ַיַּרְת רַאְיִי. חֵיפַא אַחְלַא!
+    phrases:
+    - ar: كنت بدّي، بس غيّرت رأيي.
+      he: רציתי, אבל שיניתי את דעתי.
+    - ar: حيفا أحلى!
+      he: חיפה יותר יפה!
+    check:
+      kind: build
+      distractors:
+      - تعلّمت
+      - صلّحت
+- kind: translate_select
+  promptHe: מה גלעד אומר בסוף?
+  options:
+  - ar: حيفا أحلى!
+    heTranslit: חֵיפַא אַחְלַא!
+  - ar: بدّي أروح برّا.
+    heTranslit: בִּדִּי אְרוּח בַּרַּא.
+  - ar: غيّر الشغل.
+    heTranslit: ע'ַיַּר אִשֻּׁע'וֹל.
+  - ar: تعلّم عربي.
+    heTranslit: תְעַלַּם עַרַבִּי.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: ما تغيّرت! / ما تغيّرتي!
+    heTranslit: מַא תְע'ַיַּרְת! / מַא תְע'ַיַּרְתִי!
+    speaker: gilad
+    byGender:
+      m:
+        ar: ما تغيّرت!
+        heTranslit: מַא תְע'ַיַּרְת!
+      f:
+        ar: ما تغيّرتي!
+        heTranslit: מַא תְע'ַיַּרְתִי!
+  expected:
+  - ar: وإنتَ كمان! بس كلّ إشي تغيّر هون.
+    heTranslit: וּאִנְתֶה כַּמַאן! בַּס כֻּלּ אִשִי תְע'ַיַּר הוֹן.
+  - ar: يسلمو! كلّ إشي تغيّر.
+    heTranslit: יִסְלַמוּ! כֻּלּ אִשִי תְע'ַיַּר.
+  promptHe: 'גלעד אומר שלא השתנית. {ענה|עני}: גם אתה! אבל הכול השתנה פה.'

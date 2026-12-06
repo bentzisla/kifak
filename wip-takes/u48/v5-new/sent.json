@@ -1,0 +1,114 @@
+{
+ "a7cbf9d05df6a5b8": {
+  "text": "بُكْرَا الصُّبْحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:36.333Z"
+ },
+ "b7aab057d7604be8": {
+  "text": "أَنَا مِتْأَخَّر بْسَبَبْ اِلْأَزْمِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:37.519Z"
+ },
+ "b6a5a0b4de754cfc": {
+  "text": "أَنَا مِتْأَخَّرَه بْسَبَبْ اِلْأَزْمِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:38.692Z"
+ },
+ "d8cc5101d88e91e7": {
+  "text": "مُمْكِنْ أَسْتَلِفْ السَّيَّارَه بُكْرَا؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:40.129Z"
+ },
+ "d2603e20f3ae2a17": {
+  "text": "اِسْتَنَّى شْوَيْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:40.834Z"
+ },
+ "7e6690dfdbf0b13a": {
+  "text": "لَو مَعِي فْلُوسْ، بَشْتْرِي سَيَّارَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:41.980Z"
+ },
+ "e1d03b290478feee": {
+  "text": "لِيشْ تْأَخَّرْتْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:43.408Z"
+ },
+ "d14e0a5d7e83d0a8": {
+  "text": "لِيشْ تْأَخَّرْتِي؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:44.472Z"
+ }
+}

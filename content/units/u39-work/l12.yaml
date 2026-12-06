@@ -1,0 +1,160 @@
+id: u39.l12
+type: story
+titleHe: כרים קיבל קידום
+newItems: []
+reviewItems:
+- c.akhadt_tarqiye
+- w.ziyaade
+- w.ma3aash
+- c.mabrook
+- c.allah_ybaarik_feek
+- c.bahibb_shughli
+- c.shift_leil
+- w.zahqaan
+- c.wala_yhimmak
+exercises:
+- kind: story
+  titleHe: כרים קיבל קידום
+  sceneHe: הפסקת צהריים בחברת ההייטק בחיפה. כרים יוצא מישיבה עם רנא ורץ לגלעד.
+  lines:
+  - speaker: karim
+    text:
+      ar: جلعاد! أخدت ترقية!
+      heTranslit: גִ'לְעַאד! אַחַ'דְת תַרְאִיֶה!
+    phrases:
+    - ar: جلعاد!
+      he: גלעד!
+    - ar: أخدت ترقية!
+      he: קיבלתי קידום!
+    check:
+      kind: meaning
+      promptHe: מה קרה לכרים?
+      optionsHe:
+      - הוא קיבל קידום
+      - הוא עזב את העבודה
+      - הוא מצא עבודה חדשה
+      - הוא עייף
+      answer: 0
+  - speaker: gilad
+    text:
+      ar: شو؟ والله؟ مبروك!
+      heTranslit: שוּ? וַלְלַה? מַבְּרוּכּ!
+    phrases:
+    - ar: شو؟ والله؟
+      he: מה? באמת?
+    - ar: مبروك!
+      he: מזל טוב!
+  - speaker: karim
+    text:
+      ar: الله يبارك فيك. رنا حكت معي اليوم الصبح.
+      heTranslit: אַלְלַה יְבַּארִכּ פִיכּ. רַנַא חַכַת מַעִי אִלְיוֹם אִצֻּבְּח.
+    phrases:
+    - ar: الله يبارك فيك.
+      he: תודה (ה' יברך אותך).
+    - ar: رنا حكت معي اليوم الصبح.
+      he: רנא דיברה איתי היום בבוקר.
+  - speaker: gilad
+    text:
+      ar: وفي زيادة بالمعاش؟
+      heTranslit: וּפִי זְיַאדֶה בִּלְמַעַאש?
+    phrases:
+    - ar: وفي زيادة بالمعاش؟
+      he: ויש תוספת במשכורת?
+    check:
+      kind: build
+      distractors:
+      - ترقية
+      - خبرة
+  - speaker: karim
+    text:
+      ar: آه، في زيادة. بس كمان في شغل كتير.
+      heTranslit: אַהּ, פִי זְיַאדֶה. בַּס כַּמַאן פִי שֻׁע'וֹל כְּתִיר.
+    phrases:
+    - ar: آه، في زيادة.
+      he: כן, יש תוספת.
+    - ar: بس كمان في شغل كتير.
+      he: אבל יש גם הרבה עבודה.
+    check:
+      kind: meaning
+      promptHe: מה עוד בא עם הקידום?
+      optionsHe:
+      - הרבה עבודה
+      - חופשה
+      - משרד חדש
+      - פחות שעות
+      answer: 0
+  - speaker: gilad
+    text:
+      ar: أكيد. وإنتَ مبسوط؟
+      heTranslit: אַכִּיד. וּאִנְתֶה מַבְּסוּט?
+    phrases:
+    - ar: أكيد.
+      he: ברור.
+    - ar: وإنتَ مبسوط؟
+      he: ואתה מרוצה?
+  - speaker: karim
+    text:
+      ar: آه، بحبّ شغلي. بس ما بدّي شيفت ليل!
+      heTranslit: אַהּ, בַּחִבּ שֻׁע'לִי. בַּס מַא בִּדִּי שִיפְת לֵיל!
+    phrases:
+    - ar: آه، بحبّ شغلي.
+      he: כן, אני אוהב את העבודה שלי.
+    - ar: بس ما بدّي شيفت ليل!
+      he: אבל אני לא רוצה משמרת לילה!
+  - speaker: gilad
+    text:
+      ar: ولا يهمّك، أنا معك.
+      heTranslit: וַלַא יְהִמַּכּ, אַנַא מַעַכּ.
+    phrases:
+    - ar: ولا يهمّك،
+      he: אל תדאג,
+    - ar: أنا معك.
+      he: אני איתך.
+  - speaker: karim
+    text:
+      ar: يسلمو يا جلعاد. وإنتَ؟ كيف الشغل؟
+      heTranslit: יִסְלַמוּ יַא גִ'לְעַאד. וּאִנְתֶה? כִּיף אִשֻּׁע'וֹל?
+    phrases:
+    - ar: يسلمو يا جلعاد.
+      he: תודה, גלעד.
+    - ar: وإنتَ؟ كيف الشغل؟
+      he: ואתה? איך העבודה?
+    check:
+      kind: reply
+      distractors:
+      - ar: أخدت ترقية!
+        heTranslit: אַחַ'דְת תַרְאִיֶה!
+      - ar: إيمتى ببلّش؟
+        heTranslit: אֵימְתַא בְּבַּלֵּש?
+  - speaker: gilad
+    text:
+      ar: منيح، الحمد لله. بس أنا زهقان شوي.
+      heTranslit: מְנִיח, אִלְחַמְדִלְלַה. בַּס אַנַא זַהְאַאן שְוַיּ.
+    phrases:
+    - ar: منيح، الحمد لله.
+      he: טוב, ברוך השם.
+    - ar: بس أنا زهقان شوي.
+      he: אבל קצת משעמם לי.
+- kind: translate_select
+  promptHe: מה קיבל כרים חוץ מהקידום?
+  options:
+  - ar: زيادة بالمعاش.
+    heTranslit: זְיַאדֶה בִּלְמַעַאש.
+  - ar: شيفت ليل.
+    heTranslit: שִיפְת לֵיל.
+  - ar: شغل جديد.
+    heTranslit: שֻׁע'וֹל גְ'דִיד.
+  - ar: مقابلة.
+    heTranslit: מֻאַאבְּלֶה.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: جلعاد، أخدت ترقية!
+    heTranslit: גִ'לְעַאד, אַחַ'דְת תַרְאִיֶה!
+    speaker: karim
+  expected:
+  - ar: مبروك!
+    heTranslit: מַבְּרוּכּ!
+  - ar: شو؟ والله؟ مبروك!
+    heTranslit: שוּ? וַלְלַה? מַבְּרוּכּ!
+  promptHe: '{ענה|עני} כמו גלעד: מה? באמת? מזל טוב!'

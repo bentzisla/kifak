@@ -14,7 +14,7 @@
  *  - آ written אא or א (בלאאכר / בלאכר for بالآخر);
  *  - a word with the conjunction و written on: as the word without it, with ו in front (והוה, ובלאאכר);
  *  - the article's א after a vowel (ע ריחה for ع الريחة, ʕa-r-riiḥa);
- *  - a handful of words said otherwise than spelled (SPOKEN_WORDS: וללה, תמאנה, חדעש) and Hebrew names written the
+ *  - a handful of words said otherwise than spelled (SPOKEN_WORDS: וללה, תמאנה, חדעש, ואסא) and Hebrew names written the
  *    Hebrew way (דניאל);
  *  - spacing and doubled letters inside set phrases (אנשאללה for إن شاء الله, אששארע for الشارع);
  *  - both address forms written for one Arabic spelling (כִּיפַכּ / כִּיפִכּ for كيفك؟), and a note in brackets
@@ -28,6 +28,8 @@ import { arabicToHebrew, normalizeTranslit, SPOKEN_FORMS, SPOKEN_PHRASES } from 
 const SPOKEN_WORDS = {
   'والله': 'וללה', // wallah
   'ثمانية': 'תמאנה', // tmane
+  'واثق': 'ואסא', // wāsiʔ: ث said s in a word learned from the written language (docs/04 §2)
+  'واثقة': 'ואסאה', // wāsʔa
   'احدعش': 'חדעש', // ḥdaʕaš
   'دانيال': 'דניאל',
   'دانيالا': 'דניאלה',

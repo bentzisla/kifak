@@ -1,0 +1,523 @@
+items:
+- id: c.khilis_elshahn
+  kind: chunk
+  text:
+    ar: خلص الشحن
+    heTranslit: ח'ִלִץ אִשַּחְן
+  he:
+  - נגמרה הסוללה
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u47.l1
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.battaariyye
+  kind: word
+  text:
+    ar: بطّارية
+    heTranslit: בַּטַּארִיֶּה
+  he:
+  - סוללה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u47.l1
+  tags:
+  - u47
+  reviewStatus: draft
+- id: c.biddi_ashhan
+  kind: chunk
+  text:
+    ar: بدّي أشحن
+    heTranslit: בִּדִּי אַשְחַן
+  he:
+  - אני רוצה להטעין (את הטלפון)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u47.l1
+  tags:
+  - u47
+  reviewStatus: draft
+- id: c.ma_fi_net
+  kind: chunk
+  text:
+    ar: ما في نت
+    heTranslit: מַא פִי נֵת
+  he:
+  - אין אינטרנט
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u47.l1
+  tags:
+  - u47
+  reviewStatus: draft
+- id: c.ettalafon_3alla2
+  kind: chunk
+  text:
+    ar: التلفون علّق
+    heTranslit: אִתִּלִפוֹן עַלַּא
+  he:
+  - הטלפון נתקע
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u47.l1
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.shaashe
+  kind: word
+  text:
+    ar: شاشة
+    heTranslit: שַאשֶה
+  he:
+  - מסך
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u47.l1
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.saree3
+  kind: word
+  text:
+    ar: سريع / سريعة
+    heTranslit: סַרִיע / סַרִיעַה
+  he:
+  - מהיר / מהירה
+  importance: 1
+  pos: adj
+  audio: []
+  introducedIn: u47.l1
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.masej
+  kind: word
+  text:
+    ar: مسج
+    heTranslit: מַסֶג'
+  he:
+  - הודעה (בטלפון)
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u47.l2
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.fois
+  kind: word
+  text:
+    ar: فويس
+    heTranslit: פוֹיְס
+  he:
+  - הודעה קולית
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u47.l2
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.lokeishen
+  kind: word
+  text:
+    ar: لوكيشن
+    heTranslit: לוֹקֵישֶן
+  he:
+  - מיקום (בטלפון)
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u47.l2
+  tags:
+  - u47
+  reviewStatus: draft
+- id: c.nazzalt
+  kind: chunk
+  text:
+    ar: نزّلت
+    heTranslit: נַזַּלְת
+  he:
+  - העליתי (לרשת)
+  - הורדתי (תוכנה)
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u47.l2
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.story
+  kind: word
+  text:
+    ar: ستوري
+    heTranslit: סְתוֹרִי
+  he:
+  - סטורי
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u47.l2
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.kamera
+  kind: word
+  text:
+    ar: كاميرا
+    heTranslit: כַּאמִירַא
+  he:
+  - מצלמה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u47.l2
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.qawi
+  kind: word
+  text:
+    ar: قوي / قويّة
+    heTranslit: אַוִי / אַוִיֶּה
+  he:
+  - חזק / חזקה
+  importance: 1
+  pos: adj
+  audio: []
+  introducedIn: u47.l2
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.khafeef
+  kind: word
+  text:
+    ar: خفيف / خفيفة
+    heTranslit: ח'ַפִיף / ח'ַפִיפֶה
+  he:
+  - קל / קלה (במשקל)
+  importance: 1
+  pos: adj
+  audio: []
+  introducedIn: u47.l3
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.ta2eel
+  kind: word
+  text:
+    ar: تقيل / تقيلة
+    heTranslit: תַאִיל / תַאִילֶה
+  he:
+  - כבד / כבדה
+  importance: 1
+  pos: adj
+  audio: []
+  introducedIn: u47.l3
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.aghla
+  kind: word
+  text:
+    ar: أغلى
+    heTranslit: אַע'ְלַא
+  he:
+  - יקר יותר
+  importance: 1
+  pos: adj
+  audio: []
+  introducedIn: u47.l3
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.asra3
+  kind: word
+  text:
+    ar: أسرع
+    heTranslit: אַסְרַע
+  he:
+  - מהיר יותר
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u47.l3
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.a2wa
+  kind: word
+  text:
+    ar: أقوى
+    heTranslit: אַאְוַא
+  he:
+  - חזק יותר
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u47.l3
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.akhaff
+  kind: word
+  text:
+    ar: أخفّ
+    heTranslit: אַח'ַף
+  he:
+  - קל יותר
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u47.l3
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.at2al
+  kind: word
+  text:
+    ar: أتقل
+    heTranslit: אַתְאַל
+  he:
+  - כבד יותר
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u47.l3
+  tags:
+  - u47
+  reviewStatus: draft
+- id: g.superlative
+  kind: grammar
+  text:
+    ar: أحسن تلفون · أرخص وحدة · أكتر شي · الأحسن
+    heTranslit: אַחְסַן תִלִפוֹן · אַרְחַ'צ וַחְדֶה · אַכְתַר שִי · אִלְאַחְסַן
+  he:
+  - |-
+    אותה מילה שאומרת "יותר" אומרת גם "הכי". זה תלוי במקום שלה:
+    - לפני השם, בלי {ar:ال} (אִלְ): {ar:أحسن تلفون} (אַחְסַן תִלִפוֹן) = הטלפון הכי טוב. מילה במילה: "הכי־טוב טלפון".
+    - לבד, עם {ar:ال}: {ar:الأحسن} (אִלְאַחְסַן) = הכי טוב, כמו "הטוב ביותר" בעברית.
+  heExamples:
+  - הטלפון הכי טוב
+  - האחת הכי זולה
+  - הכי (מכל דבר)
+  - הכי טוב (מכולם)
+  importance: 1
+  audio: []
+  introducedIn: u47.l4
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.aktar
+  kind: word
+  text:
+    ar: أكتر
+    heTranslit: אַכְתַר
+  he:
+  - יותר
+  importance: 1
+  pos: adv
+  audio: []
+  introducedIn: u47.l4
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.a2all
+  kind: word
+  text:
+    ar: أقلّ
+    heTranslit: אַאַלּ
+  he:
+  - פחות
+  importance: 1
+  pos: adv
+  audio: []
+  introducedIn: u47.l4
+  tags:
+  - u47
+  reviewStatus: draft
+- id: c.aktar_shi
+  kind: chunk
+  text:
+    ar: أكتر شي
+    heTranslit: אַכְתַר שִי
+  he:
+  - הכי; יותר מכל
+  importance: 1
+  pos: phrase
+  hearAlso:
+  - ar: أكتر إشي
+    heTranslit: אַכְתַר אִשִי
+    region: נשמע גם כך
+  audio: []
+  introducedIn: u47.l4
+  tags:
+  - u47
+  reviewStatus: draft
+- id: c.ahla_waahad
+  kind: chunk
+  text:
+    ar: أحلى واحد / أحلى وحدة
+    heTranslit: אַחְלַא וַאחַד / אַחְלַא וַחְדֶה
+  he:
+  - האחד הכי יפה / האחת הכי יפה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u47.l4
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.el2ahsan
+  kind: word
+  text:
+    ar: الأحسن
+    heTranslit: אִלְאַחְסַן
+  he:
+  - הכי טוב (מכולם)
+  importance: 1
+  pos: adj
+  audio: []
+  introducedIn: u47.l4
+  tags:
+  - u47
+  reviewStatus: draft
+- id: c.nafs_eshi
+  kind: chunk
+  text:
+    ar: نفس الشي
+    heTranslit: נַפְס אִשִּי
+  he:
+  - אותו דבר
+  importance: 1
+  pos: phrase
+  hearAlso:
+  - ar: نفس الإشي
+    heTranslit: נַפְס אִלְאִשִי
+    region: נשמע גם כך
+  audio: []
+  introducedIn: u47.l5
+  tags:
+  - u47
+  reviewStatus: draft
+- id: c.zayy_ba3d
+  kind: chunk
+  text:
+    ar: زيّ بعض
+    heTranslit: זַיּ בַּעְץ'
+  he:
+  - אותו דבר, דומים (זה לזה)
+  importance: 2
+  pos: phrase
+  hearAlso:
+  - ar: متل بعض
+    heTranslit: מִתְל בַּעְץ'
+    region: נאמר גם כך
+  audio: []
+  introducedIn: u47.l5
+  tags:
+  - u47
+  reviewStatus: draft
+- id: f.mish_add_X
+  kind: frame
+  text:
+    ar: مش قدّ ___
+    heTranslit: מִש אַדּ ___
+  he:
+  - לא משתווה ל־___
+  importance: 2
+  audio: []
+  introducedIn: u47.l5
+  tags:
+  - u47
+  reviewStatus: draft
+- id: c.shu_elfar2
+  kind: chunk
+  text:
+    ar: شو الفرق؟
+    heTranslit: שוּ אִלְפַרְא?
+  he:
+  - מה ההבדל?
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u47.l5
+  tags:
+  - u47
+  reviewStatus: draft
+- id: c.ma_fi_far2
+  kind: chunk
+  text:
+    ar: ما في فرق
+    heTranslit: מַא פִי פַרְא
+  he:
+  - אין הבדל
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u47.l5
+  tags:
+  - u47
+  reviewStatus: draft
+- id: f.X_bilmiyye
+  kind: frame
+  text:
+    ar: ___ بالمية
+    heTranslit: ___ בִּלְמִיֶּה
+  he:
+  - ___ אחוז
+  importance: 2
+  audio: []
+  introducedIn: u47.l6
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.khasm
+  kind: word
+  text:
+    ar: خصم
+    heTranslit: ח'ַצְם
+  he:
+  - הנחה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u47.l6
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.3ard
+  kind: word
+  text:
+    ar: عرض
+    heTranslit: עַרְץ'
+  he:
+  - מבצע; הצעה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u47.l6
+  tags:
+  - u47
+  reviewStatus: draft
+- id: w.damaan
+  kind: word
+  text:
+    ar: ضمان
+    heTranslit: צ'ַמַאן
+  he:
+  - אחריות (למוצר)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u47.l6
+  tags:
+  - u47
+  reviewStatus: draft

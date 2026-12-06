@@ -1,6 +1,6 @@
 // Generates extra takes of chosen lines, optionally with a different spelling, to <dir>/<key>.t<n>.mp3.
 // Usage: node tools/tts-eleven/retake.mjs <lines.json> <takes.json> <out dir> [--m <voice id>] [--f <voice id>] [--model eleven_v4]
-//   [--respell <file>] [--qaf] [--imala] [--text ar|ttsText] [--voices <voices.json>] [--allow-pending]
+//   [--respell <file>] [--qaf] [--imala] [--rules] [--vowel] [--text ar|ttsText] [--voices <voices.json>] [--allow-pending]
 // takes.json: [{ "key": "...", "text": "optional spelling to send instead of the line's ar", "takes": 2 }, ...]
 // Without a take's `text`, the line's text is made as pilot.mjs makes it, with the same options.
 // The voice per line is pilot.mjs's (voices.json via voice-map.mjs: a character's own voice, else --m / --f or the
@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { speak, requireVoices } from './request.mjs';
-import { makeTextOf, textOptions } from './text.mjs';
+import { makeTextOf, optionsRecord, textOptions } from './text.mjs';
 import { loadVoiceMap, voiceForLine } from './voice-map.mjs';
 
 const args = process.argv.slice(2);
@@ -25,7 +25,9 @@ if (!linesPath || !takesPath || !outDir || [linesPath, takesPath, outDir].some((
   throw new Error('usage: retake.mjs <lines.json> <takes.json> <out dir> [--m <voice id>] [--f <voice id>]');
 }
 const model = opt('model') ?? 'eleven_v4';
-const textOf = makeTextOf(textOptions(args, opt));
+const options = textOptions(args, opt);
+const textOf = makeTextOf(options);
+const opts = optionsRecord(options);
 const key = process.env.ELEVENLABS_API_KEY;
 if (!key) throw new Error('ELEVENLABS_API_KEY is not set');
 
@@ -55,7 +57,7 @@ for (const w of wanted) {
     }
     const file = `${w.key}.t${n}.mp3`;
     writeFileSync(join(outDir, file), audio);
-    log.push({ key: w.key, take: n, file, text, model, voice: voice.id, ...(voice.pending ? { pending: true } : {}) });
+    log.push({ key: w.key, take: n, file, text, model, voice: voice.id, opts: w.text ? 'custom' : opts, at: new Date().toISOString(), ...(voice.pending ? { pending: true } : {}) });
     console.log(`${file}  ${voice.name}${voice.pending ? ' (PENDING)' : ''}  ${text}`);
   }
 }

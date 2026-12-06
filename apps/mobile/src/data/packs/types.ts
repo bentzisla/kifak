@@ -9,7 +9,7 @@ import type { CourseBundle } from '@app/content-schema';
  */
 
 /** The `schemaVersion` of the manifest (shape of the `CourseBundle` inside the packs) this app understands. */
-export const SUPPORTED_SCHEMA_VERSION = 8; // 8: dialogue line `open` (an unscripted checkpoint turn, I44); 7: Unit.readingDrill + newLetters (ADR 0025); 6: dialogue userTask "say" (ADR 0021); 5: Unit.characterVoices (ADR 0015 §1a)
+export const SUPPORTED_SCHEMA_VERSION = 9; // 9: a story with more than two speakers (ADR 0032 §3); 8: dialogue line `open` (an unscripted checkpoint turn, I44); 7: Unit.readingDrill + newLetters (ADR 0025); 6: dialogue userTask "say" (ADR 0021); 5: Unit.characterVoices (ADR 0015 §1a)
 /** The `packVersion` (pack file wrappers and manifest) this app understands. */
 export const SUPPORTED_PACK_VERSION = 1;
 

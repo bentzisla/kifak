@@ -1,0 +1,47 @@
+{
+ "fc6593428f181cfa": {
+  "text": "وِينْ مَدْخَلْ اِلْمَسْبَحْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ce98d4d5dddda7e5": {
+  "text": "خَالِي نَجَّارْ بِالنَّاصْرَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1f255eb40a14a5e7": {
+  "text": "شُو مَكْتُوبْ هُونْ عَلَى اِلْبَابْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bfa28004bb176da3": {
+  "text": "إِتِّلِفُونْ مَكْسُورْ، مَا بِيشْتْغِلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "172e93d6c7c6e1db": {
+  "text": "شُو مَكْتُوبْ هُونْ بِالْعَرَبِي؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b305d8dc50e7b9b6": {
+  "text": "الشُّبَّاكْ مَكْسُورْ مِنْ مْبَارِحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ac60ab4eb7524b82": {
+  "text": "مَمْنُوعْ اِلْأَكِلْ بِالْمَسْبَحْ، يَا وْلَادْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3f098edad015cff4": {
+  "text": "السَّيَّارَه بِالْمَوْأَفْ، جَنْبْ اِلْمَدْخَلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "db6c9106f900fe7c": {
+  "text": "فْهِمْتْ اِلْكِلْمِهْ مِنْ اِلْجِدْرْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+}

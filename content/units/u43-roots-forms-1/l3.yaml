@@ -1,0 +1,127 @@
+id: u43.l3
+type: frame
+titleHe: תיקנתי, ניקיתי, סידרתי
+newItems:
+- g.fa33al_house
+- c.sallaht
+- c.naddaft
+- c.rattabt
+- c.bsalleh
+reviewItems:
+- f.mumkin_tsalleh_X
+- c.ghayyart
+- c.ta3allamt
+exercises:
+- kind: intro_card
+  item: g.fa33al_house
+- kind: intro_card
+  item: c.sallaht
+- kind: listen_select
+  prompt:
+    ar: صلّحت الشبّاك اللي بالمطبخ.
+    heTranslit: צַלַּחְת אִשֻּׁבַּאכּ אִלִּי בִּלְמַטְבַּח'.
+    speaker: karim
+  options:
+  - תיקנתי את החלון שבמטבח.
+  - פתחתי את החלון שבמטבח.
+  - החלון שבמטבח מקולקל.
+  - סגרתי את החלון שבמטבח.
+  answer: 0
+- kind: intro_card
+  item: c.naddaft
+- kind: intro_card
+  item: c.rattabt
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: صلّحت
+      heTranslit: צַלַּחְת
+    he: תיקנתי
+  - ar:
+      ar: نضّفت
+      heTranslit: נַצַּ'פְת
+    he: ניקיתי
+  - ar:
+      ar: رتّبت
+      heTranslit: רַתַּבְּת
+    he: סידרתי
+  - ar:
+      ar: غيّرت
+      heTranslit: ע'ַיַּרְת
+    he: שיניתי
+- kind: intro_card
+  item: c.bsalleh
+- kind: fill_gap
+  sentence:
+    ar: نضّفت البيت كلّه.
+    heTranslit: נַצַּ'פְת אִלְבֵּית כֻּלּוֹ.
+    speaker: samira
+  gapIndex: 0
+  options:
+  - نضّفت
+  - صلّحت
+  - تعلّمت
+  answer: 0
+  meaningHe: ניקיתי את כל הבית.
+  explainHe: '"ניקיתי" היא {ar:نضّفت} (נַצַּ''פְת). {ar:صلّحت} (צַלַּחְת) = תיקנתי, ו-{ar:تعلّمت} (תְעַלַּמְת) = למדתי.'
+- kind: tile_build
+  promptHe: ניקיתי וסידרתי את הבית
+  answer:
+    ar: نضّفت ورتّبت البيت.
+    heTranslit: נַצַּ'פְת וּרַתַּבְּת אִלְבֵּית.
+  distractors:
+  - صلّحت
+  - الشبّاك
+- kind: translate_select
+  promptHe: אני מתקן את המחשב
+  options:
+  - ar: بصلّح الكمبيوتر.
+    heTranslit: בַּצַלֵּח אִלְכּוֹמְפְּיוּטֶר.
+  - ar: صلّحت الكمبيوتر.
+    heTranslit: צַלַּחְת אִלְכּוֹמְפְּיוּטֶר.
+  - ar: الكمبيوتر خربان.
+    heTranslit: אִלְכּוֹמְפְּיוּטֶר ח'ַרְבַּאן.
+  - ar: غيّرت الكمبيوتر.
+    heTranslit: ע'ַיַּרְת אִלְכּוֹמְפְּיוּטֶר.
+  answer: 0
+- kind: type_ar
+  promptHe: תיקנתי
+  answers:
+  - صلّحت
+  - صلحت
+  answersTranslit:
+  - צלחת
+  - צללחת
+- kind: say_he_to_ar
+  promptHe: תיקנתי את החלון
+  target:
+    ar: صلّحت الشبّاك.
+    heTranslit: צַלַּחְת אִשֻּׁבַּאכּ.
+- kind: say_he_to_ar
+  promptHe: ניקיתי את הבית
+  target:
+    ar: نضّفت البيت.
+    heTranslit: נַצַּ'פְת אִלְבֵּית.
+- kind: speak
+  target:
+    ar: رتّبت البيت.
+    heTranslit: רַתַּבְּת אִלְבֵּית.
+  promptHe: 'אמרו בקול: סידרתי את הבית.'
+- kind: speak_respond
+  questionAudio:
+    ar: شو عملت اليوم؟ / شو عملتي اليوم؟
+    heTranslit: שוּ עְמִלְת אִלְיוֹם? / שוּ עְמִלְתִי אִלְיוֹם?
+    speaker: samira
+    byGender:
+      m:
+        ar: شو عملت اليوم؟
+        heTranslit: שוּ עְמִלְת אִלְיוֹם?
+      f:
+        ar: شو عملتي اليوم؟
+        heTranslit: שוּ עְמִלְתִי אִלְיוֹם?
+  expected:
+  - ar: نضّفت البيت، وصلّحت الشبّاك.
+    heTranslit: נַצַּ'פְת אִלְבֵּית, וּצַלַּחְת אִשֻּׁבַּאכּ.
+  - ar: رتّبت البيت.
+    heTranslit: רַתַּבְּת אִלְבֵּית.
+  promptHe: 'סמירה שואלת מה עשית היום. {ספר|ספרי}: ניקיתי את הבית ותיקנתי את החלון.'

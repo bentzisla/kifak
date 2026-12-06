@@ -1,0 +1,1168 @@
+[
+ {
+  "key": "c5c330f055fe6ebe",
+  "ar": "تعلّمت عبري بالشغل.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "تعلّمت",
+    "heard": "ta'allamtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "96df77cb0ea9d4ad",
+  "ar": "شو تعلّمت؟",
+  "problems": [
+   0.85,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "تعلّمت",
+    "heard": "ta'allamat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "تعلّمت",
+    "heard": "t'allamat",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "98af4eef9e6788b5",
+  "ar": "تعلّمت عربي.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "تعلّمت",
+    "heard": "ta'allamtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "2887c3b681e19a64",
+  "ar": "تعلّمت بالشغل.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "تعلّمت",
+    "heard": "ta'allamtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "ccbb81ca1cbb8421",
+  "ar": "كلّ إشي تغيّر",
+  "problems": [
+   0.75,
+   0.75
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "37815577d83651cf",
+  "ar": "غيّرت رأيي",
+  "problems": [
+   0.85,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "غيّرت",
+    "heard": "ghayyarat",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "be97d5d9567a9747",
+  "ar": "كلّ إشي تغيّر هون!",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kūl",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "كلّ",
+    "heard": "kūl [pause]",
+    "kind": "pause"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kool [pause]",
+    "kind": "pause"
+   }
+  ]
+ },
+ {
+  "key": "87161ba4644d2153",
+  "ar": "غيّرت رأيي.",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "غيّرت",
+    "heard": "ghayyartu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "91deae56116abf65",
+  "ar": "ما تغيّرت.",
+  "problems": [
+   0.85,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "تغيّرت",
+    "heard": "tghayyarat",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "9e21996ed2a1657d",
+  "ar": "كلّ إشي تغيّر.",
+  "problems": [
+   0.75,
+   0.75
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kūl",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "abcaf41fd166b2fb",
+  "ar": "غيّرت التلفون.",
+  "problems": [
+   0.85,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "غيّرت",
+    "heard": "ghayyarat",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "6f591e56562cdcaa",
+  "ar": "ولا إنتَ! بس كلّ إشي تغيّر هون.",
+  "problems": [
+   0.75,
+   0.75
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kūl",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "aac95e940c5825c1",
+  "ar": "يسلمو! كلّ إشي تغيّر.",
+  "problems": [
+   0.75,
+   0.75
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kūl",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "d7cc47b4d70dce7e",
+  "ar": "نضّفت البيت كلّه.",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "نضّفت",
+    "heard": "naḍḍaftu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "البيت",
+    "heard": "al-bayta",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "كلّه",
+    "heard": "kulluh",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "نضّفت",
+    "heard": "naddaftu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "البيت",
+    "heard": "el-bayta",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "كلّه",
+    "heard": "kullu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "6aca4b0fdb3eb82e",
+  "ar": "غيّرت الكمبيوتر.",
+  "problems": [
+   0.85,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "غيّرت",
+    "heard": "ġayyarat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "غيّرت",
+    "heard": "ghayyarat",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "96b74a26682d04b3",
+  "ar": "نضّفت البيت.",
+  "problems": [
+   0.8,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "نضّفت",
+    "heard": "naḍḍaftu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "نضّفت",
+    "heard": "naddaftu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "695d56c1a481dc1d",
+  "ar": "رتّبت البيت.",
+  "problems": [
+   0.8,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "رتّبت",
+    "heard": "rattabtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "7bb8880babb138d9",
+  "ar": "نضّفت البيت، وصلّحت الشبّاك.",
+  "problems": [
+   0.7,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "الشبّاك",
+    "heard": "ešbāk",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "وصلّحت",
+    "heard": "wa-sallaht",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشبّاك",
+    "heard": "ishbaak",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "02f624ae35c099b5",
+  "ar": "آسف، تأخّرت بالشغل.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "تأخّرت",
+    "heard": "ta'akhkhartu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "تأخّرت",
+    "heard": "taʔaxxartu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "378f353eed8d6e1f",
+  "ar": "آسفة، تأخّرت بالشغل.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "تأخّرت",
+    "heard": "ta'akhkhartu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "تأخّرت",
+    "heard": "taʔaxxartu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "dac66ca603847c6a",
+  "ar": "جرّبت كلّ إشي؟",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "جرّبت",
+    "heard": "jarrabti",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kwaal",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kol",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "7923c4d25df3d3ac",
+  "ar": "جرّبتي كلّ إشي؟",
+  "problems": [
+   0.75,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kwaal",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kol",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "016977dc4344fc3e",
+  "ar": "آه، جرّبت كلّ إشي.",
+  "problems": [
+   0.6,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kol",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "0e324be9bc763cf6",
+  "ar": "جرّبت كلّ إشي.",
+  "problems": [
+   0.6,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kol",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "de4abe12f1868181",
+  "ar": "غيّرت كلّ إشي.",
+  "problems": [
+   0.6,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "غيّرت",
+    "heard": "ġayyarat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kol",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "27d022a2de197c34",
+  "ar": "صلّحت كلّ إشي.",
+  "problems": [
+   0.95,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kol",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "صلّحت",
+    "heard": "sammaht",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "cb45b8ed7c862023",
+  "ar": "غيّرت التلفون.",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "غيّرت",
+    "heard": "ghayyartu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "غيّرت",
+    "heard": "ġayyartu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "1e98d855127fec33",
+  "ar": "آه! شوفي، أنا شاطرة!",
+  "problems": [
+   0.6,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "شاطرة",
+    "heard": "shatra",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "شاطرة",
+    "heard": "šāṭra",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "cef544b35f5ad3a9",
+  "ar": "برافو عليكِ! إنتِ شاطرة كتير.",
+  "problems": [
+   0.6,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "شاطرة",
+    "heard": "shatra",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "شاطرة",
+    "heard": "šāṭra",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "81fed941195d3d2f",
+  "ar": "تعلّمت بسرعة.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "تعلّمت",
+    "heard": "t'allamtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "تعلّمت",
+    "heard": "taʕallamtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "20ba246efd97acd1",
+  "ar": "مجد غيّر التلفون، بس بعدين قال: غيّرت رأيي!",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "غيّرت",
+    "heard": "ghayyartu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "غيّرت",
+    "heard": "ġayyartu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "b084b0fc477260ad",
+  "ar": "نضّفت المطبخ.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "نضّفت",
+    "heard": "naddaftu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "نضّفت",
+    "heard": "naḍḍaftu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "802a1a86a10904f7",
+  "ar": "وإنتَ كمان! بس حيفا، كلّ إشي تغيّر.",
+  "problems": [
+   0.75,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kūl",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "e560c98ae50ff2f9",
+  "ar": "وإنتَ؟ لسّا بنفس الشغل؟",
+  "problems": [
+   0.75,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "بنفس",
+    "heard": "bnafas",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بنفس",
+    "heard": "binafas",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "7a77fdc4ac07521b",
+  "ar": "وأنا تعوّدت على البرد برّا.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "تعوّدت",
+    "heard": "ta'awwadtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "البرد",
+    "heard": "al-bardi",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3822e2e8cc74fc4f",
+  "ar": "وإنتَ كمان! بس كلّ إشي تغيّر هون.",
+  "problems": [
+   0.75,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kūl",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "af10a9e59abe7d3e",
+  "ar": "منيح. احكي: كلّ إشي تغيّر.",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3d2a35f1cfe3f6db",
+  "ar": "كلّ إشي تغيّر! تعوّدت.",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "bd80892f5d9d3737",
+  "ar": "تعلّمت بالتلفون.",
+  "problems": [
+   0.95,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "تعلّمت",
+    "heard": "t3allamtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "تعلّمت",
+    "heard": "ta'allamtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a930c7f7008ecd62",
+  "ar": "غيّرت الشغل، وكلّ إشي تغيّر.",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "غيّرت",
+    "heard": "ghayyarat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشغل",
+    "heard": "ashghal",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "وكلّ",
+    "heard": "wkool",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "e54ff23cf59e582a",
+  "ar": "غيّرت الشغل، وكلّ إشي تغيّر.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "غيّرت",
+    "heard": "ghayarat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشغل",
+    "heard": "ashghal",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "وكلّ",
+    "heard": "wkool",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "غيّرت",
+    "heard": "ghayyarat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "68cc0f9fe4ba9492",
+  "ar": "تغيّر الشغل.",
+  "problems": [
+   0.85,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "تغيّر",
+    "heard": "tghayyir",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشغل",
+    "heard": "ishghil",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "تغيّر",
+    "heard": "tghayyer",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4573f137564451f4",
+  "ar": "تأخّرت بالشغل.",
+  "problems": [
+   0.8,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "تأخّرت",
+    "heard": "ta'akhartu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "تأخّرت",
+    "heard": "ta'akhkhartu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "d8879c3d7301d39c",
+  "ar": "غيّرت الشغل، وتعلّمت كتير.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "غيّرت",
+    "heard": "ghayarat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشغل",
+    "heard": "ashghal",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "غيّرت",
+    "heard": "ghayyarat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "تعلّمت",
+    "heard": "ta'allamtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c0fcbcea9a138055",
+  "ar": "أبوي علّمني، وتعلّمت بسرعة.",
+  "problems": [
+   0.8,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "وتعلّمت",
+    "heard": "wt'allamtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "تعلّمت",
+    "heard": "ta'allamtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "134eeb6fe9315c7b",
+  "ar": "كلّ إشي تغيّر، وغيّرت رأيي.",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "وغيّرت",
+    "heard": "wghayarat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "غيّرت",
+    "heard": "ghayyarat",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "98af4fef9e678a68",
+  "ar": "تعلّمت عربي!",
+  "problems": [
+   0.8,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "تعلّمت",
+    "heard": "t'allamtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "تعلّمت",
+    "heard": "ta'allamtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a72c8a77aaf7e90d",
+  "ar": "آسف، تأخّرت بالشغل.",
+  "problems": [
+   0.8,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "تأخّرت",
+    "heard": "ta'akhartu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "تأخّرت",
+    "heard": "ta'akhkhartu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "500359d4c7c766ab",
+  "ar": "غيّرت رأيي.",
+  "problems": [
+   0.85,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "غيّرت",
+    "heard": "ghayarat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "غيّرت",
+    "heard": "ghayyarat",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3f04fc1e8f4f0ed2",
+  "ar": "نضّفت البيت ورتّبت كلّ إشي.",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "092b0ed5ea99f190",
+  "ar": "تأخّرت بالشغل.",
+  "problems": [
+   0.9,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "تأخّرت",
+    "heard": "ta'akhkhartu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3f27b3bbf411e901",
+  "ar": "تعلّمت عربي.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "تعلّمت",
+    "heard": "t'allamtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "تعلّمت",
+    "heard": "ta'allamtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "9cda935c7906cbfb",
+  "ar": "بصلّح الباب بكرا.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "بصلّح",
+    "heard": "bisalleh",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بصلّح",
+    "heard": "biSalleh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "8fe9cd46d3a3dab1",
+  "ar": "أبوي علّمني عربي، وأنا تعلّمت بسرعة.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "تعلّمت",
+    "heard": "t'allamtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "تعلّمت",
+    "heard": "ta'allamtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ }
+]

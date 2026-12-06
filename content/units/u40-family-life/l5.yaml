@@ -1,0 +1,145 @@
+id: u40.l5
+type: real_life
+titleHe: בחתונה
+newItems:
+- w.zaffe
+- c.mnur2us
+reviewItems:
+- c.alf_mabrook
+- c.allah_ybaarik_feek
+- c.3u2baal_3indak
+- w.3arees
+- w.3aroos
+- w.hdiyye
+- c.mabrook
+exercises:
+- kind: intro_card
+  item: w.zaffe
+- kind: intro_card
+  item: c.mnur2us
+- kind: listen_select
+  prompt:
+    ar: الزفّة إجت! يلّا، منرقص!
+    heTranslit: אִזַּפֶּה אִגַ'ת! יַלַּא, מְנֻרְאֻץ!
+    speaker: samira
+  options:
+  - התהלוכה הגיעה! יאללה, נרקוד!
+  - החתונה נגמרה, יאללה הביתה.
+  - החתן הגיע! יאללה, נאכל!
+  - אנחנו רוקדים כל הלילה.
+  answer: 0
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: تعال، هاد العريس، ابن خالي. / تعالي، هاد العريس، ابن خالي.
+      heTranslit: תַעַאל, הַאד אִלְעַרִיס, אִבְּן ח'ַאלִי. / תַעַאלִי, הַאד אִלְעַרִיס, אִבְּן ח'ַאלִי.
+      byGender:
+        m:
+          ar: تعال، هاد العريس، ابن خالي.
+          heTranslit: תַעַאל, הַאד אִלְעַרִיס, אִבְּן ח'ַאלִי.
+        f:
+          ar: تعالي، هاد العريس، ابن خالي.
+          heTranslit: תַעַאלִי, הַאד אִלְעַרִיס, אִבְּן ח'ַאלִי.
+  - speaker: user
+    text:
+      ar: ألف مبروك!
+      heTranslit: אַלְף מַבְּרוּכּ!
+    userTask: select
+    options:
+    - ar: ألف مبروك!
+      heTranslit: אַלְף מַבְּרוּכּ!
+    - ar: الله يرحمو.
+      heTranslit: אַלְלַה יִרְחַמוֹ.
+    - ar: يتربّى بعزّكم.
+      heTranslit: יִתְרַבַּא בְּעִזְּכֻּם.
+    answer: 0
+    hintHe: אלף מזל טוב!
+  - speaker: samira
+    text:
+      ar: الله يبارك فيك! عقبال عندك! / الله يبارك فيكِ! عقبال عندِك!
+      heTranslit: אַלְלַה יְבַּארִכּ פִיכּ! עֻאְבַּאל עִנְדַכּ! / אַלְלַה יְבַּארִכּ פִיכִּ! עֻאְבַּאל עִנְדִכּ!
+      byGender:
+        m:
+          ar: الله يبارك فيك! عقبال عندك!
+          heTranslit: אַלְלַה יְבַּארִכּ פִיכּ! עֻאְבַּאל עִנְדַכּ!
+        f:
+          ar: الله يبارك فيكِ! عقبال عندِك!
+          heTranslit: אַלְלַה יְבַּארִכּ פִיכִּ! עֻאְבַּאל עִנְדִכּ!
+  - speaker: user
+    text:
+      ar: إن شاء الله!
+      heTranslit: אִנְשַאלְלַה!
+    userTask: say
+    hintHe: אם ירצה השם!
+  - speaker: samira
+    text:
+      ar: والعروس كمان هون. شو رأيك؟
+      heTranslit: וּאִלְעַרוּס כַּמַאן הוֹן. שוּ רַאְיַכּ?
+  - speaker: user
+    text:
+      ar: العروس حلوة كتير!
+      heTranslit: אִלְעַרוּס חִלְוֶה כְּתִיר!
+    userTask: tile_build
+    distractors:
+    - عريس
+    - بدلة
+    hintHe: הכלה יפה מאוד!
+  - speaker: samira
+    text:
+      ar: يلّا، الزفّة إجت!
+      heTranslit: יַלַּא, אִזַּפֶּה אִגַ'ת!
+  - speaker: user
+    text:
+      ar: يلّا، منرقص!
+      heTranslit: יַלַּא, מְנֻרְאֻץ!
+    userTask: speak
+    hintHe: יאללה, נרקוד!
+- kind: translate_select
+  promptHe: אלף מזל טוב!
+  options:
+  - ar: ألف مبروك!
+    heTranslit: אַלְף מַבְּרוּכּ!
+  - ar: عقبال عندك!
+    heTranslit: עֻאְבַּאל עִנְדַכּ!
+  - ar: الله يتمّم بخير!
+    heTranslit: אַלְלַה יְתַמֵּם בִּח'ֵיר!
+  - ar: مبروك ما إجاكم!
+    heTranslit: מַבְּרוּכּ מַא אִגַ'אכֻּם!
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: יאללה, נרקוד!
+  target:
+    ar: يلّا، منرقص!
+    heTranslit: יַלַּא, מְנֻרְאֻץ!
+- kind: tile_build
+  promptHe: הכלה יפה מאוד
+  answer:
+    ar: العروس حلوة كتير.
+    heTranslit: אִלְעַרוּס חִלְוֶה כְּתִיר.
+  distractors:
+  - عريس
+  - حماتي
+- kind: say_he_to_ar
+  promptHe: אחרי התהלוכה, כולנו רוקדים!
+  target:
+    ar: بعد الزفّة، كلّنا منرقص!
+    heTranslit: בַּעְד אִזַּפֶּה, כֻּלְּנַא מְנֻרְאֻץ!
+- kind: speak_respond
+  questionAudio:
+    ar: الله يبارك فيك! عقبال عندك! / الله يبارك فيكِ! عقبال عندِك!
+    heTranslit: אַלְלַה יְבַּארִכּ פִיכּ! עֻאְבַּאל עִנְדַכּ! / אַלְלַה יְבַּארִכּ פִיכִּ! עֻאְבַּאל עִנְדִכּ!
+    speaker: samira
+    byGender:
+      m:
+        ar: الله يبارك فيك! عقبال عندك!
+        heTranslit: אַלְלַה יְבַּארִכּ פִיכּ! עֻאְבַּאל עִנְדַכּ!
+      f:
+        ar: الله يبارك فيكِ! عقبال عندِك!
+        heTranslit: אַלְלַה יְבַּארִכּ פִיכִּ! עֻאְבַּאל עִנְדִכּ!
+  expected:
+  - ar: إن شاء الله!
+    heTranslit: אִנְשַאלְלַה!
+  - ar: يا ريت!
+    heTranslit: יַא רֵית!
+  promptHe: 'סמירה מאחלת לך שיהיה בקרוב אצלך. {ענה|עני}: אם ירצה השם!'

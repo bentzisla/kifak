@@ -105,3 +105,59 @@ test('--rules: a table row still wins, and without --rules nothing changes', () 
 test("imala sees the geresh of ג' / צ' / ח' before the final ה", () => {
   assert.equal(text('ثلّاجة', "תַלַּאגֶ'ה"), 'ثلّاجِهْ');
 });
+
+const vowelled = makeTextOf({ qaf: true, imala: true, tha: true, rules: true, vowel: true, respell });
+const vt = (ar, heTranslit) => vowelled({ ar, heTranslit }).text;
+
+test('--vowel: the full vowelling of the heTranslit, as in the u36 round-1 winners (Ben 2026-11-26)', () => {
+  assert.equal(vt('كنت', 'כֻּנְת'), 'كُنْتْ');
+  assert.equal(vt('كان قلتلّك', 'כַּאן אֻלְתִלַּכּ'), 'كَانْ أُلْتِلَّكْ');
+  assert.equal(vt('ربحت', 'רְבִּחְת'), 'رْبِحْتْ');
+  assert.equal(vt('شو منعمل؟', 'שוּ מְנִעְמַל?'), 'شُو مْنِعْمَلْ؟');
+  // The winner was إِزَا في وَءْتْ; وَءْتْ is the وقت table row, the rule alone gives the --qaf أ.
+  assert.equal(vt('إذا في وقت', 'אִזַא פִי וַאְת'), 'إِزَا فِي وَأْتْ');
+});
+
+test('--vowel: the article ا the heTranslit leaves out, a long vowel the Arabic leaves out, imala and the rules', () => {
+  assert.equal(vt('عملنا كعكة بالبيت.', 'עְמִלְנַא כַּעְכֶּה בִּלְבֵּית.'), 'عْمِلْنَا كَعْكِهْ بِالْبِيتْ.');
+  // before ش the article stays written (PR 350: إشّغُل broke الشغل; Ben picked الشُّغُل, u36 round 2)
+  assert.equal(vt('بترك الشغل', "בַּתְרֻכּ אִשֻּׁע'וֹל"), 'بَتْرُكْ الشُّغُلْ');
+  assert.equal(vt('مش مشكلة', 'מִש מֻשְכְּלֶה'), 'مِشْ مُشْكْلِهْ');
+  // after a prefix too: the prefix keeps its vowel, the article is written after it (u36 l16 بالسيّارة, 2026-11-29)
+  assert.equal(vt('منروح بالسيّارة', 'מִנְרוּח בִּסַּיַּארַה'), 'مِنْرُوحْ بِالسَّيَّارَه');
+  assert.equal(vt('بالشغل', "בִּשֻּׁע'וֹל"), 'بِالشُّغُلْ');
+  // ل is not rewritten: الليل already writes both ل, and the word goes out as it was
+  assert.equal(vt('بالليل', 'בִּלֵּיל'), 'بالليل');
+});
+
+test('--vowel: a word whose letters do not pair up stays as it was, and a table row still wins', () => {
+  assert.equal(vt('أهلا وسهلا', 'אַהְלַן וּסַהְלַן'), 'أهلا وسهلا');
+  // إنتَ אִנְתֶה: the final -e has no Arabic letter, so the rule would read inti
+  assert.equal(vt('إنتَ', 'אִנְתֶה'), 'إنتَ');
+  assert.equal(vt('هو', 'הֻוֶּה'), 'هُوِّهْ');
+  // without --vowel nothing changes
+  assert.equal(rt('ربحت', 'רְבִּחְת'), 'ربحتْ');
+});
+
+test('--vowel: a final ة goes out as the heTranslit sounds it, ه for -a and ت for a construct -at (u37 v6, Ben 2026-11-26)', () => {
+  assert.equal(vt('الدكتورة', 'אִדִּכְּתוֹרַה'), 'الدِّكْتُورَه');
+  assert.equal(vt('الساعة عشرة', 'אִסַּאעַה עַשְרַה'), 'السَّاعَه عَشْرَه');
+  // ط keeps the إ spelling of --rules (u13, u14 picks)
+  assert.equal(vt('الطاولة', 'אִטַּאוְלֶה'), 'إِطَّاوْلِهْ');
+  assert.equal(vt('ساعة', 'סַאעַת'), 'سَاعَت');
+  // imala words keep the -e
+  assert.equal(vt('مشكلة', 'מֻשְכְּלֶה'), 'مُشْكْلِهْ');
+});
+
+test('--vowel: the name of God goes out as written (it came out اَلْلَهْ, u36-u40 round 2)', () => {
+  assert.equal(vt('الله يرحمو.', 'אַלְלַה יִרְחַמוֹ.'), 'الله يِرْحَمُو.');
+  assert.equal(vt('والله؟ مبروك!', 'וַלְלַה? מַבְּרוּכּ!'), 'والله؟ مَبْرُوكْ!');
+  assert.equal(vt('الحمد لله.', 'אִלְחַמְד לִלַּה.'), 'اِلْحَمْدْ لله.');
+});
+
+test('--rules / --vowel: آه before a comma gets a full stop (a sigh otherwise)', () => {
+  assert.equal(vt('آه، بستنّاك', 'אַהּ, בַּסְתַנַּאכּ'), 'أه. بَسْتَنَّاكْ');
+  assert.equal(rt('آه، بدّي', 'אַהּ, בִּדִּי'), 'أه. بدّي');
+  assert.equal(text('آه، بدّي', 'אַהּ, בִּדִּי'), 'آه، بدّي');
+});
+

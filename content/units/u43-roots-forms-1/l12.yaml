@@ -1,0 +1,140 @@
+id: u43.l12
+type: story
+titleHe: אורחים בערב
+newItems: []
+reviewItems:
+- c.naddaft
+- c.rattabt
+- c.sallaht
+- c.t2akhkhart
+- c.ma_tit2akhkhar
+- c.jarrabt
+- c.bsalleh
+exercises:
+- kind: story
+  titleHe: אורחים בערב
+  sceneHe: יום שישי אחר הצהריים. סמירה מכינה את הבית לאורחים, וכרים מאחר.
+  lines:
+  - speaker: samira
+    text:
+      ar: كريم، وينك؟ صارلي ساعة بستنّى!
+      heTranslit: כַּרִים, וֵינַכּ? צַארְלִי סַאעַה בַּסְתַנַּא!
+    phrases:
+    - ar: كريم، وينك؟
+      he: כרים, איפה אתה?
+    - ar: صارلي ساعة بستنّى!
+      he: אני מחכה כבר שעה!
+    check:
+      kind: meaning
+      promptHe: כמה זמן סמירה מחכה?
+      optionsHe:
+      - שעה
+      - יומיים
+      - דקה
+      - שבוע
+      answer: 0
+  - speaker: karim
+    text:
+      ar: آسف، تأخّرت بالشغل.
+      heTranslit: אַאסֵף, תְאַחַּ'רְת בִּשֻּׁע'וֹל.
+    phrases:
+    - ar: آسف،
+      he: סליחה,
+    - ar: تأخّرت بالشغل.
+      he: איחרתי בעבודה.
+  - speaker: samira
+    text:
+      ar: ولا يهمّك. أنا نضّفت البيت ورتّبت كلّ إشي.
+      heTranslit: וַלַא יְהִמַּכּ. אַנַא נַצַּ'פְת אִלְבֵּית וּרַתַּבְּת כֻּלּ אִשִי.
+    phrases:
+    - ar: ولا يهمّك.
+      he: לא נורא.
+    - ar: أنا نضّفت البيت ورتّبت كلّ إشي.
+      he: ניקיתי את הבית וסידרתי הכול.
+    check:
+      kind: build
+      distractors:
+      - صلّحت
+      - تعلّمت
+  - speaker: karim
+    text:
+      ar: برافو! وأنا شو بعمل؟
+      heTranslit: בְּרַאפוֹ! וּאַנַא שוּ בַּעְמַל?
+    phrases:
+    - ar: برافو!
+      he: כל הכבוד!
+    - ar: وأنا شو بعمل؟
+      he: ומה אני אעשה?
+  - speaker: samira
+    text:
+      ar: الباب خربان. جرّبت كلّ إشي، بس ما زبط.
+      heTranslit: אִלְבַּאבּ ח'ַרְבַּאן. גַ'רַּבְּת כֻּלּ אִשִי, בַּס מַא זַבַּט.
+    phrases:
+    - ar: الباب خربان.
+      he: הדלת מקולקלת.
+    - ar: جرّبت كلّ إشي، بس ما زبط.
+      he: ניסיתי הכול, אבל זה לא הצליח.
+    check:
+      kind: meaning
+      promptHe: מה הבעיה בבית?
+      optionsHe:
+      - הדלת מקולקלת
+      - הבית מלוכלך
+      - אין אוכל
+      - החלון שבור
+      answer: 0
+  - speaker: karim
+    text:
+      ar: ما تخافي، هلّق بصلّح الباب.
+      heTranslit: מַא תְח'ַאפִי, הַלַּא בַּצַלֵּח אִלְבַּאבּ.
+    phrases:
+    - ar: ما تخافي،
+      he: אל תדאגי,
+    - ar: هلّق بصلّح الباب.
+      he: אני מתקן את הדלת עכשיו.
+    check:
+      kind: reply
+      distractors:
+      - ar: غيّرت رأيي.
+        heTranslit: ע'ַיַּרְת רַאְיִי.
+      - ar: تعلّمت أركب بسكليت.
+        heTranslit: תְעַלַּמְת אַרְכַּבּ בִּסְכְּלֵית.
+  - speaker: samira
+    text:
+      ar: يلّا، بس المرّة الجاية ما تتأخّر!
+      heTranslit: יַלַּא, בַּס אִלְמַרַּה אִלְגַ'איֶה מַא תִתְאַחַּ'ר!
+    phrases:
+    - ar: يلّا،
+      he: יאללה,
+    - ar: بس المرّة الجاية ما تتأخّر!
+      he: אבל בפעם הבאה אל תאחר!
+  - speaker: karim
+    text:
+      ar: على عيني!
+      heTranslit: עַלַא עֵינִי!
+    phrases:
+    - ar: على عيني!
+      he: בשמחה! (על הראש שלי)
+- kind: translate_select
+  promptHe: מה סמירה עשתה?
+  options:
+  - ar: نضّفت البيت ورتّبت كلّ إشي.
+    heTranslit: נַצַּ'פַת אִלְבֵּית וּרַתַּבַּת כֻּלּ אִשִי.
+  - ar: صلّحت الباب.
+    heTranslit: צַלַּחַת אִלְבַּאבּ.
+  - ar: تأخّرت بالشغل.
+    heTranslit: תְאַחַּ'רַת בִּשֻּׁע'וֹל.
+  - ar: تعلّمت عربي.
+    heTranslit: תְעַלַּמַת עַרַבִּי.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: الباب خربان!
+    heTranslit: אִלְבַּאבּ ח'ַרְבַּאן!
+    speaker: samira
+  expected:
+  - ar: ما تخافي، هلّق بصلّح الباب.
+    heTranslit: מַא תְח'ַאפִי, הַלַּא בַּצַלֵּח אִלְבַּאבּ.
+  - ar: بصلّح الباب بكرا.
+    heTranslit: בַּצַלֵּח אִלְבַּאבּ בֻּכְּרַא.
+  promptHe: 'סמירה אומרת שהדלת מקולקלת. {ענה|עני}: אל תדאגי, אני מתקן אותה עכשיו.'

@@ -1,0 +1,42 @@
+{
+ "19bb0cbe6292ea9d": {
+  "text": "الشَّبّْ اللي شُفْتُو لَطِيفْ كْتِيرْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "388f68b46b62c535": {
+  "text": "هَادْ الشَّبّْ اللي سَاكِنْ هُونْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "60a5b98e6f65a653": {
+  "text": "الشَّبّْ اللي سَاكِنْ هُونْ لَطِيفْ كْتِيرْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c386334c3b8a675e": {
+  "text": "الشَّبّْ اللي شُفْتُو لَطِيفْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9a2c437eff9b4ac5": {
+  "text": "الدِّكْتُورَه اللي شُفْتْهَا مْبَارِحْ هُونْ؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "bd65fb1b7ec05b32": {
+  "text": "الدِّكْتُورَه اللي شُفْتْهَا مْبَارِحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "89130fef03f246c6": {
+  "text": "الدِّكْتُورَه نَادْيَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "895c110b44738390": {
+  "text": "مِينْ الشَّبّْ اللي بالصورة؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ }
+}

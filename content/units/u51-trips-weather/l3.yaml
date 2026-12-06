@@ -1,0 +1,120 @@
+id: u51.l3
+type: frame
+titleHe: הזמנתי חדר
+newItems:
+- g.booking
+- c.hajazt
+- w.funduq
+- c.hajazt_ghurfe
+- c.biddi_ahjiz
+- w.leile
+- c.leilteen
+reviewItems:
+- w.ghurfe
+- f.biddi_X
+- w.ijaaze
+- w.seef
+- c.mish_ghali
+exercises:
+- kind: intro_card
+  item: g.booking
+- kind: intro_card
+  item: c.hajazt
+- kind: intro_card
+  item: w.funduq
+- kind: listen_select
+  prompt:
+    ar: حجزت فندق بحيفا، قريب من البحر.
+    heTranslit: חַגַ'זְת פֻנְדֻא בְּחֵיפַא, אַרִיבּ מִן אִלְבַּחְר.
+    speaker: gilad
+  options:
+  - הזמנתי מלון בחיפה, קרוב לים.
+  - הייתי במלון בחיפה, קרוב לים.
+  - אני רוצה לנסוע לטבריה.
+  - המלון בחיפה יקר.
+  answer: 0
+- kind: intro_card
+  item: c.hajazt_ghurfe
+- kind: intro_card
+  item: c.biddi_ahjiz
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: فندق
+      heTranslit: פֻנְדֻא
+    he: מלון
+  - ar:
+      ar: غرفة
+      heTranslit: ע'ֻרְפֶה
+    he: חדר
+  - ar:
+      ar: حجزت
+      heTranslit: חַגַ'זְת
+    he: הזמנתי
+  - ar:
+      ar: إجازة
+      heTranslit: אִגַ'אזֶה
+    he: חופשה
+  - ar:
+      ar: بدّي أحجز
+      heTranslit: בִּדִּי אַחְגִ'ז
+    he: אני רוצה להזמין (מקום)
+- kind: intro_card
+  item: w.leile
+- kind: intro_card
+  item: c.leilteen
+- kind: fill_gap
+  sentence:
+    ar: حجزت غرفة ليلتين.
+    heTranslit: חַגַ'זְת ע'ֻרְפֶה לֵילְתֵין.
+    speaker: gilad
+  gapIndex: 2
+  options:
+  - ليلتين
+  - ليلة
+  - يومين
+  answer: 0
+  meaningHe: הזמנתי חדר לשני לילות.
+  explainHe: |-
+    {ar:ليلتين} (לֵילְתֵין) = שני לילות. היא בנויה כמו {ar:يومين} (יוֹמֵין) = יומיים, שכבר מכירים: {ar:ليلة} (לֵילֶה) = לילה, ועם אֵין בסוף אלה שני לילות.
+    {ar:ليلة} לבד היא לילה אחד, והמשפט בעברית אומר "שני לילות". ו-{ar:يومين} הם ימים, ולא לילות.
+- kind: tile_build
+  promptHe: הזמנתי חדר לשני לילות
+  answer:
+    ar: حجزت غرفة ليلتين.
+    heTranslit: חַגַ'זְת ע'ֻרְפֶה לֵילְתֵין.
+  distractors:
+  - فندق
+  - ليلة
+- kind: type_ar
+  promptHe: מלון
+  answers:
+  - فندق
+- kind: say_he_to_ar
+  promptHe: אני רוצה להזמין חדר
+  target:
+    ar: بدّي أحجز غرفة.
+    heTranslit: בִּדִּי אַחְגִ'ז ע'ֻרְפֶה.
+- kind: say_he_to_ar
+  promptHe: באמת שאני לא יודע
+  target:
+    ar: والله ما بعرف.
+    heTranslit: וַלְלַה מַא בַּעְרֵף.
+- kind: speak_respond
+  questionAudio:
+    ar: حجزت فندق؟ / حجزتي فندق؟
+    heTranslit: חַגַ'זְת פֻנְדֻא? / חַגַ'זְתִי פֻנְדֻא?
+    speaker: gilad
+    byGender:
+      m:
+        ar: حجزت فندق؟
+        heTranslit: חַגַ'זְת פֻנְדֻא?
+      f:
+        ar: حجزتي فندق؟
+        heTranslit: חַגַ'זְתִי פֻנְדֻא?
+  expected:
+  - ar: آه، حجزت غرفة ليلتين.
+    heTranslit: אַהּ, חַגַ'זְת ע'ֻרְפֶה לֵילְתֵין.
+  - ar: لا، لسّا ما حجزت.
+    heTranslit: לַא, לִסַּא מַא חַגַ'זְת.
+  promptHe: 'גלעד שואל אם הזמנת מלון. {ענה|עני}: כן, הזמנתי חדר לשני לילות.'

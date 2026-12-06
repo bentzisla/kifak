@@ -1,0 +1,16 @@
+{
+ "6c639deb7709f362": {
+  "text": "يَا دُوبْ تْعَلَّمْتْ أَرْكَبْ بِسْكْلِيتْ.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:24.247Z"
+ }
+}

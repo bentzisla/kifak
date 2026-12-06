@@ -1,0 +1,16 @@
+{
+ "c70011cd0f0b0586": {
+  "text": "نْسِيتْ اِسْمْ خَطِيبْ أُخْتِي أُدّام كُلّ اِلْعِيلِهْ. كانْ مُحْرِجْ كْتِيرْ!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:14:34.606Z"
+ }
+}

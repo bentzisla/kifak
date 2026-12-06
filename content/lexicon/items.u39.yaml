@@ -1,0 +1,817 @@
+items:
+- id: g.job_search
+  kind: grammar
+  text:
+    ar: بدوّر على شغل · عندي مقابلة · عندي خبرة
+    heTranslit: בְּדַוֵּר עַלַא שֻׁע'וֹל · עִנְדִי מֻאַאבְּלֶה · עִנְדִי חִ'בְּרַה
+  he:
+  - |-
+    כבר מכירים את {ar:بدوّر على} (בְּדַוֵּר עַלַא) = אני מחפש. מה שמבלבל: בעברית מחפשים "את" משהו, ובערבית מחפשים "על" משהו. {ar:بدوّر على شغل} (בְּדַוֵּר עַלַא שֻׁע'וֹל) = אני מחפש עבודה, מילה במילה "אני מחפש על עבודה".
+    ומה שכבר יש אומרים עם {ar:عندي} (עִנְדִי) = יש לי: {ar:عندي خبرة} (עִנְדִי חִ'בְּרַה) = יש לי ניסיון.
+  importance: 1
+  heExamples:
+  - אני מחפש עבודה
+  - יש לי ראיון
+  - יש לי ניסיון
+  audio: []
+  introducedIn: u39.l1
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.bdawwer_3ala_shughol
+  kind: chunk
+  text:
+    ar: بدوّر على شغل
+    heTranslit: בְּדַוֵּר עַלַא שֻׁע'וֹל
+  he:
+  - אני מחפש עבודה
+  - אני מחפשת עבודה
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u39.l1
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.muqaabale
+  kind: word
+  text:
+    ar: مقابلة
+    heTranslit: מֻאַאבְּלֶה
+  he:
+  - ראיון (עבודה)
+  - פגישה
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u39.l1
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.3indi_muqaabale
+  kind: chunk
+  text:
+    ar: عندي مقابلة
+    heTranslit: עִנְדִי מֻאַאבְּלֶה
+  he:
+  - יש לי ראיון
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u39.l1
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.khibre
+  kind: word
+  text:
+    ar: خبرة
+    heTranslit: חִ'בְּרַה
+  he:
+  - ניסיון
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u39.l1
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.3indi_khibre
+  kind: chunk
+  text:
+    ar: عندي خبرة
+    heTranslit: עִנְדִי חִ'בְּרַה
+  he:
+  - יש לי ניסיון
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u39.l1
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.ma_3indi_khibre
+  kind: chunk
+  text:
+    ar: ما عندي خبرة
+    heTranslit: מַא עִנְדִי חִ'בְּרַה
+  he:
+  - אין לי ניסיון
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u39.l1
+  tags:
+  - u39
+  reviewStatus: draft
+- id: g.salary_hours
+  kind: grammar
+  text:
+    ar: معاش · دوام كامل · نصّ دوام · شيفت
+    heTranslit: מַעַאש · דַוַאם כַּאמֵל · נֻצּ דַוַאם · שִיפְת
+  he:
+  - |-
+    {ar:دوام} (דַוַאם) = שעות העבודה. {ar:دوام كامل} (דַוַאם כַּאמֵל) = משרה מלאה, מילה במילה "שעות עבודה מלאות". {ar:نصّ دوام} (נֻצּ דַוַאם) = חצי משרה.
+    {ar:معاش} (מַעַאש) = משכורת, ו-{ar:شيفت} (שִיפְת) = משמרת, מהמילה האנגלית shift.
+  importance: 1
+  heExamples:
+  - משכורת
+  - משרה מלאה
+  - חצי משרה
+  - משמרת
+  audio: []
+  introducedIn: u39.l2
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.ma3aash
+  kind: word
+  text:
+    ar: معاش
+    heTranslit: מַעַאש
+  he:
+  - משכורת
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u39.l2
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.addesh_elma3aash
+  kind: chunk
+  text:
+    ar: قدّيش المعاش؟
+    heTranslit: אַדֵּיש אִלְמַעַאש?
+  he:
+  - כמה המשכורת?
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u39.l2
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.dawaam_kaamil
+  kind: chunk
+  text:
+    ar: دوام كامل
+    heTranslit: דַוַאם כַּאמֵל
+  he:
+  - משרה מלאה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u39.l2
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.nuss_dawaam
+  kind: chunk
+  text:
+    ar: نصّ دوام
+    heTranslit: נֻצּ דַוַאם
+  he:
+  - חצי משרה
+  importance: 2
+  pos: phrase
+  hearAlso:
+  - ar: دوام جزئي
+    heTranslit: דַוַאם גֻ'זְאִי
+    region: גם כך אומרים "משרה חלקית", בעיקר במודעות דרושים
+  audio: []
+  introducedIn: u39.l2
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.shift
+  kind: word
+  text:
+    ar: شيفت
+    heTranslit: שִיפְת
+  he:
+  - משמרת
+  importance: 2
+  pos: noun
+  hearAlso:
+  - ar: وردية
+    heTranslit: וַרְדִיֶּה
+    region: גם כך אומרים "משמרת"
+  audio: []
+  introducedIn: u39.l2
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.shift_leil
+  kind: chunk
+  text:
+    ar: شيفت ليل
+    heTranslit: שִיפְת לֵיל
+  he:
+  - משמרת לילה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u39.l2
+  tags:
+  - u39
+  reviewStatus: draft
+- id: g.work_change
+  kind: grammar
+  text:
+    ar: لقيت شغل · أخدت ترقية · تركت الشغل
+    heTranslit: לַאֵית שֻׁע'וֹל · אַחַ'דְת תַרְאִיֶה · תַרַכְּת אִשֻּׁע'וֹל
+  he:
+  - |-
+    מספרים מה השתנה בעבודה. הפועל בעבר, ואחריו בא מה שמצאתם, קיבלתם או עזבתם: {ar:لقيت شغل} (לַאֵית שֻׁע'וֹל) = מצאתי עבודה.
+    מה שמבלבל: קידום "לוקחים". {ar:أخدت ترقية} (אַחַ'דְת תַרְאִיֶה) = קיבלתי קידום, מילה במילה "לקחתי קידום".
+  importance: 2
+  heExamples:
+  - מצאתי עבודה
+  - קיבלתי קידום
+  - עזבתי את העבודה
+  audio: []
+  introducedIn: u39.l3
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.la2eet_shughol
+  kind: chunk
+  text:
+    ar: لقيت شغل
+    heTranslit: לַאֵית שֻׁע'וֹל
+  he:
+  - מצאתי עבודה
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u39.l3
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.tarqiye
+  kind: word
+  text:
+    ar: ترقية
+    heTranslit: תַרְאִיֶה
+  he:
+  - קידום (בעבודה)
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u39.l3
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.akhadt_tarqiye
+  kind: chunk
+  text:
+    ar: أخدت ترقية
+    heTranslit: אַחַ'דְת תַרְאִיֶה
+  he:
+  - קיבלתי קידום
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u39.l3
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.ziyaade
+  kind: word
+  text:
+    ar: زيادة
+    heTranslit: זְיַאדֶה
+  he:
+  - תוספת (במשכורת)
+  - העלאה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u39.l3
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.tarakt_eshshughol
+  kind: chunk
+  text:
+    ar: تركت الشغل
+    heTranslit: תַרַכְּת אִשֻּׁע'וֹל
+  he:
+  - עזבתי את העבודה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u39.l3
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.bissaa3a
+  kind: chunk
+  text:
+    ar: بالساعة
+    heTranslit: בִּסַּאעַה
+  he:
+  - לשעה
+  - לפי שעה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u39.l3
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.ihkeeli_3an_halak
+  kind: chunk
+  text:
+    ar: احكيلي عن حالك / احكيلي عن حالِك
+    heTranslit: אִחְכִּילִי עַן חַאלַכּ / אִחְכִּילִי עַן חַאלִכּ
+    byGender:
+      m:
+        ar: احكيلي عن حالك
+        heTranslit: אִחְכִּילִי עַן חַאלַכּ
+      f:
+        ar: احكيلي عن حالِك
+        heTranslit: אִחְכִּילִי עַן חַאלִכּ
+  he:
+  - '{ספר|ספרי} לי על עצמך'
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u39.l4
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.bat3allam_bsur3a
+  kind: chunk
+  text:
+    ar: بتعلّم بسرعة
+    heTranslit: בַּתְעַלַּם בְּסֻרְעַה
+  he:
+  - אני לומד מהר
+  - אני לומדת מהר
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u39.l4
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.emta_bballish
+  kind: chunk
+  text:
+    ar: إيمتى ببلّش؟
+    heTranslit: אֵימְתַא בְּבַּלֵּש?
+  he:
+  - מתי אני מתחיל?
+  - מתי אני מתחילה?
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u39.l4
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.mnittsel_feek
+  kind: chunk
+  text:
+    ar: منتّصل فيك / منتّصل فيكِ
+    heTranslit: מְנִתְּצֵל פִיכּ / מְנִתְּצֵל פִיכִּ
+    byGender:
+      m:
+        ar: منتّصل فيك
+        heTranslit: מְנִתְּצֵל פִיכּ
+      f:
+        ar: منتّصل فيكِ
+        heTranslit: מְנִתְּצֵל פִיכִּ
+  he:
+  - נתקשר {אליך|אלייך}
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u39.l4
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.kam_saa3a_bil_usbu3
+  kind: chunk
+  text:
+    ar: كم ساعة بالأسبوع؟
+    heTranslit: כַּם סַאעַה בִּלְאֻסְבּוּע?
+  he:
+  - כמה שעות בשבוע?
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u39.l4
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.mut3ib
+  kind: word
+  text:
+    ar: متعب
+    heTranslit: מֻתְעֵבּ
+  he:
+  - מעייף
+  - קשה
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u39.l5
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.bahibb_shughli
+  kind: chunk
+  text:
+    ar: بحبّ شغلي
+    heTranslit: בַּחִבּ שֻׁע'לִי
+  he:
+  - אני אוהב את העבודה שלי
+  - אני אוהבת את העבודה שלי
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u39.l5
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.addamt_talab
+  kind: chunk
+  text:
+    ar: قدّمت طلب
+    heTranslit: אַדַּמְת טַלַבּ
+  he:
+  - הגשתי בקשה (מועמדות)
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u39.l6
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.seera_zaatiyye
+  kind: chunk
+  text:
+    ar: سيرة ذاتية
+    heTranslit: סִירַה זַאתִיֶּה
+  he:
+  - קורות חיים
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l6
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.shahaade
+  kind: word
+  text:
+    ar: شهادة
+    heTranslit: שַהַאדֶה
+  he:
+  - תעודה, תואר
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u39.l6
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.tadreeb
+  kind: word
+  text:
+    ar: تدريب
+    heTranslit: תַדְרִיבּ
+  he:
+  - הכשרה, אימון (מקצועי)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l6
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.twazzaft
+  kind: chunk
+  text:
+    ar: توظّفت
+    heTranslit: "תְוַטַּ'פְת"
+  he:
+  - התקבלתי לעבודה
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u39.l6
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.mihne
+  kind: word
+  text:
+    ar: مهنة
+    heTranslit: מִהְנֶה
+  he:
+  - מקצוע
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u39.l6
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.kahrabji
+  kind: word
+  text:
+    ar: كهربجي
+    heTranslit: "כַּהְרַבְּגִ'י"
+  he:
+  - חשמלאי
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u39.l7
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.mawasirji
+  kind: word
+  text:
+    ar: مواسرجي
+    heTranslit: "מַוַאסִרְגִ'י"
+  he:
+  - שרברב, אינסטלטור
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l7
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.haddaad
+  kind: word
+  text:
+    ar: حدّاد
+    heTranslit: חַדַּאד
+  he:
+  - מסגר, נפח
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l7
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.dahheen
+  kind: word
+  text:
+    ar: دهّين
+    heTranslit: דַהִּין
+  he:
+  - צַבָּע (בעל מקצוע)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l7
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.banna
+  kind: word
+  text:
+    ar: بنّا
+    heTranslit: בַּנַּא
+  he:
+  - בנאי
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l7
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.muhaaseb
+  kind: word
+  text:
+    ar: محاسب / محاسبة
+    heTranslit: מֻחַאסֵבּ / מֻחַאסְבֶּה
+  he:
+  - רואה חשבון / רואת חשבון
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l7
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.taajer
+  kind: word
+  text:
+    ar: تاجر
+    heTranslit: "תַאגֵ'ר"
+  he:
+  - סוחר
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l7
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.3aamel
+  kind: word
+  text:
+    ar: عامل
+    heTranslit: עַאמֵל
+  he:
+  - פועל, עובד
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u39.l8
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.masna3
+  kind: word
+  text:
+    ar: مصنع
+    heTranslit: מַצְנַע
+  he:
+  - מפעל
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l8
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.saaheb_eshshughol
+  kind: chunk
+  text:
+    ar: صاحب الشغل
+    heTranslit: "צַאחֵבּ אִשֻּׁע'וֹל"
+  he:
+  - המעסיק, הבוס
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u39.l8
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.mas2ool
+  kind: word
+  text:
+    ar: مسؤول / مسؤولة
+    heTranslit: מַסְאוּל / מַסְאוּלֶה
+  he:
+  - אחראי / אחראית
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u39.l8
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.warshe
+  kind: word
+  text:
+    ar: ورشة
+    heTranslit: וַרְשֶה
+  he:
+  - סדנה, מוסך, אתר עבודה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l8
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.maslaha
+  kind: word
+  text:
+    ar: مصلحة
+    heTranslit: מַצְלַחַה
+  he:
+  - עסק (פרטי)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l8
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.saa3aat_idaafiyye
+  kind: chunk
+  text:
+    ar: ساعات إضافية
+    heTranslit: "סַאעַאת אִצַ'אפִיֶּה"
+  he:
+  - שעות נוספות
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l8
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.ista2alt
+  kind: chunk
+  text:
+    ar: استقلت
+    heTranslit: אִסְתַאַלְת
+  he:
+  - התפטרתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u39.l9
+  tags:
+  - u39
+  reviewStatus: draft
+- id: c.taradoo
+  kind: chunk
+  text:
+    ar: طردوه
+    heTranslit: טַרַדוּה
+  he:
+  - פיטרו אותו
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u39.l9
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.3a2d
+  kind: word
+  text:
+    ar: عقد
+    heTranslit: עַאְד
+  he:
+  - חוזה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u39.l9
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.ta2meen
+  kind: word
+  text:
+    ar: تأمين
+    heTranslit: תַאְמִין
+  he:
+  - ביטוח
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u39.l9
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.dareebe
+  kind: word
+  text:
+    ar: ضريبة
+    heTranslit: "צַ'רִיבֶּה"
+  he:
+  - מס
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l9
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.taqaa3od
+  kind: word
+  text:
+    ar: تقاعد
+    heTranslit: תַאַאעֹד
+  he:
+  - פרישה (לפנסיה)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l9
+  tags:
+  - u39
+  reviewStatus: draft
+- id: w.bataale
+  kind: word
+  text:
+    ar: بطالة
+    heTranslit: בַּטַאלֶה
+  he:
+  - אבטלה, דמי אבטלה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u39.l9
+  tags:
+  - u39
+  reviewStatus: draft

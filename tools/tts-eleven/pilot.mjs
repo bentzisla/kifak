@@ -15,7 +15,9 @@
 // e (ֶה or ֵה, a dagesh may sit between): v4 reads every final ة as -a, and the course says -e.
 // --rules (with --text ar) adds the general patterns of text.mjs: a sukun on a final consonant, the article assimilated
 // before a sun letter. --question-model <model> sends a line that ends in a question mark to that model (eleven_v3).
-// --qaf, --imala and --rules only touch a line whose words line up (see text.mjs); table rows apply to any line.
+// --vowel (with --text ar) writes the full vowelling read off the heTranslit (text.mjs vowelize; FIXES.md, u36), after
+// the other rules; a word whose letters do not pair up with its heTranslit is left as it was.
+// --qaf, --imala, --rules and --vowel only touch a line whose words line up (see text.mjs); table rows apply to any line.
 // Needs ELEVENLABS_API_KEY with text-to-speech permission. Existing clips are skipped, so a rerun resumes.
 // A line whose key is already in an applied list (an ElevenLabs clip Ben accepted, in this or another unit: same text
 // and voice) is skipped too, so nobody hears it twice; --include-applied makes it anyway.
@@ -23,7 +25,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { speak, requireVoices } from './request.mjs';
-import { makeTextOf, textOptions } from './text.mjs';
+import { makeTextOf, optionsRecord, textOptions } from './text.mjs';
 import { loadVoiceMap, splitPending, voiceForLine } from './voice-map.mjs';
 import { loadApplied } from '../tts-azure/eleven-only.mjs';
 
@@ -41,7 +43,9 @@ const model = opt('model') ?? 'eleven_v4';
 // 2026-11-15 to 2026-11-24; FIXES.md).
 const questionModel = opt('question-model');
 const modelFor = (text) => (questionModel && /[?؟][\s.!"»]*$/.test(text) ? questionModel : model);
-const textOf = makeTextOf(textOptions(args, opt));
+const options = textOptions(args, opt);
+const textOf = makeTextOf(options);
+const opts = optionsRecord(options);
 const key = process.env.ELEVENLABS_API_KEY;
 if (!linesPath || !outDir || linesPath.startsWith('--') || outDir.startsWith('--')) {
   throw new Error('usage: pilot.mjs <lines.json> <out dir> [--m <voice id>] [--f <voice id>]');
@@ -75,7 +79,7 @@ for (const line of lines) {
     process.exit(1);
   }
   writeFileSync(file, audio);
-  sent[line.key] = { text, model: modelFor(text), voice: voice.id, ...(voice.pending ? { pending: true } : {}) };
+  sent[line.key] = { text, model: modelFor(text), voice: voice.id, opts, at: new Date().toISOString(), ...(voice.pending ? { pending: true } : {}) };
   writeFileSync(sentPath, JSON.stringify(sent, null, 1) + '\n');
   chars += text.length;
   made += 1;

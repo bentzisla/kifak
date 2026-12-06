@@ -409,6 +409,8 @@ items:
     he:
       - "{נשוי|נשואה}"
     pos: adj
+    acceptedVariants:
+      - مجوّز
     audio: []
     introducedIn: u07.l5
     tags:

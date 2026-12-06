@@ -1,0 +1,58 @@
+[
+ {
+  "key": "6c81142cbb4d4863",
+  "take": 3,
+  "file": "6c81142cbb4d4863.t3.mp3",
+  "text": "لو رْبِحْتْ مليون شيكل، بَتْرُكْ إشّغُلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "6c81142cbb4d4863",
+  "take": 4,
+  "file": "6c81142cbb4d4863.t4.mp3",
+  "text": "لو رْبِحْتْ مليون شيكل، بَتْرُكْ إشّغُول.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "b8d9195b646bd037",
+  "take": 3,
+  "file": "b8d9195b646bd037.t3.mp3",
+  "text": "لو رْبِحْتْ، بَتْرُكْ إشّغُلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "b8d9195b646bd037",
+  "take": 4,
+  "file": "b8d9195b646bd037.t4.mp3",
+  "text": "لو رْبِحْتْ، بَتْرُكْ إشّغُول.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "3f2c4f0f5eaa50ce",
+  "take": 3,
+  "file": "3f2c4f0f5eaa50ce.t3.mp3",
+  "text": "مِشْ مشكلِهْ. أنا بحبّ إشّغُلْ معك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "3f2c4f0f5eaa50ce",
+  "take": 4,
+  "file": "3f2c4f0f5eaa50ce.t4.mp3",
+  "text": "مِشْ مشكلِهْ. أنا بحبّ إشّغُول معك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "3c7ef42f260b0e0b",
+  "take": 4,
+  "file": "3c7ef42f260b0e0b.t4.mp3",
+  "text": "بكرا عِنِدْكْ وَءْتْ؟ منروح على البحر؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ }
+]

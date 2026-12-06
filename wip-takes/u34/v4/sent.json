@@ -1,0 +1,1394 @@
+{
+ "6ba0c3173052ca6d": {
+  "text": "روح · روحي · روحوا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "503056ad9b3b7fc8": {
+  "text": "روح",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d35d99895dfcee87": {
+  "text": "روحي",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "a0a8ebdb5a415efd": {
+  "text": "روحوا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "02a3564b28ebf155": {
+  "text": "تعالوا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "eb7be9da6f7cc8c1": {
+  "text": "اأعدوا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b5a56da53d306761": {
+  "text": "كول",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "68e7fcd9d79ec64a": {
+  "text": "كُولِي",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "pick": "r1 68e7fcd9d79ec64a.t1.mp3, Ben 2026-11-27"
+ },
+ "39a0762205c2a514": {
+  "text": "كولوا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a23df7f8d48606ed": {
+  "text": "تعالوا يا ولاد!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "5164944dce15dc42": {
+  "text": "روحي على البيت.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "b9be09597742ebb9": {
+  "text": "روحوا على البيت، الساعة عشرة.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "dec11edb7dd6f4ae": {
+  "text": "روحي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d7548c5a1b5e4195": {
+  "text": "اأعدوا يا ولاد، الأكل جاهز.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "713fa08af38a82ee": {
+  "text": "كولي يا جودي، الأكل زاكي.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "ae4df0cfc9beb90f": {
+  "text": "كولوا!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d8808fc6f93f71c0": {
+  "text": "كول!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "25ff555fafb6b41e": {
+  "text": "كُولِي!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "pick": "r1 25ff555fafb6b41e.t1.mp3, Ben 2026-11-27"
+ },
+ "a0573e2b710954a0": {
+  "text": "اأعدوا!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7486a07c715b4799": {
+  "text": "تعالوا، اأعدوا وكولوا!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1b19f0cc1a887e57": {
+  "text": "تعالوا يا ولاد!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a17d3225ff00eeee": {
+  "text": "الأكل جاهز! وين الولاد؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "3cc5ea711ef6ff23": {
+  "text": "تعالوا يا ولاد، اأعدوا!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "250454c47a6d9caf": {
+  "text": "لا تروح · لا تروحي · لا تروحوا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0d9cd69d36ea3e40": {
+  "text": "لا تروح",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "22baf40c8d0e99e5": {
+  "text": "لا تروحي",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "d518c4abe7e29375": {
+  "text": "لا تروحوا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4aea6d3476285346": {
+  "text": "ما تخاف",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "32958d7af31ae02b": {
+  "text": "ما تخافي",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "7da23bbcaccbd48e": {
+  "text": "لا تنسى",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c02535c4c0a8b675": {
+  "text": "لا تنسي",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "e9eb65a495090b13": {
+  "text": "لا تحكي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "da081f78fa19132f": {
+  "text": "دير بالك",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1eeed018198b96e4": {
+  "text": "ديري بالِك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "b2019e2059a87809": {
+  "text": "لا تروح هلّأ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5ffb0f68995c08f5": {
+  "text": "لا تروحي على إسُّوءْ اليوم.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "c7ddcb9bcf7e0c5c": {
+  "text": "لا تروحوا هلّأ، الأكل جاي!",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "46cefc8050ef9914": {
+  "text": "لا تروحي على إسُّوءْ اليوم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "370c1735be692fe0": {
+  "text": "ما تخافي يا جودي، أنا هون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c2b6b7bbd2f2fc91": {
+  "text": "ديري بالِك يا جودي!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9e7e13225a3c91a2": {
+  "text": "لا تنسي يا جودي!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a4470c9f53456005": {
+  "text": "كولي يا جودي!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bb487aba375bf721": {
+  "text": "لا تروح هلّأ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2676f36b8fc9f154": {
+  "text": "لا تروحي هلّأ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "1fd8ab9a832cad19": {
+  "text": "تعال بكرا الصبح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "207d29964e2c0f9c": {
+  "text": "تعالي بكرا الصبح.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "9cb78f8ee7c776c5": {
+  "text": "لا تنسى، الاجتماع بكرا الصبح!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a6daa68f0060b19e": {
+  "text": "بدّي أروح على البحر هلّأ، بالليل.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "115d77a7a8852e38": {
+  "text": "لا تروح بالليل، دير بالك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e37c1fc9d1a1caf5": {
+  "text": "خلّيني أشوف",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6f6ceb42274b5a04": {
+  "text": "خلّيني",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d78dde41d26a8320": {
+  "text": "خلّينا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6d8c79b73819e67f": {
+  "text": "ساعدني",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d46477dd28f5afdd": {
+  "text": "ساعديني",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "f42c03e1d4e06845": {
+  "text": "حطّ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6e638f760ff505f6": {
+  "text": "حطّي",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "c1e9e91bd4131170": {
+  "text": "لحظة، خلّيني أشوف.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0bc024cd7608b5cb": {
+  "text": "يلّا، خلّينا نروح.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "d77d8e71c6c1c2a0": {
+  "text": "خلّينا نروح على البيت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f4a06b1f007cc123": {
+  "text": "خلّينا نروح",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ff755b015b931449": {
+  "text": "خلّينا نشوف.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6069e1ebb1476822": {
+  "text": "حطّي الصحن على الطّاوْلِه.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "558ee7b3791ce48a": {
+  "text": "حطّ التلفون على الطّاوْلِه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2277e713332576ea": {
+  "text": "خلّيني أحكي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6e1399ac3edcf484": {
+  "text": "ساعدني، لو سمحت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b9be22a5d3e03928": {
+  "text": "وين بِدَّك الشاي؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "426091219d60e5da": {
+  "text": "وين بِدِّك الشاي؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "4d765bad8f1ae0ab": {
+  "text": "حطّي الشاي على الطّاوْلِه، لو سمحتِ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "24e7276367607b9f": {
+  "text": "على الطّاوْلِه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4f03b3755919b527": {
+  "text": "مألوبِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "36239c01bf1a2ebd": {
+  "text": "بيتنجان",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1f7fc3e3ce33334b": {
+  "text": "زهرة",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6614894c863eab08": {
+  "text": "طنجرة",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "11963de2393973b3": {
+  "text": "نار",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "986b403d1b8406b7": {
+  "text": "اغسل",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "97e21a589c16c730": {
+  "text": "اغسلي",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "4a01897206c9ff5a": {
+  "text": "أطّع",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ae27c53c47653d60": {
+  "text": "أطّعي",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "96644a5bfc104fcc": {
+  "text": "اليوم في مألوبِهْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "6519d40b4005a963": {
+  "text": "مألوبِهْ مع بيتنجان وجاج",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f87b24902a04b879": {
+  "text": "حطّي الطنجرة على النار.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "5dda5e23e854d59f": {
+  "text": "اغسلي البيتنجان، وأطّعي الزهرة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d6be975f5f86705b": {
+  "text": "أطّع البصل، لو سمحت.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "48251d09ed15c76d": {
+  "text": "اغسلي الزهرة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e7dfc5f09bdb751a": {
+  "text": "بدّي رُزّ مع جاج.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "049f23a26f142cc4": {
+  "text": "زِيدْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "pick": "r1 049f23a26f142cc4.t1.mp3, Ben 2026-11-27"
+ },
+ "0db376b6f6739dcb": {
+  "text": "زيدي",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "707a83831c161519": {
+  "text": "أَلِّبْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "pick": "r1 707a83831c161519.t1.mp3, Ben 2026-11-27"
+ },
+ "004949cde96d0437": {
+  "text": "أَلّْبِي",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "pick": "r1 004949cde96d0437.t1.mp3, Ben 2026-11-27"
+ },
+ "bebc28290260d26e": {
+  "text": "على نار هاديِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e14f56b487596432": {
+  "text": "صينيِّهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6c57e40168495221": {
+  "text": "إِءْلِبْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "pick": "r1 6c57e40168495221.t1.mp3, Ben 2026-11-27"
+ },
+ "3f4dbb9f953130f2": {
+  "text": "األبي",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "5d6e9257f6a2ffe9": {
+  "text": "زيدي شْوَيّْ مِلْح، وْأَلّْبِي.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "pick": "r1 5d6e9257f6a2ffe9.t1.mp3, Ben 2026-11-27"
+ },
+ "46ea1ba0e774cb33": {
+  "text": "أَلّْبِي إِرُّزّ شوَيّ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "pick": "r2 46ea1ba0e774cb33.t3.mp3, Ben 2026-11-27"
+ },
+ "ba87b5b2fd46d20a": {
+  "text": "األبي الطنجرة على الصينيِهْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "c2744bb52e69bbba": {
+  "text": "أهلا! تعال ساعدني بالمطبخ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "6537a796684de457": {
+  "text": "أهلا! تعالي ساعديني بالمطبخ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "957a14348369d0ea": {
+  "text": "أكيد! شو بِدِّك أعمل؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "33501bc978fe1e7d": {
+  "text": "لا تنسي!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "de468b4e0266f86a": {
+  "text": "روحوا على البيت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "716b6caf2c434f54": {
+  "text": "أوّل شي اغسل البيتنجان، وبعدين أطّع البصل.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "9b9d2d068af64611": {
+  "text": "أوّل شي اغسلي البيتنجان، وبعدين أطّعي البصل.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "af4e8301b7730d3a": {
+  "text": "تمام. هيك منيح؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d71f9ee50b3072a5": {
+  "text": "منيح كتير! هلّأ حطّ الطنجرة على النار، وحطّ شوي زيت.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "ffe8e909d9d1d14d": {
+  "text": "منيح كتير! هلّأ حطّي الطنجرة على النار، وحطّي شوي زيت.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "b8f49cb61c37bda4": {
+  "text": "أَدِّيش زيت؟ هيك؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c86a256586c045a8": {
+  "text": "لا لا بَسْ شْوَيّْ! ودير بالَكْ من النار.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "c569093b6c4c5cc4": {
+  "text": "لا لا، بَسّ شوَيّ! وديري بالِك من النار.",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "571539402ce93c36": {
+  "text": "خلّيني أشوف... هلّأ على نار هاديِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "510cf344f1fb71fc": {
+  "text": "برافو! زيد شوي ملح، وألّب.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "4ba9c1e1d6f55023": {
+  "text": "برافو! زيدي شوي ملح، وألّبي.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "f1daf1a4df6fc4f1": {
+  "text": "وبعدين؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bf2cfc10ff8184f5": {
+  "text": "بَعْدْ ساعَهْ إِءْلِبْ إطّنْجَرَهْ على الصّينيِهْ. ما تخاف!",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "4b2cd30e0067726d": {
+  "text": "بَعْدْ ساعَهْ إِءْلْبِي إطّنْجَرَهْ على الصّينيِهْ. ما تخافي!",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "f0140bea6b1495cb": {
+  "text": "إن شاء الله! خلّيني أشوف بَعْدْ ساعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bbc2c62f4f18f04b": {
+  "text": "على الطّاوْلِه",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "70608f5bcc412823": {
+  "text": "بالطنجرة",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0aae5524c4167d9d": {
+  "text": "على الصينيِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6d536055f38a1948": {
+  "text": "زيدي شوي ملح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ce078b39f014bb1c": {
+  "text": "األبي الطنجرة على الصينيِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "36403b390c69222b": {
+  "text": "يسلمو، زاكي كتير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ab0078cf21312107": {
+  "text": "كِيفْ الأكل؟ عَجَبَك؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "0add136488578d5d": {
+  "text": "كِيفْ الأكل؟ عَجَبِك؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "66cb576886840b59": {
+  "text": "عَجَبْني كتير، يسلمو إيديكِ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1ab3daa520f328d2": {
+  "text": "زاكي كتير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bbb09ef7a4fbc771": {
+  "text": "شير عند أُمْ سمير بالمطبخ، واليوم في مألوبِهْ.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "ddac97790c8c819e": {
+  "text": "تعالي يا شير، ساعديني. أوّل شي اغسلي البيتنجان.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "52b583797a66e6db": {
+  "text": "حاضر. وبعدين شو؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "f0473a28e6ca92d7": {
+  "text": "أطّعي البيتنجان، وحطّي الطنجرة على النار.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "90d8f44d5a4e00a5": {
+  "text": "خلّيني أشوف... هيك منيح؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "062c452444f11a67": {
+  "text": "أنا مش جوعانِهْ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "e580d30e67ce9bed": {
+  "text": "وين إسُّوءْ؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "fd94e9cf882068d9": {
+  "text": "مْنِيحْ كْتِيرْ! بَسّْ ديري بالِك من النار.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "pick": "r1 fd94e9cf882068d9.t1.mp3, Ben 2026-11-27"
+ },
+ "ccdc58bcd8ebe7b5": {
+  "text": "بَعْدْ ساعة، المألوبِهْ جاهزِهْ.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "58a00a39836c693c": {
+  "text": "هَلَّأ ءْلْبِي إطّنْجَرَهْ على الصّينيِهْ. ما تخافي!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "pick": "r2 58a00a39836c693c.t1.mp3, Ben 2026-11-27"
+ },
+ "b7e58edddb651f38": {
+  "text": "أنا خايفِهْ! يلّا... واحد، اثنين، تَلاتِهْ!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "5313e6ba904d5e1b": {
+  "text": "شوفي! أحلى مألوبِهْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "0fd3fb41d2666eea": {
+  "text": "مش مَعْءُولْ! أنا عْمِلْت مألوبِهْ!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "214b103a1150beae": {
+  "text": "شاطْرِهْ! يلّا، صَحْتين.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "a060cbc755942eb6": {
+  "text": "المألوبِهْ حلوِهْ، وشير مبسوطة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8078b34a21ff3e1d": {
+  "text": "شير خايفِهْ، وما في مألوبِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "26668437607ad886": {
+  "text": "أُمْ سمير راحت على إسُّوءْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2431e352b5d64b1a": {
+  "text": "المألوبِهْ مش جاهزِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "72816ec72225d2cb": {
+  "text": "شو عملت شير اليوم؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "8e095880ae907a63": {
+  "text": "شير عملت مألوبِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "df131e59c23588d2": {
+  "text": "عِمْلَتْ مَأْلوبِهْ مَعْ أُمّْ سْمير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "pick": "r1 df131e59c23588d2.t2.mp3, Ben 2026-11-27"
+ },
+ "80115ee2ae3aaf1c": {
+  "text": "روح دغري، وبعدين شمال.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "b108a827611d79b2": {
+  "text": "لا تروح من هون، في دوشِهْ كتير.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "c01b1851df5b95d4": {
+  "text": "الصيدليِهْ جنب اِلْبَنْك.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "a8e51f59dad23ed9": {
+  "text": "لو سمحت، وين الصيدليِهْ؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dca68d110266ed4b": {
+  "text": "الصيدليِهْ؟ مش بعيدِهْ. روح دغري لحدّ الدوّار.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "b3b1c4a7f5e2053d": {
+  "text": "الصيدليِهْ؟ مش بعيدِهْ. روحي دغري لحدّ الدوّار.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "9971031b77a4b0bf": {
+  "text": "دغري لحدّ الدوّار، وبعدين؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "80db81611cf0d762": {
+  "text": "عند الدوّار روح يمين. لا تروح شمال!",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "b0d88566b8d887fe": {
+  "text": "عند الدوّار روحي يمين. لا تروحي شمال!",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "f2975f975cde1fa4": {
+  "text": "يمين، مش شمال. تمام.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d96520f45fd59325": {
+  "text": "وبعدين الصيدليِهْ على الشمال، جنب اِلْبَنْك.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "e2207fbe777f6cda": {
+  "text": "أريبِهْ؟ خَمِس دْأايِءْ؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "468030999e5a655d": {
+  "text": "لا تنسى!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "295712add3fc0917": {
+  "text": "خلّينا نروح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2dfda81baa610ed9": {
+  "text": "آه، أريبِهْ. بس دير بالك بالشارع!",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "65290bdf5541f815": {
+  "text": "آه، أريبِهْ. بس ديري بالِك بالشارع!",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "774b606d40753aa0": {
+  "text": "يسلمو يا أبو سمير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ecf1d18cd22750bb": {
+  "text": "ولو! وإِزا في مشكلِهْ، رنّ عليّ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "d62b2391c734ace1": {
+  "text": "ولو! وإِزا في مُشْكْلِهْ، رنّي عليّ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "pick": "r2 d62b2391c734ace1.t1.mp3, Ben 2026-11-27"
+ },
+ "14f60b6a75777590": {
+  "text": "عند الدوّار روحي يمين.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "22f8465f0ed07b2a": {
+  "text": "لا تروحوا من هون، روحوا من هُناك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "44f31d8eb36c43fe": {
+  "text": "لا تنسى المفتاح!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c346117fda562ede": {
+  "text": "خَلّينا نْروح عَلَى السّوءْ بُكْرا الصُّبُح.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "pick": "r2 c346117fda562ede.t3.mp3, Ben 2026-11-27"
+ },
+ "afe8d0f0b544588a": {
+  "text": "روح دغري، وبعدين يمين.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "490c7dac33377507": {
+  "text": "وين اِلْبَنْك؟ بعيد؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "pick": "r1 490c7dac33377507.t3.mp3, Ben 2026-11-27"
+ },
+ "9946af49871cf4b7": {
+  "text": "مش بعيد. روحي دغري، وبعدين شمال.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "19d5bf36ce1bc211": {
+  "text": "روحي دغري، وبعدين شمال.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1cd8ee076367865a": {
+  "text": "يلّا يا وْلاد، روحوا على المَدْرَسِهْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "pick": "r1 1cd8ee076367865a.t2.mp3, Ben 2026-11-27"
+ },
+ "91f6fa195d3be505": {
+  "text": "روحوا على الشغل، صارت الساعة ثمانيِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "939a6011336a5354": {
+  "text": "لا تنسي التلفون!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b0ed4a2865a9eecc": {
+  "text": "خلّينا نعمل مألوبِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "71b7aa6bfb593b44": {
+  "text": "ما تخافي، أنا جاي بكرا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "73aa1f663b421b48": {
+  "text": "ما تخافي، أنا جايِهْ بكرا.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "23d1dec91ae496a8": {
+  "text": "لا تروحوا على البحر هلّأ، بالليل.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "78164d0751765f9c": {
+  "text": "لا تروحوا هلّأ، الأكل جاهز!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "3aa7e47ec1064931": {
+  "text": "يلّا خلّينا نروح عند أبو سمير، أنا جوعان.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c974a18919ce7e97": {
+  "text": "يلّا خلّينا نروح عند أبو سمير، أنا جوعانِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "8e70b3431610639a": {
+  "text": "تعالوا، اأعدوا!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "de467e4e0266e253": {
+  "text": "روحوا على البيت!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fba9841b060057bc": {
+  "text": "لا تروحوا!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0b19c74770cb76e3": {
+  "text": "ما تخافي!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4189a4c3c310febe": {
+  "text": "خلّيني أشوف التلفون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b0a5a6df4a50756d": {
+  "text": "شو نعمل اليوم؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ef72a8430f82c0b5": {
+  "text": "خلّينا نروح على البحر!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1b0e7f440e037417": {
+  "text": "خلّينا نروح على إسُّوءْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "37b3972028cbdaa5": {
+  "text": "جودي بالتخت، وعندها سُخونِهْ.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "3acf9fd30991b67e": {
+  "text": "سميرة، راسي بوجعني. بس بدّي أروح على المَدْرَسِهْ!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "f335975b6740f702": {
+  "text": "لا، لا تروحي اليوم. إنتِ مريضة.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "d83d773983012a2a": {
+  "text": "بس اليوم في امتحان!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "1b62be8545a7d7ba": {
+  "text": "ما تخافي، بحكي مع المعلّمِهْ. هلّأ خدي الدوا.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "64dccdf8865cfe02": {
+  "text": "الدوا مش زاكي!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "04db8752e3dfee51": {
+  "text": "بدّي أروح على البحر.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "b543ec890a259e7e": {
+  "text": "وين إمّي؟",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "5b4382280cac3249": {
+  "text": "بعرف. واشربي مَيّ كتير، وارتاحي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "43a3c6afb452052f": {
+  "text": "طيّب. خلّيني أشوف مسلسل؟",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "pick": "r1 43a3c6afb452052f.t1.mp3, Ben 2026-11-27"
+ },
+ "81ba2ee203657b5d": {
+  "text": "ماشي، بس ساعة وحدِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "9ce2902bc5bc6d0d": {
+  "text": "بَعْدْ ساعة، جودي نايمِهْ.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "2f9cac1474485eae": {
+  "text": "الصبح، جودي صاحيِهْ ومبسوطة.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "38340690e8260e87": {
+  "text": "سميرة، شوفي! ما عندي سُخونِهْ. يلّا نروح!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "821579b99ef527f8": {
+  "text": "لأنّو كانْ عندها سُخونِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a8458dfc4bfedb5d": {
+  "text": "لأنّو ما في امتحان.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "397fbba4d8142320": {
+  "text": "لأنّو المَدْرَسِهْ بعيدِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ef9f9b4a1c99a958": {
+  "text": "لأنّو سميرة بالشغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "411de97edd01fb66": {
+  "text": "شو لازم أعمل لمّا عندي سُخونِهْ؟",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "ea4a1e97f5f85bf1": {
+  "text": "اشربي مَيّ كتير، وارتاحي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "987403de6484e112": {
+  "text": "خدي الدوا، ولا تروحي على المَدْرَسِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "34034696535e0d0d": {
+  "text": "تَعَالُوا، عِنّا اجتماع هلّأ.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs",
+  "pick": "r1 34034696535e0d0d.t1.mp3, Ben 2026-11-27"
+ },
+ "30312bf77c369ff4": {
+  "text": "لا تروحوا، لسّا في شغل.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "81ed8e06ff246337": {
+  "text": "صباح الخير! خلّينا نشوف إتّأْرير. وين الملفّ؟",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "32c7e4e46575723f": {
+  "text": "لحظة، خلّيني أشوف... هون، على الكمبيوتر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "874f853709bdfbe0": {
+  "text": "ممتاز. ابعتلي الملفّ بالإيميل، لو سمحت.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "38e1cab2f715bfd9": {
+  "text": "ممتاز. ابعتيلي الملفّ بالإيميل، لو سمحتِ.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "4930edb9e4182fe4": {
+  "text": "أكيد، هلّأ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3342a7c985836d9a": {
+  "text": "وبكرا عِنّا اجتماع مع الزَّبُون. لا تنسى!",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs",
+  "pick": "r2 3342a7c985836d9a.t1.mp3, Ben 2026-11-27"
+ },
+ "d3ebec14982dc81a": {
+  "text": "وبكرا عِنّا اجتماع مع الزبون. لا تنسي!",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "e095e6c837ee6f5f": {
+  "text": "إيمتى الاجتماع؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1dce61ca31518438": {
+  "text": "وين الصيدليِهْ؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ef72a9430f82c268": {
+  "text": "خلّينا نروح على البحر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6d022266ee54497e": {
+  "text": "الساعة تسعة الصبح. تعال بكّير!",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "2d7ce36e5204fff8": {
+  "text": "السّاعَهْ تسعة الصبح. تْعالي بَكّير!",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs",
+  "pick": "r2 2d7ce36e5204fff8.t1.mp3, Ben 2026-11-27"
+ },
+ "2b38ccd27c9c6a5a": {
+  "text": "تمام. وشو لازم أعمل؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "81fae23261c86e3b": {
+  "text": "خَلِّصْ إتّأْرير اليوم، وما تخاف، الزبون منيح.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "393a433ef34ebcd8": {
+  "text": "خَلّْصي إتّأْرير اليوم، وما تخافي، الزبون منيح.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "e331f49d1bcd0b61": {
+  "text": "حاضر. يعطيكِ العافيِهْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4a9be7e01c5a8529": {
+  "text": "الله يعافيك. يلّا، خلّينا نشوف الشغل.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "88b018b0353236d8": {
+  "text": "الله يعافيكِ. يلّا، خلّينا نشوف الشغل.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "b434ee027323eb47": {
+  "text": "خلّينا نشوف الملفّ بكرا الصبح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5d5dbb6ac5ea9636": {
+  "text": "ابعتيلي الملفّ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ec68b0e546dfccff": {
+  "text": "لا تنسى الاجتماع بكرا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "814d6dba5d36dc17": {
+  "text": "تعالوا، عِنّا اجتماع هلّأ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4ceddf9392f2b4af": {
+  "text": "أنا رايح هلّأ، باي!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "406bb9bb52ef35bb": {
+  "text": "لا تروح هلّأ، عِنّا اجتماع!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "153864ab6daa0bc6": {
+  "text": "استنّى! عِنّا اجتماع.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "467d4cdb17d70ca4": {
+  "text": "جودي، روحي على المَدْرَسِهْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ca8615ba6f8230f7": {
+  "text": "يلّا يا وْلاد، تَعَالُوا هون!",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "pick": "r1 ca8615ba6f8230f7.t2.mp3, Ben 2026-11-27"
+ },
+ "a372f1e8298f84d2": {
+  "text": "لا تروحوا على البحر اليوم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "68e06ded9ffc909c": {
+  "text": "اأعدوا وكولوا يا ولاد!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f73bab58eba6e88f": {
+  "text": "لا تروحوا، لسّا بكّير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5ce4edf8f256aabc": {
+  "text": "لا تروح، لسّا بكّير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f41541c9683257a7": {
+  "text": "روحوا، لسّا بكّير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a9f272e329887ae6": {
+  "text": "تعالي، لسّا بكّير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bbc532177e82d5fb": {
+  "text": "لا تحكي لحدا!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "48c28023ba4066f8": {
+  "text": "ما تخافي، مش بعيد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "951edf35fb44410e": {
+  "text": "خلّينا نروح، صارت الساعة عشرة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "40ec2226ab511e32": {
+  "text": "خلّينا نروح على البحر بكرا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ae7a98a34715a75b": {
+  "text": "أنا رايحة على البحر هلّأ!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "6652000075627e97": {
+  "text": "لا تروحي هلّأ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f6d0e0159eb37fca": {
+  "text": "أُمْ سمير عند جودي بحيفا، وأبو سمير بالمطبخ.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "b7bcae2af0877eed": {
+  "text": "ألو؟ أُمْ سمير، ساعديني! بدّي أعمل مألوبِهْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "5eea3ae7ec83d022": {
+  "text": "إنْتِهْ؟ مألوبِهْ؟ طيّب، ما تخاف. أوّل شي اغسل البيتنجان.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "bc5271e3923b0d33": {
+  "text": "ما في بيتنجان! في زهرة بس.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "3e7397573a8cee05": {
+  "text": "مش مشكلِهْ. أطّع الزهرة، وحطّ الطنجرة على النار.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "66eaacd0a1939f18": {
+  "text": "روح على السّوءْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "pick": "r2 66eaacd0a1939f18.t1.mp3, Ben 2026-11-27"
+ },
+ "dae85affa958843b": {
+  "text": "خلّيني أشوف.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "6bd41365adda2cd5": {
+  "text": "وأَدِّيش ملح؟ كتير؟",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "caed2bd4aee11cf3": {
+  "text": "لا! بس شوي، ودير بالك من النار.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "f5055caec36caf7d": {
+  "text": "أُمْ سمير، في مُشْكْلِهْ كبيرِهْ! أنا خايف.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "pick": "r2 f5055caec36caf7d.t1.mp3, Ben 2026-11-27"
+ },
+ "d7f5b91cb8b6291f": {
+  "text": "األب الطنجرة على الصينيِهْ بسرعة! ما تخاف!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "c3471a587675f6af": {
+  "text": "يلّا... واحد، اثنين، تَلاتِهْ! مش مَعْءُولْ، أحلى مألوبِهْ!",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "cff88385dfd29208": {
+  "text": "برافو عليك! كول، صَحْتين!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "faaf546ac7c919d0": {
+  "text": "ما كانْ في بيتنجان.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c3990035a8b937fd": {
+  "text": "ما كانْ في رُزّ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "18de9fa1df8ab962": {
+  "text": "ما كانْ في ملح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "cb25849665532487": {
+  "text": "ما كانْ في طنجرة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "77e65571647f257b": {
+  "text": "شو عِمِل أبو سمير اليوم؟",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "77ac11726ffd3e61": {
+  "text": "أبو سمير عِمِل مألوبِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "462922dbdb7519e1": {
+  "text": "عِمِل مألوبِهْ مع زهرة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+}

@@ -1,0 +1,160 @@
+id: u42.l2
+type: frame
+titleHe: מזמן לא ראיתי אותך
+newItems:
+- c.min_zamaan_ma_shuftak
+- w.fatra
+- c.min_fatra
+- c.aakher_marra
+- c.kull_marra
+- c.wala_marra
+- w.sneen
+reviewItems:
+- g.saarli
+- c.saarli
+- c.min_zamaan
+- g.past_object
+- c.shufto
+- c.shuft
+- c.hakeet
+- c.ruht
+- c.kaan
+- c.kaanat
+- w.ba7r
+- w.3irs
+- w.mareed
+- w.usbu3
+- w.sana
+- c.brooh
+- c.bashoof
+- f.keefak_ya_X
+- w.addesh
+exercises:
+- kind: intro_card
+  item: c.min_zamaan_ma_shuftak
+- kind: tip_card
+  titleHe: מזמן לא…
+  bodyHe: |-
+    פגשתם מישהו שלא ראיתם הרבה זמן, ורוצים להגיד "מזמן לא ראיתי אותך!". בערבית זה בנוי בדיוק כמו בעברית:
+    - {ar:من زمان ما شفتك} (מִן זַמַאן מַא שֻפְתַכּ) = מזמן לא ראיתי אותך. מילה במילה: {ar:من زمان} (מִן זַמַאן) = מזמן, {ar:ما} (מַא) = לא, {ar:شفتك} (שֻפְתַכּ) = ראיתי אותך.
+    לאישה אומרים {ar:شفتِك} (שֻפְתִכּ), עם אִ לפני ה-כ: {ar:من زمان ما شفتِك} (מִן זַמַאן מַא שֻפְתִכּ).
+    אותו דבר עובד עם {ar:صارلي} (צַארְלִי) מהשיעור הקודם. כשמשהו {b:לא} קרה כבר הרבה זמן, אחרי הזמן באים {ar:ما} ופועל בעבר:
+    - {ar:صارلي أسبوع ما حكيت معها} (צַארְלִי אֻסְבּוּע מַא חַכֵּית מַעְהַא) = כבר שבוע לא דיברתי איתה
+  examples:
+  - ar: من زمان ما شفتِك يا سميرة!
+    heTranslit: מִן זַמַאן מַא שֻפְתִכּ יַא סַמִירַה!
+    meaningHe: מזמן לא ראיתי אותך, סמירה!
+    speaker: shir
+  - ar: صارلي أسبوع ما حكيت مع سميرة.
+    heTranslit: צַארְלִי אֻסְבּוּע מַא חַכֵּית מַע סַמִירַה.
+    meaningHe: כבר שבוע לא דיברתי עם סמירה.
+    speaker: umm_samir
+- kind: listen_select
+  prompt:
+    ar: كريم! من زمان ما شفتك! كيفك؟
+    heTranslit: כַּרִים! מִן זַמַאן מַא שֻפְתַכּ! כִּיפַכּ?
+    speaker: umm_samir
+  options:
+  - כרים! מזמן לא ראיתי אותך! מה שלומך?
+  - כרים! ראיתי אותך אתמול! מה שלומך?
+  - כרים! מזמן לא דיברנו! איפה אתה?
+  - כרים! אתה לא ראית אותי מזמן?
+  answer: 0
+  explainHe: |-
+    {ar:من زمان} (מִן זַמַאן) = מזמן, ו-{ar:ما شفتك} (מַא שֻפְתַכּ) = לא ראיתי אותך. מי שלא ראה הוא מי שמדבר: ה-{ar:ت} שבסוף {ar:شفت} (שֻפְת) היא "אני", וה-{ar:ك} שאחריה היא "אותך".
+    לאישה אומרים {ar:من زمان ما شفتِك!} (מִן זַמַאן מַא שֻפְתִכּ)
+- kind: intro_card
+  item: w.fatra
+- kind: intro_card
+  item: c.min_fatra
+- kind: intro_card
+  item: w.sneen
+- kind: fill_gap
+  sentence:
+    ar: صارلي سنين ما رحت على البحر.
+    heTranslit: צַארְלִי סְנִין מַא רֻחְת עַלַא אִלְבַּחְר.
+    speaker: karim
+  gapIndex: 1
+  options:
+  - سنين
+  - ساعة
+  - يومين
+  answer: 0
+  meaningHe: כבר שנים לא הלכתי לים.
+  explainHe: |-
+    במשפט כתוב "כבר שנים", ו-{ar:سنين} (סְנִין) = שנים. זאת צורת הרבים של {ar:سنة} (סִנֶה) = שנה.
+    {ar:ساعة} (סַאעַה) = שעה, ו-{ar:يومين} (יוֹמֵין) = יומיים.
+- kind: intro_card
+  item: c.aakher_marra
+- kind: intro_card
+  item: c.kull_marra
+- kind: intro_card
+  item: c.wala_marra
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: من فترة
+      heTranslit: מִן פַתְרַה
+    he: לפני זמן מה
+  - ar:
+      ar: آخر مرّة
+      heTranslit: אַאח'ִר מַרַּה
+    he: בפעם האחרונה
+  - ar:
+      ar: كلّ مرّة
+      heTranslit: כֻּלּ מַרַּה
+    he: כל פעם
+  - ar:
+      ar: ولا مرّة
+      heTranslit: וַלַא מַרַּה
+    he: אף פעם
+  - ar:
+      ar: سنين
+      heTranslit: סְנִין
+    he: שנים
+- kind: tile_build
+  promptHe: כל פעם {שאני הולך|שאני הולכת} לים, אני רואה את גלעד
+  answer:
+    ar: كلّ مرّة بروح على البحر، بشوف جلعاد.
+    heTranslit: כֻּלּ מַרַּה בְּרוּח עַלַא אִלְבַּחְר, בַּשוּף גִ'לְעַאד.
+  distractors:
+  - آخر
+  - شفت
+- kind: say_he_to_ar
+  promptHe: כבר חודשיים לא ראיתי את אמא שלי
+  target:
+    ar: صارلي شهرين ما شفت إمّي.
+    heTranslit: צַארְלִי שַהְרֵין מַא שֻפְת אִמִּי.
+- kind: say_he_to_ar
+  promptHe: מזמן לא ראיתי אותך, גלעד!
+  target:
+    ar: من زمان ما شفتك يا جلعاد!
+    heTranslit: מִן זַמַאן מַא שֻפְתַכּ יַא גִ'לְעַאד!
+- kind: say_he_to_ar
+  promptHe: בפעם האחרונה שראיתי אותה, היא הייתה חולה
+  target:
+    ar: آخر مرّة شفتها، كانت مريضة.
+    heTranslit: אַאח'ִר מַרַּה שֻפְתְהַא, כַּאנַת מַרִיצַ'ה.
+- kind: say_he_to_ar
+  promptHe: לא ראיתי אותו אף פעם
+  target:
+    ar: ما شفتو ولا مرّة.
+    heTranslit: מַא שֻפְתוֹ וַלַא מַרַּה.
+- kind: speak_respond
+  questionAudio:
+    ar: إيمتى آخر مرّة شفت كريم؟ / إيمتى آخر مرّة شفتي كريم؟
+    heTranslit: אֵימְתַא אַאח'ִר מַרַּה שֻפְת כַּרִים? / אֵימְתַא אַאח'ִר מַרַּה שֻפְתִי כַּרִים?
+    speaker: abu_samir
+    byGender:
+      m:
+        ar: إيمتى آخر مرّة شفت كريم؟
+        heTranslit: אֵימְתַא אַאח'ִר מַרַּה שֻפְת כַּרִים?
+      f:
+        ar: إيمتى آخر مرّة شفتي كريم؟
+        heTranslit: אֵימְתַא אַאח'ִר מַרַּה שֻפְתִי כַּרִים?
+  expected:
+  - ar: شفتو من فترة.
+    heTranslit: שֻפְתוֹ מִן פַתְרַה.
+  - ar: آخر مرّة شفتو كان من فترة.
+    heTranslit: אַאח'ִר מַרַּה שֻפְתוֹ כַּאן מִן פַתְרַה.
+  promptHe: 'אבו סמיר שואל מתי ראית את כרים בפעם האחרונה. {ענה|עני}: ראיתי אותו לפני זמן מה.'

@@ -1,0 +1,539 @@
+items:
+- id: g.saarli
+  kind: grammar
+  text:
+    ar: صارلي سنة · صارلك شهر · صارلو يومين · صارلها ساعة
+    heTranslit: צַארְלִי סִנֶה · צַארְלַכּ שַהְר · צַארְלוֹ יוֹמֵין · צַארִלְהַא סַאעַה
+  he:
+  - |-
+    כך אומרים כמה זמן משהו כבר נמשך. פותחים ב-{ar:صارلي} (צַארְלִי), ואחריה באים הזמן ומה שעושים:
+    {ar:صارلي سنة بتعلّم} (צַארְלִי סִנֶה בִּתְעַלַּם) = {אני לומד|אני לומדת} כבר שנה. מילה במילה: "נהייתה לי שנה, אני לומד".
+    הסוף של {ar:صارلي} משתנה לפי מי שמדברים עליו, כמו לי, לך, לו, לה בעברית.
+  heExamples:
+  - כבר שנה (אני…)
+  - כבר חודש (אתה…)
+  - כבר יומיים (הוא…)
+  - כבר שעה (היא…)
+  importance: 1
+  audio: []
+  introducedIn: u42.l1
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.saarli
+  kind: chunk
+  text:
+    ar: صارلي
+    heTranslit: צַארְלִי
+  he:
+  - אני כבר (זמן)…
+  - עבר לי (זמן)
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u42.l1
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.saarlo
+  kind: chunk
+  text:
+    ar: صارلو
+    heTranslit: צַארְלוֹ
+  he:
+  - הוא כבר (זמן)…
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u42.l1
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.saarilha
+  kind: chunk
+  text:
+    ar: صارلها
+    heTranslit: צַארִלְהַא
+  he:
+  - היא כבר (זמן)…
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u42.l1
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.addesh_saarlak
+  kind: chunk
+  text:
+    ar: قدّيش صارلك؟ / قدّيش صارلِك؟
+    heTranslit: אַדֵּיש צַארְלַכּ? / אַדֵּיש צַארְלִכּ?
+    byGender:
+      m:
+        ar: قدّيش صارلك؟
+        heTranslit: אַדֵּיש צַארְלַכּ?
+      f:
+        ar: قدّيش صارلِك؟
+        heTranslit: אַדֵּיש צַארְלִכּ?
+  he:
+  - כמה זמן כבר {אתה|את}…?
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u42.l1
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.saarli_sane_bat3allam
+  kind: chunk
+  text:
+    ar: صارلي سنة بتعلّم عربيّ
+    heTranslit: צַארְלִי סִנֶה בִּתְעַלַּם עַרַבִּי
+  he:
+  - '{אני לומד|אני לומדת} ערבית כבר שנה'
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u42.l1
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.min_zamaan
+  kind: chunk
+  text:
+    ar: من زمان
+    heTranslit: מִן זַמַאן
+  he:
+  - מזמן
+  - כבר הרבה זמן
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u42.l1
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.min_zamaan_ma_shuftak
+  kind: chunk
+  text:
+    ar: من زمان ما شفتك! / من زمان ما شفتِك!
+    heTranslit: מִן זַמַאן מַא שֻפְתַכּ! / מִן זַמַאן מַא שֻפְתִכּ!
+  he:
+  - מזמן לא ראיתי אותך! (לגבר) / מזמן לא ראיתי אותך! (לאישה)
+  - כמה זמן לא התראינו!
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u42.l2
+  tags:
+  - u42
+  reviewStatus: draft
+- id: w.fatra
+  kind: word
+  text:
+    ar: فترة
+    heTranslit: פַתְרַה
+  he:
+  - תקופה
+  - זמן מה
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u42.l2
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.min_fatra
+  kind: chunk
+  text:
+    ar: من فترة
+    heTranslit: מִן פַתְרַה
+  he:
+  - לפני זמן מה
+  - כבר תקופה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u42.l2
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.aakher_marra
+  kind: chunk
+  text:
+    ar: آخر مرّة
+    heTranslit: אַאח'ִר מַרַּה
+  he:
+  - בפעם האחרונה
+  - הפעם האחרונה
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u42.l2
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.kull_marra
+  kind: chunk
+  text:
+    ar: كلّ مرّة
+    heTranslit: כֻּלּ מַרַּה
+  he:
+  - כל פעם
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u42.l2
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.wala_marra
+  kind: chunk
+  text:
+    ar: ولا مرّة
+    heTranslit: וַלַא מַרַּה
+  he:
+  - אף פעם
+  - אף לא פעם אחת
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u42.l2
+  tags:
+  - u42
+  reviewStatus: draft
+- id: w.sneen
+  kind: word
+  text:
+    ar: سنين
+    heTranslit: סְנִין
+  he:
+  - שנים
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u42.l2
+  tags:
+  - u42
+  reviewStatus: draft
+- id: g.aspect
+  kind: grammar
+  text:
+    ar: بلّش يشتغل · ضلّ يستنّى · بطّل يدخّن · صار يحكي
+    heTranslit: בַּלַּש יִשְׁתְעֵ'ל · צַ'ל יִסְתַנַּא · בַּטַּל יְדַח'ֵּן · צַאר יִחְכִּי
+  he:
+  - |-
+    כך אומרים שמישהו התחיל, המשיך או הפסיק לעשות משהו: שני פעלים, אחד אחרי השני. הראשון אומר מה קרה (התחיל, המשיך, הפסיק), והשני אומר מה עושים.
+    {ar:بلّش يشتغل} (בַּלַּש יִשְׁתְעֵ'ל) = הוא התחיל לעבוד. מילה במילה: "התחיל יעבוד".
+    שימו לב: הפועל השני בא בלי {ar:ب} בהתחלה, כמו אחרי {ar:بدّي} (בִּדִּי). אומרים {ar:يشتغل} (יִשְׁתְעֵ'ל), ולא {ar:بيشتغل} (בִּישְתְע'ֵל).
+  heExamples:
+  - הוא התחיל לעבוד
+  - הוא המשיך לחכות
+  - הוא הפסיק לעשן
+  - הוא התחיל לדבר (ועכשיו הוא מדבר)
+  importance: 1
+  audio: []
+  introducedIn: u42.l3
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.ballash
+  kind: chunk
+  text:
+    ar: بلّش
+    heTranslit: בַּלַּש
+  he:
+  - הוא התחיל
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u42.l3
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.ballasht_at3allam
+  kind: chunk
+  text:
+    ar: بلّشت أتعلّم
+    heTranslit: בַּלַּשְת אַתְעַלַּם
+  he:
+  - התחלתי ללמוד
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u42.l3
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.dall_yistanna
+  kind: chunk
+  text:
+    ar: ضلّ يستنّى
+    heTranslit: צַ'ל יִסְתַנַּא
+  he:
+  - הוא המשיך לחכות
+  - הוא חיכה וחיכה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u42.l3
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.battal
+  kind: chunk
+  text:
+    ar: بطّل
+    heTranslit: בַּטַּל
+  he:
+  - הוא הפסיק
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u42.l3
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.battalt
+  kind: chunk
+  text:
+    ar: بطّلت
+    heTranslit: בַּטַּלְת
+  he:
+  - הפסקתי
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u42.l3
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.saar_yihki
+  kind: chunk
+  text:
+    ar: صار يحكي
+    heTranslit: צַאר יִחְכִּי
+  he:
+  - הוא התחיל לדבר (ועכשיו הוא מדבר)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u42.l3
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.battal_ydakhkhin
+  kind: chunk
+  text:
+    ar: بطّل يدخّن
+    heTranslit: בַּטַּל יְדַח'ֵּן
+  he:
+  - הוא הפסיק לעשן
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u42.l4
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.rije3_yil3ab
+  kind: chunk
+  text:
+    ar: رجع يلعب
+    heTranslit: רִגִ'ע יִלְעַבּ
+  he:
+  - הוא חזר לשחק
+  - הוא שוב משחק
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u42.l4
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.a3ad_yihki
+  kind: chunk
+  text:
+    ar: قعد يحكي
+    heTranslit: אַעַד יִחְכִּי
+  he:
+  - הוא ישב ודיבר
+  - הוא דיבר ודיבר
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u42.l4
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.hassayt
+  kind: chunk
+  text:
+    ar: حسّيت
+    heTranslit: חַסֵּית
+  he:
+  - הרגשתי
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u42.l4
+  tags:
+  - u42
+  reviewStatus: draft
+- id: w.hall
+  kind: word
+  text:
+    ar: حلّ
+    heTranslit: חַל
+  he:
+  - פתרון
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u42.l4
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.ma_fi_hall
+  kind: chunk
+  text:
+    ar: ما في حلّ
+    heTranslit: מַא פִי חַל
+  he:
+  - אין פתרון
+  - אין מה לעשות
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u42.l4
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.la2eet_hall
+  kind: chunk
+  text:
+    ar: لقيت حلّ
+    heTranslit: לַאֵית חַל
+  he:
+  - מצאתי פתרון
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u42.l4
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.wallah_zamaan
+  kind: chunk
+  text:
+    ar: والله زمان!
+    heTranslit: וַלְלַה זַמַאן!
+  he:
+  - כמה זמן (לא התראינו)!
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u42.l5
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.addesh_saarlak_3arabi
+  kind: chunk
+  text:
+    ar: قدّيش صارلك بتتعلّم عربيّ؟ / قدّيش صارلِك بتتعلّمي عربيّ؟
+    heTranslit: אַדֵּיש צַארְלַכּ בְּתִתְעַלַּם עַרַבִּי? / אַדֵּיש צַארְלִכּ בְּתִתְעַלַּמִי עַרַבִּי?
+    byGender:
+      m:
+        ar: قدّيش صارلك بتتعلّم عربيّ؟
+        heTranslit: אַדֵּיש צַארְלַכּ בְּתִתְעַלַּם עַרַבִּי?
+      f:
+        ar: قدّيش صارلِك بتتعلّمي عربيّ؟
+        heTranslit: אַדֵּיש צַארְלִכּ בְּתִתְעַלַּמִי עַרַבִּי?
+  he:
+  - כמה זמן {אתה לומד|את לומדת} ערבית?
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u42.l5
+  tags:
+  - u42
+  reviewStatus: draft
+- id: w.3uud
+  kind: word
+  text:
+    ar: عود
+    heTranslit: עוּד
+  he:
+  - עוּד (כלי נגינה)
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u42.l5
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.bti3zif
+  kind: chunk
+  text:
+    ar: بتعزف / بتعزفي
+    heTranslit: בְּתִעְזֵף / בְּתִעְזְפִי
+    byGender:
+      m:
+        ar: بتعزف
+        heTranslit: בְּתִעְזֵף
+      f:
+        ar: بتعزفي
+        heTranslit: בְּתִעְזְפִי
+  he:
+  - '{אתה מנגן|את מנגנת}'
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u42.l5
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.ba3zif
+  kind: chunk
+  text:
+    ar: بعزف
+    heTranslit: בַּעְזֵף
+  he:
+  - אני {מנגן|מנגנת}
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u42.l5
+  tags:
+  - u42
+  reviewStatus: draft
+- id: c.ya_doob
+  kind: chunk
+  text:
+    ar: يا دوب
+    heTranslit: יַא דוֹבּ
+  he:
+  - בקושי
+  - רק עכשיו
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u42.l5
+  tags:
+  - u42
+  reviewStatus: draft
+- id: w.asaasi
+  kind: word
+  text:
+    ar: أساسي / أساسيّة
+    heTranslit: אַסַאסִי / אַסַאסִיֶּה
+  he:
+  - בסיסי / בסיסית
+  - עיקרי / עיקרית
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u42.l5
+  tags:
+  - u42
+  reviewStatus: draft

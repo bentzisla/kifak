@@ -1,0 +1,1116 @@
+[
+ {
+  "key": "b8785ff77128165e",
+  "ar": "بحبّ الربيع، الدنيا مش شوب ومش برد.",
+  "problems": [
+   0.8,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "الربيع",
+    "heard": "irbīʿ",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a150aa1c707ef5c5",
+  "ar": "بحبّ الربيع.",
+  "problems": [
+   0.8,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "الربيع",
+    "heard": "irbīʿ",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "883f23a08c1d2c74",
+  "ar": "حجزت · فندق · غرفة · ليلتين",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "فندق",
+    "heard": "fanda'",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "غرفة",
+    "heard": "gharafeh",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "ليلتين",
+    "heard": "laylatayn",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "فندق",
+    "heard": "fandaʾ",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ġarafeh",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "ليلتين",
+    "heard": "laylateyn",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "6da392ab01acbf47",
+  "ar": "فندق",
+  "problems": [
+   0.8,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "فندق",
+    "heard": "fanadda'",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "فندق",
+    "heard": "fanadda",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "4a543f53db7a618e",
+  "ar": "حجزت غرفة",
+  "problems": [
+   0.7,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "حجزت",
+    "heard": "ḥajaztu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ġurafeh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4f185f8d18496666",
+  "ar": "بدّي أحجز",
+  "problems": [
+   0.5,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "أحجز",
+    "heard": "aḥjuz",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "ac620de7cc7a50b6",
+  "ar": "حجزت فندق بحيفا.",
+  "problems": [
+   0.9,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "حجزت",
+    "heard": "ḥajaztu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "فندق",
+    "heard": "fanda'",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بحيفا",
+    "heard": "bi-ḥayfa",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "فندق",
+    "heard": "fandaʾa",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "d6aa43eb0995a290",
+  "ar": "غرفة",
+  "problems": [
+   0.8,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "غرفة",
+    "heard": "ghurafeh",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ġorafeh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "b3067a88c2dda2b3",
+  "ar": "حجزت غرفة ليلتين.",
+  "problems": [
+   1,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "حجزت",
+    "heard": "ḥajaztu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ghurafahu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ġurafahu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "e288ae85fd9ab16a",
+  "ar": "حجزت غرفة ليلتين.",
+  "problems": [
+   1,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "حجزت",
+    "heard": "ḥajaztu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ghurafihi",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ġurafihi",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "2a9264fb71f4a3d7",
+  "ar": "بدّي أحجز غرفة.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "أحجز",
+    "heard": "aḥjuz",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ghurafi",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ġurafeh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "2bde415df734b489",
+  "ar": "حجزت فندق؟",
+  "problems": [
+   0.7,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "فندق",
+    "heard": "fanda'",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "فندق",
+    "heard": "fandaʾ",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "525f728bcdfa9db3",
+  "ar": "حجزتي فندق؟",
+  "problems": [
+   0.7,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "فندق",
+    "heard": "fanda'",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "فندق",
+    "heard": "fandaʾ",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "7d6106e0a74b8bc2",
+  "ar": "آه، حجزت غرفة ليلتين.",
+  "problems": [
+   1,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "حجزت",
+    "heard": "ḥajazti",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ghurafihi",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ġurafihi",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "efa32bfc26411ba7",
+  "ar": "رحلة",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "رحلة",
+    "heard": "raḥaleh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "989b4e717c3cb0b3",
+  "ar": "رحنا رحلة",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "رحلة",
+    "heard": "raḥaleh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "59cbf560104a3b38",
+  "ar": "منتمشّى",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "منتمشّى",
+    "heard": "muntamašša",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "8c96e7d61b201ac7",
+  "ar": "رحنا رحلة.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "رحلة",
+    "heard": "raḥaleh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "32db04eeff2a82b9",
+  "ar": "حجزت فندق.",
+  "problems": [
+   1,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "حجزت",
+    "heard": "ḥajaztu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "فندق",
+    "heard": "fanada'",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "فندق",
+    "heard": "fanadaʾ",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "dfcd083bae226662",
+  "ar": "منتمشّى.",
+  "problems": [
+   0.8,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "منتمشّى",
+    "heard": "muntamašša",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "منتمشّى",
+    "heard": "muntamashsha",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "e650c0d56555b0d3",
+  "ar": "يلّا، منتمشّى بالطبيعة!",
+  "problems": [
+   0.7,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "منتمشّى",
+    "heard": "mintamašša",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "منتمشّى",
+    "heard": "muntamashsha",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "0b02114fae2dbd15",
+  "ar": "شو عملت بالإجازة؟",
+  "problems": [
+   0.9,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "عملت",
+    "heard": "3miltu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "عملت",
+    "heard": "'miltu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c7893b7df0f3e2e0",
+  "ar": "حجزت غرفة.",
+  "problems": [
+   0.9,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "حجزت",
+    "heard": "hajaztu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "5ba728cf0b6232ec",
+  "ar": "بالسبت في شمس. وقالوا في تلج على الجبل!",
+  "problems": [
+   0.8,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "تلج",
+    "heard": "taljin",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "f3e986204e78444a",
+  "ar": "حجزت غرفة بفندق، ليلتين.",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "حجزت",
+    "heard": "hajaztu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ghurfahu",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "b7f993afdb8e559b",
+  "ar": "إنتَ حجزت من هلّق؟",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "إنتَ",
+    "heard": "inti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "626262f9ce1d226d",
+  "ar": "حجزت غرفة بفندق.",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "حجزت",
+    "heard": "hajaztu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ghurafihi",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ghurfahu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "بفندق",
+    "heard": "bifandaq",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "b30942d5457911a2",
+  "ar": "منتمشّى بالتلج.",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "منتمشى",
+    "heard": "muntamashsha",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "منتمشّى",
+    "heard": "muntamashsha",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "bf584aababd2d7a0",
+  "ar": "حلو! كيف الجوّ عندك؟",
+  "problems": [
+   0.6,
+   0.75
+  ],
+  "trusted": [
+   {
+    "word": "حلو",
+    "heard": "hulu",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "حلو",
+    "heard": "Hulu",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "bfb2c23a8ba9bfc6",
+  "ar": "حلو! كيف الجوّ عندِك؟",
+  "problems": [
+   0.6,
+   0.75
+  ],
+  "trusted": [
+   {
+    "word": "حلو",
+    "heard": "hulu",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "حلو",
+    "heard": "Hulu",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "334473030fe9544d",
+  "ar": "حجزت ليلتين.",
+  "problems": [
+   0.95,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "حجزت",
+    "heard": "hajaztu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ليلتين",
+    "heard": "laylatayn",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "ef30829d7ddecdad",
+  "ar": "هون عم بتشتّي كلّ اليوم!",
+  "problems": [
+   0.7,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "كل",
+    "heard": "kul",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3815a4d6b6a0ebaf",
+  "ar": "الصبح الدنيا برد.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "الصبح",
+    "heard": "isba7",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الصبح",
+    "heard": "isbaH",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "74e0d40c6e23616e",
+  "ar": "حجزت غرفة، ورحنا رحلة.",
+  "problems": [
+   0.9,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "حجزت",
+    "heard": "hajaztu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ورحنا",
+    "heard": "wa-ruhna",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "رحلة",
+    "heard": "rahleh",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "413e25350318029d",
+  "ar": "الجوّ حلو، منتمشّى بالطبيعة.",
+  "problems": [
+   0.85,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "منتمشّى",
+    "heard": "min tamashsha",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "منتمشّى",
+    "heard": "muntamashsha",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "1e8d42818cdbb6b2",
+  "ar": "شير، الموظّف قال: ما في غرفة باسمنا!",
+  "problems": [
+   0.85,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "غرفة",
+    "heard": "ghurfo",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الموظّف",
+    "heard": "il-muwaddhaf",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "a63273998e235ffd",
+  "ar": "شو؟ مش معقول! أنا حجزت غرفة ليلتين.",
+  "problems": [
+   0.6,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "غرفة",
+    "heard": "ghurfoh",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "حجزت",
+    "heard": "hajaztu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ghurfo",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c029934aa86af8a9",
+  "ar": "مش معقول! أنا حجزت غرفة ليلتين.",
+  "problems": [
+   0.95,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "حجزت",
+    "heard": "hajaztu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ghurafihoo",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "حجزت",
+    "heard": "ḥajaztu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ġurafihi",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ليلتين",
+    "heard": "laylatayn",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "735f467500a1c9cb",
+  "ar": "رحلة.",
+  "problems": [
+   0.85,
+   0.5
+  ],
+  "trusted": [
+   {
+    "word": "رحلة",
+    "heard": "rohle",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "رحلة",
+    "heard": "ruḥle",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "35937573b1bd1b39",
+  "ar": "شير حجزت غرفة بحيفا ليلتين، مع الفطور.",
+  "problems": [
+   0.95,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "حجزت",
+    "heard": "hajazti",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ghurafihoo",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "حجزت",
+    "heard": "ḥajazti",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ġurafihi",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ليلتين",
+    "heard": "laylatayn",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "1b53ed51e69c791c",
+  "ar": "ليلة وحدة بس.",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "ليلة",
+    "heard": "laylihi",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "ليلة",
+    "heard": "laylehi",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "23606abbba9dc34a",
+  "ar": "حجزت ليلتين.",
+  "problems": [
+   0.95,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "حجزت",
+    "heard": "ḥajaztu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ليلتين",
+    "heard": "laylatayn",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "44ef1c7027f7e7e7",
+  "ar": "الرحلة يومين، ليلتين بالفندق.",
+  "problems": [
+   0.95,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "بالفندق",
+    "heard": "bil-fanda'",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الرحلة",
+    "heard": "ir-ruḥlih",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "يومين",
+    "heard": "yawmayn",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بالفندق",
+    "heard": "bil-funda'",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الرحلة",
+    "heard": "irḥadeh",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "50e0e67da0be84da",
+  "ar": "الرحلة يومين.",
+  "problems": [
+   0.9,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "الرحلة",
+    "heard": "irḥaleh",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الرحلة",
+    "heard": "ir-ruḥlih",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "يومين",
+    "heard": "yawmayn",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "5f1e833e4de00dd8",
+  "ar": "حجزت غرفة ليلتين، مع الفطور.",
+  "problems": [
+   0.95,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "حجزت",
+    "heard": "ḥajaztu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "غرفة",
+    "heard": "ġurafihi",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "ليلتين",
+    "heard": "laylatayn",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a371d1ab9116a005",
+  "ar": "حجزت ليلتين.",
+  "problems": [
+   1,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "حجزت",
+    "heard": "ḥajaztu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ليلتين",
+    "heard": "laylatayn",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "e5159a935f6f589f",
+  "ar": "كان في تلج، والدنيا برد. بس أخدت جاكيت.",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "أخدت",
+    "heard": "akhadtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "b2e87af2ca42a0f1",
+  "ar": "حجزت غرفة بفندق ليلتين.",
+  "problems": [
+   0.95,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "حجزت",
+    "heard": "hajaztu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بفندق",
+    "heard": "bi-fanda'a",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بفندق",
+    "heard": "bi-funda'a",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "غرفة",
+    "heard": "ghurafihi",
+    "kind": "other"
+   }
+  ]
+ },
+ {
+  "key": "26fb970419fc46c2",
+  "ar": "برأيي البحر أحلى، لأنّو الدنيا شوب.",
+  "problems": [
+   0.5,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "الدنيا",
+    "heard": "idnya",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ }
+]

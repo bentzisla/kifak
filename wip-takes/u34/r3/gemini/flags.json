@@ -1,0 +1,174 @@
+[
+ {
+  "key": "bf2cfc10ff8184f5.t1",
+  "ar": "بعد ساعة اقلب الطنجرة على الصينية. ما تخاف!",
+  "problems": [
+   0.9,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الطنجرة",
+    "heard": "eṭ-ṭangara",
+    "kind": "wrong_consonant"
+   },
+   {
+    "word": "الطنجرة",
+    "heard": "eT-Tangara",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "bf2cfc10ff8184f5.t2",
+  "ar": "بعد ساعة اقلب الطنجرة على الصينية. ما تخاف!",
+  "problems": [
+   0.9,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الطنجرة",
+    "heard": "eṭ-ṭangara",
+    "kind": "wrong_consonant"
+   },
+   {
+    "word": "الطنجرة",
+    "heard": "eT-Tangara",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "4b2cd30e0067726d.t1",
+  "ar": "بعد ساعة اقلبي الطنجرة على الصينية. ما تخافي!",
+  "problems": [
+   0.9,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الطنجرة",
+    "heard": "eṭ-ṭangara",
+    "kind": "wrong_consonant"
+   },
+   {
+    "word": "الطنجرة",
+    "heard": "eT-Tangara",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "4b2cd30e0067726d.t2",
+  "ar": "بعد ساعة اقلبي الطنجرة على الصينية. ما تخافي!",
+  "problems": [
+   0.9,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الطنجرة",
+    "heard": "eṭ-ṭangara",
+    "kind": "wrong_consonant"
+   },
+   {
+    "word": "الطنجرة",
+    "heard": "eT-Tangara",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "bf2cfc10ff8184f5.t3",
+  "ar": "بعد ساعة اقلب الطنجرة على الصينية. ما تخاف!",
+  "problems": [
+   0.85,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "الطنجرة",
+    "heard": "eṭ-ṭanjaro",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "الطنجرة",
+    "heard": "et-tanjaru",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": [
+   {
+    "word": "اقلب",
+    "heard": "i'lib [pause]",
+    "kind": "pause"
+   },
+   {
+    "word": "الصينية",
+    "heard": "siniyye",
+    "kind": "missing_or_extra_word"
+   }
+  ]
+ },
+ {
+  "key": "4b2cd30e0067726d.t3",
+  "ar": "بعد ساعة اقلبي الطنجرة على الصينية. ما تخافي!",
+  "problems": [
+   0.85,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "الطنجرة",
+    "heard": "eṭ-ṭanjaro",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "الطنجرة",
+    "heard": "et-tanjaru",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": [
+   {
+    "word": "اقلبي",
+    "heard": "i'lbi [pause]",
+    "kind": "pause"
+   },
+   {
+    "word": "الصينية",
+    "heard": "siniyye",
+    "kind": "missing_or_extra_word"
+   }
+  ]
+ }
+]

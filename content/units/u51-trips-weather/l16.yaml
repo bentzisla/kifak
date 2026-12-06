@@ -1,0 +1,141 @@
+id: u51.l16
+type: real_life
+titleHe: בקבלה של המלון
+newItems: []
+reviewItems:
+- c.biddi_ahjiz
+- w.ghurfe
+- w.leile
+- c.leilteen
+- w.funduq
+- c.waqqe3_hon
+- c.uktub_ismak
+exercises:
+- kind: tip_card
+  titleHe: בקבלה של המלון
+  bodyHe: |-
+    אתם מגיעים לקבלה של המלון, ורנא עובדת בדלפק. כך השיחה הולכת:
+    - אתם מבקשים: {ar:بدّي أحجز غرفة} (בִּדִּי אַחְגִ'ז ע'ֻרְפֶה) = אני רוצה להזמין חדר
+    - רנא שואלת: {ar:كم ليلة؟} (כַּם לֵילֶה) = כמה לילות? מילה במילה: "כמה לילה?", כי אחרי {ar:كم} (כַּם) המילה נשארת ביחיד
+    - אתם עונים: {ar:ليلة} (לֵילֶה) = לילה אחד, או {ar:ليلتين} (לֵילְתֵין) = שני לילות
+    - אתם שואלים על המחיר: {ar:قدّيش الليلة؟} (אַדֵּיש אִלְלֵילֶה) = כמה ללילה? מילה במילה: "כמה הלילה?"
+    - רנא עונה במספר, ומוסיפה: {ar:مع الفطور} (מַע אִלְפְטוּר) = עם ארוחת בוקר
+  examples:
+  - ar: أهلا وسهلا بالفندق!
+    heTranslit: אַהְלַן וּסַהְלַן בִּלְפֻנְדֻא!
+    meaningHe: ברוכים הבאים למלון!
+    speaker: rana
+- kind: dialogue
+  lines:
+  - speaker: rana
+    text:
+      ar: أهلا وسهلا بالفندق!
+      heTranslit: אַהְלַן וּסַהְלַן בִּלְפֻנְדֻא!
+  - speaker: user
+    text:
+      ar: أهلا. بدّي أحجز غرفة.
+      heTranslit: אַהְלַן. בִּדִּי אַחְגִ'ז ע'ֻרְפֶה.
+    userTask: say
+    hintHe: שלום. אני רוצה להזמין חדר.
+  - speaker: rana
+    text:
+      ar: أكيد. كم ليلة؟
+      heTranslit: אַכִּיד. כַּם לֵילֶה?
+  - speaker: user
+    text:
+      ar: ليلتين.
+      heTranslit: לֵילְתֵין.
+    userTask: select
+    options:
+    - ar: ليلتين.
+      heTranslit: לֵילְתֵין.
+    - ar: رحلة.
+      heTranslit: רִחְלֶה.
+    - ar: عم بتشتّي.
+      heTranslit: עַם בִּתְשַתִּי.
+    answer: 0
+    hintHe: שני לילות.
+  - speaker: rana
+    text:
+      ar: تمام. اكتب اسمك هون. / تمام. اكتبي اسمِك هون.
+      heTranslit: תַמַאם. אֻכְּתֹבּ אִסְמַכּ הוֹן. / תַמַאם. אֻכְּתְבִּי אִסְמִכּ הוֹן.
+      byGender:
+        m:
+          ar: تمام. اكتب اسمك هون.
+          heTranslit: תַמַאם. אֻכְּתֹבּ אִסְמַכּ הוֹן.
+        f:
+          ar: تمام. اكتبي اسمِك هون.
+          heTranslit: תַמַאם. אֻכְּתְבִּי אִסְמִכּ הוֹן.
+  - speaker: user
+    text:
+      ar: قدّيش الليلة؟
+      heTranslit: אַדֵּיש אִלְלֵילֶה?
+    userTask: tile_build
+    distractors:
+    - تلج
+    - جبل
+    hintHe: כמה ללילה?
+  - speaker: rana
+    text:
+      ar: خمسميّة شيكل، مع الفطور.
+      heTranslit: ח'ַמְסְמִיֶּה שֵיכֶּל, מַע אִלְפְטוּר.
+  - speaker: user
+    text:
+      ar: تمام. يسلمو!
+      heTranslit: תַמַאם. יִסְלַמוּ!
+    userTask: speak
+    hintHe: מצוין. תודה!
+- kind: listen_select
+  prompt:
+    ar: خمسميّة شيكل الليلة، مع الفطور.
+    heTranslit: ח'ַמְסְמִיֶּה שֵיכֶּל אִלְלֵילֶה, מַע אִלְפְטוּר.
+    speaker: rana
+  options:
+  - חמש מאות שקל ללילה, עם ארוחת בוקר.
+  - חמישים שקל ללילה.
+  - חמש מאות שקל לשני לילות.
+  - ארוחת הבוקר לא כלולה.
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: شير حجزت غرفة بحيفا ليلتين، مع الفطور.
+    heTranslit: שִׁיר חַגַ'זַת ע'ֻרְפֶה בְּחֵיפַא לֵילְתֵין, מַע אִלְפְטוּר.
+  options:
+  - שיר הזמינה חדר בחיפה לשני לילות, עם ארוחת בוקר.
+  - שיר הזמינה חדר לשני אנשים.
+  - שיר הייתה בחיפה שבועיים.
+  - שיר ביטלה את החדר.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: אני רוצה להזמין חדר לשני לילות
+  target:
+    ar: بدّي أحجز غرفة ليلتين.
+    heTranslit: בִּדִּי אַחְגִ'ז ע'ֻרְפֶה לֵילְתֵין.
+- kind: tile_build
+  promptHe: כמה ללילה?
+  answer:
+    ar: قدّيش الليلة؟
+    heTranslit: אַדֵּיש אִלְלֵילֶה?
+  distractors:
+  - رحلة
+  - فندق
+- kind: type_ar
+  promptHe: לילה (אחד)
+  answers:
+  - ليلة
+- kind: say_he_to_ar
+  promptHe: מי אחרון (בתור)?
+  target:
+    ar: مين آخر واحد؟
+    heTranslit: מִין אַאח'ִר וַאחַד?
+- kind: speak_respond
+  questionAudio:
+    ar: كم ليلة؟
+    heTranslit: כַּם לֵילֶה?
+    speaker: rana
+  expected:
+  - ar: ليلتين.
+    heTranslit: לֵילְתֵין.
+  - ar: ليلة وحدة بس.
+    heTranslit: לֵילֶה וַחְדֶה בַּס.
+  promptHe: 'פקידת הקבלה שואלת כמה לילות. {ענה|עני}: שני לילות.'

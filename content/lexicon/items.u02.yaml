@@ -64,6 +64,13 @@ items:
   msaContrast:
     ar: ما اسمُك؟
     note: בכתב ובעיתונים
+  hearAlso:
+  - ar: شسمك؟
+    heTranslit: שִסְמַכּ?
+    region: בדיבור מהיר (יחידה 46); התשובה הנדרשת הצורה המלאה
+  - ar: شسمِك؟
+    heTranslit: שִסְמִכּ?
+    region: בדיבור מהיר (יחידה 46); התשובה הנדרשת הצורה המלאה
   audio:
   - voiceId: samira
     file: c.shu_ismak.samira.m4a

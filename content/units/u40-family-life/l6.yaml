@@ -1,0 +1,156 @@
+id: u40.l6
+type: frame
+titleHe: הקרובים
+newItems:
+- w.qaraayeb
+- c.bint_khaali
+- c.ibn_akhooy
+- w.kanne
+- w.sihr
+- w.to2am
+- w.silfe
+reviewItems:
+- w.eele
+- c.ibn_khali
+- w.axuuy
+- w.ibni
+- w.bint
+- c.mart_akhooy
+- c.jooz_ukhti
+- w.saakin
+- w.haifa
+- w.zghir
+- w.sana
+- w.sura
+- w.masna3
+- w.walad
+- w.khali
+- c.byishtghil
+- w.hunak
+- w.sinteen
+exercises:
+- kind: intro_card
+  item: w.qaraayeb
+- kind: intro_card
+  item: c.bint_khaali
+- kind: listen_select
+  prompt:
+    ar: عندنا قرايب كتير بحيفا، وبنت خالي ساكنة هناك.
+    heTranslit: עִנְדְנַא אַרַאיֵבּ כְּתִיר בְּחֵיפַא, וּבִּנְת ח'ַאלִי סַאכְּנֶה הֻנַאכּ.
+    speaker: umm_samir
+  options:
+  - יש לנו הרבה קרובים בחיפה, ובת הדוד שלי גרה שם.
+  - יש לנו הרבה שכנים בחיפה, ובת הדוד שלי גרה שם.
+  - אין לנו קרובים בחיפה, רק בת הדוד שלי.
+  - יש לנו הרבה קרובים בעכו, ובן הדוד שלי גר שם.
+  answer: 0
+  explainHe: |-
+    {ar:قرايب} (אַרַאיֵבּ) = קרובי משפחה. היא מאותו שורש של {ar:قريب} (אַרִיבּ) = קרוב, בדיוק כמו "קרובים" בעברית.
+    {ar:بنت خالي} (בִּנְת ח'ַאלִי) = בת הדוד שלי, הבת של אח של אמא.
+- kind: intro_card
+  item: c.ibn_akhooy
+- kind: tip_card
+  titleHe: בת הדוד, האחיין
+  bodyHe: |-
+    מה שמבלבל: בערבית אין מילה אחת ל"בן דוד" או ל"אחיין". אומרים של מי הוא הבן או הבת:
+    - {ar:ابن خالي} (אִבְּן ח'ַאלִי) = בן הדוד שלי. מילה במילה: "הבן של הדוד שלי". {ar:خالي} (ח'ַאלִי) הוא אח של אמא.
+    - {ar:بنت خالي} (בִּנְת ח'ַאלִי) = בת הדוד שלי. מילה במילה: "הבת של הדוד שלי".
+    - {ar:ابن أخوي} (אִבְּן אַח'וּי) = האחיין שלי. מילה במילה: "הבן של אחי".
+    - {ar:بنت أخوي} (בִּנְת אַח'וּי) = האחיינית שלי. מילה במילה: "הבת של אחי".
+  examples:
+  - ar: بنت خالي ساكنة بحيفا.
+    heTranslit: בִּנְת ח'ַאלִי סַאכְּנֶה בְּחֵיפַא.
+    meaningHe: בת הדוד שלי גרה בחיפה.
+    speaker: samira
+  - ar: ابن أخوي زغير، عمرو سنتين.
+    heTranslit: אִבְּן אַח'וּי זְע'ִיר, עֻמְרוֹ סִנְתֵין.
+    meaningHe: האחיין שלי קטן, הוא בן שנתיים.
+    speaker: karim
+- kind: intro_card
+  item: w.kanne
+- kind: intro_card
+  item: w.sihr
+- kind: read_select
+  prompt:
+    ar: كنّتي ساكنة معنا، وصهري بيشتغل بحيفا.
+    heTranslit: כַּנְּתִי סַאכְּנֶה מַעְנַא, וּצִהְרִי בִּישְתְע'ֵל בְּחֵיפַא.
+    speaker: abu_samir
+  options:
+  - כלתי גרה איתנו, והחתן שלי עובד בחיפה.
+  - הבת שלי גרה איתנו, והבן שלי עובד בחיפה.
+  - חמותי גרה איתנו, והגיס שלי עובד בחיפה.
+  - כלתי עובדת בחיפה, והחתן שלי גר איתנו.
+  answer: 0
+  explainHe: |-
+    {ar:كنّتي} (כַּנְּתִי) = הכלה שלי, אשתו של הבן. {ar:صهري} (צִהְרִי) = החתן שלי, בעלה של הבת.
+    מה שמבלבל: בעברית "כלה" ו"חתן" הם גם בחתונה וגם במשפחה. בערבית בחתונה אומרים {ar:عروس} (עַרוּס) ו-{ar:عريس} (עַרִיס), ובמשפחה {ar:كنّة} (כַּנֶּה) ו-{ar:صهر} (צִהְר).
+- kind: intro_card
+  item: w.to2am
+- kind: intro_card
+  item: w.silfe
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: قرايب
+      heTranslit: אַרַאיֵבּ
+    he: קרובי משפחה
+  - ar:
+      ar: كنّة
+      heTranslit: כַּנֶּה
+    he: כלה (אשת הבן)
+  - ar:
+      ar: صهر
+      heTranslit: צִהְר
+    he: חתן (בעל הבת)
+  - ar:
+      ar: سلفة
+      heTranslit: סִלְפֶה
+    he: גיסה (אשת אחי הבעל)
+  - ar:
+      ar: ابن أخوي
+      heTranslit: אִבְּן אַח'וּי
+    he: האחיין שלי
+- kind: tile_build
+  promptHe: האחיין שלי והאחיינית שלי תאומים
+  answer:
+    ar: ابن أخوي وبنت أخوي توأم.
+    heTranslit: אִבְּן אַח'וּי וּבִּנְת אַח'וּי תוֹאַם.
+  distractors:
+  - صهر
+  - كنّة
+- kind: listen_type
+  audio:
+    ar: بنت خالي عندها توأم، ولد وبنت.
+    heTranslit: בִּנְת ח'ַאלִי עִנְדְהַא תוֹאַם, וַלַד וּבִּנְת.
+    speaker: karim
+  answers:
+  - بنت خالي عندها توأم ولد وبنت
+  - بنت خالي عندها توم ولد وبنت
+  meaningHe: (כרים) לבת הדוד שלי יש תאומים, בן ובת.
+- kind: type_ar
+  promptHe: כלה (אשתו של הבן)
+  answers:
+  - كنّة
+  answersTranslit:
+  - כנה
+- kind: say_he_to_ar
+  promptHe: יש לי הרבה קרובים בנצרת
+  target:
+    ar: عندي قرايب كتير بالناصرة.
+    heTranslit: עִנְדִי אַרַאיֵבּ כְּתִיר בִּנַּאצְרַה.
+- kind: say_he_to_ar
+  promptHe: החתן שלי (בעלה של הבת) מחיפה, והוא עובד במפעל
+  target:
+    ar: صهري من حيفا، وبيشتغل بمصنع.
+    heTranslit: צִהְרִי מִן חֵיפַא, וּבִּישְתְע'ֵל בְּמַצְנַע.
+- kind: speak_respond
+  questionAudio:
+    ar: مين هاي اللي بالصورة؟
+    heTranslit: מִין הַאי אִלִּי בִּצּוּרַה?
+    speaker: umm_samir
+  expected:
+  - ar: هاي بنت خالي.
+    heTranslit: הַאי בִּנְת ח'ַאלִי.
+  - ar: هاي بنت خالي من حيفا.
+    heTranslit: הַאי בִּנְת ח'ַאלִי מִן חֵיפַא.
+  promptHe: 'אום סמיר מצביעה על אישה בתמונה ושואלת מי זאת. {ענה|עני}: זאת בת הדוד שלי.'

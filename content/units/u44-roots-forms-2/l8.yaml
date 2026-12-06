@@ -1,0 +1,133 @@
+id: u44.l8
+type: grammar
+titleHe: נשבר מעצמו
+newItems: []
+reviewItems:
+- c.kasart
+- c.inkasar
+- c.inkasrat
+- c.inbasatt_ana
+- c.inqat3at_elkahraba
+exercises:
+- kind: tip_card
+  titleHe: זה לא אני, זה נשבר
+  bodyHe: |-
+    {ar:مين كسر الكاسة؟} (מִין כַּסַר אִלְכַּאסֶה) = מי שבר את הכוס? יש שתי תשובות, ואותן שתי תשובות יש גם בעברית:
+    - {ar:كسرت الكاسة} (כַּסַרְת אִלְכַּאסֶה) = שברתי את הכוס. אני עשיתי את זה.
+    - {ar:الكاسة انكسرت} (אִלְכַּאסֶה אִנְכַּסְרַת) = הכוס נשברה. היא נשברה מעצמה, ואף אחד לא אשם.
+    מה שמבלבל: הסוף של הפועל מתאים למילה בערבית, ולא למילה בעברית. {ar:كاسة} (כַּאסֶה) = כוס היא נקבה, ולכן {ar:انكسرت} (אִנְכַּסְרַת). אבל {ar:صحن} (צַחְן) = צלחת הוא זכר בערבית, ולכן {ar:الصحن انكسر} (אִצַּחְן אִנְכַּסַר). מילה במילה: "הצלחת נשבר".
+  examples:
+  - ar: الكاسة انكسرت!
+    heTranslit: אִלְכַּאסֶה אִנְכַּסְרַת!
+    meaningHe: הכוס נשברה!
+    speaker: judy
+  - ar: مين كسر الكاسة؟
+    heTranslit: מִין כַּסַר אִלְכַּאסֶה?
+    meaningHe: מי שבר את הכוס?
+    speaker: umm_samir
+- kind: listen_select
+  prompt:
+    ar: مين كسر الكاسة؟ كانت جديدة!
+    heTranslit: מִין כַּסַר אִלְכַּאסֶה? כַּאנַת ג'דִידֶה!
+    speaker: umm_samir
+  options:
+  - מי שבר את הכוס? היא הייתה חדשה!
+  - איפה הכוס? היא הייתה חדשה!
+  - הכוס נשברה, אבל היא הייתה ישנה.
+  - מי רוצה כוס חדשה?
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: الصحن انكسر.
+    heTranslit: אִצַּחְן אִנְכַּסַר.
+    speaker: judy
+  gapIndex: 1
+  options:
+  - انكسر
+  - انكسرت
+  - كسرت
+  answer: 0
+  meaningHe: הצלחת נשברה.
+  explainHe: |-
+    בעברית "צלחת" היא נקבה, אבל בערבית {ar:صحن} (צַחְן) הוא זכר, ולכן {ar:انكسر} (אִנְכַּסַר). מילה במילה: "הצלחת נשבר".
+    {ar:انكسرت} (אִנְכַּסְרַת) מתאימה למילה שהיא נקבה, כמו {ar:كاسة} (כַּאסֶה) = כוס. ו-{ar:كسرت} (כַּסַרְת) = שברתי.
+- kind: tile_build
+  promptHe: הכוס נשברה
+  answer:
+    ar: الكاسة انكسرت.
+    heTranslit: אִלְכַּאסֶה אִנְכַּסְרַת.
+  distractors:
+  - كسرت
+  - انكسر
+- kind: say_he_to_ar
+  promptHe: שברתי את הצלחת
+  target:
+    ar: كسرت الصحن.
+    heTranslit: כַּסַרְת אִצַּחְן.
+- kind: translate_select
+  promptHe: הטלפון נשבר
+  options:
+  - ar: التلفون انكسر.
+    heTranslit: אִתִּלִפוֹן אִנְכַּסַר.
+  - ar: كسرت التلفون.
+    heTranslit: כַּסַרְת אִתִּלִפוֹן.
+  - ar: التلفون ما بيشتغل.
+    heTranslit: אִתִּלִפוֹן מַא בִּישְתְע'ֵל.
+  - ar: غيّرت التلفون.
+    heTranslit: ע'ַיַּרְת אִתִּלִפוֹן.
+  answer: 0
+- kind: tile_build
+  promptHe: מי שבר את הכוס?
+  answer:
+    ar: مين كسر الكاسة؟
+    heTranslit: מִין כַּסַר אִלְכַּאסֶה?
+  distractors:
+  - انكسرت
+  - صحن
+- kind: say_he_to_ar
+  promptHe: הצלחת נשברה במטבח
+  target:
+    ar: الصحن انكسر بالمطبخ.
+    heTranslit: אִצַּחְן אִנְכַּסַר בִּלְמַטְבַּח'.
+- kind: type_ar
+  promptHe: נשבר
+  answers:
+  - انكسر
+  answersTranslit:
+  - אנכסר
+- kind: tile_build
+  promptHe: החשמל נפל, והטלפון לא עובד
+  answer:
+    ar: انقطعت الكهربا، والتلفون ما بيشتغل.
+    heTranslit: אִנְאַטְעַת אִלְכַּהְרַבַּא, וּאִתִּלִפוֹן מַא בִּישְתְע'ֵל.
+  distractors:
+  - انكسر
+  - شمعة
+- kind: say_he_to_ar
+  promptHe: נהניתי מאוד
+  target:
+    ar: انبسطت كتير.
+    heTranslit: אִנְבַּסַטְת כְּתִיר.
+- kind: speak
+  target:
+    ar: الكاسة انكسرت.
+    heTranslit: אִלְכַּאסֶה אִנְכַּסְרַת.
+  promptHe: 'אמרו בקול: הכוס נשברה.'
+- kind: speak_respond
+  questionAudio:
+    ar: مين كسر الكاسة؟
+    heTranslit: מִין כַּסַר אִלְכַּאסֶה?
+    speaker: umm_samir
+  expected:
+  - ar: أنا كسرتها، آسف. / أنا كسرتها، آسفة.
+    heTranslit: אַנַא כַּסַרְתְהַא, אַאסֵף. / אַנַא כַּסַרְתְהַא, אַאסְפֶה.
+    byGender:
+      m:
+        ar: أنا كسرتها، آسف.
+        heTranslit: אַנַא כַּסַרְתְהַא, אַאסֵף.
+      f:
+        ar: أنا كسرتها، آسفة.
+        heTranslit: אַנַא כַּסַרְתְהַא, אַאסְפֶה.
+  - ar: الكاسة انكسرت.
+    heTranslit: אִלְכַּאסֶה אִנְכַּסְרַת.
+  promptHe: 'אום סמיר שואלת מי שבר את הכוס. {ענה|עני}: הכוס נשברה.'

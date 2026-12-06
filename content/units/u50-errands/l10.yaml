@@ -1,0 +1,157 @@
+id: u50.l10
+type: story
+titleHe: יום בעירייה
+newItems: []
+reviewItems:
+- w.baladiyye
+- c.ween_eddor
+- c.meen_akhir_wahad
+- c.naa2esni_wara2a
+- c.irja3_bukra
+- w.wara2a
+- c.waqqe3_hon
+- c.saarli_sa3a_bastanna
+exercises:
+- kind: story
+  titleHe: יום בעירייה
+  sceneHe: בוקר בעירייה בעכו. אבו סמיר צריך מסמך לבית הקפה, וסמירה באה לעזור לו.
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: يا الله، شو في ناس! وين الدور؟
+      heTranslit: יַא אַלְלַה, שוּ פִי נַאס! וֵין אִדּוֹר?
+    phrases:
+    - ar: يا الله، شو في ناس!
+      he: אוי, כמה אנשים!
+    - ar: وين الدور؟
+      he: איפה התור?
+  - speaker: samira
+    text:
+      ar: هون. مين آخر واحد؟
+      heTranslit: הוֹן. מִין אַאח'ִר וַאחַד?
+    phrases:
+    - ar: هون.
+      he: כאן.
+    - ar: مين آخر واحد؟
+      he: מי אחרון?
+    check:
+      kind: build
+      distractors:
+      - ورقة
+      - طرد
+  - speaker: abu_samir
+    text:
+      ar: صارلي ساعة بستنّى.
+      heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא.
+    phrases:
+    - ar: صارلي ساعة بستنّى.
+      he: אני מחכה כבר שעה.
+  - speaker: samira
+    text:
+      ar: ما تزعل. إجا دورك!
+      heTranslit: מַא תִזְעַל. אִגַ'א דוֹרַכּ!
+    phrases:
+    - ar: ما تزعل.
+      he: אל תכעס.
+    - ar: إجا دورك!
+      he: הגיע התור שלך!
+  - speaker: abu_samir
+    text:
+      ar: بدّي أعمل ورقة للشغل.
+      heTranslit: בִּדִּי אַעְמַל וַרַאַה לִלְשֻׁע'וֹל.
+    phrases:
+    - ar: بدّي أعمل ورقة للشغل.
+      he: אני צריך להוציא מסמך לעבודה.
+    check:
+      kind: meaning
+      promptHe: מה אבו סמיר צריך?
+      optionsHe:
+      - מסמך לעבודה
+      - חשבון בבנק
+      - חבילה מהדואר
+      - תור לרופא
+      answer: 0
+  - speaker: samira
+    text:
+      ar: 'الموظّف قال: ناقصك ورقة.'
+      heTranslit: 'אִלְמְוַט''ַּף אַאל: נַאאְצַכּ וַרַאַה.'
+    phrases:
+    - ar: 'الموظّف قال:'
+      he: 'הפקיד אמר:'
+    - ar: ناقصك ورقة.
+      he: חסר לך מסמך.
+  - speaker: abu_samir
+    text:
+      ar: شو؟ ناقصني ورقة؟ مش معقول!
+      heTranslit: שוּ? נַאאְצְנִי וַרַאַה? מִש מַעְאוּל!
+    phrases:
+    - ar: شو؟ ناقصني ورقة؟
+      he: מה? חסר לי מסמך?
+    - ar: مش معقول!
+      he: לא ייאמן!
+  - speaker: samira
+    text:
+      ar: 'قال: ارجع بكرا مع الورقة.'
+      heTranslit: 'אַאל: אִרְגַ''ע בֻּכְּרַא מַע אִלְוַרַאַה.'
+    phrases:
+    - ar: 'قال:'
+      he: 'הוא אמר:'
+    - ar: ارجع بكرا مع الورقة.
+      he: תחזור מחר עם המסמך.
+    check:
+      kind: meaning
+      promptHe: מה הפקיד אמר?
+      optionsHe:
+      - לחזור מחר עם המסמך
+      - לחתום כאן
+      - לחכות עוד שעה
+      - ללכת לבנק
+      answer: 0
+  - speaker: abu_samir
+    text:
+      ar: طيّب... بكرا بجي كمان مرّة.
+      heTranslit: טַיֶּבּ... בֻּכְּרַא בַּגִ'י כַּמַאן מַרַּה.
+    phrases:
+    - ar: طيّب...
+      he: טוב...
+    - ar: بكرا بجي كمان مرّة.
+      he: מחר אבוא שוב.
+    check:
+      kind: reply
+      distractors:
+      - ar: ألف مبروك!
+        heTranslit: אַלְף מַבְּרוּכּ!
+      - ar: وصل الطرد.
+        heTranslit: וִצֵל אִטַּרְד.
+  - speaker: samira
+    text:
+      ar: ولا يهمّك. أنا معك.
+      heTranslit: וַלַא יְהִמַּכּ. אַנַא מַעַכּ.
+    phrases:
+    - ar: ولا يهمّك.
+      he: אל תדאג, אבא.
+    - ar: أنا معك.
+      he: אני איתך.
+- kind: translate_select
+  promptHe: למה אבו סמיר צריך לחזור מחר?
+  options:
+  - ar: ناقصو ورقة.
+    heTranslit: נַאאְצוֹ וַרַאַה.
+  - ar: البلديّة بعيدة.
+    heTranslit: אִלְבַּלַדִיֶּה בְּעִידֶה.
+  - ar: ما معو هويّة.
+    heTranslit: מַא מַעוֹ הֻוִיֶּה.
+  - ar: ما في موظّف.
+    heTranslit: מַא פִי מְוַט'ַּף.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: ناقصني ورقة! شو بعمل هلّق؟
+    heTranslit: נַאאְצְנִי וַרַאַה! שוּ בַּעְמַל הַלַּא?
+    speaker: abu_samir
+  expected:
+  - ar: ارجع بكرا مع الورقة.
+    heTranslit: אִרְגַ'ע בֻּכְּרַא מַע אִלְוַרַאַה.
+  - ar: ولا يهمّك. أنا معك.
+    heTranslit: וַלַא יְהִמַּכּ. אַנַא מַעַכּ.
+  promptHe: 'אבו סמיר שואל מה לעשות עכשיו. {ענה|עני} כמו סמירה: תחזור מחר עם המסמך.'

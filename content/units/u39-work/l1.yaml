@@ -1,0 +1,144 @@
+id: u39.l1
+type: frame
+titleHe: אני מחפש עבודה
+newItems:
+- g.job_search
+- c.bdawwer_3ala_shughol
+- w.muqaabale
+- c.3indi_muqaabale
+- w.khibre
+- c.3indi_khibre
+- c.ma_3indi_khibre
+reviewItems:
+- w.shughol
+- c.bdawwer_3ala
+- c.shu_shughlak
+- f.bashtghil_X
+- w.seef
+- w.bukra
+- w.shirke
+exercises:
+- kind: intro_card
+  item: g.job_search
+- kind: tip_card
+  titleHe: מחפשים עבודה
+  bodyHe: |-
+    רוצים לספר שמחפשים עבודה. כבר מכירים את {ar:بدوّر على} (בְּדַוֵּר עַלַא) = אני מחפש, ואחריה בא מה שמחפשים:
+    - {ar:بدوّر على شغل} (בְּדַוֵּר עַלַא שֻׁע'וֹל) = אני מחפש עבודה. מילה במילה: "אני מחפש על עבודה".
+    מה שמבלבל: בעברית מחפשים "את" משהו, ובערבית מחפשים "על" משהו. לכן אי אפשר לוותר על {ar:على} (עַלַא).
+    ומה שכבר יש לכם אומרים עם {ar:عندي} (עִנְדִי) = יש לי:
+    - {ar:عندي مقابلة} (עִנְדִי מֻאַאבְּלֶה) = יש לי ראיון
+    - {ar:عندي خبرة} (עִנְדִי חִ'בְּרַה) = יש לי ניסיון
+    {ar:مقابلة} (מֻאַאבְּלֶה) היא מאותו שורש של {ar:قابلت} (אַאבַּלְת) = פגשתי: ראיון הוא פגישה.
+  examples:
+  - ar: بدوّر على شغل بالصيف.
+    heTranslit: בְּדַוֵּר עַלַא שֻׁע'וֹל בִּצֵּיף.
+    meaningHe: אני מחפש עבודה בקיץ.
+    speaker: majd
+  - ar: بكرا عندي مقابلة.
+    heTranslit: בֻּכְּרַא עִנְדִי מֻאַאבְּלֶה.
+    meaningHe: מחר יש לי ראיון.
+    speaker: samira
+- kind: intro_card
+  item: c.bdawwer_3ala_shughol
+- kind: listen_select
+  prompt:
+    ar: بدوّر على شغل بالصيف.
+    heTranslit: בְּדַוֵּר עַלַא שֻׁע'וֹל בִּצֵּיף.
+    speaker: majd
+  options:
+  - אני מחפש עבודה בקיץ.
+  - אני עובד בקיץ.
+  - אין לי עבודה בחורף.
+  - אני מחפש את החבר שלי.
+  answer: 0
+- kind: intro_card
+  item: w.muqaabale
+- kind: intro_card
+  item: c.3indi_muqaabale
+- kind: fill_gap
+  sentence:
+    ar: بكرا عندي مقابلة بالمستشفى.
+    heTranslit: בֻּכְּרַא עִנְדִי מֻאַאבְּלֶה בִּלְמֻסְתַשְׁפַא.
+    speaker: samira
+  gapIndex: 2
+  options:
+  - مقابلة
+  - خبرة
+  - شغل
+  answer: 0
+  meaningHe: מחר יש לי ראיון בבית החולים.
+  explainHe: |-
+    {ar:مقابلة} (מֻאַאבְּלֶה) = ראיון: קובעים אותו ליום מסוים, כמו "מחר".
+    {ar:خبرة} (חִ'בְּרַה) = ניסיון, ו-{ar:شغل} (שֻׁע'וֹל) = עבודה.
+- kind: intro_card
+  item: w.khibre
+- kind: intro_card
+  item: c.3indi_khibre
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مقابلة
+      heTranslit: מֻאַאבְּלֶה
+    he: ראיון
+  - ar:
+      ar: خبرة
+      heTranslit: חִ'בְּרַה
+    he: ניסיון
+  - ar:
+      ar: شغل
+      heTranslit: שֻׁע'וֹל
+    he: עבודה
+  - ar:
+      ar: شركة
+      heTranslit: שִרְכֶּה
+    he: חברה
+  - ar:
+      ar: بكرا
+      heTranslit: בֻּכְּרַא
+    he: מחר
+- kind: intro_card
+  item: c.ma_3indi_khibre
+- kind: translate_select
+  promptHe: אין לי ניסיון
+  options:
+  - ar: ما عندي خبرة
+    heTranslit: מַא עִנְדִי חִ'בְּרַה
+  - ar: عندي خبرة
+    heTranslit: עִנְדִי חִ'בְּרַה
+  - ar: عندي مقابلة
+    heTranslit: עִנְדִי מֻאַאבְּלֶה
+  - ar: ما عندي شغل
+    heTranslit: מַא עִנְדִי שֻׁע'וֹל
+  answer: 0
+- kind: tile_build
+  promptHe: אני מחפש עבודה
+  answer:
+    ar: بدوّر على شغل.
+    heTranslit: בְּדַוֵּר עַלַא שֻׁע'וֹל.
+  distractors:
+  - خبرة
+  - مقابلة
+- kind: speak
+  target:
+    ar: عندي خبرة.
+    heTranslit: עִנְדִי חִ'בְּרַה.
+  promptHe: 'אמרו בקול: יש לי ניסיון.'
+- kind: speak_respond
+  questionAudio:
+    ar: شو بتعمل هلّق؟ / شو بتعملي هلّق؟
+    heTranslit: שוּ בְּתַעְמַל הַלַּא? / שוּ בְּתַעְמַלִי הַלַּא?
+    speaker: karim
+    byGender:
+      m:
+        ar: شو بتعمل هلّق؟
+        heTranslit: שוּ בְּתַעְמַל הַלַּא?
+      f:
+        ar: شو بتعملي هلّق؟
+        heTranslit: שוּ בְּתַעְמַלִי הַלַּא?
+  expected:
+  - ar: بدوّر على شغل.
+    heTranslit: בְּדַוֵּר עַלַא שֻׁע'וֹל.
+  - ar: بدوّر على شغل، وبكرا عندي مقابلة.
+    heTranslit: בְּדַוֵּר עַלַא שֻׁע'וֹל, וּבֻּכְּרַא עִנְדִי מֻאַאבְּלֶה.
+  promptHe: 'כרים שואל מה {אתה עושה|את עושה} עכשיו. {ענה|עני}: אני מחפש עבודה.'

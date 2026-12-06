@@ -1,0 +1,137 @@
+id: u40.l4
+type: intro
+titleHe: הזמינו אותנו לחתונה
+newItems:
+- c.3azamoona
+- w.ma3zoom
+- w.badle
+- c.shu_albas
+- c.alf_mabrook
+reviewItems:
+- w.3irs
+- w.fustaan
+- w.hdiyye
+- c.3u2baal_3indak
+- w.hafle
+- w.jdeed
+- c.mabrook
+exercises:
+- kind: tip_card
+  titleHe: מוזמנים לחתונה
+  bodyHe: |-
+    הזמינו אתכם לחתונה, ועכשיו צריך להתכונן:
+    - {ar:عزمونا على العرس} (עַזַמוּנַא עַלַא אִלְעֻרְס) = הזמינו אותנו לחתונה. מילה במילה: "הזמינו־אותנו על החתונה".
+    - {ar:أنا معزوم} (אַנַא מַעְזוּם) = אני מוזמן. לאישה: {ar:أنا معزومة} (אַנַא מַעְזוּמֶה). זאת אותה משפחת מילים: מי שהזמינו אותו הוא מוזמן.
+    - {ar:شو ألبس؟} (שוּ אַלְבַּס) = מה ללבוש? מילה במילה: "מה אלבש?"
+    ולזוג מברכים {ar:ألف مبروك} (אַלְף מַבְּרוּכּ) = אלף מזל טוב.
+  examples:
+  - ar: عزمونا على العرس!
+    heTranslit: עַזַמוּנַא עַלַא אִלְעֻרְס!
+    meaningHe: הזמינו אותנו לחתונה!
+    speaker: samira
+- kind: intro_card
+  item: c.3azamoona
+- kind: intro_card
+  item: w.ma3zoom
+- kind: listen_select
+  prompt:
+    ar: أنا معزومة على عرس بالناصرة!
+    heTranslit: אַנַא מַעְזוּמֶה עַלַא עֻרְס בִּנַּאצְרַה!
+    speaker: shir
+  options:
+  - אני מוזמנת לחתונה בנצרת!
+  - אני מזמינה אותך לחתונה.
+  - הייתי בחתונה בנצרת.
+  - החתונה בחיפה.
+  answer: 0
+- kind: intro_card
+  item: w.badle
+- kind: intro_card
+  item: c.shu_albas
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بدلة
+      heTranslit: בַּדְלֶה
+    he: חליפה
+  - ar:
+      ar: فستان
+      heTranslit: פֻסְתַאן
+    he: שמלה
+  - ar:
+      ar: معزوم
+      heTranslit: מַעְזוּם
+    he: מוזמן
+  - ar:
+      ar: عزمونا
+      heTranslit: עַזַמוּנַא
+    he: הזמינו אותנו
+- kind: intro_card
+  item: c.alf_mabrook
+- kind: translate_select
+  promptHe: מה ללבוש לחתונה?
+  options:
+  - ar: شو ألبس على العرس؟
+    heTranslit: שוּ אַלְבַּס עַלַא אִלְעֻרְס?
+  - ar: إيمتى العرس؟
+    heTranslit: אֵימְתַא אִלְעֻרְס?
+  - ar: مين العريس؟
+    heTranslit: מִין אִלְעַרִיס?
+  - ar: وين العرس؟
+    heTranslit: וֵין אִלְעֻרְס?
+  answer: 0
+- kind: tile_build
+  promptHe: הזמינו אותנו לחתונה
+  answer:
+    ar: عزمونا على العرس.
+    heTranslit: עַזַמוּנַא עַלַא אִלְעֻרְס.
+  distractors:
+  - بدلة
+  - حامل
+- kind: say_he_to_ar
+  promptHe: מה ללבוש?
+  target:
+    ar: شو ألبس؟
+    heTranslit: שוּ אַלְבַּס?
+- kind: say_he_to_ar
+  promptHe: '{אני מוזמן|אני מוזמנת} לחתונה'
+  target:
+    ar: أنا معزوم على العرس. / أنا معزومة على العرس.
+    heTranslit: אַנַא מַעְזוּם עַלַא אִלְעֻרְס. / אַנַא מַעְזוּמֶה עַלַא אִלְעֻרְס.
+    byGender:
+      m:
+        ar: أنا معزوم على العرس.
+        heTranslit: אַנַא מַעְזוּם עַלַא אִלְעֻרְס.
+      f:
+        ar: أنا معزومة على العرس.
+        heTranslit: אַנַא מַעְזוּמֶה עַלַא אִלְעֻרְס.
+- kind: speak
+  target:
+    ar: ألف مبروك!
+    heTranslit: אַלְף מַבְּרוּכּ!
+  promptHe: 'אמרו בקול לחתן: אלף מזל טוב!'
+- kind: speak_respond
+  questionAudio:
+    ar: إنتَ معزوم على العرس؟ / إنتِ معزومة على العرس؟
+    heTranslit: אִנְתֶה מַעְזוּם עַלַא אִלְעֻרְס? / אִנְתִ מַעְזוּמֶה עַלַא אִלְעֻרְס?
+    speaker: samira
+    byGender:
+      m:
+        ar: إنتَ معزوم على العرس؟
+        heTranslit: אִנְתֶה מַעְזוּם עַלַא אִלְעֻרְס?
+      f:
+        ar: إنتِ معزومة على العرس؟
+        heTranslit: אִנְתִ מַעְזוּמֶה עַלַא אִלְעֻרְס?
+  expected:
+  - ar: آه، أنا معزوم! بس شو ألبس؟ / آه، أنا معزومة! بس شو ألبس؟
+    heTranslit: אַהּ, אַנַא מַעְזוּם! בַּס שוּ אַלְבַּס? / אַהּ, אַנַא מַעְזוּמֶה! בַּס שוּ אַלְבַּס?
+    byGender:
+      m:
+        ar: آه، أنا معزوم! بس شو ألبس؟
+        heTranslit: אַהּ, אַנַא מַעְזוּם! בַּס שוּ אַלְבַּס?
+      f:
+        ar: آه، أنا معزومة! بس شو ألبس؟
+        heTranslit: אַהּ, אַנַא מַעְזוּמֶה! בַּס שוּ אַלְבַּס?
+  - ar: آه، عزمونا.
+    heTranslit: אַהּ, עַזַמוּנַא.
+  promptHe: 'סמירה שואלת אם {אתה מוזמן|את מוזמנת} לחתונה. {ענה|עני}: כן! אבל מה ללבוש?'
