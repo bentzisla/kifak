@@ -1,0 +1,132 @@
+[
+ {
+  "key": "b5a0f3c3f6290ee2",
+  "take": 1,
+  "file": "b5a0f3c3f6290ee2.t1.mp3",
+  "text": "بدوّر على شغل، عِنْدِي مأابلِهْ، عِنْدِي خبرة",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:03.725Z"
+ },
+ {
+  "key": "acd2fceede51f6fe",
+  "take": 1,
+  "file": "acd2fceede51f6fe.t1.mp3",
+  "text": "معاش، دوام كامل، نصّ دوام، شيفتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:04.773Z"
+ },
+ {
+  "key": "fed4a6da28701600",
+  "take": 1,
+  "file": "fed4a6da28701600.t1.mp3",
+  "text": "لَأَيْتْ شغل، أخدتْ ترأيِهْ، تَرَكْتْ إشُّغُلْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:06.158Z"
+ },
+ {
+  "key": "fc284f04c16b4664",
+  "take": 1,
+  "file": "fc284f04c16b4664.t1.mp3",
+  "text": "لَأَيْتْ شغل عِنْدْ أبو سمير!",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:07.084Z"
+ },
+ {
+  "key": "da5453fee77fa4c6",
+  "take": 1,
+  "file": "da5453fee77fa4c6.t1.mp3",
+  "text": "اِلْكَهْرَبْجِي بِيجِي بُكْرَا الصُّبْحْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:08.158Z"
+ },
+ {
+  "key": "1808f3c1d29af58a",
+  "take": 1,
+  "file": "1808f3c1d29af58a.t1.mp3",
+  "text": "جِبْتْ مَوَاسِرْجِي، وْهَلَّأْ كُلّ إِشِي تَمَامْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:09.363Z"
+ },
+ {
+  "key": "4c4fe0f0d5fb7218",
+  "take": 1,
+  "file": "4c4fe0f0d5fb7218.t1.mp3",
+  "text": "ما في مشكلِهْ. نصّ دوام، الصُّبْحْ بس.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:10.416Z"
+ },
+ {
+  "key": "a8e6106ec9856522",
+  "take": 1,
+  "file": "a8e6106ec9856522.t1.mp3",
+  "text": "مْنِتّْصِلْ فِيكُمْ بُكْرَا الصُّبْحْ.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:11.696Z"
+ },
+ {
+  "key": "5190385c06d88cb1",
+  "take": 1,
+  "file": "5190385c06d88cb1.t1.mp3",
+  "text": "مجد بيشتغل نصّ دوام عِنْدْ أبو سمير، تلاتين شيكل بالساعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:12.959Z"
+ },
+ {
+  "key": "21d15be451f2eed8",
+  "take": 1,
+  "file": "21d15be451f2eed8.t1.mp3",
+  "text": "الله يبارِك فيك. رنا حكتْ معي اليوم الصُّبْحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:14.085Z"
+ },
+ {
+  "key": "42b3b8c262561919",
+  "take": 1,
+  "file": "42b3b8c262561919.t1.mp3",
+  "text": "مُتْعِبْ كْتِيرْ. شِيفْتْ لِيلْ، وسَاعَاتْ إِضَافِيِهْ كُلّ أُسْبُوعْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:15.862Z"
+ },
+ {
+  "key": "ca38c3bd457dabe0",
+  "take": 1,
+  "file": "ca38c3bd457dabe0.t1.mp3",
+  "text": "رُوحْ عَلَى إلْبيتْ، يَا مَجْدْ! بُكْرَا عِنْدَكْ شُغُلْ الصُّبْحْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:17.575Z"
+ },
+ {
+  "key": "8e08430a2eda60dc",
+  "take": 1,
+  "file": "8e08430a2eda60dc.t1.mp3",
+  "text": "اِلْعَامِلْ اللي طَرَدُوهْ كانْ بِيجِي مِتْأَخَّر كُلّ يُومْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:18.927Z"
+ }
+]

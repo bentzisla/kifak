@@ -1,0 +1,32 @@
+[
+ {
+  "key": "d4fe460790ae0c6a",
+  "take": 1,
+  "file": "d4fe460790ae0c6a.t1.mp3",
+  "text": "عَجَبْها الفستان؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-06T05:12:23.466Z"
+ },
+ {
+  "key": "d09e5fa4fcd7b6e8",
+  "take": 1,
+  "file": "d09e5fa4fcd7b6e8.t1.mp3",
+  "text": "الله يْسَلّْمِكْ! وأبو سمير؟ حكيتي معو؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-06T05:12:24.911Z"
+ },
+ {
+  "key": "5407a36d5a0691bf",
+  "take": 1,
+  "file": "5407a36d5a0691bf.t1.mp3",
+  "text": "يلّا مجد! أُلِّي! لِعْبِهْ؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-06T05:12:26.359Z"
+ }
+]

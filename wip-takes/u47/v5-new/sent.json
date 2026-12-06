@@ -1,0 +1,16 @@
+{
+ "8bf77d848d834eee": {
+  "text": "بِدِّي نَفْسْ اِلْكْتَابْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:35.240Z"
+ }
+}

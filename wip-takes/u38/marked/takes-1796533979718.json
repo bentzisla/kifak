@@ -1,0 +1,132 @@
+[
+ {
+  "key": "b5d0279d5c5588b5",
+  "take": 1,
+  "file": "b5d0279d5c5588b5.t1.mp3",
+  "text": "اشتأتلّك، اشتأتلّو، اشتأتلها، مشتاأ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:12:43.824Z"
+ },
+ {
+  "key": "8143ca4f12c9020b",
+  "take": 1,
+  "file": "8143ca4f12c9020b.t1.mp3",
+  "text": "أُلْتِلُّو",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:12:44.472Z"
+ },
+ {
+  "key": "28be283ba9ad6e4f",
+  "take": 1,
+  "file": "28be283ba9ad6e4f.t1.mp3",
+  "text": "زعلان منّك، زعلان منّو، زعلانِهْ منها، متضايأ منّي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:12:46.113Z"
+ },
+ {
+  "key": "f55177e63daa5d3f",
+  "take": 1,
+  "file": "f55177e63daa5d3f.t1.mp3",
+  "text": "مبسوط، زعلان، مستحي، ألأان، فخور",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:12:47.409Z"
+ },
+ {
+  "key": "e7b3070aa860eaed",
+  "take": 1,
+  "file": "e7b3070aa860eaed.t1.mp3",
+  "text": "كُلّ يوم نفس الإشي، ورنا متضايأة منّي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:12:48.580Z"
+ },
+ {
+  "key": "d1c3a5293e7d8d62",
+  "take": 1,
+  "file": "d1c3a5293e7d8d62.t1.mp3",
+  "text": "شكرا مِنْ كُلّ أَلْبِي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:12:49.442Z"
+ },
+ {
+  "key": "43c9447fd625d099",
+  "take": 1,
+  "file": "43c9447fd625d099.t1.mp3",
+  "text": "كَانَتْ خْنَاأَه كْبِيرِهْ، بَسْ هَلَّأْ كُلّ إِشِي تَمَامْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-06T05:12:50.891Z"
+ },
+ {
+  "key": "2955b9ab181ba3b8",
+  "take": 1,
+  "file": "2955b9ab181ba3b8.t1.mp3",
+  "text": "بعرف. وأنا كُنْتْ متضايأة كُلّ الليل.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-06T05:12:51.983Z"
+ },
+ {
+  "key": "b5f49fe599577d3f",
+  "take": 1,
+  "file": "b5f49fe599577d3f.t1.mp3",
+  "text": "بِالْاِجْتِمَاعْ، جِلْعَادْ آل لْرَنَا إِنُّو فِي مُشْكْلِهْ بْشُغْلِي، أُدّام كُلّ النَّاسْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:12:53.703Z"
+ },
+ {
+  "key": "b7f3a096431c0b04",
+  "take": 1,
+  "file": "b7f3a096431c0b04.t1.mp3",
+  "text": "جِلْعَادْ حَكَى عَنْ مُشْكْلِهْ بْشُغْلُو أُدّام كُلّ النَّاسْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:12:55.156Z"
+ },
+ {
+  "key": "2d9ce5c4be25b635",
+  "take": 1,
+  "file": "2d9ce5c4be25b635.t1.mp3",
+  "text": "كَرِيمْ آل لْجِلْعَادْ إِنُّو آسِفْ، وهَلَّأْ كُلّ إِشِي تَمَامْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-06T05:12:56.742Z"
+ },
+ {
+  "key": "770caa96e599be4e",
+  "take": 1,
+  "file": "770caa96e599be4e.t1.mp3",
+  "text": "جَرَحْنِي، لَأْنُّو صَرَّخْ عَلَيّْ أُدّام كُلّ النَّاسْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:12:58.142Z"
+ },
+ {
+  "key": "5d4d1193b199260c",
+  "take": 1,
+  "file": "5d4d1193b199260c.t1.mp3",
+  "text": "كَرِيمْ آل لْجِلْعَادْ إِنُّو آسِفْ، وهَلَّأْ كُلّ إِشِي تَمَامْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:12:59.718Z"
+ }
+]

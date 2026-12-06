@@ -1,0 +1,112 @@
+[
+ {
+  "key": "f28967800fd05adf",
+  "take": 1,
+  "file": "f28967800fd05adf.t1.mp3",
+  "text": "خطوبِهْ، اتخطبوا، العريس، العروس",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:20.703Z"
+ },
+ {
+  "key": "8ab9f6b70b3cc3f3",
+  "take": 1,
+  "file": "8ab9f6b70b3cc3f3.t1.mp3",
+  "text": "حماي، حماتي، نسايب، جوز أختي، مرتْ أخوي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:21.988Z"
+ },
+ {
+  "key": "eefdcdf2ba628f8a",
+  "take": 1,
+  "file": "eefdcdf2ba628f8a.t1.mp3",
+  "text": "حامل، جابتْ بنتْ، جابتْ ولد، مبروك ما إجاكم",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:23.264Z"
+ },
+ {
+  "key": "6e21371dedf0c4da",
+  "take": 1,
+  "file": "6e21371dedf0c4da.t1.mp3",
+  "text": "اِلْجْنَازِهْ بُكْرَا الصُّبْحْ بِالْأَرْيِهْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:24.326Z"
+ },
+ {
+  "key": "38267ef817c94782",
+  "take": 1,
+  "file": "38267ef817c94782.t1.mp3",
+  "text": "اِلْآعَه حلوِهْ، بس زغيرِهْ على كُلّ المعازيم.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:25.454Z"
+ },
+ {
+  "key": "f12be45bd50c6490",
+  "take": 1,
+  "file": "f12be45bd50c6490.t1.mp3",
+  "text": "بَعْدْ الزَّفِّهْ، كُلّ اِلْمَعَازِيمْ بِالدَّبْكِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:26.755Z"
+ },
+ {
+  "key": "70a24f4bb8158e91",
+  "take": 1,
+  "file": "70a24f4bb8158e91.t1.mp3",
+  "text": "يا سلام! منرأص كُلّ الليل!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:27.639Z"
+ },
+ {
+  "key": "6f993153fcf6ec14",
+  "take": 1,
+  "file": "6f993153fcf6ec14.t1.mp3",
+  "text": "هِيكْ كَانَتْ اِلْعَادَاتْ بْجِيلْنَا. اِلْخْطُوبِهْ كَانَتْ بِالْبِيتْ، مَعْ كُلّ اِلْأَرَايِبْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:29.735Z"
+ },
+ {
+  "key": "ef3d9bbea0d79f64",
+  "take": 1,
+  "file": "ef3d9bbea0d79f64.t1.mp3",
+  "text": "كُلّ الأريِهْ! وكانْ في نْأُوطْ كتير للعروس.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:30.891Z"
+ },
+ {
+  "key": "db55270d3a746248",
+  "take": 1,
+  "file": "db55270d3a746248.t1.mp3",
+  "text": "مَا كانْ مَعِي فْلُوسْ! كُلّ اِلْفْلُوسْ رَاحَتْ عَلَى اِلْمَهْرْ واِلْعُرْسْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:32.530Z"
+ },
+ {
+  "key": "731972c94a670335",
+  "take": 1,
+  "file": "731972c94a670335.t1.mp3",
+  "text": "عِنْدْ حماي وحماتي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:13:33.280Z"
+ }
+]
