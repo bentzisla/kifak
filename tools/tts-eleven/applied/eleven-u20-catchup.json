@@ -529,5 +529,131 @@
   "take": "t0",
   "ar": "رح أروح برّا البلاد، إن شاء الله.",
   "sent": "رح أروح برّا البلاد، إن شاء الله."
+ },
+ {
+  "key": "e7029f20a499b9b3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كيف الطقس اليوم؟",
+  "sent": "كِيفْ الطَّأْس اليوم؟"
+ },
+ {
+  "key": "b48757a1499ce277",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t5",
+  "ar": "اليوم في غيم.",
+  "sent": "اليوم في غِيم."
+ },
+ {
+  "key": "d4633a9b7184d09a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "صباح الخير! كيف الطقس في حيفا؟",
+  "sent": "صباح الخير! كِيفْ الطَّأْس في حيفا؟"
+ },
+ {
+  "key": "24fcd8136ecf73f7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "في شمس. الطقس حلو.",
+  "sent": "في شمس. الطَّأْس حلو."
+ },
+ {
+  "key": "c529a58705f52415",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t5",
+  "ar": "آه، بس اليوم في شمس!",
+  "sent": "أَهْ. بس اليوم في شمس!"
+ },
+ {
+  "key": "6da392ab01acbf47",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "فندق",
+  "sent": "فُنْدُءْ"
+ },
+ {
+  "key": "068eb0e067b01353",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t6",
+  "ar": "في الربيع الطقس حلو.",
+  "sent": "في الربيع الطأس حلو."
+ },
+ {
+  "key": "86da72b2b5277f60",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "الفندق قريب من البحر.",
+  "sent": "إلْفُنْدُءْ أَرِيب من البحر."
+ },
+ {
+  "key": "e47a5580b6113706",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "في فندق أرخص؟",
+  "sent": "في فُنْدُءْ أرخص؟"
+ },
+ {
+  "key": "59b8bcab4100b666",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الفندق غالي كتير.",
+  "sent": "الفُنْدُءْ غالي كتير."
+ },
+ {
+  "key": "67c679e1c86cde4d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "في ثلج على الجبل؟",
+  "sent": "في تلج عَلا الجبل؟"
+ },
+ {
+  "key": "bccc0a320a19a777",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "شو رح تعمل في الشتا؟",
+  "sent": "شو رح تِعْمَل في الشتا؟"
+ },
+ {
+  "key": "87047f4e8aff3e4a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "ناوية أروح على الجبل.",
+  "sent": "ناوْيِة أروح عَلَى الجبل."
+ },
+ {
+  "key": "7d0f1610d413baa0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t6",
+  "ar": "أوّل مبارح رحت على البحر.",
+  "sent": "أوّل مبارح رُوحْتْ علا البحر."
  }
 ]
