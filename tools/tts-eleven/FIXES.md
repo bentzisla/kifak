@@ -65,6 +65,7 @@ document how ElevenLabs sound problems were solved").
 | الطقس sent as إطّأس (the sun-letter rule) | `الطَّأْس` on v4 (3 lines), plain `الطأس` on v3 (1); a row. ط may need to leave the sun-letter rule | `إطّأس`, `إطَّأْسْ` | u20 catch-up, Ben 2026-12-05 |
 | على heard wrong in two lines | Per line, no row: `عَلا` (v4), `علا` (v3), `عَلَى` (v4) each won once; plain على passes in most lines | | u20 catch-up, Ben 2026-12-05 |
 | ناوية stressed on the last syllable | `ناوْيِة` on v4 (a row) | `ناوْيِه`, `نَاوْيِه` | u20 catch-up, Ben 2026-12-05 |
+| الطقس alone (a one-word line) heard aṭṭaʔs | Per line: `إِطْطَأْس` (the double t written out), v4 (bc4bfd8e9abc5870 t22). The الطقس row (`الطَّأْس`) stays for sentences | `الطَّأْس`, `إطّأس`, `اِطَّأْس`, `إِطَّأْس`, `إطَّأْس.`, `إِتْطَأْس`, `إِ طَّأْس`, `إيطَّأْس` (v4 and v3) | u20 catch-up, Ben 2026-12-06 |
 
 ## Open
 
