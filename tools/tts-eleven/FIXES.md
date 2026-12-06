@@ -62,6 +62,9 @@ document how ElevenLabs sound problems were solved").
 | الشغل broken: a gap before it and an odd sound | Plain `الشغل` (no row): in the spelling test Ben accepted one take each of `الشغل`, `الشُّغُل` and `الشُّغْل`, then in all five u18 lines he picked a v4 take of plain `الشغل` over `الشُّغُل` / `الشُّغْل` (2026-12-02), and passed 15 more clips with it | `إشّغل`, `إشّغُل`, `إشّغُول` (the sun-letter rewrite, since limited to ت/ث/ط), `اِشُّغُل` | u18 catch-up, Ben 2026-11-29 to 12-02 |
 | 1sg and 3fsg past spelled alike (تركت: tarakt / tarkat) | Two rows on the same Arabic, told apart by the heTranslit: `تَرَكْتْ` (תַרַכְּת), `تَرْكَتْ` (תַרְכַת) | The plain spelling, read either way | u18 catch-up, Ben 2026-11-29/12-02 |
 | كلّ heard kōl with the كول row | `كُلّ` on v4 (2 of 3 lines), plain `كل` on v4 (1). The rows now send `كُلّ`, but كول won before (u12, u22, u33): record about 6 takes | `كول` (v3) | u19 catch-up, Ben 2026-12-02 |
+| الطقس sent as إطّأس (the sun-letter rule) | `الطَّأْس` on v4 (3 lines), plain `الطأس` on v3 (1); a row. ط may need to leave the sun-letter rule | `إطّأس`, `إطَّأْسْ` | u20 catch-up, Ben 2026-12-05 |
+| على heard wrong in two lines | Per line, no row: `عَلا` (v4), `علا` (v3), `عَلَى` (v4) each won once; plain على passes in most lines | | u20 catch-up, Ben 2026-12-05 |
+| ناوية stressed on the last syllable | `ناوْيِة` on v4 (a row) | `ناوْيِه`, `نَاوْيِه` | u20 catch-up, Ben 2026-12-05 |
 
 ## Open
 
