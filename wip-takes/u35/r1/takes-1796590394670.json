@@ -1,0 +1,112 @@
+[
+ {
+  "key": "69cb019c691ad411",
+  "take": 5,
+  "file": "69cb019c691ad411.t5.mp3",
+  "text": "لَأِيتْهَا",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T20:52:58.785Z"
+ },
+ {
+  "key": "69cb019c691ad411",
+  "take": 6,
+  "file": "69cb019c691ad411.t6.mp3",
+  "text": "لَأِيتْهَا",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T20:53:00.187Z"
+ },
+ {
+  "key": "69cb019c691ad411",
+  "take": 7,
+  "file": "69cb019c691ad411.t7.mp3",
+  "text": "لَأَيْتْهَا",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T20:53:01.118Z"
+ },
+ {
+  "key": "69cb019c691ad411",
+  "take": 8,
+  "file": "69cb019c691ad411.t8.mp3",
+  "text": "لَئِيتْهَا",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T20:53:02.150Z"
+ },
+ {
+  "key": "4b63634a05944800",
+  "take": 7,
+  "file": "4b63634a05944800.t7.mp3",
+  "text": "شَكَرْتها على الهديِّهْ.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T20:53:03.235Z"
+ },
+ {
+  "key": "4147b0cf8baf61c7",
+  "take": 5,
+  "file": "4147b0cf8baf61c7.t5.mp3",
+  "text": "لَأِيتْهَا تَحْتْ اِلْكُرْسِي، بِالسَّيَّارَه.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T20:53:04.717Z"
+ },
+ {
+  "key": "4147b0cf8baf61c7",
+  "take": 6,
+  "file": "4147b0cf8baf61c7.t6.mp3",
+  "text": "لَأِيتْهَا تَحْتْ اِلْكُرْسِي، بِالسَّيَّارَه.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T20:53:06.453Z"
+ },
+ {
+  "key": "4147b0cf8baf61c7",
+  "take": 7,
+  "file": "4147b0cf8baf61c7.t7.mp3",
+  "text": "لَأَيْتْهَا تَحْتْ اِلْكُرْسِي، بِالسَّيَّارَه.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T20:53:08.227Z"
+ },
+ {
+  "key": "0c443583427bbfa9",
+  "take": 6,
+  "file": "0c443583427bbfa9.t6.mp3",
+  "text": "وين المفتاح؟ مَعَك؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T20:53:09.411Z"
+ },
+ {
+  "key": "ab4f9214928c41e7",
+  "take": 7,
+  "file": "ab4f9214928c41e7.t7.mp3",
+  "text": "سَمِيرَه، اِلْعِلْبِهْ مِشْ بِالسَّيَّارَه! دَوَّرْتْ عَلِيهَا بْكُلّْ مَكَانْ، ومَا لَأِيتْهَا.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T20:53:11.999Z"
+ },
+ {
+  "key": "ab4f9214928c41e7",
+  "take": 8,
+  "file": "ab4f9214928c41e7.t8.mp3",
+  "text": "سَمِيرَه، اِلْعِلْبِهْ مِشْ بِالسَّيَّارَه! دَوَّرْتْ عَلِيهَا بْكُلّْ مَكَانْ، ومَا لَأِيتْهَا.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T20:53:14.670Z"
+ }
+]
