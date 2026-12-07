@@ -1,0 +1,32 @@
+[
+ {
+  "key": "70ac422826009844",
+  "take": 1,
+  "file": "70ac422826009844.t1.mp3",
+  "text": "شو آلَتْ الموظّفِهْ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:52:27.960Z"
+ },
+ {
+  "key": "e2299b9a01916f59",
+  "take": 1,
+  "file": "e2299b9a01916f59.t1.mp3",
+  "text": "وْإِنْتِهْ؟ شو آلَتْ؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-07T08:52:29.486Z"
+ },
+ {
+  "key": "5136d2618f9941bd",
+  "take": 1,
+  "file": "5136d2618f9941bd.t1.mp3",
+  "text": "طيّب. بس إِزَا ما وصل بكرا كمان؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:52:31.256Z"
+ }
+]

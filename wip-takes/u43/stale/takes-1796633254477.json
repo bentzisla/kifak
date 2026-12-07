@@ -1,0 +1,62 @@
+[
+ {
+  "key": "2e7b0dc4facee9e1",
+  "take": 1,
+  "file": "2e7b0dc4facee9e1.t1.mp3",
+  "text": "شو عْمِلْتْ اليوم؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:27.744Z"
+ },
+ {
+  "key": "dac66ca603847c6a",
+  "take": 1,
+  "file": "dac66ca603847c6a.t1.mp3",
+  "text": "جرّبتْ كُلّ إشي؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:29.098Z"
+ },
+ {
+  "key": "7923c4d25df3d3ac",
+  "take": 1,
+  "file": "7923c4d25df3d3ac.t1.mp3",
+  "text": "جرّبتي كُلّ إشي؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:30.394Z"
+ },
+ {
+  "key": "e994203141eee108",
+  "take": 1,
+  "file": "e994203141eee108.t1.mp3",
+  "text": "وين كُنْتْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:31.509Z"
+ },
+ {
+  "key": "584251a2bac1539d",
+  "take": 1,
+  "file": "584251a2bac1539d.t1.mp3",
+  "text": "ولا يْهِمَّك. شو عْمِلْتْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:32.871Z"
+ },
+ {
+  "key": "e560c98ae50ff2f9",
+  "take": 1,
+  "file": "e560c98ae50ff2f9.t1.mp3",
+  "text": "وْإِنْتِهْ؟ لسّا بنفس إشُّغُلْ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:34.476Z"
+ }
+]

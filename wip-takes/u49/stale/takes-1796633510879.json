@@ -1,0 +1,22 @@
+[
+ {
+  "key": "73f6bce02c436ff1",
+  "take": 1,
+  "file": "73f6bce02c436ff1.t1.mp3",
+  "text": "عِشْرِينْ أَلَمْ؟ لِيشْ كُلّ هَاي اِلْأَأْلَامْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:51:47.611Z"
+ },
+ {
+  "key": "5fd0203051c64ba0",
+  "take": 1,
+  "file": "5fd0203051c64ba0.t1.mp3",
+  "text": "مَفَاتِيحْ لَلْبِيتْ، وللدكّان، وللسيّارة… وكُلّ يُومْ بِأْولْ: وِينْ مَفَاتِيحِي؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-07T08:51:50.873Z"
+ }
+]

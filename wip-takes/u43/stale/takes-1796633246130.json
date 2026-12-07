@@ -1,0 +1,362 @@
+[
+ {
+  "key": "c2565a18de5b249c",
+  "take": 1,
+  "file": "c2565a18de5b249c.t1.mp3",
+  "text": "علّم، تعلّم",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:52.023Z"
+ },
+ {
+  "key": "17cb3062effdb0ac",
+  "take": 1,
+  "file": "17cb3062effdb0ac.t1.mp3",
+  "text": "غيّر، تغيّر",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:52.763Z"
+ },
+ {
+  "key": "ccbb81ca1cbb8421",
+  "take": 1,
+  "file": "ccbb81ca1cbb8421.t1.mp3",
+  "text": "كُلّ إشي تغيّر",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:53.482Z"
+ },
+ {
+  "key": "be97d5d9567a9747",
+  "take": 1,
+  "file": "be97d5d9567a9747.t1.mp3",
+  "text": "كُلّ إشي تغيّر هون!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:54.266Z"
+ },
+ {
+  "key": "9e21996ed2a1657d",
+  "take": 1,
+  "file": "9e21996ed2a1657d.t1.mp3",
+  "text": "كُلّ إشي تغيّر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:55.022Z"
+ },
+ {
+  "key": "6f591e56562cdcaa",
+  "take": 1,
+  "file": "6f591e56562cdcaa.t1.mp3",
+  "text": "ولا إنْتِهْ! بس كُلّ إشي تغيّر هون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:56.079Z"
+ },
+ {
+  "key": "aac95e940c5825c1",
+  "take": 1,
+  "file": "aac95e940c5825c1.t1.mp3",
+  "text": "يسلمو! كُلّ إشي تغيّر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:56.983Z"
+ },
+ {
+  "key": "5d7a8b25a27c56be",
+  "take": 1,
+  "file": "5d7a8b25a27c56be.t1.mp3",
+  "text": "صلّح، نضّف، رتّب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:57.928Z"
+ },
+ {
+  "key": "d7cc47b4d70dce7e",
+  "take": 1,
+  "file": "d7cc47b4d70dce7e.t1.mp3",
+  "text": "نضّفتْ إلْبيتْ كُلّو.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:58.811Z"
+ },
+ {
+  "key": "38068a59b152bd15",
+  "take": 1,
+  "file": "38068a59b152bd15.t1.mp3",
+  "text": "نضّفتْ ورتّبتْ إلْبيتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:59.722Z"
+ },
+ {
+  "key": "96b74a26682d04b3",
+  "take": 1,
+  "file": "96b74a26682d04b3.t1.mp3",
+  "text": "نضّفتْ إلْبيتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:00.463Z"
+ },
+ {
+  "key": "695d56c1a481dc1d",
+  "take": 1,
+  "file": "695d56c1a481dc1d.t1.mp3",
+  "text": "رتّبتْ إلْبيتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:01.196Z"
+ },
+ {
+  "key": "7bb8880babb138d9",
+  "take": 1,
+  "file": "7bb8880babb138d9.t1.mp3",
+  "text": "نضّفتْ إلْبيتْ، وصلّحتْ الشبّاك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:02.226Z"
+ },
+ {
+  "key": "28d927ffedf27c42",
+  "take": 1,
+  "file": "28d927ffedf27c42.t1.mp3",
+  "text": "إتّلفون خربان. جرّبتْ كُلّ إشي!",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:03.267Z"
+ },
+ {
+  "key": "016977dc4344fc3e",
+  "take": 1,
+  "file": "016977dc4344fc3e.t1.mp3",
+  "text": "اَه، جرّبتْ كُلّ إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:04.191Z"
+ },
+ {
+  "key": "0e324be9bc763cf6",
+  "take": 1,
+  "file": "0e324be9bc763cf6.t1.mp3",
+  "text": "جرّبتْ كُلّ إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:05.048Z"
+ },
+ {
+  "key": "de4abe12f1868181",
+  "take": 1,
+  "file": "de4abe12f1868181.t1.mp3",
+  "text": "غيّرتْ كُلّ إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:05.848Z"
+ },
+ {
+  "key": "27d022a2de197c34",
+  "take": 1,
+  "file": "27d022a2de197c34.t1.mp3",
+  "text": "صلّحتْ كُلّ إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:06.630Z"
+ },
+ {
+  "key": "ad528b05bf15855b",
+  "take": 1,
+  "file": "ad528b05bf15855b.t1.mp3",
+  "text": "تَعَالِي، أنا بعلّمِك.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:07.462Z"
+ },
+ {
+  "key": "1e98d855127fec33",
+  "take": 1,
+  "file": "1e98d855127fec33.t1.mp3",
+  "text": "اَه! شوفي، أنا شاطْرِهْ!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:08.444Z"
+ },
+ {
+  "key": "5ba72a45c15cac88",
+  "take": 1,
+  "file": "5ba72a45c15cac88.t1.mp3",
+  "text": "تعوّدتْ على إشُّغُلْ الجديد.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:09.487Z"
+ },
+ {
+  "key": "802a1a86a10904f7",
+  "take": 1,
+  "file": "802a1a86a10904f7.t1.mp3",
+  "text": "وْإِنْتِهْ كمان! بس حيفا، كُلّ إشي تغيّر.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:10.805Z"
+ },
+ {
+  "key": "a91a083b701dbfed",
+  "take": 1,
+  "file": "a91a083b701dbfed.t1.mp3",
+  "text": "اَه، زمان كانْ في هون مطعم زْغيرْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:11.944Z"
+ },
+ {
+  "key": "66e5b8e484878b34",
+  "take": 1,
+  "file": "66e5b8e484878b34.t1.mp3",
+  "text": "لأ، غيّرتْ إشُّغُلْ، وتعلّمتْ كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:13.054Z"
+ },
+ {
+  "key": "4fccfe9a19bc32f5",
+  "take": 1,
+  "file": "4fccfe9a19bc32f5.t1.mp3",
+  "text": "كُنْتْ بدّي، بس غيّرتْ رأيي. حيفا أحلى!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:14.305Z"
+ },
+ {
+  "key": "3822e2e8cc74fc4f",
+  "take": 1,
+  "file": "3822e2e8cc74fc4f.t1.mp3",
+  "text": "وْإِنْتِهْ كمان! بس كُلّ إشي تغيّر هون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:15.551Z"
+ },
+ {
+  "key": "af10a9e59abe7d3e",
+  "take": 1,
+  "file": "af10a9e59abe7d3e.t1.mp3",
+  "text": "منيح. احكي: كُلّ إشي تغيّر.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:16.630Z"
+ },
+ {
+  "key": "3d2a35f1cfe3f6db",
+  "take": 1,
+  "file": "3d2a35f1cfe3f6db.t1.mp3",
+  "text": "كُلّ إشي تغيّر! تعوّدتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:17.628Z"
+ },
+ {
+  "key": "a930c7f7008ecd62",
+  "take": 1,
+  "file": "a930c7f7008ecd62.t1.mp3",
+  "text": "غيّرتْ إشُّغُلْ، وكُلّ إشي تغيّر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:18.643Z"
+ },
+ {
+  "key": "e54ff23cf59e582a",
+  "take": 1,
+  "file": "e54ff23cf59e582a.t1.mp3",
+  "text": "غيّرتْ إشُّغُلْ، وكُلّ إشي تغيّر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:19.703Z"
+ },
+ {
+  "key": "68cc0f9fe4ba9492",
+  "take": 1,
+  "file": "68cc0f9fe4ba9492.t1.mp3",
+  "text": "تغيّر إشُّغُلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:20.521Z"
+ },
+ {
+  "key": "d8879c3d7301d39c",
+  "take": 1,
+  "file": "d8879c3d7301d39c.t1.mp3",
+  "text": "غيّرتْ إشُّغُلْ، وتعلّمتْ كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:21.465Z"
+ },
+ {
+  "key": "134eeb6fe9315c7b",
+  "take": 1,
+  "file": "134eeb6fe9315c7b.t1.mp3",
+  "text": "كُلّ إشي تغيّر، وغيّرتْ رأيي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:22.458Z"
+ },
+ {
+  "key": "b4fe07fbe9c44429",
+  "take": 1,
+  "file": "b4fe07fbe9c44429.t1.mp3",
+  "text": "ولا يْهِمَّك. أنا نضّفتْ إلْبيتْ ورتّبتْ كُلّ إشي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:23.809Z"
+ },
+ {
+  "key": "4256db0f0ba706e6",
+  "take": 1,
+  "file": "4256db0f0ba706e6.t1.mp3",
+  "text": "الباب خربان. جرّبتْ كُلّ إشي، بس ما زبط.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:25.071Z"
+ },
+ {
+  "key": "3f04fc1e8f4f0ed2",
+  "take": 1,
+  "file": "3f04fc1e8f4f0ed2.t1.mp3",
+  "text": "نضّفتْ إلْبيتْ ورتّبتْ كُلّ إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:26.130Z"
+ }
+]

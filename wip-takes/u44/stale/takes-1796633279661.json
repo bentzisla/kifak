@@ -1,0 +1,272 @@
+[
+ {
+  "key": "917acde5acfa08a9",
+  "take": 1,
+  "file": "917acde5acfa08a9.t1.mp3",
+  "text": "كسر، انكسر",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:36.049Z"
+ },
+ {
+  "key": "efe7429d09c60252",
+  "take": 1,
+  "file": "efe7429d09c60252.t1.mp3",
+  "text": "الصحن انكسر.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:36.847Z"
+ },
+ {
+  "key": "f28ea96541f9d5e5",
+  "take": 1,
+  "file": "f28ea96541f9d5e5.t1.mp3",
+  "text": "كسرتْ الصحن.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:37.761Z"
+ },
+ {
+  "key": "1d5fad9d8972c348",
+  "take": 1,
+  "file": "1d5fad9d8972c348.t1.mp3",
+  "text": "صلّحتْ الصحن.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:38.492Z"
+ },
+ {
+  "key": "78b46abf8953e1c1",
+  "take": 1,
+  "file": "78b46abf8953e1c1.t1.mp3",
+  "text": "اشتغل، اجتمع",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:39.234Z"
+ },
+ {
+  "key": "7a09045d1cc2ca5c",
+  "take": 1,
+  "file": "7a09045d1cc2ca5c.t1.mp3",
+  "text": "اِلْكُمْبْيوتِرْ مَا بِيشْتْغِلْ مِنْ الصُّبْحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:40.152Z"
+ },
+ {
+  "key": "116458ffc8dcfd10",
+  "take": 1,
+  "file": "116458ffc8dcfd10.t1.mp3",
+  "text": "اجتمعنا عِنْدْ ستّي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:41.035Z"
+ },
+ {
+  "key": "3b89af41716c8ede",
+  "take": 1,
+  "file": "3b89af41716c8ede.t1.mp3",
+  "text": "استعمل، استنّى",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:41.856Z"
+ },
+ {
+  "key": "5890f2f3bb32515c",
+  "take": 1,
+  "file": "5890f2f3bb32515c.t1.mp3",
+  "text": "اَه، هاي شمعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:42.699Z"
+ },
+ {
+  "key": "104546c7fb391e1e",
+  "take": 1,
+  "file": "104546c7fb391e1e.t1.mp3",
+  "text": "هاي الشمعة. ما تخافي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:43.474Z"
+ },
+ {
+  "key": "250fc702573a3cde",
+  "take": 1,
+  "file": "250fc702573a3cde.t1.mp3",
+  "text": "اَه! الكاسِهْ انكسرتْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:44.377Z"
+ },
+ {
+  "key": "10a2b1edeec7fca6",
+  "take": 1,
+  "file": "10a2b1edeec7fca6.t1.mp3",
+  "text": "لأ، ما في كهربا عِنْدْ كُلّ الجيران.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:45.432Z"
+ },
+ {
+  "key": "6a5bfbd2132b4d31",
+  "take": 1,
+  "file": "6a5bfbd2132b4d31.t1.mp3",
+  "text": "يلّا، منروح عِنْدْ الجيران. منتساعد.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:46.496Z"
+ },
+ {
+  "key": "5f04114a7265fdf8",
+  "take": 1,
+  "file": "5f04114a7265fdf8.t1.mp3",
+  "text": "عِنْدْ الجيران.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:47.257Z"
+ },
+ {
+  "key": "6e2fa0dd485c3c5a",
+  "take": 1,
+  "file": "6e2fa0dd485c3c5a.t1.mp3",
+  "text": "على إشُّغُلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:48.136Z"
+ },
+ {
+  "key": "993bc0b96d3401fb",
+  "take": 1,
+  "file": "993bc0b96d3401fb.t1.mp3",
+  "text": "انبسطتْ كتير، اجتمعنا كُلْنا عِنْدْ ستّي.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:49.345Z"
+ },
+ {
+  "key": "d772eca271b8193c",
+  "take": 1,
+  "file": "d772eca271b8193c.t1.mp3",
+  "text": "الصحن انكسر.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:50.041Z"
+ },
+ {
+  "key": "fba57d0ef69cd11d",
+  "take": 1,
+  "file": "fba57d0ef69cd11d.t1.mp3",
+  "text": "اَه، هيك اشتغل! يسلمو.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:50.953Z"
+ },
+ {
+  "key": "198583f057e3e268",
+  "take": 1,
+  "file": "198583f057e3e268.t1.mp3",
+  "text": "شفتْ؟ كُلّ إشي منيح بالآخر.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:51.962Z"
+ },
+ {
+  "key": "016977dc4344fc3e",
+  "take": 1,
+  "file": "016977dc4344fc3e.t1.mp3",
+  "text": "اَه، جرّبتْ كُلّ إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:53.134Z"
+ },
+ {
+  "key": "83f7db33c1f2ee1a",
+  "take": 1,
+  "file": "83f7db33c1f2ee1a.t1.mp3",
+  "text": "بكرا؟ استنّيتْ كُلّ اليوم!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:54.080Z"
+ },
+ {
+  "key": "00c16cc7e5286804",
+  "take": 1,
+  "file": "00c16cc7e5286804.t1.mp3",
+  "text": "الفنّي بيجي بكرا الصُّبْحْ.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:55.001Z"
+ },
+ {
+  "key": "fcd25f5ccacd32de",
+  "take": 1,
+  "file": "fcd25f5ccacd32de.t1.mp3",
+  "text": "استنّيتْ كُلّ اليوم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:55.941Z"
+ },
+ {
+  "key": "0e324be9bc763cf6",
+  "take": 1,
+  "file": "0e324be9bc763cf6.t1.mp3",
+  "text": "جرّبتْ كُلّ إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:56.816Z"
+ },
+ {
+  "key": "6d002e92e3e0d64e",
+  "take": 1,
+  "file": "6d002e92e3e0d64e.t1.mp3",
+  "text": "اجتمعنا عِنْدْ الجيران.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:57.662Z"
+ },
+ {
+  "key": "26107be9b7d21093",
+  "take": 1,
+  "file": "26107be9b7d21093.t1.mp3",
+  "text": "ساعدتْ كُلّ الجيران.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:58.595Z"
+ },
+ {
+  "key": "8945aeb5a0a7270d",
+  "take": 1,
+  "file": "8945aeb5a0a7270d.t1.mp3",
+  "text": "اَه، وبس انكسرتْ كاسِهْ وحدِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:47:59.661Z"
+ }
+]

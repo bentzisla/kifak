@@ -1,0 +1,52 @@
+[
+ {
+  "key": "0b02114fae2dbd15",
+  "take": 1,
+  "file": "0b02114fae2dbd15.t1.mp3",
+  "text": "شو عْمِلْتْ بالإجازِهْ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:53:09.471Z"
+ },
+ {
+  "key": "bfb2c23a8ba9bfc6",
+  "take": 1,
+  "file": "bfb2c23a8ba9bfc6.t1.mp3",
+  "text": "حلو! كِيفْ الجوّ عِنْدِكْ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:53:10.826Z"
+ },
+ {
+  "key": "6bc5bdf11e624731",
+  "take": 1,
+  "file": "6bc5bdf11e624731.t1.mp3",
+  "text": "كِيفْ الجوّ عِنْدِكْ اليوم؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:53:12.043Z"
+ },
+ {
+  "key": "2b7948f21b74661f",
+  "take": 1,
+  "file": "2b7948f21b74661f.t1.mp3",
+  "text": "أَدِّيش كُنْتْ بالفندأ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:53:13.147Z"
+ },
+ {
+  "key": "9b7aec9a95d5c9a3",
+  "take": 1,
+  "file": "9b7aec9a95d5c9a3.t1.mp3",
+  "text": "اَه، حبيبتي! أوّل مرّة شفتي تلج؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:53:15.078Z"
+ }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "key": "2a66871543fa21ca",
+  "take": 1,
+  "file": "2a66871543fa21ca.t1.mp3",
+  "text": "ما في كهربا. ساعدني، وين الشمعة؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:04.485Z"
+ },
+ {
+  "key": "539fe6ea0d453654",
+  "take": 1,
+  "file": "539fe6ea0d453654.t1.mp3",
+  "text": "عِنْدِكْ كهربا؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:05.915Z"
+ },
+ {
+  "key": "27822f2d526d8307",
+  "take": 1,
+  "file": "27822f2d526d8307.t1.mp3",
+  "text": "الله يخلّيكِ. عِنْدِكْ شمعة؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:07.601Z"
+ },
+ {
+  "key": "cf43bac52f667f18",
+  "take": 1,
+  "file": "cf43bac52f667f18.t1.mp3",
+  "text": "وين الشمعة؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:08.646Z"
+ },
+ {
+  "key": "a043eb6133590093",
+  "take": 1,
+  "file": "a043eb6133590093.t1.mp3",
+  "text": "جرّبتْ كُلّ إشي؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:10.122Z"
+ },
+ {
+  "key": "feb96407572e05e1",
+  "take": 1,
+  "file": "feb96407572e05e1.t1.mp3",
+  "text": "جرّبتي كُلّ إشي؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:11.622Z"
+ },
+ {
+  "key": "c6c8a30bb6a01e6e",
+  "take": 1,
+  "file": "c6c8a30bb6a01e6e.t1.mp3",
+  "text": "شو عْمِلْتْ لمّا انأطعتْ الكهربا؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:13.012Z"
+ }
+]

@@ -1,0 +1,52 @@
+[
+ {
+  "key": "c452755588296ed1",
+  "take": 1,
+  "file": "c452755588296ed1.t1.mp3",
+  "text": "وين السيّارة؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:42.062Z"
+ },
+ {
+  "key": "59f6d97f08ef3d67",
+  "take": 1,
+  "file": "59f6d97f08ef3d67.t1.mp3",
+  "text": "أنا من حيفا. وْإِنْتِهْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:43.464Z"
+ },
+ {
+  "key": "49f3aa300b1c951b",
+  "take": 1,
+  "file": "49f3aa300b1c951b.t1.mp3",
+  "text": "إنتِ مِشْ من هون، صح؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:44.726Z"
+ },
+ {
+  "key": "14002abdb94b1dcb",
+  "take": 1,
+  "file": "14002abdb94b1dcb.t1.mp3",
+  "text": "لأ، أنا من حيفا. وْإِنْتِهْ نصراوي؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:46.012Z"
+ },
+ {
+  "key": "f5570d1eadf85a23",
+  "take": 1,
+  "file": "f5570d1eadf85a23.t1.mp3",
+  "text": "إنْتِهْ مِشْ من هون، صح؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:47.371Z"
+ }
+]
