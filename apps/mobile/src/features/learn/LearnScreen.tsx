@@ -25,7 +25,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { course, finishedSectionId, getLesson, getUnit, lexicon, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled, openCatchUpLessons } from '@/data';
 import { AccentProvider, AppText, Card, Icon, Screen, accentForUnit, accents, elevation, fonts, surfaceShadow, mk, mockBg2, useNow, useTheme } from '@/ui';
-import { endEdge, endPadding, rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
+import { alignStart, endEdge, endPadding, rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
 import { AccountNotice } from '@/features/account/AccountNotice';
@@ -42,7 +42,7 @@ import { unitPose, useUnitHost } from './useUnitHost';
 import { ResumeCard } from './ResumeCard';
 import { DeepCard } from '@/features/deep/DeepCard';
 import { ContinuePath, unitIdOf, unitLabelHe, useContinueAction, useReviewFirst } from './ContinuePath';
-import { lineLevelShort } from './lineFormat';
+import { lineLevelLead, lineLevelShort } from './lineFormat';
 import { NextGoalCard } from './NextGoalCard';
 import { ExtrasRows, GoalRow, LineRow, Rail, SpurRow, StationRow, lineOf, type RailLine } from './PathLineView';
 import { pathRows, type RowPhase } from './pathRows';
@@ -268,6 +268,8 @@ function PathRow({
   // The line (ADR 0036): solid behind, dashed ahead, split at the learner's place. A review or refresh that comes first is
   // the place, so the current row is still ahead of it.
   const line: RailLine = status === 'current' ? (reviewFirst ? 'dashed' : 'split') : status === 'locked' ? 'dashed' : 'solid';
+  // The design's rows: 9 pt above and below a name with its Arabic, 11 on the current row, 15 on a name alone (a locked lesson).
+  const padV = status === 'current' ? mk(8) : arabic || stateLabel ? mk(6.5) : mk(11);
 
   return (
     <Pressable
@@ -286,7 +288,7 @@ function PathRow({
     >
       {/* The mockup's `.ls` on the line (ADR 0036): the node on the rail, the name over its Arabic, and a trailing chip. */}
       <LineRow rail={<Rail line={line} node={<StepNode kind={isLesson ? 'lesson' : 'checkpoint'} status={status} />} />}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: mk(10), paddingVertical: mk(7), paddingEnd: mk(6) }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: mk(10), paddingVertical: padV, paddingEnd: mk(6) }}>
       <View style={{ flex: 1 }}>
         <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13.5), lineHeight: mk(19), color: status === 'locked' ? c.textTertiary : c.text, textAlign: textAlignStart, writingDirection: 'rtl' }}>{title}</Text>
         {arabic ? (
@@ -343,10 +345,32 @@ function ReviewStepRow({ state, count, onOpen }: { state: 'current' | 'done'; co
   );
 }
 
-/** The refresh at the end of a section (ADR 0009 §3): words not used for a long time, before the next section opens. */
-function SectionRefreshRow({ state, count, onOpen }: { state: 'locked' | 'current' | 'done'; count: number; onOpen: () => void }) {
-  const { theme } = useTheme();
+/**
+ * The refresh at the end of a section (ADR 0009 §3): words not used for a long time, before the next section opens. A stop
+ * on the line like the design's checkpoint of a level: a disc on the rail, its name and what it holds.
+ */
+function SectionRefreshRow({ state, count, line, onOpen }: { state: 'locked' | 'current' | 'done'; count: number; line: RailLine; onOpen: () => void }) {
+  const { theme, colorScheme } = useTheme();
+  const c = theme.colors;
   const current = state === 'current';
+  const done = state === 'done';
+  const node = (
+    <View
+      style={{
+        width: mk(26),
+        height: mk(26),
+        borderRadius: mk(13),
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: current ? c.primaryFill : done ? c.text : c.bg,
+        borderWidth: current || done ? 0 : 2,
+        borderColor: c.outlineQuiet,
+        ...(current ? { outlineWidth: mk(5), outlineColor: c.primarySoft, outlineStyle: 'solid' as const } : {}),
+      }}
+    >
+      <Icon name={done ? 'check' : 'repeat'} size={done ? mk(13) : mk(11.5)} color={current ? 'onPrimaryFill' : done ? c.bg : 'textTertiary'} strokeWidth={done ? 3 : 2.25} />
+    </View>
+  );
   return (
     <Pressable
       testID="section-refresh"
@@ -354,30 +378,16 @@ function SectionRefreshRow({ state, count, onOpen }: { state: 'locked' | 'curren
       onPress={onOpen}
       accessibilityRole={current ? 'button' : undefined}
       accessibilityState={{ disabled: !current }}
-      style={{
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: theme.space.s4,
-        minHeight: 64,
-        paddingHorizontal: theme.space.s5,
-        paddingVertical: theme.space.s3,
-        borderRadius: theme.radius.lg,
-        borderWidth: current ? 0 : 1,
-        borderColor: theme.colors.border,
-        backgroundColor: current ? theme.colors.primarySoft : theme.colors.surface,
-      }}
+      style={{ borderRadius: mk(18), backgroundColor: current ? (colorScheme === 'dark' ? c.surface : c.bgSunken) : 'transparent' }}
     >
-      <Icon
-        name={state === 'done' ? 'checkCircle' : state === 'current' ? 'repeat' : 'lock'}
-        size={20}
-        color={state === 'done' ? 'success' : current ? 'primary' : 'textTertiary'}
-      />
-      <View style={{ flex: 1 }}>
-        <AppText variant="heBodyStrong" color={state === 'locked' ? 'textSecondary' : 'text'}>רענון סוף החלק</AppText>
-        <AppText variant="heSmall" color="textSecondary">
-          {current ? (count === 1 ? 'מילה אחת לרענון' : `${count} מילים לרענון`) : state === 'done' ? 'הושלם' : 'נפתח בסוף החלק'}
-        </AppText>
-      </View>
+      <LineRow rail={<Rail line={line} node={node} />}>
+        <View style={{ paddingVertical: mk(8.5) }}>
+          <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13.5), lineHeight: mk(19), color: state === 'locked' ? c.textTertiary : c.text, textAlign: textAlignStart }}>רענון סוף החלק</Text>
+          <Text style={{ fontFamily: fonts.fontUi[600], fontSize: mk(10.9), lineHeight: mk(15.3), color: state === 'locked' ? c.textTertiary : c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>
+            {current ? (count === 1 ? 'מילה אחת לרענון' : `${count} מילים לרענון`) : done ? 'הושלם' : 'נפתח בסוף החלק'}
+          </Text>
+        </View>
+      </LineRow>
     </Pressable>
   );
 }
@@ -424,7 +434,7 @@ function UnitCover({ unitId, label, title, state, big }: { unitId: string; label
     <View testID={`unit-cover-${unitId}`} style={{ height: mk(128), borderRadius: mk(24), backgroundColor: c.primaryFill, overflow: 'hidden', opacity: fade }}>
       {art ? (
         <View style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <Image source={art.full} contentFit="contain" contentPosition="bottom" style={{ position: 'absolute', bottom: mk(-26), [endEdge]: mk(-10), width: mk(112), height: mk(132) }} />
+          <Image source={art.full} contentFit="contain" contentPosition="bottom" style={{ position: 'absolute', bottom: mk(-26), [endEdge]: mk(-14.5), width: mk(112), height: mk(132) }} />
           {/* The fade of the unit's colour between the text and the figure. */}
           <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" preserveAspectRatio="none">
             <Defs>
@@ -437,10 +447,10 @@ function UnitCover({ unitId, label, title, state, big }: { unitId: string; label
           </Svg>
         </View>
       ) : null}
-      <View style={{ flex: 1, justifyContent: 'flex-end', paddingVertical: mk(12), paddingHorizontal: mk(14), [endPadding]: art ? mk(108) : mk(14) }}>
+      <View style={{ flex: 1, justifyContent: 'flex-end', paddingVertical: mk(12), paddingHorizontal: mk(14), [endPadding]: art ? mk(86) : mk(14) }}>
         <Text style={[coverText.small, { color: c.onPrimaryFill }]}>{label}</Text>
         <Text style={[coverText.b, { color: c.onPrimaryFill, fontSize: mk(18), lineHeight: mk(25) }]} numberOfLines={2}>{title}</Text>
-        {keyWord ? <Text accessibilityLanguage="ar" numberOfLines={1} style={[arStyle, { fontSize: mk(34), lineHeight: mk(46), marginTop: mk(2), textAlign: textAlignStart }]}>{keyWord}</Text> : null}
+        {keyWord ? <Text accessibilityLanguage="ar" numberOfLines={1} style={[arStyle, { fontSize: mk(32), lineHeight: mk(43.5), textAlign: textAlignStart }]}>{keyWord}</Text> : null}
       </View>
     </View>
   );
@@ -643,13 +653,13 @@ function UnitCard({
                 onPress={() => setNotesOpen((v) => !v)}
                 accessibilityRole="button"
                 accessibilityState={{ expanded: notesOpen }}
-                style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2, minHeight: 44 }}
+                style={{ flexDirection: rowFromRight, alignSelf: alignStart, alignItems: 'center', gap: mk(4.4), minHeight: 44 }}
               >
-                <AppText variant="heBodyStrong" color="primary" style={{ flex: 1 }}>
+                <AppText variant="heBodyStrong" color="primary" style={{ fontFamily: fonts.fontUi[700], fontSize: mk(11.65), lineHeight: mk(17.5) }}>
                   {notesOpen ? 'הסתרת ההסבר' : 'מה {תדע|תדעי} בסוף היחידה'}
                 </AppText>
                 <View style={{ transform: [{ rotate: notesOpen ? '180deg' : '0deg' }] }}>
-                  <Icon name="chevronDown" size={20} color="primary" />
+                  <Icon name="chevronDown" size={mk(11.65)} color="primary" strokeWidth={2.5} />
                 </View>
               </Pressable>
             )}
@@ -685,21 +695,25 @@ function UnitNode({ state }: { state: UnitState }) {
   const { theme } = useTheme();
   const c = theme.colors;
   const filled = state === 'done' || state === 'current';
+  // The design's `box-shadow: 0 0 0 3px white` (and `0 0 0 8px` of the unit's soft colour on the current one): the ring is
+  // the page's colour, drawn as a border round the disc so it keeps the line off it.
+  const ring = filled ? mk(2.2) : 0;
+  const size = mk(16) + 2 * ring;
   return (
     <View
       style={{
-        width: mk(16),
-        height: mk(16),
-        borderRadius: mk(8),
+        width: size,
+        height: size,
+        borderRadius: size / 2,
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: filled ? c.primaryFill : c.bg,
-        borderWidth: filled ? 0 : 2,
-        borderColor: c.outline,
-        ...(state === 'current' ? { outlineWidth: mk(4), outlineColor: c.primarySoft, outlineStyle: 'solid' as const } : {}),
+        borderWidth: filled ? ring : 2,
+        borderColor: filled ? c.bg : c.outlineQuiet,
+        ...(state === 'current' ? { outlineWidth: mk(3.6), outlineColor: c.primarySoft, outlineStyle: 'solid' as const } : {}),
       }}
     >
-      {state === 'done' ? <Icon name="check" size={mk(9)} color="onPrimaryFill" strokeWidth={3.5} /> : null}
+      {state === 'done' ? <Icon name="check" size={mk(8.7)} color="onPrimaryFill" strokeWidth={3.5} /> : null}
     </View>
   );
 }
@@ -845,13 +859,7 @@ function PathLineRows(props: {
             return <GoalRow key={row.key} goal={row.goal} phase={row.phase} {...(row.goal.state === 'next' ? { anchorRef: props.goalRef } : {})} />;
           case 'refresh': {
             const state = refreshState(row.sectionId);
-            return (
-              <LineRow key={row.key} rail={<Rail line={state === 'current' ? 'split' : lineOf(row.phase)} />}>
-                <View style={{ paddingVertical: mk(5) }}>
-                  <SectionRefreshRow state={state} count={first?.count ?? 0} onOpen={props.onContinue} />
-                </View>
-              </LineRow>
-            );
+            return <SectionRefreshRow key={row.key} state={state} line={state === 'current' ? 'split' : lineOf(row.phase)} count={first?.count ?? 0} onOpen={props.onContinue} />;
           }
           case 'extras':
             return <ExtrasRows key={row.key} unitId={row.unitId} level={row.level} lessons={row.lessons} phase={row.phase} onLocked={props.onLocked} />;
@@ -1066,6 +1074,8 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
       scroll
       scrollRef={scrollRef}
       contentRef={contentRef}
+      // The path's design keeps 16 pt from the screen's edges (the app's gutter is 20), so the line and its covers are as wide.
+      {...(variant === 'path' ? { style: { paddingHorizontal: mk(11.65) } } : {})}
       scrollProps={{
         onLayout: (e) => {
           viewportH.current = e.nativeEvent.layout.height;
@@ -1136,9 +1146,9 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
                   })}
                 >
                   <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: mk(16), color: theme.colors.text }}>
-                    {headerLevel && headerLevel !== 'reading' ? `${lineLevelShort(headerLevel)} · מפת הרמה` : 'מפת הרמה'}
+                    {headerLevel && headerLevel !== 'reading' ? `${lineLevelLead(headerLevel)} · מפת הרמה` : 'מפת הרמה'}
                   </Text>
-                  <Icon name="chevron" size={mk(12)} color="text" strokeWidth={2.5} />
+                  <Icon name="chevron" size={mk(10.2)} color="text" strokeWidth={2.5} />
                 </Pressable>
               </View>
               {currentReadingUnit ? (
