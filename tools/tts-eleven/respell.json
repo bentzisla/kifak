@@ -2068,6 +2068,13 @@
   "heTranslit": "אַהּ",
   "send": "اَه",
   "heard": true,
-  "note": "yes (aah). أه and أَهْ were heard as a sigh; اَه won before a comma (45f923660b26f05b t5; u35 r3, Ben 2026-12-06), but in 5e648da7c1899938 it came out too long, so record two or three takes. u35 r4: in آه، شكرتو the h of اَه was too strong (Ben 2026-12-06); round 5 tries آ، and أَ،."
+  "note": "yes (aah). أه and أَهْ were heard as a sigh; اَه won before a comma (45f923660b26f05b t5; u35 r3, Ben 2026-12-06), but in 5e648da7c1899938 it came out too long, so record two or three takes. u35 r4: in آه، شكرتو the h of اَه was too strong (Ben 2026-12-06); round 5 tries آ، and أَ،. أَ، won there on v4 (t11; u35 r5, Ben 2026-12-07)."
+ },
+ {
+  "ar": "لقيتها",
+  "heTranslit": "לַאֵיתְהַא",
+  "send": "لَئيتْها",
+  "heard": true,
+  "note": "I found it (f). لَأِيتْهَا, لَأَيْتْها and لَئِيتْهَا lost on v4; لَئيتْها won alone on v3 (69cb019c691ad411 t12), لَأِيتْهَا in وما لقيتها on v3 (8755c3e6801e6ad8 t4); at the start of لقيتها تحت الكرسي every spelling was heard la'itha or la'aytaha (u35 r1-r5, Ben 2026-12-02 to 2026-12-07). Send it to v3."
  }
 ]
