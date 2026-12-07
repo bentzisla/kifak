@@ -1,0 +1,392 @@
+[
+ {
+  "key": "8b2cb44f18c06145",
+  "take": 1,
+  "file": "8b2cb44f18c06145.t1.mp3",
+  "text": "أُلْتِلَّكْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:15.286Z"
+ },
+ {
+  "key": "32553bed9d34ed05",
+  "take": 1,
+  "file": "32553bed9d34ed05.t1.mp3",
+  "text": "لا، مِشْ زعلانِهْ منِّك.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:16.313Z"
+ },
+ {
+  "key": "ae6f8b32c514f266",
+  "take": 1,
+  "file": "ae6f8b32c514f266.t1.mp3",
+  "text": "بكرا عِنْدِي امتحان...",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:17.366Z"
+ },
+ {
+  "key": "898300d2375d99d4",
+  "take": 1,
+  "file": "898300d2375d99d4.t1.mp3",
+  "text": "تْخَانَأْنَا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:18.198Z"
+ },
+ {
+  "key": "bd9d46fbf5d43346",
+  "take": 1,
+  "file": "bd9d46fbf5d43346.t1.mp3",
+  "text": "تْخَانَأْنَا مبارح، بس اليوم تصالحنا.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:19.465Z"
+ },
+ {
+  "key": "e26ce0b4cac679a5",
+  "take": 1,
+  "file": "e26ce0b4cac679a5.t1.mp3",
+  "text": "مِشْ أَصْدِي، سامحيني.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:20.433Z"
+ },
+ {
+  "key": "af8a92c5244d8d7a",
+  "take": 1,
+  "file": "af8a92c5244d8d7a.t1.mp3",
+  "text": "مِشْ أَصْدِي، سامحني.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:21.282Z"
+ },
+ {
+  "key": "0cc665c3316522f4",
+  "take": 1,
+  "file": "0cc665c3316522f4.t1.mp3",
+  "text": "مِشْ أَصْدِي، سامحيني.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:22.263Z"
+ },
+ {
+  "key": "94c8bac57e791f97",
+  "take": 1,
+  "file": "94c8bac57e791f97.t1.mp3",
+  "text": "تْخَانَأْنَا مبارح، بس اليوم تصالحنا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:23.519Z"
+ },
+ {
+  "key": "456a1e2d8f848eab",
+  "take": 1,
+  "file": "456a1e2d8f848eab.t1.mp3",
+  "text": "مِشْ أَصْدِي، سامحيني.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:24.610Z"
+ },
+ {
+  "key": "bb3a4001bffa7cdb",
+  "take": 1,
+  "file": "bb3a4001bffa7cdb.t1.mp3",
+  "text": "اِلْمُدِيرْ لَخْبَطْنِي. مْبَارِحْ آل اَه، واِلْيومْ آل لَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:26.150Z"
+ },
+ {
+  "key": "e310b80208223ccd",
+  "take": 1,
+  "file": "e310b80208223ccd.t1.mp3",
+  "text": "اَه، بِيتْعَامَلْ مَعِي مْنِيحْ. بَسْ أَنَا مْلَخْبَطْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:27.542Z"
+ },
+ {
+  "key": "9d3ebf970f7206bd",
+  "take": 1,
+  "file": "9d3ebf970f7206bd.t1.mp3",
+  "text": "اَه، بِيتْعَامَلْ مَعِي مْنِيحْ. بَسْ أَنَا مْلَخْبَطَه.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:28.978Z"
+ },
+ {
+  "key": "cfc1ab6f15021773",
+  "take": 1,
+  "file": "cfc1ab6f15021773.t1.mp3",
+  "text": "اَه، إِمِّي حَنُونِهْ كْتِيرْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:30.002Z"
+ },
+ {
+  "key": "3edf5a0e457e225d",
+  "take": 1,
+  "file": "3edf5a0e457e225d.t1.mp3",
+  "text": "اَه، حَنُونِهْ كْتِيرْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:30.981Z"
+ },
+ {
+  "key": "1b2f88becb4c3fb3",
+  "take": 1,
+  "file": "1b2f88becb4c3fb3.t1.mp3",
+  "text": "تْخَانَأْنَا أنا وشير اليوم.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:32.012Z"
+ },
+ {
+  "key": "c0223d74dda92aad",
+  "take": 1,
+  "file": "c0223d74dda92aad.t1.mp3",
+  "text": "اَه. زعلتْ كتير، ومستحيِهْ من الناس.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:33.239Z"
+ },
+ {
+  "key": "e33a9f9ea84c9b4c",
+  "take": 1,
+  "file": "e33a9f9ea84c9b4c.t1.mp3",
+  "text": "ما تزعلي. يمكن مِشْ أصدها.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:34.716Z"
+ },
+ {
+  "key": "6b4b438e5ca6df88",
+  "take": 1,
+  "file": "6b4b438e5ca6df88.t1.mp3",
+  "text": "تْخَانَأْنَا أنا وشير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:35.663Z"
+ },
+ {
+  "key": "48bec89733b62822",
+  "take": 1,
+  "file": "48bec89733b62822.t1.mp3",
+  "text": "أنا ألأانِهْ شوي، بكرا عِنْدِي امتحان.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:36.889Z"
+ },
+ {
+  "key": "43c4f82d8f14a490",
+  "take": 1,
+  "file": "43c4f82d8f14a490.t1.mp3",
+  "text": "أخوي غيران منّي، لأنّو عِنْدِي تلفون جديد.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:38.216Z"
+ },
+ {
+  "key": "03cdb694bee501e5",
+  "take": 1,
+  "file": "03cdb694bee501e5.t1.mp3",
+  "text": "مِشْ أَصْدِي، والله. ما كُنْتْ عرفتْ إنّو سرّ. سامحيني.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:39.665Z"
+ },
+ {
+  "key": "d06b00de9449c3a3",
+  "take": 1,
+  "file": "d06b00de9449c3a3.t1.mp3",
+  "text": "اَه... معلش. بس كُنْتْ مستحيِهْ كتير.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:40.898Z"
+ },
+ {
+  "key": "b4203f26cf14cb9c",
+  "take": 1,
+  "file": "b4203f26cf14cb9c.t1.mp3",
+  "text": "تْخَانَأْنَا.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:41.791Z"
+ },
+ {
+  "key": "a886d7b59172ce1c",
+  "take": 1,
+  "file": "a886d7b59172ce1c.t1.mp3",
+  "text": "شير أالتْ مِشْ أصدها، وتصالحنا.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:42.889Z"
+ },
+ {
+  "key": "e2b978642f4fd2a2",
+  "take": 1,
+  "file": "e2b978642f4fd2a2.t1.mp3",
+  "text": "اَه، تصالحنا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:43.630Z"
+ },
+ {
+  "key": "1a289a1ad1b966fd",
+  "take": 1,
+  "file": "1a289a1ad1b966fd.t1.mp3",
+  "text": "اَه، الحمد لله، تصالحنا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:44.583Z"
+ },
+ {
+  "key": "fc01617176f973de",
+  "take": 1,
+  "file": "fc01617176f973de.t1.mp3",
+  "text": "ما تزعل، مِشْ أَصْدِي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:45.394Z"
+ },
+ {
+  "key": "2ee0ae763f6b43cd",
+  "take": 1,
+  "file": "2ee0ae763f6b43cd.t1.mp3",
+  "text": "اَه... كُنْتْ مِتْوَتِّرْ كتير بسبب إشُّغُلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:46.673Z"
+ },
+ {
+  "key": "0b58bfd6972afee9",
+  "take": 1,
+  "file": "0b58bfd6972afee9.t1.mp3",
+  "text": "أهلا! تْخَانَأْنَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:47.548Z"
+ },
+ {
+  "key": "2e1fcd776df77b85",
+  "take": 1,
+  "file": "2e1fcd776df77b85.t1.mp3",
+  "text": "عِنْدِي شغل كتير، وأنا ألأان من المديرة.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:48.675Z"
+ },
+ {
+  "key": "431ed687e1a16a24",
+  "take": 1,
+  "file": "431ed687e1a16a24.t1.mp3",
+  "text": "اَه، مشتاأ كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:49.533Z"
+ },
+ {
+  "key": "10d8fe128f456d20",
+  "take": 1,
+  "file": "10d8fe128f456d20.t1.mp3",
+  "text": "اَه، مشتاأة كتير.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:50.372Z"
+ },
+ {
+  "key": "b8b2f8d31524dd82",
+  "take": 1,
+  "file": "b8b2f8d31524dd82.t1.mp3",
+  "text": "اَه، اشتأتلها.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:51.244Z"
+ },
+ {
+  "key": "1a389dc93f55be7f",
+  "take": 1,
+  "file": "1a389dc93f55be7f.t1.mp3",
+  "text": "لا، مِشْ زعلان منّك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:52.085Z"
+ },
+ {
+  "key": "3c8d27bdbd65ec3f",
+  "take": 1,
+  "file": "3c8d27bdbd65ec3f.t1.mp3",
+  "text": "لا، مِشْ زعلانِهْ منّك.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:53.135Z"
+ },
+ {
+  "key": "f796763a4cdaa048",
+  "take": 1,
+  "file": "f796763a4cdaa048.t1.mp3",
+  "text": "لا، مِشْ زعلانِهْ منِّك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:54.019Z"
+ },
+ {
+  "key": "e8c4643b12422a74",
+  "take": 1,
+  "file": "e8c4643b12422a74.t1.mp3",
+  "text": "اَه، أاعدِهْ أُدّام. وكُلْنا فخورين فيك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:55.378Z"
+ },
+ {
+  "key": "603730189138a8b6",
+  "take": 1,
+  "file": "603730189138a8b6.t1.mp3",
+  "text": "تْخَانَأْنَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:56.063Z"
+ }
+]

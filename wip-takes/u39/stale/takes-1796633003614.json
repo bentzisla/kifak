@@ -1,0 +1,112 @@
+[
+ {
+  "key": "52badfd839e92396",
+  "take": 1,
+  "file": "52badfd839e92396.t1.mp3",
+  "text": "عِنْدِكْ خبرة؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:10.947Z"
+ },
+ {
+  "key": "179c88f2303e73de",
+  "take": 1,
+  "file": "179c88f2303e73de.t1.mp3",
+  "text": "أهلا مجد! يعني بِدَّك شغل عِنْدِي بالصيف؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:12.322Z"
+ },
+ {
+  "key": "b43b577e05a366ad",
+  "take": 1,
+  "file": "b43b577e05a366ad.t1.mp3",
+  "text": "عِنْدِكْ خبرة؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:13.806Z"
+ },
+ {
+  "key": "2512d3afe600ff2c",
+  "take": 1,
+  "file": "2512d3afe600ff2c.t1.mp3",
+  "text": "أكيد. وْإِنْتِهْ مبسوط؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:15.112Z"
+ },
+ {
+  "key": "466acb90d071a359",
+  "take": 1,
+  "file": "466acb90d071a359.t1.mp3",
+  "text": "بمصنع؟ وكِيفْ كانْ إشُّغُلْ؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:16.397Z"
+ },
+ {
+  "key": "72eaf816991fb80c",
+  "take": 1,
+  "file": "72eaf816991fb80c.t1.mp3",
+  "text": "يا حرام! وليش ما تَرَكْتْ إشُّغُلْ؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:18.029Z"
+ },
+ {
+  "key": "6c2e6168d3d1795b",
+  "take": 1,
+  "file": "6c2e6168d3d1795b.t1.mp3",
+  "text": "اَه. أَدِّيش المعاش؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:19.424Z"
+ },
+ {
+  "key": "02db47cff6741512",
+  "take": 1,
+  "file": "02db47cff6741512.t1.mp3",
+  "text": "اَه. إيمتى ببلّش؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:20.522Z"
+ },
+ {
+  "key": "6ab2238e163198ef",
+  "take": 1,
+  "file": "6ab2238e163198ef.t1.mp3",
+  "text": "ليش بِدَّك هاد إشُّغُلْ؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:21.367Z"
+ },
+ {
+  "key": "46eae03c7d28a241",
+  "take": 1,
+  "file": "46eae03c7d28a241.t1.mp3",
+  "text": "ليش بِدِّك هاد إشُّغُلْ؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:22.562Z"
+ },
+ {
+  "key": "563fdb10d1b81c01",
+  "take": 1,
+  "file": "563fdb10d1b81c01.t1.mp3",
+  "text": "وبكرا عِنْدِكْ شيفتْ كمان؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:23.613Z"
+ }
+]
