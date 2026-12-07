@@ -1,0 +1,52 @@
+[
+ {
+  "key": "4147b0cf8baf61c7",
+  "take": 13,
+  "file": "4147b0cf8baf61c7.t13.mp3",
+  "text": "لَئيتْها، تَحْتْ اِلْكُرْسِي، بِالسَّيَّارَه.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T04:49:53.140Z"
+ },
+ {
+  "key": "4147b0cf8baf61c7",
+  "take": 14,
+  "file": "4147b0cf8baf61c7.t14.mp3",
+  "text": "لَئيتْها، تَحْتْ اِلْكُرْسِي، بِالسَّيَّارَه.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T04:49:54.816Z"
+ },
+ {
+  "key": "4147b0cf8baf61c7",
+  "take": 15,
+  "file": "4147b0cf8baf61c7.t15.mp3",
+  "text": "لَئِيْتْهَا تَحْتْ اِلْكُرْسِي، بِالسَّيَّارَه.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T04:49:56.382Z"
+ },
+ {
+  "key": "4147b0cf8baf61c7",
+  "take": 16,
+  "file": "4147b0cf8baf61c7.t16.mp3",
+  "text": "لَئيتْها تحت الكرسي، بالسيارة.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T04:49:57.785Z"
+ },
+ {
+  "key": "4147b0cf8baf61c7",
+  "take": 17,
+  "file": "4147b0cf8baf61c7.t17.mp3",
+  "text": "لَئيتْها تحت الكرسي، بالسيارة.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T04:49:58.922Z"
+ }
+]
