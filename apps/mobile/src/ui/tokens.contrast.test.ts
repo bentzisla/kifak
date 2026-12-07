@@ -69,6 +69,12 @@ const PAIRS: Array<[Key, Key, number]> = [
   ['focusRing', 'surface', UI],
   ['primaryFill', 'bg', UI],
   ['onMark', 'mark', TEXT],
+  // A reached speaking goal on the path (ADR 0036): the page's ink over the highlighter band under its lower half.
+  ['text', 'markBand', TEXT],
+  // The next speaking goal's card on the path and on Today (ADR 0036): a pale highlighter yellow.
+  ['onMarkSoft', 'markSoft', TEXT],
+  ['text', 'markSoft', TEXT],
+  ['textSecondary', 'markSoft', TEXT],
 ];
 
 describe.each([

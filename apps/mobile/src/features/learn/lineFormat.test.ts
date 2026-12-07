@@ -6,6 +6,7 @@ import {
   goOnToHe,
   goalLeftHe,
   levelEndNextLine,
+  lineLevelLead,
   lineLevelShort,
   lineLevelTitle,
   spurSubtitle,
@@ -19,10 +20,17 @@ describe('the line\'s level names (ADR 0036 §1)', () => {
     expect(lineLevelShort('A2')).toBe('A2');
     expect(lineLevelShort('reading')).toBe('קריאה');
     expect(lineLevelShort('deep')).toBe('העמקה');
-    expect(lineLevelTitle('A2')).toBe('A2 · מסתדר בחיי היום-יום');
-    expect(lineLevelTitle('B1')).toBe('B1 · מסתדר ברוב המצבים');
+    expect(lineLevelTitle('A2')).toBe('\u200fA2 · מסתדר בחיי היום-יום');
+    expect(lineLevelTitle('B1')).toBe('\u200fB1 · מסתדר ברוב המצבים');
     expect(lineLevelTitle('reading')).toBe('מסלול הקריאה');
     expect(lineLevelTitle('deep')).toBe('אחרי B2 · העמקה');
+  });
+
+  it('puts a right-to-left mark before a Latin level at the head of a Hebrew line, so the line still starts at the right ("A2 · הושלם")', () => {
+    expect(lineLevelLead('A1')).toBe('\u200fA1');
+    expect(lineLevelLead('B2')).toBe('\u200fB2');
+    expect(lineLevelLead('reading')).toBe('קריאה');
+    expect(lineLevelLead('deep')).toBe('העמקה');
   });
 });
 
