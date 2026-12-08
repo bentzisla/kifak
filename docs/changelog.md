@@ -5,6 +5,10 @@ ships this log (open item D9, closed in 1.10.36): learners see only `whatsNew` i
 `apps/mobile/src/data/changelog.ts`, one sentence for each change a learner feels. Add an entry here with every
 version bump (`docs/release.md` §1).
 
+## 1.10.90 (2026-12-09)
+
+- בסיפור, שלב "בנה את מה ששמעת" קטן יותר, כמו תור בדיאלוג: אריחים ושורות קטנים, מרווחים קטנים וכפתור "בדיקה" קטן, כדי שהשלב ייכנס במסך (בן, 9.12, על התיקון של 1.10.89: "צריך לצמצם את הגודל, כמו בדואולינגו").
+
 ## 1.10.89 (2026-12-08)
 
 תיקונים לפי הדיווחים של בן מהאפליקציה (40 דיווחים, 23.11 עד 8.12):
