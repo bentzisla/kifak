@@ -106,6 +106,22 @@ export function lexiconItemForms(item: LexiconItem, gender: Gender): { ar: strin
   ];
 }
 
+/**
+ * The Hebrew of `item` as glossed for its form `ar`: an item written as two forms with no `byGender` and a `he[0]` split
+ * the same way ("شرّفتنا / شرّفتينا" = "תודה שבאת (לגבר) / תודה שבאת (לאישה)") gives the matching part only, so a gloss
+ * never shows the other form's meaning beside it (Ben's report 2026-12-01). Otherwise `he[0]`, resolved for `gender`.
+ */
+export function itemHeForForm(item: LexiconItem, ar: string, gender: Gender): string {
+  const he0 = heG(item.he[0] ?? '', gender).trim();
+  if (item.text.byGender) return he0;
+  const ars = slashAlternatives(item.text.ar);
+  const hes = slashAlternatives(he0);
+  if (ars.length < 2 || hes.length !== ars.length) return he0;
+  const key = normalizeArabic(ar);
+  const i = ars.findIndex((a) => normalizeArabic(a) === key);
+  return i >= 0 ? hes[i]! : he0;
+}
+
 function hitsFor(token: string, lexicon: Record<string, LexiconItem>, gender: Gender): Hit[] {
   const key = normalizeArabic(token);
   if (!key) return [];
@@ -115,7 +131,7 @@ function hitsFor(token: string, lexicon: Record<string, LexiconItem>, gender: Ge
     const he = heG(item.he[0] ?? '', gender).trim();
     if (!he) continue;
     const matched = lexiconItemForms(item, gender).find((f) => normalizeArabic(f.ar) === key);
-    if (matched) out.push({ id: item.id, kind: item.kind, he, ar: matched.ar, heTranslit: matched.heTranslit });
+    if (matched) out.push({ id: item.id, kind: item.kind, he: itemHeForForm(item, matched.ar, gender), ar: matched.ar, heTranslit: matched.heTranslit });
   }
   return out;
 }

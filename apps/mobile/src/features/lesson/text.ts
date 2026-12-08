@@ -1,5 +1,5 @@
 import type { ArText, Gender } from '@app/content-schema';
-import { itemsForArabic } from '@app/core';
+import { itemHeForForm, itemsForArabic } from '@app/core';
 
 import { lexicon } from '@/data';
 
@@ -43,9 +43,10 @@ export function lexiconTranslit(ar: string, gender: Gender): string | undefined 
 }
 
 /** Hebrew meaning of an Arabic text if it is a lexicon item. */
-export function lexiconMeaning(ar: string): string | undefined {
+export function lexiconMeaning(ar: string, gender: Gender = 'm'): string | undefined {
   const id = itemsForArabic([ar], lexicon)[0];
-  return id ? lexicon[id]?.he[0] : undefined;
+  const item = id ? lexicon[id] : undefined;
+  return item ? itemHeForForm(item, ar, gender) : undefined;
 }
 
 /** Per-word transliteration for the tiles of `text` (already gender-resolved) and its distractors: `wordTranslits`. */

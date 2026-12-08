@@ -56,9 +56,18 @@ export const IN_ISRAEL: Partial<Record<Level, string>> = {
 /** Keep Latin level names (and arrows) in their own left-to-right run inside Hebrew text. */
 export const iso = (s: string) => `⁦${s}⁩`;
 
-/** "3 חודשים", "כשנה וחצי", "כ-8 שנים". */
+/**
+ * "יום או יומיים", "כשבועיים", "3 חודשים", "כשנה וחצי", "כ-8 שנים". Under a month it counts days or weeks, so one lesson
+ * left never reads as "less than a month" (Ben's report 2026-11-24 on the level screen).
+ */
 export function formatMonths(months: number): string {
-  if (months < 1) return 'פחות מחודש';
+  if (months < 1) {
+    const days = Math.max(1, Math.round(months * 30));
+    if (days <= 2) return 'יום או יומיים';
+    if (days < 7) return `כ-${days} ימים`;
+    const weeks = Math.round(days / 7);
+    return weeks <= 1 ? 'כשבוע' : weeks === 2 ? 'כשבועיים' : `כ-${weeks} שבועות`;
+  }
   if (months < 12) {
     const m = Math.round(months);
     return m === 1 ? 'חודש' : m === 2 ? 'חודשיים' : `${m} חודשים`;

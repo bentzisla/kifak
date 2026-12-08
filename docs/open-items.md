@@ -42,6 +42,14 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | u32.l4 type_ar #15 (1.10.48, marked_wrong) | لازم تجي نص الساعة قبل الموعد for "צריך לבוא חצי שעה לפני התור". | Native check N10. |
 | u09.l9 listen_type #1 (1.10.44, other) | "The explanation could be better." The card has a link to the previous explanation; unclear which text is meant. | Ask Ben which explanation. |
 | u29.l3 dialogue #12 (1.10.7, display, ×2) | "The window does not fit" and "why is there an ✕ on the right answer?" (no screenshot). | Not reproduced on 1.10.51 (the choice marks moved off the text then); watch. |
+| u34.l6 / u34.l9 match_pairs (1.10.84, 1.10.86, audio, ×2) | `دوق` is heard with a q, not the glottal stop. | Waits for Ben's ear: a new ElevenLabs take of `c.dooq`, respelled toward the glottal stop. |
+| u18.l6 story (1.10.48, stuck) | Both characters have the same voice, and some of Judy's lines are not ElevenLabs. | u18 predates character voices (ADR 0015 §1c); it opts in when Ben picks its takes. |
+| review say_he_to_ar "כן" (1.10.88, stuck) | The recognizer returned nothing for `آه`. "אמרתי נכון" was still offered. | Watch: a one-syllable word; no fix in the matcher. |
+| review say_he_to_ar "קח" (1.10.83, marked_wrong) | The recognizer wrote `خذ` (the standard spelling) for `خود`. The feminine answer shown was the 1.10.89 gender fix. | Watch whether the masculine form now passes; a vowel-letter allowance in the matcher is the next step. |
+| review say_he_to_ar "הכי טוב" (1.10.84, other) | `أحسن` alone for `أحسن شي`. | `أحسن` is taught as "טוב יותר"; Ben decides if it is accepted for "הכי טוב". |
+| u33.l5 speak_respond #8 (1.10.61, stuck) | After a correct answer the sheet shows the Arabic with no Hebrew. | An open answer has no Hebrew in the data; needs a `meaningHe` per expected answer (proposal). |
+| /learn (1.10.84, stuck) | "Typing exercises for words just learned" (no lesson named). | Needs a repro: the validator has rejected it since 2026-11-27. |
+| u33.l4 intro_card (1.10.61, display) | `بحاول أحكي عربيّ` wraps with `عربيّ` alone on the second line. | Watch. |
 
 ## 5. Proposed improvements (not started)
 

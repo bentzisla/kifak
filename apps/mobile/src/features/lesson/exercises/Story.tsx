@@ -338,6 +338,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
         onSubmit={(tiles) => submitBuild(i, tiles)}
         onGiveUp={() => giveUpBuild(i)}
         onCantListen={onCantListen}
+        onReady={scrollToEnd}
       />
     </CheckFrame>
   );
@@ -444,6 +445,7 @@ function BuildCheck({
   onSubmit,
   onGiveUp,
   onCantListen,
+  onReady,
 }: {
   line: Line;
   gender: ExerciseProps['gender'];
@@ -453,8 +455,17 @@ function BuildCheck({
   onSubmit: (tiles: string[]) => void;
   onGiveUp: () => void;
   onCantListen?: () => void;
+  /** Every tile is placed: bring "בדיקה" into view (Ben's report 2026-12-07: the card was taller than the screen). */
+  onReady?: () => void;
 }) {
   const [placed, setPlaced] = useState<string[] | undefined>();
+  const lineWords = line.text.ar.split(/\s+/).filter(Boolean).length;
+  const full = !!placed && placed.length >= lineWords;
+  useEffect(() => {
+    if (!full) return;
+    const t = setTimeout(() => onReady?.(), 80);
+    return () => clearTimeout(t);
+  }, [full, onReady]);
   const tilesTranslit = useSectionTranslit(showTranslit);
   const tiles = useMemo<TileSpec[]>(() => {
     const check = line.check;

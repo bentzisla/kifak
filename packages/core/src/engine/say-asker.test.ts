@@ -47,6 +47,22 @@ describe('say_he_to_ar in the asker\'s gender', () => {
     expect(voicedByAsker(self)).toBe(self);
   });
 
+  it('a prompt already in one gender (a review asks the resolved lexicon) keeps the learner\'s Arabic (Ben\'s reports 2026-12)', () => {
+    const help: Say = {
+      kind: 'say_he_to_ar',
+      promptHe: 'תוכל לעזור לי?',
+      target: {
+        ar: 'ممكن تساعدني؟ / ممكن تساعديني؟',
+        heTranslit: 'מֻמְכִּן תְסַאעִדְנִי? / מֻמְכִּן תְסַאעְדִינִי?',
+        byGender: { m: { ar: 'ممكن تساعدني؟', heTranslit: 'מֻמְכִּן תְסַאעִדְנִי?' }, f: { ar: 'ممكن تساعديني؟', heTranslit: 'מֻמְכִּן תְסַאעְדִינִי?' } },
+      },
+    };
+    expect(voicedByAsker(help)).toBe(help);
+    const lesson = { id: 'review.2026-12-07', exercises: [help] } as unknown as Lesson;
+    const said = current(createSession(lesson, { skipSpeaking: false } as never))!.exercise as Say;
+    expect(said.target.byGender?.m?.ar).toBe('ممكن تساعدني؟');
+  });
+
   it('a session plays it so for a male learner too; typed (speaking off) it keeps the learner\'s gender', () => {
     const lesson = { id: 'u29.l3', exercises: [sorry] } as unknown as Lesson;
     const said = current(createSession(lesson, { skipSpeaking: false } as never))!.exercise as Say;

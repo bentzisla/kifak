@@ -4,7 +4,10 @@ import { formatMonths, formatPaceMinutes, goalPaceText, iso, levelGapText, perce
 
 describe('formatMonths', () => {
   it('speaks months under a year, then years in halves', () => {
-    expect(formatMonths(0.4)).toBe('פחות מחודש');
+    expect(formatMonths(0.4)).toBe('כשבועיים');
+    expect(formatMonths(0.02)).toBe('יום או יומיים');
+    expect(formatMonths(0.15)).toBe('כ-5 ימים');
+    expect(formatMonths(0.9)).toBe('כ-4 שבועות');
     expect(formatMonths(1)).toBe('חודש');
     expect(formatMonths(2)).toBe('חודשיים');
     expect(formatMonths(5)).toBe('5 חודשים');
