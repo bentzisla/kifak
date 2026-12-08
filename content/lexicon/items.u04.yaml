@@ -436,7 +436,6 @@ items:
     heTranslit: מַכַּאן
   he:
   - מקום
-  - מקום פנוי
   pos: noun
   audio:
   - voiceId: samira

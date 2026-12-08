@@ -7,6 +7,7 @@ import { kindTraits, kindsWhere } from '../engine/kinds';
 import { heG } from './gendered';
 import {
   arabicTokenSpans,
+  itemHeForForm,
   lexiconItemForms,
   lookupHebrewGloss,
   lookupHomographGlosses,
@@ -270,9 +271,9 @@ function lexiconPhrase(words: readonly string[], index: number, args: Common): {
   const meanings = new Set(best.map((r) => normalizeGlossHe(heG(r.item.he[0] ?? '', gender))));
   if (meanings.size !== 1) return undefined;
   const run = best[0]!;
-  const he = heG(run.item.he[0] ?? '', gender).trim();
-  if (!he) return undefined;
   const ar = words.slice(run.from, run.to + 1).join(' ');
+  const he = itemHeForForm(run.item, ar, gender);
+  if (!he) return undefined;
   return { phrase: { ar, he, heTranslit: translitOf(run.item, ar, gender), itemId: run.item.id }, from: run.from, to: run.to };
 }
 
@@ -370,7 +371,7 @@ export function hebrewTapGloss(
   const best = cands.filter((c) => c.score === top);
   if (new Set(best.map((c) => normalizeArabic(c.ar))).size !== 1) return undefined;
   const pick = best.find((c) => c.item.kind === 'chunk') ?? best[0]!;
-  const he = heG(pick.item.he[0] ?? '', gender).trim();
+  const he = itemHeForForm(pick.item, pick.ar, gender);
   if (!he) return undefined;
   // A Hebrew preposition letter (לחלב) that the Arabic says as its own word (من الحليب) comes with the hint, or the
   // hint leaves the preposition out (report u32.l4, 2026-11-20: "אלרגיה לחלב" showed only الحليب).
