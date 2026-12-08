@@ -474,9 +474,10 @@ function BuildCheck({
     return storyBuildTiles(line).map((text) => ({ text, translit: tilesTranslit ? tr.get(text) : undefined }));
   }, [line, gender, tilesTranslit]);
   return (
-    <View style={{ gap: space.s4, alignSelf: 'stretch' }}>
-      <TileBuilder tiles={tiles} script="ar" disabled={false} onChange={setPlaced} />
-      <Button title="בדיקה" fullWidth disabled={!placed} testID="story-build-check" onPress={() => placed && onSubmit(placed)} />
+    // Compact like a dialogue turn (Ben, 2026-12-09: "צריך לצמצם את הגודל"): smaller tiles and lines, a small button.
+    <View style={{ gap: space.s2, alignSelf: 'stretch' }}>
+      <TileBuilder tiles={tiles} script="ar" disabled={false} onChange={setPlaced} compact />
+      <Button title="בדיקה" size="sm" fullWidth disabled={!placed} testID="story-build-check" onPress={() => placed && onSubmit(placed)} />
       {missed ? <Button title="הצגת התשובה" variant="ghost" size="sm" fullWidth testID="story-build-give-up" onPress={onGiveUp} /> : null}
       <CantListenButton onPress={onCantListen} disabled={false} />
     </View>
