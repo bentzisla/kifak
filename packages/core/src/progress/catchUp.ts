@@ -102,3 +102,17 @@ export function missedItems(
   }
   return out;
 }
+
+/**
+ * Items the learner met in a played lesson without that lesson teaching them: its `reviewItems` and the items its exercises
+ * test, minus its own `newItems`. A missed word (`missedItems`) found here was seen elsewhere (محطّة taught in u05.l2 after
+ * the learner played it, then used in u13): its intro card is a reminder, not a new word (Ben's report 2026-12-09).
+ */
+export function metItems(played: readonly Pick<Lesson, 'newItems' | 'reviewItems' | 'exercises'>[], lexicon: Record<string, LexiconItem>): Set<string> {
+  const out = new Set<string>();
+  for (const lesson of played) {
+    const own = new Set(lesson.newItems);
+    for (const id of lessonItemIds(lesson, lexicon)) if (!own.has(id)) out.add(id);
+  }
+  return out;
+}
