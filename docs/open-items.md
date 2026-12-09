@@ -30,6 +30,7 @@ Deferred (Ben, 2026-10-28, [ADR 0024](adr/0024-work-without-a-native-reviewer.md
 | A7 | u25 `أنا مريض. كنت في المستشفى.` (key `a6d9e8cd65888130`) says "kuntu"; both `كُنتْ فِ` takes of 2026-11-07 still did (the same spelling fixed the two other u25 lines). | Another spelling, or `eleven_v3`; [ElevenLabs plan](plans/2026-10-elevenlabs-tts.md) §16 |
 | A8 | Character voices before u27 (ADR 0015 §1c, 2026-11-21): u18 is switched on (1.10.59, 27 lines). About 620 `char:` lines left in u01–u17 and u19–u26 (u12 54, u09 41, u10 36, u02 35, u11 34, the rest 10–32 each), in path order. Spellings that fixed u18: المسا as المَسَااءْ for the narrator, نمت as نِمْت فِلْبيت, نام as نَامْ، , شو as شُو. | Per unit: `characterVoices: true` in its `unit.yaml`, then `tools/tts-eleven/README.md` steps 1–7, in one PR |
 | A9 | بكرا المسا (Azure key `85105621828f9897`, u11.l2) is still stressed MA-sa: Ben rejected all three مَسَاءْ takes of 2026-11-21 (the other eight مسا clips were retaken that day). | Another spelling or `eleven_v3`, Ben picks |
+| A6 | `c.nawwart` (نوّرت): the stress falls on the n, not on the doubled w (Ben's report 2026-12-09, review say_he_to_ar, 1.10.88). | A new ElevenLabs take, respelled toward nawWArt; Ben picks it (`tools/tts-eleven/README.md`). |
 
 ## 4. Learner reports left open
 
