@@ -1,0 +1,72 @@
+[
+ {
+  "key": "2977918d938bb160",
+  "take": 4,
+  "file": "2977918d938bb160.t4.mp3",
+  "text": "أُلْتِلُّو الحَفْلِهْ يوم السبت.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-12T09:55:07.427Z"
+ },
+ {
+  "key": "2977918d938bb160",
+  "take": 5,
+  "file": "2977918d938bb160.t5.mp3",
+  "text": "أُلْتِلُّو إلْحَفْلِه يوم السبت.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-12T09:55:08.774Z"
+ },
+ {
+  "key": "577d330de0f08f9f",
+  "take": 4,
+  "file": "577d330de0f08f9f.t4.mp3",
+  "text": "دوّرتْ عليها بْكُلّْ إلْبيتْ، وما لَئيتْها.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-12T09:55:10.322Z"
+ },
+ {
+  "key": "577d330de0f08f9f",
+  "take": 5,
+  "file": "577d330de0f08f9f.t5.mp3",
+  "text": "دوّرتْ عليها بْكُلّْ إلْبيتْ، وما لَئيتْها.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-12T09:55:11.936Z"
+ },
+ {
+  "key": "577d330de0f08f9f",
+  "take": 6,
+  "file": "577d330de0f08f9f.t6.mp3",
+  "text": "دوّرتْ عليها بكلّ إلْبيتْ، وما لأيتها.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-12T09:55:13.678Z"
+ },
+ {
+  "key": "c19861153704c249",
+  "take": 4,
+  "file": "c19861153704c249.t4.mp3",
+  "text": "شَكَرْتْ كريم على الكتاب؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-12T09:55:14.789Z"
+ },
+ {
+  "key": "c19861153704c249",
+  "take": 5,
+  "file": "c19861153704c249.t5.mp3",
+  "text": "شكرت كريم على الكتاب؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-12T09:55:15.798Z"
+ }
+]
