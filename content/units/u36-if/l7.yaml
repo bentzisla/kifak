@@ -6,9 +6,9 @@ newItems:
 - c.hlimt
 - c.batmanna
 - w.amal
-- w.fa2iir
 - c.elmuhimm
 reviewItems:
+- w.faqeer
 - c.rbiht
 - w.lotto
 - c.ishtareet
@@ -79,7 +79,7 @@ exercises:
     אחרי {ar:بتمنّى} בא {ar:تيجي} (תִּיגִ'י) = {שתבוא|שתבואי}, בלי {ar:ب} בהתחלה ובלי מילה ל"ש". מילה במילה: "אני מקווה {תבוא|תבואי}".
     {ar:على عيد ميلادي} (עַלַא עִיד מִילַאדִי) = ליום ההולדת שלי, ולא לבית שלי. ו"מחר" היא {ar:بكرا} (בֻּכְּרַא), שלא נמצאת במשפט.
 - kind: intro_card
-  item: w.fa2iir
+  item: w.faqeer
 - kind: intro_card
   item: c.elmuhimm
 - kind: match_pairs

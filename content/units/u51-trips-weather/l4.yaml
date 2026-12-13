@@ -3,11 +3,11 @@ type: intro
 titleHe: יוצאים לטיול
 newItems:
 - w.rihle
-- w.jabal
 - w.tabee3a
 - c.ruhna_rihle
 - c.mnitmashsha
 reviewItems:
+- w.jabal
 - w.shamsiyye
 - w.ba7r
 - c.yalla
@@ -86,7 +86,7 @@ exercises:
     heTranslit: בִּרַּבִּיע רֻחְנַא רִחְלֶה עַלַא אִלְגַ'בַּל.
   distractors:
   - فندق
-  - تلج
+  - ثلج
 - kind: say_he_to_ar
   promptHe: יאללה, נטייל בטבע!
   target:

@@ -2,7 +2,6 @@ id: u51.l6
 type: frame
 titleHe: שמש, עננים ומעלות
 newItems:
-- w.ta2s
 - w.mshammes
 - w.mghayyem
 - c.darajet_elharara
@@ -10,6 +9,7 @@ newItems:
 - w.daafi
 - w.fasl
 reviewItems:
+- w.ittaas
 - c.eddinye_shob
 - c.keef_eljaw
 - w.rabee3
@@ -21,7 +21,7 @@ reviewItems:
 - w.shway
 exercises:
 - kind: intro_card
-  item: w.ta2s
+  item: w.ittaas
 - kind: intro_card
   item: w.mshammes
 - kind: listen_select
@@ -83,9 +83,9 @@ exercises:
 - kind: match_pairs
   pairs:
   - ar:
-      ar: طقس
-      heTranslit: טַאְס
-    he: מזג אוויר
+      ar: الطقس
+      heTranslit: אִטַּאְס
+    he: מזג האוויר
   - ar:
       ar: مشمس
       heTranslit: מְשַמֵּס
@@ -109,7 +109,7 @@ exercises:
     heTranslit: אִרַּבִּיע אַחְלַא פַצְל בִּסַּנֶה.
   distractors:
   - خريف
-  - طقس
+  - الطقس
 - kind: listen_type
   audio:
     ar: بالصيف في رطوبة كتير بحيفا.

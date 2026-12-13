@@ -18,12 +18,12 @@ exercises:
   lines:
   - speaker: judy
     text:
-      ar: سميرة! شوفي! في تلج!
+      ar: سميرة! شوفي! في ثلج!
       heTranslit: סַמִירַה! שוּפִי! פִי תַלְג'!
     phrases:
     - ar: سميرة! شوفي!
       he: סמירה! תראי!
-    - ar: في تلج!
+    - ar: في ثلج!
       he: יש שלג!
     check:
       kind: meaning
@@ -36,12 +36,12 @@ exercises:
       answer: 0
   - speaker: samira
     text:
-      ar: آه، حبيبتي! أوّل مرّة شفتي تلج؟
+      ar: آه، حبيبتي! أوّل مرّة شفتي ثلج؟
       heTranslit: אַהּ, חַבִּיבְּתִי! אַוַּל מַרַּה שֻפְתִי תַלְג'?
     phrases:
     - ar: آه، حبيبتي!
       he: כן, מתוקה!
-    - ar: أوّل مرّة شفتي تلج؟
+    - ar: أوّل مرّة شفتي ثلج؟
       he: פעם ראשונה שראית שלג?
   - speaker: judy
     text:
@@ -65,7 +65,7 @@ exercises:
       kind: build
       distractors:
       - شمسيّة
-      - تلج
+      - ثلج
   - speaker: judy
     text:
       ar: معِك حق. هلّق أخدت الجاكيت.
@@ -84,12 +84,12 @@ exercises:
       he: יאללה, נטייל קצת על ההר.
   - speaker: judy
     text:
-      ar: سميرة، بالصيف في تلج كمان؟
+      ar: سميرة، بالصيف في ثلج كمان؟
       heTranslit: סַמִירַה, בִּצֵּיף פִי תַלְג' כַּמַאן?
     phrases:
     - ar: سميرة،
       he: סמירה,
-    - ar: بالصيف في تلج كمان؟
+    - ar: بالصيف في ثلج كمان؟
       he: בקיץ יש שלג גם?
     check:
       kind: reply
@@ -118,10 +118,10 @@ exercises:
       answer: 0
   - speaker: judy
     text:
-      ar: التلج أحلى من البحر!
+      ar: الثلج أحلى من البحر!
       heTranslit: אִתַּלְג' אַחְלַא מִן אִלְבַּחְר!
     phrases:
-    - ar: التلج أحلى من البحر!
+    - ar: الثلج أحلى من البحر!
       he: השלג יותר יפה מהים!
 - kind: translate_select
   promptHe: מה סמירה אמרה לג'ודי לקחת?
@@ -137,11 +137,11 @@ exercises:
   answer: 0
 - kind: speak_respond
   questionAudio:
-    ar: شو أحلى، التلج ولّا البحر؟
+    ar: شو أحلى، الثلج ولّا البحر؟
     heTranslit: שוּ אַחְלַא, אִתַּלְג' וַלַּא אִלְבַּחְר?
     speaker: judy
   expected:
-  - ar: التلج أحلى!
+  - ar: الثلج أحلى!
     heTranslit: אִתַּלְג' אַחְלַא!
   - ar: البحر أحلى.
     heTranslit: אִלְבַּחְר אַחְלַא.

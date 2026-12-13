@@ -3,11 +3,11 @@ type: frame
 titleHe: הבחור שראיתי
 newItems:
 - g.illi_resumptive
-- w.shabb
-- w.sabiyye
 - c.illi_shufto
 - c.illi_saakin_hon
 reviewItems:
+- w.sabiyye
+- w.shabb
 - w.ktaab
 - c.illi
 - c.shufto

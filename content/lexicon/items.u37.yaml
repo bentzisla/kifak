@@ -18,36 +18,6 @@ items:
   tags:
   - u37
   reviewStatus: draft
-- id: w.shabb
-  kind: word
-  text:
-    ar: شبّ
-    heTranslit: שַבּ
-  he:
-  - בחור
-  - צעיר
-  importance: 1
-  pos: noun
-  audio: []
-  introducedIn: u37.l1
-  tags:
-  - u37
-  reviewStatus: draft
-- id: w.sabiyye
-  kind: word
-  text:
-    ar: صبيّة
-    heTranslit: צַבִּיֶּה
-  he:
-  - בחורה
-  - צעירה
-  importance: 2
-  pos: noun
-  audio: []
-  introducedIn: u37.l1
-  tags:
-  - u37
-  reviewStatus: draft
 - id: c.illi_shufto
   kind: chunk
   text:

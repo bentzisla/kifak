@@ -3,12 +3,12 @@ type: frame
 titleHe: ארבע עונות
 newItems:
 - g.seasons
-- w.rabee3
-- w.khareef
-- w.ghaym
 - c.keef_eljaw
 - c.eljaw_helu
 reviewItems:
+- w.gheem
+- w.khareef
+- w.rabee3
 - w.shita
 - w.seef
 - w.shams
@@ -35,7 +35,7 @@ exercises:
   - באביב תמיד יורד גשם.
   answer: 0
 - kind: intro_card
-  item: w.ghaym
+  item: w.gheem
 - kind: intro_card
   item: c.keef_eljaw
 - kind: intro_card

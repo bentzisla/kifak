@@ -855,35 +855,37 @@ words:
   - { level: B1, ar: أغلب, he: רוב, catchUp: u28 }
   - { level: B1, ar: طريقة, he: "דרך, שיטה", catchUp: u34 }
   - { level: B1, ar: نادى على, he: קרא ל-, catchUp: u34 }
-  # Units that PR #330 writes
-  - { level: B1, ar: ببيّن, he: "אני נראה (עייף, חולה)", plan: u38 }
-  - { level: B1, ar: زواج, he: "נישואים, חתונה", plan: u40 }
-  - { level: B1, ar: دهب, he: זהב, plan: u40 }
-  - { level: B1, ar: بدا, he: התחיל, plan: u42 }
-  - { level: B1, ar: عايش, he: חי, plan: u42 }
-  - { level: B1, ar: أساس, he: בסיס, plan: u42 }
-  - { level: B1+, ar: مجموعة, he: קבוצה, plan: u45 }
-  - { level: B1+, ar: جمع, he: אסף, plan: u45 }
-  - { level: B2, ar: جمّع, he: "אגר, צבר", plan: u45 }
-  - { level: B2, ar: مجتمع, he: "חברה (ציבור)", plan: u45 }
-  - { level: B1+, ar: دروس, he: שיעורים, plan: u49 }
-  - { level: B1+, ar: مواضيع, he: נושאים, plan: u49 }
-  - { level: B1+, ar: جمل, he: משפטים, plan: u49 }
-  - { level: B1+, ar: كلمات, he: מילים, plan: u49 }
-  - { level: B1+, ar: أسئلة, he: שאלות, plan: u49 }
-  - { level: B1+, ar: أجوبة, he: תשובות, plan: u49 }
-  - { level: B1+, ar: تمارين, he: תרגילים, plan: u49 }
-  - { level: B1+, ar: امتحانات, he: מבחנים, plan: u49 }
-  - { level: B1+, ar: لوح, he: "לוח (בכיתה)", plan: u49 }
-  - { level: B1+, ar: مدرسة ابتدائيّة, he: בית ספר יסודי, plan: u49 }
-  - { level: B1+, ar: مدرسة إعداديّة, he: חטיבת ביניים, plan: u49 }
-  - { level: B1+, ar: مدرسة ثانويّة, he: תיכון, plan: u49 }
-  - { level: B1+, ar: إشيا, he: דברים, plan: u49 }
-  - { level: B1+, ar: أعياد, he: חגים, plan: u49 }
-  - { level: B1+, ar: شركا, he: שותפים, plan: u49 }
-  - { level: B1+, ar: جمل, he: גמל, plan: u51 }
-  - { level: B1+, ar: ظلّ, he: צל, plan: u51 }
-  - { level: B1+, ar: مغارة, he: מערה, plan: u51 }
+  # Units that PR #330 wrote (u38-u51 exist since 2026-12-13, so these are catchUp rows now). Sorted by the
+  # record's §7 (docs/curriculum/audit/core-extension-sort-2026-12-05.md): the 11 core rows wait for a path lesson
+  # of their unit, before it ships; the 17 extension rows wait for an extension lesson there.
+  - { level: B1, ar: ببيّن, he: "אני נראה (עייף, חולה)", catchUp: u38 }
+  - { level: B1, ar: زواج, he: "נישואים, חתונה", catchUp: u40, extra: true }
+  - { level: B1, ar: دهب, he: זהב, catchUp: u40, extra: true }
+  - { level: B1, ar: بدا, he: התחיל, catchUp: u42, extra: true }
+  - { level: B1, ar: عايش, he: חי, catchUp: u42 }
+  - { level: B1, ar: أساس, he: בסיס, catchUp: u42, extra: true }
+  - { level: B1+, ar: مجموعة, he: קבוצה, catchUp: u45 }
+  - { level: B1+, ar: جمع, he: אסף, catchUp: u45, extra: true }
+  - { level: B2, ar: جمّع, he: "אגר, צבר", catchUp: u45, extra: true }
+  - { level: B2, ar: مجتمع, he: "חברה (ציבור)", catchUp: u45 }
+  - { level: B1+, ar: دروس, he: שיעורים, catchUp: u49 }
+  - { level: B1+, ar: مواضيع, he: נושאים, catchUp: u49 }
+  - { level: B1+, ar: جمل, he: משפטים, catchUp: u49, extra: true }
+  - { level: B1+, ar: كلمات, he: מילים, catchUp: u49 }
+  - { level: B1+, ar: أسئلة, he: שאלות, catchUp: u49 }
+  - { level: B1+, ar: أجوبة, he: תשובות, catchUp: u49, extra: true }
+  - { level: B1+, ar: تمارين, he: תרגילים, catchUp: u49, extra: true }
+  - { level: B1+, ar: امتحانات, he: מבחנים, catchUp: u49 }
+  - { level: B1+, ar: لوح, he: "לוח (בכיתה)", catchUp: u49, extra: true }
+  - { level: B1+, ar: مدرسة ابتدائيّة, he: בית ספר יסודי, catchUp: u49, extra: true }
+  - { level: B1+, ar: مدرسة إعداديّة, he: חטיבת ביניים, catchUp: u49, extra: true }
+  - { level: B1+, ar: مدرسة ثانويّة, he: תיכון, catchUp: u49, extra: true }
+  - { level: B1+, ar: إشيا, he: דברים, catchUp: u49 }
+  - { level: B1+, ar: أعياد, he: חגים, catchUp: u49 }
+  - { level: B1+, ar: شركا, he: שותפים, catchUp: u49, extra: true }
+  - { level: B1+, ar: جمل, he: גמל, catchUp: u51, extra: true }
+  - { level: B1+, ar: ظلّ, he: צל, catchUp: u51, extra: true }
+  - { level: B1+, ar: مغارة, he: מערה, catchUp: u51, extra: true }
   # Later units. U52 gains the sub-topic "כושר, משקל ותזונה" (docs/07 §5).
   - { level: B1+, ar: وزن, he: משקל, plan: u52 }
   - { level: B1+, ar: دهنيّات, he: שומנים, plan: u52 }
@@ -975,7 +977,7 @@ words:
   - { level: B1, ar: فرصة, he: הזדמנות, items: [w.fursa] }
   - { level: B1, ar: حظّ, he: מזל, items: [w.hazz] }
   - { level: B1, ar: لوتو, he: לוטו, items: [w.lotto], extra: true }
-  - { level: B1, ar: فقير, he: עני, items: [w.fa2iir] }
+  - { level: B1, ar: فقير, he: עני, items: [w.faqeer] }
   - { level: B1, ar: حلم, he: חלום, items: [w.hilim] }
   - { level: B1, ar: حلم, he: חלם, items: [c.hlimt], lemma: true }
   - { level: B1, ar: تمنّى, he: "איחל, קיווה", items: [c.batmanna], lemma: true }
@@ -1207,7 +1209,6 @@ words:
   - { level: B1+, ar: ناقص, he: חסר, items: [c.naa2esni_wara2a, c.naa2sak, c.naa2so], lemma: true }
   - { level: B1+, ar: منتهي, he: "פג תוקף, נגמר", items: [w.mintihi], extra: true }
   # Planned: u51 (טיולים ומזג אוויר, docs/07 §5)
-  - { level: B1+, ar: طقس, he: מזג אוויר, items: [w.ta2s] }
   - { level: B1+, ar: شتّت, he: ירד גשם, items: [c.3am_bitshatti], lemma: true }
   - { level: B1+, ar: مغيّم, he: מעונן, items: [w.mghayyem], extra: true }
   - { level: B1+, ar: مشمس, he: שמשי, items: [w.mshammes], extra: true }
@@ -1319,7 +1320,7 @@ words:
   - { level: B1+, ar: أسرع, he: מהיר יותר, items: [w.asra3] }
   - { level: B1+, ar: أقوى, he: חזק יותר, items: [w.a2wa] }
   - { level: B1+, ar: أخفّ, he: קל יותר, items: [w.akhaff] }
-  - { level: B1+, ar: أتقل, he: כבד יותר, items: [w.at2al] }
+  - { level: B1+, ar: أثقل, he: כבד יותר, items: [w.at2al] }
   - { level: B1+, ar: الأحسن, he: הכי טוב, items: [w.el2ahsan] }
   - { level: B1+, ar: فرق, he: הבדל, items: [c.shu_elfar2, c.ma_fi_far2], lemma: true }
   - { level: B1+, ar: قدّ, he: "בגודל של, משתווה ל־", items: [f.mish_add_X], lemma: true }
