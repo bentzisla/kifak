@@ -556,5 +556,212 @@
   "take": "t0",
   "ar": "آه، واضح. شكرا!",
   "sent": "آه، واضح. شكرا!"
+ },
+ {
+  "key": "8d2499894a635016",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "درس",
+  "sent": "درس"
+ },
+ {
+  "key": "6a71ba73b62d4f24",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أحسّن",
+  "sent": "بدّي أحسّن"
+ },
+ {
+  "key": "3c0efed84f69fa1c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مستواي",
+  "sent": "مستواي"
+ },
+ {
+  "key": "529f62acb9ff9dea",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لمين",
+  "sent": "لمين"
+ },
+ {
+  "key": "b20c18b3ee4c54e8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أحسّن مستواي بالعربي.",
+  "sent": "بدّي أحسّن مستواي بالعربي."
+ },
+ {
+  "key": "1199d1a833a7dce2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مستواي منيح، بس بدّي أحكي أحسن.",
+  "sent": "مستواي منيح، بس بدّي أحكي أحسن."
+ },
+ {
+  "key": "7c82dba842ea4d8c",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "لمين هاد الجوّال؟",
+  "sent": "لمين هاد الجوّال؟"
+ },
+ {
+  "key": "c585326b717ffa98",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد لكريم.",
+  "sent": "هاد لكريم."
+ },
+ {
+  "key": "fd2ef706cd22a3fd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي درس عربي هلّق، بدّي أحسّن مستواي.",
+  "sent": "عندي درس عربي هلّأ، بدّي أحسّن مستواي."
+ },
+ {
+  "key": "2f43f98b2aa18721",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "لمين هاد الجوّال؟",
+  "sent": "لمين هاد الجوّال؟"
+ },
+ {
+  "key": "d4f44d85a3556f59",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "إيمتى الدرس؟",
+  "sent": "إيمتى الدرس؟"
+ },
+ {
+  "key": "8823e54d679345fe",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t5",
+  "ar": "أهلين! عندَك درس هلّق؟",
+  "sent": "أهلين! عِنْدَكْ دَرْس هلّأ؟"
+ },
+ {
+  "key": "e763ca1d407da708",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t5",
+  "ar": "أهلين! عندِك درس هلّق؟",
+  "sent": "أهلين! عِنْدِكْ دَرْس هلّأ؟"
+ },
+ {
+  "key": "ddeadf6daf9ce52b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، عندي درس عربي هلّق.",
+  "sent": "آه، عندي درس عربي هلّأ."
+ },
+ {
+  "key": "4f2385fc25f32294",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما شاء الله! مستواك منيح.",
+  "sent": "ما شاء الله! مستواك منيح."
+ },
+ {
+  "key": "ceda1b059b0ef5c2",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما شاء الله! مستواكِ منيح.",
+  "sent": "ما شاء الله! مستواكِ منيح."
+ },
+ {
+  "key": "7793a8204f34c686",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t1",
+  "ar": "شكرا، بس بدّي أحكي أحسن.",
+  "sent": "شكرا، بس بِدّي أحكي أحسن."
+ },
+ {
+  "key": "5d59465401051a0d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مع كريم.",
+  "sent": "مع كريم."
+ },
+ {
+  "key": "03a5756bcd7a21f9",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طيّب، مع السلامة!",
+  "sent": "طيّب، مع السلامِهْ!"
+ },
+ {
+  "key": "06e2bab53668c02b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو مستواك بالعربي؟",
+  "sent": "شو مستواك بالعربي؟"
+ },
+ {
+  "key": "769cb1d077181d5d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو مستواكِ بالعربي؟",
+  "sent": "شو مستواكِ بالعربي؟"
+ },
+ {
+  "key": "ec765d07cfdc3181",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مستواي منيح",
+  "sent": "مستواي منيح"
+ },
+ {
+  "key": "4818e978b38bd619",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أحسّن مستواي",
+  "sent": "بدّي أحسّن مستواي"
  }
 ]

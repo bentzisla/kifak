@@ -158,8 +158,8 @@
  {
   "ar": "وقت",
   "heTranslit": "וַאְת",
-  "send": "وَءْت",
-  "note": "time; with --qaf (وأت) read like English what (u22) وَأْت still sounded like what; وَءْت worked (u22)."
+  "send": "وَءْتْ",
+  "note": "time; with --qaf (وأت) read like English what (u22) وَأْت still sounded like what; وَءْت worked (u22). Without a sukun on the ت it was heard wak / wat at the end of a line (u11.l10); Ben picked وَءْتْ (9d8563c538a790a7 t1, 4a5730f15328fc6b t1, dc02f5235efb4ad9 t1, v4, 2026-12-13)."
  },
  {
   "ar": "قرية",
@@ -804,8 +804,8 @@
  {
   "ar": "عندِك",
   "heTranslit": "עִנְדִכּ",
-  "send": "عندِكْ",
-  "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
+  "send": "عِنْدِكْ",
+  "note": "you have (f); heard andaka / andika, a sukun on the final ك worked (عندِكْ, u04, Ben 2026-11-01). Without a vowel on ع it was still heard andik (u08.l10, v3); Ben picked عِنْدِكْ (e763ca1d407da708 t5 v4, 2026-12-13)."
  },
  {
   "ar": "عندك",
@@ -1638,6 +1638,24 @@
   "heTranslit": "תַרְכַת",
   "send": "تَرْكَتْ",
   "note": "u18 catch-up, Ben 2026-11-29/12-02: he picked تَرْكَتْ (421c177bfe04ad0d t1 v4)."
+ },
+ {
+  "ar": "درس",
+  "heTranslit": "דַרְס",
+  "send": "دَرْس",
+  "note": "lesson; plain heard diris (u08.l10, v3); Ben picked دَرْس (8823e54d679345fe t5 and e763ca1d407da708 t5, v4, 2026-12-13)."
+ },
+ {
+  "ar": "بدّي",
+  "heTranslit": "בִּדִּי",
+  "send": "بِدّي",
+  "note": "I want; plain heard baddi in one line (u08.l10, v4); Ben picked بِدّي (7793a8204f34c686 t1 v3, 2026-12-13)."
+ },
+ {
+  "ar": "أيّ",
+  "heTranslit": "אַיּ",
+  "send": "أَيْ",
+  "note": "any, which; plain heard ayye before يوم (u11.l10); Ben picked أَيْ (0eca0c213c33446f t2, 2b9ab1bd102638be t1, v4, 2026-12-13)."
  },
  {
   "ar": "الطقس",
