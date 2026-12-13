@@ -1,0 +1,92 @@
+[
+ {
+  "key": "2977918d938bb160",
+  "take": 7,
+  "file": "2977918d938bb160.t7.mp3",
+  "text": "أُلْتِلُّو إلحَفْلِه، يوم السبت.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:12:40.927Z"
+ },
+ {
+  "key": "2977918d938bb160",
+  "take": 8,
+  "file": "2977918d938bb160.t8.mp3",
+  "text": "أُلْتِلُّو الحفلِهْ، يوم السبت.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:12:42.445Z"
+ },
+ {
+  "key": "2977918d938bb160",
+  "take": 9,
+  "file": "2977918d938bb160.t9.mp3",
+  "text": "أُلْتِلُّو الحَفْلِة يوم السبت.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:12:43.760Z"
+ },
+ {
+  "key": "577d330de0f08f9f",
+  "take": 7,
+  "file": "577d330de0f08f9f.t7.mp3",
+  "text": "دَوَّرْتْ عَلِيهَا بْكُلّ البِيتْ، ومَا لَئيتْها.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:12:46.027Z"
+ },
+ {
+  "key": "577d330de0f08f9f",
+  "take": 8,
+  "file": "577d330de0f08f9f.t8.mp3",
+  "text": "دَوَّرْتْ عَلِيهَا بْكُلّ البِيتْ، ومَا لَئيتْها.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:12:48.082Z"
+ },
+ {
+  "key": "2977918d938bb160",
+  "take": 10,
+  "file": "2977918d938bb160.t10.mp3",
+  "text": "أُلْتِلُّو اِلْحَفْلِهْ يُومْ السَّبْتْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:12:49.518Z"
+ },
+ {
+  "key": "2977918d938bb160",
+  "take": 11,
+  "file": "2977918d938bb160.t11.mp3",
+  "text": "أُلْتِلُّو اِلْحَفْلِهْ يُومْ السَّبْتْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:12:51.050Z"
+ },
+ {
+  "key": "577d330de0f08f9f",
+  "take": 9,
+  "file": "577d330de0f08f9f.t9.mp3",
+  "text": "دَوَّرْتْ عَلِيهَا بْكُلّ البِيتْ، ومَا لَأِيتْهَا.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:12:52.791Z"
+ },
+ {
+  "key": "577d330de0f08f9f",
+  "take": 10,
+  "file": "577d330de0f08f9f.t10.mp3",
+  "text": "دَوَّرْتْ عَلِيهَا بْكُلّ البِيتْ. ومَا لَئيتْها.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:12:54.910Z"
+ }
+]
