@@ -3,7 +3,7 @@ import type { ArText, Gender } from '@app/content-schema';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { getLesson, lexicon, useAppStore } from '@/data';
+import { getLesson, lexicon, metOf, useAppStore } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
 import { AppText, Card, Icon, fonts, mk, space, type, useReduceMotion, useTheme } from '@/ui';
 
@@ -45,7 +45,8 @@ export function IntroCard({ exercise, gender, showTranslit, lessonId }: Exercise
   // A card the learner already saw (a review re-teaching a word they keep missing, a replayed lesson) is a reminder, not
   // a new word (Ben's report on مرحبا in a review, 2026-11-08). So is one already practised without its card: a catch-up
   // lesson introducing a word a later unit used (مسلسل in u12.l12 after u33, Ben's report 2026-11-10).
-  const seen = useAppStore((s) => s.introduced.has(exercise.item) || s.cards[exercise.item] !== undefined);
+  // And one met in a played lesson that did not teach it (a word added to an earlier lesson after it was played, محطّة).
+  const seen = useAppStore((s) => s.introduced.has(exercise.item) || s.cards[exercise.item] !== undefined || metOf(s).has(exercise.item));
   if (!item) return <AppText>{`חסר פריט: ${exercise.item}`}</AppText>;
 
   const resolved = resolveGender(item.text, gender);

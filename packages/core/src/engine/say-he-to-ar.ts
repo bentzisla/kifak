@@ -80,6 +80,10 @@ const GENDERED = /\{([^{}|]*)\|([^{}|]*)\}/g;
  */
 export function voicedByAsker(exercise: SayHeToAr): SayHeToAr {
   if (exercise.promptHe.includes('על עצמך')) return exercise;
+  // A prompt with no `{m|f}` left is already in one gender (a generated review asks the lexicon's `he`, which the app has
+  // resolved for the learner): the Arabic then stays the learner's too, so a masculine prompt never shows a feminine
+  // answer (Ben's reports 2026-11-30 to 2026-12-07: "תוכל לעזור לי?" answered ممكن تساعديني؟, "עלה" with اطلعي).
+  if (!new RegExp(GENDERED.source).test(exercise.promptHe)) return exercise;
   const g: Gender = sayAskerOf(exercise.promptHe).gender;
   const promptHe = exercise.promptHe.replace(GENDERED, (whole, m: string) => (IMPERATIVES.has(m.trim().split(/\s+/)[0] ?? '') ? whole : heG(whole, g)));
   return {

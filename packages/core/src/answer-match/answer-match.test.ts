@@ -448,6 +448,11 @@ describe('speech hears a Hebrew speaker\'s accent', () => {
     expect(scoreSpeech('قديش حقو', ['قديش حقّه']).verdict).toBe('correct');
     expect(scoreSpeech('اسمه', ['اسمو']).verdict).toBe('correct');
   });
+  it('accepts a final -a spelled ـه or ـا (Ben\'s report 2026-12-02: لسه for لسّا)', () => {
+    expect(scoreSpeech('لسه ما نمت', ['لسّا ما نمت']).verdict).toBe('correct');
+    expect(scoreSpeech('لسا', ['لسّه']).verdict).toBe('correct');
+    expect(scoreSpeech('شو ناوي', ['شو ناوية؟'], { rivals: ['شو ناوي؟'] }).verdict).not.toBe('correct');
+  });
   it('keeps the other gender and the negation apart', () => {
     expect(scoreSpeech('تعال', ['تعالي'], { rivals: ['تعال'] }).verdict).not.toBe('correct');
     expect(scoreSpeech('بعرف', ['ما بعرف']).verdict).not.toBe('correct');

@@ -20,7 +20,7 @@ import type { ExerciseProps } from '../types';
 /** speak: read the target aloud (device speech check, record & compare fallback). */
 export function Speak({ exercise, gender, showTranslit, onAnswerChange, disabled, onCantSpeak, scrollToEnd }: ExerciseProps<'speak'>) {
   const target = resolveGender(exercise.target, gender);
-  const meaning = lexiconMeaning(target.ar);
+  const meaning = lexiconMeaning(target.ar, gender);
   useAutoPlayOnce(exercise.target);
   return (
     <View style={styles.wrap}>
@@ -123,6 +123,15 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
             אפשר לענות:
           </AppText>
           <ArabicBlock text={expected} gender={gender} showTranslit={showTranslit} size="L" glossable />
+          {/* Every accepted answer, not only the first: an open question has several (Ben's report 2026-11-22, u33.l5). */}
+          {exercise.expected.slice(1, 4).map((other, i) => (
+            <View key={i} style={styles.otherAnswer}>
+              <AppText variant="heCaption" color="textSecondary">
+                או:
+              </AppText>
+              <ArabicBlock text={other} gender={gender} showTranslit={showTranslit} size="M" glossable />
+            </View>
+          ))}
           {gloss?.hinted && !disabled ? (
             <AppText variant="heCaption" color="textSecondary" style={{ textAlign: 'center' }}>
               {HINT_COST_HE}
@@ -171,4 +180,5 @@ const styles = StyleSheet.create({
   label: { textAlign: 'center' },
   // The revealed answer in the mockup's quiet grey box (`.gbox`).
   hint: { alignSelf: 'stretch', borderRadius: mk(18), padding: mk(12) },
+  otherAnswer: { alignItems: 'center', gap: space.s1 },
 });

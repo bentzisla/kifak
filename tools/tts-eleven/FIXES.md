@@ -67,6 +67,9 @@ document how ElevenLabs sound problems were solved").
 | وقت heard wak / wat | `وَءْتْ` (sukun on both, now the `respell.json` row), v4 | `وَءْت` (the old row); `وَأْتْ` and `وَءِتْ` were offered and not picked | u11.l10, Ben 2026-12-13 |
 | أيّ يوم heard ayye, and a gap after تعال | `أَيْ يوم` (a `respell.json` row) and `تَعال أَيْ يوم`, v4 | The plain `أيّ`; `أَيّْ يُوم`, `أَيّ يوم`, `تَعالَ` were offered and not picked. Not `تَعَالِ`: it sounds like the feminine تعالي | u11.l10, Ben 2026-12-13 |
 | كيفِك marked in `أهلين! كيفِك آخر فترة؟` on v3 (Ben did not say what he heard) | `كِيفِكْ` with a Latin `?`, v4. No `respell.json` row: plain `كيفِك` passed in many v4 lines | Plain `كيفِك` on v3 | u11.l10, Ben 2026-12-13 |
+| الطقس sent as إطّأس (the sun-letter rule) | `الطَّأْس` on v4 (3 lines), plain `الطأس` on v3 (1); a row. ط may need to leave the sun-letter rule | `إطّأس`, `إطَّأْسْ` | u20 catch-up, Ben 2026-12-05 |
+| على heard wrong in two lines | Per line, no row: `عَلا` (v4), `علا` (v3), `عَلَى` (v4) each won once; plain على passes in most lines | | u20 catch-up, Ben 2026-12-05 |
+| ناوية stressed on the last syllable | `ناوْيِة` on v4 (a row) | `ناوْيِه`, `نَاوْيِه` | u20 catch-up, Ben 2026-12-05 |
 
 ## Open
 
