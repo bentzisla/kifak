@@ -257,10 +257,6 @@ chapters:
       item: c.brafo_3aleek
   - kind: exercise
     exercise:
-      kind: intro_card
-      item: c.ya_reet
-  - kind: exercise
-    exercise:
       kind: tip_card
       titleHe: הלוואי! = {ar:يا ريت}
       bodyHe: '{ar:يا ريت!} פירושו "הלוואי!", או "הייתי שמח!".

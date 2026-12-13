@@ -72,7 +72,7 @@ words:
   - { level: A2, ar: عن, he: על (נושא), items: [w.3an] }
   - { level: A2, ar: لحدّ, he: עד, items: [w.la7add] }
   - { level: A2, ar: برّا, he: בחוץ, items: [w.barra] }
-  - { level: A2, ar: حوالين, he: מסביב, catchUp: u21 }
+  - { level: A2, ar: حوالين, he: מסביב, items: [w.hawaleen] }
   - { level: A2, ar: بدال, he: במקום, catchUp: u24 }
   # Conjunctions
   - { level: A1, ar: ولّا, he: או, items: [w.walla] }
@@ -97,7 +97,7 @@ words:
   - { level: A1, ar: خلص, he: "די, זהו", items: [w.khalas] }
   - { level: A1, ar: دايماً, he: תמיד, items: [w.daayman] }
   - { level: A2, ar: أحياناً, he: לפעמים, items: [w.a7yaanan] }
-  - { level: A2, ar: أبداً, he: אף פעם, catchUp: u19 }
+  - { level: A2, ar: أبداً, he: אף פעם, items: [w.abadan] }
   - { level: A1, ar: كمان مرّة, he: שוב, items: [c.kaman_marra] }
   - { level: A2, ar: بكير, he: מוקדם, items: [w.bakeer] }
   - { level: A2, ar: متأخّر, he: מאוחר, items: [w.mit2akhkher] }
@@ -118,7 +118,7 @@ words:
   - { level: A1, ar: إشي, he: משהו, items: [w.shi], lemma: true }
   - { level: A1, ar: ولا إشي, he: כלום, items: [c.wala_ishi] }
   - { level: A1, ar: حدا, he: מישהו, items: [w.7ada] }
-  - { level: A2, ar: ما حدا, he: אף אחד, catchUp: u19 }
+  - { level: A2, ar: ما حدا, he: אף אחד, items: [c.ma_hada] }
   - { level: A2, ar: كلّهم, he: כולם, catchUp: u22 }
   - { level: A2, ar: بعض, he: "כמה, חלק", catchUp: u22 }
   - { level: A2, ar: ثاني, he: "אחר, עוד", items: [w.tani] }
@@ -128,7 +128,7 @@ words:
   - { level: A2, ar: ربع, he: רבע, items: [c.u_rub3] }
   - { level: A2, ar: تلت, he: שליש, items: [w.tult] }
   - { level: A2, ar: نفس, he: אותו, catchUp: u21 }
-  - { level: A2, ar: كلّ إشي, he: הכול, catchUp: u19 }
+  - { level: A2, ar: كلّ إشي, he: הכול, items: [c.kull_ishi] }
   # Negation
   - { level: A1, ar: ما, he: לא (לפני פועל), items: [f.ma_past_X] }
   - { level: A1, ar: مش, he: לא (לפני שם ותואר), items: [g.negation] }
@@ -147,7 +147,7 @@ words:
   - { level: A2, ar: صحّ, he: נכון, items: [w.sahh] }
   - { level: A2, ar: غلط, he: לא נכון, items: [w.ghalat] }
   - { level: A2, ar: يعني, he: כלומר, items: [w.yaani] }
-  - { level: A2, ar: برافو, he: כל הכבוד, catchUp: u25 }   # ما شاء الله is not برافو (CX-04)
+  - { level: A2, ar: برافو, he: כל הכבוד, items: [c.brafo_3aleek] }   # ما شاء الله is not برافو (CX-04)
   - { level: A2, ar: يا ريت, he: הלוואי, items: [c.ya_reet] }
   # Numbers
   - { level: A1, ar: واحد, he: אחת, items: [w.wahed, w.wahde] }
@@ -187,12 +187,12 @@ words:
   - { level: A1, ar: بكرا, he: מחר, items: [w.bukra] }
   - { level: A1, ar: مبارح, he: אתמול, items: [w.mbareh] }
   - { level: A2, ar: بعد بكرا, he: מחרתיים, items: [c.ba3d_bukra, f.ba3d_bukra_X] }
-  - { level: A2, ar: أوّل مبارح, he: שלשום, catchUp: u20 }
+  - { level: A2, ar: أوّل مبارح, he: שלשום, items: [c.awwal_mbareh] }
   - { level: A1, ar: الأحد, he: ימי השבוע, items: [w.elhad, w.elitnen, w.eltalat, w.elarba3, w.elkhamis, w.eljum3a, w.elsabt] }
   - { level: A2, ar: الصيف, he: קיץ, items: [w.seef], lemma: true }
-  - { level: A2, ar: الشتا, he: חורף, catchUp: u20 }
-  - { level: A2, ar: الربيع, he: אביב, catchUp: u20, extra: true }   # of the seasons, الصيف and الشتا are core
-  - { level: A2, ar: الخريف, he: סתיו, catchUp: u20, extra: true }   # of the seasons, الصيف and الشتا are core
+  - { level: A2, ar: الشتا, he: חורף, items: [w.shita], lemma: true }
+  - { level: A2, ar: الربيع, he: אביב, items: [w.rabee3], lemma: true, extra: true }   # of the seasons, الصيف and الشتا are core
+  - { level: A2, ar: الخريف, he: סתיו, items: [w.khareef], lemma: true, extra: true }   # of the seasons, الصيف and الشتا are core
   - { level: A2, ar: وقت, he: זמן, items: [w.waat] }
   - { level: A2, ar: مرّة, he: פעם, items: [c.marra_tanye] }
   - { level: A2, ar: آخر الأسبوع, he: סוף שבוע, items: [c.akher_usbu3] }
@@ -219,7 +219,7 @@ words:
   - { level: A2, ar: عمّ, he: "דוד, דודה", items: [w.3ammi, w.khali], lemma: true }
   - { level: A2, ar: جار, he: שכן, items: [w.jiraan, w.jaar] }
   - { level: A2, ar: بيبي, he: תינוק, items: [w.beebi] }
-  - { level: A2, ar: شبّ, he: "בחור, בחורה", catchUp: u21 }
+  - { level: A2, ar: شبّ, he: "בחור, בחורה", items: [w.shabb] }
   - { level: A2, ar: ختيار, he: זקן, catchUp: u22 }
   - { level: A2, ar: ضيف, he: אורח, catchUp: u26 }
   - { level: A2, ar: معلّم, he: מורה, items: [w.muallim] }
@@ -247,12 +247,12 @@ words:
   - { level: A2, ar: محطّة, he: תחנה, items: [w.mahatta] }
   - { level: A2, ar: مطار, he: שדה תעופה, items: [w.mataar] }
   - { level: A2, ar: بحر, he: ים, items: [w.ba7r] }
-  - { level: A2, ar: جبل, he: הר, catchUp: u20, extra: true }
+  - { level: A2, ar: جبل, he: הר, items: [w.jabal], extra: true }
   - { level: A2, ar: جنينة, he: "גינה, פארק", items: [w.jneene] }
   - { level: A2, ar: جامع, he: מסגד, items: [w.jaame3], extra: true }
   - { level: A2, ar: كنيسة, he: כנסייה, items: [w.kneese], extra: true }
   - { level: A2, ar: صيدلية, he: בית מרקחת, items: [w.saydaliyye] }
-  - { level: A2, ar: فندق, he: מלון, catchUp: u20 }
+  - { level: A2, ar: فندق, he: מלון, items: [w.funduq] }
   - { level: A2, ar: قهوة, he: בית קפה, items: [w.ahwe, f.ahwe_X] }
   - { level: A2, ar: بلاد, he: "ארץ, מדינה", items: [w.blaad] }
   - { level: A2, ar: مكان, he: מקום, items: [w.makaan] }
@@ -298,9 +298,9 @@ words:
   - { level: A2, ar: موسيقى, he: "מוזיקה, שיר", items: [w.museeqa] }
   - { level: A2, ar: فيلم, he: סרט, items: [w.film] }
   - { level: A2, ar: لعبة, he: משחק, items: [w.li3be] }
-  - { level: A2, ar: الطقس, he: מזג אוויר, catchUp: u20 }
-  - { level: A2, ar: شتا, he: גשם, catchUp: u20 }
-  - { level: A2, ar: شمس, he: שמש, catchUp: u20 }
+  - { level: A2, ar: الطقس, he: מזג אוויר, items: [w.ittaas] }
+  - { level: A2, ar: شتا, he: גשם, items: [w.shita] }
+  - { level: A2, ar: شمس, he: שמש, items: [w.shams] }
   - { level: A2, ar: بسّة, he: "חתול, כלב", items: [w.bisse], extra: true }
   # Food and drink
   - { level: A1, ar: أكل, he: אוכל, items: [w.akel, c.akal] }
@@ -380,8 +380,8 @@ words:
   - { level: A1, ar: بعيد, he: רחוק, items: [w.baaeed] }
   - { level: A2, ar: نضيف, he: נקי, items: [w.ndeef] }
   - { level: A2, ar: وسخ, he: מלוכלך, items: [w.wisekh] }
-  - { level: A2, ar: سريع, he: מהיר, catchUp: u21 }
-  - { level: A2, ar: بطيء, he: איטי, catchUp: u21 }
+  - { level: A2, ar: سريع, he: מהיר, items: [w.saree3] }
+  - { level: A2, ar: بطيء, he: איטי, items: [w.bate2] }
   - { level: A2, ar: مهمّ, he: חשוב, catchUp: u23 }
   - { level: A2, ar: جاهز, he: מוכן, items: [w.jahez] }
   - { level: A2, ar: زاكي, he: טעים, items: [w.zaaki, w.tayyeb] }
@@ -392,8 +392,8 @@ words:
   - { level: A2, ar: متجوّز, he: נשוי, items: [w.mitjawwiz] }
   - { level: A2, ar: مختلف, he: שונה, catchUp: u21 }
   - { level: A2, ar: ممكن, he: אפשר, items: [w.mumkin, f.mumkin_X] }
-  - { level: A2, ar: قوي, he: "חזק, חלש", catchUp: u21 }
-  - { level: A2, ar: غني, he: "עשיר, עני", catchUp: u21 }
+  - { level: A2, ar: قوي, he: "חזק, חלש", items: [w.awi] }
+  - { level: A2, ar: غني, he: "עשיר, עני", items: [w.ghani] }
   - { level: A2, ar: هادي, he: שקט, items: [w.hadi] }
   - { level: A2, ar: زحمة, he: "צפוף, פקק", items: [w.zahme] }
   # Verbs
@@ -444,7 +444,7 @@ words:
   - { level: A2, ar: لقي, he: למצוא, items: [c.la2eet], lemma: true }
   - { level: A2, ar: دوّر, he: לחפש, items: [c.bdawwer_3ala], lemma: true }
   - { level: A2, ar: نسيت, he: לשכוח, items: [c.nseet] }
-  - { level: A2, ar: تذكّر, he: לזכור, catchUp: u19 }
+  - { level: A2, ar: تذكّر, he: לזכור, items: [c.batzakkar], lemma: true }
   - { level: A2, ar: رجع, he: לחזור, items: [c.rje3t, c.rije3] }
   - { level: A2, ar: طلع, he: "לצאת, לעלות", items: [c.itla3], lemma: true }
   - { level: A2, ar: نزل, he: לרדת, items: [c.inzel], lemma: true }
@@ -468,7 +468,7 @@ words:
   - { level: A2, ar: نضّف, he: לנקות, items: [c.bnaddif], lemma: true }
   - { level: A2, ar: عمل, he: לעשות, items: [c.3milt, c.3mil] }
   - { level: A2, ar: وصل, he: להגיע, items: [c.byoosal], lemma: true }
-  - { level: A2, ar: ترك, he: לעזוב, catchUp: u18 }
+  - { level: A2, ar: ترك, he: לעזוב, items: [c.tarakt] }
   - { level: A2, ar: خاف, he: לפחד, items: [c.bkhaaf, c.ma_tkhaaf], lemma: true }
   - { level: A2, ar: تجوّز, he: להתחתן, items: [c.itjawwaz], lemma: true }
   - { level: A2, ar: جرّب, he: לנסות, catchUp: u23 }
@@ -481,7 +481,7 @@ words:
   - { level: A2, ar: صدّق, he: להאמין, catchUp: u28 }
   - { level: A2, ar: فرجى, he: להראות, catchUp: u21 }
   - { level: A2, ar: دخّن, he: לעשן, items: [c.mamnoo3_tdakhkhin], lemma: true }
-  - { level: A2, ar: انتقل, he: לעבור דירה, catchUp: u21 }
+  - { level: A2, ar: انتقل, he: לעבור דירה, items: [c.intaalt], lemma: true }
   # Verb forms and everyday words missing on 2026-10-25 (audit CX-02, CX-04; native check with K36). The present of the
   # core verbs: a row above is met by any form of the verb (ما فهمت, شوف), so the present itself is listed here.
   - { level: A1, ar: بعمل, he: אני עושה, items: [c.ba3mal] }
@@ -497,8 +497,8 @@ words:
   - { level: A2, ar: خلصت, he: סיימתי, items: [c.khallast] }
   - { level: A2, ar: قعدت, he: ישבתי, items: [c.a3adt] }
   - { level: A2, ar: اتّصلت, he: התקשרתי, items: [c.ittasalt] }
-  - { level: A2, ar: الشهر الجاي, he: בחודש הבא, catchUp: u20 }
-  - { level: A2, ar: السنة الجاية, he: בשנה הבאה, catchUp: u20 }
+  - { level: A2, ar: الشهر الجاي, he: בחודש הבא, items: [c.ishahr_eljay] }
+  - { level: A2, ar: السنة الجاية, he: בשנה הבאה, items: [c.issane_eljaye] }
   - { level: A1, ar: باي, he: ביי, items: [c.bye] }
   - { level: A1, ar: حبيبي, he: "חביבי, יקירי (פנייה)", items: [c.habibi] }
   - { level: A2, ar: جوّا, he: בפנים, items: [w.juwwa] }
@@ -510,13 +510,13 @@ words:
   - { level: A2, ar: لهيك, he: לכן, catchUp: u24 }
   - { level: A2, ar: مثلاً, he: למשל, catchUp: u28 }
   - { level: A2, ar: عادةً, he: בדרך כלל, catchUp: u22 }
-  - { level: A2, ar: علطول, he: מיד, catchUp: u20 }
+  - { level: A2, ar: علطول, he: מיד, items: [w.3atool] }
   - { level: A2, ar: مرّتين, he: פעמיים, items: [w.marrteen] }
   - { level: A2, ar: مش مهمّ, he: לא חשוב, catchUp: u29 }
   - { level: A1, ar: السلام عليكم, he: שלום עליכם, items: [c.assalamu_alaikum] }
   - { level: A1, ar: وعليكم السلام, he: ועליכם השלום, items: [c.wa_alaikum_issalam] }
   - { level: A2, ar: مش مشكلة, he: אין בעיה, items: [c.mish_mushkile] }
-  - { level: A2, ar: خسارة, he: חבל, catchUp: u19 }
+  - { level: A2, ar: خسارة, he: חבל, items: [w.khsaara] }
   - { level: A2, ar: ميتين, he: מאתיים, items: [w.mitein] }
   - { level: A2, ar: تلتمية, he: שלוש מאות, items: [w.tultmiyye] }
   - { level: A2, ar: أربعمية, he: ארבע מאות, items: [w.arba3miyye] }
@@ -550,7 +550,7 @@ words:
   - { level: A2, ar: سوبرماركت, he: סופרמרקט, items: [w.supermarket] }
   - { level: A2, ar: مكتبة, he: ספרייה, items: [w.maktabe], extra: true }
   - { level: A2, ar: أوضة نوم, he: חדר שינה, items: [c.odet_nom] }
-  - { level: A2, ar: عمارة, he: בניין, catchUp: u21 }
+  - { level: A2, ar: عمارة, he: בניין, items: [w.3imara] }
   - { level: A2, ar: أرض, he: "רצפה, אדמה", items: [w.ard] }
   - { level: A2, ar: ثلّاجة, he: מקרר, items: [w.tallaaje], extra: true }
   - { level: A2, ar: صابون, he: סבון, items: [w.saboon], extra: true }
@@ -575,10 +575,10 @@ words:
   - { level: A2, ar: إسعاف, he: אמבולנס, items: [w.is3aaf], extra: true }
   - { level: A2, ar: برتقاني, he: כתום, catchUp: u21, extra: true }
   - { level: A2, ar: زهري, he: ורוד, catchUp: u21, extra: true }
-  - { level: A2, ar: غيم, he: עננים, catchUp: u20, extra: true }
-  - { level: A2, ar: هوا, he: "רוח, אוויר", catchUp: u20, extra: true }
-  - { level: A2, ar: تلج, he: שלג, catchUp: u20, extra: true }
-  - { level: A2, ar: شتّى, he: ירד גשם, catchUp: u20 }
+  - { level: A2, ar: غيم, he: עננים, items: [w.gheem], extra: true }
+  - { level: A2, ar: هوا, he: "רוח, אוויר", items: [w.hawa], extra: true }
+  - { level: A2, ar: تلج, he: שלג, items: [w.talj], extra: true }
+  - { level: A2, ar: شتّى, he: ירד גשם, items: [c.rah_tshatti], lemma: true }
   - { level: A1, ar: حامي, he: חם (למגע), items: [w.hami] }
   - { level: A2, ar: طيّارة, he: מטוס, items: [w.tayyaara] }
   - { level: A2, ar: أزمة, he: פקק, items: [w.azme] }
@@ -595,8 +595,8 @@ words:
   - { level: A2, ar: فرحان, he: שמח, items: [w.farhaan] }
   - { level: A2, ar: مرتاح, he: "רגוע, נוח לו", items: [w.mirtaah] }
   - { level: A2, ar: مفروض, he: אמור, catchUp: u23 }
-  - { level: A2, ar: خفيف, he: קל (במשקל), catchUp: u21 }
-  - { level: A2, ar: تقيل, he: כבד, catchUp: u21 }
+  - { level: A2, ar: خفيف, he: קל (במשקל), items: [w.khafeef] }
+  - { level: A2, ar: تقيل, he: כבד, items: [w.taqeel] }
   - { level: A2, ar: عادي, he: רגיל, items: [w.3aadi] }
   - { level: A2, ar: مريح, he: נוח, catchUp: u21 }
   - { level: A2, ar: غريب, he: "מוזר, זר", catchUp: u21 }
@@ -607,7 +607,7 @@ words:
   - { level: A2, ar: شرح, he: הסביר, items: [c.ishrahli], lemma: true }
   - { level: A2, ar: عزم, he: הזמין (אורח), catchUp: u26 }
   - { level: A2, ar: انبسط, he: נהנה, items: [c.inbasatt] }
-  - { level: A2, ar: قرّر, he: החליט, catchUp: u20 }
+  - { level: A2, ar: قرّر, he: החליט, items: [c.arrart], lemma: true }
   - { level: A2, ar: حضر, he: צפה (בטלוויזיה), items: [c.ba7dar], lemma: true }
   - { level: A2, ar: ربح, he: "ניצח, הרוויח", items: [c.barba7], lemma: true }
   - { level: A2, ar: خسر, he: הפסיד, items: [c.bakhsar], lemma: true }
@@ -672,8 +672,8 @@ words:
   - { level: A2, ar: أكلة, he: מאכל, items: [w.akle] }
   - { level: B1, ar: جزيرة, he: אי, catchUp: u13, extra: true }
   - { level: A2, ar: مشوار, he: "טיול קצר, סיבוב", items: [w.mishwaar] }
-  - { level: A2, ar: برّا البلاد, he: חוץ לארץ, catchUp: u20 }
-  - { level: A2, ar: تخرّج, he: סיים לימודים, catchUp: u20, extra: true }
+  - { level: A2, ar: برّا البلاد, he: חוץ לארץ, items: [c.barra_lblaad] }
+  - { level: A2, ar: تخرّج, he: סיים לימודים, items: [c.rah_atkharraj], lemma: true, extra: true }
   - { level: A2, ar: فرشاية, he: מברשת, items: [w.furshaaye], extra: true }
   - { level: A2, ar: رتّب, he: סידר, items: [c.rattib], lemma: true }
   - { level: A2, ar: شريك, he: שותף, items: [w.shareek], extra: true }
@@ -684,10 +684,10 @@ words:
   - { level: B1, ar: عزف, he: ניגן, catchUp: u12, extra: true }
   - { level: B1, ar: حلقة, he: פרק (בסדרה), catchUp: u12, extra: true }
   - { level: A2, ar: اتمرّن, he: התאמן, items: [c.batmarran], lemma: true, extra: true }
-  - { level: A2, ar: مليان, he: מלא, catchUp: u21 }
-  - { level: A2, ar: واطي, he: נמוך, catchUp: u21 }
-  - { level: A2, ar: شخص, he: "אדם, איש", catchUp: u21 }
-  - { level: A2, ar: أشخاص, he: אנשים (אחרי מספר), catchUp: u21 }
+  - { level: A2, ar: مليان, he: מלא, items: [w.malyaan] }
+  - { level: A2, ar: واطي, he: נמוך, items: [w.waati] }
+  - { level: A2, ar: شخص, he: "אדם, איש", items: [w.shakhs] }
+  - { level: A2, ar: أشخاص, he: אנשים (אחרי מספר), items: [w.ashkhaas] }
   - { level: B1, ar: خلفية, he: רקע, catchUp: u28, extra: true }
   - { level: B1, ar: جودة, he: איכות, catchUp: u28, extra: true }
   - { level: B1, ar: مدّة, he: משך זמן, catchUp: u22 }
@@ -782,6 +782,123 @@ words:
   - { level: B1, ar: عنوان, he: כתובת, items: [w.3unwaan] }
   - { level: B1, ar: برد, he: קור, items: [w.bard] }
   - { level: B1, ar: صيف, he: קיץ, items: [w.seef] }
+  # From the teacher's lesson notes, third pass (2026-12-02; docs/curriculum/audit/native-teacher-2026-12-02.md §5):
+  # every word of her notebook that no unit teaches, in the unit whose topic it belongs to (Ben, 2026-12-02: "כל מילה
+  # שתיכנס במקומה הנכון בקורס"; ADR 0030 §5). A released unit teaches it in a catch-up lesson (catchUp, ADR 0023);
+  # a unit of u35-u51, which PR #330 writes, teaches it or moves it on purpose before that branch merges (plan); a
+  # later unit teaches it when it is written. The level is the word's difficulty, not its unit's. The lesson that
+  # teaches a word sets its spelling and transliteration, and teaches a plural with its singular.
+  # Catch-up lessons in released units
+  - { level: B1, ar: تعارف, he: היכרות, catchUp: u02, extra: true }
+  - { level: A1, ar: أهل, he: "הורים, משפחה", items: [w.ahl, c.keef_elahl] }
+  - { level: A2, ar: درس, he: שיעור, items: [w.dars] }
+  - { level: B1, ar: ترجمة, he: תרגום, catchUp: u08, extra: true }
+  - { level: B1, ar: تحلاية, he: קינוח, catchUp: u09, extra: true }
+  - { level: A2, ar: نوع, he: סוג, items: [w.naw3] }
+  - { level: B1, ar: أنواع, he: סוגים, items: [w.anwaa3] }
+  - { level: B1, ar: بسطة, he: דוכן, catchUp: u10, extra: true }
+  - { level: B1, ar: مشتريات, he: קניות, catchUp: u10, extra: true }
+  - { level: B1, ar: باقي, he: "השאר, מה שנשאר", items: [w.baa2i] }
+  - { level: A2, ar: شو اليوم, he: "איזה יום היום?", catchUp: u11, extra: true }
+  - { level: B1, ar: وجه الصبح, he: לפנות בוקר, catchUp: u11, extra: true }
+  - { level: B1, ar: على بين, he: בינתיים, catchUp: u11, extra: true }
+  - { level: B1, ar: ما عدا, he: חוץ מ-, items: [c.ma_3ada] }
+  - { level: A2, ar: شو بتعمل بحياتك, he: "מה אתה עושה בחיים?", catchUp: u12, extra: true }
+  - { level: B1, ar: إيطالي, he: "איטלקית, איטלקי", catchUp: u12, extra: true }
+  - { level: A2, ar: أغنية, he: שיר, catchUp: u12 }   # the singular of the taught أغاني; she writes الغُنّاي (N14)
+  - { level: B1, ar: علم الحاسوب, he: מדעי המחשב, catchUp: u12, extra: true }   # the field of study; the device is كمبيوتر (w.kompyuter)
+  - { level: B1, ar: روحة, he: "הלוך, הדרך לשם", catchUp: u13 }
+  - { level: B1, ar: رجعة, he: "חזור, הדרך חזרה", catchUp: u13 }
+  - { level: B1, ar: قطع, he: "חצה (כביש)", catchUp: u13 }
+  - { level: B1, ar: كيلومتر, he: קילומטר, catchUp: u13 }
+  - { level: B1, ar: دار, he: "בית, דירה", catchUp: u14 }
+  - { level: B1, ar: أثاث, he: רהיטים, catchUp: u14 }
+  - { level: B1, ar: مرتّب, he: מסודר, catchUp: u14 }
+  - { level: B1, ar: حيوان أليف, he: חיית מחמד, catchUp: u14 }
+  - { level: B2, ar: سلّم, he: סולם, catchUp: u14 }
+  - { level: B2, ar: بستان, he: "בוסתן, מטע", catchUp: u14 }
+  - { level: B1, ar: فضّى, he: "פינה (זמן, מקום)", catchUp: u15 }
+  - { level: B1, ar: ركبة, he: ברך, catchUp: u16 }
+  - { level: B1, ar: كفّ إجر, he: כף רגל, catchUp: u16 }
+  - { level: B1, ar: بالمرّة, he: "בכלל (לא)", catchUp: u19 }
+  - { level: B1, ar: حابب, he: "רוצה, מעוניין ל-", catchUp: u20 }
+  - { level: A2, ar: ذكي, he: חכם, catchUp: u21 }
+  - { level: B1, ar: مشهور, he: מפורסם, catchUp: u21 }
+  - { level: B1, ar: رايق, he: "רגוע, נינוח", catchUp: u21 }
+  - { level: B1, ar: كالعادة, he: כרגיל, catchUp: u22 }
+  - { level: A2, ar: قدرت, he: יכולתי, catchUp: u23 }
+  - { level: B1, ar: صار لازم, he: "הגיע הזמן ש-, כבר צריך", catchUp: u23 }
+  - { level: B1, ar: زيّ ما لازم, he: כמו שצריך, catchUp: u23 }
+  - { level: A2, ar: ثاني يوم, he: למחרת, catchUp: u24 }
+  - { level: B1, ar: بداية, he: התחלה, catchUp: u24 }
+  - { level: B1, ar: الأخير, he: האחרון, catchUp: u24 }
+  - { level: B1, ar: فـ, he: "אז (בראש מילה)", catchUp: u24 }
+  - { level: B1, ar: جيش, he: צבא, catchUp: u24 }
+  - { level: A2, ar: نهارك أسعد, he: "יום טוב גם לך (תשובה)", catchUp: u25 }
+  - { level: A2, ar: وإيديك, he: "וגם ידיך (תשובה לתודה על אוכל)", catchUp: u25 }
+  - { level: B1, ar: ريحة, he: ריח, catchUp: u26 }
+  - { level: A2, ar: سنة جديدة مباركة, he: שנה טובה, catchUp: u27 }
+  - { level: A2, ar: كنيس, he: בית כנסת, catchUp: u27 }
+  - { level: A2, ar: يهودي, he: יהודי, catchUp: u27 }
+  - { level: B1, ar: ليلة العيد, he: ערב החג, catchUp: u27 }
+  - { level: B1, ar: رمز, he: סמל, catchUp: u27 }
+  - { level: B1, ar: رموز, he: סמלים, catchUp: u27 }
+  - { level: B1, ar: عروض, he: מופעים, catchUp: u27 }
+  - { level: B1, ar: هدوء, he: שקט, catchUp: u27 }
+  - { level: B1, ar: مركز الثقافة, he: מרכז התרבות, catchUp: u27 }
+  - { level: B2, ar: رواق, he: רוגע, catchUp: u27 }
+  - { level: B2, ar: غفر, he: "סלח (בעיקר על אלוהים)", catchUp: u27 }
+  - { level: B1, ar: مشوّق, he: "מעניין, מותח", catchUp: u28 }
+  - { level: B1, ar: ممتع, he: "מהנה, כיפי", catchUp: u28 }
+  - { level: B1, ar: نصح, he: "המליץ, יעץ", catchUp: u28 }
+  - { level: B1, ar: بشكل عام, he: באופן כללי, catchUp: u28 }
+  - { level: B1, ar: أغلب, he: רוב, catchUp: u28 }
+  - { level: B1, ar: طريقة, he: "דרך, שיטה", catchUp: u34 }
+  - { level: B1, ar: نادى على, he: קרא ל-, catchUp: u34 }
+  # Units that PR #330 writes
+  - { level: B1, ar: ببيّن, he: "אני נראה (עייף, חולה)", plan: u38 }
+  - { level: B1, ar: زواج, he: "נישואים, חתונה", plan: u40 }
+  - { level: B1, ar: دهب, he: זהב, plan: u40 }
+  - { level: B1, ar: بدا, he: התחיל, plan: u42 }
+  - { level: B1, ar: عايش, he: חי, plan: u42 }
+  - { level: B1, ar: أساس, he: בסיס, plan: u42 }
+  - { level: B1+, ar: مجموعة, he: קבוצה, plan: u45 }
+  - { level: B1+, ar: جمع, he: אסף, plan: u45 }
+  - { level: B2, ar: جمّع, he: "אגר, צבר", plan: u45 }
+  - { level: B2, ar: مجتمع, he: "חברה (ציבור)", plan: u45 }
+  - { level: B1+, ar: دروس, he: שיעורים, plan: u49 }
+  - { level: B1+, ar: مواضيع, he: נושאים, plan: u49 }
+  - { level: B1+, ar: جمل, he: משפטים, plan: u49 }
+  - { level: B1+, ar: كلمات, he: מילים, plan: u49 }
+  - { level: B1+, ar: أسئلة, he: שאלות, plan: u49 }
+  - { level: B1+, ar: أجوبة, he: תשובות, plan: u49 }
+  - { level: B1+, ar: تمارين, he: תרגילים, plan: u49 }
+  - { level: B1+, ar: امتحانات, he: מבחנים, plan: u49 }
+  - { level: B1+, ar: لوح, he: "לוח (בכיתה)", plan: u49 }
+  - { level: B1+, ar: مدرسة ابتدائيّة, he: בית ספר יסודי, plan: u49 }
+  - { level: B1+, ar: مدرسة إعداديّة, he: חטיבת ביניים, plan: u49 }
+  - { level: B1+, ar: مدرسة ثانويّة, he: תיכון, plan: u49 }
+  - { level: B1+, ar: إشيا, he: דברים, plan: u49 }
+  - { level: B1+, ar: أعياد, he: חגים, plan: u49 }
+  - { level: B1+, ar: شركا, he: שותפים, plan: u49 }
+  - { level: B1+, ar: جمل, he: גמל, plan: u51 }
+  - { level: B1+, ar: ظلّ, he: צל, plan: u51 }
+  - { level: B1+, ar: مغارة, he: מערה, plan: u51 }
+  # Later units. U52 gains the sub-topic "כושר, משקל ותזונה" (docs/07 §5).
+  - { level: B1+, ar: وزن, he: משקל, plan: u52 }
+  - { level: B1+, ar: دهنيّات, he: שומנים, plan: u52 }
+  - { level: B1+, ar: نسبة, he: "אחוז, יחס", plan: u52 }
+  - { level: B1+, ar: ضعف, he: חולשה, plan: u52 }
+  - { level: B1+, ar: تدريبات, he: אימונים, plan: u52 }
+  - { level: B1+, ar: نتايج, he: תוצאות, plan: u52 }
+  - { level: B1+, ar: دكتور عام, he: "רופא כללי, רופא משפחה", plan: u52 }
+  - { level: B1+, ar: استشار, he: התייעץ, plan: u52 }
+  - { level: B1+, ar: أوجاع, he: כאבים, plan: u52 }
+  - { level: B2, ar: من وأنا, he: מאז שהייתי, plan: u57 }
+  - { level: B2, ar: رئيس الحكومة, he: ראש הממשלה, plan: u60 }
+  - { level: B2, ar: مصدر, he: "מקור (של ידיעה)", plan: u60 }
+  - { level: B2, ar: سلسلة, he: "סדרה (של ספרים), שרשרת", plan: u60 }
+  - { level: B2, ar: صنوبر, he: צנובר, plan: u61 }
   # Taught by u34 (הוראות ואיסורים, docs/07 §5). The kitchen words planned for it move to U61 (תהליכים, מתכונים ומטבח,
   # ADR 0034, Ben 2026-11-29): level B2, plan u61.
   - { level: B1, ar: اوعى, he: "היזהר, שלא...", items: [c.iwa] }
@@ -1185,14 +1302,14 @@ words:
   - { level: B1, ar: فراطة, he: "מטבעות, כסף קטן", catchUp: u06, extra: true }
   # u07 המשפחה
   - { level: A1, ar: جوز, he: "זוג (נעליים, אנשים)", catchUp: u07, extra: true }   # the same word as جوز (husband, w.jozi)
-  - { level: A2, ar: الثنين, he: "שניהם, שתיהן", catchUp: u07 }   # it-tnēn; الاثنين (Monday) is w.elitnen; Oxford A1
+  - { level: A2, ar: الثنين, he: "שניהם, שתיהן", items: [w.ittnein] }   # it-tnēn; الاثنين (Monday) is w.elitnen; Oxford A1
   - { level: A1, ar: عضو, he: "חבר (בקבוצה, בוועד)", catchUp: u07, extra: true }
   - { level: A2, ar: ذكر, he: זכר, catchUp: u07, extra: true }   # ذكّر (remind) is a B1 row for u35
   - { level: A2, ar: أنثى, he: נקבה, catchUp: u07, extra: true }   # TODO(native): or نتاية in speech?
   - { level: A2, ar: ست, he: גברת, catchUp: u07, extra: true }   # ستّي (grandmother) is w.sitti
   - { level: B1, ar: جنس, he: מין (זכר או נקבה), catchUp: u07, extra: true }   # on forms: الجنس: ذكر / أنثى
   # u08 שאלות של כל יום
-  - { level: A2, ar: لمين, he: של מי, catchUp: u08 }
+  - { level: A2, ar: لمين, he: של מי, items: [w.lameen] }
   - { level: A1, ar: كيف بتنكتب, he: "איך מאייתים? (איך זה נכתב)", catchUp: u08, extra: true }
   - { level: A1, ar: إملا, he: איות, catchUp: u08, extra: true }
   - { level: A2, ar: لفظ, he: לבטא, catchUp: u08, extra: true }
@@ -1201,9 +1318,9 @@ words:
   - { level: A2, ar: شرح, he: הסבר, catchUp: u08, extra: true }   # the noun of the taught اشرحلي
   - { level: A1, ar: محادثة, he: שיחה, catchUp: u08, extra: true }   # TODO(native): or حديث / حكي in speech?
   - { level: A2, ar: سياق, he: הקשר, catchUp: u08, extra: true }
-  - { level: A2, ar: مستوى, he: רמה, catchUp: u08 }
+  - { level: A2, ar: مستوى, he: רמה, items: [w.mustawaay], lemma: true }   # taught as مستواي (my level)
   - { level: A2, ar: تقدّم, he: התקדמות, catchUp: u08, extra: true }
-  - { level: A2, ar: حسّن, he: לשפר, catchUp: u08 }   # Oxford A1
+  - { level: A2, ar: حسّن, he: לשפר, items: [c.biddi_a7assin], lemma: true }   # Oxford A1
   - { level: B1, ar: متقدّم, he: מתקדם (ברמה), catchUp: u08, extra: true }   # مستوى متقدّم, with مستوى (level) above
   - { level: B1, ar: محكي, he: מדובר (שפה מדוברת), catchUp: u08, extra: true }   # العربي المحكي
   # u09 אוכל ושתייה
@@ -1249,15 +1366,15 @@ words:
   - { level: B1, ar: قيمة, he: "ערך, שווי", catchUp: u10, extra: true }   # إلو قيمة = valuable
   - { level: B1, ar: طنّ, he: טון, catchUp: u10, extra: true }   # with كيلو (w.kilo)
   - { level: B1, ar: بقدر عليه, he: יכול להרשות לעצמי, catchUp: u10, extra: true }   # ما بقدر عليه = I cannot afford it; TODO(native): or معي حقّو
-  - { level: B1, ar: بيستاهل, he: "שווה את זה, כדאי", catchUp: u10 }   # TODO(native): or حرزان (مش حرزانة)
+  - { level: B1, ar: بيستاهل, he: "שווה את זה, כדאי", items: [c.byistahal] }   # TODO(native): or حرزان (مش حرزانة)
   - { level: B1, ar: أواعي داخليّة, he: הלבשה תחתונה, catchUp: u10, extra: true }
   - { level: B1, ar: بودرة, he: אבקה, catchUp: u10, extra: true }   # حليب بودرة, بودرة غسيل
   - { level: B1, ar: شريحة, he: פרוסה, catchUp: u10, extra: true }   # شريحة جبنة; also a SIM card
   # u11 זמן וימים
   - { level: A2, ar: قرن, he: מאה (מאה שנים), catchUp: u11, extra: true }
-  - { level: A2, ar: خلال, he: "במהלך, תוך", catchUp: u11 }   # Oxford A1
-  - { level: A2, ar: آخر فترة, he: "לאחרונה, בתקופה האחרונה", catchUp: u11 }
-  - { level: A2, ar: عتمة, he: חושך, catchUp: u11 }   # Oxford A1
+  - { level: A2, ar: خلال, he: "במהלך, תוך", items: [w.khilaal] }   # Oxford A1
+  - { level: A2, ar: آخر فترة, he: "לאחרונה, בתקופה האחרונה", items: [c.aakhir_fatra] }
+  - { level: A2, ar: عتمة, he: חושך, items: [w.3atme] }   # Oxford A1
   - { level: B1, ar: منبّه, he: שעון מעורר, catchUp: u11, extra: true }
   # u12 מה עושים בחיים?
   - { level: A2, ar: مرّات كتير, he: "הרבה פעמים, לעתים קרובות", catchUp: u12 }   # Oxford A1

@@ -637,5 +637,230 @@
   "take": "t0",
   "ar": "تشرّفنا! من وين إنتِ؟",
   "sent": "تشرّفنا! من وين إنتِ؟"
+ },
+ {
+  "key": "be12890db9951dad",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهل",
+  "sent": "أهل"
+ },
+ {
+  "key": "ee1b0ed038b37f02",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "كيف الأهل؟",
+  "sent": "كِيفْ الأهل؟"
+ },
+ {
+  "key": "93c07dea605cd641",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الثنين",
+  "sent": "إتّنين"
+ },
+ {
+  "key": "417b144905f6fb5d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلي من عكّا.",
+  "sent": "أهلي من عكّا."
+ },
+ {
+  "key": "8d2b9b40a504a8bb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هدول أهلي.",
+  "sent": "هدول أهلي."
+ },
+ {
+  "key": "9e45543fd84e6ce7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ساكن مع أهلي.",
+  "sent": "أنا ساكن مع أهلي."
+ },
+ {
+  "key": "d88aa571b10898d7",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ساكنة مع أهلي.",
+  "sent": "أنا ساكْنِهْ مع أهلي."
+ },
+ {
+  "key": "a417ac47944d76f5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إمّي وأبوي، الثنين من عكّا.",
+  "sent": "إمّي وأبوي، إتّنين من عكّا."
+ },
+ {
+  "key": "b19dae4cac64baeb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أخوي وأختي، الثنين بحيفا.",
+  "sent": "أخوي وأختي، إتّنين بحيفا."
+ },
+ {
+  "key": "7b3eaa1d04824e46",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد بيت أهلي.",
+  "sent": "هاد بيتْ أهلي."
+ },
+ {
+  "key": "4b4ff9c51182c3dd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلي من عكّا، وأنا ساكن بحيفا.",
+  "sent": "أهلي من عكّا، وأنا ساكن بحيفا."
+ },
+ {
+  "key": "5fdc4d9dd6997093",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلي من عكّا، وأنا ساكنة بحيفا.",
+  "sent": "أهلي من عكّا، وأنا ساكْنِهْ بحيفا."
+ },
+ {
+  "key": "c981cc9dece6dd63",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "مرحبا يا أبو سمير! كيف الأهل؟",
+  "sent": "مرحبى يا أبو سمير! كِيفْ الأهل؟"
+ },
+ {
+  "key": "c3f6864bc16f6ccb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "الحمد لله، كلّه تمام! وإنتَ، وين ساكن؟",
+  "sent": "الحمد لله، كُلّو تمام! وإنْتِهْ، وين ساكن؟"
+ },
+ {
+  "key": "96b4657cce3d5918",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "الحمد لله، كلّه تمام! وإنتِ، وين ساكنة؟",
+  "sent": "الحمد لله، كُلّو تمام! وإنْتي، وين ساكْنِهْ؟"
+ },
+ {
+  "key": "b535779ce20abf8d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ساكن مع أهلي بحيفا.",
+  "sent": "أنا ساكن مع أهلي بحيفا."
+ },
+ {
+  "key": "df7dfa5d06ba289d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ساكنة مع أهلي بحيفا.",
+  "sent": "أنا ساكْنِهْ مع أهلي بحيفا."
+ },
+ {
+  "key": "48090db74d706482",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "أهلَك من حيفا؟",
+  "sent": "أَهْلَكْ مِن حيفا?"
+ },
+ {
+  "key": "a35f600d18b82bd0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t4",
+  "ar": "أهلِك من حيفا؟",
+  "sent": "أَهْلِكْ مِن حيفا?"
+ },
+ {
+  "key": "2ca835ab5f9ad28b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، الثنين من عكّا.",
+  "sent": "لأ، إتّنين من عكّا."
+ },
+ {
+  "key": "e182f4af5bd6013b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ابني من عكّا.",
+  "sent": "لأ، ابني من عكّا."
+ },
+ {
+  "key": "7dbaade25ab75c09",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، أخوي بحيفا.",
+  "sent": "آه، أخوي بحيفا."
+ },
+ {
+  "key": "073ee6307a02b252",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "من عكّا؟ أنا كمان من عكّا!",
+  "sent": "من عكّا؟ أنا كمان من عكّا!"
+ },
+ {
+  "key": "121801fd92d59d91",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "أهلين! كيف الأهل؟",
+  "sent": "أهلين! كِيفْ الأهل؟"
+ },
+ {
+  "key": "0cf0cd5edb8c340d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الحمد لله، كلّه تمام",
+  "sent": "الحمد لله، كُلّو تمام"
  }
 ]

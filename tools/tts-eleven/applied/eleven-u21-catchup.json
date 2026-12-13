@@ -1,0 +1,1172 @@
+[
+ {
+  "key": "42dd81795c2282a7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بنطلون",
+  "sent": "بنطلون"
+ },
+ {
+  "key": "8919e19e5a6dac92",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فستان",
+  "sent": "فستان"
+ },
+ {
+  "key": "151c8eb2c0a16b53",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جاكيت",
+  "sent": "جاكيتْ"
+ },
+ {
+  "key": "a095e8c44c34e7c1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنزة",
+  "sent": "كنزِهْ"
+ },
+ {
+  "key": "7bc7af63c120a752",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نظّارات",
+  "sent": "نظّاراتْ"
+ },
+ {
+  "key": "e2421ebf49066907",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الجاكيت جديد.",
+  "sent": "الجاكيتْ جْدِيدْ."
+ },
+ {
+  "key": "4d9db099a6031dc0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي فستان أزرق.",
+  "sent": "بدّي فستان أزرأ."
+ },
+ {
+  "key": "c631e1f1a8d2f433",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الكنزة حمرا.",
+  "sent": "الكنزِهْ حمرا."
+ },
+ {
+  "key": "c2b643bc68cb48cf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما عندي جرابات.",
+  "sent": "ما عندي جراباتْ."
+ },
+ {
+  "key": "4a874eef7082dbd7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وين نظّاراتي؟",
+  "sent": "وين نظّاراتي؟"
+ },
+ {
+  "key": "e40309867cb45f5f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وين رايح؟",
+  "sent": "وين رايح؟"
+ },
+ {
+  "key": "74b1e6252923354e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وين رايحة؟",
+  "sent": "وين رايحة؟"
+ },
+ {
+  "key": "f2ce69a5d24309d1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رايح على حيفا.",
+  "sent": "رايح على حيفا."
+ },
+ {
+  "key": "028c453e6469f9c1",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رايحة على حيفا.",
+  "sent": "رايحة على حيفا."
+ },
+ {
+  "key": "7a1037f50d56cdac",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "عندك جاكيت؟",
+  "sent": "عِنْدَكْ جاكيتْ؟"
+ },
+ {
+  "key": "8935dd81e6116a22",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "عندِك جاكيت؟",
+  "sent": "عندِكْ جاكيتْ؟"
+ },
+ {
+  "key": "8805fdc8134a6b23",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، عندي جاكيت أسود وكنزة.",
+  "sent": "آه، عندي جاكيتْ أسود وكنزِهْ."
+ },
+ {
+  "key": "9a6908aeeaf3dba8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما عندي طاقية. بس النظّارات معي.",
+  "sent": "لأ، ما عندي طاأيِهْ. بس النظّاراتْ معي."
+ },
+ {
+  "key": "d26f62f3a3a61496",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لابس",
+  "sent": "لابس"
+ },
+ {
+  "key": "754be8fde37c82d8",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لابسة",
+  "sent": "لابسِهْ"
+ },
+ {
+  "key": "7bab0471914b25d9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أصفر",
+  "sent": "أصفر"
+ },
+ {
+  "key": "aa9cae5aef663ef0",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صفرا",
+  "sent": "صفرا"
+ },
+ {
+  "key": "10eface3c6bbc592",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زهري",
+  "sent": "زهري"
+ },
+ {
+  "key": "d36b2335aeefbdc8",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زهرية",
+  "sent": "زهريِهْ"
+ },
+ {
+  "key": "f320b8fc1f69df59",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برتقاني",
+  "sent": "برتأاني"
+ },
+ {
+  "key": "005e7a79e4880063",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برتقانية",
+  "sent": "برتأانيِهْ"
+ },
+ {
+  "key": "062202892d0de0ab",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فرجيني",
+  "sent": "فرجيني"
+ },
+ {
+  "key": "9a9d7a4d76da8875",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اختار",
+  "sent": "اختار"
+ },
+ {
+  "key": "eaf32b10da956146",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اختاري",
+  "sent": "اختاري"
+ },
+ {
+  "key": "767610fcf3a80a61",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مريح",
+  "sent": "مريح"
+ },
+ {
+  "key": "f793eb6c44ab7633",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مريحة",
+  "sent": "مريحة"
+ },
+ {
+  "key": "5cd81b83d6613890",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هو لابس كنزة صفرا.",
+  "sent": "هُوِّهْ لابس كنزِهْ صفرا."
+ },
+ {
+  "key": "9c235211354646e8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هي لابسة فستان زهري.",
+  "sent": "هِيِّهْ لابسِهْ فستان زهري."
+ },
+ {
+  "key": "381f9cd65d9b5411",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الجاكيت مريح.",
+  "sent": "الجاكيتْ مريح."
+ },
+ {
+  "key": "9014d2c67fc00d00",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "البنطلون مش مريح.",
+  "sent": "البنطلون مش مريح."
+ },
+ {
+  "key": "e96721ae93b9aefb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اختار لون!",
+  "sent": "اختار لون!"
+ },
+ {
+  "key": "603b2e03a963c49f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو لونو؟",
+  "sent": "شو لونو؟"
+ },
+ {
+  "key": "578ea48742168dd7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي كنزة. فرجيني الكنزة الزهرية.",
+  "sent": "بدّي كنزِهْ. فرجيني الكنزِهْ الزهريِهْ."
+ },
+ {
+  "key": "02ce6d136ffaef1b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الزهرية أحلى، وهي مريحة كتير.",
+  "sent": "الزهريِهْ أحلى، وهي مريحة كتير."
+ },
+ {
+  "key": "2ffe60309d966428",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلوة كتير!",
+  "sent": "حلوِهْ كتير!"
+ },
+ {
+  "key": "4ce77a70b8dd9692",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكتر",
+  "sent": "أكتر"
+ },
+ {
+  "key": "7646fab01b748086",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أقلّ",
+  "sent": "أألّ"
+ },
+ {
+  "key": "4d422002cf9f9119",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نفس",
+  "sent": "نفس"
+ },
+ {
+  "key": "a0220d10da3bc536",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مختلف",
+  "sent": "مختلف"
+ },
+ {
+  "key": "87e2d839afb4ba31",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "غريب",
+  "sent": "غريب"
+ },
+ {
+  "key": "da9b44efa06e5519",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "غريبة",
+  "sent": "غريبِهْ"
+ },
+ {
+  "key": "d95429b87edf9a64",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشعة",
+  "sent": "بشعة"
+ },
+ {
+  "key": "eafc49f512ea53fd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بحبّ القهوة أكتر من الشاي.",
+  "sent": "بحبّ الأهوِهْ أكتر من الشاي."
+ },
+ {
+  "key": "2dcf4d47e920541e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد أقلّ من عشرين شيكل.",
+  "sent": "هاد أألّ من عشرين شيكل."
+ },
+ {
+  "key": "7a4edc06066edb62",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي شوي أكتر.",
+  "sent": "بدّي شوي أكتر."
+ },
+ {
+  "key": "f4df0c3ff7117cdc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي نفس الكنزة",
+  "sent": "عندي نفس الكنزِهْ"
+ },
+ {
+  "key": "53c1969c1cb150ee",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عادي!",
+  "sent": "عادي!"
+ },
+ {
+  "key": "9b2f7a0590182930",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "غريب!",
+  "sent": "غريب!"
+ },
+ {
+  "key": "ab3a54326d27a7c8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الفستان غريب، مش بشع.",
+  "sent": "الفستان غريب، مش بشع."
+ },
+ {
+  "key": "9aee9fa470892234",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لونها غريب!",
+  "sent": "لونها غريب!"
+ },
+ {
+  "key": "c169c4b1e8856f93",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "غريب؟ لأ، عادي. وهي أرخص من الكنزة الحمرا.",
+  "sent": "غريب؟ لأ، عادي. وهي أرخص من الكنزِهْ الحمرا."
+ },
+ {
+  "key": "cc27c43468dc2658",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بس الحمرا أحلى، وأنا بحبّها أكتر.",
+  "sent": "بس الحمرا أحلى، وأنا بحبّها أكتر."
+ },
+ {
+  "key": "137765fcd27217d1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، الحمرا. يسلمو!",
+  "sent": "آه، الحمرا. يسلمو!"
+ },
+ {
+  "key": "b94946e1c3e8676e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شبّ",
+  "sent": "شبّ"
+ },
+ {
+  "key": "768183580ad6cb94",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صبيّة",
+  "sent": "صبيِّهْ"
+ },
+ {
+  "key": "c2f67498645174f8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قوي",
+  "sent": "أوي"
+ },
+ {
+  "key": "e35d64ddc34805d8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ضعيف",
+  "sent": "ضعيف"
+ },
+ {
+  "key": "7395dfdcc95b3778",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ضعيفة",
+  "sent": "ضعيفِهْ"
+ },
+ {
+  "key": "a727d86a3480a415",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "غني",
+  "sent": "غني"
+ },
+ {
+  "key": "b76db6a890d583f7",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "غنية",
+  "sent": "غنيِهْ"
+ },
+ {
+  "key": "0137c98c0a981f3a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فقير",
+  "sent": "فأير"
+ },
+ {
+  "key": "748907c575885c61",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "مين هاي الصبيّة؟",
+  "sent": "مين هاي الصبيِّهْ؟"
+ },
+ {
+  "key": "8c9fc5ea7795ebfc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشبّ طويل.",
+  "sent": "الشبّ طويل."
+ },
+ {
+  "key": "b33efe0dce2c9ce2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الصبيّة شاطرة كتير.",
+  "sent": "الصبيِّهْ شاطْرِهْ كتير."
+ },
+ {
+  "key": "f4fe649437645234",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم أنا ضعيف، أنا مريض.",
+  "sent": "اليوم أنا ضعيف، أنا مريض."
+ },
+ {
+  "key": "e9cf3b463bdfa031",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم أنا ضعيفة، أنا مريضة.",
+  "sent": "اليوم أنا ضعيفِهْ، أنا مريضة."
+ },
+ {
+  "key": "678cb6abcb795a2b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هو غني بس مش مبسوط",
+  "sent": "هُوِّهْ غني بس مش مبسوط"
+ },
+ {
+  "key": "9d4d4b719ed1f7a4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جدّي فقير، بس هو طيّب.",
+  "sent": "ژِدّي فأير، بس هُوِّهْ طيّب."
+ },
+ {
+  "key": "22d16dba71b17b41",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "مين هاد الشبّ؟",
+  "sent": "مين هاد الشبّ؟"
+ },
+ {
+  "key": "3ec6c2e0fc003af1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد أخوي. هو قوي كتير.",
+  "sent": "هاد أخوي. هُوِّهْ أوي كتير."
+ },
+ {
+  "key": "a8d4a91cab3b5f87",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وهاي الصبيّة؟ هي من العيلة؟",
+  "sent": "وهاي الصبيِّهْ؟ هِيِّهْ من العيلِهْ؟"
+ },
+ {
+  "key": "77faa85ea9381581",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما شاء الله! عيلة حلوة.",
+  "sent": "ما شاء الله! عيلة حلوة."
+ },
+ {
+  "key": "d17c262e57d02168",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "انتقلت",
+  "sent": "انتألتْ"
+ },
+ {
+  "key": "17d8bb00aacb427b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عمارة",
+  "sent": "عمارة"
+ },
+ {
+  "key": "52518ebb3d1b3bbe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حوالين",
+  "sent": "حوالين"
+ },
+ {
+  "key": "da7b9b160f36d73e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ثقيلة",
+  "sent": "تأيلِهْ"
+ },
+ {
+  "key": "8dbd68897026a132",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خفيف",
+  "sent": "خفيف"
+ },
+ {
+  "key": "c6e24e74e86de69a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خفيفة",
+  "sent": "خفيفِهْ"
+ },
+ {
+  "key": "d23fe0aa470d7e65",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سريع",
+  "sent": "سريع"
+ },
+ {
+  "key": "7d1c7f7052ee971f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سريعة",
+  "sent": "سريعة"
+ },
+ {
+  "key": "7688f8656ab64b98",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بطيء",
+  "sent": "بطيء"
+ },
+ {
+  "key": "2a42e24a729b196e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بطيئة",
+  "sent": "بطيئة"
+ },
+ {
+  "key": "de9c0a75934f8fa5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "انتقلت على شقة جديدة.",
+  "sent": "انتألتْ على شَأَّا جْدِيدِهْ."
+ },
+ {
+  "key": "c59bbb5476764a2e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "انتقلت على حيفا.",
+  "sent": "انتألتْ على حيفا."
+ },
+ {
+  "key": "0dabd3b2a098dccc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الخزانة ثقيلة، بس الكرسي خفيف",
+  "sent": "الخزانِهْ تأيلِهْ، بس الكرسي خفيف"
+ },
+ {
+  "key": "a1afffeb07c62853",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حوالين العمارة في دكّان ومطعم.",
+  "sent": "حوالين العمارة في دكّان ومطعم."
+ },
+ {
+  "key": "bcb250c89d55102e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التكسي سريع، والباص بطيء.",
+  "sent": "إتّكسي سريع، والباص بطيء."
+ },
+ {
+  "key": "5b8a83df7d908b7b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "أهلين! وين الشقة الجديدة؟",
+  "sent": "أهلين! وين الشأة الجديدِهْ؟"
+ },
+ {
+  "key": "3fb66559bee2d34e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "حلو! وشو في حوالين العمارة؟",
+  "sent": "حلو! وشو في حوالين العمارة؟"
+ },
+ {
+  "key": "9f08825dc68001ac",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "والواي فاي؟",
+  "sent": "والواي فاي؟"
+ },
+ {
+  "key": "e899763a780167cd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الواي فاي بطيء شوي، بس عادي.",
+  "sent": "الواي فاي بطيء شوي، بس عادي."
+ },
+ {
+  "key": "954caf49a07f08ec",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مليان",
+  "sent": "مليان"
+ },
+ {
+  "key": "ecaa43dd47480555",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "واطي",
+  "sent": "واطي"
+ },
+ {
+  "key": "52c137e7107782d0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شخص",
+  "sent": "شخص"
+ },
+ {
+  "key": "07cbb205c73d1d03",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أشخاص",
+  "sent": "أشخاص"
+ },
+ {
+  "key": "59bd02ec3662886f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الباص مليان كتير.",
+  "sent": "الباص مليان كتير."
+ },
+ {
+  "key": "cc7b7d9fd897d641",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشبّاك واطي.",
+  "sent": "الشبّاك واطي."
+ },
+ {
+  "key": "28d6647d55c2e766",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الباص مليان!",
+  "sent": "الباص مليان!"
+ },
+ {
+  "key": "ee0fbd9193035c60",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "كم شخص؟",
+  "sent": "كم شخص؟"
+ },
+ {
+  "key": "e030ac0582d2a4f8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هلّق مليان كتير.",
+  "sent": "هلّأ مليان كتير."
+ },
+ {
+  "key": "853d0c32c1dcebb9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، بعدين.",
+  "sent": "تمام، بعدين."
+ },
+ {
+  "key": "2c21a05bfd12d012",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "فرجيني الكنزة البرتقانية.",
+  "sent": "فرجيني الكنزِهْ البُرْتُآنِيِّه."
+ },
+ {
+  "key": "01add5b3ec53ae31",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t6",
+  "ar": "تفضّل. في كمان صفرا وبرتقانية. اختار!",
+  "sent": "تفَضَّلْ. في كمان صفرا وبورْتُأانِيِّه. اختار!"
+ },
+ {
+  "key": "4b8f5b256a6b426d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تفضّلي. في كمان صفرا وبرتقانية. اختاري!",
+  "sent": "تْفَضَّلِي. في كمان صفرا وبُرْتُآنِيِّه. اختاري!"
+ },
+ {
+  "key": "c0a87aa6adf8fcce",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "شكرا! قدّيش؟",
+  "sent": "شُكْرَن، أَدِّيش؟"
+ },
+ {
+  "key": "5120724f45ae4c4c",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "مختلفة",
+  "sent": "مِخْتِلْفِهْ"
+ },
+ {
+  "key": "8aca0722638ed114",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بشع",
+  "sent": "بَشِع"
+ },
+ {
+  "key": "641b546f2bad7d0f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بشع!",
+  "sent": "بَشِع!"
+ },
+ {
+  "key": "ef976c9837f18b5e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "شوف! هاي الكنزة الجديدة.",
+  "sent": "شوف! هَاي الكنزِهْ الجديدِهْ."
+ },
+ {
+  "key": "39699b83c04bf860",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "شوفي! هاي الكنزة الجديدة.",
+  "sent": "شوفي! هايْ الكنزِهْ الجديدِهْ."
+ },
+ {
+  "key": "6c3eb5a2b2467a8d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "يعني بدّك الكنزة الحمرا؟",
+  "sent": "يعني بِدَّك الكنزِهْ الحَمْرَا؟"
+ },
+ {
+  "key": "85993ac5e3e4a737",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "يعني بدِّك الكنزة الحمرا؟",
+  "sent": "يعني بِدِّك الكنزِهْ الحَمْرا؟"
+ },
+ {
+  "key": "3df5dfaa728b51ee",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قوية",
+  "sent": "أَوِيِّه"
+ },
+ {
+  "key": "7ff7329adf0000a2",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "فقيرة",
+  "sent": "فَئيرِهْ"
+ },
+ {
+  "key": "82e9e3ed7337f1d5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t6",
+  "ar": "إمّي قوية كتير.",
+  "sent": "إمّي أَوِيّة كتير."
+ },
+ {
+  "key": "aede5c346f03064f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آه، هاي أختي. هي شاطرة كتير.",
+  "sent": "آه، هاي أُخْتِي. هِيِّهْ شاطْرِهْ كتير."
+ },
+ {
+  "key": "a9657baaf14e25b6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "ثقيل",
+  "sent": "تْإِيلْ"
+ },
+ {
+  "key": "5e4fff2141cf5aad",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "الشقة في عمارة كبيرة.",
+  "sent": "الشأة في عِمارَا كبيرِهْ."
+ },
+ {
+  "key": "456cca569ccf3b05",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "في دكّان ومطعم، والبحر قريب.",
+  "sent": "في دكّان ومطعم، والبَحْر أَرِيب."
+ },
+ {
+  "key": "f8d1ccc6b15254f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "هو شخص طيّب",
+  "sent": "هُوِّهْ شَخْصْ طيّب"
+ },
+ {
+  "key": "653ea99316c3155e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "إحنا تلت أشخاص",
+  "sent": "إحنا تُلْتْ أشخاص"
+ },
+ {
+  "key": "cc8f94efad7d6d50",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "إحنا تلت أشخاص.",
+  "sent": "إحنا تُلْتْ أشخاص."
+ },
+ {
+  "key": "1ed3d19f4ee631d4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "هو شخص طيّب.",
+  "sent": "هُوِّهْ شَخْصْ طيّب."
+ },
+ {
+  "key": "5a4226d1e1b97f44",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t8",
+  "ar": "لونها مختلف.",
+  "sent": "لونْها مِخْتِلِف."
+ },
+ {
+  "key": "5cb7a1209136f1a4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t8",
+  "ar": "انتقلت على حيفا. الشقة في عمارة جديدة.",
+  "sent": "انتألتْ على حيفا. الشَأَّا في عِمارَا جْدِيدِهْ."
+ }
+]

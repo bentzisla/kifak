@@ -76,6 +76,10 @@ newItems:
 - w.tareekh
 - w.el3asr
 - w.nahar
+- c.ma_3ada
+- w.khilaal
+- c.aakhir_fatra
+- w.3atme
 grammarTip:
   titleHe: השעה נקבה, והזוגי כמו בעברית
   bodyHe: |-
@@ -114,3 +118,4 @@ lessons:
 - l7
 - l8
 - l9
+- l10
