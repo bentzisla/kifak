@@ -12,6 +12,11 @@ export type WhatsNewEntry = { version: string; date: string; items: string[] };
  */
 export const whatsNew: WhatsNewEntry[] = [
   {
+    version: '1.10.93',
+    date: '2026-12-13',
+    items: ['יחידה חדשה, 35: אותו, לו, לי. איך אומרים "ראיתי אותו", "אמרתי לה" ו"תביא לי אותו", ומחפשים עם כל המשפחה את הקופסה של אום סמיר'],
+  },
+  {
     version: '1.10.87',
     date: '2026-12-05',
     items: [
