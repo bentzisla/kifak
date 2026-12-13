@@ -1,10 +1,10 @@
 import type { Lesson } from '@app/content-schema';
-import { resolveGender, reviewXpV2, testedItems, type SessionSummary } from '@app/core';
+import { resolveGender, testedItems, type SessionSummary } from '@app/core';
 import { router } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 
-import { lexicon, useAppStore } from '@/data';
+import { lexicon, reviewResultOf, useAppStore } from '@/data';
 import { SessionIntro } from '@/features/lesson/components/SessionIntro';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
 import { recordAndHandOff } from '@/features/lesson/result';
@@ -20,11 +20,7 @@ export default function ReviewRoute() {
   const [started, setStarted] = useState(false);
 
   const onFinish = useCallback(async (summary: SessionSummary) => {
-    const result = {
-      ...summary,
-      xp: reviewXpV2({ itemsReviewed: new Set(summary.itemGrades.map((g) => g.itemId)).size, accuracy: summary.accuracy }),
-      newItemsLearned: [],
-    };
+    const result = reviewResultOf(summary);
     const now = new Date();
     if (lesson) {
       // A failed save is said on Lesson Complete, with a retry (PLY-10).

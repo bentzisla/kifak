@@ -216,7 +216,7 @@ items:
         ar: خدي
         heTranslit: ח'ֻדִי
   he:
-  - "{קח|קחי}"
+  - "{קח|קחי}!"
   importance: 1
   pos: verb
   msaContrast:
@@ -417,7 +417,7 @@ items:
         ar: اشربي
         heTranslit: אִשְרְבִּי
   he:
-  - "{שתה|שתי}"
+  - "{שתה|שתי}!"
   importance: 2
   pos: verb
   audio: []
@@ -438,7 +438,7 @@ items:
         ar: ارتاحي
         heTranslit: אִרְתַּאחִי
   he:
-  - "{נוח|נוחי}"
+  - "{נוח|נוחי}!"
   importance: 2
   pos: verb
   audio: []

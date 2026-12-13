@@ -15,6 +15,7 @@ export { deviceTimeZone } from './helpers';
 export type { AppState } from './types';
 export type { RecordCheckpointInput, RecordLessonInput } from './progress';
 export type { RecordReviewInput, ReviewOrigin } from './review';
+export { reviewResultOf } from './review';
 export { finishedSectionId, sectionRefreshItems, sectionRefreshState, setSectionRefreshEnabled } from './refresh';
 export { reviewStepState, setReviewStepsEnabled } from './reviewStep';
 export { gateBeforeStep } from './routeGate';
