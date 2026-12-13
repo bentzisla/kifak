@@ -1,0 +1,52 @@
+[
+ {
+  "key": "7f90bacef6fb2c0b",
+  "take": 3,
+  "file": "7f90bacef6fb2c0b.t3.mp3",
+  "text": "ناولني الخبزْ والملحْ، لو سمحت.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:51:59.390Z"
+ },
+ {
+  "key": "69b8b7917e34a86e",
+  "take": 4,
+  "file": "69b8b7917e34a86e.t4.mp3",
+  "text": "آه، كانت مبسوطة كتير!",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:52:00.504Z"
+ },
+ {
+  "key": "e44c12458dedd932",
+  "take": 3,
+  "file": "e44c12458dedd932.t3.mp3",
+  "text": "سميرة بعتتلي رسالة، وقلتلها آه.",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-13T11:52:01.741Z"
+ },
+ {
+  "key": "90154a2d709d64b9",
+  "take": 4,
+  "file": "90154a2d709d64b9.t4.mp3",
+  "text": "كريم! في هَدِيِّهْ إِلِي؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T11:52:03.231Z"
+ },
+ {
+  "key": "1e09f9450cbc5c02",
+  "take": 5,
+  "file": "1e09f9450cbc5c02.t5.mp3",
+  "text": "دوّرت عليها، وما لقيتها.",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T11:52:04.063Z"
+ }
+]
