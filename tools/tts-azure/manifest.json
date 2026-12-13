@@ -11666,17 +11666,6 @@
     ]
   },
   {
-    "key": "1e09f9450cbc5c02",
-    "voice": "char:judy",
-    "ttsText": "دَوَّرْت عَلِيهَا، وَمَا لَإِيتْهَا.",
-    "heTranslit": "דַוַּרְת עַלֵיהַא, וּמַא לַאֵיתְהַא.",
-    "speaker": "judy",
-    "gender": "f",
-    "sources": [
-      "u35.l13#1:story"
-    ]
-  },
-  {
     "key": "1e0b37350b0519d0",
     "voice": "char:shir",
     "ttsText": "إِمِّي بَعَتَتْلِي حَوَالِه، لَأَنُّو إِشِّيك مَا إِجَا بِلْبَرِيد.",
@@ -54314,6 +54303,17 @@
     ]
   },
   {
+    "key": "8984eeeb32edce2a",
+    "voice": "char:judy",
+    "ttsText": "كَرِيم! فِي هَدِيِّه إِلِي وَلَّا لَاأ؟",
+    "heTranslit": "כַּרִים! פִי הַדִיֶּה אִלִי וַלַּא לַאא?",
+    "speaker": "judy",
+    "gender": "f",
+    "sources": [
+      "u35.l13#1:story"
+    ]
+  },
+  {
     "key": "898ba85c33c6ab72",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "فِي دُوشِه كِتِير. مُمْكِن تِوَطِّي إِصَّوْت؟",
@@ -57159,17 +57159,6 @@
     ]
   },
   {
-    "key": "90154a2d709d64b9",
-    "voice": "char:judy",
-    "ttsText": "كَرِيم! فِي هَدِيِّه إِلِي؟",
-    "heTranslit": "כַּרִים! פִי הַדִיֶּה אִלִי?",
-    "speaker": "judy",
-    "gender": "f",
-    "sources": [
-      "u35.l13#1:story"
-    ]
-  },
-  {
     "key": "90233a4ec14575fe",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِلْأَكِل عَجَبْنِي كِتِير",
@@ -58532,6 +58521,7 @@
     "speaker": "judy",
     "gender": "f",
     "sources": [
+      "u35.l13#1:story",
       "u35.l6#3:listen_select"
     ]
   },
@@ -84903,6 +84893,17 @@
     ]
   },
   {
+    "key": "d597d0fc7b56217f",
+    "voice": "char:shir",
+    "ttsText": "سَمِيرَه بَعَتَتْلِي رِسَالِه، وَأُلْتِلْهَا أَكِيد.",
+    "heTranslit": "סַמִירַה בַּעַתַתְלִי רִסַאלֶה, וּאֻלְתִלְהַא אַכִּיד.",
+    "speaker": "shir",
+    "gender": "f",
+    "sources": [
+      "u35.l17#8:tile_build_he"
+    ]
+  },
+  {
     "key": "d5a430401fba9d79",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِلْيُوم أَوَّل يُوم فِي إِشُّغُول إِلْجِدِيد.",
@@ -90810,17 +90811,6 @@
     "gender": "m",
     "sources": [
       "u50.l7#11:listen_type"
-    ]
-  },
-  {
-    "key": "e44c12458dedd932",
-    "voice": "char:shir",
-    "ttsText": "سَمِيرَه بَعَتَتْلِي رِسَالِه، وَأُلْتِلْهَا أَه.",
-    "heTranslit": "סַמִירַה בַּעַתַתְלִי רִסַאלֶה, וּאֻלְתִלְהַא אַהּ.",
-    "speaker": "shir",
-    "gender": "f",
-    "sources": [
-      "u35.l17#8:tile_build_he"
     ]
   },
   {
