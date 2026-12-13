@@ -1734,5 +1734,17 @@
   "heTranslit": "בֻּרְתֻאַאנִיֶּה",
   "send": "بُرْتُآنِيِّه",
   "note": "u21 catch-up, Ben 2026-12-13: plain was heard with a for both u (bartaʔaniyye). He picked البُرْتُآنِيِّه (2c21a05bfd12d012 t1 v4) and وبُرْتُآنِيِّه (4b8f5b256a6b426d t1 v4); in a third line وبورْتُأانِيِّه (01add5b3ec53ae31 t6 v3)."
+ },
+ {
+  "ar": "لونها",
+  "heTranslit": "לוֹנְהַא",
+  "send": "لونْها",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked لونْها (5a4226d1e1b97f44 t8 v4)."
+ },
+ {
+  "ar": "مختلف",
+  "heTranslit": "מִח'ְתִלִף",
+  "send": "مِخْتِلِف",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked مِخْتِلِف (5a4226d1e1b97f44 t8 v4)."
  }
 ]
