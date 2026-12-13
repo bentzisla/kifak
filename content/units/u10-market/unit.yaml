@@ -81,6 +81,10 @@ newItems:
 - w.shante
 - c.jeeb
 - c.ihmil
+- w.naw3
+- w.anwaa3
+- w.baa2i
+- c.byistahal
 grammarTip:
   titleHe: "ציווי: תן, בוא, חכה"
   bodyHe: |-
@@ -117,3 +121,4 @@ lessons:
 - l7
 - l8
 - l9
+- l10

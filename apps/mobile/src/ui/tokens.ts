@@ -11,6 +11,10 @@ export const light = {
   surfaceRaised: '#FFFFFF',
   border: '#E6E8ED',
   outline: '#8A90A0',
+  // The path's line ahead of the learner and the hollow nodes on it (ADR 0036's design), quieter than `outline`; a goal
+  // ahead's small diamond is a step darker, so it shows on the dashes.
+  outlineQuiet: '#CDD1D9',
+  outlineSoft: '#AEB3BF',
   text: '#12141A',
   textSecondary: '#555B6B',
   textTertiary: '#666C7B',
@@ -51,6 +55,12 @@ export const light = {
   // The highlighter behind a word met for the first time, and the ink on it.
   mark: '#FFE15A',
   onMark: '#12141A',
+  // The highlighter as a band under the lower half of a line in the page's ink (a reached speaking goal, ADR 0036): by
+  // night a dimmer yellow, so light ink still reads on it.
+  markBand: '#FFE15A',
+  // The next speaking goal's card (the path and Today, ADR 0036): a pale wash of the highlighter, and its kicker.
+  markSoft: '#FFF6CC',
+  onMarkSoft: '#6A4708',
   onXp: '#12141A',
   streak: '#E26A2C',
   streakText: '#B8460F',
@@ -69,6 +79,8 @@ export const dark = {
   surfaceRaised: '#20242C',
   border: '#2A2F39',
   outline: '#7C8394',
+  outlineQuiet: '#3F4552',
+  outlineSoft: '#5A6170',
   text: '#F1F2F5',
   textSecondary: '#A9AFBC',
   textTertiary: '#9399A6',
@@ -104,6 +116,9 @@ export const dark = {
   newWord: '#9AACFF',
   mark: '#C9A92A',
   onMark: '#0D0F14',
+  markBand: '#6B5A1C',
+  markSoft: '#2F2911',
+  onMarkSoft: '#F0D79F',
   onXp: '#0D0F14',
   streak: '#F08A4B',
   streakText: '#F08A4B',

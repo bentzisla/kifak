@@ -12,12 +12,24 @@ export function lineLevelShort(level: LineLevel): string {
   return level === 'reading' ? 'קריאה' : level === 'deep' ? 'העמקה' : level;
 }
 
+/** The right-to-left mark: a strong right-to-left letter that shows nothing. */
+const RLM = '\u200f';
+
+/**
+ * A stop of the line at the head of a Hebrew line ("A2 · הושלם"). A line that starts with a Latin level reads from the
+ * left, the level on the left (the design's "A2 · מפת הרמה" showed as "מפת הרמה · A2"), so a right-to-left mark goes
+ * first. Not an isolate (`iso`): the web's automatic direction (`dir="auto"`) does not skip isolates.
+ */
+export function lineLevelLead(level: LineLevel): string {
+  return level === 'reading' || level === 'deep' ? lineLevelShort(level) : `${RLM}${level}`;
+}
+
 /** A stop of the line with its meaning: "A2 · מסתדר בחיי היום-יום", "מסלול הקריאה", "אחרי B2 · העמקה". */
 export function lineLevelTitle(level: LineLevel): string {
   if (level === 'reading') return 'מסלול הקריאה';
   if (level === 'deep') return 'אחרי B2 · העמקה';
   const name = LADDER_NAME[level];
-  return name ? `${level} · ${name}` : level;
+  return name ? `${lineLevelLead(level)} · ${name}` : level;
 }
 
 /** "ל-A2", "למסלול הקריאה", "להעמקה". */

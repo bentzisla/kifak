@@ -538,5 +538,239 @@
   "take": "t3",
   "ar": "عشرين دقيقة؟ الموعد الساعة ثلاثة!",
   "sent": "عشرين دَأيأة؟ الموعد الساعة تَلاتِهْ!"
+ },
+ {
+  "key": "815df2fb0254f804",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما عدا",
+  "sent": "ما عدا"
+ },
+ {
+  "key": "756137de70d78438",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خلال",
+  "sent": "خلال"
+ },
+ {
+  "key": "0c1fbccff209fdca",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آخر فترة",
+  "sent": "آخر فترة"
+ },
+ {
+  "key": "f123fae5d46411b7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عتمة",
+  "sent": "عتمِهْ"
+ },
+ {
+  "key": "0eca0c213c33446f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "تعال أيّ يوم، ما عدا الجمعة.",
+  "sent": "تَعال أَيْ يوم، ما عدا الجمعة."
+ },
+ {
+  "key": "114587cbf8f8668c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح أجي خلال ساعة.",
+  "sent": "رح أَجِي خلال ساعة."
+ },
+ {
+  "key": "f773b16800076426",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح أجي خلال الأسبوع.",
+  "sent": "رح أَجِي خلال الأسبوع."
+ },
+ {
+  "key": "9d8563c538a790a7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آخر فترة ما عندي وقت.",
+  "sent": "آخر فترة ما عندي وَءْتْ."
+ },
+ {
+  "key": "4e9c8317a254be4c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعال قبل العتمة.",
+  "sent": "تعال أَبْل العتمِهْ."
+ },
+ {
+  "key": "76376f82f87e28b0",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آخر فترة ما عندي وقت.",
+  "sent": "آخر فترة ما عندي وَءْت."
+ },
+ {
+  "key": "eb24096d41858d8d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "أهلين! كيفَك آخر فترة؟",
+  "sent": "أهلين! كيفَك آخر فترة؟"
+ },
+ {
+  "key": "4507bdcfe44046af",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أهلين! كيفِك آخر فترة؟",
+  "sent": "أهلين! كِيفِكْ آخر فترة?"
+ },
+ {
+  "key": "272097ffa1295a0a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الحمد لله. آخر فترة ما عندي وقت.",
+  "sent": "الحمد لله. آخر فترة ما عندي وَءْت."
+ },
+ {
+  "key": "3f0c89ac4bc59331",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعالي أيّ يوم، ما عدا الجمعة.",
+  "sent": "تعالي أيّ يوم، ما عدا الجمعة."
+ },
+ {
+  "key": "c8394e6e040143a1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، رح أجي خلال الأسبوع.",
+  "sent": "تمام، رح أَجِي خلال الأسبوع."
+ },
+ {
+  "key": "0815876ad5fee0d2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، رح أجي الجمعة.",
+  "sent": "تمام، رح أَجِي الجمعة."
+ },
+ {
+  "key": "f0ecb5b541a40d10",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آخر فترة ما بدّي أجي.",
+  "sent": "آخر فترة ما بدّي أَجِي."
+ },
+ {
+  "key": "5ce0f2aff7ab78d4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا وسهلا! بس تعال قبل العتمة.",
+  "sent": "أهلا وسهلا! بس تعال أَبْل العتمِهْ."
+ },
+ {
+  "key": "15be3cf3f5e46a32",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا وسهلا! بس تعالي قبل العتمة.",
+  "sent": "أهلا وسهلا! بس تعالي أَبْل العتمِهْ."
+ },
+ {
+  "key": "c820d107ff2778cc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، رح أجي العصر.",
+  "sent": "تمام، رح أَجِي العصر."
+ },
+ {
+  "key": "4a5730f15328fc6b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "إيمتى عندَك وقت؟",
+  "sent": "إيمتى عِنْدَكْ وَءْتْ?"
+ },
+ {
+  "key": "dc02f5235efb4ad9",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "إيمتى عندِك وقت؟",
+  "sent": "إيمتى عِنْدِكْ وَءْتْ?"
+ },
+ {
+  "key": "2b9ab1bd102638be",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أيّ يوم، ما عدا الجمعة",
+  "sent": "أَيْ يوم، ما عدا الجمعة"
+ },
+ {
+  "key": "6b7a176fce4d6a85",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خلال الأسبوع",
+  "sent": "خلال الأسبوع"
+ },
+ {
+  "key": "85f14e2e0296d956",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بكرا العصر",
+  "sent": "بكرا العصر"
+ },
+ {
+  "key": "c5680f63e92db313",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آخر فترة ما عندي وقت",
+  "sent": "آخر فترة ما عندي وَءْت"
  }
 ]

@@ -377,7 +377,15 @@ export function accentFold(s: string): string {
   return glottalFold(accent).replace(/(\S{2,})ه(?=\s|$)/g, '$1و');
 }
 
-const SPEECH_FOLDS = [phoneticFold, glottalFold, accentFold] as const;
+/**
+ * A word-final ـه / ـة after the stem is often the vowel -a, which transcripts spell either way (لسه / لسّا, Ben's report
+ * 2026-12-02): folded to ا before `glottalFold` (which would make a final ح an ه too). A fourth fold, like `accentFold`.
+ */
+export function finalAFold(s: string): string {
+  return glottalFold(normalizeArabic(s).replace(/(\S{2,})ه(?=\s|$)/g, '$1ا'));
+}
+
+const SPEECH_FOLDS = [phoneticFold, glottalFold, accentFold, finalAFold] as const;
 
 function tokensOf(folded: string): string[] {
   return folded === '' ? [] : folded.split(' ');

@@ -1,10 +1,12 @@
-import { isReviewableItem, newCard, review, testedItems, type CardJson, type PathStep } from '@app/core';
+import { advance, correctAnswerFor, createSession, current, finishSession, introducedByLesson, isGraded, isReviewableItem, newCard, review, submit, testedItems, type CardJson, type PathStep } from '@app/core';
+import { lessonOrder } from '@app/content-schema';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('expo-localization', () => ({ getCalendars: () => [{ timeZone: 'UTC' }] }));
 
-import { buildPath, getLesson, lexicon } from '../content';
+import { buildPath, course, getLesson, lexicon } from '../content';
 import { MISSED_PER_REVIEW, buildReview, missedOf, withMissed } from './buildReview';
+import { reviewResultOf } from './review';
 
 /*
  * Bug hunt 2026-11-29: a word added to a lesson the learner had already played got no card (no lesson teaches it again)
@@ -55,6 +57,27 @@ describe('words added to lessons already played', () => {
     for (const id of taken) {
       expect(shown.has(id)).toBe(true);
       expect(lesson.newItems).toContain(id);
+    }
+  });
+
+  // Ben's report on بنك (2026-12-10, "I get this exercise endlessly"): the review route cleared `newItemsLearned`, so the save
+  // dropped the missed words' grades (`allowNew` was empty) and never recorded them as introduced: every review re-taught them.
+  it('a review answered right records the missed words it taught (their grades, and as introduced)', () => {
+    const items = withMissed(state, cards, ids.filter((id) => cards[id]).slice(0, 12), t0);
+    const taken = items.filter((id) => missed.includes(id));
+    const lesson = buildReview(state, cards, items, t0);
+    const ctx = { addressGender: 'm' as const, lexicon, introducedBefore: introducedByLesson(lexicon, lessonOrder(course), lesson.id) };
+    let s = createSession(lesson, { skipSpeaking: false, skipListening: false });
+    while (current(s)) {
+      const cur = current(s)!;
+      if (isGraded(cur.exercise)) s = submit(s, correctAnswerFor(cur.exercise, ctx), ctx).state;
+      s = advance(s);
+    }
+    const result = reviewResultOf(finishSession(s, lesson));
+    expect(taken.length).toBeGreaterThan(0);
+    for (const id of taken) {
+      expect(result.newItemsLearned).toContain(id);
+      expect(result.itemGrades.map((g) => g.itemId)).toContain(id);
     }
   });
 

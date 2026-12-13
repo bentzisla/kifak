@@ -1294,5 +1294,239 @@
   "take": "t0",
   "ar": "بحبّ الموسيقى كتير.",
   "sent": "بحبّ الموسيأى كتير."
+ },
+ {
+  "key": "d0b2c8482e643601",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "أغنية",
+  "sent": "أُغْنِيِّهْ"
+ },
+ {
+  "key": "b893db2417e573cb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هوايتي",
+  "sent": "هوايتي"
+ },
+ {
+  "key": "e15111a541804119",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرّات كتير",
+  "sent": "مرّاتْ كتير"
+ },
+ {
+  "key": "bcdb84a2ebcd61ad",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دورة",
+  "sent": "دورة"
+ },
+ {
+  "key": "3c3ccb7a27afa19d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تجربة",
+  "sent": "تَجْرُبِهْ"
+ },
+ {
+  "key": "6bdd5d683cdbb193",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بحبّ هاي الأغنية كتير.",
+  "sent": "بحبّ هاي الأُغْنِيِهْ كتير."
+ },
+ {
+  "key": "9c591b18d82e60f4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هوايتي الموسيقى.",
+  "sent": "هوايتي الموسيأى."
+ },
+ {
+  "key": "56cd6fe46217ba45",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بسمع أغاني عربي مرّات كتير.",
+  "sent": "بسمع أغاني عربي مرّاتْ كتير."
+ },
+ {
+  "key": "62974ddbf967733d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بسمع هاي الأغنية مرّات كتير.",
+  "sent": "بسمع هاي الأُغْنِيِهْ مرّاتْ كتير."
+ },
+ {
+  "key": "1f11723c8f4dcbe2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t4",
+  "ar": "بتعلّم عربيّ بدورة.",
+  "sent": "بتعلّم عَرَبي بْدُورا."
+ },
+ {
+  "key": "06ed099aaccd5195",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t5",
+  "ar": "الدورة تجربة حلوة كتير.",
+  "sent": "الدورة تَجْرُوبِهْ حِلْوِهْ كتير."
+ },
+ {
+  "key": "3c661fb5cb520d6a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو هوايتَك؟",
+  "sent": "شو هوايتَك؟"
+ },
+ {
+  "key": "e45f178799bb834c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو هوايتِك؟",
+  "sent": "شو هوايتِك؟"
+ },
+ {
+  "key": "b29f50c6ef441e3a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هوايتي الموسيقى. بسمع أغاني عربي مرّات كتير.",
+  "sent": "هوايتي الموسيأى. بسمع أغاني عربي مرّاتْ كتير."
+ },
+ {
+  "key": "6d42c65cb7bf8d58",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "حلو! عشان العربي؟",
+  "sent": "حِلوُ. عشان العربي?"
+ },
+ {
+  "key": "abcf40b398e0c194",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آه، وبتعلّم عربيّ بدورة.",
+  "sent": "آه، وبتعلّم عَرَبي بدُورَة."
+ },
+ {
+  "key": "29dbb9794323ecf7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، بلعب كورة.",
+  "sent": "لأ، بلعب كَوْرَة."
+ },
+ {
+  "key": "3c33ce13197cffb8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آه، بشوف مسلسل.",
+  "sent": "آه، بَشوف مسلسل."
+ },
+ {
+  "key": "c62005dc25e3427c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "وكيف الدورة؟",
+  "sent": "وكِيفْ إدُّورَة?"
+ },
+ {
+  "key": "9af4c9334129c4ba",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تجربة حلوة كتير!",
+  "sent": "تجربِهْ حلوِهْ كتير!"
+ },
+ {
+  "key": "47466b8056c1ed1f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "شو بتعمل بالمسا؟",
+  "sent": "شو بْتِعْمَل بالمَسَاءْ?"
+ },
+ {
+  "key": "25b76b2c6cf0ae2f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو بتعملي بالمسا؟",
+  "sent": "شو بِتِعِمْلي بالمسا؟"
+ },
+ {
+  "key": "f37524d5688ad9e3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بسمع أغاني",
+  "sent": "بسمع أغاني"
+ },
+ {
+  "key": "32a95489135dbe07",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بسمع موسيقى",
+  "sent": "بسمع مُوسِيءى"
+ },
+ {
+  "key": "e9e48df8c086beee",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشوف مسلسل",
+  "sent": "بشوف مسلسل"
+ },
+ {
+  "key": "9699ef708b377fb8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "بتعلّم عربيّ بدورة",
+  "sent": "بتعلّم عَرَبي بْدُورا"
  }
 ]

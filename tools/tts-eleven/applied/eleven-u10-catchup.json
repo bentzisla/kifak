@@ -583,5 +583,230 @@
   "take": "t0",
   "ar": "الأواعي في السوق أرخص",
   "sent": "الأواعي في السّوءْ أرخص"
+ },
+ {
+  "key": "0b690e9b6f55a758",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نوع",
+  "sent": "نوع"
+ },
+ {
+  "key": "ebb3d2c3727b617f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنواع",
+  "sent": "أنواع"
+ },
+ {
+  "key": "0a3784fb176eb7ea",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "باقي",
+  "sent": "باأي"
+ },
+ {
+  "key": "dad9b718a7d7a3d2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيستاهل",
+  "sent": "بيستاهل"
+ },
+ {
+  "key": "f1b9182f75ccf983",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو في أنواع؟",
+  "sent": "شو في أنواع؟"
+ },
+ {
+  "key": "1964c41703e137fb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في أنواع كتير. هاد النوع أرخص.",
+  "sent": "في أنواع كتير. هاد النوع أرخص."
+ },
+ {
+  "key": "9b5792598fc6c9ca",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "في نوع ثاني؟",
+  "sent": "في نوع تاني؟"
+ },
+ {
+  "key": "d0558c8db1bffed5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وهاد الباقي، خمسة شيكل.",
+  "sent": "وهاد الباأي، خمسِهْ شيكل."
+ },
+ {
+  "key": "b6beb3defaaf7bd1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "غالي شوي، بس بيستاهل.",
+  "sent": "غالي شوي، بس بيستاهل."
+ },
+ {
+  "key": "cdb971e06d4d51f9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أرخص",
+  "sent": "أرخص"
+ },
+ {
+  "key": "0096e945ab80a40d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وين الباقي؟",
+  "sent": "وين الباأي؟"
+ },
+ {
+  "key": "7e8e86f497508fbe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "أهلين! كيف الأهل؟",
+  "sent": "أهلين! كِيفْ الأهل؟"
+ },
+ {
+  "key": "32508253878ef1c8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "الحمد لله. بدّي زيتون، شو في أنواع؟",
+  "sent": "الحمد لله. بدّي زيتون، شو في أنواع؟"
+ },
+ {
+  "key": "12c502819acf3287",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في أنواع كتير. هاد النوع غالي شوي، بس بيستاهل.",
+  "sent": "في أنواع كتير. هاد النوع غالي شوي، بس بيستاهل."
+ },
+ {
+  "key": "9b5fdf13e5a0c6ba",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "باخد نص كيلو من هاد النوع.",
+  "sent": "باخد نص كيلو من هاد النوع."
+ },
+ {
+  "key": "f2be255e7f83714e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "خمسطعش شيكل. بدّك كيس؟",
+  "sent": "خمسطعش شيكل. بِدَّك كيس؟"
+ },
+ {
+  "key": "9750c518c5a14e08",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "خمسطعش شيكل. بدِّك كيس؟",
+  "sent": "خمسطعش شيكل. بِدِّك كيس؟"
+ },
+ {
+  "key": "70e374fd348add93",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، لو سمحت. تفضّل، عشرين.",
+  "sent": "آه، لو سمحتْ. تفَضَّلْ، عشرين."
+ },
+ {
+  "key": "8290a8917faed86b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، شكرا. ما بدّي زيتون.",
+  "sent": "لأ، شكرا. ما بدّي زيتون."
+ },
+ {
+  "key": "3781bd326dda998e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "آه، لو سمحت. وين الباقي؟",
+  "sent": "آه، لو سمحتْ. وين الباأي؟"
+ },
+ {
+  "key": "79696a5e53a7d6ea",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "عندي أنواع كتير. أيّ نوع بدّك؟",
+  "sent": "عندي أنواع كتير. أيّ نوع بِدَّك؟"
+ },
+ {
+  "key": "1a9662301c4afacc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "عندي أنواع كتير. أيّ نوع بدِّك؟",
+  "sent": "عندي أنواع كتير. أيّ نوع بِدِّك؟"
+ },
+ {
+  "key": "0d3e9a7eab0852b7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد النوع",
+  "sent": "هاد النوع"
+ },
+ {
+  "key": "9c6b2ba015dd5c81",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي هاد النوع",
+  "sent": "بدّي هاد النوع"
+ },
+ {
+  "key": "db27dac583f66f40",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "باخد هاد النوع",
+  "sent": "باخد هاد النوع"
  }
 ]

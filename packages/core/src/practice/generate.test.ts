@@ -30,12 +30,13 @@ const GENDERS: Gender[] = ['m', 'f'];
  * Test-side copy of what a generated exercise asks of an item (open item N5): an item written as two forms "A / B" (no
  * `byGender`) is asked in its first form, with the first part of an "A / B" `he[0]`, else `he[0]`; any other item as is.
  * c.ilo (إلو / إلها) keeps both: إلو is c.alo's ألو؟ once normalized, so an answer could not be told apart; w.tayyeb (طيّب / طيّبة)
- * keeps both since u30's w.tayyeb_ok is طيّب, and u30's w.saahbi (صاحبي / صاحبتي) since u07 has صاحبي. So do u17's c.inbasatt
- * (انبسطت / انبسط), since u44's c.inbasatt_ana is انبسطت, and c.allah_ysalmak (الله يسلمَك / الله يسلمِك), since u35's
- * c.allah_ysallmak (الله يسلّمك, the reply to سلّملي على) is its first form once normalized.
+ * keeps both since u30's w.tayyeb_ok is طيّب, u30's w.saahbi (صاحبي / صاحبتي) since u07 has صاحبي, and u17's c.darast
+ * (درست / درس) since u08's w.dars (a lesson) is درس. So do u17's c.inbasatt (انبسطت / انبسط), since u44's c.inbasatt_ana
+ * is انبسطت, and c.allah_ysalmak (الله يسلمَك / الله يسلمِك), since u35's c.allah_ysallmak (الله يسلّمك, the reply to
+ * سلّملي على) is its first form once normalized.
  */
 const parts = (s: string) => s.split(' / ');
-const CLASHING = new Set(['c.ilo', 'w.tayyeb', 'w.saahbi', 'c.inbasatt', 'c.allah_ysalmak']);
+const CLASHING = new Set(['c.ilo', 'w.tayyeb', 'w.saahbi', 'c.darast', 'c.inbasatt', 'c.allah_ysalmak']);
 /**
  * CC-X01: items whose two forms follow a third person, the thing described or the listener, never the learner, so they are
  * "A / B" items without byGender: a generated review asks every learner the same form with that form's own Hebrew and plays the
@@ -46,6 +47,7 @@ const REFERENT = [
   'w.taweel', 'w.qaseer', 'w.jdeed', 'w.adeem', 'w.ahmar', 'w.azraq', 'w.akhdar', 'w.aswad', 'w.abyad', 'w.kbeer', 'w.zghir', 'w.zaaki', 'w.helw',
   'w.3atlaan', 'w.shaghghaal', 'w.kharbaan', 'w.maqtoo3', 'c.mish_mneeh', 'c.mish_jaay',
   'w.shatir', 'w.hadi', 'w.kaslaan', 'w.latif', 'w.zameel', 'w.mudeer', 'w.jaar',
+  'w.malyaan', 'w.waati', // catch-up adjectives (ADR 0023); w.raa2e3 (u28) joins when u28's catch-up ships
   // the Arabic ending is the listener's, while the Hebrew verb was the speaker's (CD-07, CC-2002)
   'c.boo3dak', 'c.ma_bisma3ak', 'c.ana_ma3ak', 'c.elbaqiyye_b7ayatak',
   // formulas the learner says to someone: the ending follows the listener, so "A / B" with "(לגבר) / (לאישה)" (D12)

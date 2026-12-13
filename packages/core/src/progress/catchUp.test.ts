@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { derivePath } from '../sync/completion';
 import { stepIdOf } from '../sync/stepId';
-import { catchUpGate, catchUpLessons, catchUpLevelCap, cappedCompletedLessons } from './catchUp';
+import { catchUpGate, catchUpLessons, catchUpLevelCap, cappedCompletedLessons, metItems } from './catchUp';
 import { levelEstimate, LEVELS } from './level';
 import { continueAction, continueLabel, stepStatus, type PathStep } from './path';
 
@@ -82,5 +82,15 @@ describe('the level waits for catch-up lessons (ADR 0023 §5)', () => {
     expect(cappedCompletedLessons(sections, 100, A1)).toBe(87); // past U16 (A1 reached): held just below A1, one level down
     expect(cappedCompletedLessons(sections, lessons, undefined)).toBe(lessons);
     expect(cappedCompletedLessons(sections, 20, A2)).toBe(20); // already below the cap
+  });
+});
+
+describe('metItems', () => {
+  it('lists what a played lesson uses without teaching it, never its own new items', () => {
+    const lexicon = {} as Record<string, never>;
+    const u05 = { newItems: ['w.mahatta'], reviewItems: [], exercises: [] };
+    const u13 = { newItems: ['w.other'], reviewItems: ['w.mahatta'], exercises: [] };
+    expect([...metItems([u05], lexicon)]).toEqual([]);
+    expect([...metItems([u05, u13], lexicon)]).toEqual(['w.mahatta']);
   });
 });

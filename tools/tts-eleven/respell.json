@@ -160,7 +160,7 @@
   "ar": "وقت",
   "heTranslit": "וַאְת",
   "send": "وَءْتْ",
-  "note": "time; with --qaf (وأت) read like English what (u22) وَأْت still sounded like what; وَءْت worked (u22). A sukun on the final ت too: وَءْتْ won in 0231d434ff34b53c.t1, 241895b50f32467d.t1, 7f026c24f9a0db61.t1 (u36 r1, Ben 2026-11-26); وَئْت lost.",
+  "note": "time; with --qaf (وأت) read like English what (u22) وَأْت still sounded like what; وَءْت worked (u22). A sukun on the final ت too: وَءْتْ won in 0231d434ff34b53c.t1, 241895b50f32467d.t1, 7f026c24f9a0db61.t1 (u36 r1, Ben 2026-11-26); وَئْت lost. Without a sukun on the ت it was heard wak / wat at the end of a line (u11.l10); Ben picked وَءْتْ (9d8563c538a790a7 t1, 4a5730f15328fc6b t1, dc02f5235efb4ad9 t1, v4, 2026-12-13).",
   "heard": true
  },
  {
@@ -184,8 +184,8 @@
  {
   "ar": "تعمل",
   "heTranslit": "תִעְמַל",
-  "send": "تيعمل",
-  "note": "she / you do; read as ta'mal (u23) u33 2026-11-06: every vowelled spelling (تِعْمَل, تِعْمَلْ) was still heard ta3mal; the long-i spelling تيعمل was picked (Ben).",
+  "send": "تِعْمَل",
+  "note": "she / you do; read as ta'mal (u23) u33 2026-11-06: every vowelled spelling (تِعْمَل, تِعْمَلْ) was still heard ta3mal; the long-i spelling تيعمل was picked (Ben). u20 catch-up, Ben 2026-12-05: he picked تِعْمَل (bccc0a320a19a777 t1 v4).",
   "heard": true
  },
  {
@@ -576,8 +576,8 @@
  {
   "ar": "تلت",
   "heTranslit": "תֻלְת",
-  "send": "تُلْت",
-  "note": "a third; heard talt (u10 catch-up, Ben 2026-10-24). Ben approved the retake."
+  "send": "تُلْتْ",
+  "note": "a third; heard talt (u10 catch-up, Ben 2026-10-24). Ben approved the retake. u21 catch-up, Ben 2026-12-13: he picked تُلْتْ (653ea99316c3155e t1 v4, cc8f94efad7d6d50 t1 v4)."
  },
  {
   "ar": "السوق",
@@ -809,7 +809,7 @@
   "ar": "عندِك",
   "heTranslit": "עִנְדִכּ",
   "send": "عِنْدِكْ",
-  "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake. The full vowelling عِنْدِكْ won on v3 in d176a67a68880695.t2 (Samira, a question; u36 r1, Ben 2026-11-26).",
+  "note": "you have (f); heard andaka / andika, a sukun on the final ك worked (عندِكْ, u04, Ben 2026-11-01). Ben approved the retake. The full vowelling عِنْدِكْ won on v3 in d176a67a68880695.t2 (Samira, a question; u36 r1, Ben 2026-11-26). Without a vowel on ع it was still heard andik (u08.l10, v3); Ben picked عِنْدِكْ (e763ca1d407da708 t5 v4, 2026-12-13).",
   "heard": true
  },
  {
@@ -2102,5 +2102,173 @@
   "heTranslit": "אִלְמֻשְכְּלֶה",
   "send": "اِلْمُشْكْلِهْ",
   "note": "the problem; as مشكلة. Not heard yet in this spelling."
+ },
+ {
+  "ar": "درس",
+  "heTranslit": "דַרְס",
+  "send": "دَرْس",
+  "note": "lesson; plain heard diris (u08.l10, v3); Ben picked دَرْس (8823e54d679345fe t5 and e763ca1d407da708 t5, v4, 2026-12-13)."
+ },
+ {
+  "ar": "بدّي",
+  "heTranslit": "בִּדִּי",
+  "send": "بِدّي",
+  "note": "I want; plain heard baddi in one line (u08.l10, v4); Ben picked بِدّي (7793a8204f34c686 t1 v3, 2026-12-13)."
+ },
+ {
+  "ar": "أيّ",
+  "heTranslit": "אַיּ",
+  "send": "أَيْ",
+  "note": "any, which; plain heard ayye before يوم (u11.l10); Ben picked أَيْ (0eca0c213c33446f t2, 2b9ab1bd102638be t1, v4, 2026-12-13)."
+ },
+ {
+  "ar": "الطقس",
+  "heTranslit": "אִטַּאְס",
+  "send": "الطَّأْس",
+  "note": "u20 catch-up, Ben 2026-12-05: he picked الطَّأْس (e7029f20a499b9b3 t1 v4, 24fcd8136ecf73f7 t1 v4, d4633a9b7184d09a t1 v4); الطأس (068eb0e067b01353 t6 v3)."
+ },
+ {
+  "ar": "غيم",
+  "heTranslit": "ע'ֵים",
+  "send": "غِيم",
+  "note": "u20 catch-up, Ben 2026-12-05: he picked غِيم (b48757a1499ce277 t5 v3)."
+ },
+ {
+  "ar": "فندق",
+  "heTranslit": "פֻנְדֻא",
+  "send": "فُنْدُءْ",
+  "note": "u20 catch-up, Ben 2026-12-05: he picked فُنْدُءْ (6da392ab01acbf47 t1 v4, e47a5580b6113706 t4 v3)."
+ },
+ {
+  "ar": "الفندق",
+  "heTranslit": "אִלְפֻנְדֻא",
+  "send": "إلْفُنْدُءْ",
+  "note": "u20 catch-up, Ben 2026-12-05: he picked إلْفُنْدُءْ (86da72b2b5277f60 t2 v4); الفُنْدُءْ (59b8bcab4100b666 t1 v4)."
+ },
+ {
+  "ar": "ناوية",
+  "heTranslit": "נַאוְיֶה",
+  "send": "ناوْيِة",
+  "note": "u20 catch-up, Ben 2026-12-05: he picked ناوْيِة (87047f4e8aff3e4a t2 v4)."
+ },
+ {
+  "ar": "البرتقانية",
+  "heTranslit": "אִלְבֻּרְתֻאַאנִיֶּה",
+  "send": "البُرْتُآنِيِّه",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked البُرْتُآنِيِّه (2c21a05bfd12d012 t1 v4)."
+ },
+ {
+  "ar": "مختلفة",
+  "heTranslit": "מִח'ְתִלְפֶה",
+  "send": "مِخْتِلْفِهْ",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked مِخْتِلْفِهْ (5120724f45ae4c4c t2 v4)."
+ },
+ {
+  "ar": "بشع",
+  "heTranslit": "בַּשִע",
+  "send": "بَشِع",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked بَشِع (8aca0722638ed114 t1 v4, 641b546f2bad7d0f t1 v4)."
+ },
+ {
+  "ar": "الحمرا",
+  "heTranslit": "אִלְחַמְרַא",
+  "send": "الحَمْرَا",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked الحَمْرَا (6c3eb5a2b2467a8d t3 v4); الحَمْرا (85993ac5e3e4a737 t4 v3)."
+ },
+ {
+  "ar": "فقيرة",
+  "heTranslit": "פַאִירֶה",
+  "send": "فَئيرِهْ",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked فَئيرِهْ (7ff7329adf0000a2 t1 v4)."
+ },
+ {
+  "ar": "أختي",
+  "heTranslit": "אֻח'ְתִי",
+  "send": "أُخْتِي",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked أُخْتِي (aede5c346f03064f t1 v4)."
+ },
+ {
+  "ar": "ثقيل",
+  "heTranslit": "תְאִיל",
+  "send": "تْإِيلْ",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked تْإِيلْ (a9657baaf14e25b6 t3 v4)."
+ },
+ {
+  "ar": "عمارة",
+  "heTranslit": "עִמַארַה",
+  "send": "عِمارَا",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked عِمارَا (5e4fff2141cf5aad t2 v4)."
+ },
+ {
+  "ar": "والبحر",
+  "heTranslit": "וְאִלְבַּּחְר",
+  "send": "والبَحْر",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked والبَحْر (456cca569ccf3b05 t3 v4)."
+ },
+ {
+  "ar": "شخص",
+  "heTranslit": "שַח'ְץ",
+  "send": "شَخْصْ",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked شَخْصْ (f8d1ccc6b15254f2 t1 v4, 1ed3d19f4ee631d4 t1 v4)."
+ },
+ {
+  "ar": "برتقانية",
+  "heTranslit": "בֻּרְתֻאַאנִיֶּה",
+  "send": "بُرْتُآنِيِّه",
+  "note": "u21 catch-up, Ben 2026-12-13: plain was heard with a for both u (bartaʔaniyye). He picked البُرْتُآنِيِّه (2c21a05bfd12d012 t1 v4) and وبُرْتُآنِيِّه (4b8f5b256a6b426d t1 v4); in a third line وبورْتُأانِيِّه (01add5b3ec53ae31 t6 v3)."
+ },
+ {
+  "ar": "لونها",
+  "heTranslit": "לוֹנְהַא",
+  "send": "لونْها",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked لونْها (5a4226d1e1b97f44 t8 v4)."
+ },
+ {
+  "ar": "مختلف",
+  "heTranslit": "מִח'ְתִלִף",
+  "send": "مِخْتِلِف",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked مِخْتِلِف (5a4226d1e1b97f44 t8 v4)."
+ },
+ {
+  "ar": "أغنية",
+  "heTranslit": "אֻע'ְנִיֶה",
+  "send": "أُغْنِيِّهْ",
+  "note": "song; heard aghniye (u12.l13); Ben picked أُغْنِيِّهْ (d0b2c8482e643601 t3 v4, 2026-12-13)."
+ },
+ {
+  "ar": "الأغنية",
+  "heTranslit": "אִלְאֻע'ְנִיֶה",
+  "send": "الأُغْنِيِهْ",
+  "note": "the song; heard il-aghniye (u12.l13); Ben picked الأُغْنِيِهْ in two sentences (6bdd5d683cdbb193 t1, 62974ddbf967733d t1, v4, 2026-12-13)."
+ },
+ {
+  "ar": "تجربة",
+  "heTranslit": "תַג'ְרֻבֶּה",
+  "send": "تَجْرُبِهْ",
+  "note": "experience; heard tajribbe / tajrabe (u12.l13); Ben picked تَجْرُبِهْ alone (3c3ccb7a27afa19d t1 v4) and تَجْرُوبِهْ in a sentence (06ed099aaccd5195 t5 v4, 2026-12-13)."
+ },
+ {
+  "ar": "بدورة",
+  "heTranslit": "בְּדוֹרַה",
+  "send": "بْدُورا",
+  "note": "in a course; heard b-da-ora (u12.l13); Ben picked بْدُورا (1f11723c8f4dcbe2 t4, 9699ef708b377fb8 t3) and بدُورَة (abcf40b398e0c194 t1), v4 (2026-12-13)."
+ },
+ {
+  "ar": "الدورة",
+  "heTranslit": "אִדּוֹרַה",
+  "send": "إدُّورَة",
+  "note": "the course; heard ed-da-ora in وكيف الدورة؟ (u12.l13), though the plain word passed in 06ed099aaccd5195; Ben picked إدُّورَة (c62005dc25e3427c t3 v4, 2026-12-13)."
+ },
+ {
+  "ar": "بشوف",
+  "heTranslit": "בַּשׁוּף",
+  "send": "بَشوف",
+  "note": "I see; heard bshuf in one line (u12.l13), though the plain word passes in most; Ben picked بَشوف (3c33ce13197cffb8 t1 v4, 2026-12-13)."
+ },
+ {
+  "ar": "بالمسا",
+  "heTranslit": "בִּלְמַסַא",
+  "send": "بالمَسَاءْ",
+  "note": "in the evening; plain on v3 was cut off before the end (u12.l13); Ben picked بالمَسَاءْ (47466b8056c1ed1f t1 v4, 2026-12-13)."
  }
 ]

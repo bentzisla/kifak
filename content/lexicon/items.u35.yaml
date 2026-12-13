@@ -253,7 +253,7 @@ items:
         ar: قوليلي
         heTranslit: אוּלִילִי
   he:
-  - '{תגיד לי|תגידי לי}'
+  - '{תגיד לי|תגידי לי}!'
   importance: 1
   pos: verb
   audio: []
@@ -355,7 +355,7 @@ items:
         ar: جيبيلي
         heTranslit: ג'ִיבִּילִי
   he:
-  - '{תביא לי|תביאי לי}'
+  - '{תביא לי|תביאי לי}!'
   importance: 2
   pos: verb
   audio: []
@@ -608,8 +608,8 @@ items:
         ar: امسكي
         heTranslit: אִמְסְכִּי
   he:
-  - '{תחזיק|תחזיקי}'
-  - '{תתפוס|תתפסי}'
+  - '{תחזיק|תחזיקי}!'
+  - '{תתפוס|תתפסי}!'
   importance: 3
   pos: verb
   audio: []

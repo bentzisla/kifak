@@ -21,6 +21,8 @@ const cases = [
   ['שוֹרְבַּה', 'שוֹרְ', 'شوربة SHOOR-ba'],
   ['אִטַּאוְלֶה', 'טַּאוְ', 'الطاولة iṭ-ṬAAW-le'],
   ['מְבַּארֵח', 'מְבַּא', 'مبارح MBAA-reḥ'],
+  ['מַסַא', 'סַא', 'مسا ma-SAA: a final long vowel'],
+  ['בִּלְמַסַא', 'סַא', 'بالمسا bil-ma-SAA'],
 ];
 
 for (const [word, stressed, why] of cases) {

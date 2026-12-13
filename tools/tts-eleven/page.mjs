@@ -1,6 +1,6 @@
 // Builds a self-contained listening page (audio embedded as data URIs) for Ben to judge ElevenLabs clips.
 //
-//   node tools/tts-eleven/page.mjs mark <lines.json> <clips dir> <out.html> [--title "..."] [--lead "..."]
+//   node tools/tts-eleven/page.mjs mark <lines.json> <clips dir> <out.html> [--title "..."] [--lead "..."] [--back index.html]
 //     One clip per line (<clips dir>/<key>.mp3), the app's current clip folded under it for comparison, and a
 //     "בעייתי" toggle; the summary lists only the marked lines.
 //     --continuous (ADR 0031 §6): the lines are grouped by voice and a bar at the top plays them one after another;
@@ -98,6 +98,10 @@ if (mode === 'mark') {
 }
 
 const title = opt('title') ?? 'האזנה';
+// --back <href>: a link at the top back to the list of pages. Inside the Claude app on a phone there is no other way back.
+const back = opt('back')
+  ? `<a href="${esc(opt('back'))}" style="display:inline-flex;align-items:center;min-height:48px;padding:0 16px;margin-bottom:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--acc);font-weight:600;text-decoration:none">→ חזרה לרשימה</a>\n`
+  : '';
 const lead =
   opt('lead') ??
   (continuous
@@ -132,7 +136,7 @@ textarea{width:100%;height:220px;font:14px/1.5 ui-monospace,Consolas,monospace;p
 #bar #run{background:var(--acc);border-color:var(--acc);color:var(--bg);min-width:7em}#bar #pos{color:var(--mute);margin-inline-start:auto}
 .card.now{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}h2.voice{margin-top:24px}
 </style></head><body><main>
-<h1>${esc(title)}</h1>
+${back}<h1>${esc(title)}</h1>
 <p class="lead">${esc(lead)}</p>
 ${continuous ? '<div id="bar"><button id="run" type="button">נגן ברצף</button><button id="again" type="button">שוב</button><button id="bad" type="button" class="mark">בעייתי</button><span id="pos"></span></div>' : ''}
 ${cards.join('\n')}
