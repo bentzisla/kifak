@@ -1,0 +1,62 @@
+[
+ {
+  "key": "e44c12458dedd932",
+  "take": 4,
+  "file": "e44c12458dedd932.t4.mp3",
+  "text": "سميرة بعتتلي رِسالِهْ، وأُلْتِلْهَا: آ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-13T11:55:19.086Z"
+ },
+ {
+  "key": "e44c12458dedd932",
+  "take": 5,
+  "file": "e44c12458dedd932.t5.mp3",
+  "text": "سميرة بعتتلي رِسالِهْ، وأُلْتِلْهَا: آ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-13T11:55:20.690Z"
+ },
+ {
+  "key": "e44c12458dedd932",
+  "take": 6,
+  "file": "e44c12458dedd932.t6.mp3",
+  "text": "سميرة بعتتلي رِسالِهْ، وأُلْتِلْهَا: أَ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-13T11:55:22.451Z"
+ },
+ {
+  "key": "1e09f9450cbc5c02",
+  "take": 6,
+  "file": "1e09f9450cbc5c02.t6.mp3",
+  "text": "دَوَّرْتْ عَلِيهَا، ومَا لَءِيتْها.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T11:55:23.944Z"
+ },
+ {
+  "key": "1e09f9450cbc5c02",
+  "take": 7,
+  "file": "1e09f9450cbc5c02.t7.mp3",
+  "text": "دَوَّرْتْ عَلِيهَا، ومَا لَءِيتْها.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T11:55:25.464Z"
+ },
+ {
+  "key": "1e09f9450cbc5c02",
+  "take": 8,
+  "file": "1e09f9450cbc5c02.t8.mp3",
+  "text": "دَوَّرْتْ عَلِيهَا، ومَا لَئِتْهَا.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T11:55:27.025Z"
+ }
+]

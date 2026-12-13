@@ -1,0 +1,32 @@
+[
+ {
+  "key": "e44c12458dedd932",
+  "take": 7,
+  "file": "e44c12458dedd932.t7.mp3",
+  "text": "سميرة بعتتلي رسالة، وأُلْتِلْهَا: آ.",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-13T11:55:28.774Z"
+ },
+ {
+  "key": "1e09f9450cbc5c02",
+  "take": 9,
+  "file": "1e09f9450cbc5c02.t9.mp3",
+  "text": "دوّرت عليها، وما لَءِيتْها.",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T11:55:30.088Z"
+ },
+ {
+  "key": "90154a2d709d64b9",
+  "take": 5,
+  "file": "90154a2d709d64b9.t5.mp3",
+  "text": "كريم! في هَدِيِّهْ إلِي؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T11:55:31.153Z"
+ }
+]
