@@ -65,6 +65,11 @@ document how ElevenLabs sound problems were solved").
 | الطقس sent as إطّأس (the sun-letter rule) | `الطَّأْس` on v4 (3 lines), plain `الطأس` on v3 (1); a row. ط may need to leave the sun-letter rule | `إطّأس`, `إطَّأْسْ` | u20 catch-up, Ben 2026-12-05 |
 | على heard wrong in two lines | Per line, no row: `عَلا` (v4), `علا` (v3), `عَلَى` (v4) each won once; plain على passes in most lines | | u20 catch-up, Ben 2026-12-05 |
 | ناوية stressed on the last syllable | `ناوْيِة` on v4 (a row) | `ناوْيِه`, `نَاوْيِه` | u20 catch-up, Ben 2026-12-05 |
+| الطقس alone (a one-word line) heard aṭṭaʔs | Per line: `إِطْطَأْس` (the double t written out), v4 (bc4bfd8e9abc5870 t22). The الطقس row (`الطَّأْس`) stays for sentences | `الطَّأْس`, `إطّأس`, `اِطَّأْس`, `إِطَّأْس`, `إطَّأْس.`, `إِتْطَأْس`, `إِ طَّأْس`, `إيطَّأْس` (v4 and v3) | u20 catch-up, Ben 2026-12-06 |
+| A noun said with a case ending (شخص shakhṣun, تلت tultu, والبحر baḥru) | The word vowelled, on v4: `شَخْصْ` and `تُلْتْ` with a sukun at the end (2 lines each), `والبَحْر` without one (1 line); rows | The plain words | u21 catch-up, Ben 2026-12-13 |
+| عمارة before an adjective heard ʕimārat | An alif for the ة: `عِمارَا` on v4 (a row) | Plain `عمارة`, `عِمارَه`, `عِمارَهْ` | u21 catch-up, Ben 2026-12-13 |
+| هاي heard wrong in two lines; قوية in two | Per line, no row, since two spellings won once each: `هَاي` / `هايْ` (v4); `أَوِيِّه` (v4) / `أَوِيّة` (v3) | Plain in those lines; plain هاي passes in most others | u21 catch-up, Ben 2026-12-13 |
+| A long gap in شكرا! قدّيش؟ | A comma for the `!`: `شُكْرَن، أَدِّيش؟` (v4) | `شكرا!`, `شكرا،`, no mark | u21 catch-up, Ben 2026-12-13 |
 
 ## Open
 
