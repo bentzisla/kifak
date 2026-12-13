@@ -9,6 +9,10 @@
 // (CVV or CVC), else the antepenult (or the first syllable of a two-syllable word). Prefixes (אִל, וּ, בּ, לַ) count as
 // part of the word. It is an estimate: loanwords and some verb forms do not follow it.
 
+// Words stressed on a final long vowel that the rule cannot see: مسا (from مساء) is ma-SAA, also after ال and ب (Ben,
+// 2026-11-04 and 2026-12-13).
+const FINAL_STRESS = /מַסַא$/;
+
 const SHVA = 'ְ';
 const DAGESH = 'ּ';
 const isLetter = (c) => c >= 'א' && c <= 'ת';
@@ -76,7 +80,7 @@ export function stressOf(word) {
   const heavy = (s) => ph[vs[s]].long || coda[s] >= 1;
   const superheavy = (s) => (ph[vs[s]].long && coda[s] >= 1) || coda[s] >= 2;
   const n = vs.length;
-  const stress = n === 1 ? 0 : superheavy(n - 1) ? n - 1 : heavy(n - 2) ? n - 2 : n >= 3 ? n - 3 : 0;
+  const stress = n === 1 ? 0 : FINAL_STRESS.test(word) ? n - 1 : superheavy(n - 1) ? n - 1 : heavy(n - 2) ? n - 2 : n >= 3 ? n - 3 : 0;
 
   // A unit belongs to the syllable of its last phoneme (a doubled letter to the onset that follows).
   const unitSyl = us.map((_, i) => {
