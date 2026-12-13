@@ -1,0 +1,22 @@
+[
+ {
+  "key": "b4fe07fbe9c44429",
+  "take": 1,
+  "file": "b4fe07fbe9c44429.t1.mp3",
+  "text": "ولا يْهِمَّك. أنا نضّفتْ إلْبيتْ ورتّبتْ كُلّ إشي.",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:20:33.312Z"
+ },
+ {
+  "key": "4256db0f0ba706e6",
+  "take": 1,
+  "file": "4256db0f0ba706e6.t1.mp3",
+  "text": "الباب خربان. جرّبتْ كُلّ إشي، بس ما زبط.",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:20:34.927Z"
+ }
+]
