@@ -1,0 +1,22 @@
+[
+ {
+  "key": "8984eeeb32edce2a",
+  "take": 3,
+  "file": "8984eeeb32edce2a.t3.mp3",
+  "text": "كريم! في هَدِيِّهْ إلِي ولّا لأ؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T12:06:11.378Z"
+ },
+ {
+  "key": "d597d0fc7b56217f",
+  "take": 3,
+  "file": "d597d0fc7b56217f.t3.mp3",
+  "text": "سميرة بعتتلي رسالة، وأُلْتِلْهَا أكيد.",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-13T12:06:12.594Z"
+ }
+]
