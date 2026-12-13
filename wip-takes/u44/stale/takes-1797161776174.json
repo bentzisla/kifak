@@ -1,0 +1,22 @@
+[
+ {
+  "key": "66bd4113cb450662",
+  "take": 1,
+  "file": "66bd4113cb450662.t1.mp3",
+  "text": "ألو؟ شو اِلْمُشْكْلِهْ؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:15.361Z"
+ },
+ {
+  "key": "7ba107fc825b1227",
+  "take": 1,
+  "file": "7ba107fc825b1227.t1.mp3",
+  "text": "شو اِلْمُشْكْلِهْ؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:16.174Z"
+ }
+]

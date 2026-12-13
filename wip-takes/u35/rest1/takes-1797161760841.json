@@ -1,0 +1,202 @@
+[
+ {
+  "key": "e52292e9f48b41e2",
+  "take": 1,
+  "file": "e52292e9f48b41e2.t1.mp3",
+  "text": "وَيْن كانتْ علبة أُمْ سمير؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:37.689Z"
+ },
+ {
+  "key": "e52292e9f48b41e2",
+  "take": 2,
+  "file": "e52292e9f48b41e2.t2.mp3",
+  "text": "وين كانت علبة أم سمير؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:38.910Z"
+ },
+ {
+  "key": "4ba83aea82c27036",
+  "take": 3,
+  "file": "4ba83aea82c27036.t3.mp3",
+  "text": "الصورة؟ دَوَّرْتْ عليها كتير، بس ما لَأِيتْهَا.",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:40.447Z"
+ },
+ {
+  "key": "684c18bafb58fee3",
+  "take": 1,
+  "file": "684c18bafb58fee3.t1.mp3",
+  "text": "وين الشنطة؟ جِبْتْها؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:41.578Z"
+ },
+ {
+  "key": "684c18bafb58fee3",
+  "take": 2,
+  "file": "684c18bafb58fee3.t2.mp3",
+  "text": "وين الشنطة؟ جبتها؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:42.297Z"
+ },
+ {
+  "key": "e86a57be545ce0e6",
+  "take": 3,
+  "file": "e86a57be545ce0e6.t3.mp3",
+  "text": "جبتلّك هَدِيِّهْ!",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:42.954Z"
+ },
+ {
+  "key": "8fa5023b0fff65ea",
+  "take": 2,
+  "file": "8fa5023b0fff65ea.t2.mp3",
+  "text": "اشتريتلها فستان مع سميرة، وعجبها كتير.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:44.082Z"
+ },
+ {
+  "key": "9bf391144278bbc7",
+  "take": 2,
+  "file": "9bf391144278bbc7.t2.mp3",
+  "text": "لا، مْفَاجَأَه! ما تفتحها، جيبها على الحَفْلِه.",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:46.181Z"
+ },
+ {
+  "key": "5407a36d5a0691bf",
+  "take": 1,
+  "file": "5407a36d5a0691bf.t1.mp3",
+  "text": "يلّا مجد! أُلِّي! لعبة؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:47.721Z"
+ },
+ {
+  "key": "5407a36d5a0691bf",
+  "take": 2,
+  "file": "5407a36d5a0691bf.t2.mp3",
+  "text": "يلّا مجد! أُلِّي! لِعْبِه؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:48.808Z"
+ },
+ {
+  "key": "90154a2d709d64b9",
+  "take": 1,
+  "file": "90154a2d709d64b9.t1.mp3",
+  "text": "كريم! في هَدِيِّهْ إلي؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:49.970Z"
+ },
+ {
+  "key": "90154a2d709d64b9",
+  "take": 2,
+  "file": "90154a2d709d64b9.t2.mp3",
+  "text": "كريم! في هدية إِلِي؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:51.094Z"
+ },
+ {
+  "key": "1e09f9450cbc5c02",
+  "take": 3,
+  "file": "1e09f9450cbc5c02.t3.mp3",
+  "text": "دَوَّرْتْ عَلِيهَا، ومَا لَأِيتْهَا.",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:52.389Z"
+ },
+ {
+  "key": "9f2a0904f8bac5d1",
+  "take": 1,
+  "file": "9f2a0904f8bac5d1.t1.mp3",
+  "text": "جودي كانت مبسوطة؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:53.450Z"
+ },
+ {
+  "key": "9f2a0904f8bac5d1",
+  "take": 2,
+  "file": "9f2a0904f8bac5d1.t2.mp3",
+  "text": "جُودِي كانت مَبْسوطَه؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:54.689Z"
+ },
+ {
+  "key": "bea9cd38377f664d",
+  "take": 2,
+  "file": "bea9cd38377f664d.t2.mp3",
+  "text": "آه! البنت الزغيرة؟ هي كمان بتعرفني!",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:56.113Z"
+ },
+ {
+  "key": "8e88410a9ade4026",
+  "take": 1,
+  "file": "8e88410a9ade4026.t1.mp3",
+  "text": "صباح الخير يا كريم! كِيفْ كانت الحَفْلِه؟ احكيلي!",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:57.649Z"
+ },
+ {
+  "key": "8e88410a9ade4026",
+  "take": 2,
+  "file": "8e88410a9ade4026.t2.mp3",
+  "text": "صباح الخير يا كريم! كيف كانت الحفلة؟ احكيلي!",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:58.980Z"
+ },
+ {
+  "key": "937937b727453efd",
+  "take": 1,
+  "file": "937937b727453efd.t1.mp3",
+  "text": "حلو! بعرف جودي؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:59.828Z"
+ },
+ {
+  "key": "937937b727453efd",
+  "take": 2,
+  "file": "937937b727453efd.t2.mp3",
+  "text": "حِلُو! بَعْرِف جودي؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:00.841Z"
+ }
+]

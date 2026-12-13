@@ -1,0 +1,22 @@
+[
+ {
+  "key": "4fde0aa005a05b30",
+  "take": 1,
+  "file": "4fde0aa005a05b30.t1.mp3",
+  "text": "اَه، يلّا، وإلّا مْنِتْأَخَّرْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:20.892Z"
+ },
+ {
+  "key": "4fde0aa005a05b30",
+  "take": 2,
+  "file": "4fde0aa005a05b30.t2.mp3",
+  "text": "أَ، يلّا، وإلّا مْنِتْأَخَّرْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:22.321Z"
+ }
+]

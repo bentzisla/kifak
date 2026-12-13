@@ -1,0 +1,22 @@
+[
+ {
+  "key": "9d3ebf970f7206bd",
+  "take": 1,
+  "file": "9d3ebf970f7206bd.t1.mp3",
+  "text": "اَه، بِيتْعَامَلْ مَعِي مْنِيحْ. بَسْ أَنَا مْلَخْبَطَه.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:24.685Z"
+ },
+ {
+  "key": "9d3ebf970f7206bd",
+  "take": 2,
+  "file": "9d3ebf970f7206bd.t2.mp3",
+  "text": "أَ، بِيتْعَامَلْ مَعِي مْنِيحْ. بَسْ أَنَا مْلَخْبَطَه.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:26.417Z"
+ }
+]

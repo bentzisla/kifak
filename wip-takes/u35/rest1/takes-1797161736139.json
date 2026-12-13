@@ -1,0 +1,302 @@
+[
+ {
+  "key": "ac2206a5134a27c4",
+  "take": 1,
+  "file": "ac2206a5134a27c4.t1.mp3",
+  "text": "ألو، أُمْ سمير؟ في مُشْكْلِهْ! كريم ما معو العلبِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:34:44.356Z"
+ },
+ {
+  "key": "ac2206a5134a27c4",
+  "take": 2,
+  "file": "ac2206a5134a27c4.t2.mp3",
+  "text": "ألو، أُمْ سمير؟ في مُشْكِلِهْ! كريم ما معو العلبِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:34:46.292Z"
+ },
+ {
+  "key": "4ba83aea82c27036",
+  "take": 2,
+  "file": "4ba83aea82c27036.t2.mp3",
+  "text": "الصورة؟ دَوَّرْتْ عَلِيهَا كْتِيرْ، بَسْ مَا لَأِيتْهَا.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:34:48.044Z"
+ },
+ {
+  "key": "e86a57be545ce0e6",
+  "take": 1,
+  "file": "e86a57be545ce0e6.t1.mp3",
+  "text": "جِبْتِلَّكْ هَدِيِّهْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:34:49.365Z"
+ },
+ {
+  "key": "e86a57be545ce0e6",
+  "take": 2,
+  "file": "e86a57be545ce0e6.t2.mp3",
+  "text": "جبتلّك هَدِيِّهْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:34:50.596Z"
+ },
+ {
+  "key": "8fa5023b0fff65ea",
+  "take": 1,
+  "file": "8fa5023b0fff65ea.t1.mp3",
+  "text": "اشتريتلها فستان مع سميرة، وْعَجَبْها كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:34:52.441Z"
+ },
+ {
+  "key": "7f90bacef6fb2c0b",
+  "take": 1,
+  "file": "7f90bacef6fb2c0b.t1.mp3",
+  "text": "ناولني الخُبْزْ والمِلِحْ، لو سمحتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:34:54.192Z"
+ },
+ {
+  "key": "6177781cc04692c2",
+  "take": 1,
+  "file": "6177781cc04692c2.t1.mp3",
+  "text": "يلّا، بشوفِك بكرا. وسَلّْمِيلِي على إمِّك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:34:55.809Z"
+ },
+ {
+  "key": "6177781cc04692c2",
+  "take": 2,
+  "file": "6177781cc04692c2.t2.mp3",
+  "text": "يلّا، بشوفِك بكرا. وْسَلّمِيلي على إمِّك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:34:57.248Z"
+ },
+ {
+  "key": "c5e22d78c92b83d1",
+  "take": 1,
+  "file": "c5e22d78c92b83d1.t1.mp3",
+  "text": "جبتلّو هَدِيِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:34:58.740Z"
+ },
+ {
+  "key": "c76a4a40147888ee",
+  "take": 1,
+  "file": "c76a4a40147888ee.t1.mp3",
+  "text": "جبتلّو هَدِيِّهْ، بس نسيتها بالبيت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:00.191Z"
+ },
+ {
+  "key": "69b8b7917e34a86e",
+  "take": 2,
+  "file": "69b8b7917e34a86e.t2.mp3",
+  "text": "أَ، كانت مبسوطة كتير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:01.397Z"
+ },
+ {
+  "key": "e44c12458dedd932",
+  "take": 1,
+  "file": "e44c12458dedd932.t1.mp3",
+  "text": "سميرة بعتتلي رِسالِهْ، وأُلْتِلْهَا أَ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:03.180Z"
+ },
+ {
+  "key": "cd04aadb22b93406",
+  "take": 1,
+  "file": "cd04aadb22b93406.t1.mp3",
+  "text": "إلْمَسَاءْ، بحيفا. كُلْ الناس بالحفلِهْ، بس كريم مِش هون.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:06.048Z"
+ },
+ {
+  "key": "cd04aadb22b93406",
+  "take": 2,
+  "file": "cd04aadb22b93406.t2.mp3",
+  "text": "إلْمَسَاءْ، بحيفا. كُلّ إنّاس بالحَفْلِه، بس كريم مِشْ هُون.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:09.022Z"
+ },
+ {
+  "key": "dbda3e7cb69186c6",
+  "take": 1,
+  "file": "dbda3e7cb69186c6.t1.mp3",
+  "text": "بعد ساعة، أبو سمير بالحفلِهْ، مع الكعكِهْ والعلبِهْ.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:10.985Z"
+ },
+ {
+  "key": "dbda3e7cb69186c6",
+  "take": 2,
+  "file": "dbda3e7cb69186c6.t2.mp3",
+  "text": "بَعِدْ ساعة، أبو سمير بالحفلِهْ، مع الكعكِهْ والعلبِهْ.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:13.014Z"
+ },
+ {
+  "key": "f7e7b18daaf7201e",
+  "take": 1,
+  "file": "f7e7b18daaf7201e.t1.mp3",
+  "text": "مجد جاي على الحفلِهْ، ومعو هَدِيِّهْ.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:14.442Z"
+ },
+ {
+  "key": "9bf391144278bbc7",
+  "take": 1,
+  "file": "9bf391144278bbc7.t1.mp3",
+  "text": "لا، مْفَاجَأَه! ما تفتحها، جيبها على اِلْحَفْلِهْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:17.003Z"
+ },
+ {
+  "key": "250a222db7e21c3e",
+  "take": 1,
+  "file": "250a222db7e21c3e.t1.mp3",
+  "text": "يلّا، مع السلامِهْ! سلّملي على سِتَّكْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:18.505Z"
+ },
+ {
+  "key": "9de3bcf33199e981",
+  "take": 1,
+  "file": "9de3bcf33199e981.t1.mp3",
+  "text": "أنا ما رح أَجِي، بس عِنْدِي هَدِيِّهْ إلْها. امسِك العلبِهْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:20.827Z"
+ },
+ {
+  "key": "1e09f9450cbc5c02",
+  "take": 2,
+  "file": "1e09f9450cbc5c02.t2.mp3",
+  "text": "دَوَّرْتْ عَلِيهَا، ومَا لَأِيتْهَا.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:23.477Z"
+ },
+ {
+  "key": "071894f942998474",
+  "take": 1,
+  "file": "071894f942998474.t1.mp3",
+  "text": "بَعَتَتْلِي صورة من الحفلِهْ.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:25.094Z"
+ },
+ {
+  "key": "12ef1dec49b7a2ea",
+  "take": 1,
+  "file": "12ef1dec49b7a2ea.t1.mp3",
+  "text": "جودي فتحت اِلْهَدِيِّهْ بَعْدْ الكعكِهْ، وكانت مبسوطة كتير.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:27.059Z"
+ },
+ {
+  "key": "bf91e6451f83ed2c",
+  "take": 1,
+  "file": "bf91e6451f83ed2c.t1.mp3",
+  "text": "أهلًا وسهلًا! شو بِدَّك؟",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:28.616Z"
+ },
+ {
+  "key": "194bee73528c0bca",
+  "take": 1,
+  "file": "194bee73528c0bca.t1.mp3",
+  "text": "أهلًا وسهلًا! شو بِدِّك؟",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:29.920Z"
+ },
+ {
+  "key": "88a3682743fdfc07",
+  "take": 2,
+  "file": "88a3682743fdfc07.t2.mp3",
+  "text": "أَ، جَاهْزِه. لحظة، بجيبها.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:31.647Z"
+ },
+ {
+  "key": "6bded4f89db65d49",
+  "take": 1,
+  "file": "6bded4f89db65d49.t1.mp3",
+  "text": "مِيِّهْ شيكل.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:32.973Z"
+ },
+ {
+  "key": "6bded4f89db65d49",
+  "take": 2,
+  "file": "6bded4f89db65d49.t2.mp3",
+  "text": "مِيِّه شيكل.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:33.897Z"
+ },
+ {
+  "key": "bea9cd38377f664d",
+  "take": 1,
+  "file": "bea9cd38377f664d.t1.mp3",
+  "text": "آه! البنت الزغيرِهْ؟ هِيِّ كمان بتعرِفني!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-13T11:35:36.139Z"
+ }
+]

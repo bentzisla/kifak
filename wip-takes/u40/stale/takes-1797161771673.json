@@ -1,0 +1,42 @@
+[
+ {
+  "key": "813e41452d2408ad",
+  "take": 1,
+  "file": "813e41452d2408ad.t1.mp3",
+  "text": "فستان حلو، وبس. ما في مُشْكْلِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:06.710Z"
+ },
+ {
+  "key": "3e832a07431607c9",
+  "take": 1,
+  "file": "3e832a07431607c9.t1.mp3",
+  "text": "هاي هَدِيِّهْ للبيبي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:07.989Z"
+ },
+ {
+  "key": "1c2e8b1d840c90a5",
+  "take": 1,
+  "file": "1c2e8b1d840c90a5.t1.mp3",
+  "text": "في بيبي جديدِهْ بالعيلِهْ، وكريم معو هَدِيِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:09.878Z"
+ },
+ {
+  "key": "4fe267eb3ce4146f",
+  "take": 1,
+  "file": "4fe267eb3ce4146f.t1.mp3",
+  "text": "فكرة حلوِهْ. بشتري هَدِيِّهْ للبيبي.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:11.673Z"
+ }
+]

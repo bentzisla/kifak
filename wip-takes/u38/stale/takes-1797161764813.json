@@ -1,0 +1,32 @@
+[
+ {
+  "key": "689e968c55059449",
+  "take": 1,
+  "file": "689e968c55059449.t1.mp3",
+  "text": "ما في مُشْكْلِهْ. إحنا معك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:02.423Z"
+ },
+ {
+  "key": "540511a059ba1379",
+  "take": 1,
+  "file": "540511a059ba1379.t1.mp3",
+  "text": "أكيد! ما في مُشْكْلِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:03.620Z"
+ },
+ {
+  "key": "e9fdac2a26bd2e51",
+  "take": 1,
+  "file": "e9fdac2a26bd2e51.t1.mp3",
+  "text": "ما في مُشْكْلِهْ. إحنا معك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:04.813Z"
+ }
+]
