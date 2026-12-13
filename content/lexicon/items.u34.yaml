@@ -33,7 +33,7 @@ items:
         ar: روحي
         heTranslit: רוּחִי
   he:
-  - '{לך|לכי}'
+  - '{לך|לכי}!'
   importance: 1
   pos: verb
   audio: []
@@ -150,7 +150,7 @@ items:
         ar: لا تروحي
         heTranslit: לַא תְרוּחִי
   he:
-  - '{אל תלך|אל תלכי}'
+  - '{אל תלך|אל תלכי}!'
   importance: 2
   pos: verb
   audio: []
@@ -207,7 +207,7 @@ items:
         ar: لا تنسي
         heTranslit: לַא תִנְסִי
   he:
-  - '{אל תשכח|אל תשכחי}'
+  - '{אל תשכח|אל תשכחי}!'
   importance: 1
   pos: verb
   audio: []
@@ -312,7 +312,7 @@ items:
         ar: ساعديني
         heTranslit: סַאעְדִינִי
   he:
-  - '{עזור לי|עזרי לי}'
+  - '{עזור לי|עזרי לי}!'
   importance: 1
   pos: verb
   audio: []
@@ -404,7 +404,7 @@ items:
         ar: قطّعي
         heTranslit: אַטְּעִי
   he:
-  - '{חתוך|חתכי}'
+  - '{חתוך|חתכי}!'
   importance: 2
   pos: verb
   audio: []
@@ -425,7 +425,7 @@ items:
         ar: زيدي
         heTranslit: זִידִי
   he:
-  - '{תוסיף|תוסיפי}'
+  - '{תוסיף|תוסיפי}!'
   importance: 2
   pos: verb
   audio: []
@@ -446,8 +446,8 @@ items:
         ar: قلّبي
         heTranslit: אַלְּבִּי
   he:
-  - '{ערבב|ערבבי}'
-  - '{הפוך|הפכי} (שוב ושוב, בכף)'
+  - '{ערבב|ערבבי}!'
+  - '{הפוך|הפכי}! (שוב ושוב, בכף)'
   importance: 3
   pos: verb
   audio: []
@@ -496,7 +496,7 @@ items:
         ar: اقلبي
         heTranslit: אִאְלְבִּי
   he:
-  - '{הפוך|הפכי} (בבת אחת)'
+  - '{הפוך|הפכי}! (בבת אחת)'
   importance: 3
   pos: verb
   audio: []
@@ -517,7 +517,7 @@ items:
         ar: دوقي
         heTranslit: דוּאִי
   he:
-  - '{טעם|טעמי}'
+  - '{טעם|טעמי}!'
   importance: 2
   pos: verb
   audio: []
@@ -538,7 +538,7 @@ items:
         ar: شيلي
         heTranslit: שִילִי
   he:
-  - '{הורד|הורידי}, {הרם|הרימי}'
+  - '{הורד|הורידי}, {הרם|הרימי}!'
   importance: 2
   pos: verb
   audio: []
@@ -559,7 +559,7 @@ items:
         ar: انتبهي
         heTranslit: אִנְתַבְּהִי
   he:
-  - '{שים|שימי} לב'
+  - '{שים|שימי} לב!'
   importance: 2
   pos: verb
   audio: []
@@ -637,7 +637,7 @@ items:
         ar: اسمعي
         heTranslit: אִסְמַעִי
   he:
-  - '{שמע|שמעי}, {תקשיב|תקשיבי}'
+  - '{שמע|שמעי}, {תקשיב|תקשיבי}!'
   importance: 2
   pos: verb
   audio: []

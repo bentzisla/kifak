@@ -101,7 +101,7 @@ items:
         ar: اكتبي
         heTranslit: אֻכְּתְבִּי
   he:
-  - "{כתוב|כתבי}"
+  - "{כתוב|כתבי}!"
   importance: 3
   pos: verb
   audio: []
@@ -122,7 +122,7 @@ items:
         ar: خلّصي
         heTranslit: ח'ַלְּצִי
   he:
-  - "{סיים|סיימי}"
+  - "{סיים|סיימי}!"
   importance: 2
   pos: verb
   audio: []
@@ -265,8 +265,8 @@ items:
         ar: زبّطي
         heTranslit: זַבְּטִי
   he:
-  - "{תסדר|תסדרי}"
-  - "{תתקן|תתקני}"
+  - "{תסדר|תסדרי}!"
+  - "{תתקן|תתקני}!"
   importance: 3
   pos: verb
   audio: []
