@@ -70,6 +70,7 @@ document how ElevenLabs sound problems were solved").
 | عمارة before an adjective heard ʕimārat | An alif for the ة: `عِمارَا` on v4 (a row) | Plain `عمارة`, `عِمارَه`, `عِمارَهْ` | u21 catch-up, Ben 2026-12-13 |
 | هاي heard wrong in two lines; قوية in two | Per line, no row, since two spellings won once each: `هَاي` / `هايْ` (v4); `أَوِيِّه` (v4) / `أَوِيّة` (v3) | Plain in those lines; plain هاي passes in most others | u21 catch-up, Ben 2026-12-13 |
 | A long gap in شكرا! قدّيش؟ | A comma for the `!`: `شُكْرَن، أَدِّيش؟` (v4) | `شكرا!`, `شكرا،`, no mark | u21 catch-up, Ben 2026-12-13 |
+| الشقّة heard ish-shaʔʔatu in one line | Per line, no row: `الشَأَّا` on v4 (5cb7a1209136f1a4 t8); the same word passed as `الشأة` in another u21 line | `الشأة` in that line | u21 catch-up, Ben 2026-12-13 |
 
 ## Open
 
