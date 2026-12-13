@@ -805,7 +805,7 @@ words:
   - { level: B1, ar: ما عدا, he: חוץ מ-, items: [c.ma_3ada] }
   - { level: A2, ar: شو بتعمل بحياتك, he: "מה אתה עושה בחיים?", catchUp: u12, extra: true }
   - { level: B1, ar: إيطالي, he: "איטלקית, איטלקי", catchUp: u12, extra: true }
-  - { level: A2, ar: أغنية, he: שיר, items: [w.ughniye] }   # the singular of the taught أغاني; she writes الغُنّاي (N14)
+  - { level: A2, ar: أغنية, he: שיר, catchUp: u12 }   # the singular of the taught أغاني; she writes الغُنّاي (N14)
   - { level: B1, ar: علم الحاسوب, he: מדעי המחשב, catchUp: u12, extra: true }   # the field of study; the device is كمبيوتر (w.kompyuter)
   - { level: B1, ar: روحة, he: "הלוך, הדרך לשם", catchUp: u13 }
   - { level: B1, ar: رجعة, he: "חזור, הדרך חזרה", catchUp: u13 }
@@ -853,8 +853,8 @@ words:
   - { level: B1, ar: نصح, he: "המליץ, יעץ", catchUp: u28 }
   - { level: B1, ar: بشكل عام, he: באופן כללי, catchUp: u28 }
   - { level: B1, ar: أغلب, he: רוב, catchUp: u28 }
-  - { level: B1, ar: طريقة, he: "דרך, שיטה", items: [w.tareeqa] }
-  - { level: B1, ar: نادى على, he: קרא ל-, items: [c.naadi_3ala], lemma: true }
+  - { level: B1, ar: طريقة, he: "דרך, שיטה", catchUp: u34 }
+  - { level: B1, ar: نادى على, he: קרא ל-, catchUp: u34 }
   # Units that PR #330 writes
   - { level: B1, ar: ببيّن, he: "אני נראה (עייף, חולה)", plan: u38 }
   - { level: B1, ar: زواج, he: "נישואים, חתונה", plan: u40 }
@@ -1377,10 +1377,10 @@ words:
   - { level: A2, ar: عتمة, he: חושך, items: [w.3atme] }   # Oxford A1
   - { level: B1, ar: منبّه, he: שעון מעורר, catchUp: u11, extra: true }
   # u12 מה עושים בחיים?
-  - { level: A2, ar: مرّات كتير, he: "הרבה פעמים, לעתים קרובות", items: [c.marraat_ktiir] }   # Oxford A1
+  - { level: A2, ar: مرّات كتير, he: "הרבה פעמים, לעתים קרובות", catchUp: u12 }   # Oxford A1
   - { level: A1, ar: روتين, he: שגרה, catchUp: u12, extra: true }
   - { level: A2, ar: طلّع مصاري, he: להרוויח (כסף), catchUp: u12, extra: true }
-  - { level: A2, ar: هواية, he: תחביב, items: [w.hiwaayti], lemma: true }   # taught as هوايتي (my hobby); Oxford A1
+  - { level: A2, ar: هواية, he: תחביב, catchUp: u12 }   # Oxford A1
   - { level: A1, ar: نشاط, he: פעילות, catchUp: u12, extra: true }
   - { level: A1, ar: اهتمام, he: "עניין, תחום עניין", catchUp: u12, extra: true }
   - { level: A1, ar: مفضّل, he: "אהוב, מועדף", catchUp: u12, extra: true }
@@ -1408,12 +1408,12 @@ words:
   - { level: A2, ar: فيزيا, he: פיזיקה, catchUp: u12, extra: true }
   - { level: A1, ar: جغرافيا, he: גאוגרפיה, catchUp: u12, extra: true }
   - { level: A2, ar: رياضيّات, he: מתמטיקה, catchUp: u12, extra: true }
-  - { level: A2, ar: دورة, he: קורס, items: [w.dawra] }   # Oxford A1
+  - { level: A2, ar: دورة, he: קורס, catchUp: u12 }   # Oxford A1
   - { level: A2, ar: محاضرة, he: הרצאה, catchUp: u12, extra: true }
   - { level: A1, ar: مقال, he: "מאמר, כתבה, חיבור", catchUp: u12, extra: true }
   - { level: A2, ar: مختبر, he: מעבדה, catchUp: u12, extra: true }
   - { level: A2, ar: بحث, he: מחקר, catchUp: u12, extra: true }
-  - { level: A2, ar: تجربة, he: "ניסוי, ניסיון", items: [w.tajrube] }   # the noun of جرّب (catch-up u23)
+  - { level: A2, ar: تجربة, he: "ניסוי, ניסיון", catchUp: u12 }   # the noun of جرّب (catch-up u23)
   - { level: A2, ar: معرفة, he: ידע, catchUp: u12, extra: true }
   - { level: A2, ar: تعليم, he: "הוראה, חינוך", catchUp: u12, extra: true }
   - { level: A1, ar: مجلّة, he: מגזין, catchUp: u12, extra: true }
