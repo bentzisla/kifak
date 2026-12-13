@@ -1,0 +1,4083 @@
+[
+ {
+  "key": "21780ccd2beb41d8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشوفك",
+  "sent": "بشوفك"
+ },
+ {
+  "key": "26446cb652aecec7",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشوفِك",
+  "sent": "بشوفِك"
+ },
+ {
+  "key": "0a7a14333ee3e44d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بحبّها",
+  "sent": "بحبّها"
+ },
+ {
+  "key": "6af3a2eff38ff0e3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعرفو",
+  "sent": "بعرفو"
+ },
+ {
+  "key": "aaeadc6a1441f9aa",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتعرفيني؟",
+  "sent": "بتعرفيني؟"
+ },
+ {
+  "key": "89947fd0cb44bed2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بستنّاك",
+  "sent": "بستنّاك"
+ },
+ {
+  "key": "9a1b8e853af70882",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بستنّاكِ",
+  "sent": "بستنّاكِ"
+ },
+ {
+  "key": "1e492f8a70e8ba4e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشوفهم",
+  "sent": "بشوفهم"
+ },
+ {
+  "key": "8f988305ed320499",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشوفك بكرا!",
+  "sent": "بشوفك بكرا!"
+ },
+ {
+  "key": "095c8994a418dc3c",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشوفها كل يوم.",
+  "sent": "بشوفها كل يوم."
+ },
+ {
+  "key": "2910268a779dbc36",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشوفها",
+  "sent": "بشوفها"
+ },
+ {
+  "key": "f375ffd9c5ac41f2",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي؟ بحبّها كتير!",
+  "sent": "جودي؟ بحبّها كتير!"
+ },
+ {
+  "key": "2d53849c6a97226f",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا بستنّاك بالبيت بعد المدرسة.",
+  "sent": "أنا بستنّاك بالبيتْ بَعْدْ المَدْرَسِهْ."
+ },
+ {
+  "key": "d43b98a8f5a7e06e",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا بستنّاكِ بالبيت بعد المدرسة.",
+  "sent": "أنا بستنّاكِ بالبيتْ بَعْدْ المَدْرَسِهْ."
+ },
+ {
+  "key": "4beeaabadd962c57",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعرفو.",
+  "sent": "بعرفو."
+ },
+ {
+  "key": "ca3fb6a1a0c11502",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشوفك.",
+  "sent": "بشوفك."
+ },
+ {
+  "key": "02cedf32dfdbe039",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشوفهم كل يوم.",
+  "sent": "بشوفهم كل يوم."
+ },
+ {
+  "key": "a1aa9d9ca7b5e670",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا، بشوفك بكرا!",
+  "sent": "يلّا، بشوفك بكرا!"
+ },
+ {
+  "key": "266f456f347dd039",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مين هاد؟",
+  "sent": "مين هاد؟"
+ },
+ {
+  "key": "7abb0af4e553139f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد كريم، بعرفو!",
+  "sent": "هاد كريم، بعرفو!"
+ },
+ {
+  "key": "9c055af6a95f93d8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم، بعرفو منيح.",
+  "sent": "كريم، بعرفو منيح."
+ },
+ {
+  "key": "3879279bada655c1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شفتك · شفتو · شفتها · شفتهم",
+  "sent": "شفتك · شفتو · شفتها · شفتهم"
+ },
+ {
+  "key": "42129b624b3e4383",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شفتو",
+  "sent": "شفتو"
+ },
+ {
+  "key": "ab02b564d28745ed",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جبت",
+  "sent": "جبت"
+ },
+ {
+  "key": "a3dee899a86663e8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جبتو",
+  "sent": "جبتو"
+ },
+ {
+  "key": "6cab9de59355877f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نسيتو",
+  "sent": "نسيتو"
+ },
+ {
+  "key": "7ce9983eb3d0b791",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شفتو مبارح.",
+  "sent": "شفتو مبارح."
+ },
+ {
+  "key": "0d330fceab2a1742",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شفتها بالسوق.",
+  "sent": "شفتها بالسّوءْ."
+ },
+ {
+  "key": "9116f2fc94f31101",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مجد؟ شفتو مبارح بالبحر.",
+  "sent": "مجد؟ شفتو مبارح بالبحر."
+ },
+ {
+  "key": "0a44499905b97945",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شفتها",
+  "sent": "شفتها"
+ },
+ {
+  "key": "c284ad0209176e45",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شفتها بالسوق.",
+  "sent": "شفتها بالسّوءْ."
+ },
+ {
+  "key": "567c0b0ba444c4c6",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الكتاب؟ نسيتو بالبيت مبارح.",
+  "sent": "الكتاب؟ نسيتو بالبيتْ مبارح."
+ },
+ {
+  "key": "2d7ebdaeb7eb262d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شفتو مبارح بالسوق.",
+  "sent": "شفتو مبارح بالسّوءْ."
+ },
+ {
+  "key": "e808bb8f94a6a258",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التلفون؟ نسيتو بالبيت.",
+  "sent": "التلفون؟ نسيتو بالبيت."
+ },
+ {
+  "key": "bdf98cda82fb6be3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا، نسيتو بالبيت.",
+  "sent": "لا، نسيتو بالبيت."
+ },
+ {
+  "key": "4041cb354f5c3ecc",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قوليلي",
+  "sent": "أوليلي"
+ },
+ {
+  "key": "284f27a0ec7cdc32",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "احكيلي",
+  "sent": "احكيلي"
+ },
+ {
+  "key": "deef7e6ebcd55988",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جبتلّك",
+  "sent": "جبتلّك"
+ },
+ {
+  "key": "0ea849ce44132db7",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جبتلِّك",
+  "sent": "جبتلِّك"
+ },
+ {
+  "key": "fba821e639203325",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعتتلي",
+  "sent": "بعتتلي"
+ },
+ {
+  "key": "a3f7e88613117746",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "احكيلي، شو صار؟",
+  "sent": "احكيلي، شو صار؟"
+ },
+ {
+  "key": "84d031204505d075",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة بعتتلي صورة على الواتساب.",
+  "sent": "سميرة بعتتلي صورة على الواتساب."
+ },
+ {
+  "key": "e7844c588fd492c5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أعطيني ياه · أعطيني ياها",
+  "sent": "أعطيني ياه · أعطيني ياها"
+ },
+ {
+  "key": "03db5866d90bcace",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أعطيني ياه",
+  "sent": "أعطيني ياه"
+ },
+ {
+  "key": "b12b3fbc6273e977",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جيبلي",
+  "sent": "جيبلي"
+ },
+ {
+  "key": "c46c28a56b9da017",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جيبيلي",
+  "sent": "جيبيلي"
+ },
+ {
+  "key": "8919e19e5a6dac92",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فستان",
+  "sent": "فستان"
+ },
+ {
+  "key": "6517fcfb1cdc1086",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أعطيني ياه، خلّيني أشوف.",
+  "sent": "أعطيني ياه، خلّيني أشوف."
+ },
+ {
+  "key": "60dd4d45c8afaaca",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي لعبتي! أعطيني ياها!",
+  "sent": "هاي لعبتي! أعطيني ياها!"
+ },
+ {
+  "key": "8e6c259663ea0da7",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الكعكة إلي! أعطيني ياها!",
+  "sent": "الكعكِهْ إلي! أعطيني ياها!"
+ },
+ {
+  "key": "ffdb56b4bb47d034",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أعطيني ياها",
+  "sent": "أعطيني ياها"
+ },
+ {
+  "key": "797e6651484979fc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جيبلي الكعكة، لو سمحت.",
+  "sent": "جيبلي الكعكِهْ، لو سمحت."
+ },
+ {
+  "key": "14779a78acfb01df",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أعطيني ياه، لو سمحت.",
+  "sent": "أعطيني ياه، لو سمحت."
+ },
+ {
+  "key": "a06e28d63f885e9a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جيبلي اللعبة.",
+  "sent": "جيبلي اللعبِهْ."
+ },
+ {
+  "key": "0580fb13c7c746fb",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جيبيلي الفستان من الخزانة.",
+  "sent": "جيبيلي الفستان من الخزانِهْ."
+ },
+ {
+  "key": "b0c21d56ced592f6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اشتريت",
+  "sent": "اشتريت"
+ },
+ {
+  "key": "4a472207f7ef1e0c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو أجيبلها؟",
+  "sent": "شو أجيبلها؟"
+ },
+ {
+  "key": "9a3b6f34ba4d9d77",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بفرجيك",
+  "sent": "بفرجيك"
+ },
+ {
+  "key": "8cc3fe51db78137f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بفرجيكِ",
+  "sent": "بفرجيكِ"
+ },
+ {
+  "key": "7f588fefad39e422",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعطيك ياه",
+  "sent": "بعطيك ياه"
+ },
+ {
+  "key": "05fbc75262906da7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اشتريتلها",
+  "sent": "اشتريتلها"
+ },
+ {
+  "key": "41a9ba74a20333e2",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عيد ميلاد جودي يوم السبت. شو أجيبلها؟",
+  "sent": "عيدْ ميلاد جودي يوم السبت. شو أجيبلها؟"
+ },
+ {
+  "key": "7e0a98c855c11d5d",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا! عيد ميلاد جودي يوم السبت، وأنا ما بعرف شو أجيبلها.",
+  "sent": "مرحبى! عيدْ ميلاد جودي يوم السبت، وأنا ما بعرف شو أجيبلها."
+ },
+ {
+  "key": "19a32c32313e2b28",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين جودي؟",
+  "sent": "وين جودي؟"
+ },
+ {
+  "key": "998225c2cf09d41d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أعطيني ياه!",
+  "sent": "أعطيني ياه!"
+ },
+ {
+  "key": "9b7a7dc862f58b7b",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لعبة؟ لا، عندها كتير.",
+  "sent": "لِعْبِهْ؟ لا، عندها كتير."
+ },
+ {
+  "key": "70143a2693630a7f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو رأيك بفستان؟",
+  "sent": "شو رأيِك بفستان؟"
+ },
+ {
+  "key": "4966e38c56f0bc47",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فكرة حلوة! شفت فستان حلو كتير بالسوق.",
+  "sent": "فكرة حلوِهْ! شفت فستان حلو كتير بالسّوءْ."
+ },
+ {
+  "key": "90a4eb88de612905",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين؟ خلّيني أشوف!",
+  "sent": "وين؟ خلّيني أشوف!"
+ },
+ {
+  "key": "9bdf66e5aad0e10f",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي الصورة. بعتّلك ياها هلّق على الواتساب.",
+  "sent": "هاي الصورة. بَعَتّْلَكْ ياها هلّأ على الواتساب."
+ },
+ {
+  "key": "4755f46073138611",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي الصورة. بعتّلِك ياها هلّق على الواتساب.",
+  "sent": "هاي الصورة. بَعَتّْلِكْ ياها هلّأ على الواتساب."
+ },
+ {
+  "key": "bfe9f33c3ff807fd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بجنّن! بحبّو كتير.",
+  "sent": "بجنّن! بحبّو كتير."
+ },
+ {
+  "key": "06edecc75ddd6def",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بس غالي شوي...",
+  "sent": "بس غالي شوي..."
+ },
+ {
+  "key": "c4c44e58fc92b2e2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في مشكلة، بعطيكِ النصّ.",
+  "sent": "ما في مشكلِهْ، بعطيكِ النصّ."
+ },
+ {
+  "key": "a66199014f49b071",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو! بكرا بجيبو، وبفرجيك ياه.",
+  "sent": "يسلمو! بكرا بجيبو، وبفرجيك ياه."
+ },
+ {
+  "key": "2713018f8d347598",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو! بكرا بجيبو، وبفرجيكِ ياه.",
+  "sent": "يسلمو! بكرا بجيبو، وبفرجيكِ ياه."
+ },
+ {
+  "key": "fe2d483f568a6d82",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اشتريتلها لعبة.",
+  "sent": "اشتريتلها لِعْبِهْ."
+ },
+ {
+  "key": "7f70123647f42d72",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جيبلي لعبة.",
+  "sent": "جيبلي لِعْبِهْ."
+ },
+ {
+  "key": "9d60a043595e8064",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعطيك ياه.",
+  "sent": "بعطيك ياه."
+ },
+ {
+  "key": "54196dad24b30972",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اشتريتلها فستان، وعجبها كتير.",
+  "sent": "اشتريتلها فستان، وعجبها كتير."
+ },
+ {
+  "key": "46539bb45e44589f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عجبها كتير.",
+  "sent": "عجبها كتير."
+ },
+ {
+  "key": "ad92556e09a48234",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ورجيني",
+  "sent": "ورجيني"
+ },
+ {
+  "key": "feef628c572f3ce4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خبّرني",
+  "sent": "خبّرني"
+ },
+ {
+  "key": "546a58ff983cf3ee",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خبّريني",
+  "sent": "خبّريني"
+ },
+ {
+  "key": "df080a8b9f6e0b18",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ذكّرني",
+  "sent": "زكّرني"
+ },
+ {
+  "key": "d31796863a7cc54a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ذكّريني",
+  "sent": "زكّريني"
+ },
+ {
+  "key": "bf25edcca91516c9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فهّمني",
+  "sent": "فهّمني"
+ },
+ {
+  "key": "89199f5a4d2ed4d3",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فهّميني",
+  "sent": "فهّميني"
+ },
+ {
+  "key": "6bfb8d78f8465a3f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ناولني",
+  "sent": "ناولني"
+ },
+ {
+  "key": "70a2adbf476dde91",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ناوليني",
+  "sent": "ناوليني"
+ },
+ {
+  "key": "caf8ab8d8bcf684e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "امسك",
+  "sent": "امسِك"
+ },
+ {
+  "key": "1a3c76cf1ad76bf5",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "امسكي",
+  "sent": "امسكي"
+ },
+ {
+  "key": "b47dd1718ffcb233",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ورجيني الصورة.",
+  "sent": "ورجيني الصورة."
+ },
+ {
+  "key": "f6ec2622de659ca8",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ذكّريني بكرا الصبح.",
+  "sent": "زكّريني بكرا إصُّبْحْ."
+ },
+ {
+  "key": "93aaf5324ffde0c2",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ورجيني الهديّة! بدّي أشوفها هلّق.",
+  "sent": "ورجيني الهديِّهْ! بدّي أشوفها هلّأ."
+ },
+ {
+  "key": "917fa91a844d3965",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما فهمت. فهّمني كمان مرّة.",
+  "sent": "ما فهمتْ. فهّمني كمان مرّة."
+ },
+ {
+  "key": "1d9e664cd646453b",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خبّريني إيمتى جايّة.",
+  "sent": "خبّريني إيمتى جايِّهْ."
+ },
+ {
+  "key": "cd3220ee114dbabd",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فهّمني شو صار مبارح بالشغل.",
+  "sent": "فهّمني شو صار مبارح بالشغل."
+ },
+ {
+  "key": "cedee05e0ba2ce00",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ناولني الملح، لو سمحت.",
+  "sent": "ناولني الملح، لو سمحتْ."
+ },
+ {
+  "key": "584a4aadcd9f6019",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "امسكي الشنطة شوي.",
+  "sent": "امسكي الشنطة شوي."
+ },
+ {
+  "key": "55eacca212211e88",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي صورة حلوة من عيد ميلاد جودي!",
+  "sent": "عِنْدِي صورة حلوِهْ من عيدْ ميلاد جودي!"
+ },
+ {
+  "key": "95481c587878c308",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ورجيني الصورة.",
+  "sent": "ورجيني الصورة."
+ },
+ {
+  "key": "9698404d63f2d253",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ورجيني ياها.",
+  "sent": "ورجيني ياها."
+ },
+ {
+  "key": "c8b3e7f7a34b43c5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ورجيني الصورة، لو سمحتِ.",
+  "sent": "ورجيني الصورة، لو سمحتِ."
+ },
+ {
+  "key": "f3225c4925fd0ec2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "ممكن أستلف ؟",
+  "sent": "ممكن أستلف ؟"
+ },
+ {
+  "key": "4853a902d879100a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رجّعلي ياه",
+  "sent": "رجّعلي ياه"
+ },
+ {
+  "key": "0c1fad7ea1132ea8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برجّعلك ياه",
+  "sent": "برجّعلك ياه"
+ },
+ {
+  "key": "09385f02608d6b61",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "بتديّنّي ؟",
+  "sent": "بتديّنّي ؟"
+ },
+ {
+  "key": "a86d8875423bc187",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بوصّلك",
+  "sent": "بوصّلك"
+ },
+ {
+  "key": "6d3ab49554235150",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بوصّلِك",
+  "sent": "بوصّلِك"
+ },
+ {
+  "key": "7e159ede28a4de96",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برجّعلك عشرين شيكل.",
+  "sent": "برجّعلك عشرين شيكل."
+ },
+ {
+  "key": "23a4744fd0c803d2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "بتديّنّي عشرين شيكل؟",
+  "sent": "بتديّنّي عشرين شيكل؟"
+ },
+ {
+  "key": "3d9eb7fa1ac81736",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "بوصّلك؟",
+  "sent": "بوصّلك؟"
+ },
+ {
+  "key": "9e541dd689bc835a",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في باص هلّق؟ ولا يهمّك، بوصّلك.",
+  "sent": "ما في باص هلّأ؟ ولا يْهِمَّك، بوصّلك."
+ },
+ {
+  "key": "02ad4859e0a057a2",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في باص هلّق؟ ولا يهمِّك، بوصّلِك.",
+  "sent": "ما في باص هلّأ؟ ولا يْهِمِّك، بوصّلِك."
+ },
+ {
+  "key": "b76be8da316f8477",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "مرحبا! شو في؟",
+  "sent": "مرحبى! شو في؟"
+ },
+ {
+  "key": "b6d309cf3ddeb48f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جبتلّك الكتاب. يسلمو إيديك!",
+  "sent": "جبتلّك الكتاب. يسلمو إيديك!"
+ },
+ {
+  "key": "36ae4a7b583e1835",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رجّعلي الكتاب!",
+  "sent": "رجّعلي الكتاب!"
+ },
+ {
+  "key": "659d7ce3770dd53d",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "العفو! كان حلو؟",
+  "sent": "العَفُوءْ! كانْ حلو؟"
+ },
+ {
+  "key": "80a4064c9ca94d08",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "كتير حلو. ممكن أستلف كمان واحد؟",
+  "sent": "كتير حلو. ممكن أستلف كمان واحد؟"
+ },
+ {
+  "key": "d182ce6057656989",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكيد! خود هاد. بس رجّعلي ياه الأسبوع الجاي.",
+  "sent": "أكيد! خود هاد. بس رجّعلي ياه الأسبوع الجاي."
+ },
+ {
+  "key": "2fe2b6140b613a7e",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكيد! خدي هاد. بس رجّعيلي ياه الأسبوع الجاي.",
+  "sent": "أكيد! خدي هاد. بس رجّعيلي ياه الأسبوع الجاي."
+ },
+ {
+  "key": "6c4d03352dbb4fc8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكيد، برجّعلك ياه، بوعدك.",
+  "sent": "أكيد، برجّعلك ياه، بوعدك."
+ },
+ {
+  "key": "81102ab57f6cd5be",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين رايح هلّق؟ بوصّلك.",
+  "sent": "وين رايح هلّأ؟ بوصّلك."
+ },
+ {
+  "key": "71740110e7e32feb",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين رايحة هلّق؟ بوصّلِك.",
+  "sent": "وين رايحة هلّأ؟ بوصّلِك."
+ },
+ {
+  "key": "8ede36b4ed8a4a9c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على البيت. يا ريت، يسلمو إيديك!",
+  "sent": "على إلْبيتْ. يا ريتْ، يسلمو إيديك!"
+ },
+ {
+  "key": "ca8c219b2a5d3de9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برجّعلك ياه بكرا، بوعدك.",
+  "sent": "برجّعلك ياه بكرا، بوعدك."
+ },
+ {
+  "key": "8a684ac2eb7ff326",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رجّعلي ياه بكرا.",
+  "sent": "رجّعلي ياه بكرا."
+ },
+ {
+  "key": "e7a8434a02267238",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "ممكن أستلف تلفونك شوي؟",
+  "sent": "ممكن أستلف تلفونك شوي؟"
+ },
+ {
+  "key": "fe246090c3dde35a",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين كتابي؟ بدّي ياه اليوم.",
+  "sent": "وين كتابي؟ بدّي ياه اليوم."
+ },
+ {
+  "key": "5903adcd8c40bbec",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برجّعلك ياه بكرا.",
+  "sent": "برجّعلك ياه بكرا."
+ },
+ {
+  "key": "2b3594a8958e73ab",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بكرا برجّعلك ياه، بوعدك.",
+  "sent": "بكرا برجّعلك ياه، بوعدك."
+ },
+ {
+  "key": "b812bca390ffd93c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خبّيت",
+  "sent": "خبّيتْ"
+ },
+ {
+  "key": "ef8e97af74b5705c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "علبة",
+  "sent": "علبِهْ"
+ },
+ {
+  "key": "8f20788883bc725a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كبّيت",
+  "sent": "كبّيتْ"
+ },
+ {
+  "key": "5c8297b868639bfc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هدتني",
+  "sent": "هدتني"
+ },
+ {
+  "key": "67753e1ec07fc466",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العلبة؟ خبّيتها تحت التخت مبارح.",
+  "sent": "العلبِهْ؟ خبّيتها تحتْ إتّختْ مبارح."
+ },
+ {
+  "key": "6f65e08e1bd81821",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خبّيتها",
+  "sent": "خبّيتها"
+ },
+ {
+  "key": "009cdbd94a0d7a17",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كبّيتها",
+  "sent": "كبّيتها"
+ },
+ {
+  "key": "5bf586b804491e58",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الورقة؟ كبّيتها.",
+  "sent": "الورأة؟ كبّيتها."
+ },
+ {
+  "key": "2e7261a8526b5a80",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي اللعبة؟ ستّي هدتني ياها.",
+  "sent": "هاي اللعبِهْ؟ ستّي هدتني ياها."
+ },
+ {
+  "key": "50f561d74eb0c1a6",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خبّيت الهديّة بالعلبة، بالخزانة.",
+  "sent": "خبّيتْ الهديِّهْ بالعلبِهْ، بالخزانِهْ."
+ },
+ {
+  "key": "0f000e22f46c3421",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العلبة؟ كبّيتها.",
+  "sent": "العلبِهْ؟ كبّيتها."
+ },
+ {
+  "key": "77c27b8b414f135f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دوّرت على تلفوني، وما لقيتو.",
+  "sent": "دوّرتْ على تلفوني، وما لأيتو."
+ },
+ {
+  "key": "8aba68415c1a0970",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين الهديّة؟ بدّي أشوفها!",
+  "sent": "وين الهديِّهْ؟ بدّي أشوفها!"
+ },
+ {
+  "key": "28242d1cc7645da3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خبّيتها! بعدين.",
+  "sent": "خبّيتها! بعدين."
+ },
+ {
+  "key": "2234a0795030e17d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خبّيتها.",
+  "sent": "خبّيتها."
+ },
+ {
+  "key": "751a874719d09690",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خبر",
+  "sent": "خبر"
+ },
+ {
+  "key": "c1c971bac64abd1e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سلّملي على",
+  "sent": "سلّملي على"
+ },
+ {
+  "key": "94731df1c243fb91",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سلّميلي على",
+  "sent": "سلّميلي على"
+ },
+ {
+  "key": "a9ce968560d5fe2f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلّمك",
+  "sent": "الله يسلّمك"
+ },
+ {
+  "key": "8105457833582a42",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلّمِك",
+  "sent": "الله يسلّمِك"
+ },
+ {
+  "key": "6d31cae9c31a53ed",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دقّيتلّو",
+  "sent": "دأّيتلّو"
+ },
+ {
+  "key": "dbe2c1a965d9b533",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما ردّ عليّ",
+  "sent": "ما ردّ عليّ"
+ },
+ {
+  "key": "486a4f0990a543d3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شكرت",
+  "sent": "شكرتْ"
+ },
+ {
+  "key": "cb69a8aa6ba0fbbc",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا، مع السلامة! سلّميلي على ستِّك!",
+  "sent": "يلّا، مع السلامِهْ! سلّميلي على ستِّك!"
+ },
+ {
+  "key": "3b0ccef17b004e06",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سلّميلي على إمِّك!",
+  "sent": "سلّميلي على إمِّك!"
+ },
+ {
+  "key": "cd99a67c7e46154b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سلّملي على إمّك",
+  "sent": "سلّملي على إمّك"
+ },
+ {
+  "key": "234f74add68e9fd2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شكرتو",
+  "sent": "شكرتو"
+ },
+ {
+  "key": "7c042fd810eec047",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما ردّ عليّ.",
+  "sent": "ما ردّ عليّ."
+ },
+ {
+  "key": "6007d2a38b9eb1ca",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلّمك!",
+  "sent": "الله يسلّمك!"
+ },
+ {
+  "key": "a22b4f8a9116631e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سلّملي على إمّك!",
+  "sent": "سلّملي على إمّك!"
+ },
+ {
+  "key": "20523a22edda6705",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو إيديك!",
+  "sent": "يسلمو إيديك!"
+ },
+ {
+  "key": "fc9bd37d0dd2e565",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "الحمد لله. شو الخبر؟",
+  "sent": "الحمد لله. شو الخبر؟"
+ },
+ {
+  "key": "e0d73e2a6387b42a",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ستّي جايّة على عيد ميلاد جودي!",
+  "sent": "ستّي جايِّهْ على عيدْ ميلاد جودي!"
+ },
+ {
+  "key": "e650c745475c44d8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "والله؟ سلّميلي عليها!",
+  "sent": "والله؟ سلّميلي عليها!"
+ },
+ {
+  "key": "a0e2960a8eb75c10",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "الله يسلّمك! وأبو سمير؟ حكيت معو؟",
+  "sent": "الله يسلّمك! وأبو سمير؟ حكيتْ معو؟"
+ },
+ {
+  "key": "a55458e599043d1d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دقّيتلّو، بس ما ردّ عليّ.",
+  "sent": "دأّيتلّو، بس ما ردّ عليّ."
+ },
+ {
+  "key": "80cff61744e06db8",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معلش، هو مشغول بالكعكة. بشوفك بكرا!",
+  "sent": "معلش، هُوِّهْ مشغول بالكعكِهْ. بشوفك بكرا!"
+ },
+ {
+  "key": "7d868c804beabaf6",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معلش، هو مشغول بالكعكة. بشوفِك بكرا!",
+  "sent": "معلش، هُوِّهْ مشغول بالكعكِهْ. بشوفِك بكرا!"
+ },
+ {
+  "key": "b34574ecf42e5b9e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا، بشوفِك بكرا!",
+  "sent": "يلّا، بشوفِك بكرا!"
+ },
+ {
+  "key": "268e9fce8e10abca",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دقّيتلّو الصبح، وما ردّ عليّ.",
+  "sent": "دأّيتلّو إصُّبْحْ، وما ردّ عليّ."
+ },
+ {
+  "key": "c4ec857326bcdfc4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سلّملي على أبو سمير.",
+  "sent": "سلّملي على أبو سمير."
+ },
+ {
+  "key": "98349f09c12adc44",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دقّيتلّو كمان مرّة، وما ردّ عليّ.",
+  "sent": "دأّيتلّو كمان مرّة، وما ردّ عليّ."
+ },
+ {
+  "key": "2099de4eee4e9bcb",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شكرتي كريم على الكتاب؟",
+  "sent": "شكرتي كريم على الكتاب؟"
+ },
+ {
+  "key": "b88e48e3415ad51c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، شكرتو.",
+  "sent": "أه. شكرتو."
+ },
+ {
+  "key": "7dd1d9b1a3967430",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة وكريم بالسوق. بكرا عيد ميلاد جودي.",
+  "sent": "سميرة وكريم بالسّوءْ. بكرا عيدْ ميلاد جودي."
+ },
+ {
+  "key": "aab6288e9da3f8b6",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو أجيبلها؟ أنا ما بعرف.",
+  "sent": "شو أجيبلها؟ أنا ما بعرف."
+ },
+ {
+  "key": "b283790bfd37ca98",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مبارح شفت فستان حلو كتير هون.",
+  "sent": "مبارح شفت فستان حلو كتير هون."
+ },
+ {
+  "key": "680f61b66b077eb8",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وينو؟ أعطيني ياه، خلّيني أشوف.",
+  "sent": "وينو؟ أعطيني ياه، خلّيني أشوف."
+ },
+ {
+  "key": "4cd776f07a1e3801",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد هو! بجنّن، صح؟",
+  "sent": "هاد هُوِّهْ! بجنّن، صح؟"
+ },
+ {
+  "key": "2ee3430bfbfb78c2",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلو كتير! بس قدّيش؟",
+  "sent": "حلو كتير! بس أَدِّيش؟"
+ },
+ {
+  "key": "63fa397bae80a37c",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مية شيكل. ما تخاف، بعطيك النصّ.",
+  "sent": "ميِهْ شيكل. ما تخاف، بعطيك النصّ."
+ },
+ {
+  "key": "1405bb1f06d18b5e",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام! يلّا، اشتريتو.",
+  "sent": "تمام! يلّا، اشتريتو."
+ },
+ {
+  "key": "ff2d79ff17464967",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ثاني يوم، بالحفلة.",
+  "sent": "ثاني يوم، بالحفلِهْ."
+ },
+ {
+  "key": "f6d671eae9c281ae",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جيبيلي مفاجأة.",
+  "sent": "جيبيلي مفاجأة."
+ },
+ {
+  "key": "4dc12634f635e8d9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعطيكِ ياه بكرا.",
+  "sent": "بعطيكِ ياه بكرا."
+ },
+ {
+  "key": "13a3bc9ab372751b",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو اشترى كريم لجودي؟",
+  "sent": "شو اشترى كريم لجودي؟"
+ },
+ {
+  "key": "ecb21346f599214c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فستان حلو كتير.",
+  "sent": "فستان حلو كتير."
+ },
+ {
+  "key": "64a71c13a85c8374",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فستان.",
+  "sent": "فستان."
+ },
+ {
+  "key": "ba8f959874d205cf",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شفتو مبارح.",
+  "sent": "شفتو مبارح."
+ },
+ {
+  "key": "bf313569000566f3",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بستنّاك بالبيت الساعة تمانية.",
+  "sent": "بستنّاك بالبيتْ الساعة تمانيِهْ."
+ },
+ {
+  "key": "0914ce05f6457b1e",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بستنّاكِ بالبيت الساعة تمانية.",
+  "sent": "بستنّاكِ بالبيتْ الساعة تمانيِهْ."
+ },
+ {
+  "key": "7232f495b110549d",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ألو! وينك؟ بستنّاك من ساعة!",
+  "sent": "ألو! وينك؟ بستنّاك من ساعة!"
+ },
+ {
+  "key": "145a82c1f4b66d08",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ألو! وينِك؟ بستنّاكِ من ساعة!",
+  "sent": "ألو! وينِك؟ بستنّاكِ من ساعة!"
+ },
+ {
+  "key": "bfa4f85d26353f0b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معلش! أنا جاي هلّق.",
+  "sent": "معلش! أنا جاي هلّأ."
+ },
+ {
+  "key": "ad039e4ff11d3cc7",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معلش! أنا جاية هلّق.",
+  "sent": "معلش! أنا جايِهْ هلّأ."
+ },
+ {
+  "key": "9eeeaf09d8eb141e",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جبت الكعكة؟",
+  "sent": "جبت الكعكِهْ؟"
+ },
+ {
+  "key": "bd07049c0a31305c",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جبتي الكعكة؟",
+  "sent": "جبتي الكعكِهْ؟"
+ },
+ {
+  "key": "978d570267901e87",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، جبتها. وجبتلِّك كمان هديّة زغيرة.",
+  "sent": "آه، جبتها. وجبتلِّك كمان هديِّهْ زغيرِهْ."
+ },
+ {
+  "key": "5e2fa6254042ae58",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو! وسميرة جاية كمان؟",
+  "sent": "يسلمو! وسميرة جايِهْ كمان؟"
+ },
+ {
+  "key": "9980e901e4f9a511",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منيح. يلّا، بشوفك بعد شوي!",
+  "sent": "منيح. يلّا، بشوفك بَعْدْ شوي!"
+ },
+ {
+  "key": "edcddb0168fc13e3",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منيح. يلّا، بشوفِك بعد شوي!",
+  "sent": "منيح. يلّا، بشوفِك بَعْدْ شوي!"
+ },
+ {
+  "key": "ddfaeeab1961dcd0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا، باي!",
+  "sent": "يلّا، باي!"
+ },
+ {
+  "key": "43f9fca96d619900",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نسيتو بالبيت.",
+  "sent": "نسيتو بالبيت."
+ },
+ {
+  "key": "8189f7fcc63d3326",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة بعتتلي صورة حلوة!",
+  "sent": "سميرة بعتتلي صورة حلوِهْ!"
+ },
+ {
+  "key": "283b8d89a5a7d38d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نسيتو بالسيّارة، بجيبو بكرا.",
+  "sent": "نسيتو بالسيّارة، بجيبو بكرا."
+ },
+ {
+  "key": "9869b0c93482520e",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جبتلّك الشنطة من السيّارة.",
+  "sent": "جبتلّك الشنطة من السيّارة."
+ },
+ {
+  "key": "f5cd67d35a1e7038",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جبتلِّك الشنطة من السيّارة.",
+  "sent": "جبتلِّك الشنطة من السيّارة."
+ },
+ {
+  "key": "9a86f28d0dcccb65",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشوفِك بكرا المسا!",
+  "sent": "بشوفِك بكرا إلْمَسَاءْ!"
+ },
+ {
+  "key": "602600b5ecc97af2",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين التلفون؟ شفتو؟",
+  "sent": "وين التلفون؟ شفتو؟"
+ },
+ {
+  "key": "ca7ee8c25d371f97",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، شفتو على الطاولة.",
+  "sent": "آه، شفتو على الطّاوْلِه."
+ },
+ {
+  "key": "98a5c1d802fab216",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا، ما شفتو.",
+  "sent": "لا، ما شفتو."
+ },
+ {
+  "key": "dd9dbae6b2f8a07a",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعرفها منيح.",
+  "sent": "بعرفها منيح."
+ },
+ {
+  "key": "a3c6f68ed6ab5d9a",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اشتريتو مبارح.",
+  "sent": "اشتريتو مبارح."
+ },
+ {
+  "key": "202fc182fc93bbe4",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اشتريتو مبارح، بس نسيتو بالشغل.",
+  "sent": "اشتريتو مبارح، بس نسيتو بالشغل."
+ },
+ {
+  "key": "ed1bc61ebb39d446",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعرفها، هي صاحبتي.",
+  "sent": "بعرفها، هِيِّهْ صاحْبْتي."
+ },
+ {
+  "key": "7495933a8591b9e1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قلّي، شو صار؟",
+  "sent": "ألّي، شو صار؟"
+ },
+ {
+  "key": "154c5f2c8c300810",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قوليلي، شو صار؟",
+  "sent": "أوليلي، شو صار؟"
+ },
+ {
+  "key": "4b7b9137a0beae1d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اشتريتو مبارح.",
+  "sent": "اشتريتو مبارح."
+ },
+ {
+  "key": "fb5c6971d829f449",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "احكيلي!",
+  "sent": "احكيلي!"
+ },
+ {
+  "key": "fd249e195a54eea3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نسيتو.",
+  "sent": "نسيتو."
+ },
+ {
+  "key": "bee4a53311b6bbb1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعتتلي.",
+  "sent": "بعتتلي."
+ },
+ {
+  "key": "fb375613fac76160",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين الشنطة؟ جبتيها؟",
+  "sent": "وين الشنطة؟ جبتيها؟"
+ },
+ {
+  "key": "4c483b34871a04e0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، جبتها.",
+  "sent": "آه، جبتها."
+ },
+ {
+  "key": "7f3116ff4ae5c6fb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا، نسيتها بالبيت.",
+  "sent": "لا، نسيتها بالبيت."
+ },
+ {
+  "key": "1e79a454aa6c10f8",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "كريم، رايح على حفلة جودي اليوم؟",
+  "sent": "كريم، رايح على حفلة جودي اليوم؟"
+ },
+ {
+  "key": "93cf6d5f9721a9d3",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، أكيد! المسا.",
+  "sent": "أه. أكيد! إلْمَسَاءْ."
+ },
+ {
+  "key": "1081d1f3dc7602d7",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو فيها؟ ورجيني!",
+  "sent": "شو فيها؟ ورجيني!"
+ },
+ {
+  "key": "c882fceb91499736",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما تخافي، بجيبها معي.",
+  "sent": "ما تخافي، بجيبها معي."
+ },
+ {
+  "key": "ab899dd0285087d7",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وسلّملي على سميرة!",
+  "sent": "وسلّملي على سميرة!"
+ },
+ {
+  "key": "313eb254807e58fb",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشوفِك بكرا!",
+  "sent": "بشوفِك بكرا!"
+ },
+ {
+  "key": "cf57326c626d46a4",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برجّعلِك ياه.",
+  "sent": "برجّعلِك ياه."
+ },
+ {
+  "key": "c0e648640a3803e1",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين كريم؟ دقّيتلّو، بس ما ردّ عليّ.",
+  "sent": "وين كريم؟ دأّيتلّو، بس ما ردّ عليّ."
+ },
+ {
+  "key": "272a964b524be145",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يمكن ما بدّو ييجي!",
+  "sent": "يمكن ما بِدّو ييجي!"
+ },
+ {
+  "key": "e287c516fd93240a",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا هون! معلش، كنت بالسيّارة.",
+  "sent": "أنا هون! معلش، كُنْتْ بالسيّارة."
+ },
+ {
+  "key": "86708ffcab47ad16",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة، معي هديّة لجودي من أم سمير.",
+  "sent": "سميرة، معي هديِّهْ لجودي من أُمْ سمير."
+ },
+ {
+  "key": "9520a47838e899ef",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خبّيتها بالسيّارة، تحت الكرسي.",
+  "sent": "خبّيتها بالسيّارة، تحتْ الكرسي."
+ },
+ {
+  "key": "efc4c0d681df377f",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إلك؟ بعدين، بعدين!",
+  "sent": "إلِك؟ بعدين، بعدين!"
+ },
+ {
+  "key": "b43463ec5a9c4372",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا كريم، جيبلي العلبة بسرعة، قبل الكعكة.",
+  "sent": "يلّا كريم، جيبلي العلبِهْ بسرعة، أَبْل الكعكِهْ."
+ },
+ {
+  "key": "0044c6c3487c84a0",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو؟ فهّمني! كبّيتها؟",
+  "sent": "شو؟ فهّمني! كبّيتها؟"
+ },
+ {
+  "key": "3cc27412bfce66e0",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا! ما بعرف. يمكن نسيتها عند أم سمير.",
+  "sent": "لا! ما بعرف. يمكن نسيتها عند أُمْ سمير."
+ },
+ {
+  "key": "b6cea61df7b397c6",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العلبة هون، على الطاولة! بس ما تخافي، ببعتلِك ياها مع أبو سمير.",
+  "sent": "العلبِهْ هون، على إطّاوْلِهْ! بس ما تخافي، ببعتلِك ياها مع أبو سمير."
+ },
+ {
+  "key": "ece929342956d98a",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي، امسكي! هاي هديّة إلك من أم سمير.",
+  "sent": "جودي، امسكي! هاي هديِّهْ إلِك من أُمْ سمير."
+ },
+ {
+  "key": "78632fb1116263fa",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "واو، شنطة! بحبّها كتير!",
+  "sent": "واو، شنطة! بحبّها كتير!"
+ },
+ {
+  "key": "f0e22b8a4d3d758d",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ورجيني! والله حلوة.",
+  "sent": "ورجيني! والله حلوِهْ."
+ },
+ {
+  "key": "7ac58a77b1a03d63",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "جودي، شكرتي أم سمير؟",
+  "sent": "جودي، شكرتي أُمْ سمير؟"
+ },
+ {
+  "key": "91cf4ef1ca7c732f",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا! ناوليني التلفون.",
+  "sent": "لسّا! ناوليني إتّلفون."
+ },
+ {
+  "key": "916580b61b381885",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ألو، أم سمير؟ يسلمو إيديكِ! الشنطة حلوة كتير!",
+  "sent": "ألو، أُمْ سمير؟ يسلمو إيديكِ! الشنطة حلوِهْ كتير!"
+ },
+ {
+  "key": "4170db5af743293f",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ولا يهمّك يا كريم. بس المرّة الجاية، ما تنسى!",
+  "sent": "ولا يْهِمَّك يا كريم. بس المرّة الجايِهْ، ما تنسى!"
+ },
+ {
+  "key": "1cc0b14afea38ceb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كبّيتها بالسيّارة، سامحيني.",
+  "sent": "كبّيتها بالسيّارة، سامحيني."
+ },
+ {
+  "key": "fee09737dc7e42ce",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نسيتها بالشغل.",
+  "sent": "نسيتها بالشغل."
+ },
+ {
+  "key": "b2693bea708b99c8",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبو سمير إجا مع الكعكة، والعلبة كانت معو.",
+  "sent": "أبو سمير إجا مع الكعكِهْ، والعلبِهْ كانتْ معو."
+ },
+ {
+  "key": "de761e25c8b60810",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كانت عند أم سمير، على الطاولة.",
+  "sent": "كانتْ عند أُمْ سمير، على إطّاوْلِهْ."
+ },
+ {
+  "key": "cc2fbfa4e12dc27c",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مجد! شو هاد؟ إلي؟",
+  "sent": "مجد! شو هاد؟ إلي؟"
+ },
+ {
+  "key": "ce10204c2a52e66b",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو! أعطيني ياه هلّق!",
+  "sent": "يسلمو! أعطيني ياه هلّأ!"
+ },
+ {
+  "key": "7e97822edb1b8f31",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا لا، بعد الكعكة. بعطيكِ ياه بعد الكعكة.",
+  "sent": "لا لا، بَعْدْ الكعكِهْ. بعطيكِ ياه بَعْدْ الكعكِهْ."
+ },
+ {
+  "key": "274ebbc72be9cd80",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طيّب، بس احكيلي: شو فيه؟",
+  "sent": "طيّب، بس احكيلي: شو فيه؟"
+ },
+ {
+  "key": "55601f0b5fde5db3",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشوفك بكرا!",
+  "sent": "بشوفك بكرا!"
+ },
+ {
+  "key": "b71c0b8beb3adde6",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نسيتو بالبيت.",
+  "sent": "نسيتو بالبيت."
+ },
+ {
+  "key": "f1dac8c4eaf382b0",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعد الكعكة، جودي بتفتح الهديّة.",
+  "sent": "بَعْدْ الكعكِهْ، جودي بتفتح الهديِّهْ."
+ },
+ {
+  "key": "6970ab438f17a51d",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "واو! لعبة! بحبّها كتير!",
+  "sent": "واو! لِعْبِهْ! بحبّها كتير!"
+ },
+ {
+  "key": "ed789ecc55acf749",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو كان بالهديّة؟",
+  "sent": "شو كانْ بالهديِّهْ؟"
+ },
+ {
+  "key": "2c4360e77b6b374e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لعبة حلوة.",
+  "sent": "لِعْبِهْ حلوِهْ."
+ },
+ {
+  "key": "8b551835663ecd86",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لعبة.",
+  "sent": "لِعْبِهْ."
+ },
+ {
+  "key": "10c432ccef89d583",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الكعكة جاهزة، بفرجيك ياها.",
+  "sent": "الكعكِهْ جاهزِهْ، بفرجيك ياها."
+ },
+ {
+  "key": "70f041bf141962b2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا! الكعكة لعيد ميلاد جودي جاهزة؟",
+  "sent": "مرحبى! الكعكِهْ لعيد ميلاد جودي جاهزِهْ؟"
+ },
+ {
+  "key": "acf6bc8ada482c86",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا! بعطيك ياه.",
+  "sent": "مرحبى! بعطيك ياه."
+ },
+ {
+  "key": "67ea35afa186ebc1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا! نسيتو.",
+  "sent": "مرحبى! نسيتو."
+ },
+ {
+  "key": "bf38217f837f8e2b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "واو! بتجنّن!",
+  "sent": "واو! بتجنّن!"
+ },
+ {
+  "key": "75488397c20659de",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كتير! قدّيش حقّها؟",
+  "sent": "كتير! أَدِّيش حأّها؟"
+ },
+ {
+  "key": "cde5679e1c468fbd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّل، هاي مية.",
+  "sent": "تفَضَّلْ، هاي ميِهْ."
+ },
+ {
+  "key": "a08549d876771ed5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإنتَ بخير! يسلمو إيديك!",
+  "sent": "وإنْتِهْ بخير! يسلمو إيديك!"
+ },
+ {
+  "key": "5e556c4be2ae5dc3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبو سمير عمل الكعكة لعيد ميلاد جودي.",
+  "sent": "أبو سمير عِمِل الكعكِهْ لعيد ميلاد جودي."
+ },
+ {
+  "key": "8f3dae91e133c9eb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو! عجبها كتير.",
+  "sent": "يسلمو! عجبها كتير."
+ },
+ {
+  "key": "39c59b620064478e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعطيك ياه بكرا.",
+  "sent": "بعطيك ياه بكرا."
+ },
+ {
+  "key": "fffac38978fdd3a6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شكرت أبو سمير على الكعكة.",
+  "sent": "شكرتْ أبو سمير على الكعكِهْ."
+ },
+ {
+  "key": "d8cc5101d88e91e7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "ممكن أستلف السيّارة بكرا؟",
+  "sent": "ممكن أستلف السيّارة بكرا؟"
+ },
+ {
+  "key": "1da1f02eeb0e954b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعطيكِ عشرة شيكل.",
+  "sent": "بعطيكِ عشرة شيكل."
+ },
+ {
+  "key": "8398aae71f3ed958",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "بتديّنيني عشرة شيكل؟",
+  "sent": "بتديّنيني عشرة شيكل؟"
+ },
+ {
+  "key": "0f3be6c584eb7c30",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رجّعيلي عشرة شيكل.",
+  "sent": "رجّعيلي عشرة شيكل."
+ },
+ {
+  "key": "8f80de54c0c079b4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برجّعلِك عشرة شيكل.",
+  "sent": "برجّعلِك عشرة شيكل."
+ },
+ {
+  "key": "3bdf6d249d634c87",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دقّيتلّو مرّتين، وما ردّ عليّ.",
+  "sent": "دأّيتلّو مرّتين، وما ردّ عليّ."
+ },
+ {
+  "key": "d20077980f2ce98b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "ذكّرني، شو اسمها؟",
+  "sent": "زكّرني، شو اسمها؟"
+ },
+ {
+  "key": "f88d5cec4a4bbd3e",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خبّرني إيمتى جاي، وبستنّاك بالمحطّة.",
+  "sent": "خبّرني إيمتى جاي، وبستنّاك بالمحطّة."
+ },
+ {
+  "key": "d2cf441f6a668a1f",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خبّريني إيمتى جايّة، وبستنّاكِ بالمحطّة.",
+  "sent": "خبّريني إيمتى جايِّهْ، وبستنّاكِ بالمحطّة."
+ },
+ {
+  "key": "46ec73b5ea85a9a0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فهّمني كمان مرّة، شوي شوي.",
+  "sent": "فهّمني كمان مرّة، شوي شوي."
+ },
+ {
+  "key": "0035a89563fcd886",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا، بشوفك بكرا. وسلّملي على إمّك!",
+  "sent": "يلّا، بشوفك بكرا. وسلّملي على إمّك!"
+ },
+ {
+  "key": "a97c7f26fc7f02cb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلّمك! بشوفك بكرا.",
+  "sent": "الله يسلّمك! بشوفك بكرا."
+ },
+ {
+  "key": "a00dd6e794b9ac9e",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن أستلف تلفونك شوي؟ تلفوني مش معي.",
+  "sent": "ممكن أستلف تلفونك شوي؟ تلفوني مِشْ معي."
+ },
+ {
+  "key": "bbd2bff6c7bb77f4",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن أستلف تلفونِك شوي؟ تلفوني مش معي.",
+  "sent": "ممكن أستلف تلفونِك شوي؟ تلفوني مِشْ معي."
+ },
+ {
+  "key": "791aa47201593e3e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكيد، امسك!",
+  "sent": "أكيد، امسِك!"
+ },
+ {
+  "key": "612dc69331e4279f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكيد، تفضّل!",
+  "sent": "أكيد، تفَضَّلْ!"
+ },
+ {
+  "key": "ddff8739cfb1a07f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّل، امسك!",
+  "sent": "تفَضَّلْ، امسِك!"
+ },
+ {
+  "key": "d131e012d3696898",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جبتلها فستان.",
+  "sent": "جبتلها فستان."
+ },
+ {
+  "key": "c01a89e8fd48ac9c",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عيد ميلاد جودي، جبتلها فستان.",
+  "sent": "عيدْ ميلاد جودي، جبتلها فستان."
+ },
+ {
+  "key": "05d2c002d386f3b0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اشتريتلها فستان.",
+  "sent": "اشتريتلها فستان."
+ },
+ {
+  "key": "330a14520df34ce7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جيبلي التلفون، لو سمحت.",
+  "sent": "جيبلي التلفون، لو سمحت."
+ },
+ {
+  "key": "b67e849cb0d493b5",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جيبيلي التلفون، لو سمحتِ.",
+  "sent": "جيبيلي التلفون، لو سمحتِ."
+ },
+ {
+  "key": "96f147e0633ee484",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعتتلي يوم السبت.",
+  "sent": "بعتتلي يوم السبت."
+ },
+ {
+  "key": "e63dc50228197055",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة بعتتلي صورة.",
+  "sent": "سميرة بعتتلي صورة."
+ },
+ {
+  "key": "3bc18fb571a1315d",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بكرا عيد ميلاد جودي. شو أجيبلها؟",
+  "sent": "بكرا عيدْ ميلاد جودي. شو أجيبلها؟"
+ },
+ {
+  "key": "bd4b1b9f53695887",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جيبيلها فستان!",
+  "sent": "جيبيلها فستان!"
+ },
+ {
+  "key": "c886f5fbf1f4bf03",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كانت حلوة كتير. جودي كانت مبسوطة.",
+  "sent": "كانت حلوِهْ كتير. جودي كانت مبسوطة."
+ },
+ {
+  "key": "438cf12b25a9b7c3",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وشو جبتلها؟",
+  "sent": "وشو جبتلها؟"
+ },
+ {
+  "key": "d7be33c5d9b225fb",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشوفك بكرا.",
+  "sent": "بشوفك بكرا."
+ },
+ {
+  "key": "b4537383ad7d533b",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما تخاف.",
+  "sent": "ما تخاف."
+ },
+ {
+  "key": "e2cfc184fea4e3b2",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكيد! وسميرة بعتتلي صورة من الحفلة. شوف!",
+  "sent": "أكيد! وسميرة بعتتلي صورة من الحفلِهْ. شوف!"
+ },
+ {
+  "key": "2db39da782b20e25",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سلام! الفستان بجنّن.",
+  "sent": "يا سلام! الفستان بجنّن."
+ },
+ {
+  "key": "c6bee9315666361e",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صح؟ يلّا، بعتّلك ياها على الواتساب.",
+  "sent": "صح؟ يلّا، بَعَتّْلَكْ ياها على الواتساب."
+ },
+ {
+  "key": "be08678bbed90bf1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعتتلو صورة من الحفلة.",
+  "sent": "بعتتلو صورة من الحفلِهْ."
+ },
+ {
+  "key": "b3a7629d49641679",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعتتلو فستان.",
+  "sent": "بعتتلو فستان."
+ },
+ {
+  "key": "196829b1fdc888a2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعتتلو كعكة.",
+  "sent": "بعتتلو كعكِهْ."
+ },
+ {
+  "key": "e6b1810d1f723bb2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بعتتلو إشي.",
+  "sent": "ما بعتتلو إشي."
+ },
+ {
+  "key": "4300e2f433bd6957",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو اشترى كريم لجودي؟",
+  "sent": "شو اشترى كريم لجودي؟"
+ },
+ {
+  "key": "ac13387c771bef62",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شفتها مبارح بالسوق.",
+  "sent": "شفتها مبارح بالسّوءْ."
+ },
+ {
+  "key": "ffc93ee0573bc8e5",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أعطيني ياه!",
+  "sent": "أعطيني ياه!"
+ },
+ {
+  "key": "eb7065afb88a2064",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "بشوفك · بشوفِك · بشوفو · بشوفها · بشوفهم",
+  "sent": "بْشُوفَكْ، بْشُوفِكْ، بْشوفُه، بْشُوفْهَا، بْشُوفْهُمْ"
+ },
+ {
+  "key": "be5fb2875d0d129e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t5",
+  "ar": "بتعرفني؟",
+  "sent": "بتعرِفني؟"
+ },
+ {
+  "key": "b522b650e6345dc9",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "يلّا، مع السلامة! بشوفك بكرا الصبح.",
+  "sent": "يَلَّا، مَعْ السَّلَامِهْ! بْشُوفَكْ بُكْرَا الصُّبْحْ."
+ },
+ {
+  "key": "4d07d50e10bcc9ab",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "يلّا، مع السلامة! بشوفِك بكرا الصبح.",
+  "sent": "يَلَّا، مَعْ السَّلَامِهْ! بْشُوفِكْ بُكْرَا إصُّبْحْ."
+ },
+ {
+  "key": "016fe20e10b2ab13",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بتعرفيني؟",
+  "sent": "بْتَعْرْفِينِي؟"
+ },
+ {
+  "key": "0c443583427bbfa9",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t6",
+  "ar": "وين المفتاح؟ معك؟",
+  "sent": "وين المفتاح؟ مَعَك؟"
+ },
+ {
+  "key": "37124063948e7d8b",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "وين المفتاح؟ معِك؟",
+  "sent": "وِينْ إلْمِفْتاحْ؟ مَعِكْ؟"
+ },
+ {
+  "key": "f3c38fcaf5ff2bc7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "قلتلّو · قلتلها · قلتلّك · جبتلّو · جبتلها",
+  "sent": "أُلْتِلُّو، أُلْتِلْهَا، أُلْتِلَّكْ، جِبْتِلُّو، جِبْتِلْهَا"
+ },
+ {
+  "key": "8143ca4f12c9020b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قلتلّو",
+  "sent": "أُلْتِلُّو"
+ },
+ {
+  "key": "38286339d2e6fa71",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قلّي",
+  "sent": "أُلِّي"
+ },
+ {
+  "key": "5da26a1ed426ce91",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قلتلها",
+  "sent": "أُلْتِلْهَا"
+ },
+ {
+  "key": "af201c0cdbf19491",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قلتلّو مبارح.",
+  "sent": "أُلْتِلُّو مْبَارِحْ."
+ },
+ {
+  "key": "2d18195bfe1ba09e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "جبتلّك هديّة!",
+  "sent": "جِبْتِلَّكْ هَدِيِّهْ!"
+ },
+ {
+  "key": "7734223c097a815c",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "شو قلتلّو لمجد؟",
+  "sent": "شُو أُلْتِلُّو لْمَجْدْ؟"
+ },
+ {
+  "key": "1dffac195330788b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قلتلّو الحفلة يوم السبت.",
+  "sent": "أُلْتِلُّو اِلْحَفْلِهْ يُومْ السَّبْتْ."
+ },
+ {
+  "key": "3da1ec78a0496627",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مفاجأة",
+  "sent": "مْفَاجَأَه"
+ },
+ {
+  "key": "a5e4a35480299df6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مفاجأة! جبتلِّك فستان.",
+  "sent": "مْفَاجَأَه! جِبْتِلِّكْ فُسْتَانْ."
+ },
+ {
+  "key": "ad4afc6b0e59dff4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مفاجأة! جبتلّك هديّة.",
+  "sent": "مْفَاجَأَه! جِبْتِلَّكْ هَدِيِّهْ."
+ },
+ {
+  "key": "0e47021b77502df3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t4",
+  "ar": "عجبها",
+  "sent": "عَجَبْها"
+ },
+ {
+  "key": "a68ba528d4748091",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "شو بدّها جودي؟ لعبة؟",
+  "sent": "شُو بِدّها جُودِي؟ لِعْبِهْ؟"
+ },
+ {
+  "key": "56fc60af0b5fbf0b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t5",
+  "ar": "اشتريت لعبة.",
+  "sent": "إشْتَرَيْتْ لِعْبِهْ."
+ },
+ {
+  "key": "3c1d8b4b92c6dba7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t7",
+  "ar": "اشتريت هديّة لعيد الميلاد.",
+  "sent": "اِشْتَرَيْتْ هَدِيِّهْ لْعِيدْ اِلْمِيلَادْ."
+ },
+ {
+  "key": "7a5ec28f42644601",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "ذكّرني بكرا الصبح.",
+  "sent": "زَكِّرْنِي بُكْرَا الصُّبْحْ."
+ },
+ {
+  "key": "0a2f96f2beb87726",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بتديّنيني ؟",
+  "sent": "بِتْدَيّْنِينِي ؟"
+ },
+ {
+  "key": "f95b4b0b90b14505",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "ممكن أستلف الكتاب؟",
+  "sent": "مُمْكِنْ أَسْتَلِفْ اِلْكْتَابْ؟"
+ },
+ {
+  "key": "724c70fa4fcb1ebd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "دوّرت",
+  "sent": "دَوَّرْتْ"
+ },
+ {
+  "key": "7c54eaa618b3656b",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "لقيتها! كانت تحت التخت.",
+  "sent": "لَأِيتْهَا! كَانَتْ تَحْتْ إِتَّخْتْ."
+ },
+ {
+  "key": "511fb2324672e0f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "دوّرت عليها",
+  "sent": "دَوَّرْتْ عَلِيهَا"
+ },
+ {
+  "key": "69cb019c691ad411",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t12",
+  "ar": "لقيتها",
+  "sent": "لَئيتْها"
+ },
+ {
+  "key": "261401c942811ae7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "دوّرت على العلبة بكلّ البيت.",
+  "sent": "دَوَّرْتْ عَلَى العِلْبِهْ بْكُلّ البِيتْ."
+ },
+ {
+  "key": "e68ae31a65373cec",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الله يسلّمِك!",
+  "sent": "الله يْسَلّْمِكْ!"
+ },
+ {
+  "key": "4b63634a05944800",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t7",
+  "ar": "شكرتها على الهديّة.",
+  "sent": "شَكَرْتها على الهديِّهْ."
+ },
+ {
+  "key": "5e648da7c1899938",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t11",
+  "ar": "آه، شكرتو على الكتاب.",
+  "sent": "أَ، شَكَرْتُو عَلَى اِلْكْتَابْ."
+ },
+ {
+  "key": "a0549125aff87bdd",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "كلّ عام وإنتِ بخير يا جودي! جبتلِّك مفاجأة.",
+  "sent": "كُلْ عَامْ وإنْتي بِخِيرْ يَا جُودِي! جِبْتِلِّكْ مْفَاجَأَه."
+ },
+ {
+  "key": "98eab5d496605453",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قلتلّو مبارح، بس هو مش فاهم.",
+  "sent": "أُلْتِلُّو مْبَارِحْ، بَسْ هُوِّهْ مِشْ فَاهِمْ."
+ },
+ {
+  "key": "45f923660b26f05b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t5",
+  "ar": "آه، قلتلها مبارح.",
+  "sent": "اَه، أُلْتِلْهَا مْبَارِحْ."
+ },
+ {
+  "key": "fb39d5c7cfeca2dd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "شفتو، وقلتلّو.",
+  "sent": "شُفْتُو، وأُلْتِلُّو."
+ },
+ {
+  "key": "6f32e95ceb8ea4df",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قلتلّو.",
+  "sent": "أُلْتِلُّو."
+ },
+ {
+  "key": "24c19a728fd0a094",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "الله يسلّمِك!",
+  "sent": "الله يْسَلّْمِكْ!"
+ },
+ {
+  "key": "ab4f9214928c41e7",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t7",
+  "ar": "سميرة، العلبة مش بالسيّارة! دوّرت عليها بكلّ مكان، وما لقيتها.",
+  "sent": "سَمِيرَه، اِلْعِلْبِهْ مِشْ بِالسَّيَّارَه! دَوَّرْتْ عَلِيهَا بْكُلّْ مَكَانْ، ومَا لَأِيتْهَا."
+ },
+ {
+  "key": "6855e7f18f84d5ad",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ألو؟ أم سمير، سامحيني! نسيت العلبة.",
+  "sent": "أَلُو؟ أُمْ سَمِيرْ، سَامْحِينِي! نْسِيتْ اِلْعِلْبِهْ."
+ },
+ {
+  "key": "4147b0cf8baf61c7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t12",
+  "ar": "لقيتها تحت الكرسي، بالسيّارة.",
+  "sent": "لَئيتْها، تَحْتْ اِلْكُرْسِي، بِالسَّيَّارَه."
+ },
+ {
+  "key": "8755c3e6801e6ad8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "دوّرت عليها بكلّ مكان، وما لقيتها.",
+  "sent": "دَوَّرْتْ عَلِيهَا بْكُلّْ مَكَانْ، ومَا لَأِيتْهَا."
+ },
+ {
+  "key": "202556288a6cbe62",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "عند أم سمير، على الطاولة.",
+  "sent": "عِنْدْ أُمْ سَمِيرْ، عَلَى إطّاوْلِهْ."
+ },
+ {
+  "key": "1a2abf4d5663ed0e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "على الطاولة، عند أم سمير.",
+  "sent": "عَلَى إطّاوْلِهْ، عِنْدْ أُمْ سَمِيرْ."
+ },
+ {
+  "key": "5658f6e11d68f11b",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "دوّرت على المفتاح بكلّ البيت، ولقيتو بالسيّارة.",
+  "sent": "دَوَّرْتْ عَلَى إلْمِفْتاحْ بْكُلّْ إلْبيتْ، ولَأِيتُو بِالسَّيَّارَه."
+ },
+ {
+  "key": "f9e5cdc51be56c02",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "شو أجيبلها؟ يمكن فستان.",
+  "sent": "شُو أَجِيبْلْهَا؟ يِمْكِنْ فُسْتَانْ."
+ },
+ {
+  "key": "37483f1fb48f4fe0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قلتلها يوم السبت.",
+  "sent": "أُلْتِلْهَا يُومْ السَّبْتْ."
+ },
+ {
+  "key": "e781878d89433dc0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قلّي يوم السبت.",
+  "sent": "أُلِّي يُومْ السَّبْتْ."
+ },
+ {
+  "key": "6ea0d03a56bd8f1a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آه، جبتو.",
+  "sent": "اَه، جبتو."
+ },
+ {
+  "key": "e86a57be545ce0e6",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "جبتلّك هديّة!",
+  "sent": "جِبْتِلَّكْ هَدِيِّهْ!"
+ },
+ {
+  "key": "2977918d938bb160",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t13",
+  "ar": "قلتلّو الحفلة يوم السبت.",
+  "sent": "أُلْتِلُّو الحَفْلِه، يوم السبت."
+ },
+ {
+  "key": "d4fe460790ae0c6a",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "عجبها الفستان؟",
+  "sent": "عَجَبْها الفستان؟"
+ },
+ {
+  "key": "577d330de0f08f9f",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t11",
+  "ar": "دوّرت عليها بكلّ البيت، وما لقيتها.",
+  "sent": "دَوَّرْتْ عَلِيهَا بْكُلّ البِيتْ، ومَا لَأِيتْهَا."
+ },
+ {
+  "key": "250a222db7e21c3e",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "يلّا، مع السلامة! سلّملي على ستّك!",
+  "sent": "يلّا، مع السلامِهْ! سلّملي على سِتَّكْ!"
+ },
+ {
+  "key": "c42e7cf76e8fd5a8",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ألو! كيفك؟ عندي خبر حلو!",
+  "sent": "ألو! كِيفَكْ؟ عِنْدِي خبر حلو!"
+ },
+ {
+  "key": "e8b133036f3a229e",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ألو! كيفِك؟ عندي خبر حلو!",
+  "sent": "ألو! كِيفِكْ؟ عِنْدِي خبر حلو!"
+ },
+ {
+  "key": "d09e5fa4fcd7b6e8",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t1",
+  "ar": "الله يسلّمِك! وأبو سمير؟ حكيتي معو؟",
+  "sent": "الله يْسَلّْمِكْ! وُأبو سمير؟ حكيتي معو؟"
+ },
+ {
+  "key": "c19861153704c249",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t4",
+  "ar": "شكرت كريم على الكتاب؟",
+  "sent": "شَكَرْتْ كريم على الكتاب؟"
+ },
+ {
+  "key": "071894f942998474",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بعتتلي صورة من الحفلة.",
+  "sent": "بَعَتَتْلِي صورة من الحفلِهْ."
+ },
+ {
+  "key": "684c18bafb58fee3",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t1",
+  "ar": "وين الشنطة؟ جبتها؟",
+  "sent": "وين الشنطة؟ جِبْتْها؟"
+ },
+ {
+  "key": "9de3bcf33199e981",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أنا ما رح أجي، بس عندي هديّة إلها. امسك العلبة.",
+  "sent": "أنا ما رح أَجِي، بس عِنْدِي هَدِيِّهْ إلْها. امسِك العلبِهْ."
+ },
+ {
+  "key": "9bf391144278bbc7",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لا، مفاجأة! ما تفتحها، جيبها على الحفلة.",
+  "sent": "لا، مْفَاجَأَه! ما تفتحها، جيبها على اِلْحَفْلِهْ."
+ },
+ {
+  "key": "cd04aadb22b93406",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "المسا، بحيفا. كلّ الناس بالحفلة، بس كريم مش هون.",
+  "sent": "إلْمَسَاءْ، بحيفا. كُلْ الناس بالحفلِهْ، بس كريم مِش هون."
+ },
+ {
+  "key": "b11695d5a7094733",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t1",
+  "ar": "والله؟ وينها؟",
+  "sent": "والله؟ وينها؟"
+ },
+ {
+  "key": "8984eeeb32edce2a",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كريم! في هديّة إلي ولّا لأ؟",
+  "sent": "كريم! في هَدِيِّهْ إلِي ولّا لأ؟"
+ },
+ {
+  "key": "ac2206a5134a27c4",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ألو، أم سمير؟ في مشكلة! كريم ما معو العلبة.",
+  "sent": "ألو، أُمْ سمير؟ في مُشْكْلِهْ! كريم ما معو العلبِهْ."
+ },
+ {
+  "key": "dbda3e7cb69186c6",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بعد ساعة، أبو سمير بالحفلة، مع الكعكة والعلبة.",
+  "sent": "بعد ساعة، أبو سمير بالحفلِهْ، مع الكعكِهْ والعلبِهْ."
+ },
+ {
+  "key": "e52292e9f48b41e2",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "وين كانت علبة أم سمير؟",
+  "sent": "وين كانت علبة أم سمير؟"
+ },
+ {
+  "key": "f7e7b18daaf7201e",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مجد جاي على الحفلة، ومعو هديّة.",
+  "sent": "مجد جاي على الحفلِهْ، ومعو هَدِيِّهْ."
+ },
+ {
+  "key": "5407a36d5a0691bf",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "يلّا مجد! قلّي! لعبة؟",
+  "sent": "يلّا مجد! أُلِّي! لِعْبِه؟"
+ },
+ {
+  "key": "12ef1dec49b7a2ea",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "جودي فتحت الهديّة بعد الكعكة، وكانت مبسوطة كتير.",
+  "sent": "جودي فتحت اِلْهَدِيِّهْ بَعْدْ الكعكِهْ، وكانت مبسوطة كتير."
+ },
+ {
+  "key": "bf91e6451f83ed2c",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أهلا وسهلا! شو بدّك؟",
+  "sent": "أهلًا وسهلًا! شو بِدَّك؟"
+ },
+ {
+  "key": "194bee73528c0bca",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أهلا وسهلا! شو بدِّك؟",
+  "sent": "أهلًا وسهلًا! شو بِدِّك؟"
+ },
+ {
+  "key": "88a3682743fdfc07",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "آه، جاهزة. لحظة، بجيبها.",
+  "sent": "أَ، جَاهْزِه. لحظة، بجيبها."
+ },
+ {
+  "key": "6bded4f89db65d49",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "مية شيكل.",
+  "sent": "مِيِّه شيكل."
+ },
+ {
+  "key": "9f2a0904f8bac5d1",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "جودي كانت مبسوطة؟",
+  "sent": "جُودِي كانت مَبْسوطَه؟"
+ },
+ {
+  "key": "69b8b7917e34a86e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "آه، كانت مبسوطة كتير!",
+  "sent": "آ، كانت مبسوطة كتير!"
+ },
+ {
+  "key": "4ba83aea82c27036",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "الصورة؟ دوّرت عليها كتير، بس ما لقيتها.",
+  "sent": "الصورة؟ دَوَّرْتْ عَلِيهَا كْتِيرْ، بَسْ مَا لَأِيتْهَا."
+ },
+ {
+  "key": "7f90bacef6fb2c0b",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "ناولني الخبز والملح، لو سمحت.",
+  "sent": "ناولني الخُبْزْ، والمِلِحْ، لو سمحتْ."
+ },
+ {
+  "key": "6177781cc04692c2",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "يلّا، بشوفِك بكرا. وسلّميلي على إمِّك!",
+  "sent": "يلّا، بشوفِك بكرا. وسَلّْمِيلِي على إمِّك!"
+ },
+ {
+  "key": "c5e22d78c92b83d1",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "جبتلّو هديّة.",
+  "sent": "جبتلّو هَدِيِّهْ."
+ },
+ {
+  "key": "d597d0fc7b56217f",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "سميرة بعتتلي رسالة، وقلتلها أكيد.",
+  "sent": "سميرة بعتتلي رِسالِهْ، وأُلْتِلْهَا أكيد."
+ },
+ {
+  "key": "c76a4a40147888ee",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "جبتلّو هديّة، بس نسيتها بالبيت.",
+  "sent": "جبتلّو هَدِيِّهْ، بس نسيتها بالبيت."
+ },
+ {
+  "key": "8e88410a9ade4026",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "صباح الخير يا كريم! كيف كانت الحفلة؟ احكيلي!",
+  "sent": "صباح الخير يا كريم! كيف كانت الحفلة؟ احكيلي!"
+ },
+ {
+  "key": "8fa5023b0fff65ea",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "اشتريتلها فستان مع سميرة، وعجبها كتير.",
+  "sent": "اشتريتلها فستان مع سميرة، وْعَجَبْها كتير."
+ },
+ {
+  "key": "937937b727453efd",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v3",
+  "take": "t1",
+  "ar": "حلو! بعرف جودي؟",
+  "sent": "حلو! بعرف جودي؟"
+ },
+ {
+  "key": "cfa39663805b0a80",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آه! شفتها عندي بالبيت.",
+  "sent": "اَه! شفتها عِنْدِي بالبيت."
+ },
+ {
+  "key": "bea9cd38377f664d",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آه! البنت الزغيرة؟ هي كمان بتعرفني!",
+  "sent": "آه! البنت الزغيرِهْ؟ هِيِّ كمان بتعرِفني!"
+ },
+ {
+  "key": "33bd4978ad4ee8bb",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "المفتاح؟ جبتو، هون بالشنطة.",
+  "sent": "إلْمِفْتاحْ؟ جبتو، هون بالشنطة."
+ },
+ {
+  "key": "8768bc14c52ba728",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قلتلّو بكرا.",
+  "sent": "أُلْتِلُّو بكرا."
+ },
+ {
+  "key": "92d309a3ce13a971",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قلتلها بكرا.",
+  "sent": "أُلْتِلْهَا بكرا."
+ },
+ {
+  "key": "1559ef8604aaf173",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قلتلّو بكرا.",
+  "sent": "أُلْتِلُّو بكرا."
+ },
+ {
+  "key": "4f440470899e15b6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آه، عجبها كتير!",
+  "sent": "آه، عَجَبْها كتير!"
+ },
+ {
+  "key": "389ebd031b5cbe1e",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الله يسلّمِك!",
+  "sent": "الله يْسَلّْمِكْ!"
+ },
+ {
+  "key": "3d1ab2ee3040c166",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "شوف! عجبها كتير.",
+  "sent": "شوف! عَجَبْها كتير."
+ },
+ {
+  "key": "642cf8467fe99b46",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "جبتلِّك مفاجأة.",
+  "sent": "جِبْتِلِّكْ مْفَاجَأَه."
+ },
+ {
+  "key": "3385e4059b2e0ce3",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قلتلها بكرا.",
+  "sent": "أُلْتِلْهَا بكرا."
+ },
+ {
+  "key": "91e6198c24bd66e1",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "شفتها مبارح بالحفلة اللي عند كريم.",
+  "sent": "شفتها مبارح بالحفلِهْ اللي عِنْدْ كريم."
+ },
+ {
+  "key": "c12ef8d3d97f8d1e",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "جودي؟ شفتها اليوم الصبح.",
+  "sent": "جودي؟ شفتها اليوم الصُّبْحْ."
+ },
+ {
+  "key": "3a69f8c9dc5060e2",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "جبت المفتاح، بس نسيتو بالسيّارة.",
+  "sent": "جبت إلْمِفْتاحْ، بس نسيتو بالسيّارة."
+ },
+ {
+  "key": "79018900b019b7c5",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الصبح، بعكا. كريم عند أبو سمير وأم سمير.",
+  "sent": "الصُّبْحْ، بعكا. كريم عِنْدْ أبو سمير وأُمْ سمير."
+ },
+ {
+  "key": "5230a646c18abc64",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الله يسلّمِك!",
+  "sent": "الله يْسَلّْمِكْ!"
+ },
+ {
+  "key": "00835ac04feef84d",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كلّ عام وإنتِ بخير يا حبيبتي! أعطيني كريم شوي.",
+  "sent": "كُلّ عام وإنْتي بخير يا حبيبتي! أعطيني كريم شوي."
+ },
+ {
+  "key": "c530946344991407",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آه، إلك. كلّ عام وإنتِ بخير!",
+  "sent": "آه، إلِك. كُلّ عام وإنْتي بخير!"
+ },
+ {
+  "key": "401498ceb1e736cb",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مفاجأة! بعدين.",
+  "sent": "مْفَاجَأَه! بعدين."
+ },
+ {
+  "key": "1def5354677d8097",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "عجبك؟ أنا عملتها اليوم الصبح.",
+  "sent": "عَجَبَك؟ أنا عملتها اليوم الصُّبْحْ."
+ },
+ {
+  "key": "b3cde7c4f5b2b841",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "عجبِك؟ أنا عملتها اليوم الصبح.",
+  "sent": "عَجَبِك؟ أنا عملتها اليوم الصُّبْحْ."
+ },
+ {
+  "key": "2b46e89027cc1010",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "يسلمو. وكلّ عام وجودي بخير!",
+  "sent": "يسلمو. وكُلّ عام وجودي بخير!"
+ },
+ {
+  "key": "4f440f70899e2867",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آه، عجبها كتير.",
+  "sent": "آه، عَجَبْها كتير."
+ },
+ {
+  "key": "b7282c547b24a60f",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قلتلّو لمجد: الحفلة بكرا.",
+  "sent": "أُلْتِلُّو لمجد: الحفلِهْ بكرا."
+ },
+ {
+  "key": "c730c56dc4409012",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قلتلّو يوم السبت.",
+  "sent": "أُلْتِلُّو يوم السبت."
+ },
+ {
+  "key": "82a62686f8a49786",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "فستان، وعجبها كتير.",
+  "sent": "فستان، وعَجَبْها كتير."
+ },
+ {
+  "key": "39a98df034f4017b",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قلتلّو بكرا.",
+  "sent": "أُلْتِلُّو بكرا."
+ }
+]
