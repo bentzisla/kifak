@@ -711,6 +711,10 @@ items:
   he:
   - אחר הצהריים
   - בשעות אחר הצהריים
+  # The form beside العصر in the TODO(native) above; accepted, not taught (ADR 0024; Ben's report 2026-12-09).
+  acceptedVariants:
+  - بعد الظهر
+  - بعد الضهر
   pos: noun
   audio: []
   introducedIn: u11.l8

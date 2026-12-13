@@ -51,7 +51,8 @@ function LevelEnd({ level, lastUnit }: { level: LineCefrLevel; lastUnit: string 
 
   const closing = steps.findLast((step) => unitOfStep(step) === lastUnit);
   const unitLabel = unitLabelHe(lastUnit) ?? '';
-  const caption = closing?.kind === 'checkpoint' ? `נקודת הביקורת של ${unitLabel} · עברת` : `${unitLabel} · הושלמה`;
+  // The design's caption: the checkpoint that closes a level is the level's ("נקודת ביקורת של A2 · עברת").
+  const caption = closing?.kind === 'checkpoint' ? `נקודת ביקורת של ${level} · עברת` : `${unitLabel} · הושלמה`;
   const nextUnit = unitIdOf(next);
   const nextLine = levelEndNextLine({ kind: next.kind, unitLabel: nextUnit ? unitLabelHe(nextUnit) : undefined, unitTitle: nextUnit ? getUnit(nextUnit)?.titleHe : undefined });
   const art = characterImages('samira', 'celebrate');
@@ -89,7 +90,7 @@ function LevelEnd({ level, lastUnit }: { level: LineCefrLevel; lastUnit: string 
         </View>
 
         {goals.length > 0 ? (
-          <View testID="level-end-goals" style={{ marginTop: mk(12), padding: mk(12), borderRadius: mk(18), backgroundColor: 'rgba(255,255,255,0.12)', gap: mk(5) }}>
+          <View testID="level-end-goals" style={{ marginTop: mk(12), paddingVertical: mk(10), paddingHorizontal: mk(11.5), borderRadius: mk(17.5), backgroundColor: 'rgba(255,255,255,0.12)', gap: mk(4.4) }}>
             <Text accessibilityRole="header" style={{ fontFamily: fonts.fontUi[800], fontSize: mk(10.5), lineHeight: mk(16), color: white, opacity: 0.9, textAlign: textAlignStart }}>
               עכשיו אפשר
             </Text>

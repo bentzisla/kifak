@@ -11922,6 +11922,7 @@
     "heTranslit": "הֻנִּי אַאעְדִין בִּלְבֵּית.",
     "sources": [
       "u33.l4#11:say_he_to_ar",
+      "u33.l4#1:tip_card",
       "u33:grammarTip"
     ]
   },
@@ -24373,7 +24374,6 @@
     "ttsText": "فِي مَكَان فَاضِي؟",
     "heTranslit": "פִי מַכַּאן פַאצִ'י?",
     "sources": [
-      "u15.l7#2:tip_card",
       "u15.l7#3:translate_select",
       "u15.l7#4:tile_build"
     ]
@@ -29362,6 +29362,7 @@
     "ttsText": "كَرِيم أَاعِد بِلْبِيت.",
     "heTranslit": "כַּרִים אַאעֵד בִּלְבֵּית.",
     "sources": [
+      "u33.l4#1:tip_card",
       "u33:grammarTip"
     ]
   },
@@ -32929,6 +32930,7 @@
     "ttsText": "سَمِيرَه أَاعْدِه بِلْبِيت.",
     "heTranslit": "סַמִירַה אַאעְדֶה בִּלְבֵּית.",
     "sources": [
+      "u33.l4#1:tip_card",
       "u33:grammarTip"
     ]
   },
@@ -34113,7 +34115,7 @@
     "speaker": "umm_samir",
     "gender": "f",
     "sources": [
-      "u34.l6#5:tip_card"
+      "u34.l6#6:tip_card"
     ]
   },
   {
