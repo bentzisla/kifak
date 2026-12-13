@@ -76,6 +76,9 @@ document how ElevenLabs sound problems were solved").
 | هاي heard wrong in two lines; قوية in two | Per line, no row, since two spellings won once each: `هَاي` / `هايْ` (v4); `أَوِيِّه` (v4) / `أَوِيّة` (v3) | Plain in those lines; plain هاي passes in most others | u21 catch-up, Ben 2026-12-13 |
 | A long gap in شكرا! قدّيش؟ | A comma for the `!`: `شُكْرَن، أَدِّيش؟` (v4) | `شكرا!`, `شكرا،`, no mark | u21 catch-up, Ben 2026-12-13 |
 | الشقّة heard ish-shaʔʔatu in one line | Per line, no row: `الشَأَّا` on v4 (5cb7a1209136f1a4 t8); the same word passed as `الشأة` in another u21 line | `الشأة` in that line | u21 catch-up, Ben 2026-12-13 |
+| A short u or ō read as another vowel: أغنية (a), تجربة (i / a), دورة (da-ora) | The damma written out, v4: `أُغْنِيِّهْ` alone, `الأُغْنِيِهْ` in a sentence, `تَجْرُبِهْ` / `تَجْرُوبِهْ`, `بْدُورا` / `بدُورَة`, `إدُّورَة` (`respell.json` rows) | The plain words; `لُغْنِيِهْ`, `بِدورَة`, `الدُّورا` were offered and not picked | u12.l13, Ben 2026-12-13 |
+| حلو at the start of a line barely audible (`حلو! عشان العربي؟`, v3) | v4 with a full stop instead of `!`: `حِلوُ. عشان العربي?` | `حِلو!` on v3 and v4, `حِلُو!` were offered and not picked | u12.l13, Ben 2026-12-13 |
+| بالمسا at the end of a question cut off (v3, 1.2 s) | v4 `بالمَسَاءْ?` | v3 `بالمَسَاءْ؟` was offered and not picked | u12.l13, Ben 2026-12-13 |
 
 ## Open
 
