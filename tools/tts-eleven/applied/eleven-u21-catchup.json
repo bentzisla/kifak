@@ -952,5 +952,203 @@
   "take": "t0",
   "ar": "تمام، بعدين.",
   "sent": "تمام، بعدين."
+ },
+ {
+  "key": "2c21a05bfd12d012",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "فرجيني الكنزة البرتقانية.",
+  "sent": "فرجيني الكنزِهْ البُرْتُآنِيِّه."
+ },
+ {
+  "key": "01add5b3ec53ae31",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t6",
+  "ar": "تفضّل. في كمان صفرا وبرتقانية. اختار!",
+  "sent": "تفَضَّلْ. في كمان صفرا وبورْتُأانِيِّه. اختار!"
+ },
+ {
+  "key": "4b8f5b256a6b426d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تفضّلي. في كمان صفرا وبرتقانية. اختاري!",
+  "sent": "تْفَضَّلِي. في كمان صفرا وبُرْتُآنِيِّه. اختاري!"
+ },
+ {
+  "key": "c0a87aa6adf8fcce",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "شكرا! قدّيش؟",
+  "sent": "شُكْرَن، أَدِّيش؟"
+ },
+ {
+  "key": "5120724f45ae4c4c",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "مختلفة",
+  "sent": "مِخْتِلْفِهْ"
+ },
+ {
+  "key": "8aca0722638ed114",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بشع",
+  "sent": "بَشِع"
+ },
+ {
+  "key": "641b546f2bad7d0f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بشع!",
+  "sent": "بَشِع!"
+ },
+ {
+  "key": "ef976c9837f18b5e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "شوف! هاي الكنزة الجديدة.",
+  "sent": "شوف! هَاي الكنزِهْ الجديدِهْ."
+ },
+ {
+  "key": "39699b83c04bf860",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "شوفي! هاي الكنزة الجديدة.",
+  "sent": "شوفي! هايْ الكنزِهْ الجديدِهْ."
+ },
+ {
+  "key": "6c3eb5a2b2467a8d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "يعني بدّك الكنزة الحمرا؟",
+  "sent": "يعني بِدَّك الكنزِهْ الحَمْرَا؟"
+ },
+ {
+  "key": "85993ac5e3e4a737",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "يعني بدِّك الكنزة الحمرا؟",
+  "sent": "يعني بِدِّك الكنزِهْ الحَمْرا؟"
+ },
+ {
+  "key": "3df5dfaa728b51ee",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قوية",
+  "sent": "أَوِيِّه"
+ },
+ {
+  "key": "7ff7329adf0000a2",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "فقيرة",
+  "sent": "فَئيرِهْ"
+ },
+ {
+  "key": "82e9e3ed7337f1d5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t6",
+  "ar": "إمّي قوية كتير.",
+  "sent": "إمّي أَوِيّة كتير."
+ },
+ {
+  "key": "aede5c346f03064f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آه، هاي أختي. هي شاطرة كتير.",
+  "sent": "آه، هاي أُخْتِي. هِيِّهْ شاطْرِهْ كتير."
+ },
+ {
+  "key": "a9657baaf14e25b6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "ثقيل",
+  "sent": "تْإِيلْ"
+ },
+ {
+  "key": "5e4fff2141cf5aad",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "الشقة في عمارة كبيرة.",
+  "sent": "الشأة في عِمارَا كبيرِهْ."
+ },
+ {
+  "key": "456cca569ccf3b05",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "في دكّان ومطعم، والبحر قريب.",
+  "sent": "في دكّان ومطعم، والبَحْر أَرِيب."
+ },
+ {
+  "key": "f8d1ccc6b15254f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "هو شخص طيّب",
+  "sent": "هُوِّهْ شَخْصْ طيّب"
+ },
+ {
+  "key": "653ea99316c3155e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "إحنا تلت أشخاص",
+  "sent": "إحنا تُلْتْ أشخاص"
+ },
+ {
+  "key": "cc8f94efad7d6d50",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "إحنا تلت أشخاص.",
+  "sent": "إحنا تُلْتْ أشخاص."
+ },
+ {
+  "key": "1ed3d19f4ee631d4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "هو شخص طيّب.",
+  "sent": "هُوِّهْ شَخْصْ طيّب."
  }
 ]

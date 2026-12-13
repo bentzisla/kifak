@@ -573,8 +573,8 @@
  {
   "ar": "تلت",
   "heTranslit": "תֻלְת",
-  "send": "تُلْت",
-  "note": "a third; heard talt (u10 catch-up, Ben 2026-10-24). Ben approved the retake."
+  "send": "تُلْتْ",
+  "note": "a third; heard talt (u10 catch-up, Ben 2026-10-24). Ben approved the retake. u21 catch-up, Ben 2026-12-13: he picked تُلْتْ (653ea99316c3155e t1 v4, cc8f94efad7d6d50 t1 v4)."
  },
  {
   "ar": "السوق",
@@ -1668,5 +1668,71 @@
   "heTranslit": "נַאוְיֶה",
   "send": "ناوْيِة",
   "note": "u20 catch-up, Ben 2026-12-05: he picked ناوْيِة (87047f4e8aff3e4a t2 v4)."
+ },
+ {
+  "ar": "البرتقانية",
+  "heTranslit": "אִלְבֻּרְתֻאַאנִיֶּה",
+  "send": "البُرْتُآنِيِّه",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked البُرْتُآنِيِّه (2c21a05bfd12d012 t1 v4)."
+ },
+ {
+  "ar": "مختلفة",
+  "heTranslit": "מִח'ְתִלְפֶה",
+  "send": "مِخْتِلْفِهْ",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked مِخْتِلْفِهْ (5120724f45ae4c4c t2 v4)."
+ },
+ {
+  "ar": "بشع",
+  "heTranslit": "בַּשִע",
+  "send": "بَشِع",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked بَشِع (8aca0722638ed114 t1 v4, 641b546f2bad7d0f t1 v4)."
+ },
+ {
+  "ar": "الحمرا",
+  "heTranslit": "אִלְחַמְרַא",
+  "send": "الحَمْرَا",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked الحَمْرَا (6c3eb5a2b2467a8d t3 v4); الحَمْرا (85993ac5e3e4a737 t4 v3)."
+ },
+ {
+  "ar": "فقيرة",
+  "heTranslit": "פַאִירֶה",
+  "send": "فَئيرِهْ",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked فَئيرِهْ (7ff7329adf0000a2 t1 v4)."
+ },
+ {
+  "ar": "أختي",
+  "heTranslit": "אֻח'ְתִי",
+  "send": "أُخْتِي",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked أُخْتِي (aede5c346f03064f t1 v4)."
+ },
+ {
+  "ar": "ثقيل",
+  "heTranslit": "תְאִיל",
+  "send": "تْإِيلْ",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked تْإِيلْ (a9657baaf14e25b6 t3 v4)."
+ },
+ {
+  "ar": "عمارة",
+  "heTranslit": "עִמַארַה",
+  "send": "عِمارَا",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked عِمارَا (5e4fff2141cf5aad t2 v4)."
+ },
+ {
+  "ar": "والبحر",
+  "heTranslit": "וְאִלְבַּּחְר",
+  "send": "والبَحْر",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked والبَحْر (456cca569ccf3b05 t3 v4)."
+ },
+ {
+  "ar": "شخص",
+  "heTranslit": "שַח'ְץ",
+  "send": "شَخْصْ",
+  "note": "u21 catch-up, Ben 2026-12-13: he picked شَخْصْ (f8d1ccc6b15254f2 t1 v4, 1ed3d19f4ee631d4 t1 v4)."
+ },
+ {
+  "ar": "برتقانية",
+  "heTranslit": "בֻּרְתֻאַאנִיֶּה",
+  "send": "بُرْتُآنِيِّه",
+  "note": "u21 catch-up, Ben 2026-12-13: plain was heard with a for both u (bartaʔaniyye). He picked البُرْتُآنِيِّه (2c21a05bfd12d012 t1 v4) and وبُرْتُآنِيِّه (4b8f5b256a6b426d t1 v4); in a third line وبورْتُأانِيِّه (01add5b3ec53ae31 t6 v3)."
  }
 ]
