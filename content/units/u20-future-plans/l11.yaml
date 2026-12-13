@@ -1,0 +1,137 @@
+# Catch-up lesson (ADR 0023): الشهر الجاي, السنة الجاية, برّا البلاد, رح أتخرّج. Uses only u01-u20.
+# TODO(native): الشهر الجاي رح أروح برّا البلاد, السنة الجاية رح أتخرّج: natural?
+id: u20.l11
+type: intro
+titleHe: "בשנה הבאה"
+newItems:
+- c.ishahr_eljay
+- c.issane_eljaye
+- c.barra_lblaad
+- c.rah_atkharraj
+reviewItems:
+- c.usbu3_eljay
+- c.ba3d_bukra
+- c.rah_arooh
+- c.shu_nawi
+- c.inshallah
+- w.ba7r
+- w.seef
+- w.baadeen
+- w.blaad
+- w.barra
+exercises:
+- kind: intro_card
+  item: c.ishahr_eljay
+- kind: intro_card
+  item: c.issane_eljaye
+- kind: listen_select
+  prompt: c.issane_eljaye
+  options:
+  - בשנה הבאה
+  - בחודש הבא
+  - בשבוע הבא
+  - מחרתיים
+  answer: 0
+- kind: intro_card
+  item: c.barra_lblaad
+- kind: tip_card
+  titleHe: "הבא, הבאה"
+  bodyHe: "{ar:الأسبوع الجاي} = בשבוע הבא, {ar:الشهر الجاي} = בחודש הבא. {ar:سنة} היא נקבה, ולכן {ar:السنة الجاية}. ו{ar:برّا البلاد} = בחוץ לארץ."
+  examples:
+  - ar: الشهر الجاي
+    heTranslit: אִשַּהְר אִלְגַ'אי
+  - ar: السنة الجاية
+    heTranslit: אִסַּנֶה אִלְגַ'איֶה
+- kind: tile_build
+  promptHe: בחודש הבא אני אסע לחוץ לארץ.
+  answer:
+    ar: الشهر الجاي رح أروح برّا البلاد.
+    heTranslit: אִשַּהְר אִלְגַ'אי רַח אַרוּח בַּרַּא אִלְבְּלַאד.
+  distractors:
+  - السنة
+  - بحر
+  - جوّا
+- kind: intro_card
+  item: c.rah_atkharraj
+- kind: listen_select
+  prompt: c.rah_atkharraj
+  options:
+  - אני אלך
+  - אני אסיים את הלימודים
+  - אני אשחה
+  - אני אחזור הביתה
+  answer: 1
+- kind: fill_gap
+  meaningHe: אני אסע לחוץ לארץ בקיץ.
+  sentence:
+    ar: رح أروح برّا البلاد بالصيف.
+    heTranslit: רַח אַרוּח בַּרַּא אִלְבְּלַאד בִּצֵּיף.
+  gapIndex: 2
+  options:
+  - برّا
+  - جوّا
+  - تحت
+  answer: 0
+  explainHe: "{ar:برّا البلاد} = בחוץ לארץ."
+- kind: say_he_to_ar
+  promptHe: בחודש הבא אני אלך לים.
+  target:
+    ar: الشهر الجاي رح أروح على البحر.
+    heTranslit: אִשַּהְר אִלְגַ'אי רַח אַרוּח עַלַא אִלְבַּחְר.
+- kind: say_he_to_ar
+  promptHe: בשנה הבאה אני אסיים את הלימודים.
+  target:
+    ar: السنة الجاية رح أتخرّج.
+    heTranslit: אִסַּנֶה אִלְגַ'איֶה רַח אַתְח'ַרַּג'.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: الشهر الجاي
+      heTranslit: אִשַּהְר אִלְגַ'אי
+    he: בחודש הבא
+  - ar:
+      ar: السنة الجاية
+      heTranslit: אִסַּנֶה אִלְגַ'איֶה
+    he: בשנה הבאה
+  - ar:
+      ar: الأسبوع الجاي
+      heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי
+    he: בשבוע הבא
+  - ar:
+      ar: بعد بكرا
+      heTranslit: בַּעְד בֻּכְּרַא
+    he: מחרתיים
+- kind: speak
+  target:
+    ar: رح أتخرّج، إن شاء الله!
+    heTranslit: רַח אַתְח'ַרַּג', אִנְשַאלְלַה!
+  promptHe: "{אמור|אמרי} בקול: אני אסיים את הלימודים, אם ירצה השם!"
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: شو ناوي؟ / شو ناوية؟
+      heTranslit: שוּ נַאוִי? / שוּ נַאוְיֶה?
+      byGender:
+        m:
+          ar: شو ناوي؟
+          heTranslit: שוּ נַאוִי?
+        f:
+          ar: شو ناوية؟
+          heTranslit: שוּ נַאוְיֶה?
+  - speaker: user
+    text:
+      ar: السنة الجاية رح أتخرّج.
+      heTranslit: אִסַּנֶה אִלְגַ'איֶה רַח אַתְח'ַרַּג'.
+    userTask: say
+    hintHe: 'בשנה הבאה אני אסיים את הלימודים.'
+  - speaker: samira
+    text:
+      ar: وبعدين؟
+      heTranslit: וּבַּעְדֵין?
+  - speaker: user
+    text:
+      ar: رح أروح برّا البلاد، إن شاء الله.
+      heTranslit: רַח אַרוּח בַּרַּא אִלְבְּלַאד, אִנְשַאלְלַה.
+    userTask: speak
+    hintHe: 'אסע לחוץ לארץ, אם ירצה השם.'

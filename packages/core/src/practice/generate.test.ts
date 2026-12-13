@@ -46,6 +46,7 @@ const REFERENT = [
   'w.taweel', 'w.qaseer', 'w.jdeed', 'w.adeem', 'w.ahmar', 'w.azraq', 'w.akhdar', 'w.aswad', 'w.abyad', 'w.kbeer', 'w.zghir', 'w.zaaki', 'w.helw',
   'w.3atlaan', 'w.shaghghaal', 'w.kharbaan', 'w.maqtoo3', 'c.mish_mneeh', 'c.mish_jaay',
   'w.shatir', 'w.hadi', 'w.kaslaan', 'w.latif', 'w.zameel', 'w.mudeer', 'w.jaar',
+  'w.malyaan', 'w.waati', // catch-up adjectives (ADR 0023); w.raa2e3 (u28) joins when u28's catch-up ships
   // the Arabic ending is the listener's, while the Hebrew verb was the speaker's (CD-07, CC-2002)
   'c.boo3dak', 'c.ma_bisma3ak', 'c.ana_ma3ak', 'c.elbaqiyye_b7ayatak',
   // formulas the learner says to someone: the ending follows the listener, so "A / B" with "(לגבר) / (לאישה)" (D12)

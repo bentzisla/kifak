@@ -577,3 +577,333 @@ items:
   - u21
   reviewStatus: native_approved
   reviewedBy: teacher-galilee
+# TODO(native): جاكيت גַ'אכֵּית (זכר) = מעיל / ג'קט. או جاكيتة? ולמעיל חורף كبّوت?
+# TODO(native): جرابات ג'רַאבַּאת (רבים) = גרביים. كلسات נשמע בלבנון; גם אצלנו?
+# TODO(native): طاقية טַאאִיֶּה (ق כ-ʔ) = כובע. ולכובע עם שוליים برنيطة?
+# TODO(native): نظّارات נַטּ'ַארַאת (כמו אצל המורה, نظّارات شمس) לזוג משקפיים אחד; نظّارة ביחיד נשמע גם. ظ נשמעת כאן ḍ?
+# TODO(native): زهري / زهرية ו-برتقاني / برتقانية: נקבה עם ـية (الكنزة الزهرية), או שהצבע לא משתנה (كنزة زهري)? הצורה שלא משתנה מתקבלת בתרגילים.
+# TODO(native): فرجيني פַרְגִ'ינִי זהה לגבר ולאישה (כמו أعطيني). נכון?
+# TODO(native): شبّ שַבּ / صبيّة צַבִּיֶּה = "בחור / בחורה" (צעירים, לא ילדים). נכון גם בפנייה (يا شبّ)?
+- id: w.shabb
+  kind: word
+  importance: 2
+  text:
+    ar: شبّ
+    heTranslit: שַבּ
+  he:
+  - בחור
+  pos: noun
+  audio: []
+  introducedIn: u21.l10
+  tags:
+  - u21
+  reviewStatus: draft
+- id: w.sabiyye
+  kind: word
+  importance: 2
+  text:
+    ar: صبيّة
+    heTranslit: צַבִּיֶּה
+  he:
+  - בחורה
+  pos: noun
+  audio: []
+  introducedIn: u21.l10
+  tags:
+  - u21
+  reviewStatus: draft
+- id: w.awi
+  kind: word
+  importance: 3
+  text:
+    ar: قوي / قوية
+    heTranslit: אַוִי / אַוִיֶּה
+    byGender:
+      m:
+        ar: قوي
+        heTranslit: אַוִי
+      f:
+        ar: قوية
+        heTranslit: אַוִיֶּה
+  he:
+  - חזק
+  - חזקה
+  pos: adj
+  audio: []
+  introducedIn: u21.l10
+  tags:
+  - u21
+  reviewStatus: draft
+- id: w.da3eef
+  kind: word
+  importance: 3
+  text:
+    ar: ضعيف / ضعيفة
+    heTranslit: צ'עִיף / צ'עִיפֶה
+    byGender:
+      m:
+        ar: ضعيف
+        heTranslit: צ'עִיף
+      f:
+        ar: ضعيفة
+        heTranslit: צ'עִיפֶה
+  he:
+  - חלש
+  - חלשה
+  pos: adj
+  audio: []
+  introducedIn: u21.l10
+  tags:
+  - u21
+  reviewStatus: draft
+- id: w.ghani
+  kind: word
+  importance: 3
+  text:
+    ar: غني / غنية
+    heTranslit: ע'ַנִי / ע'ַנִיֶּה
+    byGender:
+      m:
+        ar: غني
+        heTranslit: ע'ַנִי
+      f:
+        ar: غنية
+        heTranslit: ע'ַנִיֶּה
+  he:
+  - עשיר
+  - עשירה
+  pos: adj
+  audio: []
+  introducedIn: u21.l10
+  tags:
+  - u21
+  reviewStatus: draft
+- id: w.faqeer
+  kind: word
+  importance: 3
+  text:
+    ar: فقير / فقيرة
+    heTranslit: פַאִיר / פַאִירֶה
+    byGender:
+      m:
+        ar: فقير
+        heTranslit: פַאִיר
+      f:
+        ar: فقيرة
+        heTranslit: פַאִירֶה
+  he:
+  - עני
+  - ענייה
+  pos: adj
+  audio: []
+  introducedIn: u21.l10
+  tags:
+  - u21
+  reviewStatus: draft
+# TODO(native): انتقلت אִנְתַאַלְת = "עברתי (דירה)", ואחריו على (انتقلت على حيفا). בפה אולי نقلت נַאַלְת נפוץ יותר; שתיהן מתקבלות.
+- id: c.intaalt
+  kind: chunk
+  importance: 3
+  text:
+    ar: انتقلت
+    heTranslit: אִנְתַאַלְת
+  he:
+  - עברתי (דירה)
+  - עברת (דירה, לגבר)
+  pos: verb
+  acceptedVariants:
+  - نقلت
+  hearAlso:
+  - ar: نقلت
+    heTranslit: נַאַלְת
+    region: נשמע גם, באותה משמעות
+  audio: []
+  introducedIn: u21.l11
+  tags:
+  - u21
+  reviewStatus: draft
+- id: w.3imara
+  kind: word
+  importance: 3
+  text:
+    ar: عمارة
+    heTranslit: עִמַארַה
+  he:
+  - בניין
+  pos: noun
+  audio: []
+  introducedIn: u21.l11
+  tags:
+  - u21
+  reviewStatus: draft
+- id: w.hawaleen
+  kind: word
+  importance: 3
+  text:
+    ar: حوالين
+    heTranslit: חַוַאלֵין
+  he:
+  - מסביב
+  - מסביב ל־
+  pos: prep
+  audio: []
+  introducedIn: u21.l11
+  tags:
+  - u21
+  reviewStatus: draft
+- id: w.saree3
+  kind: word
+  importance: 3
+  text:
+    ar: سريع / سريعة
+    heTranslit: סַרִיע / סַרִיעַה
+    byGender:
+      m:
+        ar: سريع
+        heTranslit: סַרִיע
+      f:
+        ar: سريعة
+        heTranslit: סַרִיעַה
+  he:
+  - מהיר
+  - מהירה
+  pos: adj
+  audio: []
+  introducedIn: u21.l11
+  tags:
+  - u21
+  reviewStatus: draft
+# TODO(native): بطيء בַּטִיא / بطيئة בַּטִיאַה. כך אומרים בפה, או مش سريع?
+- id: w.bate2
+  kind: word
+  importance: 4
+  text:
+    ar: بطيء / بطيئة
+    heTranslit: בַּטִיא / בַּטִיאַה
+    byGender:
+      m:
+        ar: بطيء
+        heTranslit: בַּטִיא
+      f:
+        ar: بطيئة
+        heTranslit: בַּטִיאַה
+  he:
+  - איטי
+  - איטית
+  pos: adj
+  acceptedVariants:
+  - بطيئ
+  - بطي
+  audio: []
+  introducedIn: u21.l11
+  tags:
+  - u21
+  reviewStatus: draft
+- id: w.khafeef
+  kind: word
+  importance: 3
+  text:
+    ar: خفيف / خفيفة
+    heTranslit: ח'ַפִיף / ח'ַפִיפֶה
+    byGender:
+      m:
+        ar: خفيف
+        heTranslit: ח'ַפִיף
+      f:
+        ar: خفيفة
+        heTranslit: ח'ַפִיפֶה
+  he:
+  - קל (במשקל)
+  - קלה (במשקל)
+  pos: adj
+  audio: []
+  introducedIn: u21.l11
+  tags:
+  - u21
+  reviewStatus: draft
+# TODO(native): ثقيل תְאִיל בכתיב השורש (כמו ثاني, ثلاثة); تقيل מתקבל. נכון לכתוב ث?
+- id: w.taqeel
+  kind: word
+  importance: 3
+  text:
+    ar: ثقيل / ثقيلة
+    heTranslit: תְאִיל / תְאִילֶה
+    byGender:
+      m:
+        ar: ثقيل
+        heTranslit: תְאִיל
+      f:
+        ar: ثقيلة
+        heTranslit: תְאִילֶה
+  he:
+  - כבד
+  - כבדה
+  pos: adj
+  acceptedVariants:
+  - تقيل
+  - تقيلة
+  audio: []
+  introducedIn: u21.l11
+  tags:
+  - u21
+  reviewStatus: draft
+# ADR 0023 catch-up (u21.l12): مليان, واطي, شخص, أشخاص.
+- id: w.malyaan
+  kind: word
+  importance: 2
+  text:
+    ar: مليان / مليانة
+    heTranslit: מַלְיַאן / מַלְיַאנֶה
+  he:
+  - מלא / מלאה
+  pos: adj
+  audio: []
+  introducedIn: u21.l12
+  tags:
+  - u21
+  reviewStatus: draft
+# TODO(native): واطي / واطية "low": וַאטִי / וַאטְיֶה as written?
+- id: w.waati
+  kind: word
+  importance: 3
+  text:
+    ar: واطي / واطية
+    heTranslit: וַאטִי / וַאטְיֶה
+  he:
+  - נמוך / נמוכה
+  pos: adj
+  audio: []
+  introducedIn: u21.l12
+  tags:
+  - u21
+  reviewStatus: draft
+- id: w.shakhs
+  kind: word
+  importance: 3
+  text:
+    ar: شخص
+    heTranslit: שַח'ְץ
+  he:
+  - אדם
+  - איש
+  pos: noun
+  audio: []
+  introducedIn: u21.l12
+  tags:
+  - u21
+  reviewStatus: draft
+# TODO(native): أشخاص after a number (تلت أشخاص), beside ناس for "people" in general: right split?
+- id: w.ashkhaas
+  kind: word
+  importance: 3
+  text:
+    ar: أشخاص
+    heTranslit: אַשְח'ַאץ
+  he:
+  - אנשים (אחרי מספר)
+  pos: noun
+  audio: []
+  introducedIn: u21.l12
+  tags:
+  - u21
+  reviewStatus: draft
