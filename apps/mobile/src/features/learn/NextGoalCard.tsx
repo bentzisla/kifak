@@ -40,7 +40,7 @@ export function NextGoalCard() {
         paddingBottom: mk(11.5),
         paddingHorizontal: mk(13),
         borderRadius: mk(19),
-        backgroundColor: c.warningSoft,
+        backgroundColor: c.markSoft,
         opacity: pressed ? 0.85 : 1,
       })}
     >
@@ -50,10 +50,10 @@ export function NextGoalCard() {
           importantForAccessibility="no"
           style={{ width: mk(10), height: mk(10), marginHorizontal: mk(1.5), transform: [{ rotate: '45deg' }], backgroundColor: c.bg, borderWidth: 2.5, borderColor: c.text }}
         />
-        <Text style={{ flex: 1, fontFamily: fonts.fontUi[800], fontSize: mk(10.2), lineHeight: mk(14.5), color: c.onWarningSoft, textAlign: textAlignStart }}>
+        <Text style={{ flex: 1, fontFamily: fonts.fontUi[800], fontSize: mk(10.2), lineHeight: mk(14.5), color: c.onMarkSoft, textAlign: textAlignStart }}>
           {`היעד הבא בדיבור · ${goal.goal.level}`}
         </Text>
-        <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(10.2), lineHeight: mk(14.5), color: c.onWarningSoft }}>{left}</Text>
+        <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(10.2), lineHeight: mk(14.5), color: c.onMarkSoft }}>{left}</Text>
       </View>
       <Text style={{ marginTop: mk(3), fontFamily: fonts.fontUi[800], fontSize: mk(14.2), lineHeight: mk(19.7), color: c.text, textAlign: textAlignStart, writingDirection: 'rtl' }}>
         {goal.goal.he}

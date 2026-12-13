@@ -182,8 +182,8 @@
  {
   "ar": "تعمل",
   "heTranslit": "תִעְמַל",
-  "send": "تيعمل",
-  "note": "she / you do; read as ta'mal (u23) u33 2026-11-06: every vowelled spelling (تِعْمَل, تِعْمَلْ) was still heard ta3mal; the long-i spelling تيعمل was picked (Ben).",
+  "send": "تِعْمَل",
+  "note": "she / you do; read as ta'mal (u23) u33 2026-11-06: every vowelled spelling (تِعْمَل, تِعْمَلْ) was still heard ta3mal; the long-i spelling تيعمل was picked (Ben). u20 catch-up, Ben 2026-12-05: he picked تِعْمَل (bccc0a320a19a777 t1 v4).",
   "heard": true
  },
  {
@@ -1638,5 +1638,35 @@
   "heTranslit": "תַרְכַת",
   "send": "تَرْكَتْ",
   "note": "u18 catch-up, Ben 2026-11-29/12-02: he picked تَرْكَتْ (421c177bfe04ad0d t1 v4)."
+ },
+ {
+  "ar": "الطقس",
+  "heTranslit": "אִטַּאְס",
+  "send": "الطَّأْس",
+  "note": "u20 catch-up, Ben 2026-12-05: he picked الطَّأْس (e7029f20a499b9b3 t1 v4, 24fcd8136ecf73f7 t1 v4, d4633a9b7184d09a t1 v4); الطأس (068eb0e067b01353 t6 v3)."
+ },
+ {
+  "ar": "غيم",
+  "heTranslit": "ע'ֵים",
+  "send": "غِيم",
+  "note": "u20 catch-up, Ben 2026-12-05: he picked غِيم (b48757a1499ce277 t5 v3)."
+ },
+ {
+  "ar": "فندق",
+  "heTranslit": "פֻנְדֻא",
+  "send": "فُنْدُءْ",
+  "note": "u20 catch-up, Ben 2026-12-05: he picked فُنْدُءْ (6da392ab01acbf47 t1 v4, e47a5580b6113706 t4 v3)."
+ },
+ {
+  "ar": "الفندق",
+  "heTranslit": "אִלְפֻנְדֻא",
+  "send": "إلْفُنْدُءْ",
+  "note": "u20 catch-up, Ben 2026-12-05: he picked إلْفُنْدُءْ (86da72b2b5277f60 t2 v4); الفُنْدُءْ (59b8bcab4100b666 t1 v4)."
+ },
+ {
+  "ar": "ناوية",
+  "heTranslit": "נַאוְיֶה",
+  "send": "ناوْيِة",
+  "note": "u20 catch-up, Ben 2026-12-05: he picked ناوْيِة (87047f4e8aff3e4a t2 v4)."
  }
 ]

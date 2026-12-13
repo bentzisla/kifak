@@ -12,7 +12,7 @@ export type WhatsNewEntry = { version: string; date: string; items: string[] };
  */
 export const whatsNew: WhatsNewEntry[] = [
   {
-    version: '1.10.89',
+    version: '1.10.94',
     date: '2026-12-05',
     items: ['שישה שיעורי השלמה חדשים ביחידות 7, 8, 10, 11, 12 ו-34, עם 22 מילים וביטויים לדיבור, כמו {ar:لمين؟}, {ar:بيستاهل}, {ar:آخر فترة}, {ar:هوايتي} ו{ar:طريقة}. הם מופיעים בסוף היחידה, גם אם כבר סיימת אותה'],
   },
