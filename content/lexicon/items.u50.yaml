@@ -415,7 +415,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u50.l6
+  introducedIn: u50.l16
   tags:
   - u50
   reviewStatus: draft
@@ -430,7 +430,7 @@ items:
   importance: 3
   pos: adj
   audio: []
-  introducedIn: u50.l6
+  introducedIn: u50.l16
   tags:
   - u50
   reviewStatus: draft
@@ -445,7 +445,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u50.l6
+  introducedIn: u50.l16
   tags:
   - u50
   reviewStatus: draft
@@ -460,7 +460,7 @@ items:
   importance: 3
   pos: phrase
   audio: []
-  introducedIn: u50.l6
+  introducedIn: u50.l16
   tags:
   - u50
   reviewStatus: draft
@@ -474,7 +474,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u50.l6
+  introducedIn: u50.l16
   tags:
   - u50
   reviewStatus: draft
@@ -516,7 +516,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u50.l7
+  introducedIn: u50.l17
   tags:
   - u50
   reviewStatus: draft
@@ -530,7 +530,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u50.l7
+  introducedIn: u50.l17
   tags:
   - u50
   reviewStatus: draft
@@ -545,7 +545,7 @@ items:
   importance: 2
   pos: verb
   audio: []
-  introducedIn: u50.l7
+  introducedIn: u50.l6
   tags:
   - u50
   reviewStatus: draft
@@ -559,7 +559,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u50.l7
+  introducedIn: u50.l17
   tags:
   - u50
   reviewStatus: draft
@@ -573,7 +573,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u50.l7
+  introducedIn: u50.l17
   tags:
   - u50
   reviewStatus: draft
@@ -591,7 +591,7 @@ items:
     heTranslit: קַרְצ'
     region: גם כך אומרים, עם ק, כמו במילים "גבוהות"
   audio: []
-  introducedIn: u50.l7
+  introducedIn: u50.l17
   tags:
   - u50
   reviewStatus: draft
@@ -605,7 +605,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u50.l8
+  introducedIn: u50.l18
   tags:
   - u50
   reviewStatus: draft
@@ -620,7 +620,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u50.l8
+  introducedIn: u50.l18
   tags:
   - u50
   reviewStatus: draft
@@ -634,7 +634,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u50.l8
+  introducedIn: u50.l18
   tags:
   - u50
   reviewStatus: draft
@@ -648,7 +648,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u50.l8
+  introducedIn: u50.l18
   tags:
   - u50
   reviewStatus: draft
@@ -663,7 +663,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u50.l8
+  introducedIn: u50.l18
   tags:
   - u50
   reviewStatus: draft
@@ -678,7 +678,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u50.l8
+  introducedIn: u50.l18
   tags:
   - u50
   reviewStatus: draft
@@ -692,7 +692,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u50.l8
+  introducedIn: u50.l18
   tags:
   - u50
   reviewStatus: draft
@@ -707,7 +707,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u50.l9
+  introducedIn: u50.l19
   tags:
   - u50
   reviewStatus: draft
@@ -721,7 +721,7 @@ items:
   importance: 2
   pos: verb
   audio: []
-  introducedIn: u50.l9
+  introducedIn: u50.l6
   tags:
   - u50
   reviewStatus: draft
@@ -735,7 +735,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u50.l9
+  introducedIn: u50.l19
   tags:
   - u50
   reviewStatus: draft
@@ -749,7 +749,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u50.l9
+  introducedIn: u50.l19
   tags:
   - u50
   reviewStatus: draft
@@ -767,7 +767,7 @@ items:
     heTranslit: קַאנוּן
     region: גם כך אומרים, עם ק, כמו במילים "גבוהות"
   audio: []
-  introducedIn: u50.l9
+  introducedIn: u50.l6
   tags:
   - u50
   reviewStatus: draft
@@ -781,7 +781,7 @@ items:
   importance: 2
   pos: verb
   audio: []
-  introducedIn: u50.l9
+  introducedIn: u50.l6
   tags:
   - u50
   reviewStatus: draft
@@ -796,7 +796,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u50.l9
+  introducedIn: u50.l6
   tags:
   - u50
   reviewStatus: draft
