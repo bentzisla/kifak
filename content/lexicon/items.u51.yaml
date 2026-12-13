@@ -332,7 +332,7 @@ items:
   importance: 2
   pos: adj
   audio: []
-  introducedIn: u51.l6
+  introducedIn: u51.l16
   tags:
   - u51
   reviewStatus: draft
@@ -346,7 +346,7 @@ items:
   importance: 2
   pos: adj
   audio: []
-  introducedIn: u51.l6
+  introducedIn: u51.l16
   tags:
   - u51
   reviewStatus: draft
@@ -360,7 +360,7 @@ items:
   importance: 2
   pos: phrase
   audio: []
-  introducedIn: u51.l6
+  introducedIn: u51.l16
   tags:
   - u51
   reviewStatus: draft
@@ -374,7 +374,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l6
+  introducedIn: u51.l16
   tags:
   - u51
   reviewStatus: draft
@@ -402,7 +402,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l6
+  introducedIn: u51.l16
   tags:
   - u51
   reviewStatus: draft
@@ -416,7 +416,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l7
+  introducedIn: u51.l17
   tags:
   - u51
   reviewStatus: draft
@@ -431,7 +431,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l7
+  introducedIn: u51.l17
   tags:
   - u51
   reviewStatus: draft
@@ -446,7 +446,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l7
+  introducedIn: u51.l17
   tags:
   - u51
   reviewStatus: draft
@@ -460,7 +460,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l7
+  introducedIn: u51.l17
   tags:
   - u51
   reviewStatus: draft
@@ -474,7 +474,7 @@ items:
   importance: 2
   pos: adj
   audio: []
-  introducedIn: u51.l7
+  introducedIn: u51.l6
   tags:
   - u51
   reviewStatus: draft
@@ -488,7 +488,7 @@ items:
   importance: 2
   pos: adj
   audio: []
-  introducedIn: u51.l7
+  introducedIn: u51.l6
   tags:
   - u51
   reviewStatus: draft
@@ -503,7 +503,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l8
+  introducedIn: u51.l18
   tags:
   - u51
   reviewStatus: draft
@@ -517,7 +517,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l8
+  introducedIn: u51.l18
   tags:
   - u51
   reviewStatus: draft
@@ -531,7 +531,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l8
+  introducedIn: u51.l18
   tags:
   - u51
   reviewStatus: draft
@@ -546,7 +546,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l8
+  introducedIn: u51.l18
   tags:
   - u51
   reviewStatus: draft
@@ -560,7 +560,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l8
+  introducedIn: u51.l18
   tags:
   - u51
   reviewStatus: draft
@@ -574,7 +574,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u51.l8
+  introducedIn: u51.l18
   tags:
   - u51
   reviewStatus: draft
@@ -589,7 +589,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u51.l8
+  introducedIn: u51.l6
   tags:
   - u51
   reviewStatus: draft
@@ -603,7 +603,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u51.l9
+  introducedIn: u51.l19
   tags:
   - u51
   reviewStatus: draft
@@ -618,7 +618,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u51.l9
+  introducedIn: u51.l19
   tags:
   - u51
   reviewStatus: draft
@@ -632,7 +632,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l9
+  introducedIn: u51.l19
   tags:
   - u51
   reviewStatus: draft
@@ -647,7 +647,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l9
+  introducedIn: u51.l19
   tags:
   - u51
   reviewStatus: draft
@@ -661,7 +661,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u51.l9
+  introducedIn: u51.l19
   tags:
   - u51
   reviewStatus: draft
@@ -675,7 +675,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u51.l9
+  introducedIn: u51.l19
   tags:
   - u51
   reviewStatus: draft
@@ -689,7 +689,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l9
+  introducedIn: u51.l19
   tags:
   - u51
   reviewStatus: draft
@@ -703,7 +703,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l10
+  introducedIn: u51.l20
   tags:
   - u51
   reviewStatus: draft
@@ -717,7 +717,7 @@ items:
   importance: 2
   pos: verb
   audio: []
-  introducedIn: u51.l10
+  introducedIn: u51.l6
   tags:
   - u51
   reviewStatus: draft
@@ -731,7 +731,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l10
+  introducedIn: u51.l20
   tags:
   - u51
   reviewStatus: draft
@@ -745,7 +745,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l10
+  introducedIn: u51.l20
   tags:
   - u51
   reviewStatus: draft
@@ -759,7 +759,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l10
+  introducedIn: u51.l20
   tags:
   - u51
   reviewStatus: draft
@@ -773,7 +773,7 @@ items:
   importance: 2
   pos: verb
   audio: []
-  introducedIn: u51.l10
+  introducedIn: u51.l6
   tags:
   - u51
   reviewStatus: draft
@@ -787,7 +787,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l10
+  introducedIn: u51.l20
   tags:
   - u51
   reviewStatus: draft
