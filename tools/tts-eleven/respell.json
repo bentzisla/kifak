@@ -2076,5 +2076,31 @@
   "send": "لَئيتْها",
   "heard": true,
   "note": "I found it (f). لَأِيتْهَا, لَأَيْتْها and لَئِيتْهَا lost on v4; لَئيتْها won alone on v3 (69cb019c691ad411 t12), لَأِيتْهَا in وما لقيتها on v3 (8755c3e6801e6ad8 t4); at the start of لقيتها تحت الكرسي every spelling was heard la'itha or la'aytaha (u35 r1-r5, Ben 2026-12-02 to 2026-12-07). In that sentence لَئيتْها، with a comma won on v4 (4147b0cf8baf61c7 t12; u35 r6, Ben 2026-12-07). Alone, send it to v3; at the start of a sentence, a comma after it."
+ },
+ {
+  "ar": "هديّة",
+  "heTranslit": "הַדִיֶּה",
+  "send": "هَدِيِّهْ",
+  "heard": true,
+  "note": "a gift. Half-vowelled هديِّهْ was heard hadayye in 7 lines of u35, five voices, both models (Ben 2026-12-13); the full هَدِيِّهْ won 3 times (2d18195bfe1ba09e t2, ad4afc6b0e59dff4 t1, 3c1d8b4b92c6dba7 t7; u35 r1-r3)."
+ },
+ {
+  "ar": "الهديّة",
+  "heTranslit": "אִלְהַדִיֶּה",
+  "send": "اِلْهَدِيِّهْ",
+  "note": "the gift; as هديّة (u35, Ben 2026-12-13: heard il-hadiya with the stress on the first ha). Not heard yet in this spelling."
+ },
+ {
+  "ar": "مشكلة",
+  "heTranslit": "מֻשְכְּלֶה",
+  "send": "مُشْكْلِهْ",
+  "heard": true,
+  "note": "a problem; heard with the stress on ka (u35 ac2206a5134a27c4, Ben 2026-12-13). مُشْكْلِهْ won twice in u34."
+ },
+ {
+  "ar": "المشكلة",
+  "heTranslit": "אִלְמֻשְכְּלֶה",
+  "send": "اِلْمُشْكْلِهْ",
+  "note": "the problem; as مشكلة. Not heard yet in this spelling."
  }
 ]
