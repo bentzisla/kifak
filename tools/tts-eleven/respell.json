@@ -2270,5 +2270,19 @@
   "send": "آلوا",
   "heard": false,
   "note": "they said. By analogy with قال sent آل and قالت sent آلَتْ, which Ben picked (u18): --qaf alone sends أالوا, the أا spelling he did not choose for قال (FIXES.md: أ before a long vowel comes out wrong). u18's one-word line passed as plain قالوا and is applied. u38.l18 كلّ الناس قالوا (2026-12-14). Not heard yet."
+ },
+ {
+  "ar": "أهلا",
+  "heTranslit": "אַהְלַן",
+  "send": "أهلًا",
+  "heard": true,
+  "note": "welcome / hi. Ben picked أهلًا وسهلًا with tanween in u35 rest5 (bf91e6451f83ed2c t1, 194bee73528c0bca t1, v4; 2026-12-13) where the plain spelling was heard wrong; the row went in with his yes (2026-12-14)."
+ },
+ {
+  "ar": "وسهلا",
+  "heTranslit": "וּסַהְלַן",
+  "send": "وسهلًا",
+  "heard": true,
+  "note": "(and) welcome. Ben picked أهلًا وسهلًا with tanween in u35 rest5 (bf91e6451f83ed2c t1, 194bee73528c0bca t1, v4; 2026-12-13) where the plain spelling was heard wrong; the row went in with his yes (2026-12-14)."
  }
 ]
