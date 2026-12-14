@@ -133,7 +133,7 @@ exercises:
     ar: ما فهمت. كمان مرّة
     heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה
 - kind: type_ar
-  promptHe: "{כתוב|כתבי}: עוד פעם"
+  promptHe: עוד פעם
   answers:
   - كمان مرّة
   - كمان مرة

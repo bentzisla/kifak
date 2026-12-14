@@ -47,7 +47,7 @@ items:
     ar: روحوا
     heTranslit: רוּחוּ
   he:
-  - לכו
+  - לכו!
   importance: 2
   pos: verb
   audio: []
@@ -61,7 +61,7 @@ items:
     ar: تعالوا
     heTranslit: תַעַאלוּ
   he:
-  - בואו
+  - בואו!
   importance: 1
   pos: verb
   audio: []
@@ -75,7 +75,7 @@ items:
     ar: اقعدوا
     heTranslit: אֻאְעֹדוּ
   he:
-  - שבו
+  - שבו!
   importance: 2
   pos: verb
   audio: []

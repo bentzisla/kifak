@@ -79,7 +79,7 @@ exercises:
     ar: هيك هيك
     heTranslit: הֵיכּ הֵיכּ
 - kind: type_ar
-  promptHe: "{כתוב|כתבי}: ביי"
+  promptHe: ביי
   answers:
   - باي
   answersTranslit:
@@ -121,7 +121,7 @@ exercises:
     heTranslit: מְנִיח, אִלְחַמְדִלְלַה
   - ar: هيك هيك
     heTranslit: הֵיכּ הֵיכּ
-  promptHe: סמירה שואלת מה המצב. {ענה|עני} לה.
+  promptHe: 'סמירה שואלת מה המצב. {ענה|עני} לה: הכל בסדר, או: ככה ככה.'
 - kind: say_he_to_ar
   promptHe: "{שאל|שאלי} את אבו סמיר: מה העניינים?"
   target:

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ArText, CourseBundle, Exercise, Lesson, LexiconItem } from '@app/content-schema';
 import course from '../../../../generated/content/course.json';
-import { accuracyBandLineHe, sayableSentence, worthAnotherLook } from './lessonRecap';
+import { accuracyBandLineHe, learnedWords, sayableSentence, worthAnotherLook } from './lessonRecap';
 import { accuracyBandOf } from './report';
 
 const bundle = course as unknown as CourseBundle;
@@ -123,6 +123,33 @@ describe('worthAnotherLook', () => {
     const all = Object.keys(lex).map((itemId) => ({ itemId, grade: 'again' as const }));
     expect(worthAnotherLook(all, lex)).toHaveLength(5);
     expect(worthAnotherLook(all, lex, 2)).toHaveLength(2);
+  });
+});
+
+describe('learnedWords', () => {
+  const lex: Record<string, LexiconItem> = {
+    'g.rule': item('g.rule', 'grammar', ar('بشوفك · بشوفو'), ['"אותך" ו"אותו" הן סיומת.\n{ar:بشوف} = אני רואה']),
+    'c.a': item('c.a', 'chunk', ar('بشوفك'), ['אני רואה אותך']),
+    'w.b': item('w.b', 'word', ar('ب'), ['ב']),
+    'f.c': item('f.c', 'frame', ar('بدّي ___'), ['אני רוצה ___']),
+  };
+  it('lists the new words, chunks and frames in the lesson order', () => {
+    expect(learnedWords(['c.a', 'w.b', 'f.c'], lex).map((i) => i.id)).toEqual(['c.a', 'w.b', 'f.c']);
+  });
+  it('leaves out a grammar item (a rule with an explanation, not a row of a word list) and an unknown id', () => {
+    expect(learnedWords(['g.rule', 'c.a', 'w.zzz', 'w.b'], lex).map((i) => i.id)).toEqual(['c.a', 'w.b']);
+    expect(learnedWords(['g.rule'], lex)).toEqual([]);
+    expect(learnedWords([], lex)).toEqual([]);
+  });
+  it('gives no row with an explanation or markup of a rule for any lesson of the course (u35.l1: six words, not seven)', () => {
+    for (const l of lessons) {
+      const rows = learnedWords(l.newItems, lexicon);
+      expect(rows.every((r) => r.kind !== 'grammar'), l.id).toBe(true);
+      expect(rows.length, l.id).toBe(l.newItems.filter((id) => !id.startsWith('g.')).length);
+    }
+    const u35l1 = lessons.find((l) => l.id === 'u35.l1')!;
+    expect(u35l1.newItems).toContain('g.object_suffix');
+    expect(learnedWords(u35l1.newItems, lexicon).map((r) => r.id)).toEqual(u35l1.newItems.filter((id) => id !== 'g.object_suffix'));
   });
 });
 

@@ -80,7 +80,7 @@ exercises:
   answer: 0
   explainHe: "{ar:بتمرّن} = אני {מתאמן|מתאמנת}."
 - kind: type_ar
-  promptHe: "{כתוב|כתבי}: אני {מתאמן|מתאמנת}"
+  promptHe: אני {מתאמן|מתאמנת}
   answers:
   - بتمرّن
   - بتمرن

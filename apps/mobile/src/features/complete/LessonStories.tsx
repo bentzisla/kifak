@@ -16,7 +16,7 @@ import { LESSON_MINUTES } from '@/features/learn/continueHero';
 import { WeekStrip } from '@/features/learn/WeekRow';
 import { LevelUpChips, TestOutOfferCard } from '@/features/lesson/components/CompleteParts';
 import { rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
-import { fonts, mk, useReduceMotion, useTheme } from '@/ui';
+import { AppText, fonts, mk, useReduceMotion, useTheme } from '@/ui';
 
 import { AccuracySheet } from './AccuracySheet';
 import { Celebration } from './Celebration';
@@ -286,7 +286,8 @@ function CanLine({ testID, audioTestID, ar, sub, disabled, onPlay }: { testID: s
         <Text accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mk(19) * scale, lineHeight: mk(28.5) * scale, color: WHITE, writingDirection: 'rtl', textAlign: textAlignStart }}>
           {ar}
         </Text>
-        {sub ? <Text style={[s.small, { textAlign: textAlignStart }]}>{sub}</Text> : null}
+        {/* AppText: a meaning or a situation may quote Arabic as {ar:…} (a learner's report, 2026-12-13: the markup showed raw). */}
+        {sub ? <AppText style={[s.small, { textAlign: textAlignStart }]}>{sub}</AppText> : null}
       </View>
       <PlayDisc testID={audioTestID} disabled={disabled} onPress={onPlay} />
     </View>

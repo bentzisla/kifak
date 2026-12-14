@@ -90,7 +90,7 @@ exercises:
   answer: 0
   explainHe: "{ar:عسل} = דבש."
 - kind: type_ar
-  promptHe: "{כתוב|כתבי}: מרק"
+  promptHe: מרק
   answers:
   - شوربة
   - شوربه

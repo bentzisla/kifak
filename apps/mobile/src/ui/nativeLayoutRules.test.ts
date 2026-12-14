@@ -47,6 +47,14 @@ describe('native layout rules', () => {
     expect(button).toMatch(/accessibilityState=\{\{ disabled: isDisabled, busy: loading \}\}/);
   });
 
+  it('the feedback sheet starts every Arabic answer at the start edge, beside its speaker (a centred short answer floated mid-sheet, a learner report 2026-12-13)', () => {
+    // ArabicBlock centres by default (a prompt); in the sheet every label and note starts at the right edge.
+    const sheet = files.find((f) => f.path === 'features/lesson/components/FeedbackSheet.tsx')!.text;
+    const blocks = sheet.match(/<ArabicBlock\b[^>]*>/g) ?? [];
+    expect(blocks.length).toBeGreaterThan(0);
+    expect(blocks.filter((b) => !/\balign="start"/.test(b))).toEqual([]);
+  });
+
   it('no dotted underline under Arabic (it reads as letter dots, audit LIVE-01)', () => {
     // WordGloss keeps a dotted idle mark for a Hebrew prompt word only.
     const offenders = files.flatMap(({ path, text }) =>
