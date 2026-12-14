@@ -37,7 +37,7 @@ exercises:
 - kind: fill_gap
   sentence:
     ar: جودي زعلانة منّي، لأنّو ما إجيت.
-    heTranslit: גִ'וּדִי זַעְלַאנֶה מִנִּי, לַאנּוּ מַא אִג'ִית.
+    heTranslit: ג'וּדִי זַעְלַאנֶה מִנִּי, לַאַנּוּ מַא אִג'ִית.
     speaker: samira
   gapIndex: 2
   options:
@@ -125,7 +125,7 @@ exercises:
 - kind: listen_select
   prompt:
     ar: أخوي زعلان منّي، لأنّو أخدت تلفونو.
-    heTranslit: אַח'וּי זַעְלַאן מִנִּי, לַאנּוּ אַחַ'דְת תִלִפוֹנוֹ.
+    heTranslit: אַח'וּי זַעְלַאן מִנִּי, לַאַנּוּ אַחַ'דְת תִלִפוֹנוֹ.
     speaker: majd
   options:
   - אחי כועס עליי, כי לקחתי את הטלפון שלו.

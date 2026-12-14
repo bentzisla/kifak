@@ -114,7 +114,7 @@ exercises:
   - speaker: narrator
     text:
       ar: 'بعد ما خلّص مجد، كلّ الناس قالوا: برافو!'
-      heTranslit: 'בַּעְד מַא חַ''לַּץ מַג''ְד, כֻּלּ אִנַּאס אַאלוּ: בְּרַאפוֹ!'
+      heTranslit: 'בַּעְד מַא חַ''לַּץ מַג''ְד, כֻּלּ אִנַּאס אָאלוּ: בְּרַאפוֹ!'
     phrases:
     - ar: بعد ما خلّص مجد،
       he: אחרי שמג'ד גמר,
@@ -135,7 +135,7 @@ exercises:
       kind: reply
       distractors:
       - ar: تخانقنا.
-        heTranslit: תְח'אנַאְנַא.
+        heTranslit: תְחַ'אנַאְנַא.
       - ar: أنا زعلان منّك.
         heTranslit: אַנַא זַעְלַאן מִנַּכּ.
   - speaker: majd

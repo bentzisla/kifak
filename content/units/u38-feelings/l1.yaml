@@ -41,7 +41,7 @@ exercises:
   item: c.ishta2tillak
 - kind: listen_select
   prompt:
-    ar: سميرة! اشتقتلِّك كتير، وين كنتِ؟
+    ar: سميرة! اشتقتلِّك كتير، وين كنتي؟
     heTranslit: סַמִירַה! אִשְתַאְתִלִּכּ כְּתִיר, וֵין כֻּנְתִי?
     speaker: shir
   options:
@@ -77,7 +77,7 @@ exercises:
 - kind: fill_gap
   sentence:
     ar: جودي؟ اشتقتلها كتير.
-    heTranslit: גִ'וּדִי? אִשְתַאְתִלְהַא כְּתִיר.
+    heTranslit: ג'וּדִי? אִשְתַאְתִלְהַא כְּתִיר.
     speaker: samira
   gapIndex: 1
   options:

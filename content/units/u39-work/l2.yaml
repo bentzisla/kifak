@@ -74,7 +74,7 @@ exercises:
     heTranslit: מַא עִנְדִי שֻׁע'וֹל.
   answer: 0
 - kind: tile_build
-  promptHe: אני עובד חצי משרה
+  promptHe: אני {עובד|עובדת} חצי משרה
   answer:
     ar: بشتغل نصّ دوام.
     heTranslit: בַּשְתְע'ֵל נֻצּ דַוַאם.
@@ -91,27 +91,27 @@ exercises:
     ar: قدّيش المعاش؟
     heTranslit: אַדֵּיש אִלְמַעַאש?
 - kind: say_he_to_ar
-  promptHe: אני עובד משרה מלאה
+  promptHe: אני {עובד|עובדת} משרה מלאה
   target:
     ar: بشتغل دوام كامل.
     heTranslit: בַּשְתְע'ֵל דַוַאם כַּאמֵל.
 - kind: say_he_to_ar
-  promptHe: באמת שאני לא יודע
+  promptHe: באמת שאני לא {יודע|יודעת}
   target:
     ar: والله ما بعرف.
     heTranslit: וַלְלַה מַא בַּעְרֵף.
 - kind: speak_respond
   questionAudio:
     ar: بتشتغل دوام كامل؟ / بتشتغلي دوام كامل؟
-    heTranslit: בִּתִשְתְע'ֵל דַוַאם כַּאמֵל? / בִּתִשְתְע'ְלִי דַוַאם כַּאמֵל?
+    heTranslit: בְּתִשְתְע'ֵל דַוַאם כַּאמֵל? / בְּתִשְתְע'ִלִי דַוַאם כַּאמֵל?
     speaker: gilad
     byGender:
       m:
         ar: بتشتغل دوام كامل؟
-        heTranslit: בִּתִשְתְע'ֵל דַוַאם כַּאמֵל?
+        heTranslit: בְּתִשְתְע'ֵל דַוַאם כַּאמֵל?
       f:
         ar: بتشتغلي دوام كامل؟
-        heTranslit: בִּתִשְתְע'ְלִי דַוַאם כַּאמֵל?
+        heTranslit: בְּתִשְתְע'ִלִי דַוַאם כַּאמֵל?
   expected:
   - ar: لا، بشتغل نصّ دوام.
     heTranslit: לַא, בַּשְתְע'ֵל נֻצּ דַוַאם.

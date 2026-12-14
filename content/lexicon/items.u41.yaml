@@ -332,7 +332,7 @@ items:
     ar: قصدي
     heTranslit: אַצְדִי
   he:
-  - אני מתכוון, כלומר
+  - אני {מתכוון|מתכוונת}, כלומר
   importance: 1
   pos: phrase
   audio: []

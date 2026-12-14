@@ -27,7 +27,7 @@ exercises:
 - kind: listen_select
   prompt:
     ar: لقيت شغل عند أبو سمير!
-    heTranslit: לַאֵית שֻׁע'וֹל עִנְד אַבּוּ סְמִיר!
+    heTranslit: לַאֵית שֻׁע'וֹל עִנְד אַבּוּ סַמִיר!
     speaker: majd
   options:
   - מצאתי עבודה אצל אבו סמיר!

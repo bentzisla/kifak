@@ -1,0 +1,96 @@
+[
+ {
+  "key": "c927cf9f6270bedf",
+  "gender": "f",
+  "speaker": "shir",
+  "ar": "كريم سألني إذا بدّي أروح معو على البحر.",
+  "heTranslit": "כַּרִים סַאַלְנִי אִזַא בִּדִּי אַרוּח מַעוֹ עַלַא אִלְבַּחְר.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "3a66d3ee16024c79",
+  "gender": "m",
+  "ar": "سألني إذا بدّي قهوة.",
+  "heTranslit": "סַאַלְנִי אִזַא בִּדִּי אַהְוֶה.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "187b2413a891b177",
+  "gender": "f",
+  "speaker": "judy",
+  "ar": "بدّي، شو اسمو، الإشي اللي بتشرب فيه مي.",
+  "heTranslit": "בִּדִּי, שוּ אִסְמוֹ, אִלְאִשִי אִלִּי בְּתִשְרַבּ פִיה מַיּ.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "c954c8bf32ea436f",
+  "gender": "m",
+  "ar": "بدّي الإشي اللي بتكتب فيه.",
+  "heTranslit": "בִּדִּי אִלְאִשִי אִלִּי בְּתִכְּתֻבּ פִיה.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "ce393ffa31153b3e",
+  "gender": "m",
+  "ar": "قصدي، بدّي قهوة بلا سكّر.",
+  "heTranslit": "אַצְדִי, בִּדִּי אַהְוֶה בַּלַא סֻכַּר.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "5fc4a5cc169975d4",
+  "gender": "m",
+  "ar": "سألني إذا بدّي أروح على البحر.",
+  "heTranslit": "סַאַלְנִי אִזַא בִּדִּי אַרוּח עַלַא אִלְבַּחְר.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "0a0c041bda2104bb",
+  "gender": "m",
+  "speaker": "gilad",
+  "ar": "المدير سألني إذا بدّي أشتغل من البيت.",
+  "heTranslit": "אִלְמֻדִיר סַאַלְנִי אִזַא בִּדִּי אַשְׁתְעֵ'ל מִן אִלְבֵּית.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  }
+ }
+]

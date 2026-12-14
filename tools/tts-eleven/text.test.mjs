@@ -1,7 +1,7 @@
 // Run: node --test tools/tts-eleven
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { makeTextOf } from './text.mjs';
+import { makeTextOf, respellHits } from './text.mjs';
 
 const respell = [
   { ar: 'هو', heTranslit: 'הֻוֶּה', send: 'هُوِّهْ' },
@@ -161,3 +161,72 @@ test('--rules / --vowel: آه before a comma gets a full stop (a sigh otherwise)
   assert.equal(text('آه، بدّي', 'אַהּ, בִּדִּי'), 'آه، بدّي');
 });
 
+// The rows of words Ben marked, as respell.json has them, beside the same words as later lessons write them.
+const picked = [
+  { ar: 'مشتاق', heTranslit: 'מִשְתַּאא', send: 'مِشْتاءْ' },
+  { ar: 'بشوف', heTranslit: 'בַּשׁוּף', send: 'بَشوف' },
+  { ar: 'جاهزة', heTranslit: "ג'ַאהְזֶה", send: 'جاهْزِهْ' },
+  // bet, shva, dagesh; the lessons of u08 write bet, dagesh, shva
+  { ar: 'بتعملي', heTranslit: '\u05d1\u05b0\u05bc\u05ea\u05b4\u05e2\u05b0\u05de\u05b0\u05dc\u05b4\u05d9', send: 'بِتِعِمْلي' },
+  { ar: 'سمعت', heTranslit: 'סִמְעַת', send: 'سِمْعَت' },
+];
+const pickedText = makeTextOf({ qaf: true, imala: true, tha: true, rules: true, vowel: true, respell: picked });
+const pt = (ar, heTranslit) => pickedText({ ar, heTranslit }).text;
+
+test('a table row fires for the same word written another way: no dagesh, no shin dot, the geresh or the marks in another order', () => {
+  // u38 writes מִשְתַאא (no dagesh in ת), u42 בַּשוּף (no shin dot), u34 גַ'אהְזֶה (the patah before the geresh)
+  assert.equal(pt('أنا مشتاق.', 'אַנַא מִשְתַאא.'), 'أَنَا مِشْتاءْ.');
+  assert.equal(pt('بشوف', 'בַּשוּף'), 'بَشوف');
+  assert.equal(pt('جاهزة؟', "גַ'אהְזֶה?"), 'جاهْزِهْ؟');
+  assert.equal(pt('شو بتعملي؟', 'שוּ \u05d1\u05bc\u05b0\u05ea\u05b4\u05e2\u05b0\u05de\u05b0\u05dc\u05b4\u05d9?'), 'شُو بِتِعِمْلي؟');
+  // after the conjunction و too
+  assert.equal(pt('وبشوف', 'וּבַּשוּף'), 'وبَشوف');
+});
+
+test('a table row fires when the a is a patah in one and a qamats in the other, or a shva is written in one only', () => {
+  const rows = [
+    { ar: 'قالت', heTranslit: 'אָאלַת', send: 'آلَتْ' },
+    { ar: 'جديد', heTranslit: "ג'דִיד", send: 'جْديد' },
+    { ar: 'أقعد', heTranslit: 'אֻאְעֹד', send: 'أُءْعُد' },
+  ];
+  const t = makeTextOf({ qaf: true, imala: true, tha: true, rules: true, vowel: true, respell: rows });
+  // u38 writes אַאלַת; the vowelling alone sends أَالَتْ, a spelling Ben did not pick (the row's note)
+  assert.equal(t({ ar: 'شير قالت', heTranslit: 'שִׁיר אַאלַת' }).text, 'شِيرْ آلَتْ');
+  assert.equal(t({ ar: 'تلفون جديد', heTranslit: "תִלִפוֹן גְ'דִיד" }).text, 'تِلِفُونْ جْديد');
+  assert.equal(t({ ar: 'أقعد', heTranslit: 'אֻאעֹד' }).text, 'أُءْعُد');
+});
+
+test('a table row with the conjunction keeps its vowel: u- (shuruk) is not w- (shva)', () => {
+  const rows = [{ ar: 'وإنتَ', heTranslit: 'וּאִנְתֶה', send: 'وُإِنْتِهْ' }];
+  const t = makeTextOf({ respell: rows });
+  assert.equal(t({ ar: 'وإنتَ', heTranslit: 'וּאִנְתֶה' }).text, 'وُإِنْتِهْ');
+  assert.equal(t({ ar: 'وإنتَ', heTranslit: 'וְאִנְתֶה' }).text, 'وإنتَ');
+});
+
+test('a table row does not fire for the same letters with other vowels', () => {
+  // سمعت: the row is "she heard" (סִמְעַת), the line "I heard" (סְמִעְת)
+  assert.equal(pt('سمعت', 'סְמִעְת'), 'سْمِعْتْ');
+  assert.equal(pt('سمعت', 'סִמְעַת'), 'سِمْعَت');
+  // e is not i, o is not u
+  const rows = [{ ar: 'يوم', heTranslit: 'יוֹם', send: 'يَوم' }, { ar: 'طالبة', heTranslit: 'טַאלִבֶּה', send: 'طالِبِهْ' }];
+  const t = makeTextOf({ respell: rows });
+  assert.equal(t({ ar: 'يوم', heTranslit: 'יוּם' }).text, 'يوم');
+  assert.equal(t({ ar: 'طالبة', heTranslit: 'טַאלֶבֶּה' }).text, 'طالبة');
+  assert.equal(t({ ar: 'طالبة', heTranslit: 'טַאלִבֶה' }).text, 'طالِبِهْ');
+});
+
+test('the row written exactly as the line wins over one that differs by a dagesh', () => {
+  const two = [
+    { ar: 'كل', heTranslit: 'כֻּלּ', send: 'كُلّ' },
+    { ar: 'كل', heTranslit: 'כֻּל', send: 'كُلْ' },
+  ];
+  const t = makeTextOf({ respell: two });
+  assert.equal(t({ ar: 'كل', heTranslit: 'כֻּל' }).text, 'كُلْ');
+  assert.equal(t({ ar: 'كل', heTranslit: 'כֻּלּ' }).text, 'كُلّ');
+});
+
+test('respellHits finds the same rows as the text (a line with a marked word is always heard)', () => {
+  const hits = (ar, heTranslit) => respellHits({ ar, heTranslit }, picked).map((r) => r.ar);
+  assert.deepEqual(hits('أنا مشتاق، وبشوف.', 'אַנַא מִשְתַאא, וּבַּשוּף.'), ['مشتاق', 'بشوف']);
+  assert.deepEqual(hits('سمعت', 'סְמִעְת'), []);
+});

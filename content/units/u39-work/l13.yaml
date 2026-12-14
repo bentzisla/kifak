@@ -128,7 +128,7 @@ exercises:
   - אני מרוויחה עשרים שקל לשעה.
   answer: 0
 - kind: say_he_to_ar
-  promptHe: באמת שאני לא יודע
+  promptHe: באמת שאני לא {יודע|יודעת}
   target:
     ar: والله ما بعرف.
     heTranslit: וַלְלַה מַא בַּעְרֵף.

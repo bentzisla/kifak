@@ -20,7 +20,7 @@ exercises:
     - {ar:مرت أخوي} (מַרְת אַח'וּי) = גיסתי. מילה במילה: "אשתו של אחי".
   examples:
   - ar: حماي ساكن بعكّا.
-    heTranslit: חַמַאי סַאכֵּן בְּעַכַּא.
+    heTranslit: חַמַאי סַאכֶּן בְּעַכַּא.
     meaningHe: חמי גר בעכו.
     speaker: karim
 - kind: listen_select
@@ -38,7 +38,7 @@ exercises:
   sentence:
     ar: حماتي ساكنة بالناصرة.
     heTranslit: חַמַאתִי סַאכְּנֶה בִּנַּאצְרַה.
-    speaker: umm_samir
+    speaker: rana
   gapIndex: 0
   options:
   - حماتي
@@ -71,7 +71,7 @@ exercises:
   promptHe: חמי גר בעכו
   answer:
     ar: حماي ساكن بعكّا.
-    heTranslit: חַמַאי סַאכֵּן בְּעַכַּא.
+    heTranslit: חַמַאי סַאכֶּן בְּעַכַּא.
   distractors:
   - حماتي
   - نسايب

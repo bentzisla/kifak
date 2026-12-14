@@ -1,0 +1,217 @@
+[
+ {
+  "key": "ea847e35b770c54e",
+  "gender": "m",
+  "ar": "جوز أختي",
+  "heTranslit": "ג'וֹז אֻח'ְתִי",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "15f4f6c0295a006b",
+  "gender": "m",
+  "ar": "جوز أختي من حيفا.",
+  "heTranslit": "ג'וֹז אֻח'ְתִי מִן חֵיפַא.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "7a5c803712abd1e7",
+  "gender": "m",
+  "ar": "هاد جوز أختي.",
+  "heTranslit": "הַאד ג'וֹז אֻח'ְתִי.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "02dceed202add1f3",
+  "gender": "m",
+  "ar": "جابت ولد",
+  "heTranslit": "גַ'אבַּת וַלַד",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "eb6fc0befe7380ee",
+  "gender": "m",
+  "speaker": "gilad",
+  "ar": "أختي جابت بنت مبارح.",
+  "heTranslit": "אֻח'ְתִי גַ'אבַּת בִּנְת מְבַּארֵח.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "86279b7ab9d9aaf5",
+  "gender": "m",
+  "ar": "أختي جابت ولد.",
+  "heTranslit": "אֻח'ְתִי גַ'אבַּת וַלַד.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "f3fe3a44261a89a9",
+  "gender": "m",
+  "ar": "مرت أخوي جابت ولد بالمستشفى.",
+  "heTranslit": "מַרְת אַח'וּי גַ'אבַּת וַלַד בִּלְמֻסְתַשְׁפַא.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "b1f0416d1d8e63ab",
+  "gender": "m",
+  "speaker": "gilad",
+  "ar": "أختي جابت بنت!",
+  "heTranslit": "אֻח'ְתִי גַ'אבַּת בִּנְת!",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "39111edec3eadcb2",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "ar": "ألو؟ مرت أخوي جابت ولد!",
+  "heTranslit": "אַלוֹ? מַרְת אַח'וּי גַ'אבַּת וַלַד!",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "b369f16942b16c4c",
+  "gender": "f",
+  "speaker": "shir",
+  "ar": "أختي وواحد من حيفا اتخطبوا!",
+  "heTranslit": "אֻח'ְתִי וּוַאחַד מִן חֵיפַא אִתְח'ַטַבּוּ!",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "5ca23924b3ec0fc3",
+  "gender": "f",
+  "speaker": "samira",
+  "ar": "جوز أختي بيشتغل بحيفا.",
+  "heTranslit": "ג'וֹז אֻח'ְתִי בִּישְׁתְעֵ'ל בְּחֵיפַא.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "35afe2e075b1fd29",
+  "gender": "m",
+  "ar": "أختي جابت بنت، والبنت حلوة كتير!",
+  "heTranslit": "אֻח'ְתִי גַ'אבַּת בִּנְת, וּאִלְבִּנְת חִלְוֶה כְּתִיר!",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "aa772ca12559e2cd",
+  "gender": "f",
+  "speaker": "judy",
+  "ar": "وأنا كمان بدّي أروح معكم!",
+  "heTranslit": "וּאַנַא כַּמַאן בִּדִּי אַרוּח מַעְכֻּם!",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "c46e10b633c176ab",
+  "gender": "m",
+  "speaker": "gilad",
+  "ar": "أختي منيحة، بس تعبانة شوي.",
+  "heTranslit": "אֻח'ְתִי מְנִיחַה, בַּס תַּעְבַּאנֶה שְוַיּ.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "7dd15dbf3568aee2",
+  "gender": "m",
+  "speaker": "karim",
+  "ar": "جوز أختي ومرت أخوي بالعرس.",
+  "heTranslit": "ג'וֹז אֻח'ְתִי וּמַרְת אַח'וּי בִּלְעֻרְס.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "fb3dbe31b3065464",
+  "gender": "m",
+  "speaker": "gilad",
+  "ar": "كريم! أختي جابت بنت!",
+  "heTranslit": "כַּרִים! אֻח'ְתִי גַ'אבַּת בִּנְת!",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "5de3e60ff770ad1e",
+  "gender": "m",
+  "ar": "بروح لعند أختي.",
+  "heTranslit": "בְּרוּח לְעִנְד אֻח'ְתִי.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ }
+]

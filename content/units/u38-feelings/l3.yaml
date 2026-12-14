@@ -44,7 +44,7 @@ exercises:
 - kind: listen_select
   prompt:
     ar: ما تستحي يا جودي، احكي!
-    heTranslit: מַא תִסְתְחִי יַא גִ'וּדִי, אִחְכִּי!
+    heTranslit: מַא תִסְתְחִי יַא ג'וּדִי, אִחְכִּי!
     speaker: samira
   options:
   - אל תתביישי, ג'ודי, דברי!
