@@ -47,7 +47,7 @@ exercises:
   - רעב
   - צמא
   - עייף
-  - שבע
+  - שָׂבֵעַ
   answer: 0
 - kind: intro_card
   item: w.atshaan
@@ -58,7 +58,7 @@ exercises:
 - kind: listen_select
   prompt: w.atshaan
   options:
-  - שבע
+  - שָׂבֵעַ
   - צמא
   - רעב
   - עייף

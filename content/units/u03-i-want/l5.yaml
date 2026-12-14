@@ -159,7 +159,7 @@ exercises:
     heTranslit: בִּדִּי עַצִיר
   - ar: بدّي مي
     heTranslit: בִּדִּי מַיּ
-  promptHe: 'אבו סמיר שואל מה {אתה|את} רוצה. {ענה|עני}.'
+  promptHe: 'אבו סמיר שואל מה {אתה|את} רוצה. {ענה|עני}: אני רוצה קפה (אפשר גם תה, מיץ או מים).'
 - kind: speak_respond
   questionAudio:
     ar: بدّك سكّر؟ / بدِّك سكّر؟
@@ -174,7 +174,7 @@ exercises:
   expected:
   - ar: لأ، شكرا. ما بدّي سكّر
     heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי סֻכַּר
-  promptHe: 'מציעים לך סוכר ו{אתה|את} לא רוצה. {סרב|סרבי} בנימוס.'
+  promptHe: 'מציעים לך סוכר ו{אתה|את} לא רוצה. {סרב|סרבי} בנימוס: לא, תודה. אני לא רוצה סוכר.'
 - kind: speak_respond
   questionAudio:
     ar: شكرا كتير!
@@ -182,7 +182,7 @@ exercises:
   expected:
   - ar: العفو
     heTranslit: אִלְעַפוּ
-  promptHe: מודים לך. {ענה|עני}.
+  promptHe: 'מודים לך. {ענה|עני}: על לא דבר.'
 - kind: say_he_to_ar
   promptHe: אני לא רוצה סוכר
   target:
@@ -205,7 +205,7 @@ exercises:
   - ar: يسلمو
     arVocalized: يِسْلَمو
     heTranslit: יִסְלַמוּ
-  promptHe: 'מגישים לך קפה: "{ar:تفضّل}". {ענה|עני}.'
+  promptHe: 'מגישים לך קפה: "{ar:تفضّل}". {ענה|עני}: תודה רבה.'
 - kind: dialogue
   lines:
   - speaker: abu_samir

@@ -188,7 +188,7 @@ exercises:
     heTranslit: אַנַא מִן חֵיפַא
   - ar: أنا من القدس
     heTranslit: אַנַא מִן אִלְאֻדְס
-  promptHe: אבו סמיר שואל מאיפה {אתה|את}. {ענה|עני}.
+  promptHe: אבו סמיר שואל מאיפה {אתה|את}. {ענה|עני} ש{אתה|את} מתל אביב, מחיפה או מירושלים (לבחירתך).
 - kind: say_he_to_ar
   promptHe: '{שאל|שאלי} את אבו סמיר: מה שלומך?'
   target:
@@ -201,7 +201,7 @@ exercises:
   expected:
   - ar: الشرف إلنا
     heTranslit: אִשַּׁרַף אִלְנַא
-  promptHe: מישהו אומר לך "תשרפנא". {ענה|עני}.
+  promptHe: 'מישהו אומר לך "נעים מאוד". {ענה|עני}: הכבוד שלנו.'
 - kind: dialogue
   lines:
   - speaker: samira

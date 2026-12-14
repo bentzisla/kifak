@@ -80,6 +80,22 @@ export function sayableSentence(lesson: Lesson, lexicon: Record<string, LexiconI
   }
 }
 
+/**
+ * The new items a finished lesson lists as the words the learner has just learned ("עכשיו אתה יכול להגיד", "המילים שלמדת
+ * עכשיו"): the lesson's words, chunks and frames, in its order. A grammar item is a rule, not a word: its Arabic is a list
+ * of examples and its Hebrew an explanation with `{ar:…}` markup, so it is no row of such a list (a learner's reports,
+ * 2026-12-13: u35.l1's rule filled a row of the list, and its markup showed raw on the first card). An id the lexicon
+ * lacks is left out.
+ */
+export function learnedWords(newItems: readonly ItemId[], lexicon: Record<string, LexiconItem>): LexiconItem[] {
+  const out: LexiconItem[] = [];
+  for (const id of newItems) {
+    const item = lexicon[id];
+    if (item && item.kind !== 'grammar') out.push(item);
+  }
+  return out;
+}
+
 /** The most items "worth another look" shows. */
 export const WORTH_A_LOOK_MAX = 5;
 

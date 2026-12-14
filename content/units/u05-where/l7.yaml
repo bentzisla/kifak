@@ -82,7 +82,7 @@ exercises:
     ar: 'البنك في مركز المدينة.'
     heTranslit: 'אִלְבַּנְכּ פִי מַרְכַּז אִלְמַדִינֶה.'
 - kind: type_ar
-  promptHe: '{כתוב|כתבי}: מרכז'
+  promptHe: מרכז
   answers:
   - 'مركز'
   answersTranslit:

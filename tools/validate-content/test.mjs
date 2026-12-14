@@ -245,6 +245,20 @@ check('a speak promptHe in reported speech is an error', hasErr(indirectSpeak, /
 const directSpeak = mutated((edit) => edit(L1, (d) => { d.exercises.find((e) => e.kind === 'speak').promptHe = 'אמרו בקול: שלום'; }));
 check('a speak promptHe "<instruction>: <meaning>" passes', !hasErr(directSpeak, /speak promptHe must be/));
 
+// Ben's report on u08.l10 (2026-12-14): a speak_respond prompt that only says "answer" leaves the answer open.
+const respondWith = (promptHe) => mutated((edit) => edit(L2, (d) => { d.exercises.find((e) => e.kind === 'speak_respond').promptHe = promptHe; }));
+for (const bare of ['סמירה שואלת מה הרמה שלך בערבית. {ענה|עני} לה.', 'מישהו אומר לך "בוקר טוב". {ענה|עני}.', 'חברים מזמינים אותך לים. {ענה|עני} בקול, בהתלהבות.', 'חבר מספר שנמאס לו. {עודד|עודדי} אותו בקול.', 'עברת לבית חדש. ענו לו.']) {
+  check(`a speak_respond promptHe ending "${bare.split('. ').pop()}" is an error`, hasErr(respondWith(bare), /speak_respond promptHe ends with a bare instruction/));
+}
+for (const told of ['סמירה שואלת מה הרמה שלך בערבית. {ענה|עני} לה: הרמה שלי טובה.', 'כרים אומר לך {ar:نعيما}. {ענה|עני} לו בתשובה הקבועה.', '{ענה|עני} במשפט אחד: לאן כרים נוסע?', 'שואלים אם זה קרוב מכאן. {ענה|עני} שזה לא רחוק.']) {
+  check(`a speak_respond promptHe that says what to answer passes ("${told}")`, !hasErr(respondWith(told), /speak_respond promptHe ends with a bare instruction/));
+}
+
+// Ben's report on مشوار (2026-12-13): the player already shows "{כתוב|כתבי} בערבית" above a type_ar prompt.
+const typeWith = (promptHe) => mutated((edit) => edit(L2, (d) => { d.exercises.find((e) => e.kind === 'type_ar').promptHe = promptHe; }));
+check('a type_ar promptHe that opens with "{כתוב|כתבי}" is an error', hasErr(typeWith('{כתוב|כתבי}: סידור (נסיעה קצרה)'), /type_ar promptHe must not start/));
+check('a type_ar promptHe that is the meaning alone passes', !hasErr(typeWith('סידור (נסיעה קצרה)'), /type_ar promptHe must not start/));
+
 console.log('item 5: intro_card per newItem');
 const noIntro = mutated((edit) => edit(L2, (d) => {
   d.exercises = d.exercises.filter((e) => e.kind !== 'intro_card');

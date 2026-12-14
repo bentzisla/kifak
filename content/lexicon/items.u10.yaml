@@ -379,7 +379,7 @@ items:
         ar: تعالي
         heTranslit: תַעַאלִי
   he:
-  - בוא / בואי
+  - בוא! / בואי!
   pos: phrase
   hearAlso:
   - ar: تعي
@@ -404,7 +404,7 @@ items:
         ar: استنّي
         heTranslit: אִסְתַנִּי
   he:
-  - חכה / חכי
+  - חכה! / חכי!
   pos: phrase
   msaContrast:
     ar: انتظر
@@ -443,7 +443,7 @@ items:
     ar: لبنة
     heTranslit: לַבַּנֶה
   he:
-  - לבנה
+  - לַבַּנֶה
   pos: noun
   audio: []
   introducedIn: u10.l4
@@ -795,7 +795,7 @@ items:
         ar: جيبي
         heTranslit: ג'ִיבִּי
   he:
-  - תביא / תביאי
+  - תביא! / תביאי!
   pos: phrase
   msaContrast:
     ar: أحضِر
@@ -819,7 +819,7 @@ items:
         ar: احملي
         heTranslit: אִחְמְלִי
   he:
-  - תסחוב / תסחבי
+  - תסחוב! / תסחבי!
   pos: phrase
   hearAlso:
   - ar: شيل / شيلي

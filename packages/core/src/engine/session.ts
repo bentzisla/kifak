@@ -913,10 +913,24 @@ export function requeuesWhenWrong(kind: Exercise['kind']): boolean {
  * with only skipped user lines) the exercise leaves `totalGraded` and has no `firstTry` entry, so it moves neither
  * accuracy nor skill outcomes. A dialogue keeps its `firstTryInfo` so the checkpoint score can leave the skipped lines out.
  */
+/**
+ * The context a slot is checked and credited in. A warm-up slot (ADR 0008 §3) is a review: `buildReviewLesson` took it from
+ * any played lesson for items the learner already has, also from a lesson that comes later in the course than this one (a
+ * catch-up lesson, ADR 0023, is played after the units that follow it). It is graded as a review is, without the lesson's
+ * `introducedBefore`, which rejects every item introduced after this lesson: in u08.l10 the u33 match of فاهم عليّ؟, عارف,
+ * شايف and سامع credited only فاهم, so the items it was picked for were never graded, stayed due and opened every catch-up
+ * lesson again (Ben, 2026-12-14). No card is created early: the app grades warm-up-only items `existingOnly`.
+ */
+export function slotContext(slot: Pick<SessionExercise, 'warmup'>, ctx: AnswerContext): AnswerContext {
+  if (!slot.warmup || !ctx.introducedBefore) return ctx;
+  const { introducedBefore: _lessonOnly, ...review } = ctx;
+  return review;
+}
+
 export function submit(
   state: SessionState,
   answer: Answer,
-  ctx: AnswerContext,
+  lessonCtx: AnswerContext,
   timing?: AnswerTiming,
   opts?: SubmitOptions,
 ): { state: SessionState; result: CheckResult } {
@@ -924,6 +938,7 @@ export function submit(
   if (!cur) throw new Error('Session is finished');
   if (state.phase !== 'answering') throw new Error('Current exercise already answered; call advance()');
   if (!isGraded(cur.exercise)) throw new Error(`${cur.exercise.kind} is not graded; call advance()`);
+  const ctx = slotContext(cur, lessonCtx);
 
   const result = checkAnswer(cur.exercise, answer, ctx);
   const requeue = requeuesWhenWrong(cur.exercise.kind) && result.verdict === 'wrong';

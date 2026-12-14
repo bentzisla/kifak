@@ -267,7 +267,7 @@ items:
     ar: احكيلي
     heTranslit: אִחְכִּילִי
   he:
-  - '{ספר לי|ספרי לי}'
+  - '{ספר לי|ספרי לי}!'
   importance: 1
   pos: verb
   audio: []
@@ -797,7 +797,7 @@ items:
     ar: خبر
     heTranslit: ח'ַבַּר
   he:
-  - חדשה
+  - חדשה (ידיעה)
   - ידיעה
   importance: 2
   pos: noun

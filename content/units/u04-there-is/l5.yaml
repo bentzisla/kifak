@@ -142,7 +142,7 @@ exercises:
     heTranslit: אַהּ, עִנְדִי ג'ַוַּאל
   - ar: لأ، ما عندي جوّال
     heTranslit: לַאא, מַא עִנְדִי ג'ַוַּאל
-  promptHe: שואלים אם יש לך נייד. {ענה|עני}.
+  promptHe: 'שואלים אם יש לך נייד. {ענה|עני}: כן, יש לי נייד, או: לא, אין לי נייד.'
 - kind: say_he_to_ar
   promptHe: הולך, סבבה
   target:
@@ -174,7 +174,7 @@ exercises:
     heTranslit: לַאא, מַא עִנְדִי שַאחֶן
   - ar: آه، عندي
     heTranslit: אַהּ, עִנְדִי
-  promptHe: שואלים אם יש לך מטען. {ענה|עני}.
+  promptHe: 'שואלים אם יש לך מטען. {ענה|עני}: לא, אין לי מטען, או: כן, יש לי.'
 - kind: dialogue
   lines:
   - speaker: user

@@ -150,7 +150,7 @@ exercises:
     heTranslit: אַהּ, עִנְדִי וְלַאד
   - ar: لأ، ما عندي ولاد
     heTranslit: לַאא, מַא עִנְדִי וְלַאד
-  promptHe: שואלים אם יש לך ילדים. {ענה|עני}.
+  promptHe: 'שואלים אם יש לך ילדים. {ענה|עני}: כן, יש לי ילד וילדה, או: לא, אין לי ילדים.'
 - kind: speak_respond
   questionAudio:
     ar: شو اسم أخوك؟ / شو اسم أخوكِ؟
@@ -181,7 +181,7 @@ exercises:
         heTranslit: אִנְתִ מִתְג'ַוְּזֶה?
   expected:
   - *a1
-  promptHe: שואלים אם {אתה נשוי|את נשואה}. {ענה|עני} שכן.
+  promptHe: 'שואלים אם {אתה נשוי|את נשואה}. {ענה|עני}: כן, אני {נשוי|נשואה}.'
 - kind: dialogue
   lines:
   - speaker: user

@@ -17,3 +17,18 @@ export function recallResultAction(attempt: number, passed: boolean): RecallResu
 export function recallButtonsShown(attempt: number, passed: boolean): boolean {
   return attempt > 0 || !passed;
 }
+
+/** How the learner closed a result: "אמרתי נכון" (their own judgement) or "המשך" (the first attempt stands, graded wrong). */
+export type RecallClosedBy = 'self' | 'continue';
+
+/**
+ * The line over the buttons after a result. Only "אמרתי נכון" says "סימנת שאמרת נכון": after it the sheet says "נכון!", and
+ * the miss line would contradict it (Ben's report on u01.l7, 2026-11-09). "המשך" is graded wrong, so its line stays the
+ * miss line (Ben's report, 2026-12-13: "סימנת שאמרת נכון" stood over a wrong sheet), without the offer of another try.
+ */
+export function recallLineHe(attempt: number, passed: boolean, closedBy: RecallClosedBy | undefined): string {
+  if (closedBy === 'self') return 'סימנת שאמרת נכון';
+  if (attempt === 0) return 'לא בדיוק. הנה איך אומרים';
+  if (passed) return 'יפה, ככה אומרים';
+  return closedBy === 'continue' ? 'עדיין לא בדיוק' : 'עדיין לא בדיוק. אפשר לנסות שוב';
+}

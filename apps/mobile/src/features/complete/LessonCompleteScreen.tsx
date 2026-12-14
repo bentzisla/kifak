@@ -4,6 +4,7 @@ import {
   dailyGoalProgress,
   isCheckpointLessonId,
   isReviewLessonId,
+  learnedWords,
   sayableSentence,
   unitIdOfLessonId,
   worthAnotherLook,
@@ -142,7 +143,8 @@ export default function LessonCompleteScreen() {
   ) : null;
   const goal = dailyGoalProgress(todayXp, goalXp);
   const goalDone = Math.min(goal.done, goal.goal);
-  const words = summary.newItemsLearned.map((id) => lexicon[id]).filter((x) => x !== undefined);
+  // The lesson's new words; its grammar rule is not a row of a word list (`learnedWords`).
+  const words = learnedWords(summary.newItemsLearned, lexicon);
   // ADR 0016 §3: what to look at again (items answered wrong at least once), and the global transliteration setting as the player resolves it.
   const worthALook = worthAnotherLook(summary.itemGrades, lexicon);
   const showTranslit = translitPref ?? (getUnit(unitIdOfLessonId(last.lessonId) ?? '')?.section ?? 1) <= 2;

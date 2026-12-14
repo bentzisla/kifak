@@ -79,7 +79,7 @@ exercises:
     ar: هاي صاحبتي.
     heTranslit: הַאי צַאחְבְּתִי.
 - kind: type_ar
-  promptHe: "{כתוב|כתבי}: החברה שלי"
+  promptHe: החברה שלי
   answers:
   - صاحبتي
   answersTranslit:

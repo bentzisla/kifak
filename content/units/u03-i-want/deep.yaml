@@ -521,7 +521,7 @@ chapters:
       expected:
       - ar: العفو
         heTranslit: אִלְעַפוּ
-      promptHe: 'מודים לך: "{ar:شكرا كتير}". {ענה|עני}.'
+      promptHe: 'מודים לך: "{ar:شكرا كتير}". {ענה|עני}: על לא דבר.'
   check:
   - kind: say_he_to_ar
     promptHe: גם אני מעכו
@@ -870,7 +870,7 @@ chapters:
         heTranslit: בִּדִּי עַצִיר
       - ar: بدّي مي
         heTranslit: בִּדִּי מַיּ
-      promptHe: אבו סמיר שואל מה {אתה|את} רוצה. {ענה|עני}.
+      promptHe: 'אבו סמיר שואל מה {אתה|את} רוצה. {ענה|עני}: אני רוצה קפה (אפשר גם תה, מיץ או מים).'
   - kind: exercise
     exercise:
       kind: speak_respond
@@ -887,7 +887,7 @@ chapters:
       expected:
       - ar: لأ، شكرا. ما بدّي سكّر
         heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי סֻכַּר
-      promptHe: מציעים לך סוכר ו{אתה|את} לא רוצה. {סרב|סרבי} בנימוס.
+      promptHe: 'מציעים לך סוכר ו{אתה|את} לא רוצה. {סרב|סרבי} בנימוס: לא, תודה. אני לא רוצה סוכר.'
   - kind: exercise
     exercise:
       kind: speak_respond
@@ -897,7 +897,7 @@ chapters:
       expected:
       - ar: العفو
         heTranslit: אִלְעַפוּ
-      promptHe: מודים לך. {ענה|עני}.
+      promptHe: 'מודים לך. {ענה|עני}: על לא דבר.'
   - kind: exercise
     exercise:
       kind: speak_respond
@@ -917,7 +917,7 @@ chapters:
       - ar: يسلمو
         arVocalized: يِسْلَمو
         heTranslit: יִסְלַמוּ
-      promptHe: 'מגישים לך קפה: "{ar:تفضّل}". {ענה|עני}.'
+      promptHe: 'מגישים לך קפה: "{ar:تفضّل}". {ענה|עני}: תודה רבה.'
   - kind: exercise
     exercise:
       kind: dialogue

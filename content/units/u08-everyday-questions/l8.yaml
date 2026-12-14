@@ -99,7 +99,7 @@ exercises:
   answer: 0
   explainHe: "{ar:مش واضح} = לא ברור."
 - kind: type_ar
-  promptHe: "{כתוב|כתבי}: מובן"
+  promptHe: מובן
   answers:
   - مفهوم
   answersTranslit:
