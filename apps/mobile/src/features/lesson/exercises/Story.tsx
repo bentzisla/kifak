@@ -1,6 +1,7 @@
 import {
   checkAnswer,
   heG,
+  resolveGender,
   lineVoices,
   storyBuildTiles,
   storyReplyOptions,
@@ -11,9 +12,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { characterVoicesOf, course, lexicon, useAppStore } from '@/data';
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Button, space, useTheme } from '@/ui';
+import { AppText, Button } from '@/ui';
 
-import { ArabicBlock } from '../components/ArabicBlock';
 import { CantListenButton } from '../components/CantListenButton';
 import { TileBuilder, type TileSpec } from '../components/TileBuilder';
 import { useExerciseFooter } from '../components/useExerciseFooter';
@@ -33,8 +33,9 @@ import {
 } from '../storyFlow';
 import { translitByWord } from '../text';
 import type { ExerciseProps } from '../types';
-import { CheckFrame, StoryChatHeader, StoryIntro, StoryLineRow, StoryOptions, type OptionMark, type StoryCast } from './story/StoryParts';
+import { CheckFrame, OptionText, S, StoryIntro, StoryLineRow, StoryOptions, StoryTitle, type OptionMark, type StoryCast } from './story/StoryParts';
 import { useSectionTranslit } from '../components/useTranslitFade';
+import { StoryText } from './story/StoryText';
 
 type Line = ExerciseProps<'story'>['exercise']['lines'][number];
 
@@ -54,8 +55,6 @@ type Line = ExerciseProps<'story'>['exercise']['lines'][number];
  * then goes to the questions; reading the text is offered only after one full listen. With sound off it is read like any story.
  */
 export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraProgress, setFooter, scrollToEnd, skipListening, onCantListen, lessonId }: ExerciseProps<'story'>) {
-  const { theme } = useTheme();
-  const c = theme.colors;
   const { play, stop, playing } = useArabicAudio();
   const gloss = useGloss();
   const lines = exercise.lines;
@@ -93,17 +92,16 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     [lines, gender, characterVoices],
   );
 
-  // The characters (two; up to four in a long story, ADR 0032), in order of appearance: each has a colour of its own
-  // (neither is "you") and they alternate sides.
+  // The characters (two; up to four in a long story, ADR 0032), in order of appearance. Each is told by their portrait:
+  // every line starts at the same edge (the story is read down one column, not as a chat of two sides).
   const cast = useMemo<StoryCast[]>(() => {
     const ids: string[] = [];
     for (const l of lines) if (l.speaker !== 'narrator' && !ids.includes(l.speaker)) ids.push(l.speaker);
-    const tints = [c.lapis, c.primary, c.streakText, c.warning];
-    return ids.slice(0, tints.length).map((id, i) => {
+    return ids.slice(0, 4).map((id) => {
       const ch = course.characters.find((x) => x.id === id);
-      return { id, nameHe: ch?.nameHe ?? id, descriptionHe: ch?.descriptionHe ?? '', gender: ch?.gender ?? 'm', tint: tints[i]!, atEnd: i % 2 === 1 };
+      return { id, nameHe: ch?.nameHe ?? id, descriptionHe: ch?.descriptionHe ?? '', gender: ch?.gender ?? 'm' };
     });
-  }, [lines, c.lapis, c.primary, c.streakText, c.warning]);
+  }, [lines]);
   const castOf = (speaker: string) => cast.find((x) => x.id === speaker);
 
   // ---- stepping ---------------------------------------------------------------------------------------
@@ -174,7 +172,9 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
   const startLabel = listenMode ? (listening !== null ? 'עצירה' : heard ? 'לשאלות' : 'האזנה') : button.label;
   useExerciseFooter(
     setFooter,
-    done ? null : { label: started ? button.label : startLabel, disabled: button.disabled, testID: started ? 'story-next' : 'story-start' },
+    // While a `build` check is open its own "בדיקה" is the only button: a greyed "המשך" under it read as a second,
+    // broken button (Ben, 2026-12-14).
+    done || open?.kind === 'build' ? null : { label: started ? button.label : startLabel, disabled: button.disabled, testID: started ? 'story-next' : 'story-start' },
     onContinue,
   );
 
@@ -272,11 +272,10 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     const opts = ch.kind === 'meaning' ? ch.optionsHe : storyReplyOptions(line).options;
     const nodes = opts.map((o, k) =>
       typeof o === 'string' ? (
-        <AppText key={k} variant="heBody" style={{ textAlign: 'center' }}>
-          {o}
-        </AppText>
+        <OptionText key={k}>{o}</OptionText>
       ) : (
-        <ArabicBlock key={k} text={o} gender={gender} showTranslit={showTranslit} size="S" />
+        // The same Arabic and transliteration as the line it will become (no taps: a tap picks the tile).
+        <StoryText key={k} text={resolveGender(o, gender)} phrases={[]} showTranslit={showTranslit} activePhrase={null} onPhrase={() => undefined} />
       ),
     );
     const marks: OptionMark[] = opts.map((_, k) => (k === correct && (solved || wrong.length > 0) ? 'right' : wrong.includes(k) ? 'wrong' : undefined));
@@ -297,7 +296,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     );
   };
 
-  const lineRow = (i: number, hidden: boolean, first: boolean, hiddenLabel?: string) => {
+  const lineRow = (i: number, hidden: boolean, hiddenLabel?: string) => {
     const line = lines[i]!;
     const kind = askedKind(line, silent);
     return (
@@ -306,7 +305,6 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
         index={i}
         speaker={line.speaker === 'narrator' ? undefined : castOf(line.speaker)}
         current={questionsOnly ? hidden : i === flow.shown - 1}
-        first={first}
         text={line.text}
         phrases={line.phrases}
         hidden={hidden}
@@ -351,7 +349,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     const push = (i: number, hidden: boolean, label?: string) => {
       if (placed.has(i)) return;
       placed.add(i);
-      rows.push(lineRow(i, hidden, true, label));
+      rows.push(lineRow(i, hidden, label));
     };
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i]!;
@@ -373,8 +371,6 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
       }
     }
   }
-  // A run of lines by one speaker shows the name and face once, at its first line (a chat's grouping); narration breaks a run.
-  let prevSpeaker: string | undefined;
   for (let i = 0; !questionsOnly && i < flow.shown + (open?.kind === 'reply' && open.line === flow.shown ? 1 : 0); i++) {
     const line = lines[i]!;
     const kind = askedKind(line, silent);
@@ -383,18 +379,20 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     if (kind === 'reply' && (flow.solved.includes(i) || open?.line === i)) rows.push(meaningOrReply(i, line));
     if (!shown) continue;
     const hidden = kind === 'build' && builds[i] === undefined;
-    const first = line.speaker !== prevSpeaker;
-    prevSpeaker = line.speaker === 'narrator' ? undefined : line.speaker;
-    rows.push(lineRow(i, hidden, first));
+    rows.push(lineRow(i, hidden));
     if (kind === 'meaning' && (flow.solved.includes(i) || open?.line === i)) rows.push(meaningOrReply(i, line));
     if (kind === 'build' && open?.line === i) rows.push(buildRow(i, line));
   }
 
   return (
     <View style={styles.wrap}>
-      {started ? <StoryChatHeader titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} cast={cast} /> : <StoryIntro titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} cast={cast} />}
+      {started ? (
+        <StoryTitle titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} tapHint={heG('{לחץ|לחצי} על מילה כדי לראות את התרגום', gender)} />
+      ) : (
+        <StoryIntro titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} cast={cast} />
+      )}
       {!started && listenMode ? (
-        <View style={{ gap: space.s2 }}>
+        <View style={styles.start}>
           <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }} testID="story-listen-status">
             {listening !== null
               ? `${speakerLabel(lines[listening]!.speaker)} · ${listening + 1} מתוך ${lines.length}`
@@ -411,7 +409,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
         </View>
       ) : null}
       {!started && !listenMode && !silent && audioOn ? (
-        <View style={{ gap: space.s2 }}>
+        <View style={styles.start}>
           <Button
             testID="story-listen-first"
             title={listening !== null ? 'עצירה' : heard ? 'להאזין שוב' : 'להאזין קודם, בלי טקסט'}
@@ -475,7 +473,7 @@ function BuildCheck({
   }, [line, gender, tilesTranslit]);
   return (
     // Compact like a dialogue turn (Ben, 2026-12-09: "צריך לצמצם את הגודל"): smaller tiles and lines, a small button.
-    <View style={{ gap: space.s2, alignSelf: 'stretch' }}>
+    <View style={{ gap: 8, alignSelf: 'stretch' }}>
       <TileBuilder tiles={tiles} script="ar" disabled={false} onChange={setPlaced} compact />
       <Button title="בדיקה" size="sm" fullWidth disabled={!placed} testID="story-build-check" onPress={() => placed && onSubmit(placed)} />
       {missed ? <Button title="הצגת התשובה" variant="ghost" size="sm" fullWidth testID="story-build-give-up" onPress={onGiveUp} /> : null}
@@ -485,6 +483,7 @@ function BuildCheck({
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: space.s4, alignSelf: 'stretch' },
-  lines: { gap: space.s2, alignSelf: 'stretch' },
+  wrap: { gap: 24, alignSelf: 'stretch' },
+  lines: { gap: S.line, alignSelf: 'stretch' },
+  start: { gap: 8, alignSelf: 'stretch' },
 });
