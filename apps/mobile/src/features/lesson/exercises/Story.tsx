@@ -33,7 +33,7 @@ import {
 } from '../storyFlow';
 import { translitByWord } from '../text';
 import type { ExerciseProps } from '../types';
-import { CheckFrame, StoryChatHeader, StoryChatWall, StoryIntro, StoryLineRow, StoryOptions, type OptionMark, type StoryCast } from './story/StoryParts';
+import { CheckFrame, StoryChatHeader, StoryIntro, StoryLineRow, StoryOptions, type OptionMark, type StoryCast } from './story/StoryParts';
 import { useSectionTranslit } from '../components/useTranslitFade';
 
 type Line = ExerciseProps<'story'>['exercise']['lines'][number];
@@ -274,7 +274,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     const opts = ch.kind === 'meaning' ? ch.optionsHe : storyReplyOptions(line).options;
     const nodes = opts.map((o, k) =>
       typeof o === 'string' ? (
-        <AppText key={k} variant="heBody" style={{ textAlign: 'auto', fontFamily: 'Heebo_700Bold', fontSize: 19, lineHeight: 26 }}>
+        <AppText key={k} variant="heBody" style={{ textAlign: 'center' }}>
           {o}
         </AppText>
       ) : (
@@ -433,7 +433,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
           ) : null}
         </View>
       ) : null}
-      {started ? <StoryChatWall>{rows}</StoryChatWall> : null}
+      {started ? <View style={styles.lines}>{rows}</View> : null}
     </View>
   );
 }
@@ -488,4 +488,5 @@ function BuildCheck({
 
 const styles = StyleSheet.create({
   wrap: { gap: space.s4, alignSelf: 'stretch' },
+  lines: { gap: space.s2, alignSelf: 'stretch' },
 });

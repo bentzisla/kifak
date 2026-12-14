@@ -75,18 +75,13 @@ export function StoryText({
                 // Text's background over the whole line box (tall blocks), as WordGloss learned in 1.9.41.
                 style={[
                   arStyle,
-                  // No line under every word at rest: Android draws an underline in the text's own colour (it ignores
-                  // textDecorationColor), so every line of the story was struck through in black (Ben, 2026-12-14). The
-                  // tapped phrase still takes the unit colour and a solid underline.
-                  on
-                    ? {
-                        color: onFill ? c.onPrimaryFill : c.primary,
-                        fontFamily: fonts.fontAr[700],
-                        textDecorationLine: 'underline',
-                        textDecorationStyle: 'solid',
-                        textDecorationColor: onFill ? c.onPrimaryFill : c.primary,
-                      }
-                    : null,
+                  {
+                    textDecorationLine: 'underline',
+                    // Solid even at rest: dots under Arabic read as letter dots (audit LIVE-01).
+                    textDecorationStyle: 'solid',
+                    textDecorationColor: onFill ? c.onPrimaryFill : c.primary,
+                  },
+                  on ? { color: onFill ? c.onPrimaryFill : c.primary, fontFamily: fonts.fontAr[700] } : null,
                 ]}
               >
                 {(joined ? ' ' : '') + t.display}
