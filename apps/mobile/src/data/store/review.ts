@@ -1,6 +1,7 @@
 import type { Lesson } from '@app/content-schema';
 import {
   EXTRA_PRACTICE_ITEMS,
+  reviewXpV2,
   PRACTICE_MAX_ITEMS,
   isDue,
   pickExtraPracticeItems,
@@ -22,6 +23,16 @@ import { outcomeOf, type SessionOutcome } from './outcome';
 import { sectionRefreshState } from './refresh';
 import { reviewStepState } from './reviewStep';
 import type { AppState } from './types';
+
+/**
+ * What a finished review records (the `/review` route): the summary with the review's XP. Its `newItemsLearned` stays: they
+ * are the words this review introduced (a missed word, `withMissed`, or a card a test-out skipped past), so the save creates
+ * their cards (`allowNew`) and records them as introduced. Cleared, as it was until 1.10.94, their grades were dropped and
+ * the word stayed "missed", so every review opened with the same intro card and exercise (Ben's report on بنك, 2026-12-10).
+ */
+export function reviewResultOf(summary: SessionSummary): SessionSummary {
+  return { ...summary, xp: reviewXpV2({ itemsReviewed: new Set(summary.itemGrades.map((g) => g.itemId)).size, accuracy: summary.accuracy }) };
+}
 
 export type RecordReviewInput = {
   lessonId: string;

@@ -48,6 +48,12 @@ export interface BuildReviewInput {
    */
   lessonOrder?: readonly string[];
   /**
+   * The extension lessons in course order (`extraLessonOrder(bundle)`, ADR 0035 §3), with `lessonOrder`. An exercise of a
+   * path lesson then never counts for an extension word with the same Arabic, and is not left out for a learner who never
+   * learned that word; an extension word is reviewed with the exercises of its own unit's extension lessons.
+   */
+  extraLessons?: readonly string[];
+  /**
    * ADR 0008 §3: an item with no usable authored exercise gets one generated from the lexicon
    * (`generateItemExercise`). Omitted = authored exercises only.
    */
@@ -118,7 +124,7 @@ const EASY_KINDS: ReadonlySet<Exercise['kind']> = kindsWhere('leechStart');
  * (intro cards are not counted). Pure and deterministic for a given input.
  */
 export function buildReviewLesson(input: BuildReviewInput): Lesson {
-  const { items, lessons, lexicon, seedOrNow, day, enabledKinds, learned, lessonOrder } = input;
+  const { items, lessons, lexicon, seedOrNow, day, enabledKinds, learned, lessonOrder, extraLessons } = input;
   const perItem = input.exercisesPerItem ?? REVIEW_EXERCISES_PER_ITEM;
   const picked = new Set(items);
   const seedStr = seedOrNow instanceof Date ? seedOrNow.toISOString().slice(0, 10) : String(seedOrNow);
@@ -148,7 +154,7 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
   const seen = new Set<string>();
   for (const lesson of lessons) {
     const homeItems = new Set(lesson.newItems);
-    const introducedBefore = lessonOrder ? introducedByLesson(lexicon, lessonOrder, lesson.id) : undefined;
+    const introducedBefore = lessonOrder ? introducedByLesson(lexicon, lessonOrder, lesson.id, { extraLessons }) : undefined;
     lesson.exercises.forEach((exercise, i) => {
       if (REVIEW_EXCLUDED_KINDS.has(exercise.kind) || (enabled && !enabled.has(exercise.kind))) return;
       const touched = testedItems(exercise, lexicon, { introducedBefore });

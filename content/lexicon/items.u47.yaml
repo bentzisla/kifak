@@ -83,20 +83,6 @@ items:
   tags:
   - u47
   reviewStatus: draft
-- id: w.saree3
-  kind: word
-  text:
-    ar: سريع / سريعة
-    heTranslit: סַרִיע / סַרִיעַה
-  he:
-  - מהיר / מהירה
-  importance: 1
-  pos: adj
-  audio: []
-  introducedIn: u47.l1
-  tags:
-  - u47
-  reviewStatus: draft
 - id: w.masej
   kind: word
   text:
@@ -182,48 +168,6 @@ items:
   tags:
   - u47
   reviewStatus: draft
-- id: w.qawi
-  kind: word
-  text:
-    ar: قوي / قويّة
-    heTranslit: אַוִי / אַוִיֶּה
-  he:
-  - חזק / חזקה
-  importance: 1
-  pos: adj
-  audio: []
-  introducedIn: u47.l2
-  tags:
-  - u47
-  reviewStatus: draft
-- id: w.khafeef
-  kind: word
-  text:
-    ar: خفيف / خفيفة
-    heTranslit: ח'ַפִיף / ח'ַפִיפֶה
-  he:
-  - קל / קלה (במשקל)
-  importance: 1
-  pos: adj
-  audio: []
-  introducedIn: u47.l3
-  tags:
-  - u47
-  reviewStatus: draft
-- id: w.ta2eel
-  kind: word
-  text:
-    ar: تقيل / تقيلة
-    heTranslit: תַאִיל / תַאִילֶה
-  he:
-  - כבד / כבדה
-  importance: 1
-  pos: adj
-  audio: []
-  introducedIn: u47.l3
-  tags:
-  - u47
-  reviewStatus: draft
 - id: w.aghla
   kind: word
   text:
@@ -283,12 +227,14 @@ items:
 - id: w.at2al
   kind: word
   text:
-    ar: أتقل
+    ar: أثقل
     heTranslit: אַתְאַל
   he:
   - כבד יותר
   importance: 2
   pos: adj
+  acceptedVariants:
+  - أتقل
   audio: []
   introducedIn: u47.l3
   tags:

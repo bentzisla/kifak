@@ -134,7 +134,7 @@ items:
         ar: ادخلي
         heTranslit: אֻדְח'ְלִי
   he:
-  - "{היכנס|היכנסי}"
+  - "{היכנס|היכנסי}!"
   importance: 3
   pos: verb
   hearAlso:
@@ -160,7 +160,7 @@ items:
         ar: اقعدي
         heTranslit: אֻאְעֹדִי
   he:
-  - "{שב|שבי}"
+  - "{שב|שבי}!"
   importance: 2
   pos: verb
   msaContrast:

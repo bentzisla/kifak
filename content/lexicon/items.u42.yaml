@@ -537,3 +537,19 @@ items:
   tags:
   - u42
   reviewStatus: draft
+# The teacher's word (third pass §5: عايش "living"). Her notes record the masculine form only, so the item is not
+# marked at the release (ADR 0030 §1: an item of two forms is marked when her notes record both).
+- id: w.3aayesh
+  kind: word
+  text:
+    ar: عايش / عايشة
+    heTranslit: עַאיֵש / עַאיְשֶה
+  he:
+  - חי / חיה
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u42.l7
+  tags:
+  - u42
+  reviewStatus: draft

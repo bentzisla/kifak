@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { CourseBundle, Exercise, Lesson } from '@app/content-schema';
-import { lessonOrder } from '@app/content-schema';
+import { extraLessonOrder, lessonOrder } from '@app/content-schema';
 import course from '../../../../generated/content/course.json';
 import { buildReviewLesson } from '../practice';
 import {
@@ -29,6 +29,8 @@ import {
 const bundle = course as unknown as CourseBundle;
 const lexicon = bundle.lexicon;
 const order = lessonOrder(bundle);
+// As the lesson player passes them: a path lesson never tests what only an extension lesson introduces (ADR 0035 §3).
+const extraLessons = extraLessonOrder(bundle);
 const lessons: Lesson[] = bundle.units.flatMap((u) => u.lessonsData);
 const checkpoints = bundle.units.flatMap((u) => {
   const lesson = checkpointLesson(u);
@@ -69,7 +71,7 @@ function findOffenders(lessonList: readonly Lesson[], withPredicate: boolean): O
   for (const lesson of lessonList) {
     const here = positionOf(lesson);
     expect(here, `${lesson.id} is on the course path`).toBeGreaterThanOrEqual(0);
-    const opts = withPredicate ? { introducedBefore: introducedByLesson(lexicon, order, lesson.id) } : undefined;
+    const opts = withPredicate ? { introducedBefore: introducedByLesson(lexicon, order, lesson.id, { extraLessons }) } : undefined;
     lesson.exercises.forEach((exercise: Exercise, index) => {
       if (!isGraded(exercise)) return;
       const ids = new Set(testedItems(exercise, lexicon, opts));
@@ -117,7 +119,7 @@ describe('introducedBefore in the engine', () => {
   /** Play u02.l1 with every answer correct and return the items the session graded. */
   function gradedItems(lessonId: string, withPredicate: boolean): string[] {
     const lesson = lessons.find((l) => l.id === lessonId)!;
-    const c: AnswerContext = withPredicate ? { ...ctx, introducedBefore: introducedByLesson(lexicon, order, lessonId) } : ctx;
+    const c: AnswerContext = withPredicate ? { ...ctx, introducedBefore: introducedByLesson(lexicon, order, lessonId, { extraLessons }) } : ctx;
     let s = createSession(lesson, { skipSpeaking: false, skipListening: false });
     while (current(s)) {
       const cur = current(s)!;

@@ -73,7 +73,7 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 
 ## Where things are
 
-- `packages/content-schema`: Zod mirror of docs/05 §2, the compiled `CourseBundle`, `lessonOrder()`.
+- `packages/content-schema`: Zod mirror of docs/05 §2, the compiled `CourseBundle`, `lessonOrder()` (the path) and `extraLessonOrder()` (extension lessons, ADR 0035 §3).
 - `packages/core`: `engine/` (lesson session, kind traits, checkpoint, story), `lesson/` (glosses and hints), `answer-match/`, `progress/` (XP, streak, guided path and Continue, test-out, refresh, level), `srs/`, `practice/`, `challenge/`, `sync/`, `signals/` (ADR 0018), `usage/` (ADR 0029's usage log), `text/`, `tts/` (clip keys).
 - `packages/sync-protocol`: the wire format shared by the app and the Worker.
 - `backend/api`: the Cloudflare Worker (Hono + Drizzle on D1): auth, sync, friends, reports, content packs, the web app. Hand-written migrations. Its README has setup, deploy, limits and costs.

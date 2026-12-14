@@ -8,8 +8,8 @@ newItems:
 - c.nazzalt
 - w.story
 - w.kamera
-- w.qawi
 reviewItems:
+- w.awi
 - c.ib3atli
 - c.bib3at
 - w.sura
@@ -73,7 +73,7 @@ exercises:
 - kind: intro_card
   item: w.kamera
 - kind: intro_card
-  item: w.qawi
+  item: w.awi
 - kind: match_pairs
   pairs:
   - ar:

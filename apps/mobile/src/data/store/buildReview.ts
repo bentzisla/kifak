@@ -1,5 +1,5 @@
-import { lessonOrder, type Lesson } from '@app/content-schema';
-import { PRACTICE_MAX_ITEMS, buildReviewLesson, isReviewableItem, isUnlearned, leechItems, missedItems, partnersOf, testedItemsOfEveryAnswer, type CardJson, type ConfusionPair } from '@app/core';
+import { extraLessonOrder, lessonOrder, type Lesson } from '@app/content-schema';
+import { PRACTICE_MAX_ITEMS, buildReviewLesson, isReviewableItem, isUnlearned, leechItems, metItems, missedItems, partnersOf, testedItemsOfEveryAnswer, type CardJson, type ConfusionPair } from '@app/core';
 
 import { course, lexicon } from '../content';
 import { playedLessons, statesOf, today } from './helpers';
@@ -28,6 +28,20 @@ export function missedOf(state: ReviewBuildState, cards: Record<string, CardJson
   return missedItems(played, (id) => Object.hasOwn(cards, id), introduced).filter((id) => Object.hasOwn(lexicon, id) && isReviewableItem(lexicon[id]!));
 }
 
+const metCache = new WeakMap<object, { path: unknown; steps: unknown; met: ReadonlySet<string> }>();
+
+/**
+ * Items the learner met in a played lesson that did not teach them (core `metItems`), cached per `lessonProgress` object.
+ * A missed word found here gets "תזכורת" on its intro card, not "מילה חדשה" (Ben's report on محطّة, 2026-12-09).
+ */
+export function metOf(state: Pick<AppState, 'steps' | 'path' | 'lessonProgress'>): ReadonlySet<string> {
+  const hit = metCache.get(state.lessonProgress);
+  if (hit && hit.path === state.path && hit.steps === state.steps) return hit.met;
+  const met = metItems(playedLessons(state.steps, state.path, state.lessonProgress), lexicon);
+  metCache.set(state.lessonProgress, { path: state.path, steps: state.steps, met });
+  return met;
+}
+
 /**
  * The review lesson for `items` (ids with a card, most urgent first; or a missed word, `missedOf`, which has none): authored exercises from the lessons the learner
  * has played, a generated one for an item with none (ADR 0008 §3), and a leech's intro card first (ADR 0008 §2).
@@ -47,6 +61,8 @@ export function buildReview(state: ReviewBuildState, cards: Record<string, CardJ
     learned,
     lexicon,
     lessonOrder: order,
+    // ADR 0035 §3: a path exercise never stands for an extension word that shares its Arabic.
+    extraLessons: extraLessonOrder(course),
     seedOrNow: now,
     day: today(now),
     enabledKinds: course.course.enabledExerciseKinds,

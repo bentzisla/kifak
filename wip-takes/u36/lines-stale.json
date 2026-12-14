@@ -1,0 +1,15 @@
+[
+ {
+  "key": "66314013b9c597f8",
+  "gender": "f",
+  "speaker": "samira",
+  "ar": "يا ريت في شمس! بدّي أروح على البحر.",
+  "heTranslit": "יַא רֵית פִי שַמְס! בִּדִּי אַרוּח עַלַא אִלְבַּחְר.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ }
+]

@@ -1,7 +1,7 @@
 import { goalSayings, type ExtensionProgress, type GoalProgress, type LevelExtras, type LineLevel, type LineStation } from '@app/core';
 import { useRouter } from 'expo-router';
 import type { ReactNode, RefObject } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type TextStyle } from 'react-native';
 import Svg, { Line, Path } from 'react-native-svg';
 
 import { course, getLesson, lexicon, useAppStore } from '@/data';
@@ -9,7 +9,7 @@ import { rowFromRight, startEdge, startMargin, textAlignStart } from '@/features
 import { Icon, fonts, mk, mockBg2, useTheme } from '@/ui';
 
 import { unitLabelHe, useContinueAction } from './ContinuePath';
-import { goalLeftHe, lessonsHe, lineLevelShort, lineLevelTitle, spurSubtitle, spurTitle, spurTopics, stationLeftLine, wordsHe } from './lineFormat';
+import { goalLeftHe, lessonsHe, lineLevelLead, lineLevelShort, lineLevelTitle, spurSubtitle, spurTitle, spurTopics, stationLeftLine, wordsHe } from './lineFormat';
 import type { RowPhase } from './pathRows';
 
 /*
@@ -47,7 +47,7 @@ function Segment({ kind, top, bottom, height }: { kind: 'solid' | 'dashed'; top:
   return (
     <View style={box}>
       <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
-        <Line x1={LINE / 2} y1="0" x2={LINE / 2} y2="100%" stroke={theme.colors.outline} strokeOpacity={0.55} strokeWidth={LINE} strokeDasharray={`${mk(4.5)} ${mk(3.5)}`} />
+        <Line x1={LINE / 2} y1="0" x2={LINE / 2} y2="100%" stroke={theme.colors.outlineQuiet} strokeWidth={LINE} strokeDasharray={`${mk(4.5)} ${mk(3.5)}`} />
       </Svg>
     </View>
   );
@@ -114,7 +114,7 @@ function StationNode({ level, state }: { level: LineLevel; state: LineStation['s
         justifyContent: 'center',
         backgroundColor: filled ? c.text : c.bg,
         borderWidth: filled ? 0 : 2,
-        borderColor: c.outline,
+        borderColor: c.outlineQuiet,
         ...(state === 'current' ? { outlineWidth: mk(4.5), outlineColor: c.border, outlineStyle: 'solid' as const } : {}),
       }}
     >
@@ -205,7 +205,7 @@ export function StationRow(props: {
 
   if (state === 'done') {
     const catchUpLeft = station.hasCatchUp ? station.stepsLeft : 0;
-    const name = catchUpLeft > 0 ? `${lineLevelShort(level)} · ${catchUpLeft === 1 ? 'שיעור השלמה פתוח' : `${catchUpLeft} שיעורי השלמה פתוחים`}` : `${lineLevelShort(level)} · הושלם`;
+    const name = `${lineLevelLead(level)} · ${catchUpLeft > 0 ? (catchUpLeft === 1 ? 'שיעור השלמה פתוח' : `${catchUpLeft} שיעורי השלמה פתוחים`) : 'הושלם'}`;
     return (
       <LineRow rail={<Rail line={line} node={<StationNode level={level} state={state} />} nodeTop={mk(24)} {...(first ? { from: 'node' as const } : {})} />}>
         <Pressable
@@ -248,6 +248,37 @@ export function StationRow(props: {
   );
 }
 
+/** The design's highlighter: a band over the lower part of a line, from 55% of its height down to 92%. */
+const MARK_TOP = '55%';
+const MARK_BOTTOM = '8%';
+/** Half the word space of Heebo (0.25 em), the room a word's band takes on each side so a line's bands join up. */
+const HALF_SPACE = 0.125;
+
+/**
+ * Text under the highlighter (the design's `linear-gradient(transparent 55%, mark 55%, mark 92%, transparent 92%)` on the
+ * text): each word is a box with the band behind its lower part and half a space on each side, so the bands of a line
+ * meet and every wrapped line has its own. A nested Text's background colours the whole line, top to bottom (Ben,
+ * 2026-12-07). The text keeps the page's ink, since its upper half is on the page.
+ */
+function MarkedText({ text, style }: { text: string; style: TextStyle & { fontSize: number; lineHeight: number } }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const half = style.fontSize * HALF_SPACE;
+  return (
+    <View style={{ flexDirection: rowFromRight, flexWrap: 'wrap', marginHorizontal: -half }}>
+      {text
+        .trim()
+        .split(/\s+/)
+        .map((word, i) => (
+          <View key={i} style={{ paddingHorizontal: half }}>
+            <View style={{ position: 'absolute', left: 0, right: 0, top: MARK_TOP, bottom: MARK_BOTTOM, backgroundColor: c.markBand }} />
+            <Text style={[style, { color: c.text }]}>{word}</Text>
+          </View>
+        ))}
+    </View>
+  );
+}
+
 /** A speaking goal's node: a yellow diamond once reached, an outlined one with a glow when next, a small grey one ahead. */
 function GoalNode({ state }: { state: GoalProgress['state'] }) {
   const { theme } = useTheme();
@@ -262,8 +293,9 @@ function GoalNode({ state }: { state: GoalProgress['state'] }) {
         transform: [{ rotate: '45deg' }],
         backgroundColor: state === 'reached' ? c.mark : c.bg,
         borderWidth: small ? 2 : 2.5,
-        borderColor: small ? c.outline : c.text,
-        ...(state === 'next' ? { outlineWidth: mk(3.6), outlineColor: c.mark, outlineStyle: 'solid' as const } : {}),
+        borderColor: small ? c.outlineSoft : c.text,
+        // The design's glow: the highlighter at three quarters, so the line's dashes show through it.
+        ...(state === 'next' ? { outlineWidth: mk(3.6), outlineColor: `${c.mark}BF`, outlineStyle: 'solid' as const } : {}),
       }}
     />
   );
@@ -291,9 +323,7 @@ export function GoalRow({ goal, phase, anchorRef }: { goal: GoalProgress; phase:
       <LineRow rail={<Rail line={line} node={<GoalNode state="reached" />} nodeTop={mk(21)} />}>
         <View testID={`goal-${goal.goal.id}`} accessible accessibilityLabel={`עכשיו אפשר ${goal.goal.he}`} style={{ paddingTop: mk(9), paddingBottom: mk(10) }}>
           <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mk(9.8), lineHeight: mk(14), color: c.textSecondary, textAlign: textAlignStart }}>עכשיו אפשר</Text>
-          <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12.75), lineHeight: mk(18), color: c.text, textAlign: textAlignStart, writingDirection: 'rtl' }}>
-            <Text style={{ backgroundColor: c.mark, color: c.onMark }}>{goal.goal.he}</Text>
-          </Text>
+          <MarkedText text={goal.goal.he} style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12.75), lineHeight: mk(18) }} />
           {arabic ? (
             <Text accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mk(12.4), lineHeight: mk(22), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>
               {arabic}
@@ -312,9 +342,9 @@ export function GoalRow({ goal, phase, anchorRef }: { goal: GoalProgress; phase:
           testID={`goal-${goal.goal.id}`}
           accessible
           accessibilityLabel={`היעד הבא, ${goalLeftHe(goal.stepsLeft)}: ${goal.goal.he}`}
-          style={{ marginTop: mk(6), marginBottom: mk(9), paddingTop: mk(9), paddingBottom: mk(10), paddingHorizontal: mk(11.5), borderRadius: mk(16), backgroundColor: c.warningSoft }}
+          style={{ marginTop: mk(6), marginBottom: mk(9), paddingTop: mk(9), paddingBottom: mk(10), paddingHorizontal: mk(11.5), borderRadius: mk(16), backgroundColor: c.markSoft }}
         >
-          <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(9.8), lineHeight: mk(14), color: c.onWarningSoft, textAlign: textAlignStart }}>{`היעד הבא · ${goalLeftHe(goal.stepsLeft)}`}</Text>
+          <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(9.8), lineHeight: mk(14), color: c.onMarkSoft, textAlign: textAlignStart }}>{`היעד הבא · ${goalLeftHe(goal.stepsLeft)}`}</Text>
           <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12.75), lineHeight: mk(18), color: c.text, textAlign: textAlignStart, writingDirection: 'rtl' }}>{goal.goal.he}</Text>
           {arabic ? (
             <Text accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mk(12.4), lineHeight: mk(22), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>

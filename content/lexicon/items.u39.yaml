@@ -461,7 +461,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u39.l6
+  introducedIn: u39.l16
   tags:
   - u39
   reviewStatus: draft
@@ -489,7 +489,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u39.l6
+  introducedIn: u39.l16
   tags:
   - u39
   reviewStatus: draft
@@ -503,7 +503,7 @@ items:
   importance: 2
   pos: verb
   audio: []
-  introducedIn: u39.l6
+  introducedIn: u39.l16
   tags:
   - u39
   reviewStatus: draft
@@ -517,7 +517,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u39.l6
+  introducedIn: u39.l5
   tags:
   - u39
   reviewStatus: draft
@@ -531,7 +531,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u39.l7
+  introducedIn: u39.l17
   tags:
   - u39
   reviewStatus: draft
@@ -545,7 +545,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u39.l7
+  introducedIn: u39.l17
   tags:
   - u39
   reviewStatus: draft
@@ -559,7 +559,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u39.l7
+  introducedIn: u39.l17
   tags:
   - u39
   reviewStatus: draft
@@ -573,7 +573,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u39.l7
+  introducedIn: u39.l17
   tags:
   - u39
   reviewStatus: draft
@@ -587,7 +587,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u39.l7
+  introducedIn: u39.l17
   tags:
   - u39
   reviewStatus: draft
@@ -601,7 +601,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u39.l7
+  introducedIn: u39.l17
   tags:
   - u39
   reviewStatus: draft
@@ -615,7 +615,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u39.l7
+  introducedIn: u39.l17
   tags:
   - u39
   reviewStatus: draft
@@ -629,7 +629,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u39.l8
+  introducedIn: u39.l6
   tags:
   - u39
   reviewStatus: draft
@@ -643,7 +643,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u39.l8
+  introducedIn: u39.l18
   tags:
   - u39
   reviewStatus: draft
@@ -657,7 +657,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u39.l8
+  introducedIn: u39.l6
   tags:
   - u39
   reviewStatus: draft
@@ -671,7 +671,7 @@ items:
   importance: 2
   pos: adj
   audio: []
-  introducedIn: u39.l8
+  introducedIn: u39.l6
   tags:
   - u39
   reviewStatus: draft
@@ -685,7 +685,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u39.l8
+  introducedIn: u39.l18
   tags:
   - u39
   reviewStatus: draft
@@ -699,7 +699,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u39.l8
+  introducedIn: u39.l6
   tags:
   - u39
   reviewStatus: draft
@@ -713,7 +713,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u39.l8
+  introducedIn: u39.l18
   tags:
   - u39
   reviewStatus: draft
@@ -727,7 +727,7 @@ items:
   importance: 2
   pos: verb
   audio: []
-  introducedIn: u39.l9
+  introducedIn: u39.l19
   tags:
   - u39
   reviewStatus: draft
@@ -741,7 +741,7 @@ items:
   importance: 2
   pos: verb
   audio: []
-  introducedIn: u39.l9
+  introducedIn: u39.l6
   tags:
   - u39
   reviewStatus: draft
@@ -755,7 +755,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u39.l9
+  introducedIn: u39.l19
   tags:
   - u39
   reviewStatus: draft
@@ -769,7 +769,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u39.l9
+  introducedIn: u39.l19
   tags:
   - u39
   reviewStatus: draft
@@ -783,7 +783,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u39.l9
+  introducedIn: u39.l19
   tags:
   - u39
   reviewStatus: draft
@@ -797,7 +797,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u39.l9
+  introducedIn: u39.l19
   tags:
   - u39
   reviewStatus: draft
@@ -811,7 +811,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u39.l9
+  introducedIn: u39.l19
   tags:
   - u39
   reviewStatus: draft

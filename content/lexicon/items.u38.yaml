@@ -68,6 +68,22 @@ items:
   tags:
   - u38
   reviewStatus: draft
+# The teacher's form (third pass §3, her lesson of 2026-12-02: بَبَيِّن "I look (tired, ill)"). ADR 0030: the PR that
+# brings u38 to main marks it native_approved, with its row in native-approved.md (open item I58).
+- id: c.babayyen
+  kind: chunk
+  text:
+    ar: ببيّن
+    heTranslit: בַּבַּיֵּן
+  he:
+  - אני {נראה|נראית}
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u38.l1
+  tags:
+  - u38
+  reviewStatus: draft
 - id: g.min_feelings
   kind: grammar
   text:

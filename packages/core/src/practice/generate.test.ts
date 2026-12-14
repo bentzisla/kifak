@@ -30,12 +30,13 @@ const GENDERS: Gender[] = ['m', 'f'];
  * Test-side copy of what a generated exercise asks of an item (open item N5): an item written as two forms "A / B" (no
  * `byGender`) is asked in its first form, with the first part of an "A / B" `he[0]`, else `he[0]`; any other item as is.
  * c.ilo (إلو / إلها) keeps both: إلو is c.alo's ألو؟ once normalized, so an answer could not be told apart; w.tayyeb (طيّب / طيّبة)
- * keeps both since u30's w.tayyeb_ok is طيّب, and u30's w.saahbi (صاحبي / صاحبتي) since u07 has صاحبي. So do u17's c.inbasatt
- * (انبسطت / انبسط), since u44's c.inbasatt_ana is انبسطت, and c.allah_ysalmak (الله يسلمَك / الله يسلمِك), since u35's
- * c.allah_ysallmak (الله يسلّمك, the reply to سلّملي على) is its first form once normalized.
+ * keeps both since u30's w.tayyeb_ok is طيّب, u30's w.saahbi (صاحبي / صاحبتي) since u07 has صاحبي, and u17's c.darast
+ * (درست / درس) since u08's w.dars (a lesson) is درس. So do u17's c.inbasatt (انبسطت / انبسط), since u44's c.inbasatt_ana
+ * is انبسطت, and c.allah_ysalmak (الله يسلمَك / الله يسلمِك), since u35's c.allah_ysallmak (الله يسلّمك, the reply to
+ * سلّملي على) is its first form once normalized.
  */
 const parts = (s: string) => s.split(' / ');
-const CLASHING = new Set(['c.ilo', 'w.tayyeb', 'w.saahbi', 'c.inbasatt', 'c.allah_ysalmak']);
+const CLASHING = new Set(['c.ilo', 'w.tayyeb', 'w.saahbi', 'c.darast', 'c.inbasatt', 'c.allah_ysalmak']);
 /**
  * CC-X01: items whose two forms follow a third person, the thing described or the listener, never the learner, so they are
  * "A / B" items without byGender: a generated review asks every learner the same form with that form's own Hebrew and plays the
@@ -46,6 +47,7 @@ const REFERENT = [
   'w.taweel', 'w.qaseer', 'w.jdeed', 'w.adeem', 'w.ahmar', 'w.azraq', 'w.akhdar', 'w.aswad', 'w.abyad', 'w.kbeer', 'w.zghir', 'w.zaaki', 'w.helw',
   'w.3atlaan', 'w.shaghghaal', 'w.kharbaan', 'w.maqtoo3', 'c.mish_mneeh', 'c.mish_jaay',
   'w.shatir', 'w.hadi', 'w.kaslaan', 'w.latif', 'w.zameel', 'w.mudeer', 'w.jaar',
+  'w.malyaan', 'w.waati', // catch-up adjectives (ADR 0023); w.raa2e3 (u28) joins when u28's catch-up ships
   // the Arabic ending is the listener's, while the Hebrew verb was the speaker's (CD-07, CC-2002)
   'c.boo3dak', 'c.ma_bisma3ak', 'c.ana_ma3ak', 'c.elbaqiyye_b7ayatak',
   // formulas the learner says to someone: the ending follows the listener, so "A / B" with "(לגבר) / (לאישה)" (D12)
@@ -76,11 +78,14 @@ const REFERENT = [
   'c.min_zamaan_ma_shuftak',
   // u42 core word (2026-12-05): basic, main (said of the thing described)
   'w.asaasi',
+  // u42 core word (2026-12-14, the teacher's عايش): living, alive (the speaker, the listener or a third person)
+  'w.3aayesh',
   // u46: right and normal (said of the thing described); you know what?, what can I tell you, allow me, go on, can you
   // say it again?, I couldn't keep up with you (said to a man or a woman, D12)
   'w.mazboot', 'w.tabee3i', 'c.bti3ref_shu', 'c.shu_biddi_ahkeelak', 'c.ismahli', 'c.kammil', 'c.mumkin_t3eed', 'c.ma_li7i2t_3aleik',
-  // u47: fast, strong, light, heavy (said of the thing described); the prettiest one (a masculine or a feminine thing)
-  'w.saree3', 'w.qawi', 'w.khafeef', 'w.ta2eel', 'c.ahla_waahad',
+  // u47: the prettiest one (a masculine or a feminine thing). Its fast, strong, light and heavy are u21's catch-up
+  // adjectives since the two met (w.saree3, w.awi, w.khafeef, w.taqeel, written there with byGender)
+  'c.ahla_waahad',
   // u50: expired, original, official (said of a document, masculine or feminine)
   'w.mintihi', 'w.asli', 'w.rasmi',
   // u51: sunny, cloudy, warm, wet, dry (said of the weather or a thing); a tourist, a guide (a man or a woman)

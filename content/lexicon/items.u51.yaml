@@ -2,14 +2,14 @@ items:
 - id: g.weather
   kind: grammar
   text:
-    ar: الدنيا شوب · الدنيا برد · عم بتشتّي · في تلج
+    ar: الدنيا شوب · الدنيا برد · عم بتشتّي · في ثلج
     heTranslit: אִדִּנְיַא שוֹבּ · אִדִּנְיַא בַּרְד · עַם בִּתְשַתִּי · פִי תַלְג'
   he:
   - |-
     רוצים להגיד איך בחוץ. יש שלוש דרכים, לפי מה שרוצים לספר:
     - איך מרגישים: {ar:الدنيا شوب} (אִדִּנְיַא שוֹבּ) = חם, {ar:الدنيا برد} (אִדִּנְיַא בַּרְד) = קר
     - מה יורד עכשיו: {ar:عم بتشتّي} (עַם בִּתְשַתִּי) = יורד גשם
-    - מה יש בחוץ: {ar:في تلج} (פִי תַלְג') = יש שלג
+    - מה יש בחוץ: {ar:في ثلج} (פִי תַלְג') = יש שלג
     {ar:الدنيا} (אִדִּנְיַא) היא "העולם", ואתם מכירים אותה מ-{ar:هيك الدنيا} (הֵיכּ אִדִּנְיַא) = ככה זה בחיים. מילה במילה: "העולם חום" ו"העולם קור". בעברית אומרים סתם "חם", ובערבית אומרים גם מי חם: העולם.
   importance: 1
   heExamples:
@@ -64,44 +64,17 @@ items:
   tags:
   - u51
   reviewStatus: draft
-- id: w.talj
-  kind: word
-  text:
-    ar: تلج
-    heTranslit: תַלְג'
-  he:
-  - שלג
-  importance: 2
-  pos: noun
-  audio: []
-  introducedIn: u51.l1
-  tags:
-  - u51
-  reviewStatus: draft
 - id: c.fi_talj
   kind: chunk
   text:
-    ar: في تلج
+    ar: في ثلج
     heTranslit: פִי תַלְג'
   he:
   - יש שלג
   importance: 2
   pos: phrase
-  audio: []
-  introducedIn: u51.l1
-  tags:
-  - u51
-  reviewStatus: draft
-- id: w.hawa
-  kind: word
-  text:
-    ar: هوا
-    heTranslit: הַוַא
-  he:
-  - רוח
-  - אוויר
-  importance: 2
-  pos: noun
+  acceptedVariants:
+  - في تلج
   audio: []
   introducedIn: u51.l1
   tags:
@@ -127,48 +100,6 @@ items:
   - אביב
   - קיץ
   - סתיו
-  audio: []
-  introducedIn: u51.l2
-  tags:
-  - u51
-  reviewStatus: draft
-- id: w.rabee3
-  kind: word
-  text:
-    ar: ربيع
-    heTranslit: רַבִּיע
-  he:
-  - אביב
-  importance: 2
-  pos: noun
-  audio: []
-  introducedIn: u51.l2
-  tags:
-  - u51
-  reviewStatus: draft
-- id: w.khareef
-  kind: word
-  text:
-    ar: خريف
-    heTranslit: ח'ַרִיף
-  he:
-  - סתיו
-  importance: 2
-  pos: noun
-  audio: []
-  introducedIn: u51.l2
-  tags:
-  - u51
-  reviewStatus: draft
-- id: w.ghaym
-  kind: word
-  text:
-    ar: غيم
-    heTranslit: ע'ֵים
-  he:
-  - עננים
-  importance: 3
-  pos: noun
   audio: []
   introducedIn: u51.l2
   tags:
@@ -243,20 +174,6 @@ items:
   tags:
   - u51
   reviewStatus: draft
-- id: w.funduq
-  kind: word
-  text:
-    ar: فندق
-    heTranslit: פֻנְדֻא
-  he:
-  - מלון
-  importance: 2
-  pos: noun
-  audio: []
-  introducedIn: u51.l3
-  tags:
-  - u51
-  reviewStatus: draft
 - id: c.hajazt_ghurfe
   kind: chunk
   text:
@@ -321,20 +238,6 @@ items:
   he:
   - טיול
   importance: 1
-  pos: noun
-  audio: []
-  introducedIn: u51.l4
-  tags:
-  - u51
-  reviewStatus: draft
-- id: w.jabal
-  kind: word
-  text:
-    ar: جبل
-    heTranslit: גַ'בַּל
-  he:
-  - הר
-  importance: 2
   pos: noun
   audio: []
   introducedIn: u51.l4
@@ -419,24 +322,6 @@ items:
   tags:
   - u51
   reviewStatus: draft
-- id: w.ta2s
-  kind: word
-  text:
-    ar: طقس
-    heTranslit: טַאְס
-  he:
-  - מזג האוויר (בתחזית)
-  importance: 2
-  pos: noun
-  hearAlso:
-  - ar: طقس
-    heTranslit: טַקְס
-    region: גם כך אומרים, עם ק, כמו במילים "גבוהות"
-  audio: []
-  introducedIn: u51.l6
-  tags:
-  - u51
-  reviewStatus: draft
 - id: w.mshammes
   kind: word
   text:
@@ -447,7 +332,7 @@ items:
   importance: 2
   pos: adj
   audio: []
-  introducedIn: u51.l6
+  introducedIn: u51.l16
   tags:
   - u51
   reviewStatus: draft
@@ -461,7 +346,7 @@ items:
   importance: 2
   pos: adj
   audio: []
-  introducedIn: u51.l6
+  introducedIn: u51.l16
   tags:
   - u51
   reviewStatus: draft
@@ -475,7 +360,7 @@ items:
   importance: 2
   pos: phrase
   audio: []
-  introducedIn: u51.l6
+  introducedIn: u51.l16
   tags:
   - u51
   reviewStatus: draft
@@ -489,7 +374,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l6
+  introducedIn: u51.l16
   tags:
   - u51
   reviewStatus: draft
@@ -517,7 +402,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l6
+  introducedIn: u51.l16
   tags:
   - u51
   reviewStatus: draft
@@ -531,7 +416,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l7
+  introducedIn: u51.l17
   tags:
   - u51
   reviewStatus: draft
@@ -546,7 +431,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l7
+  introducedIn: u51.l17
   tags:
   - u51
   reviewStatus: draft
@@ -561,7 +446,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l7
+  introducedIn: u51.l17
   tags:
   - u51
   reviewStatus: draft
@@ -575,7 +460,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l7
+  introducedIn: u51.l17
   tags:
   - u51
   reviewStatus: draft
@@ -589,7 +474,7 @@ items:
   importance: 2
   pos: adj
   audio: []
-  introducedIn: u51.l7
+  introducedIn: u51.l6
   tags:
   - u51
   reviewStatus: draft
@@ -603,7 +488,7 @@ items:
   importance: 2
   pos: adj
   audio: []
-  introducedIn: u51.l7
+  introducedIn: u51.l6
   tags:
   - u51
   reviewStatus: draft
@@ -618,7 +503,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l8
+  introducedIn: u51.l18
   tags:
   - u51
   reviewStatus: draft
@@ -632,7 +517,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l8
+  introducedIn: u51.l18
   tags:
   - u51
   reviewStatus: draft
@@ -646,7 +531,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l8
+  introducedIn: u51.l18
   tags:
   - u51
   reviewStatus: draft
@@ -661,7 +546,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l8
+  introducedIn: u51.l18
   tags:
   - u51
   reviewStatus: draft
@@ -675,7 +560,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l8
+  introducedIn: u51.l18
   tags:
   - u51
   reviewStatus: draft
@@ -689,7 +574,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u51.l8
+  introducedIn: u51.l18
   tags:
   - u51
   reviewStatus: draft
@@ -704,7 +589,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u51.l8
+  introducedIn: u51.l6
   tags:
   - u51
   reviewStatus: draft
@@ -718,7 +603,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u51.l9
+  introducedIn: u51.l19
   tags:
   - u51
   reviewStatus: draft
@@ -733,7 +618,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u51.l9
+  introducedIn: u51.l19
   tags:
   - u51
   reviewStatus: draft
@@ -747,7 +632,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l9
+  introducedIn: u51.l19
   tags:
   - u51
   reviewStatus: draft
@@ -762,7 +647,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l9
+  introducedIn: u51.l19
   tags:
   - u51
   reviewStatus: draft
@@ -776,7 +661,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u51.l9
+  introducedIn: u51.l19
   tags:
   - u51
   reviewStatus: draft
@@ -790,7 +675,7 @@ items:
   importance: 2
   pos: noun
   audio: []
-  introducedIn: u51.l9
+  introducedIn: u51.l19
   tags:
   - u51
   reviewStatus: draft
@@ -804,7 +689,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l9
+  introducedIn: u51.l19
   tags:
   - u51
   reviewStatus: draft
@@ -818,7 +703,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l10
+  introducedIn: u51.l20
   tags:
   - u51
   reviewStatus: draft
@@ -832,7 +717,7 @@ items:
   importance: 2
   pos: verb
   audio: []
-  introducedIn: u51.l10
+  introducedIn: u51.l6
   tags:
   - u51
   reviewStatus: draft
@@ -846,7 +731,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l10
+  introducedIn: u51.l20
   tags:
   - u51
   reviewStatus: draft
@@ -860,7 +745,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l10
+  introducedIn: u51.l20
   tags:
   - u51
   reviewStatus: draft
@@ -874,7 +759,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l10
+  introducedIn: u51.l20
   tags:
   - u51
   reviewStatus: draft
@@ -888,7 +773,7 @@ items:
   importance: 2
   pos: verb
   audio: []
-  introducedIn: u51.l10
+  introducedIn: u51.l6
   tags:
   - u51
   reviewStatus: draft
@@ -902,7 +787,7 @@ items:
   importance: 3
   pos: noun
   audio: []
-  introducedIn: u51.l10
+  introducedIn: u51.l20
   tags:
   - u51
   reviewStatus: draft

@@ -4,12 +4,12 @@ titleHe: הזמנתי חדר
 newItems:
 - g.booking
 - c.hajazt
-- w.funduq
 - c.hajazt_ghurfe
 - c.biddi_ahjiz
 - w.leile
 - c.leilteen
 reviewItems:
+- w.funduq
 - w.ghurfe
 - f.biddi_X
 - w.ijaaze

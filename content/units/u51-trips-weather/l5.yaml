@@ -67,7 +67,7 @@ exercises:
       heTranslit: וַלְלַה? כִּיף אִלְגַ'וּ בֻּכְּרַא?
     - ar: حجزت غرفة.
       heTranslit: חַגַ'זְת ע'ֻרְפֶה.
-    - ar: في تلج.
+    - ar: في ثلج.
       heTranslit: פִי תַלְג'.
     answer: 0
     hintHe: באמת? איך מזג האוויר מחר?
@@ -82,7 +82,7 @@ exercises:
     userTask: tile_build
     distractors:
     - شمسيّة
-    - تلج
+    - ثلج
     hintHe: טוב, אלך מחר.
   - speaker: umm_samir
     text:
@@ -115,7 +115,7 @@ exercises:
         heTranslit: אִדִּנְיַא בַּרְד, ח'ֻדִי גַ'אכֵּית.
   - ar: الدنيا شوب، روح على البحر.
     heTranslit: אִדִּנְיַא שוֹבּ, רוּח עַלַא אִלְבַּחְר.
-  - ar: في تلج على الجبل.
+  - ar: في ثلج على الجبل.
     heTranslit: פִי תַלְג' עַלַא אִלְגַ'בַּל.
   - ar: الجوّ حلو اليوم.
     heTranslit: אִלְגַ'וּ חִלוּ אִלְיוֹם.

@@ -1,172 +1,124 @@
 id: u39.l10
-type: story
-titleHe: הראיון של מג'ד
+type: grammar
+titleHe: בונים משפטים על העבודה
 newItems: []
 reviewItems:
+- c.la2eet_shughol
+- c.akhadt_tarqiye
+- c.tarakt_eshshughol
+- w.ziyaade
 - c.bdawwer_3ala_shughol
-- c.ihkeeli_3an_halak
-- c.bat3allam_bsur3a
-- c.ma_3indi_khibre
-- c.nuss_dawaam
-- c.addesh_elma3aash
-- c.bissaa3a
-- c.emta_bballish
-- c.mabrook
+- c.3indi_khibre
+- c.bahibb_shughli
+- w.mut3ib
 exercises:
-- kind: story
-  titleHe: הראיון של מג'ד
-  sceneHe: בוקר בבית הקפה של אבו סמיר בעכו. מג'ד, בן 17, בא לראיון לעבודת קיץ.
-  lines:
-  - speaker: abu_samir
-    text:
-      ar: أهلا مجد! يعني بدّك شغل عندي بالصيف؟
-      heTranslit: אַהְלַן מַג'ְד! יַעְנִי בִּדַּכּ שֻׁע'וֹל עִנְדִי בִּצֵּיף?
-    phrases:
-    - ar: أهلا مجد!
-      he: שלום מג'ד!
-    - ar: يعني بدّك شغل عندي بالصيف؟
-      he: אז אתה רוצה עבודה אצלי בקיץ?
-  - speaker: majd
-    text:
-      ar: آه، بدوّر على شغل بالصيف.
-      heTranslit: אַהּ, בְּדַוֵּר עַלַא שֻׁע'וֹל בִּצֵּיף.
-    phrases:
-    - ar: آه،
-      he: כן,
-    - ar: بدوّر على شغل بالصيف.
-      he: אני מחפש עבודה בקיץ.
-    check:
-      kind: meaning
-      promptHe: מה מג'ד מחפש?
-      optionsHe:
-      - עבודה בקיץ
-      - בית קפה
-      - חבר
-      - מקום לשבת
-      answer: 0
-  - speaker: abu_samir
-    text:
-      ar: منيح. احكيلي عن حالك.
-      heTranslit: מְנִיח. אִחְכִּילִי עַן חַאלַכּ.
-    phrases:
-    - ar: منيح.
-      he: טוב.
-    - ar: احكيلي عن حالك.
-      he: ספר לי על עצמך.
-  - speaker: majd
-    text:
-      ar: عمري سبعطعش سنة، وبتعلّم بسرعة.
-      heTranslit: עֻמְרִי סַבַּעְטַעְש סַנֶה, וּבַּתְעַלַּם בְּסֻרְעַה.
-    phrases:
-    - ar: عمري سبعطعش سنة،
-      he: אני בן שבע עשרה,
-    - ar: وبتعلّم بسرعة.
-      he: ואני לומד מהר.
-    check:
-      kind: build
-      distractors:
-      - خبرة
-      - شيفت
-  - speaker: abu_samir
-    text:
-      ar: عندك خبرة؟
-      heTranslit: עִנְדַכּ חִ'בְּרַה?
-    phrases:
-    - ar: عندك خبرة؟
-      he: יש לך ניסיון?
-  - speaker: majd
-    text:
-      ar: لا، ما عندي خبرة. بس بحبّ الناس.
-      heTranslit: לַא, מַא עִנְדִי חִ'בְּרַה. בַּס בַּחִבּ אִנַּאס.
-    phrases:
-    - ar: لا، ما عندي خبرة.
-      he: לא, אין לי ניסיון.
-    - ar: بس بحبّ الناس.
-      he: אבל אני אוהב אנשים.
-  - speaker: abu_samir
-    text:
-      ar: ما في مشكلة. نصّ دوام، الصبح بس.
-      heTranslit: מַא פִי מֻשְכְּלֶה. נֻצּ דַוַאם, אִצֻּבְּח בַּס.
-    phrases:
-    - ar: ما في مشكلة.
-      he: אין בעיה.
-    - ar: نصّ دوام، الصبح بس.
-      he: חצי משרה, רק בבוקר.
-  - speaker: majd
-    text:
-      ar: وقدّيش المعاش؟
-      heTranslit: וּאַדֵּיש אִלְמַעַאש?
-    phrases:
-    - ar: وقدّيش المعاش؟
-      he: וכמה המשכורת?
-    check:
-      kind: reply
-      distractors:
-      - ar: أخدت ترقية.
-        heTranslit: אַחַ'דְת תַרְאִיֶה.
-      - ar: تركت الشغل.
-        heTranslit: תַרַכְּת אִשֻּׁע'וֹל.
-  - speaker: abu_samir
-    text:
-      ar: تلاتين شيكل بالساعة.
-      heTranslit: תְלַאתִין שֵיכֶּל בִּסַּאעַה.
-    phrases:
-    - ar: تلاتين شيكل بالساعة.
-      he: שלושים שקל לשעה.
-    check:
-      kind: meaning
-      promptHe: כמה מג'ד ירוויח?
-      optionsHe:
-      - שלושים שקל לשעה
-      - שלושים שקל ליום
-      - שלוש מאות שקל
-      - עשרים שקל לשעה
-      answer: 0
-  - speaker: majd
-    text:
-      ar: تمام! إيمتى ببلّش؟
-      heTranslit: תַמַאם! אֵימְתַא בְּבַּלֵּש?
-    phrases:
-    - ar: تمام!
-      he: מצוין!
-    - ar: إيمتى ببلّش؟
-      he: מתי אני מתחיל?
-  - speaker: abu_samir
-    text:
-      ar: بكرا الساعة تمانية. ومبروك!
-      heTranslit: בֻּכְּרַא אִסַּאעַה תְמַאנְיֶה. וּמַבְּרוּכּ!
-    phrases:
-    - ar: بكرا الساعة تمانية.
-      he: מחר בשמונה.
-    - ar: ومبروك!
-      he: ומזל טוב!
-- kind: translate_select
-  promptHe: מתי מג'ד מתחיל לעבוד?
+- kind: tip_card
+  titleHe: מה קרה בעבודה
+  bodyHe: |-
+    מספרים מה השתנה בעבודה. כל הפעלים בעבר, וה-{ar:ت} שבסוף היא כמו ה"תי" של "מצאתי":
+    - {ar:لقيت شغل} (לַאֵית שֻׁע'וֹל) = מצאתי עבודה
+    - {ar:أخدت ترقية} (אַחַ'דְת תַרְאִיֶה) = קיבלתי קידום, מילה במילה "לקחתי קידום"
+    - {ar:تركت الشغل} (תַרַכְּת אִשֻּׁע'וֹל) = עזבתי את העבודה
+    ואז מוסיפים סיבה עם {ar:لأنّو} (לַאַנּוּ) = כי, או הפתעה עם {ar:بس} (בַּס) = אבל. משפט שלם יש בדוגמה למטה.
+  examples:
+  - ar: تركت الشغل، لأنّو المعاش مش منيح.
+    heTranslit: תַרַכְּת אִשֻּׁע'וֹל, לַאַנּוּ אִלְמַעַאש מִש מְנִיח.
+    meaningHe: עזבתי את העבודה, כי המשכורת לא טובה.
+    speaker: shir
+- kind: listen_select
+  prompt:
+    ar: تركت الشغل، لأنّو المعاش مش منيح.
+    heTranslit: תַרַכְּת אִשֻּׁע'וֹל, לַאַנּוּ אִלְמַעַאש מִש מְנִיח.
+    speaker: shir
   options:
-  - ar: بكرا الساعة تمانية.
-    heTranslit: בֻּכְּרַא אִסַּאעַה תְמַאנְיֶה.
-  - ar: اليوم بالليل.
-    heTranslit: אִלְיוֹם בִּלֵּיל.
-  - ar: الأسبوع الجاي.
-    heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי.
-  - ar: بعد بكرا.
-    heTranslit: בַּעְד בֻּכְּרַא.
+  - עזבתי את העבודה, כי המשכורת לא טובה.
+  - מצאתי עבודה, והמשכורת טובה.
+  - קיבלתי קידום, אבל המשכורת לא השתנתה.
+  - אני עובדת, אבל אין משכורת.
   answer: 0
+- kind: tile_build
+  promptHe: קיבלתי קידום ותוספת
+  answer:
+    ar: أخدت ترقية وزيادة.
+    heTranslit: אַחַ'דְת תַרְאִיֶה וּזְיַאדֶה.
+  distractors:
+  - مقابلة
+  - تركت
+- kind: tile_build
+  promptHe: עזבתי את העבודה, כי המשכורת לא טובה
+  answer:
+    ar: تركت الشغل، لأنّو المعاش مش منيح.
+    heTranslit: תַרַכְּת אִשֻּׁע'וֹל, לַאַנּוּ אִלְמַעַאש מִש מְנִיח.
+  distractors:
+  - لقيت
+  - خبرة
+- kind: fill_gap
+  sentence:
+    ar: لقيت شغل جديد بحيفا.
+    heTranslit: לַאֵית שֻׁע'וֹל גְ'דִיד בְּחֵיפַא.
+    speaker: gilad
+  gapIndex: 0
+  options:
+  - لقيت
+  - تركت
+  - بدوّر
+  answer: 0
+  meaningHe: מצאתי עבודה חדשה בחיפה.
+  explainHe: |-
+    {ar:لقيت} (לַאֵית) = מצאתי: העבודה החדשה כבר נמצאה.
+    {ar:تركت} (תַרַכְּת) = עזבתי, ו-{ar:بدوّر} (בְּדַוֵּר) = אני מחפש. אחרי {ar:بدوّر} צריך גם {ar:على} (עַלַא), ולכן היא לא מתאימה כאן.
+- kind: say_he_to_ar
+  promptHe: מצאתי עבודה!
+  target:
+    ar: لقيت شغل!
+    heTranslit: לַאֵית שֻׁע'וֹל!
+- kind: say_he_to_ar
+  promptHe: אני מחפש עבודה, אבל אין לי ניסיון
+  target:
+    ar: بدوّر على شغل، بس ما عندي خبرة.
+    heTranslit: בְּדַוֵּר עַלַא שֻׁע'וֹל, בַּס מַא עִנְדִי חִ'בְּרַה.
+- kind: type_ar
+  promptHe: תוספת (במשכורת)
+  answers:
+  - زيادة
+- kind: translate_select
+  promptHe: אני אוהב את העבודה שלי, אבל היא מעייפת
+  options:
+  - ar: بحبّ شغلي، بس متعب.
+    heTranslit: בַּחִבּ שֻׁע'לִי, בַּס מֻתְעֵבּ.
+  - ar: تركت شغلي، لأنّو متعب.
+    heTranslit: תַרַכְּת שֻׁע'לִי, לַאַנּוּ מֻתְעֵבּ.
+  - ar: شغلي منيح كتير.
+    heTranslit: שֻׁע'לִי מְנִיח כְּתִיר.
+  - ar: بدوّر على شغل.
+    heTranslit: בְּדַוֵּר עַלַא שֻׁע'וֹל.
+  answer: 0
+- kind: tile_build
+  promptHe: אני עובד חצי משרה, ובלילה אני לומד
+  answer:
+    ar: بشتغل نصّ دوام، وبالليل بدرس.
+    heTranslit: בַּשְתְע'ֵל נֻצּ דַוַאם, וּבִּלֵּיל בַּדְרֻס.
+  distractors:
+  - شيفت
+  - كامل
+- kind: speak
+  target:
+    ar: لقيت شغل جديد.
+    heTranslit: לַאֵית שֻׁע'וֹל גְ'דִיד.
+  promptHe: 'אמרו בקול: מצאתי עבודה חדשה.'
+- kind: say_he_to_ar
+  promptHe: אני מחכה כבר שעה
+  target:
+    ar: صارلي ساعة بستنّى.
+    heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא.
 - kind: speak_respond
   questionAudio:
-    ar: عندك خبرة؟ / عندِك خبرة؟
-    heTranslit: עִנְדַכּ חִ'בְּרַה? / עִנְדִכּ חִ'בְּרַה?
-    speaker: abu_samir
-    byGender:
-      m:
-        ar: عندك خبرة؟
-        heTranslit: עִנְדַכּ חִ'בְּרַה?
-      f:
-        ar: عندِك خبرة؟
-        heTranslit: עִנְדִכּ חִ'בְּרַה?
+    ar: شو صار مع الشغل؟
+    heTranslit: שוּ צַאר מַע אִשֻּׁע'וֹל?
+    speaker: shir
   expected:
-  - ar: لا، ما عندي خبرة. بس بتعلّم بسرعة.
-    heTranslit: לַא, מַא עִנְדִי חִ'בְּרַה. בַּס בַּתְעַלַּם בְּסֻרְעַה.
-  - ar: آه، عندي خبرة.
-    heTranslit: אַהּ, עִנְדִי חִ'בְּרַה.
-  promptHe: '{ענה|עני} כמו מג''ד: אין לי ניסיון, אבל אני לומד מהר.'
+  - ar: لقيت شغل!
+    heTranslit: לַאֵית שֻׁע'וֹל!
+  - ar: أخدت ترقية!
+    heTranslit: אַחַ'דְת תַרְאִיֶה!
+  promptHe: 'שיר שואלת מה קרה עם העבודה. {ספר|ספרי}: מצאתי עבודה!'
