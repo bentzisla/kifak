@@ -76,7 +76,7 @@ exercises:
   - speaker: gilad
     text:
       ar: آه! بس أختي بعيدة، واشتقتلها.
-      heTranslit: אַהּ! בַּס אֻח'ְתִי בְּעִידֶה, וּאִשְתַאְתִלְהַא.
+      heTranslit: אַהּ! בַּס אֻח'ְתִי בַּעִידֶה, וּאִשְתַאְתִלְהַא.
     phrases:
     - ar: آه!
       he: כן!
@@ -129,7 +129,7 @@ exercises:
   - ar: بشتغل.
     heTranslit: בַּשְתְע'ֵל.
   - ar: بنام.
-    heTranslit: בְּנַאם.
+    heTranslit: בַּנַאם.
   answer: 0
 - kind: speak_respond
   questionAudio:

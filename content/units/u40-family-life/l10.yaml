@@ -94,7 +94,7 @@ exercises:
   - ar: الله يرحمو.
     heTranslit: אַלְלַה יִרְחַמוֹ.
   - ar: سلامتك.
-    heTranslit: סַלַאמְתַכּ.
+    heTranslit: סַלַאמִתַכּ.
   answer: 0
 - kind: say_he_to_ar
   promptHe: מזל טוב על התינוק!

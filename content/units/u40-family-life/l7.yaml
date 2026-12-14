@@ -48,7 +48,7 @@ exercises:
   - speaker: umm_samir
     text:
       ar: بنت من حيفا. اتخطبوا من سنة.
-      heTranslit: בִּנְת מִן חֵיפַא. אִתְח'ַטַבּוּ מִן סַנֶה.
+      heTranslit: בִּנְת מִן חֵיפַא. אִתְח'ַטַבּוּ מִן סִנֶה.
     phrases:
     - ar: بنت من حيفا.
       he: בחורה מחיפה.
@@ -70,10 +70,10 @@ exercises:
       - حامل
   - speaker: umm_samir
     text:
-      ar: فستانك الأزرق حلو كتير.
+      ar: فستانِك الأزرق حلو كتير.
       heTranslit: פֻסְתַאנִכּ אִלְאַזְרַא חִלוּ כְּתִיר.
     phrases:
-    - ar: فستانك الأزرق حلو كتير.
+    - ar: فستانِك الأزرق حلو كتير.
       he: השמלה הכחולה שלך יפה מאוד.
   - speaker: samira
     text:
@@ -140,7 +140,7 @@ exercises:
   promptHe: מתי בן הדוד התארס?
   options:
   - ar: من سنة.
-    heTranslit: מִן סַנֶה.
+    heTranslit: מִן סִנֶה.
   - ar: من أسبوع.
     heTranslit: מִן אֻסְבּוּע.
   - ar: مبارح.
