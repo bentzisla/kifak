@@ -1,0 +1,18 @@
+[
+ {
+  "key": "27b65c5372feab59",
+  "take": 2,
+  "file": "27b65c5372feab59.t2.mp3",
+  "text": "أَخَدْتْ أَرَارْ: بَتْرُكْ الشُّغُلْ، وبْسَافِرْ بَرَّا اِلْبْلَادْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ {
+  "key": "b2ea140c717b4246",
+  "take": 2,
+  "file": "b2ea140c717b4246.t2.mp3",
+  "text": "حَتَّى لَو شَتَّتْ، بْروح عَلَى الشُّغُلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+]

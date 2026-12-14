@@ -16,6 +16,10 @@
   "rana": { "id": "g3YpdjT1OTh9cunaumJs", "name": "Layla", "gender": "f", "note": "provisional (Ben, 2026-10-23)" },
   "majd": { "id": "jN2L0WufWIAXnexEWTfh", "name": "Bilal A", "gender": "m" },
   "judy": { "id": "hxVLXZtpLMZepthqBUI4", "name": "Leila - Silky and Warm", "gender": "f", "note": "Ben, 2026-10-23 (ElevenLabs would not design a child's voice)" },
-  "narrator": { "id": "rFDdsCQRZCUL8cPOWtnP", "name": "Ghaida - Soft, Warm and Expressive", "gender": "f", "note": "one female narrator for every story, whatever its characters (Ben, 2026-10-23)" }
+  "narrator": { "id": "rFDdsCQRZCUL8cPOWtnP", "name": "Ghaida - Soft, Warm and Expressive", "gender": "f", "note": "one female narrator for every story, whatever its characters (Ben, 2026-10-23)" },
+  "abu_khalil": { "id": "DthGWePxVzJGsApWb2We", "name": "marwan", "gender": "m", "note": "u46: a 70-year-old olive farmer from a village in the Triangle, fast speech and a village accent. Ben's pick of three library voices, 2026-12-02 (wip-takes/voices-r1; Syrian accent, notice 730 days)" },
+  "fadi": { "id": "Ughw9ouHSYmmbRa0am9u", "name": "Rami - Friendly and Easygoing", "gender": "m", "note": "u47: a 28-year-old phone-shop seller in Nazareth, fast and persuasive. Ben's pick of three library voices, 2026-12-02 (wip-takes/voices-r1; Levantine accent, notice 4015 days)" },
+  "abu_nabil": { "id": "drMurExmkWVIH5nW8snR", "name": "Khaled Alnajjar — Deep Arabic Narrator", "gender": "m", "note": "u48: a 55-year-old mechanic with a garage in Nazareth, calm, a little gruff, explains slowly. Ben's pick of three library voices, 2026-12-02 (wip-takes/voices-r1; Palestinian accent, notice 365 days)" },
+  "muna": { "id": "oOucsh1OZElozgDVjcfe", "name": "Rafoush – Young Relatable Customer Care", "gender": "f", "note": "u49: Judy's homeroom teacher in Haifa, 40, patient, speaks clearly and slowly. Ben's pick of three library voices, 2026-12-02 (wip-takes/voices-r1; Levantine accent, notice 730 days)" }
  }
 }

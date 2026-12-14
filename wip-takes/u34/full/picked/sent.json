@@ -1,0 +1,102 @@
+{
+ "a7ed2e2a3da944a4": {
+  "text": "اِنْتَبْهِي، إِنَّارْ حَامْيِهْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "7e034f9190f6b535": {
+  "text": "لَا تِسْتَعْجْلِي، أَلّْبِي بِرَّاحَه.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "e0285b2d53c5a742": {
+  "text": "شيلي إطّنجرة عن إنّار، بِرّاحة.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fa84c9bd7e9f79ee": {
+  "text": "لَا تِسْتَعْجِلْ، اِنْتَبِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5a654defeb53a79d": {
+  "text": "اِوْعَى تِنْسَى اِلْمِلْحْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "08fe6a5728d225bb": {
+  "text": "اسمع",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4ed0d0eb5c087efc": {
+  "text": "إسْمَعي!",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "b19740bd326dd8a8": {
+  "text": "دوق",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "db5f60ac37ae8c01": {
+  "text": "دُوئِي",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "f516fa5cdd0a0392": {
+  "text": "شيل",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4547eefe58b69239": {
+  "text": "شيلي",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "8caa7735af926b3b": {
+  "text": "انتبه",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ddf5c2a9e8a9009e": {
+  "text": "اِنْتَبْهِي",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "1096b46d716ede9a": {
+  "text": "لا تستعجل",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "aecee803ca20c19f": {
+  "text": "لَا تِسْتَعْجْلِي",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "d15563860c6d14ef": {
+  "text": "بالراحة",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4cd5d865086b7904": {
+  "text": "إسْمَعي، دُوئي الرُّزّ، يا سميرة.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "572388a97f30965e": {
+  "text": "دوق الرز!",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7449669a85a7b154": {
+  "text": "إوْعَا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8af660ab7b43cb65": {
+  "text": "اِوْعِي!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ }
+}

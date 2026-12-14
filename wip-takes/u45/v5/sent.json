@@ -1,0 +1,927 @@
+{
+ "a5049f2f08424389": {
+  "text": "مطبخ · مكتب · ملعب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "272268b50b366596": {
+  "text": "مسبح",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "49bfea339b9d98a2": {
+  "text": "موأف",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "39459e17804a8916": {
+  "text": "مدخل",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1ecc2eb5bb76d569": {
+  "text": "مخرج",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a80e0ac875383927": {
+  "text": "بدّي أروح على المسبح!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "e843753a11a3bc56": {
+  "text": "الموأف جنب المدخل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4005f58b5b791ac9": {
+  "text": "وين المدخل؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6afbb41cdae6f9ce": {
+  "text": "الموأف جنب المدخل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "10c8344636fa3852": {
+  "text": "المسبح جنب المدخل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b70a6528a8a241cf": {
+  "text": "المخرج جنب الموأف.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "129223acc17a09e5": {
+  "text": "المطبخ جنب المكتب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9e309ce1e0981a91": {
+  "text": "وين الموأف؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2a0c222c5169e8c5": {
+  "text": "هُناك، جنب المخرج.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "64ae284c8f2f84dd": {
+  "text": "كاتب · لاعب · طبّاخ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "044880673afb67a8": {
+  "text": "كاتب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "18fada09e3385cbc": {
+  "text": "لاعب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c7a43a1195e3617a": {
+  "text": "نجّار",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dddb19e81328c864": {
+  "text": "خبّاز",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "579ee20c3c50866e": {
+  "text": "خالي كاتب، كتب كْتابْ جديد.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "5a6edee0d15f8f4b": {
+  "text": "أخوي لاعب كَوْرَة.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "e0d764568054e9b9": {
+  "text": "خالي نجّار.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6c567d4e517a3397": {
+  "text": "الخبّاز بيجي إصّبح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9a9b87d1bde33216": {
+  "text": "إطّبّاخ بيجي إصّبح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a3b6db779e52e70d": {
+  "text": "إنّجّار بيجي إصّبح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c8ce08a3eb09e769": {
+  "text": "الخبز بيجي إصّبح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2a18a334cb26ab55": {
+  "text": "أخوي لاعب كَوْرَة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f65c9aa663a0a795": {
+  "text": "تعلّمتْ كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "25d2d5e30a58dde1": {
+  "text": "شو بيشتغل خالك؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "716bae3f1f6b6ed3": {
+  "text": "شو بيشتغل خالِك؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "b62ca806e487e06b": {
+  "text": "خالي كاتب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "523e016b4ff98cab": {
+  "text": "مكتوب · مكسور · مشروب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c9d6793b69e8c100": {
+  "text": "مكتوب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7f8b866cca29e328": {
+  "text": "مكسور",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c9d4c4c08eb9c755": {
+  "text": "مشروب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a2aacb65ae5abe58": {
+  "text": "شو مكتوب هون؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8e4bd726caa7dd89": {
+  "text": "الكاسِهْ مكسورة.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "83f71cace3df7c40": {
+  "text": "شو مكتوب هون؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a5a2bfbe078aac2f": {
+  "text": "إتّلفون مكسور.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "57203a8f1d092af1": {
+  "text": "كسرتْ إتّلفون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ce03e137d4924b78": {
+  "text": "إتّلفون مشغول.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "faa31f1dcd1c4195": {
+  "text": "إتّلفون جديد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4a220bb457578efa": {
+  "text": "بدّي مشروب بارد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9036812a5cabfd18": {
+  "text": "شو بِدَّك تشرب؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "978d8b2fbf724a06": {
+  "text": "شو بِدِّك تشربي؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "e2611d6b03b00645": {
+  "text": "فلسطيني · لبناني · نصراوي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "67a3a6f3f6770086": {
+  "text": "فلسطيني",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dc9af07a7ad43272": {
+  "text": "لبناني",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c257958187184c6b": {
+  "text": "نصراوي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fdd20de945e0e183": {
+  "text": "أنا نصراوي، من إنّاصرة.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "a5210cee1d232f61": {
+  "text": "الكاتب لبناني.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "17160dd798557d93": {
+  "text": "عربي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "64b0629a94901c9b": {
+  "text": "هُوِّهْ نصراوي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "90014de8c587415b": {
+  "text": "هُوِّهْ بالناصرة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "42ab6cd8bf968a60": {
+  "text": "هُوِّهْ لبناني.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2d704ea2612224b6": {
+  "text": "هُوِّهْ كاتب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "83c48a0baf48336d": {
+  "text": "أنا نصراوي، من إنّاصرة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "03eed97d94061de7": {
+  "text": "الكاتب لبناني.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ae113fa52ef2e684": {
+  "text": "هُوِّهْ فلسطيني.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4b807c29d11ea33b": {
+  "text": "إنْتِهْ من وين؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "d5778e54ad69c233": {
+  "text": "إنتِ من وين؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "14eeafd1b8834167": {
+  "text": "أنا من حيفا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "96ef0fb91e88d34a": {
+  "text": "أنا من الأُدْس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bc4cf89ac26695b9": {
+  "text": "جذر",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5c0e5952f7cb4ffd": {
+  "text": "شو يعني هاي الكلمِهْ؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "00f9ed15d9f22ee7": {
+  "text": "هون مكتوب: ممنوع الأكل.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "03919c2f54291b4d": {
+  "text": "ممنوع يعني مش مسموح.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "69f3d0f1d014a586": {
+  "text": "آه! يعني ما بَأْدَرْ آكل هون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9eb3d5e12fc53583": {
+  "text": "بدّي مشروب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "eb0aa8dae99403a6": {
+  "text": "أنا نصراوي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a2b0cf36410996f8": {
+  "text": "برافو! عرفتْ من الجذر.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "a5a62c0049b84a7a": {
+  "text": "برافو! عرفتي من الجذر.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "4449d03e779aebee": {
+  "text": "هُناك، جنب الموأف.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "94aac5826d04888c": {
+  "text": "يسلمو كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9c7b306028820215": {
+  "text": "مين كاتب هاي؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3b360c15213d25a5": {
+  "text": "فهمتْ الكلمِهْ؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "517ef18ba8a88639": {
+  "text": "فهمتي الكلمِهْ؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "a0d33be8c38d2a43": {
+  "text": "لأ، شو يعني هاي الكلمِهْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "96bb5e09fe914724": {
+  "text": "آه، فهمتْ من الجذر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a043c26a15b7f2f1": {
+  "text": "شوف، هون الخبّاز.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9c3235925e808e9c": {
+  "text": "خبّاز؟ من خبز!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "76feb23137fa086e": {
+  "text": "برافو! هيك فهمتْ من الجذر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2847f4186a13293c": {
+  "text": "وهون مكتوب: مشروب بارد.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "e00934b9165a8e37": {
+  "text": "صح. مشروب، من شرب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "04f6e8c96bcb96f2": {
+  "text": "يلّا، بدّي مشروب بارد.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "bd7220f5510f792f": {
+  "text": "وهاي الكلمِهْ؟ مطبخ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6d7ab2dee700403e": {
+  "text": "أنا نصراوي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "aa427c04395dee6b": {
+  "text": "الكاسِهْ مكسورة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1818649433ef0ef2": {
+  "text": "منيح! من طَبَّخ، زيّ بالعبري. انبسطتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "1bff1626d97f64f0": {
+  "text": "مشروب بارد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2ee27fe1fa7efbf8": {
+  "text": "خبز.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8fd0c911940d3866": {
+  "text": "كْتابْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fde67af42f38e14b": {
+  "text": "كاسِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7305760c61f66efe": {
+  "text": "هون الخبّاز.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2b05a85da73a5441": {
+  "text": "خبّاز؟ من خبز!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4dcf9c847f4f268b": {
+  "text": "المسبح مسكّر اليوم، مكتوب على الباب.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "fbe0806cd1feecc7": {
+  "text": "خالي كاتب لبناني، ساكن بحيفا.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "6f361f93158b70ca": {
+  "text": "إشّبّاك مكسور.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c452755588296ed1": {
+  "text": "وين إسّيّارة؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "997f0ead0f90ec8b": {
+  "text": "بالموأف، جنب المدخل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b93d5bfb8ab96acc": {
+  "text": "منيح. إنْتِهْ من وين؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "464be5f845ebee60": {
+  "text": "منيح. إنتِ من وين؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "59f6d97f08ef3d67": {
+  "text": "أنا من حيفا. وإنْتِهْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "41dbe5bc1d894272": {
+  "text": "إشّبّاك مكسور.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d5782553f9503c18": {
+  "text": "أنا نصراوي.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "c549f09208386198": {
+  "text": "يعني من إنّاصرة!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dc513fa74af9a248": {
+  "text": "ممنوع الأكل بالمسبح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "68ebedd2f74d9f83": {
+  "text": "مكتوب على الباب: المخرج من هون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "12b7100f05010bfc": {
+  "text": "أخوي لاعب كَوْرَة بالملعب الجديد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "77c1c25a3c5d4ae4": {
+  "text": "جنب المخرج.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "57eb5610d7d83ded": {
+  "text": "الكاتب كتب الكتاب بالمكتب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "89c8fa622213397a": {
+  "text": "الكتاب بالمكتبِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "3cdc76f9f9918654": {
+  "text": "الكاتب كتب كْتابْ جديد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dfbdc2fee6d32812": {
+  "text": "اللاعب بالملعب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6b83eaa4d04242f2": {
+  "text": "اللاعب بالمسبح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7e803a6c00fa401e": {
+  "text": "الكاتب بالمكتب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5df539852894b61e": {
+  "text": "إطّبّاخ بالمطبخ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d4d4bc438c6c3f80": {
+  "text": "شو مكتوب بالكتاب؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "522b79a249981033": {
+  "text": "الكاسِهْ مكسورة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dd47136c9119ff35": {
+  "text": "الكاتب كتب الكتاب بالمكتب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8b902b21fb32abd8": {
+  "text": "وين إطّبّاخ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6044b1a67984a85a": {
+  "text": "بالمطبخ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "036345ad7daba667": {
+  "text": "صارلِك كتير بتستنّي؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "f4f89e42db4ba064": {
+  "text": "آه، استنّيتْ نصّ ساعة.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "49f3aa300b1c951b": {
+  "text": "إنتِ مش من هون، صح؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "14002abdb94b1dcb": {
+  "text": "لأ، أنا من حيفا. وإنْتِهْ نصراوي؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "bcf604a938ed19e9": {
+  "text": "آه، نصراوي، وستّي لبنانيِّهْ.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "d95c281727d57fa5": {
+  "text": "حلو! وإنْتِهْ بتحكي عربي حلو.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "66a101d18fc40ecf": {
+  "text": "أنا عربي! وإنْتي بتحكي منيح كمان.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "736d0cd88ce09dd1": {
+  "text": "يسلمو! تعلّمتْ بالشغل، وتعوّدتْ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "95d38f3c02d4c834": {
+  "text": "إشّبّاك مكسور.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "4cd55e025ac1c623": {
+  "text": "وين المدخل؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "c602812bc6e3da40": {
+  "text": "من حيفا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bce55341c542b9ec": {
+  "text": "من إنّاصرة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "10ea65c8913fa438": {
+  "text": "من يافا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d11f1ede4d9b74dd": {
+  "text": "من الأُدْس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f5570d1eadf85a23": {
+  "text": "إنْتِهْ مش من هون، صح؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "960271a81357d127": {
+  "text": "لأ، أنا من حيفا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b913c0f93c75e3d6": {
+  "text": "آه، أنا من هون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f462163174f0907e": {
+  "text": "أهلا! المسبح مفتوح لحدّ إسّاعة ستِّهْ.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "ae55c99b91f6d628": {
+  "text": "منيح. وين المدخل؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "98b988bae3d80420": {
+  "text": "هون، يمين. وشو مكتوب على الباب؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "499817fe2e7d8123": {
+  "text": "ممنوع الأكل جُوّى.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3471735c961e6140": {
+  "text": "صح! بس مسموح تشرب.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "5f3ece37df20eee4": {
+  "text": "صح! بس مسموح تشربي.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "c1210d41b7a4fb16": {
+  "text": "طيّب، بدّي مشروب بارد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6be3a27f61a6ccc3": {
+  "text": "تفَضَّلْ.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "4e5c8dd317d55b91": {
+  "text": "تْفَضَّلِي.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "96485e4e9188043f": {
+  "text": "يسلمو!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "01f67ef68d1a5919": {
+  "text": "المسبح مفتوح لحدّ إسّاعة ستِّهْ.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "827273d575d5688b": {
+  "text": "ممنوع الأكل بالمسبح، بس المشروب مسموح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "25c58205655fff8b": {
+  "text": "المخرج من هون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "babacd1a3bac3a4d": {
+  "text": "وين المسبح؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "75c247b38a3e884b": {
+  "text": "بِدَّك تشرب إشي؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "cd318cc2f2c2b8c5": {
+  "text": "بِدِّك تشربي إشي؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "7963a146d6c6d842": {
+  "text": "آه، بدّي مشروب بارد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a83bc3d22d4fb3fe": {
+  "text": "لأ، يسلمو.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a504c02308ad46a9": {
+  "text": "لعب ، لاعب، ملعب.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "81a67312f2adccb1": {
+  "text": "الكاتب لبناني.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "efbea678911f9b1a": {
+  "text": "اللاعب بالملعب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "38c0ab2bc499516a": {
+  "text": "إشّبّاك مكتوب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "18a648a40209301a": {
+  "text": "كسرتْ إشّبّاك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "260e7dfa51cc168d": {
+  "text": "إشّبّاك مفتوح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4bac0e1427e185ec": {
+  "text": "فهمتْ من الجذر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9d56c7c45b8817d7": {
+  "text": "لعب، لاعب، ملعب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5fe4bd8936aef752": {
+  "text": "كِيفْ عرفتْ شو يعني مسبح؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "683f72d0bdca20d4": {
+  "text": "كِيفْ عرفتي شو يعني مسبح؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "0da3a9b7b449efaa": {
+  "text": "من الجذر، زيّ ملعب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "72ec5ea27091ba72": {
+  "text": "خالتو، وين المدخل؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "98e0f19c14cd641e": {
+  "text": "هون، جنب الموأف. استنّي شوي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "9ccbb870ace0cb88": {
+  "text": "شو مكتوب هون؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "41da24b3a11c2b9c": {
+  "text": "مكتوب: ممنوع الأكل بالمسبح.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "199ee6d3b050c2c7": {
+  "text": "والمشروب مسموح؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "6c3eb8c131e3896d": {
+  "text": "آه. وشوفي، هاد لاعب كَوْرَة!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "319a1b72bee849a6": {
+  "text": "لاعب؟ من لعب؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "38d9133551ac31dd": {
+  "text": "برافو، هاد الجذر! يلّا نروح على المسبح.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "aa20a332f0e9466d": {
+  "text": "أنا نصراوي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "add23c1f49466e0d": {
+  "text": "إشّبّاك مكسور.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "77949c15dbd01827": {
+  "text": "الأكل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "275f930fdf52de9d": {
+  "text": "المشروب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9097a1e31a585a4d": {
+  "text": "اللعب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "83a32307e3e41866": {
+  "text": "الكورة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7dc8ea79102c04b0": {
+  "text": "ممنوع الأكل بالمسبح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fa81cfc23b9ea4a0": {
+  "text": "مكتوب: المخرج من هون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c56d16159879037a": {
+  "text": "كتب ، كاتب، مكتب، مكتوب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+}

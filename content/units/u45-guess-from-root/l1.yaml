@@ -1,0 +1,126 @@
+id: u45.l1
+type: frame
+titleHe: המקום של הפעולה
+newItems:
+- g.maf3al
+- w.masbah
+- w.maw2af
+- w.madkhal
+- w.makhraj
+reviewItems:
+- w.matbakh
+- w.maktab
+- w.mal3ab
+- w.madrase
+- c.ta3allamt
+exercises:
+- kind: intro_card
+  item: g.maf3al
+- kind: tip_card
+  titleHe: 'מַ בהתחלה: מקום'
+  bodyHe: |-
+    בעברית "מטבח" הוא המקום שבו הטבח מבשל, ו"מגרש" הוא המקום שבו משחקים. ה-מ שבהתחלה אומרת: זה מקום.
+    בערבית זה עובד בדיוק כך. לוקחים פועל, שמים מַ בהתחלה, ומקבלים את המקום שבו עושים אותו:
+    - {ar:طبخ} (טַבַּח', בישל) ← {ar:مطبخ} (מַטְבַּח'), מטבח: המקום שמבשלים בו
+    - {ar:لعب} (לִעִבּ, שיחק) ← {ar:ملعب} (מַלְעַבּ), מגרש: המקום שמשחקים בו
+    - {ar:سبح} (סַבַּח, שחה) ← {ar:مسبح} (מַסְבַּח), בריכה: המקום ששוחים בו
+    כך אפשר לנחש גם מילים חדשות: {ar:مدخل} (מַדְח'ַל) = כניסה, המקום שנכנסים בו, ו-{ar:مخرج} (מַח'ְרַג') = יציאה, המקום שיוצאים ממנו.
+  examples:
+  - ar: بدّي أروح على المسبح!
+    heTranslit: בִּדִּי אְרוּח עַלַא אִלְמַסְבַּח!
+    meaningHe: אני רוצה ללכת לבריכה!
+    speaker: judy
+- kind: intro_card
+  item: w.masbah
+- kind: intro_card
+  item: w.maw2af
+- kind: listen_select
+  prompt:
+    ar: بدّي أروح على المسبح!
+    heTranslit: בִּדִּי אְרוּח עַלַא אִלְמַסְבַּח!
+    speaker: judy
+  options:
+  - אני רוצה ללכת לבריכה!
+  - אני רוצה ללכת למגרש!
+  - אני רוצה ללכת לים!
+  - אני לא רוצה לשחות.
+  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مطبخ
+      heTranslit: מַטְבַּח'
+    he: מטבח
+  - ar:
+      ar: ملعب
+      heTranslit: מַלְעַבּ
+    he: מגרש
+  - ar:
+      ar: مسبح
+      heTranslit: מַסְבַּח
+    he: בריכה
+  - ar:
+      ar: موقف
+      heTranslit: מַוְאַף
+    he: חניון
+- kind: intro_card
+  item: w.madkhal
+- kind: intro_card
+  item: w.makhraj
+- kind: fill_gap
+  sentence:
+    ar: الموقف جنب المدخل.
+    heTranslit: אִלְמַוְאַף גַ'נְבּ אִלְמַדְח'ַל.
+    speaker: karim
+  gapIndex: 0
+  options:
+  - الموقف
+  - المسبح
+  - المطبخ
+  answer: 0
+  meaningHe: החניון ליד הכניסה.
+  explainHe: |-
+    {ar:الموقف} (אִלְמַוְאַף) = החניון, המקום שעוצרים בו. היא באה מ-{ar:وقف} (וִאֵף) = עצר, עם מַ בהתחלה.
+    {ar:المسبح} (אִלְמַסְבַּח) = הבריכה, ו-{ar:المطبخ} (אִלְמַטְבַּח') = המטבח. גם הם מקומות שמתחילים ב-מַ, ולכן כאן בוחרים לפי המשמעות.
+- kind: tile_build
+  promptHe: איפה הכניסה?
+  answer:
+    ar: وين المدخل؟
+    heTranslit: וֵין אִלְמַדְח'ַל?
+  distractors:
+  - مسبح
+  - مخرج
+- kind: translate_select
+  promptHe: החניון ליד הכניסה
+  options:
+  - ar: الموقف جنب المدخل.
+    heTranslit: אִלְמַוְאַף גַ'נְבּ אִלְמַדְח'ַל.
+  - ar: المسبح جنب المدخل.
+    heTranslit: אִלְמַסְבַּח גַ'נְבּ אִלְמַדְח'ַל.
+  - ar: المخرج جنب الموقف.
+    heTranslit: אִלְמַח'ְרַג' גַ'נְבּ אִלְמַוְאַף.
+  - ar: المطبخ جنب المكتب.
+    heTranslit: אִלְמַטְבַּח' גַ'נְבּ אִלְמַכְּתַבּ.
+  answer: 0
+- kind: type_ar
+  promptHe: בריכה
+  answers:
+  - مسبح
+  answersTranslit:
+  - מסבח
+- kind: say_he_to_ar
+  promptHe: איפה הכניסה לבריכה?
+  target:
+    ar: وين مدخل المسبح؟
+    heTranslit: וֵין מַדְח'ַל אִלְמַסְבַּח?
+- kind: speak_respond
+  questionAudio:
+    ar: وين الموقف؟
+    heTranslit: וֵין אִלְמַוְאַף?
+    speaker: karim
+  expected:
+  - ar: الموقف جنب المدخل.
+    heTranslit: אִלְמַוְאַף גַ'נְבּ אִלְמַדְח'ַל.
+  - ar: هناك، جنب المخرج.
+    heTranslit: הֻנַאכּ, גַ'נְבּ אִלְמַח'ְרַג'.
+  promptHe: 'כרים שואל איפה החניון. {ענה|עני}: ליד הכניסה.'

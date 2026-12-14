@@ -1,0 +1,82 @@
+[
+ {
+  "key": "2977918d938bb160",
+  "take": 1,
+  "file": "2977918d938bb160.t1.mp3",
+  "text": "أُلْتِلُّو إلْحَفْلِهْ يوم السبت.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:02.079Z"
+ },
+ {
+  "key": "2977918d938bb160",
+  "take": 2,
+  "file": "2977918d938bb160.t2.mp3",
+  "text": "أُلْتِلُّو إلْحَفْلِهْ يوم السبت.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:03.321Z"
+ },
+ {
+  "key": "2977918d938bb160",
+  "take": 3,
+  "file": "2977918d938bb160.t3.mp3",
+  "text": "أُلْتِلُّو الحَفْلِه يوم السبت.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:04.334Z"
+ },
+ {
+  "key": "d4fe460790ae0c6a",
+  "take": 1,
+  "file": "d4fe460790ae0c6a.t1.mp3",
+  "text": "عَجَبْها الفستان؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:05.115Z"
+ },
+ {
+  "key": "c42e7cf76e8fd5a8",
+  "take": 1,
+  "file": "c42e7cf76e8fd5a8.t1.mp3",
+  "text": "ألو! كِيفَكْ؟ عِنْدِي خبر حلو!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:06.178Z"
+ },
+ {
+  "key": "c42e7cf76e8fd5a8",
+  "take": 2,
+  "file": "c42e7cf76e8fd5a8.t2.mp3",
+  "text": "ألو! كيفَكْ؟ عِنْدِي خبر حلو!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:07.190Z"
+ },
+ {
+  "key": "e8b133036f3a229e",
+  "take": 1,
+  "file": "e8b133036f3a229e.t1.mp3",
+  "text": "ألو! كِيفِكْ؟ عِنْدِي خبر حلو!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:08.180Z"
+ },
+ {
+  "key": "e8b133036f3a229e",
+  "take": 2,
+  "file": "e8b133036f3a229e.t2.mp3",
+  "text": "ألو! كيفِكْ؟ عِنْدِي خبر حلو!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:09.192Z"
+ }
+]

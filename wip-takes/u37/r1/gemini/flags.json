@@ -1,0 +1,1275 @@
+[
+ {
+  "key": "74074cc9fa202b77.t1",
+  "ar": "اشتريت كتاب",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "اشتريت",
+    "heard": "ishtaraytu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "74074cc9fa202b77.t2",
+  "ar": "اشتريت كتاب",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "اشتريت",
+    "heard": "ishtaraytu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "2d0f3eebc04ffc31.t1",
+  "ar": "قبل ما · بعد ما · لحدّ ما · طول ما",
+  "problems": [
+   0.85,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'do",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "لحدّ",
+    "heard": "lahaddo",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "طول",
+    "heard": "tūlo",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد ما",
+    "heard": "ba'du ma",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "لحدّ ما",
+    "heard": "lahaddu ma",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "طول ما",
+    "heard": "toolu ma",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3268b8885fd465f4.t1",
+  "ar": "بعد ما خلّصت",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3268b8885fd465f4.t2",
+  "ar": "بعد ما خلّصت",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "7d7e7a3afa0d373a.t1",
+  "ar": "بعد ما خلّصت، رحت على البيت.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'do",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "رحت",
+    "heard": "ruhtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba'du",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "7d7e7a3afa0d373a.t2",
+  "ar": "بعد ما خلّصت، رحت على البيت.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'do",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "رحت",
+    "heard": "ruhtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba'du",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "005f5c08a7cacae0.t1",
+  "ar": "قعدت جنب صبيّة من حيفا.",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "قعدت",
+    "heard": "a'adtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "صبيّة",
+    "heard": "sabiyyihi",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "قعدت",
+    "heard": "'a'adtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "صبية",
+    "heard": "sabiyyihi",
+    "kind": "other"
+   }
+  ]
+ },
+ {
+  "key": "005f5c08a7cacae0.t2",
+  "ar": "قعدت جنب صبيّة من حيفا.",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "قعدت",
+    "heard": "a'adtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "صبيّة",
+    "heard": "sabiyyihi",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "قعدت",
+    "heard": "'a'adtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "صبية",
+    "heard": "sabiyyihi",
+    "kind": "other"
+   }
+  ]
+ },
+ {
+  "key": "e6bf492a37c55066.t1",
+  "ar": "اشتريت جبنة مبارح",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "اشتريت",
+    "heard": "ishtarētu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "اشتريت",
+    "heard": "ishtaraytu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "e6bf492a37c55066.t2",
+  "ar": "اشتريت جبنة مبارح",
+  "problems": [
+   0.95,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "اشتريت",
+    "heard": "ishtarētu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "جبنة",
+    "heard": "jibnihi",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "اشتريت",
+    "heard": "ishtaraytu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "89e990254b60124f.t1",
+  "ar": "أخدت رقمو.",
+  "problems": [
+   0.85,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "أخدت",
+    "heard": "akhadtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "89e990254b60124f.t2",
+  "ar": "أخدت رقمو.",
+  "problems": [
+   0.9,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "أخدت",
+    "heard": "akhadti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3869fb06cb9ddf98.t1",
+  "ar": "ماشي. بجي بعد ما أخلّص الشغل.",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba3da",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a7b00cf15ad3d077.t1",
+  "ar": "بعد ما خلّصت الشغل، رحت على البحر مع صاحبي.",
+  "problems": [
+   0.95,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba3du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "خلّصت",
+    "heard": "khallastu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "رحت",
+    "heard": "ru7tu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba'du",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a7b00cf15ad3d077.t2",
+  "ar": "بعد ما خلّصت الشغل، رحت على البحر مع صاحبي.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba3du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba'du",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "خلّصت",
+    "heard": "khallast [pause]",
+    "kind": "pause"
+   }
+  ]
+ },
+ {
+  "key": "7f9b1973efac8592.t1",
+  "ar": "بجي بعد ما أخلّص.",
+  "problems": [
+   0.75,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba3du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba'du",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "7f9b1973efac8592.t2",
+  "ar": "بجي بعد ما أخلّص.",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "بجي",
+    "heard": "bīji",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بجي",
+    "heard": "biji",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba'du",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "31351e627a2d2e98.t1",
+  "ar": "بجي بعد ما أخلّص الشغل.",
+  "problems": [
+   0.75,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba3du",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "31351e627a2d2e98.t2",
+  "ar": "بجي بعد ما أخلّص الشغل.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "بجي",
+    "heard": "bīji",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بجي",
+    "heard": "biji",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشغل",
+    "heard": "ash-shoghol",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "أخلّص",
+    "heard": "akhallis [pause]",
+    "kind": "pause"
+   },
+   {
+    "word": "بجي",
+    "heard": "biji ...",
+    "kind": "pause"
+   }
+  ]
+ },
+ {
+  "key": "3b98246427d3d195.t1",
+  "ar": "بعد ما أخلّص.",
+  "problems": [
+   0.75,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba3du",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "7c5769bad5e9116e.t1",
+  "ar": "بعد ما خلّصت.",
+  "problems": [
+   0.75,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba3du",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "خلّصت",
+    "heard": "xallas",
+    "kind": "missing_or_extra_word"
+   }
+  ]
+ },
+ {
+  "key": "d8f7d3c95be11caf.t1",
+  "ar": "بدوّر على الدكتورة اللي شفتها مبارح.",
+  "problems": [
+   0.8,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "الدكتورة",
+    "heard": "ed-doktōrati",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "الدكتورة",
+    "heard": "ed-diktorat",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "شفتها",
+    "heard": "shoftaha",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "5481561bd6c3b0f9.t1",
+  "ar": "بعد ما خلّصت، رحت.",
+  "problems": [
+   0.7,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba3du",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "5481561bd6c3b0f9.t2",
+  "ar": "بعد ما خلّصت، رحت.",
+  "problems": [
+   0.7,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba3du",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4ebb4be9657c2e7d.t1",
+  "ar": "الدكتورة نادية بالاجتماع لحدّ الساعة عشرة.",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "نادية",
+    "heard": "nādīhe",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "عشرة",
+    "heard": "'asharah",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الدكتورة",
+    "heard": "iktūro",
+    "kind": "other"
+   },
+   {
+    "word": "الدكتورة",
+    "heard": "iktoro",
+    "kind": "wrong_consonant"
+   },
+   {
+    "word": "نادية",
+    "heard": "nadihe",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "38de02aa894d2338.t1",
+  "ar": "بعد ما خلّصت الشغل، رحت على البحر.",
+  "problems": [
+   0.8,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "رحت",
+    "heard": "ruḥtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba3du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "رحت",
+    "heard": "ro7tu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "38de02aa894d2338.t2",
+  "ar": "بعد ما خلّصت الشغل، رحت على البحر.",
+  "problems": [
+   0.9,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "الشغل",
+    "heard": "u-shughul",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "رحت",
+    "heard": "ruḥtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba3du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "الشغل",
+    "heard": "u-shoghol",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "خلّصت",
+    "heard": "khallaṣt [pause]",
+    "kind": "pause"
+   },
+   {
+    "word": "الشغل",
+    "heard": "...",
+    "kind": "pause"
+   }
+  ]
+ },
+ {
+  "key": "3058850fc8f239ef.t1",
+  "ar": "بعد الشغل.",
+  "problems": [
+   0.7,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba3da",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "الشغل",
+    "heard": "ash-shughol",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3058850fc8f239ef.t2",
+  "ar": "بعد الشغل.",
+  "problems": [
+   0.6,
+   0.75
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "u-shughul",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشغل",
+    "heard": "u-shoghol",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "5963bbdea4965785.t1",
+  "ar": "بعد ما أخلّص الشغل.",
+  "problems": [
+   0.7,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "أخلّص",
+    "heard": "akhalliṣ",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba3du",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "5963bbdea4965785.t2",
+  "ar": "بعد ما أخلّص الشغل.",
+  "problems": [
+   0.9,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "أخلّص",
+    "heard": "akhallaṣ [pause]",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشغل",
+    "heard": "u-shughul",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba3du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "الشغل",
+    "heard": "u-shoghol",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الشغل",
+    "heard": "...",
+    "kind": "pause"
+   }
+  ]
+ },
+ {
+  "key": "5738d50ebaa20b70.t1",
+  "ar": "بعد ما خلّصت الشغل، رحت على البحر.",
+  "problems": [
+   0.8,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "رحت",
+    "heard": "ruḥtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba3du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "رحت",
+    "heard": "ro7tu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "5738d50ebaa20b70.t2",
+  "ar": "بعد ما خلّصت الشغل، رحت على البحر.",
+  "problems": [
+   0.9,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "الشغل",
+    "heard": "u-shughul",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "رحت",
+    "heard": "ruḥtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba3du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "الشغل",
+    "heard": "u-shoghol",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "خلّصت",
+    "heard": "khallaṣt [pause]",
+    "kind": "pause"
+   },
+   {
+    "word": "الشغل",
+    "heard": "...",
+    "kind": "pause"
+   }
+  ]
+ },
+ {
+  "key": "98adff72cdd5ed51.t1",
+  "ar": "بعد ما خلّصت، رحت.",
+  "problems": [
+   0.7,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba3du",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "98adff72cdd5ed51.t2",
+  "ar": "بعد ما خلّصت، رحت.",
+  "problems": [
+   0.7,
+   0.75
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba3du",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "رحت",
+    "heard": "roo7t",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "d5288e3028087a42.t2",
+  "ar": "بعد الشغل، بروح على البيت.",
+  "problems": [
+   0.6,
+   0.5
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "u-sh-shughul",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشغل",
+    "heard": "ush-shoghol",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "6d9f223e5d78e8d8.t1",
+  "ar": "بعد ما خلّصت الشغل، رحت على البيت.",
+  "problems": [
+   0.7,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba3do",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba3du",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "6d9f223e5d78e8d8.t2",
+  "ar": "بعد ما خلّصت الشغل، رحت على البيت.",
+  "problems": [
+   0.8,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba3da",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الشغل",
+    "heard": "shoghol",
+    "kind": "missing_or_extra_word"
+   },
+   {
+    "word": "الشغل",
+    "heard": "shughol",
+    "kind": "missing_or_extra_word"
+   }
+  ]
+ },
+ {
+  "key": "406d23a41c0f53e9.t1",
+  "ar": "الصبيّة اللي شفتها مبارح ممرّضة بالمستشفى.",
+  "problems": [
+   0.8,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "ممرّضة",
+    "heard": "mumarridatu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3ed9e51a8c29c94b.t1",
+  "ar": "آه، الدكتورة نادية! هي بالاجتماع لحدّ الساعة عشرة.",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "نادية",
+    "heard": "naadi",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "هي",
+    "heard": "hee",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "عشرة",
+    "heard": "3ashara",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الدكتورة",
+    "heard": "iktoorha",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "3ed9e51a8c29c94b.t2",
+  "ar": "آه، الدكتورة نادية! هي بالاجتماع لحدّ الساعة عشرة.",
+  "problems": [
+   0.85,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "لحدّ",
+    "heard": "la-haddi",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الساعة",
+    "heard": "saa3at",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "عشرة",
+    "heard": "3ashara",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "عشرة",
+    "heard": "'ashara",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الساعة",
+    "heard": "saa'et",
+    "kind": "missing_or_extra_word"
+   }
+  ]
+ },
+ {
+  "key": "1ba2a38f92bdabce.t1",
+  "ar": "قعدت بالقطار جنب صبيّة من حيفا.",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "قعدت",
+    "heard": "a3adtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "جنب",
+    "heard": "janba",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "قعدت",
+    "heard": "a'adtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "جنب",
+    "heard": "jamba",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "صبيّة",
+    "heard": "sabiyya",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "1ba2a38f92bdabce.t2",
+  "ar": "قعدت بالقطار جنب صبيّة من حيفا.",
+  "problems": [
+   0.9,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "قعدت",
+    "heard": "a3adtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "جنب",
+    "heard": "janba",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "قعدت",
+    "heard": "a'adtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "جنب",
+    "heard": "jamba",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "بالقطار",
+    "heard": "bi-l-iTaar",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "f06aa04956cdbcec.t1",
+  "ar": "أخدت رقمو.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "أخدت",
+    "heard": "axadtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "أخدت",
+    "heard": "akhadtu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "f06aa04956cdbcec.t2",
+  "ar": "أخدت رقمو.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "أخدت",
+    "heard": "axadtu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "أخدت",
+    "heard": "akhadta",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "e4f4f1cad2704e56.t1",
+  "ar": "بعد ما خلّصت، رحت.",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba3da",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "225e374bd5b3c9cf.t1",
+  "ar": "بكرا الصبح في جبنة جديدة.",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "جبنة",
+    "heard": "jibnihi",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "225e374bd5b3c9cf.t2",
+  "ar": "بكرا الصبح في جبنة جديدة.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "جبنة",
+    "heard": "jubnihi",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "بكرا",
+    "heard": "bukra [pause]",
+    "kind": "pause"
+   }
+  ]
+ }
+]

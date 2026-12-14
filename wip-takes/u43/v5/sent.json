@@ -1,0 +1,1052 @@
+{
+ "c2565a18de5b249c": {
+  "text": "علّم · تعلّم",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "64dfe3684b46c901": {
+  "text": "علّمني",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "547352875ad780b6": {
+  "text": "أبوي علّمني عربي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "a18d122734009f67": {
+  "text": "أبوي علّمني عربي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0af39a384ca04d87": {
+  "text": "أبوي علّمني.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "17cb3062effdb0ac": {
+  "text": "غيّر · تغيّر",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ccbb81ca1cbb8421": {
+  "text": "كول إشي تغيّر",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c27593f4c7489284": {
+  "text": "ما تغيّرتي",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "81c52ddbe01fc8e2": {
+  "text": "تغيّر",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b3a7115531616f4b": {
+  "text": "علّم",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "be97d5d9567a9747": {
+  "text": "كول إشي تغيّر هون!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "b65d12eea05136de": {
+  "text": "ما تغيّرتي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "9e21996ed2a1657d": {
+  "text": "كول إشي تغيّر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7b95a1900bd39cd7": {
+  "text": "والله ما تغيّرتي!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "6f591e56562cdcaa": {
+  "text": "ولا إنْتِهْ! بس كول إشي تغيّر هون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "aac95e940c5825c1": {
+  "text": "يسلمو! كول إشي تغيّر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "477252541dfdf79f": {
+  "text": "بصلّح",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "88def906b96383fd": {
+  "text": "بصلّح الكمبيوتر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e0879ee5c67204f3": {
+  "text": "الكمبيوتر خربان.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f5d2526d64c17d7f": {
+  "text": "ما تتأخّر",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "60615b366c3926c2": {
+  "text": "ما تتأخّري",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "75df60e234c7f0a3": {
+  "text": "ما تتأخّر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "75df6de234c806ba": {
+  "text": "ما تتأخّر!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fe94e079e51d13b9": {
+  "text": "ما تتأخّري!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "f362b67394f66c63": {
+  "text": "آسف، كانْ في شغل كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4a203db05ea8d229": {
+  "text": "آسفِهْ، كانْ في شغل كتير.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "8ba28704845b2862": {
+  "text": "جرّب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9d37f9a5f81c4794": {
+  "text": "جرّبي",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "6bded4f89db65d49": {
+  "text": "ميِهْ شيكل.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "e2eeb906e4c70a18": {
+  "text": "تمام. يسلمو!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "acb0d7964c8c7351": {
+  "text": "جرّب كمان مرّة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0a2ab3f270206a2b": {
+  "text": "جرّبي كمان مرّة.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ad528b05bf15855b": {
+  "text": "تعالي، أنا بعلّمِك.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ecaec888c7cc0414": {
+  "text": "بس أنا خايفِهْ!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "b7f72a58f8b1e06b": {
+  "text": "ما تخافي. جرّبي شوي شوي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "1e98d855127fec33": {
+  "text": "آه! شوفي، أنا شاطْرِهْ!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "cef544b35f5ad3a9": {
+  "text": "برافو عليكِ! إنتِ شاطْرِهْ كتير.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "9b597df004605aef": {
+  "text": "يا سلام! إنتِ معلّمِهْ كمان!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "3ac3ba7f7db39ecf": {
+  "text": "سميرة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "13cfd9cd071083f1": {
+  "text": "كريم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "27d33652de93088c": {
+  "text": "مجد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1cebb1a25eca27b2": {
+  "text": "رنا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2ed612c1abdd50f8": {
+  "text": "أنا خايفِهْ!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "ee63cd11cc1e8980": {
+  "text": "ما تخافي. جرّبي شوي شوي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "58334217579cd888": {
+  "text": "ما تخافي، أنا بعلّمِك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "26c67c37f23044cb": {
+  "text": "برافو! إنْتِهْ شاطر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0a23524a9a349c0a": {
+  "text": "برافو! إنتِ شاطْرِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ab66ca112f2f8e32": {
+  "text": "كانْ في شغل كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8b0801d8b36db5ad": {
+  "text": "كريم صلّح الباب.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "1cdbc0a268bd8b34": {
+  "text": "كريم صلّح الباب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c9899b1b84621e39": {
+  "text": "هُوِّهْ علّمني.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "86d880866b280c39": {
+  "text": "هُوِّهْ غيّر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6178d854d07601a6": {
+  "text": "هُوِّهْ تعلّم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7d0b174b2658cb5e": {
+  "text": "أبوي صلّح الكمبيوتر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "802a1a86a10904f7": {
+  "text": "وإنْتِهْ كمان! بس حيفا، كول إشي تغيّر.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "a91a083b701dbfed": {
+  "text": "آه، زمان كانْ في هون مطعم زْغيرْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dc1507ef4bff08e4": {
+  "text": "حيفا أحلى!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0f66d7b177a2da20": {
+  "text": "بدّي أروح برّا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e6f9ed2ee83c6368": {
+  "text": "تعلّم عربي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0b87bfc4e7d64a21": {
+  "text": "ما تغيّرتي!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "3822e2e8cc74fc4f": {
+  "text": "وإنْتِهْ كمان! بس كول إشي تغيّر هون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "575f1f92549cfcff": {
+  "text": "جرّب كمان مرّة.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "e8a05c781730afb3": {
+  "text": "صارلي سِنِهْ بتعلّم عربي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "af10a9e59abe7d3e": {
+  "text": "منيح. احكي: كول إشي تغيّر.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "133cc0e9757c98e1": {
+  "text": "ممتاز! جرّب كمان مرّة، بسرعة.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "0bac52671e0168da": {
+  "text": "ممتاز! جرّبي كمان مرّة، بسرعة.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "a46eeed0054832e3": {
+  "text": "جرّب كمان مرّة، شوي شوي.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "511e0bf4a683424d": {
+  "text": "جرّب كمان مرّة، شوي شوي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b8dd937cbcb37a87": {
+  "text": "جرّبي كمان مرّة، شوي شوي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "95c899990e9298c8": {
+  "text": "تعلّم",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a421f21e54c1b239": {
+  "text": "غيّر",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dfe8349176a0e5e7": {
+  "text": "كريم، وينك؟ صارلي ساعة بستنّى!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "aeefb7555b372210": {
+  "text": "ما تخافي، هلّأ بصلّح الباب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "63a4ac5330ec4a59": {
+  "text": "يلّا، بس المرّة الجايِهْ ما تتأخّر!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "63f2039bf43461fd": {
+  "text": "على عيني!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0ca6d2baf612e9eb": {
+  "text": "الباب خربان!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "6c71096f3f4fcae8": {
+  "text": "ما تخافي، هلّأ بصلّح الباب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9cda935c7906cbfb": {
+  "text": "بصلّح الباب بكرا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "88c08a59ed5a9431": {
+  "text": "تعلّمتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5502fd9ea5350da2": {
+  "text": "مين علّمك؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ce841fd9cc1e3a9b": {
+  "text": "مين علّمِك؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "c5c330f055fe6ebe": {
+  "text": "تعلّمتْ عبري بالشغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "96df77cb0ea9d4ad": {
+  "text": "شو تعلّمتْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "cc2c3d1849b312c4": {
+  "text": "وين بتعلّم؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "152671f78d5a1fe0": {
+  "text": "مين بعلّم؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "98af4eef9e6788b5": {
+  "text": "تعلّمتْ عربي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "53c40603cf560ae5": {
+  "text": "مين علّمك عربي؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "eecceb54b55826a3": {
+  "text": "مين علّمِك عربي؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "2887c3b681e19a64": {
+  "text": "تعلّمتْ بالشغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "134aea9b6b827d80": {
+  "text": "غيّرتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c0572c3a75bdbea9": {
+  "text": "ما تغيّرتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "37815577d83651cf": {
+  "text": "غيّرتْ رأيي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "eb4eeaffa4e4576f": {
+  "text": "غيّرتْ إتّلفون، هاد جديد.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "87161ba4644d2153": {
+  "text": "غيّرتْ رأيي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "91deae56116abf65": {
+  "text": "ما تغيّرتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f65c9aa663a0a795": {
+  "text": "تعلّمتْ كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "abcaf41fd166b2fb": {
+  "text": "غيّرتْ إتّلفون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2618ece7f96ce3b9": {
+  "text": "والله ما تغيّرتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "5d7a8b25a27c56be": {
+  "text": "صلّح · نضّف · رتّب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ec827f1913560b93": {
+  "text": "صلّحتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7d2be7ff14ba2455": {
+  "text": "نضّفتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5a286b901f855287": {
+  "text": "رتّبتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3ac947f7d3853d0f": {
+  "text": "صلّحتْ إشّبّاك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d7cc47b4d70dce7e": {
+  "text": "نضّفتْ البيتْ كُلّو.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "38068a59b152bd15": {
+  "text": "نضّفتْ ورتّبتْ البيتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "76a44d10033de4f9": {
+  "text": "صلّحتْ الكمبيوتر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6aca4b0fdb3eb82e": {
+  "text": "غيّرتْ الكمبيوتر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2dcc3fb0d2660467": {
+  "text": "صلّحتْ إشّبّاك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "96b74a26682d04b3": {
+  "text": "نضّفتْ البيتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "695d56c1a481dc1d": {
+  "text": "رتّبتْ البيتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2e7b0dc4facee9e1": {
+  "text": "شو عْمِلْت اليوم؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "611b52ebd150746b": {
+  "text": "شو عملتي اليوم؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "7bb8880babb138d9": {
+  "text": "نضّفتْ البيتْ، وصلّحتْ إشّبّاك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5ead1b066773c463": {
+  "text": "أركب بسكليتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7ecb621e2bf384a1": {
+  "text": "تأخّرتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1791f1247f59a87a": {
+  "text": "تعوّدتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4ca63fb85734bcc8": {
+  "text": "تعلّمتْ أركب بسكليتْ!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "ee25e23520d88b96": {
+  "text": "آسف، تأخّرتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "756f853bd321f758": {
+  "text": "آسفِهْ، تأخّرتْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "66a51504655906bc": {
+  "text": "تعوّدتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9296679fb9643e6c": {
+  "text": "صلّحتْ البسكليتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "35e91904abcee8ad": {
+  "text": "تعلّمتْ أركب بسكليتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e1d03b290478feee": {
+  "text": "ليش تأخّرتْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "d14e0a5d7e83d0a8": {
+  "text": "ليش تأخّرتي؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "02f624ae35c099b5": {
+  "text": "آسف، تأخّرتْ بالشغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "378f353eed8d6e1f": {
+  "text": "آسفِهْ، تأخّرتْ بالشغل.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "4538096d06e11611": {
+  "text": "جرّبتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "28d927ffedf27c42": {
+  "text": "إتّلفون خربان. جرّبتْ كول إشي!",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "5752451f2c891577": {
+  "text": "أهلا! شو في؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "44a44242b77718f0": {
+  "text": "إتّلفون خربان. ممكن تصلّحه؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dac66ca603847c6a": {
+  "text": "جرّبتْ كول إشي؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "7923c4d25df3d3ac": {
+  "text": "جرّبتي كول إشي؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "016977dc4344fc3e": {
+  "text": "آه، جرّبتْ كول إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "01bfbd48fe97bf9e": {
+  "text": "ما تخاف، بصلّح إتّلفون بكرا.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "128e93fb31229258": {
+  "text": "ما تخافي، بصلّح إتّلفون بكرا.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "75b97eec9f79a40a": {
+  "text": "أَدِّيش بِدَّك؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0e324be9bc763cf6": {
+  "text": "جرّبتْ كول إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "de4abe12f1868181": {
+  "text": "غيّرتْ كول إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "27d022a2de197c34": {
+  "text": "صلّحتْ كول إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "82c6163c05b5a5b2": {
+  "text": "لأ، لسّا ما جرّبتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1b1aac63b2d02ae7": {
+  "text": "خالتو، بدّي أركب بسكليتْ!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "fa313c80a1a0e595": {
+  "text": "تأخّرتْ.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "cb45b8ed7c862023": {
+  "text": "غيّرتْ إتّلفون.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "1ac895de3dea2c83": {
+  "text": "تعلّمتْ بسرعة! بكرا بعلّم أخوي.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "675fb7ec14fcfb19": {
+  "text": "نضّفتْ المطبخ، وكريم صلّح الباب.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "4f54cf318c9bd912": {
+  "text": "تأخّرتْ اليوم، كانْ في شغل كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5ba72a45c15cac88": {
+  "text": "تعوّدتْ على إشّغل الجديد.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "c9e5d87c1f21e150": {
+  "text": "غيّرتْ رأيي!",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "e994203141eee108": {
+  "text": "وين كنتْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5aeb1c7c5fb5014e": {
+  "text": "وين كنتي؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "584251a2bac1539d": {
+  "text": "ولا يْهِمَّك. شو عْمِلْت؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d705c5f7578ecfc1": {
+  "text": "ولا يْهِمِّك. شو عملتي؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "81fed941195d3d2f": {
+  "text": "تعلّمتْ بسرعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "20ba246efd97acd1": {
+  "text": "مجد غيّر إتّلفون، بس بعدين أال: غيّرتْ رأيي!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c7756dddc78c1cb7": {
+  "text": "تعلّمتْ أركب بسكليتْ بسرعة.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "b084b0fc477260ad": {
+  "text": "نضّفتْ المطبخ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "14b34af50e84844f": {
+  "text": "صلّحتْ المطبخ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c318649c0cdf5012": {
+  "text": "رتّبتْ إلْغُرْفِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6694f1d31360b4c0": {
+  "text": "غيّرتْ المطبخ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9f377b58d6d66f9f": {
+  "text": "ليش تأخّرتْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ea6c0cf72d487945": {
+  "text": "ليش تأخّرتي؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e1dbd5be42dc1f09": {
+  "text": "سميرة نضّفتْ المطبخ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e83948417178d463": {
+  "text": "صلّحتْ الباب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d8736cee9554781c": {
+  "text": "أنا تعلّمتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "82bba0121ccfbf79": {
+  "text": "مجد غيّر إتّلفون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6b9c00161e80cac3": {
+  "text": "نضّفتْ ورتّبتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "607b066e6ca642cb": {
+  "text": "مين صلّح الباب؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "a17df10fd1eacb98": {
+  "text": "أنا صلّحتْ الباب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "987317376a41b02b": {
+  "text": "جلعاد! يا زَلَمِهْ، ما تغيّرتْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e560c98ae50ff2f9": {
+  "text": "وإنْتِهْ؟ لسّا بنفس إشّغل؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "66e5b8e484878b34": {
+  "text": "لأ، غيّرتْ إشّغل، وتعلّمتْ كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7a77fdc4ac07521b": {
+  "text": "وأنا تعوّدتْ على البرد برّا.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "5f9342908e4d5641": {
+  "text": "يعني بِدَّك تروح برّا كمان مرّة؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4fccfe9a19bc32f5": {
+  "text": "كنتْ بدّي، بس غيّرتْ رأيي. حيفا أحلى!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "c2652f7dbd04f805": {
+  "text": "غيّر إشّغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "732a02644067942f": {
+  "text": "ما تغيّرتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "6fe5cfb7d62edb51": {
+  "text": "أهلا! من إيمتى بتحكي عربي؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "820673d48d46ad86": {
+  "text": "برافو! مين علّمك؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "8876fc45b3346460": {
+  "text": "برافو! مين علّمِك؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "031c2526d8e46fac": {
+  "text": "تعلّمتْ بالتلفون، وبالشغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "671c4844aeca3efd": {
+  "text": "تأخّرتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3d2a35f1cfe3f6db": {
+  "text": "كول إشي تغيّر! تعوّدتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "add62c67dca294b8": {
+  "text": "رنا معلّمِهْ، وأالتْ: جرّب كمان مرّة!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bd80892f5d9d3737": {
+  "text": "تعلّمتْ بالتلفون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4e13e2082a920cec": {
+  "text": "مين علّمك عربي؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "04b4ae9ec113dd12": {
+  "text": "مين علّمِك عربي؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "a930c7f7008ecd62": {
+  "text": "غيّرتْ إشّغل، وكول إشي تغيّر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3d1bfbfe31d64ef5": {
+  "text": "أبوي علّمني، وأنا تعلّمتْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "672baf86b2bba7b9": {
+  "text": "أنا تعلّمتْ، وأبوي علّمني.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "e54ff23cf59e582a": {
+  "text": "غيّرتْ إشّغل، وكول إشي تغيّر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "68cc0f9fe4ba9492": {
+  "text": "تغيّر إشّغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4573f137564451f4": {
+  "text": "تأخّرتْ بالشغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d8879c3d7301d39c": {
+  "text": "غيّرتْ إشّغل، وتعلّمتْ كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "afe854eceb43d1a3": {
+  "text": "تأخّرتْ اليوم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c0fcbcea9a138055": {
+  "text": "أبوي علّمني، وتعلّمتْ بسرعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "134eeb6fe9315c7b": {
+  "text": "كول إشي تغيّر، وغيّرتْ رأيي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c1573f33a480f012": {
+  "text": "شو تغيّر بحياتك؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "96dce77ded6989e4": {
+  "text": "شو تغيّر بحياتِك؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "98af4fef9e678a68": {
+  "text": "تعلّمتْ عربي!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a72c8a77aaf7e90d": {
+  "text": "آسف، تأخّرتْ بالشغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b4fe07fbe9c44429": {
+  "text": "ولا يْهِمَّك. أنا نضّفتْ البيتْ ورتّبتْ كول إشي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "b6abbaca0fc4f937": {
+  "text": "برافو! وأنا شو بعمل؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4256db0f0ba706e6": {
+  "text": "الباب خربان. جرّبتْ كول إشي، بس ما زبط.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "500359d4c7c766ab": {
+  "text": "غيّرتْ رأيي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a2377bd0e6da18e5": {
+  "text": "تعلّمتْ أركب بسكليتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3f04fc1e8f4f0ed2": {
+  "text": "نضّفتْ البيتْ ورتّبتْ كول إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b13b3edfa4265dff": {
+  "text": "صلّحتْ الباب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "092b0ed5ea99f190": {
+  "text": "تأخّرتْ بالشغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3f27b3bbf411e901": {
+  "text": "تعلّمتْ عربي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8fe9cd46d3a3dab1": {
+  "text": "أبوي علّمني عربي، وأنا تعلّمتْ بسرعة.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ }
+}

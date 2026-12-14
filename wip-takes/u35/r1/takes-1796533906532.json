@@ -1,0 +1,82 @@
+[
+ {
+  "key": "56fc60af0b5fbf0b",
+  "take": 7,
+  "file": "56fc60af0b5fbf0b.t7.mp3",
+  "text": "اِشْتَرَيْتْ لِعْبِهْ.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:11:38.014Z"
+ },
+ {
+  "key": "3c1d8b4b92c6dba7",
+  "take": 7,
+  "file": "3c1d8b4b92c6dba7.t7.mp3",
+  "text": "اِشْتَرَيْتْ هَدِيِّهْ لْعِيدْ اِلْمِيلَادْ.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:11:39.269Z"
+ },
+ {
+  "key": "724c70fa4fcb1ebd",
+  "take": 4,
+  "file": "724c70fa4fcb1ebd.t4.mp3",
+  "text": "دَوَّرْتْ",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:11:40.185Z"
+ },
+ {
+  "key": "261401c942811ae7",
+  "take": 4,
+  "file": "261401c942811ae7.t4.mp3",
+  "text": "دَوَّرْتْ عَلَى اِلْعِلْبِهْ بْكُلّْ إلْبيتْ.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:11:41.586Z"
+ },
+ {
+  "key": "4b63634a05944800",
+  "take": 4,
+  "file": "4b63634a05944800.t4.mp3",
+  "text": "شَكَرْتْهَا عَلَى اِلْهَدِيِّهْ.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:11:42.787Z"
+ },
+ {
+  "key": "8755c3e6801e6ad8",
+  "take": 4,
+  "file": "8755c3e6801e6ad8.t4.mp3",
+  "text": "دَوَّرْتْ عَلِيهَا بْكُلّْ مَكَانْ، ومَا لَأِيتْهَا.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:11:44.361Z"
+ },
+ {
+  "key": "0c443583427bbfa9",
+  "take": 3,
+  "file": "0c443583427bbfa9.t3.mp3",
+  "text": "وِينْ اِلْمِفْتَاحْ؟ مَعَكْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:11:45.406Z"
+ },
+ {
+  "key": "0c443583427bbfa9",
+  "take": 4,
+  "file": "0c443583427bbfa9.t4.mp3",
+  "text": "وين إلْمِفْتاحْ؟ معك؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T05:11:46.531Z"
+ }
+]

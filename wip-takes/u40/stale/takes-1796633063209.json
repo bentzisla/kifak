@@ -1,0 +1,72 @@
+[
+ {
+  "key": "6dbe14cf627a72f5",
+  "take": 1,
+  "file": "6dbe14cf627a72f5.t1.mp3",
+  "text": "اَه، أنا معزوم! بس شو ألبس؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:44:11.251Z"
+ },
+ {
+  "key": "3ee1982375f3d789",
+  "take": 1,
+  "file": "3ee1982375f3d789.t1.mp3",
+  "text": "اَه، أنا معزومِهْ! بس شو ألبس؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:44:13.072Z"
+ },
+ {
+  "key": "2615f87607b0fb99",
+  "take": 1,
+  "file": "2615f87607b0fb99.t1.mp3",
+  "text": "هديِّهْ ولا نْأُوطْ؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:44:14.889Z"
+ },
+ {
+  "key": "f1300885e3bdc8bc",
+  "take": 1,
+  "file": "f1300885e3bdc8bc.t1.mp3",
+  "text": "أنا معزومِهْ على عرس بالناصرة. هديِّهْ ولا نْأُوطْ؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:44:17.604Z"
+ },
+ {
+  "key": "f444fe89969b9ee7",
+  "take": 1,
+  "file": "f444fe89969b9ee7.t1.mp3",
+  "text": "والعرس؟ كانْ بْآعَه كبيرِهْ؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-07T08:44:19.416Z"
+ },
+ {
+  "key": "861d17beef49759d",
+  "take": 1,
+  "file": "861d17beef49759d.t1.mp3",
+  "text": "شو أحسن: عرس بِالْآعَه ولا بالحارة؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-07T08:44:21.453Z"
+ },
+ {
+  "key": "7ea77548f384e60b",
+  "take": 1,
+  "file": "7ea77548f384e60b.t1.mp3",
+  "text": "وْإِنْتِهْ؟ مبسوط؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:44:23.209Z"
+ }
+]

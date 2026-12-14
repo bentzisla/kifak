@@ -30,6 +30,10 @@ items:
   - מה העניין?
   importance: 3
   pos: phrase
+  hearAlso:
+  - ar: شفي؟
+    heTranslit: שְפִי?
+    region: בדיבור מהיר (יחידה 46); התשובה הנדרשת הצורה המלאה
   audio: []
   introducedIn: u29.l1
   tags:

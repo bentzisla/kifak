@@ -1,0 +1,610 @@
+[
+ {
+  "key": "0fb91a82124beea5",
+  "take": 1,
+  "file": "0fb91a82124beea5.t1.mp3",
+  "text": "إِزَا في وَءْتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "0fb91a82124beea5",
+  "take": 2,
+  "file": "0fb91a82124beea5.t2.mp3",
+  "text": "إزا في وَئْت",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "8d01aa4e83d6815b",
+  "take": 1,
+  "file": "8d01aa4e83d6815b.t1.mp3",
+  "text": "إِزَا شتّتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "8d01aa4e83d6815b",
+  "take": 2,
+  "file": "8d01aa4e83d6815b.t2.mp3",
+  "text": "إزا شتّتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "241895b50f32467d",
+  "take": 1,
+  "file": "241895b50f32467d.t1.mp3",
+  "text": "إِزَا في وَءْتْ، منروح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "241895b50f32467d",
+  "take": 2,
+  "file": "241895b50f32467d.t2.mp3",
+  "text": "إزا في وَئْت، منروح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "eb70e9180e9e3806",
+  "take": 1,
+  "file": "eb70e9180e9e3806.t1.mp3",
+  "text": "لو بعرف · لو عِنْدِي · لو كُنْتْ · كانْ أُلْتِلَّكْ · كانْ رُحْت",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "eb70e9180e9e3806",
+  "take": 2,
+  "file": "eb70e9180e9e3806.t2.mp3",
+  "text": "لو بعرف · لو عندي · لو كونتْ · كانْ اُلْتِلَّكْ · كانْ رُحْت",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "035de7e008aded1c",
+  "take": 1,
+  "file": "035de7e008aded1c.t1.mp3",
+  "text": "كانْ أُلْتِلَّكْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "035de7e008aded1c",
+  "take": 2,
+  "file": "035de7e008aded1c.t2.mp3",
+  "text": "كانْ اُلْتِلَّكْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "0231d434ff34b53c",
+  "take": 1,
+  "file": "0231d434ff34b53c.t1.mp3",
+  "text": "لو عِنْدِي وَءْتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "0231d434ff34b53c",
+  "take": 2,
+  "file": "0231d434ff34b53c.t2.mp3",
+  "text": "لو عندي وَئْت",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "29d4ffa4b73f801a",
+  "take": 1,
+  "file": "29d4ffa4b73f801a.t1.mp3",
+  "text": "لو كُنْتْ محلّك",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "29d4ffa4b73f801a",
+  "take": 2,
+  "file": "29d4ffa4b73f801a.t2.mp3",
+  "text": "لو كونتْ محلّك",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "694953dd4707a42b",
+  "take": 1,
+  "file": "694953dd4707a42b.t1.mp3",
+  "text": "لو بعرف، كانْ أُلْتِلَّكْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "694953dd4707a42b",
+  "take": 2,
+  "file": "694953dd4707a42b.t2.mp3",
+  "text": "لو بعرف، كانْ اُلْتِلَّكْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "aac749f41ed68ed7",
+  "take": 1,
+  "file": "aac749f41ed68ed7.t1.mp3",
+  "text": "مْنِتْأَخَّرْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "aac749f41ed68ed7",
+  "take": 2,
+  "file": "aac749f41ed68ed7.t2.mp3",
+  "text": "منِتْأخّر",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "33af666c2eab76cc",
+  "take": 1,
+  "file": "33af666c2eab76cc.t1.mp3",
+  "text": "ما كُنْتْ عرفتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "33af666c2eab76cc",
+  "take": 2,
+  "file": "33af666c2eab76cc.t2.mp3",
+  "text": "ما كونتْ عرفتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "80765f20cd44c6b7",
+  "take": 1,
+  "file": "80765f20cd44c6b7.t1.mp3",
+  "text": "لولاك، ما كُنْتْ عرفتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "80765f20cd44c6b7",
+  "take": 2,
+  "file": "80765f20cd44c6b7.t2.mp3",
+  "text": "لولاك، ما كونتْ عرفتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "4fde0aa005a05b30",
+  "take": 1,
+  "file": "4fde0aa005a05b30.t1.mp3",
+  "text": "آه، يلّا، وإلّا مْنِتْأَخَّرْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "4fde0aa005a05b30",
+  "take": 2,
+  "file": "4fde0aa005a05b30.t2.mp3",
+  "text": "آه، يلّا، وإلّا منِتْأخّر!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "3dcc3199f91291bc",
+  "take": 1,
+  "file": "3dcc3199f91291bc.t1.mp3",
+  "text": "رْبِحْتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "3dcc3199f91291bc",
+  "take": 2,
+  "file": "3dcc3199f91291bc.t2.mp3",
+  "text": "ربِحْتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "6c81142cbb4d4863",
+  "take": 1,
+  "file": "6c81142cbb4d4863.t1.mp3",
+  "text": "لو رْبِحْتْ مليون شيكل، بَتْرُكْ إشُّغُلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "6c81142cbb4d4863",
+  "take": 2,
+  "file": "6c81142cbb4d4863.t2.mp3",
+  "text": "لو ربِحْتْ مليون شيكل، بَتْرُك إشّغول.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "32696af3046a97b2",
+  "take": 1,
+  "file": "32696af3046a97b2.t1.mp3",
+  "text": "لو رْبِحْتْ باللوتو، بشتري بِيتْ كبير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "32696af3046a97b2",
+  "take": 2,
+  "file": "32696af3046a97b2.t2.mp3",
+  "text": "لو ربِحْتْ باللوتو، بشتري بيت كبير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "b8d9195b646bd037",
+  "take": 1,
+  "file": "b8d9195b646bd037.t1.mp3",
+  "text": "لو رْبِحْتْ، بَتْرُكْ إشُّغُلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "b8d9195b646bd037",
+  "take": 2,
+  "file": "b8d9195b646bd037.t2.mp3",
+  "text": "لو ربِحْتْ، بَتْرُك إشّغول.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "20aea74bb37032c8",
+  "take": 1,
+  "file": "20aea74bb37032c8.t1.mp3",
+  "text": "شو مْنِعْمَلْ؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "c5e4f45904ea63de",
+  "take": 1,
+  "file": "c5e4f45904ea63de.t1.mp3",
+  "text": "لو رْبِحْتْ، بشتري بِيتْ كبير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "c5e4f45904ea63de",
+  "take": 2,
+  "file": "c5e4f45904ea63de.t2.mp3",
+  "text": "لو ربِحْتْ، بشتري بيت كبير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "e1cc9b3e6079c7e0",
+  "take": 1,
+  "file": "e1cc9b3e6079c7e0.t1.mp3",
+  "text": "عملنا كَعْكِهْ بالبيتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "e1cc9b3e6079c7e0",
+  "take": 2,
+  "file": "e1cc9b3e6079c7e0.t2.mp3",
+  "text": "عملنا كَعْكِه بالبيتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "f388b7d4d67b3443",
+  "take": 1,
+  "file": "f388b7d4d67b3443.t1.mp3",
+  "text": "عملنا كَعْكِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "f388b7d4d67b3443",
+  "take": 2,
+  "file": "f388b7d4d67b3443.t2.mp3",
+  "text": "عملنا كَعْكِه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "f5fc6b0504c4754c",
+  "take": 1,
+  "file": "f5fc6b0504c4754c.t1.mp3",
+  "text": "لو كُنْتْ محلّك، كانْ رُحْت على إدِّكْتُورْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "f5fc6b0504c4754c",
+  "take": 2,
+  "file": "f5fc6b0504c4754c.t2.mp3",
+  "text": "لو كونتْ محلّك، كانْ رُحْت على اِدّكتور.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "ba486708b9af0d2c",
+  "take": 1,
+  "file": "ba486708b9af0d2c.t1.mp3",
+  "text": "ما كُنْتْ بعرف. لو بعرف، كانْ إجيتْ بكّير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "ba486708b9af0d2c",
+  "take": 2,
+  "file": "ba486708b9af0d2c.t2.mp3",
+  "text": "ما كونتْ بعرف. لو بعرف، كانْ إجيتْ بكّير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "6224800c50fe9749",
+  "take": 1,
+  "file": "6224800c50fe9749.t1.mp3",
+  "text": "كانْ أُلْتِلِّكْ",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "6224800c50fe9749",
+  "take": 2,
+  "file": "6224800c50fe9749.t2.mp3",
+  "text": "كانْ اُلْتِلِّكْ",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 1,
+  "file": "c3ebf1c33b3207fd.t1.mp3",
+  "text": "لو كُنْتْ محلِّك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "take": 2,
+  "file": "c3ebf1c33b3207fd.t2.mp3",
+  "text": "لو كونتْ محلِّك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "7f026c24f9a0db61",
+  "take": 1,
+  "file": "7f026c24f9a0db61.t1.mp3",
+  "text": "إِزَا في وَءْتْ، منروح على البحر.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "7f026c24f9a0db61",
+  "take": 2,
+  "file": "7f026c24f9a0db61.t2.mp3",
+  "text": "إزا في وَئْت، منروح على البحر.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "94b5eaf94fb61e7d",
+  "take": 1,
+  "file": "94b5eaf94fb61e7d.t1.mp3",
+  "text": "مرحبى! شو مْنِعْمَلْ بكرا؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "a77cf8110bc18204",
+  "take": 1,
+  "file": "a77cf8110bc18204.t1.mp3",
+  "text": "لو بعرف، كانْ أُلْتِلَّكْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "a77cf8110bc18204",
+  "take": 2,
+  "file": "a77cf8110bc18204.t2.mp3",
+  "text": "لو بعرف، كانْ اُلْتِلَّكْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "36882a26ef26178e",
+  "take": 1,
+  "file": "36882a26ef26178e.t1.mp3",
+  "text": "إِزَا شتّتْ، مِنْضَلّْ بالبيتْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "36882a26ef26178e",
+  "take": 2,
+  "file": "36882a26ef26178e.t2.mp3",
+  "text": "إزا شتّتْ، منضَلّ بالبيتْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "5c003b0a1b34d52c",
+  "take": 1,
+  "file": "5c003b0a1b34d52c.t1.mp3",
+  "text": "مِشْ مشكلِهْ. مِنْضَلّْ بالبيتْ، وْمْنِعْمَلْ كَعْكِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "5c003b0a1b34d52c",
+  "take": 2,
+  "file": "5c003b0a1b34d52c.t2.mp3",
+  "text": "مِش مشكلِهْ. منضَلّ بالبيتْ، ومْنيعمل كَعْكِه.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "3c7ef42f260b0e0b",
+  "take": 1,
+  "file": "3c7ef42f260b0e0b.t1.mp3",
+  "text": "بكرا عِنْدَكْ وَءْتْ؟ منروح على البحر؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "d176a67a68880695",
+  "take": 1,
+  "file": "d176a67a68880695.t1.mp3",
+  "text": "بكرا عِنْدِكْ وَءْتْ؟ منروح على البحر؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "f48e2c9bca606a73",
+  "take": 1,
+  "file": "f48e2c9bca606a73.t1.mp3",
+  "text": "لو بعرف، كانْ أُلْتِلَّكْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "f48e2c9bca606a73",
+  "take": 2,
+  "file": "f48e2c9bca606a73.t2.mp3",
+  "text": "لو بعرف، كانْ اُلْتِلَّكْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "381e0cc07647304f",
+  "take": 1,
+  "file": "381e0cc07647304f.t1.mp3",
+  "text": "لولاك، ما كُنْتْ عرفتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "381e0cc07647304f",
+  "take": 2,
+  "file": "381e0cc07647304f.t2.mp3",
+  "text": "لولاك، ما كونتْ عرفتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "bc879240ea6ab649",
+  "take": 1,
+  "file": "bc879240ea6ab649.t1.mp3",
+  "text": "لولا سميرة، ما كُنْتْ عرفتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "bc879240ea6ab649",
+  "take": 2,
+  "file": "bc879240ea6ab649.t2.mp3",
+  "text": "لولا سميرة، ما كونتْ عرفتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "14e84c079fe76aa7",
+  "take": 1,
+  "file": "14e84c079fe76aa7.t1.mp3",
+  "text": "لو رْبِحْتْ، بسافر برّا البلاد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "14e84c079fe76aa7",
+  "take": 2,
+  "file": "14e84c079fe76aa7.t2.mp3",
+  "text": "لو ربِحْتْ، بسافر برّا البلاد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "3f2c4f0f5eaa50ce",
+  "take": 1,
+  "file": "3f2c4f0f5eaa50ce.t1.mp3",
+  "text": "مِشْ مشكلِهْ. أنا بحبّ إشُّغُلْ معك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "3f2c4f0f5eaa50ce",
+  "take": 2,
+  "file": "3f2c4f0f5eaa50ce.t2.mp3",
+  "text": "مِش مشكلِهْ. أنا بحبّ إشّغول معك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "3def3b197f04cd48",
+  "take": 1,
+  "file": "3def3b197f04cd48.t1.mp3",
+  "text": "إِزَا في شمس بكرا، منروح على البحر إصُّبْحْ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ {
+  "key": "3def3b197f04cd48",
+  "take": 2,
+  "file": "3def3b197f04cd48.t2.mp3",
+  "text": "إزا في شمس بكرا، منروح على البحر إصُّبُح.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ {
+  "key": "8d4d9ece02f9f2cb",
+  "take": 1,
+  "file": "8d4d9ece02f9f2cb.t1.mp3",
+  "text": "طيّب. بس تَعَالِي بكّير، وإلّا مْنِتْأَخَّرْ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ {
+  "key": "8d4d9ece02f9f2cb",
+  "take": 2,
+  "file": "8d4d9ece02f9f2cb.t2.mp3",
+  "text": "طيّب. بس تْعالي بكّير، وإلّا منِتْأخّر.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ {
+  "key": "5f1a45bfcfc87aa3",
+  "take": 1,
+  "file": "5f1a45bfcfc87aa3.t1.mp3",
+  "text": "ثاني يوم إصُّبْحْ، في شتا كتير.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ {
+  "key": "5f1a45bfcfc87aa3",
+  "take": 2,
+  "file": "5f1a45bfcfc87aa3.t2.mp3",
+  "text": "ثاني يوم إصُّبُح، في شتا كتير.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ {
+  "key": "f44102bb57decc49",
+  "take": 1,
+  "file": "f44102bb57decc49.t1.mp3",
+  "text": "وْإِنْتِهْ؟ لو رْبِحْتْ، شو بْتِعْمَلْ؟",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ {
+  "key": "41271c7eae7e3cf3",
+  "take": 1,
+  "file": "41271c7eae7e3cf3.t1.mp3",
+  "text": "مِشْ مشكلِهْ. بس إتّأْرير جاهز؟",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ }
+]

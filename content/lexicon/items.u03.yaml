@@ -198,6 +198,13 @@ items:
   he:
   - 'מה {אתה|את} רוצה?'
   pos: phrase
+  hearAlso:
+  - ar: شبدّك؟
+    heTranslit: שְבִּדַּכּ?
+    region: בדיבור מהיר (יחידה 46); התשובה הנדרשת הצורה המלאה
+  - ar: شبدِّك؟
+    heTranslit: שְבִּדִּכּ?
+    region: בדיבור מהיר (יחידה 46); התשובה הנדרשת הצורה המלאה
   audio:
   - voiceId: samira
     file: c.shu_biddak.samira.m4a
@@ -509,6 +516,10 @@ items:
   msaContrast:
     ar: كثير
     note: "כך כותבים בספרים; בדיבור {ar:ث} נשמעת ת: {ar:كتير}"
+  hearAlso:
+  - ar: تشتير
+    heTranslit: צ'ְתִיר
+    region: כפרי/משולש (ك=č); התשובה הנדרשת כְּתִיר
   audio:
   - voiceId: samira
     file: w.kteer.samira.m4a

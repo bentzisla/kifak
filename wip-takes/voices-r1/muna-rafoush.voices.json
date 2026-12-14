@@ -1,0 +1,100 @@
+{
+ "about": "ADR 0015 §1a: the ElevenLabs voice of each character (and the story narrator) in a characterVoices unit (u27+). defaults: the gender voices of every other line (ADR 0015 §1). pending: no voice chosen yet; pilot.mjs, retake.mjs and apply.mjs skip such a speaker's lines unless --allow-pending. Read by voice-map.mjs.",
+ "defaults": {
+  "m": {
+   "id": "IYnFszSKzmym2OstwHS0",
+   "name": "Hadi N"
+  },
+  "f": {
+   "id": "a1KZUXKFVFDOb33I1uqr",
+   "name": "Salma"
+  }
+ },
+ "characters": {
+  "samira": {
+   "id": "a1KZUXKFVFDOb33I1uqr",
+   "name": "Salma",
+   "gender": "f"
+  },
+  "karim": {
+   "id": "IYnFszSKzmym2OstwHS0",
+   "name": "Hadi N",
+   "gender": "m"
+  },
+  "shir": {
+   "id": "jAAHNNqlbAX9iWjJPEtE",
+   "name": "Sara",
+   "gender": "f"
+  },
+  "dr_nadia": {
+   "id": "iIIMrkfGuAyFOZsShpgf",
+   "name": "Haneen",
+   "gender": "f"
+  },
+  "gilad": {
+   "id": "RL04FaPrUG6vS8aWd9NZ",
+   "name": "Faris",
+   "gender": "m"
+  },
+  "sawwaq": {
+   "id": "fw7cr3U7H7Q0wGpoCmjW",
+   "name": "Daoud",
+   "gender": "m"
+  },
+  "abu_samir": {
+   "id": "ImbiOuCPuOOSk0iSh31F",
+   "name": "Abu Samir",
+   "gender": "m",
+   "note": "Ben's own voice design, 2026-10-23 (replaces Ibrahim 7DwruJn2XVUNMherEcad)"
+  },
+  "umm_samir": {
+   "id": "Yo6x25A93cpBAqe9B91H",
+   "name": "Um Samir",
+   "gender": "f",
+   "note": "Ben's own voice design, 2026-10-23"
+  },
+  "rana": {
+   "id": "g3YpdjT1OTh9cunaumJs",
+   "name": "Layla",
+   "gender": "f",
+   "note": "provisional (Ben, 2026-10-23)"
+  },
+  "majd": {
+   "id": "jN2L0WufWIAXnexEWTfh",
+   "name": "Bilal A",
+   "gender": "m"
+  },
+  "judy": {
+   "id": "hxVLXZtpLMZepthqBUI4",
+   "name": "Leila - Silky and Warm",
+   "gender": "f",
+   "note": "Ben, 2026-10-23 (ElevenLabs would not design a child's voice)"
+  },
+  "narrator": {
+   "id": "rFDdsCQRZCUL8cPOWtnP",
+   "name": "Ghaida - Soft, Warm and Expressive",
+   "gender": "f",
+   "note": "one female narrator for every story, whatever its characters (Ben, 2026-10-23)"
+  },
+  "abu_khalil": {
+   "pending": true,
+   "gender": "m",
+   "note": "u46 (2026-11-30): a 70-year-old olive farmer from a village in the Triangle, fast speech and a village accent; no voice chosen yet"
+  },
+  "fadi": {
+   "pending": true,
+   "gender": "m",
+   "note": "u47 (2026-11-30): a 28-year-old phone-shop seller in Nazareth, fast and persuasive; no voice chosen yet"
+  },
+  "abu_nabil": {
+   "pending": true,
+   "gender": "m",
+   "note": "u48 (2026-11-30): a 55-year-old mechanic with a garage in Nazareth, calm, a little gruff, explains slowly; no voice chosen yet"
+  },
+  "muna": {
+   "id": "oOucsh1OZElozgDVjcfe",
+   "name": "Rafoush – Young Relatable Customer Care",
+   "gender": "f"
+  }
+ }
+}

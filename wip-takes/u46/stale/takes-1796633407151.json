@@ -1,0 +1,32 @@
+[
+ {
+  "key": "944939c36a995c6d",
+  "take": 1,
+  "file": "944939c36a995c6d.t1.mp3",
+  "text": "اَه، فْهِمْتْ! يَعْنِي أَصْدَكْ إِنُّو الزِّيتُونْ مِتْلْ زَمَانْ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:50:02.995Z"
+ },
+ {
+  "key": "f8c75403e88a59bc",
+  "take": 1,
+  "file": "f8c75403e88a59bc.t1.mp3",
+  "text": "يَعْنِي، بِالْمُخْتَصَرْ: الصُّبْحْ شُغُلْ، وبِالْمَسَا دَبْكِهْ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:50:05.220Z"
+ },
+ {
+  "key": "9a218453d1502daf",
+  "take": 1,
+  "file": "9a218453d1502daf.t1.mp3",
+  "text": "يَعْنِي أَصْدَكْ إِنُّو اِشْتَغَلْتْ كُلّ اِلْيومْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:50:07.150Z"
+ }
+]

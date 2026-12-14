@@ -1,0 +1,42 @@
+[
+ {
+  "key": "6ea0d03a56bd8f1a",
+  "take": 1,
+  "file": "6ea0d03a56bd8f1a.t1.mp3",
+  "text": "اَه، جبتو.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T05:40:59.029Z"
+ },
+ {
+  "key": "88a3682743fdfc07",
+  "take": 1,
+  "file": "88a3682743fdfc07.t1.mp3",
+  "text": "اَه، جاهزِهْ. لحظة، بجيبها.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-07T05:41:00.663Z"
+ },
+ {
+  "key": "69b8b7917e34a86e",
+  "take": 1,
+  "file": "69b8b7917e34a86e.t1.mp3",
+  "text": "اَه، كانت مبسوطة كتير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T05:41:01.542Z"
+ },
+ {
+  "key": "cfa39663805b0a80",
+  "take": 1,
+  "file": "cfa39663805b0a80.t1.mp3",
+  "text": "اَه! شفتها عِنْدِي بالبيت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T05:41:02.403Z"
+ }
+]

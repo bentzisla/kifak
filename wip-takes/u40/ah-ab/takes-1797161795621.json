@@ -1,0 +1,22 @@
+[
+ {
+  "key": "f12f00ec8808cb72",
+  "take": 1,
+  "file": "f12f00ec8808cb72.t1.mp3",
+  "text": "اَه، بدلِهْ جديدِهْ. والزفِّهْ الساعة سبعة.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:34.107Z"
+ },
+ {
+  "key": "f12f00ec8808cb72",
+  "take": 2,
+  "file": "f12f00ec8808cb72.t2.mp3",
+  "text": "أَ، بدلِهْ جديدِهْ. والزفِّهْ الساعة سبعة.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:35.621Z"
+ }
+]

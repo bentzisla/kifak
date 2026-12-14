@@ -1,0 +1,34 @@
+[
+ {
+  "key": "2615f87607b0fb99",
+  "take": 1,
+  "file": "2615f87607b0fb99.t1.mp3",
+  "text": "هَدِيِّهْ وَلَا نْءُوطْ؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ {
+  "key": "f1300885e3bdc8bc",
+  "take": 1,
+  "file": "f1300885e3bdc8bc.t1.mp3",
+  "text": "أَنَا مَعْزُومِهْ عَلَى عُرْسْ بِالنَّاصْرَه. هَدِيِّهْ وَلَا نْءُوطْ؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ {
+  "key": "f444fe89969b9ee7",
+  "take": 1,
+  "file": "f444fe89969b9ee7.t1.mp3",
+  "text": "واِلْعُرْسْ؟ كانْ بْأاعَه كْبِيرِهْ؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ {
+  "key": "861d17beef49759d",
+  "take": 1,
+  "file": "861d17beef49759d.t1.mp3",
+  "text": "شُو أَحْسَنْ: عُرْسْ بِالْأاعَه وَلَا بِالْحَارَه؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ }
+]

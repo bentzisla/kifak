@@ -1,0 +1,146 @@
+id: u43.l1
+type: frame
+titleHe: לימד ולמד
+newItems:
+- g.fa33al_tfa33al
+- c.3allamni
+- c.ta3allamt
+- c.meen_3allamak
+reviewItems:
+- c.bit3allam
+- c.ba3allem
+- c.bat3allam_bsur3a
+exercises:
+- kind: intro_card
+  item: g.fa33al_tfa33al
+- kind: tip_card
+  titleHe: לימד / למד
+  bodyHe: |-
+    בעברית אתם כבר מכירים את השיטה: "חימם" זה מה שעושים למשהו אחר, ו"התחמם" זה מה שקורה לו עצמו. כך גם "לימד" ו"התלמד".
+    בערבית זה עובד אותו דבר, ועם אותה ת:
+    - {ar:علّم} (עַלַּם) = לימד. מישהו לימד מישהו אחר.
+    - {ar:تعلّم} (תְעַלַּם) = למד. מילה במילה: "התלמד". ה-{ar:ت} שבהתחלה היא ה-ת של "התלמד".
+    מה שמבלבל: ההבדל בין "לימד" ל"למד" הוא רק ה-{ar:ت} הזאת, ולכן כדאי להקשיב להתחלה של המילה.
+    ובמשפט: {ar:علّمني} (עַלַּמְנִי) = הוא לימד אותי, ו-{ar:تعلّمت} (תְעַלַּמְת) = למדתי.
+  examples:
+  - ar: أبوي علّمني عربي.
+    heTranslit: אַבּוּי עַלַּמְנִי עַרַבִּי.
+    meaningHe: אבא שלי לימד אותי ערבית.
+    speaker: samira
+  - ar: تعلّمت عبري بالشغل.
+    heTranslit: תְעַלַּמְת עִבְּרִי בִּשֻּׁע'וֹל.
+    meaningHe: למדתי עברית בעבודה.
+    speaker: karim
+- kind: intro_card
+  item: c.3allamni
+- kind: intro_card
+  item: c.ta3allamt
+- kind: listen_select
+  prompt:
+    ar: أبوي علّمني عربي لمّا كنت زغيرة.
+    heTranslit: אַבּוּי עַלַּמְנִי עַרַבִּי לַמַּא כֻּנְת זְע'ִירֶה.
+    speaker: samira
+  options:
+  - אבא שלי לימד אותי ערבית כשהייתי קטנה.
+  - אני לימדתי את אבא שלי ערבית כשהייתי קטנה.
+  - אבא שלי למד ערבית כשהיה קטן.
+  - אני לומדת ערבית לבד, מאז שהייתי קטנה.
+  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: علّمني
+      heTranslit: עַלַּמְנִי
+    he: לימד אותי
+  - ar:
+      ar: تعلّمت
+      heTranslit: תְעַלַּמְת
+    he: למדתי
+  - ar:
+      ar: بعلّم
+      heTranslit: בַּעַלֵּם
+    he: אני מלמד
+  - ar:
+      ar: بتعلّم
+      heTranslit: בִּתְעַלַּם
+    he: אני לומד
+- kind: intro_card
+  item: c.meen_3allamak
+- kind: fill_gap
+  sentence:
+    ar: تعلّمت عبري بالشغل.
+    heTranslit: תְעַלַּמְת עִבְּרִי בִּשֻּׁע'וֹל.
+    speaker: karim
+  gapIndex: 0
+  options:
+  - تعلّمت
+  - علّمني
+  - بعلّم
+  answer: 0
+  meaningHe: למדתי עברית בעבודה.
+  explainHe: |-
+    "למדתי" היא {ar:تعلّمت} (תְעַלַּמְת), עם {ar:ت} בהתחלה. מילה במילה: "התלמדתי".
+    {ar:علّمني} (עַלַּמְנִי) = הוא לימד אותי, ו-{ar:بعلّم} (בַּעַלֵּם) = אני {מלמד|מלמדת}. בשתיהן מישהו מלמד מישהו אחר.
+- kind: tile_build
+  promptHe: אבא שלי לימד אותי ערבית
+  answer:
+    ar: أبوي علّمني عربي.
+    heTranslit: אַבּוּי עַלַּמְנִי עַרַבִּי.
+  distractors:
+  - تعلّمت
+  - عبري
+- kind: translate_select
+  promptHe: מי לימד אותך?
+  options:
+  - ar: مين علّمك؟ / مين علّمِك؟
+    heTranslit: מִין עַלַּמַכּ? / מִין עַלַּמִכּ?
+    byGender:
+      m:
+        ar: مين علّمك؟
+        heTranslit: מִין עַלַּמַכּ?
+      f:
+        ar: مين علّمِك؟
+        heTranslit: מִין עַלַּמִכּ?
+  - ar: شو تعلّمت؟
+    heTranslit: שוּ תְעַלַּמְת?
+  - ar: وين بتعلّم؟
+    heTranslit: וֵין בִּתְעַלַּם?
+  - ar: مين بعلّم؟
+    heTranslit: מִין בַּעַלֵּם?
+  answer: 0
+- kind: type_ar
+  promptHe: למדתי
+  answers:
+  - تعلّمت
+  - تعلمت
+  answersTranslit:
+  - תעלמת
+  - תעללמת
+- kind: say_he_to_ar
+  promptHe: למדתי ערבית
+  target:
+    ar: تعلّمت عربي.
+    heTranslit: תְעַלַּמְת עַרַבִּי.
+- kind: speak
+  target:
+    ar: أبوي علّمني.
+    heTranslit: אַבּוּי עַלַּמְנִי.
+  promptHe: 'אמרו בקול: אבא שלי לימד אותי.'
+- kind: speak_respond
+  questionAudio:
+    ar: مين علّمك عربي؟ / مين علّمِك عربي؟
+    heTranslit: מִין עַלַּמַכּ עַרַבִּי? / מִין עַלַּמִכּ עַרַבִּי?
+    speaker: gilad
+    byGender:
+      m:
+        ar: مين علّمك عربي؟
+        heTranslit: מִין עַלַּמַכּ עַרַבִּי?
+      f:
+        ar: مين علّمِك عربي؟
+        heTranslit: מִין עַלַּמִכּ עַרַבִּי?
+  expected:
+  - ar: أبوي علّمني.
+    heTranslit: אַבּוּי עַלַּמְנִי.
+  - ar: تعلّمت بالشغل.
+    heTranslit: תְעַלַּמְת בִּשֻּׁע'וֹל.
+  promptHe: גלעד שואל מי לימד אותך ערבית. {ענה|עני}.

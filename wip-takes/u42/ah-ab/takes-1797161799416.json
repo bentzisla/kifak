@@ -1,0 +1,22 @@
+[
+ {
+  "key": "e4cfeaaee12b1e96",
+  "take": 1,
+  "file": "e4cfeaaee12b1e96.t1.mp3",
+  "text": "اَه يَا خَالْتُو! صَارْلِي شَهْرْ بِتْعَلَّمْ عُودْ.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:37.703Z"
+ },
+ {
+  "key": "e4cfeaaee12b1e96",
+  "take": 2,
+  "file": "e4cfeaaee12b1e96.t2.mp3",
+  "text": "أَ يَا خَالْتُو! صَارْلِي شَهْرْ بِتْعَلَّمْ عُودْ.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:39.416Z"
+ }
+]

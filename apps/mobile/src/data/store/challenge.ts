@@ -1,4 +1,4 @@
-import { lessonOrder, type Exercise, type Lesson } from '@app/content-schema';
+import { extraLessonOrder, lessonOrder, type Exercise, type Lesson } from '@app/content-schema';
 import {
   emptyChallengeState,
   isCheckpointLessonId,
@@ -88,6 +88,7 @@ export const createChallengeSlice: StateCreator<AppState, [], [], ChallengeSlice
         lexicon,
         learned: new Set(Object.keys(cards)),
         lessonOrder: lessonOrder(course),
+        extraLessons: extraLessonOrder(course),
         seed: `${lesson.id}|${today(now)}`,
         enabledKinds: course.course.enabledExerciseKinds,
         skipSpeaking: !prefs.micOn,

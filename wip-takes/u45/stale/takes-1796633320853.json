@@ -1,0 +1,272 @@
+[
+ {
+  "key": "a5049f2f08424389",
+  "take": 1,
+  "file": "a5049f2f08424389.t1.mp3",
+  "text": "مطبخ، مكتب، ملعب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:18.029Z"
+ },
+ {
+  "key": "64ae284c8f2f84dd",
+  "take": 1,
+  "file": "64ae284c8f2f84dd.t1.mp3",
+  "text": "كاتب، لاعب، طبّاخ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:18.910Z"
+ },
+ {
+  "key": "6c567d4e517a3397",
+  "take": 1,
+  "file": "6c567d4e517a3397.t1.mp3",
+  "text": "الخبّاز بيجي الصُّبْحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:19.842Z"
+ },
+ {
+  "key": "9a9b87d1bde33216",
+  "take": 1,
+  "file": "9a9b87d1bde33216.t1.mp3",
+  "text": "إطّبّاخ بيجي الصُّبْحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:20.773Z"
+ },
+ {
+  "key": "a3b6db779e52e70d",
+  "take": 1,
+  "file": "a3b6db779e52e70d.t1.mp3",
+  "text": "النجّار بيجي الصُّبْحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:21.604Z"
+ },
+ {
+  "key": "c8ce08a3eb09e769",
+  "take": 1,
+  "file": "c8ce08a3eb09e769.t1.mp3",
+  "text": "الخبز بيجي الصُّبْحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:22.373Z"
+ },
+ {
+  "key": "523e016b4ff98cab",
+  "take": 1,
+  "file": "523e016b4ff98cab.t1.mp3",
+  "text": "مكتوب، مكسور، مشروب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:23.314Z"
+ },
+ {
+  "key": "e2611d6b03b00645",
+  "take": 1,
+  "file": "e2611d6b03b00645.t1.mp3",
+  "text": "فلسطيني، لبناني، نصراوي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:24.258Z"
+ },
+ {
+  "key": "fdd20de945e0e183",
+  "take": 1,
+  "file": "fdd20de945e0e183.t1.mp3",
+  "text": "أنا نصراوي، من الناصرة.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:25.140Z"
+ },
+ {
+  "key": "83c48a0baf48336d",
+  "take": 1,
+  "file": "83c48a0baf48336d.t1.mp3",
+  "text": "أنا نصراوي، من الناصرة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:25.951Z"
+ },
+ {
+  "key": "03919c2f54291b4d",
+  "take": 1,
+  "file": "03919c2f54291b4d.t1.mp3",
+  "text": "ممنوع يعني مِشْ مسموح.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:26.913Z"
+ },
+ {
+  "key": "69f3d0f1d014a586",
+  "take": 1,
+  "file": "69f3d0f1d014a586.t1.mp3",
+  "text": "اَه! يعني ما بَأْدَرْ آكل هون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:27.899Z"
+ },
+ {
+  "key": "96bb5e09fe914724",
+  "take": 1,
+  "file": "96bb5e09fe914724.t1.mp3",
+  "text": "اَه، فهمتْ من الجذر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:28.725Z"
+ },
+ {
+  "key": "f4f89e42db4ba064",
+  "take": 1,
+  "file": "f4f89e42db4ba064.t1.mp3",
+  "text": "اَه، استنّيتْ نصّ ساعة.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:29.636Z"
+ },
+ {
+  "key": "bcf604a938ed19e9",
+  "take": 1,
+  "file": "bcf604a938ed19e9.t1.mp3",
+  "text": "اَه، نصراوي، وستّي لبنانيِّهْ.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:30.674Z"
+ },
+ {
+  "key": "d95c281727d57fa5",
+  "take": 1,
+  "file": "d95c281727d57fa5.t1.mp3",
+  "text": "حلو! وْإِنْتِهْ بتحكي عربي حلو.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:31.647Z"
+ },
+ {
+  "key": "95d38f3c02d4c834",
+  "take": 1,
+  "file": "95d38f3c02d4c834.t1.mp3",
+  "text": "الشبّاك مكسور.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:32.298Z"
+ },
+ {
+  "key": "bce55341c542b9ec",
+  "take": 1,
+  "file": "bce55341c542b9ec.t1.mp3",
+  "text": "من الناصرة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:32.949Z"
+ },
+ {
+  "key": "b913c0f93c75e3d6",
+  "take": 1,
+  "file": "b913c0f93c75e3d6.t1.mp3",
+  "text": "اَه، أنا من هون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:33.774Z"
+ },
+ {
+  "key": "f462163174f0907e",
+  "take": 1,
+  "file": "f462163174f0907e.t1.mp3",
+  "text": "أهلا! المسبح مفتوح لحدّ الساعة ستِّهْ.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:34.987Z"
+ },
+ {
+  "key": "01f67ef68d1a5919",
+  "take": 1,
+  "file": "01f67ef68d1a5919.t1.mp3",
+  "text": "المسبح مفتوح لحدّ الساعة ستِّهْ.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:35.995Z"
+ },
+ {
+  "key": "7963a146d6c6d842",
+  "take": 1,
+  "file": "7963a146d6c6d842.t1.mp3",
+  "text": "اَه، بدّي مشروب بارد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:36.978Z"
+ },
+ {
+  "key": "38c0ab2bc499516a",
+  "take": 1,
+  "file": "38c0ab2bc499516a.t1.mp3",
+  "text": "الشبّاك مكتوب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:37.726Z"
+ },
+ {
+  "key": "18a648a40209301a",
+  "take": 1,
+  "file": "18a648a40209301a.t1.mp3",
+  "text": "كسرتْ الشبّاك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:38.400Z"
+ },
+ {
+  "key": "260e7dfa51cc168d",
+  "take": 1,
+  "file": "260e7dfa51cc168d.t1.mp3",
+  "text": "الشبّاك مفتوح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:39.097Z"
+ },
+ {
+  "key": "6c3eb8c131e3896d",
+  "take": 1,
+  "file": "6c3eb8c131e3896d.t1.mp3",
+  "text": "اَه. وشوفي، هاد لاعب كَوْرَة!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:40.146Z"
+ },
+ {
+  "key": "add23c1f49466e0d",
+  "take": 1,
+  "file": "add23c1f49466e0d.t1.mp3",
+  "text": "الشبّاك مكسور.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:48:40.853Z"
+ }
+]

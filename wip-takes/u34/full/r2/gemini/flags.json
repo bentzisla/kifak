@@ -1,0 +1,29 @@
+[
+ {
+  "key": "4cd5d865086b7904.t1",
+  "ar": "اسمعي، دوقي الرز، يا سميرة.",
+  "problems": [
+   0.95,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "الرز",
+    "heard": "er-rez",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "دوقي",
+    "heard": "doogi",
+    "kind": "qaf"
+   },
+   {
+    "word": "دوقي",
+    "heard": "dugi",
+    "kind": "qaf"
+   }
+  ]
+ }
+]

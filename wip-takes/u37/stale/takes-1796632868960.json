@@ -1,0 +1,42 @@
+[
+ {
+  "key": "e826dfbcb205970d",
+  "take": 1,
+  "file": "e826dfbcb205970d.t1.mp3",
+  "text": "شُو صَارْ اِلْيومْ؟ مِينْ آبَلْتْ؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:04.346Z"
+ },
+ {
+  "key": "a1f773e437a51576",
+  "take": 1,
+  "file": "a1f773e437a51576.t1.mp3",
+  "text": "وْإِنْتِهْ؟ مِينْ آبَلْتْ بِالطَّرِيأْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:06.404Z"
+ },
+ {
+  "key": "0aa76b0d74e3eb18",
+  "take": 1,
+  "file": "0aa76b0d74e3eb18.t1.mp3",
+  "text": "إيمتى بتروحي على إلْبيتْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:07.590Z"
+ },
+ {
+  "key": "895c110b44738390",
+  "take": 1,
+  "file": "895c110b44738390.t1.mp3",
+  "text": "مِينْ الشَّبّْ اللي بِالصُّورَه؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-07T08:41:08.959Z"
+ }
+]

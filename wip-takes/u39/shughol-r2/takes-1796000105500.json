@@ -1,0 +1,34 @@
+[
+ {
+  "key": "466acb90d071a359",
+  "take": 1,
+  "file": "466acb90d071a359.t1.mp3",
+  "text": "بْمَصْنَعْ؟ وكِيفْ كانْ الشُّغُلْ؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ {
+  "key": "72eaf816991fb80c",
+  "take": 1,
+  "file": "72eaf816991fb80c.t1.mp3",
+  "text": "يَا حَرَامْ! ولِيشْ مَا تَرَكْتْ الشُّغُلْ؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ {
+  "key": "6ab2238e163198ef",
+  "take": 1,
+  "file": "6ab2238e163198ef.t1.mp3",
+  "text": "لِيشْ بِدَّك هَادْ الشُّغُلْ؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ {
+  "key": "46eae03c7d28a241",
+  "take": 1,
+  "file": "46eae03c7d28a241.t1.mp3",
+  "text": "لِيشْ بِدِّك هَادْ الشُّغُلْ؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ }
+]

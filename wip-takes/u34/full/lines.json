@@ -1,0 +1,125 @@
+[
+ {
+  "key": "08fe6a5728d225bb",
+  "gender": "m",
+  "ar": "اسمع",
+  "heTranslit": "אִסְמַע"
+ },
+ {
+  "key": "4ed0d0eb5c087efc",
+  "gender": "f",
+  "ar": "اسمعي",
+  "heTranslit": "אִסְמַעִי"
+ },
+ {
+  "key": "b19740bd326dd8a8",
+  "gender": "m",
+  "ar": "دوق",
+  "heTranslit": "דוּא"
+ },
+ {
+  "key": "db5f60ac37ae8c01",
+  "gender": "f",
+  "ar": "دوقي",
+  "heTranslit": "דוּאִי"
+ },
+ {
+  "key": "f516fa5cdd0a0392",
+  "gender": "m",
+  "ar": "شيل",
+  "heTranslit": "שִיל"
+ },
+ {
+  "key": "4547eefe58b69239",
+  "gender": "f",
+  "ar": "شيلي",
+  "heTranslit": "שִילִי"
+ },
+ {
+  "key": "8caa7735af926b3b",
+  "gender": "m",
+  "ar": "انتبه",
+  "heTranslit": "אִנְתַבִּה"
+ },
+ {
+  "key": "ddf5c2a9e8a9009e",
+  "gender": "f",
+  "ar": "انتبهي",
+  "heTranslit": "אִנְתַבְּהִי"
+ },
+ {
+  "key": "1096b46d716ede9a",
+  "gender": "m",
+  "ar": "لا تستعجل",
+  "heTranslit": "לַא תִסְתַעְגִ'ל"
+ },
+ {
+  "key": "aecee803ca20c19f",
+  "gender": "f",
+  "ar": "لا تستعجلي",
+  "heTranslit": "לַא תִסְתַעְגְ'לִי"
+ },
+ {
+  "key": "d15563860c6d14ef",
+  "gender": "m",
+  "ar": "بالراحة",
+  "heTranslit": "בִּרַּאחַה"
+ },
+ {
+  "key": "7449669a85a7b154",
+  "gender": "m",
+  "ar": "اوعى",
+  "heTranslit": "אִוְעַא"
+ },
+ {
+  "key": "8af660ab7b43cb65",
+  "gender": "f",
+  "ar": "اوعي",
+  "heTranslit": "אִוְעִי"
+ },
+ {
+  "key": "4cd5d865086b7904",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "ar": "اسمعي، دوقي الرز، يا سميرة.",
+  "heTranslit": "אִסְמַעִי, דוּאִי אִרֻּזּ, יַא סַמִירַה."
+ },
+ {
+  "key": "a7ed2e2a3da944a4",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "ar": "انتبهي، النار حامية!",
+  "heTranslit": "אִנְתַבְּהִי, אִנַּאר חַאמְיֶה!"
+ },
+ {
+  "key": "7e034f9190f6b535",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "ar": "لا تستعجلي، قلّبي بالراحة.",
+  "heTranslit": "לַא תִסְתַעְגְ'לִי, אַלְּבִּי בִּרַּאחַה."
+ },
+ {
+  "key": "e0285b2d53c5a742",
+  "gender": "m",
+  "ar": "شيلي الطنجرة عن النار، بالراحة.",
+  "heTranslit": "שִילִי אִטַּנְגַ'רַה עַן אִנַּאר, בִּרַּאחַה."
+ },
+ {
+  "key": "572388a97f30965e",
+  "gender": "m",
+  "ar": "دوق الرز!",
+  "heTranslit": "דוּא אִרֻּזּ!"
+ },
+ {
+  "key": "fa84c9bd7e9f79ee",
+  "gender": "m",
+  "ar": "لا تستعجل، انتبه.",
+  "heTranslit": "לַא תִסְתַעְגִ'ל, אִנְתַבִּה."
+ },
+ {
+  "key": "5a654defeb53a79d",
+  "gender": "m",
+  "ar": "اوعى تنسى الملح!",
+  "heTranslit": "אִוְעַא תִנְסַא אִלְמִלְח!"
+ }
+]

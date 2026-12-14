@@ -1,0 +1,82 @@
+[
+ {
+  "key": "e069cad669bffc4c",
+  "take": 1,
+  "file": "e069cad669bffc4c.t1.mp3",
+  "text": "يَا جِلْعَادْ، مَا فِي نِتْ بِالْمَكْتَبْ، واِلْوَاي فَاي مِشْ شَغَّالْ مِنْ الصُّبْحْ.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs",
+  "opts": "custom",
+  "at": "2026-12-07T08:50:13.074Z"
+ },
+ {
+  "key": "7a88de6e69b2d9df",
+  "take": 1,
+  "file": "7a88de6e69b2d9df.t1.mp3",
+  "text": "أَحْسَنْ تِلِفُونْ، أَرْخَصْ وَحْدِهْ، أَكْتَرْ شِي، اِلْأَحْسَنْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:50:14.747Z"
+ },
+ {
+  "key": "4295c9270bd0e396",
+  "take": 1,
+  "file": "4295c9270bd0e396.t1.mp3",
+  "text": "اَه، بَسْ فِي خَصْمْ عِشْرِينْ بِالْمِيِهْ هَادْ اِلْأُسْبُوعْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:50:16.252Z"
+ },
+ {
+  "key": "3f841074f0345df3",
+  "take": 1,
+  "file": "3f841074f0345df3.t1.mp3",
+  "text": "يَا جِلْعَادْ، وِينَكْ؟ بَعَتّْلَكْ مَسِجْ مِنْ الصُّبْحْ! رِنّْ عَلَيّْ، لَو سَمَحْتْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:50:18.287Z"
+ },
+ {
+  "key": "6308b201bc0239f4",
+  "take": 1,
+  "file": "6308b201bc0239f4.t1.mp3",
+  "text": "الصُّبْحْ، بْدُكَّانْ أَبُو سَمِيرْ بْعَكَّا. كَرِيمْ بِالدُّكَّانْ، وْبِدّو أَهْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP",
+  "opts": "custom",
+  "at": "2026-12-07T08:50:20.375Z"
+ },
+ {
+  "key": "f4ddf85532443ea2",
+  "take": 1,
+  "file": "f4ddf85532443ea2.t1.mp3",
+  "text": "اَه، بَسْ هَدَاكْ أَسْرَعْ، واِلْكَامِيرَا أَحْسَنْ. وهَادْ أَخَفّْ.",
+  "model": "eleven_v4",
+  "voice": "Ughw9ouHSYmmbRa0am9u",
+  "opts": "custom",
+  "at": "2026-12-07T08:50:22.332Z"
+ },
+ {
+  "key": "9ac8f4b8433cb069",
+  "take": 1,
+  "file": "9ac8f4b8433cb069.t1.mp3",
+  "text": "سْمِعْتْ اِلْفُويْسْ. اِلْأَرْخَصْ أَحْسَنْ، واِلْكَامِيرَا مِشْ كُلّ إِشِي!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:50:24.182Z"
+ },
+ {
+  "key": "ac8772f1424435d3",
+  "take": 1,
+  "file": "ac8772f1424435d3.t1.mp3",
+  "text": "اَه، أَغْلَى بْعِشْرِينْ بِالْمِيِهْ، ومِشْ أَرِيبِهْ مِنْ اِلْجَامْعَه.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:50:25.914Z"
+ }
+]

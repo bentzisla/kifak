@@ -98,7 +98,7 @@ function lessonData(unitId: string, n: number, spec: { prod?: number; rec?: numb
   return { id, type: spec.type ?? 'frame', newItems: [`${id}.a`, `${id}.b`], reviewItems: [], exercises: [...NOISE, ...prod, ...rec] };
 }
 
-type UnitSpec = { id: string; lessons: Lesson[]; checkpoint?: boolean };
+type UnitSpec = { id: string; lessons: Lesson[]; checkpoint?: boolean; /** Extension lessons (ADR 0035 §3). */ extras?: Lesson[] };
 
 function makeBundle(units: UnitSpec[], extra: { enabled?: Exercise['kind'][]; lexicon?: Record<string, LexiconItem> } = {}): CourseBundle {
   return {
@@ -124,6 +124,7 @@ function makeBundle(units: UnitSpec[], extra: { enabled?: Exercise['kind'][]; le
       lessons: u.lessons.map((l) => l.id),
       ...(u.checkpoint ? { checkpoint: { promptHe: 'p', turns: [], rubricHe: [] } } : {}),
       lessonsData: u.lessons,
+      ...(u.extras ? { extras: u.extras.map((l) => l.id.slice(u.id.length + 1)), extrasData: u.extras } : {}),
     })),
   };
 }
@@ -508,6 +509,31 @@ describe('buildUnitTest (synthetic)', () => {
     expect([...lesson.reviewItems].sort()).toEqual(['w.ana', 'w.shukran', 'w.shway']);
     expect(new Set(lesson.reviewItems).size).toBe(lesson.reviewItems.length);
   });
+
+  it('never lists a word only an extension lesson teaches, though a path exercise holds its Arabic (ADR 0035 §3)', () => {
+    const item = (id: string, text: string, introducedIn: string): LexiconItem => ({
+      id,
+      kind: 'word',
+      text: ar(text),
+      he: ['x'],
+      audio: [],
+      introducedIn,
+      reviewStatus: 'draft',
+    });
+    // وصل is "arrived" in the path lesson u07.l1 (no item of its own) and "a receipt" in the extension lesson u07.l3.
+    const lexicon = Object.fromEntries([item('w.shukran', 'شكرا', 'u07.l1'), item('w.receipt', 'وصل', 'u07.l3')].map((i) => [i.id, i]));
+    const l1 = lessonData('u07', 1, { prod: 4, rec: 2 });
+    const l2 = lessonData('u07', 2, { prod: 3 });
+    l1.exercises.push(tile('شكرا'), tile('وصل'));
+    const extra = lessonData('u07', 3, { prod: 2 });
+    extra.exercises.push(tile('وصل'));
+    const b = makeBundle([{ id: 'u07', lessons: [l1, l2], extras: [extra] }], { lexicon });
+    const lesson = build('u07', 'a', b)!;
+    // 11 eligible exercises, all of them from the two path lessons.
+    expect(lesson.exercises).toHaveLength(11);
+    expect(lesson.exercises.map(lessonOfTag)).not.toContain('u07.l3');
+    expect(lesson.reviewItems).toEqual(['w.shukran']);
+  });
 });
 
 describe('buildUnitTest (real course)', () => {
@@ -533,13 +559,15 @@ describe('buildUnitTest (real course)', () => {
         expect(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story', 'speak', 'speak_respond']).not.toContain(e.kind);
         expect(bundle.course.enabledExerciseKinds).toContain(e.kind);
       }
-      // Every lesson that has production exercises contributes.
+      // Every lesson that has production exercises contributes. A unit with more such lessons than the test has places
+      // (u51: 13 for 12) fills them one lesson each, and the last, partial round of the round-robin leaves the rest out.
       const production = (l: Lesson) => l.exercises.filter((e) => PRODUCTION.includes(e.kind)).length;
-      for (const lesson of unit.lessonsData.filter((l) => l.type !== 'real_life' && l.type !== 'story' && production(l) > 0)) {
-        expect(
-          test!.exercises.some((e) => authored.get(e) === lesson),
-          `${unit.id} ${lesson.id} contributes`,
-        ).toBe(true);
+      const withProduction = unit.lessonsData.filter((l) => l.type !== 'real_life' && l.type !== 'story' && production(l) > 0);
+      const contributing = withProduction.filter((lesson) => test!.exercises.some((e) => authored.get(e) === lesson));
+      if (withProduction.length <= UNIT_TEST_SIZE) {
+        for (const lesson of withProduction) expect(contributing, `${unit.id} ${lesson.id} contributes`).toContain(lesson);
+      } else {
+        expect(contributing, `${unit.id}: one exercise from each of ${UNIT_TEST_SIZE} lessons`).toHaveLength(UNIT_TEST_SIZE);
       }
       // reviewItems are real lexicon items of the unit's course.
       for (const id of test!.reviewItems) expect(bundle.lexicon[id], id).toBeDefined();

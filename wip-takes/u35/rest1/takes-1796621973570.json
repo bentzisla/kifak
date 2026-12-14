@@ -1,0 +1,152 @@
+[
+ {
+  "key": "d4fe460790ae0c6a",
+  "take": 2,
+  "file": "d4fe460790ae0c6a.t2.mp3",
+  "text": "عَجَبْها إلْفُسْتانْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:13.040Z"
+ },
+ {
+  "key": "d4fe460790ae0c6a",
+  "take": 3,
+  "file": "d4fe460790ae0c6a.t3.mp3",
+  "text": "عَجَبْها الفستان؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:14.295Z"
+ },
+ {
+  "key": "d09e5fa4fcd7b6e8",
+  "take": 1,
+  "file": "d09e5fa4fcd7b6e8.t1.mp3",
+  "text": "الله يْسَلّْمِكْ! وُأبو سمير؟ حكيتي معو؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:15.724Z"
+ },
+ {
+  "key": "d09e5fa4fcd7b6e8",
+  "take": 2,
+  "file": "d09e5fa4fcd7b6e8.t2.mp3",
+  "text": "الله يْسَلّْمِكْ! وُأبو سمير؟ حكيتي معو؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:17.550Z"
+ },
+ {
+  "key": "d09e5fa4fcd7b6e8",
+  "take": 3,
+  "file": "d09e5fa4fcd7b6e8.t3.mp3",
+  "text": "الله يْسَلّْمِكْ! وْأَبو سمير؟ حكيتي معو؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:19.278Z"
+ },
+ {
+  "key": "577d330de0f08f9f",
+  "take": 1,
+  "file": "577d330de0f08f9f.t1.mp3",
+  "text": "دَوَّرْتْ عَلِيهَا بْكُلّْ إلْبيتْ، ومَا لَأِيتْهَا.",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:21.326Z"
+ },
+ {
+  "key": "577d330de0f08f9f",
+  "take": 2,
+  "file": "577d330de0f08f9f.t2.mp3",
+  "text": "دَوَّرْتْ عَلِيهَا بْكُلّْ إلْبيتْ، ومَا لَأِيتْهَا.",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:23.310Z"
+ },
+ {
+  "key": "577d330de0f08f9f",
+  "take": 3,
+  "file": "577d330de0f08f9f.t3.mp3",
+  "text": "دَوَّرْتْ عَلِيهَا بْكُلّْ إلْبيتْ، ومَا لَئيتْها.",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:25.453Z"
+ },
+ {
+  "key": "c42e7cf76e8fd5a8",
+  "take": 3,
+  "file": "c42e7cf76e8fd5a8.t3.mp3",
+  "text": "ألو! كِيفَكْ؟ عِنْدِي خبر حلو!",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:26.885Z"
+ },
+ {
+  "key": "e8b133036f3a229e",
+  "take": 3,
+  "file": "e8b133036f3a229e.t3.mp3",
+  "text": "ألو! كِيفِكْ؟ عِنْدِي خبر حلو!",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:28.208Z"
+ },
+ {
+  "key": "c19861153704c249",
+  "take": 1,
+  "file": "c19861153704c249.t1.mp3",
+  "text": "شَكَرْتْ كريم على الكتاب؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:29.247Z"
+ },
+ {
+  "key": "c19861153704c249",
+  "take": 2,
+  "file": "c19861153704c249.t2.mp3",
+  "text": "شَكَرْتْ كريم على الكتاب؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:30.320Z"
+ },
+ {
+  "key": "c19861153704c249",
+  "take": 3,
+  "file": "c19861153704c249.t3.mp3",
+  "text": "شكرت كريم على الكتاب؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:31.426Z"
+ },
+ {
+  "key": "b11695d5a7094733",
+  "take": 1,
+  "file": "b11695d5a7094733.t1.mp3",
+  "text": "والله؟ وينها؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:32.447Z"
+ },
+ {
+  "key": "b11695d5a7094733",
+  "take": 2,
+  "file": "b11695d5a7094733.t2.mp3",
+  "text": "والله؟ وينها؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:39:33.567Z"
+ }
+]

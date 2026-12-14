@@ -80,6 +80,10 @@ items:
   msaContrast:
     ar: لا يوجد / ليس هناك
     note: נשמע כמו שלט
+  hearAlso:
+  - ar: فش
+    heTranslit: פִש
+    region: בדיבור מהיר (יחידה 46); התשובה הנדרשת הצורה המלאה
   audio:
   - voiceId: samira
     file: c.ma_fi.samira.m4a
@@ -293,6 +297,10 @@ items:
   he:
   - זמן
   pos: noun
+  hearAlso:
+  - ar: وكت
+    heTranslit: וַכְּת
+    region: כפרי/משולש (ق=k); התשובה הנדרשת וַאְת
   audio:
   - voiceId: samira
     file: w.waat.samira.m4a

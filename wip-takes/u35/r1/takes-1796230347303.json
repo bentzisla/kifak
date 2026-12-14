@@ -1,0 +1,98 @@
+[
+ {
+  "key": "be5fb2875d0d129e",
+  "take": 2,
+  "file": "be5fb2875d0d129e.t2.mp3",
+  "text": "بْتَعْرْفْنِي؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "016fe20e10b2ab13",
+  "take": 2,
+  "file": "016fe20e10b2ab13.t2.mp3",
+  "text": "بْتَعْرْفِينِي؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "a68ba528d4748091",
+  "take": 2,
+  "file": "a68ba528d4748091.t2.mp3",
+  "text": "شُو بِدّها جُودِي؟ لِعْبِهْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "f95b4b0b90b14505",
+  "take": 2,
+  "file": "f95b4b0b90b14505.t2.mp3",
+  "text": "مُمْكِنْ أَسْتَلِفْ اِلْكْتَابْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "f9e5cdc51be56c02",
+  "take": 2,
+  "file": "f9e5cdc51be56c02.t2.mp3",
+  "text": "شُو أَجِيبْلْهَا؟ يِمْكِنْ فُسْتَانْ.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "0a2f96f2beb87726",
+  "take": 2,
+  "file": "0a2f96f2beb87726.t2.mp3",
+  "text": "بِتْدَيّْنِينِي ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "0c443583427bbfa9",
+  "take": 2,
+  "file": "0c443583427bbfa9.t2.mp3",
+  "text": "وِينْ إلْمِفْتاحْ؟ مَعَكْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "37124063948e7d8b",
+  "take": 2,
+  "file": "37124063948e7d8b.t2.mp3",
+  "text": "وِينْ إلْمِفْتاحْ؟ مَعِكْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "7734223c097a815c",
+  "take": 2,
+  "file": "7734223c097a815c.t2.mp3",
+  "text": "شُو أُلْتِلُّو لْمَجْدْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "680f61b66b077eb8",
+  "take": 2,
+  "file": "680f61b66b077eb8.t2.mp3",
+  "text": "وِينُو؟ أَعْطِينِي يَاهْ، خَلِّينِي أَشُوفْ.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "6855e7f18f84d5ad",
+  "take": 2,
+  "file": "6855e7f18f84d5ad.t2.mp3",
+  "text": "أَلُو؟ أُمْ سَمِيرْ، سَامْحِينِي! نْسِيتْ اِلْعِلْبِهْ.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "6855e7f18f84d5ad",
+  "take": 3,
+  "file": "6855e7f18f84d5ad.t3.mp3",
+  "text": "أَلُو؟ أُمّ سَمِيرْ، سَامْحِينِي! نْسِيتْ اِلْعِلْبِهْ.",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+]

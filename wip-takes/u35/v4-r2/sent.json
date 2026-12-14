@@ -1,0 +1,977 @@
+{
+ "2d53849c6a97226f": {
+  "text": "أنا بستنّاك بالبيتْ بَعْدْ المَدْرَسِهْ.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "d43b98a8f5a7e06e": {
+  "text": "أنا بستنّاكِ بالبيتْ بَعْدْ المَدْرَسِهْ.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "567c0b0ba444c4c6": {
+  "text": "الكتاب؟ نسيتو بالبيتْ مبارح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2d7ebdaeb7eb262d": {
+  "text": "شفتو مبارح بالسّوءْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0580fb13c7c746fb": {
+  "text": "جيبيلي الفستان من الخزانِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ad92556e09a48234": {
+  "text": "ورجيني",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "feef628c572f3ce4": {
+  "text": "خبّرني",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "546a58ff983cf3ee": {
+  "text": "خبّريني",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "df080a8b9f6e0b18": {
+  "text": "زكّرني",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d31796863a7cc54a": {
+  "text": "زكّريني",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "bf25edcca91516c9": {
+  "text": "فهّمني",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "89199f5a4d2ed4d3": {
+  "text": "فهّميني",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "6bfb8d78f8465a3f": {
+  "text": "ناولني",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "70a2adbf476dde91": {
+  "text": "ناوليني",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "caf8ab8d8bcf684e": {
+  "text": "امسِك",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1a3c76cf1ad76bf5": {
+  "text": "امسكي",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "f6ec2622de659ca8": {
+  "text": "زكّريني بكرا إصُّبْحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "93aaf5324ffde0c2": {
+  "text": "ورجيني الهديِّهْ! بدّي أشوفها هلّأ.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "917fa91a844d3965": {
+  "text": "ما فهمتْ. فهّمني كمان مرّة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1d9e664cd646453b": {
+  "text": "خبّريني إيمتى جايِّهْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "7a5ec28f42644601": {
+  "text": "زكّرني بكرا إصُّبْحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "cd3220ee114dbabd": {
+  "text": "فهّمني شو صار مبارح بالشغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "cedee05e0ba2ce00": {
+  "text": "ناولني الملح، لو سمحتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "55eacca212211e88": {
+  "text": "عِنْدِي صورة حلوِهْ من عيدْ ميلاد جودي!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "9698404d63f2d253": {
+  "text": "ورجيني ياها.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f3225c4925fd0ec2": {
+  "text": "ممكن أستلف ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4853a902d879100a": {
+  "text": "رجّعلي ياه",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0c1fad7ea1132ea8": {
+  "text": "برجّعلك ياه",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "09385f02608d6b61": {
+  "text": "بتديّنّي ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0a2f96f2beb87726": {
+  "text": "بتديّنيني ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "a86d8875423bc187": {
+  "text": "بوصّلك",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6d3ab49554235150": {
+  "text": "بوصّلِك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "f95b4b0b90b14505": {
+  "text": "ممكن أستلف الكتاب؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7e159ede28a4de96": {
+  "text": "برجّعلك عشرين شيكل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "23a4744fd0c803d2": {
+  "text": "بتديّنّي عشرين شيكل؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3d9eb7fa1ac81736": {
+  "text": "بوصّلك؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9e541dd689bc835a": {
+  "text": "ما في باص هلّأ؟ ولا يْهِمَّك، بوصّلك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "02ad4859e0a057a2": {
+  "text": "ما في باص هلّأ؟ ولا يْهِمِّك، بوصّلِك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b76be8da316f8477": {
+  "text": "مرحبى! شو في؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b6d309cf3ddeb48f": {
+  "text": "جبتلّك الكتاب. يسلمو إيديك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "36ae4a7b583e1835": {
+  "text": "رجّعلي الكتاب!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "659d7ce3770dd53d": {
+  "text": "العَفُوءْ! كانْ حلو؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "80a4064c9ca94d08": {
+  "text": "كتير حلو. ممكن أستلف كمان واحد؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d182ce6057656989": {
+  "text": "أكيد! خود هاد. بس رجّعلي ياه الأسبوع الجاي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2fe2b6140b613a7e": {
+  "text": "أكيد! خدي هاد. بس رجّعيلي ياه الأسبوع الجاي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6c4d03352dbb4fc8": {
+  "text": "أكيد، برجّعلك ياه، بوعدك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "81102ab57f6cd5be": {
+  "text": "وين رايح هلّأ؟ بوصّلك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "71740110e7e32feb": {
+  "text": "وين رايحة هلّأ؟ بوصّلِك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8ede36b4ed8a4a9c": {
+  "text": "على إلْبيتْ. يا ريتْ، يسلمو إيديك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ca8c219b2a5d3de9": {
+  "text": "برجّعلك ياه بكرا، بوعدك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8a684ac2eb7ff326": {
+  "text": "رجّعلي ياه بكرا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e7a8434a02267238": {
+  "text": "ممكن أستلف تلفونك شوي؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fe246090c3dde35a": {
+  "text": "وين كتابي؟ بدّي ياه اليوم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5903adcd8c40bbec": {
+  "text": "برجّعلك ياه بكرا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2b3594a8958e73ab": {
+  "text": "بكرا برجّعلك ياه، بوعدك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b812bca390ffd93c": {
+  "text": "خبّيتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ef8e97af74b5705c": {
+  "text": "علبِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "724c70fa4fcb1ebd": {
+  "text": "دوّرتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8f20788883bc725a": {
+  "text": "كبّيتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5c8297b868639bfc": {
+  "text": "هدتني",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "67753e1ec07fc466": {
+  "text": "العلبِهْ؟ خبّيتها تحتْ إتّختْ مبارح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "577d330de0f08f9f": {
+  "text": "دوّرتْ عليها بكلّ إلْبيتْ، وما لأيتها.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "7c54eaa618b3656b": {
+  "text": "لأيتها! كانتْ تحتْ إتّختْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6f65e08e1bd81821": {
+  "text": "خبّيتها",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "511fb2324672e0f2": {
+  "text": "دوّرتْ عليها",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "69cb019c691ad411": {
+  "text": "لأيتها",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "009cdbd94a0d7a17": {
+  "text": "كبّيتها",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5bf586b804491e58": {
+  "text": "الورأة؟ كبّيتها.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2e7261a8526b5a80": {
+  "text": "هاي اللعبِهْ؟ ستّي هدتني ياها.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "261401c942811ae7": {
+  "text": "دوّرتْ على العلبِهْ بكلّ إلْبيتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "50f561d74eb0c1a6": {
+  "text": "خبّيتْ الهديِّهْ بالعلبِهْ، بالخزانِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "0f000e22f46c3421": {
+  "text": "العلبِهْ؟ كبّيتها.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "77c27b8b414f135f": {
+  "text": "دوّرتْ على تلفوني، وما لأيتو.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8aba68415c1a0970": {
+  "text": "وين الهديِّهْ؟ بدّي أشوفها!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "28242d1cc7645da3": {
+  "text": "خبّيتها! بعدين.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2234a0795030e17d": {
+  "text": "خبّيتها.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "751a874719d09690": {
+  "text": "خبر",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c1c971bac64abd1e": {
+  "text": "سلّملي على",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "94731df1c243fb91": {
+  "text": "سلّميلي على",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "a9ce968560d5fe2f": {
+  "text": "الله يسلّمك",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8105457833582a42": {
+  "text": "الله يسلّمِك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "6d31cae9c31a53ed": {
+  "text": "دأّيتلّو",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dbe2c1a965d9b533": {
+  "text": "ما ردّ عليّ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "486a4f0990a543d3": {
+  "text": "شكرتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3b0ccef17b004e06": {
+  "text": "سلّميلي على إمِّك!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "389ebd031b5cbe1e": {
+  "text": "الله يسلّمِك!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "cd99a67c7e46154b": {
+  "text": "سلّملي على إمّك",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "234f74add68e9fd2": {
+  "text": "شكرتو",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7c042fd810eec047": {
+  "text": "ما ردّ عليّ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6007d2a38b9eb1ca": {
+  "text": "الله يسلّمك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a22b4f8a9116631e": {
+  "text": "سلّملي على إمّك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "20523a22edda6705": {
+  "text": "يسلمو إيديك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c42e7cf76e8fd5a8": {
+  "text": "ألو! كيفك؟ عِنْدِي خبر حلو!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "e8b133036f3a229e": {
+  "text": "ألو! كيفِك؟ عِنْدِي خبر حلو!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "fc9bd37d0dd2e565": {
+  "text": "الحمد لله. شو الخبر؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e68ae31a65373cec": {
+  "text": "الله يسلّمِك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e0d73e2a6387b42a": {
+  "text": "ستّي جايِّهْ على عيدْ ميلاد جودي!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "e650c745475c44d8": {
+  "text": "والله؟ سلّميلي عليها!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a0e2960a8eb75c10": {
+  "text": "الله يسلّمك! وأبو سمير؟ حكيتْ معو؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "d09e5fa4fcd7b6e8": {
+  "text": "الله يسلّمِك! وأبو سمير؟ حكيتي معو؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "a55458e599043d1d": {
+  "text": "دأّيتلّو، بس ما ردّ عليّ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "80cff61744e06db8": {
+  "text": "معلش، هُوِّهْ مشغول بالكعكِهْ. بشوفك بكرا!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "7d868c804beabaf6": {
+  "text": "معلش، هُوِّهْ مشغول بالكعكِهْ. بشوفِك بكرا!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "b34574ecf42e5b9e": {
+  "text": "يلّا، بشوفِك بكرا!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "268e9fce8e10abca": {
+  "text": "دأّيتلّو إصُّبْحْ، وما ردّ عليّ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4b63634a05944800": {
+  "text": "شكرتها على الهديِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c4ec857326bcdfc4": {
+  "text": "سلّملي على أبو سمير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "98349f09c12adc44": {
+  "text": "دأّيتلّو كمان مرّة، وما ردّ عليّ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c19861153704c249": {
+  "text": "شكرتْ كريم على الكتاب؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "2099de4eee4e9bcb": {
+  "text": "شكرتي كريم على الكتاب؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "b88e48e3415ad51c": {
+  "text": "أه. شكرتو.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5e648da7c1899938": {
+  "text": "أه. شكرتو على الكتاب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "91e6198c24bd66e1": {
+  "text": "شفتها مبارح بالحفلِهْ اللي عند كريم.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "9a86f28d0dcccb65": {
+  "text": "بشوفِك بكرا إلْمَسَاءْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "79018900b019b7c5": {
+  "text": "إصُّبْحْ، بعكا. كريم عند أبو سمير وأُمْ سمير.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "1e79a454aa6c10f8": {
+  "text": "كريم، رايح على حفلة جودي اليوم؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "93cf6d5f9721a9d3": {
+  "text": "أه. أكيد! إلْمَسَاءْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9de3bcf33199e981": {
+  "text": "أنا ما رح أَجِي، بس عِنْدِي هديِّهْ إلها. امسِك العلبِهْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "1081d1f3dc7602d7": {
+  "text": "شو فيها؟ ورجيني!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9bf391144278bbc7": {
+  "text": "لا، مفاجأة! ما تفتحها، جيبها على الحفلِهْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "c882fceb91499736": {
+  "text": "ما تخافي، بجيبها معي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ab899dd0285087d7": {
+  "text": "وسلّملي على سميرة!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "24c19a728fd0a094": {
+  "text": "الله يسلّمِك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "313eb254807e58fb": {
+  "text": "بشوفِك بكرا!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "cf57326c626d46a4": {
+  "text": "برجّعلِك ياه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c0e648640a3803e1": {
+  "text": "وين كريم؟ دأّيتلّو، بس ما ردّ عليّ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "272a964b524be145": {
+  "text": "يمكن ما بِدّو ييجي!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "e287c516fd93240a": {
+  "text": "أنا هون! معلش، كُنْتْ بالسيّارة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "86708ffcab47ad16": {
+  "text": "سميرة، معي هديِّهْ لجودي من أُمْ سمير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b11695d5a7094733": {
+  "text": "والله؟ وينها؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "9520a47838e899ef": {
+  "text": "خبّيتها بالسيّارة، تحتْ الكرسي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "90154a2d709d64b9": {
+  "text": "كريم! في هديِّهْ إلي؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "efc4c0d681df377f": {
+  "text": "إلِك؟ بعدين، بعدين!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b43463ec5a9c4372": {
+  "text": "يلّا كريم، جيبلي العلبِهْ بسرعة، أَبْل الكعكِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ab4f9214928c41e7": {
+  "text": "سميرة، العلبِهْ مِشْ بالسيّارة! دوّرتْ عليها بكلّ مكان، وما لأيتها.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0044c6c3487c84a0": {
+  "text": "شو؟ فهّمني! كبّيتها؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "3cc27412bfce66e0": {
+  "text": "لا! ما بعرف. يمكن نسيتها عند أُمْ سمير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ac2206a5134a27c4": {
+  "text": "ألو، أُمْ سمير؟ في مشكلِهْ! كريم ما معو العلبِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "b6cea61df7b397c6": {
+  "text": "العلبِهْ هون، على إطّاوْلِهْ! بس ما تخافي، ببعتلِك ياها مع أبو سمير.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "dbda3e7cb69186c6": {
+  "text": "بَعْدْ ساعة، أبو سمير بالحفلِهْ، مع الكعكِهْ والعلبِهْ.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "ece929342956d98a": {
+  "text": "جودي، امسكي! هاي هديِّهْ إلِك من أُمْ سمير.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "78632fb1116263fa": {
+  "text": "واو، شنطة! بحبّها كتير!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "f0e22b8a4d3d758d": {
+  "text": "ورجيني! والله حلوِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7ac58a77b1a03d63": {
+  "text": "جودي، شكرتي أُمْ سمير؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "91cf4ef1ca7c732f": {
+  "text": "لسّا! ناوليني إتّلفون.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "5230a646c18abc64": {
+  "text": "الله يسلّمِك!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "1e09f9450cbc5c02": {
+  "text": "دوّرتْ عليها، وما لأيتها.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "00835ac04feef84d": {
+  "text": "كول عام وإنْتي بخير يا حبيبتي! أعطيني كريم شوي.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "6855e7f18f84d5ad": {
+  "text": "ألو؟ أُمْ سمير، سامحيني! نسيتْ العلبِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4170db5af743293f": {
+  "text": "ولا يْهِمَّك يا كريم. بس المرّة الجايِهْ، ما تنسى!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "4147b0cf8baf61c7": {
+  "text": "لأيتها تحتْ الكرسي، بالسيّارة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8755c3e6801e6ad8": {
+  "text": "دوّرتْ عليها بكلّ مكان، وما لأيتها.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1cc0b14afea38ceb": {
+  "text": "كبّيتها بالسيّارة، سامحيني.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fee09737dc7e42ce": {
+  "text": "نسيتها بالشغل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b2693bea708b99c8": {
+  "text": "أبو سمير إجا مع الكعكِهْ، والعلبِهْ كانتْ معو.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "e52292e9f48b41e2": {
+  "text": "وين كانتْ علبة أُمْ سمير؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "de761e25c8b60810": {
+  "text": "كانتْ عند أُمْ سمير، على إطّاوْلِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "202556288a6cbe62": {
+  "text": "عند أُمْ سمير، على إطّاوْلِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1a2abf4d5663ed0e": {
+  "text": "على إطّاوْلِهْ، عند أُمْ سمير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5658f6e11d68f11b": {
+  "text": "دوّرتْ على إلْمِفْتاحْ بكلّ إلْبيتْ، ولأيتو بالسيّارة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fffac38978fdd3a6": {
+  "text": "شكرتْ أبو سمير على الكعكِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1da1f02eeb0e954b": {
+  "text": "بعطيكِ عشرة شيكل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8398aae71f3ed958": {
+  "text": "بتديّنيني عشرة شيكل؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0f3be6c584eb7c30": {
+  "text": "رجّعيلي عشرة شيكل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8f80de54c0c079b4": {
+  "text": "برجّعلِك عشرة شيكل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3bdf6d249d634c87": {
+  "text": "دأّيتلّو مرّتين، وما ردّ عليّ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7f90bacef6fb2c0b": {
+  "text": "ناولني الخبز والملح، لو سمحتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d20077980f2ce98b": {
+  "text": "زكّرني، شو اسمها؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f88d5cec4a4bbd3e": {
+  "text": "خبّرني إيمتى جاي، وبستنّاك بالمحطّة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d2cf441f6a668a1f": {
+  "text": "خبّريني إيمتى جايِّهْ، وبستنّاكِ بالمحطّة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "46ec73b5ea85a9a0": {
+  "text": "فهّمني كمان مرّة، شوي شوي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0035a89563fcd886": {
+  "text": "يلّا، بشوفك بكرا. وسلّملي على إمّك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6177781cc04692c2": {
+  "text": "يلّا، بشوفِك بكرا. وسلّميلي على إمِّك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a97c7f26fc7f02cb": {
+  "text": "الله يسلّمك! بشوفك بكرا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a00dd6e794b9ac9e": {
+  "text": "ممكن أستلف تلفونك شوي؟ تلفوني مِشْ معي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bbd2bff6c7bb77f4": {
+  "text": "ممكن أستلف تلفونِك شوي؟ تلفوني مِشْ معي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "791aa47201593e3e": {
+  "text": "أكيد، امسِك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "612dc69331e4279f": {
+  "text": "أكيد، تفَضَّلْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ddff8739cfb1a07f": {
+  "text": "تفَضَّلْ، امسِك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b522b650e6345dc9": {
+  "text": "يلّا، مع السلامِهْ! بشوفك بكرا إصُّبْحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4d07d50e10bcc9ab": {
+  "text": "يلّا، مع السلامِهْ! بشوفِك بكرا إصُّبْحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b47dd1718ffcb233": {
+  "text": "ورجيني الصورة.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "584a4aadcd9f6019": {
+  "text": "امسكي الشنطة شوي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "95481c587878c308": {
+  "text": "ورجيني الصورة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c8b3e7f7a34b43c5": {
+  "text": "ورجيني الصورة، لو سمحتِ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "250a222db7e21c3e": {
+  "text": "يلّا، مع السلامِهْ! سلّملي على ستّك!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "cb69a8aa6ba0fbbc": {
+  "text": "يلّا، مع السلامِهْ! سلّميلي على ستِّك!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "bf313569000566f3": {
+  "text": "بستنّاك بالبيتْ الساعة تمانيِهْ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "0914ce05f6457b1e": {
+  "text": "بستنّاكِ بالبيتْ الساعة تمانيِهْ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "9869b0c93482520e": {
+  "text": "جبتلّك الشنطة من السيّارة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f5cd67d35a1e7038": {
+  "text": "جبتلِّك الشنطة من السيّارة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "cd04aadb22b93406": {
+  "text": "إلْمَسَاءْ، بحيفا. كول الناس بالحفلِهْ، بس كريم مِشْ هون.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "916580b61b381885": {
+  "text": "ألو، أُمْ سمير؟ يسلمو إيديكِ! الشنطة حلوِهْ كتير!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "4ba83aea82c27036": {
+  "text": "الصورة؟ دوّرتْ عليها كتير، بس ما لأيتها.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "d8cc5101d88e91e7": {
+  "text": "ممكن أستلف السيّارة بكرا؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+}

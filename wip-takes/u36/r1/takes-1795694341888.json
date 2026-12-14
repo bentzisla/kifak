@@ -1,0 +1,98 @@
+[
+ {
+  "key": "20aea74bb37032c8",
+  "take": 2,
+  "file": "20aea74bb37032c8.t2.mp3",
+  "text": "شو مْنِعْمَلْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "20aea74bb37032c8",
+  "take": 3,
+  "file": "20aea74bb37032c8.t3.mp3",
+  "text": "شو مْنيعمل؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "94b5eaf94fb61e7d",
+  "take": 2,
+  "file": "94b5eaf94fb61e7d.t2.mp3",
+  "text": "مرحبى! شو مْنِعْمَلْ بكرا؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "94b5eaf94fb61e7d",
+  "take": 3,
+  "file": "94b5eaf94fb61e7d.t3.mp3",
+  "text": "مرحبى! شو مْنيعمل بكرا؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "3c7ef42f260b0e0b",
+  "take": 2,
+  "file": "3c7ef42f260b0e0b.t2.mp3",
+  "text": "بكرا عِنْدَكْ وَءْتْ؟ منروح على البحر؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "3c7ef42f260b0e0b",
+  "take": 3,
+  "file": "3c7ef42f260b0e0b.t3.mp3",
+  "text": "بكرا عِندَك وَئْت؟ منروح على البحر؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "d176a67a68880695",
+  "take": 2,
+  "file": "d176a67a68880695.t2.mp3",
+  "text": "بكرا عِنْدِكْ وَءْتْ؟ منروح على البحر؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "d176a67a68880695",
+  "take": 3,
+  "file": "d176a67a68880695.t3.mp3",
+  "text": "بكرا عِندِك وَئْت؟ منروح على البحر؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "f44102bb57decc49",
+  "take": 2,
+  "file": "f44102bb57decc49.t2.mp3",
+  "text": "وْإِنْتِهْ؟ لو رْبِحْتْ، شو بْتِعْمَلْ؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ {
+  "key": "f44102bb57decc49",
+  "take": 3,
+  "file": "f44102bb57decc49.t3.mp3",
+  "text": "وِنْتِهْ؟ لو ربِحْتْ، شو بْتيعمل؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ {
+  "key": "41271c7eae7e3cf3",
+  "take": 2,
+  "file": "41271c7eae7e3cf3.t2.mp3",
+  "text": "مِشْ مشكلِهْ. بس إتّأْرير جاهز؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ {
+  "key": "41271c7eae7e3cf3",
+  "take": 3,
+  "file": "41271c7eae7e3cf3.t3.mp3",
+  "text": "مِش مشكلِهْ. بس إتّأْرير جاهز؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ }
+]

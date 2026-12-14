@@ -1,0 +1,112 @@
+[
+ {
+  "key": "eb7065afb88a2064",
+  "take": 3,
+  "file": "eb7065afb88a2064.t3.mp3",
+  "text": "بْشُوفَكْ، بْشُوفِكْ، بْشوفُه، بْشُوفْهَا، بْشُوفْهُمْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-02T17:03:05.986Z"
+ },
+ {
+  "key": "eb7065afb88a2064",
+  "take": 4,
+  "file": "eb7065afb88a2064.t4.mp3",
+  "text": "بشوفَك، بشوفِك، بْشوفُه، بشوفها، بشوفهم",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-02T17:03:07.757Z"
+ },
+ {
+  "key": "f3c38fcaf5ff2bc7",
+  "take": 3,
+  "file": "f3c38fcaf5ff2bc7.t3.mp3",
+  "text": "أُلْتِلُّو، أُلْتِلْهَا، أُلْتِلَّكْ، جِبْتِلُّو، جِبْتِلْهَا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-02T17:03:09.813Z"
+ },
+ {
+  "key": "f3c38fcaf5ff2bc7",
+  "take": 4,
+  "file": "f3c38fcaf5ff2bc7.t4.mp3",
+  "text": "أُلْتِلُّو، أُلْتِلْهَا، أُلْتِلَّكْ، جِبْتِلُّو، جِبْتِلْهَا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-02T17:03:12.284Z"
+ },
+ {
+  "key": "0e47021b77502df3",
+  "take": 3,
+  "file": "0e47021b77502df3.t3.mp3",
+  "text": "عَجَبها",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-02T17:03:12.964Z"
+ },
+ {
+  "key": "0e47021b77502df3",
+  "take": 4,
+  "file": "0e47021b77502df3.t4.mp3",
+  "text": "عَجَبْها",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-02T17:03:13.642Z"
+ },
+ {
+  "key": "56fc60af0b5fbf0b",
+  "take": 3,
+  "file": "56fc60af0b5fbf0b.t3.mp3",
+  "text": "اِشْتَرَيْتْ لِعْبِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-02T17:03:14.656Z"
+ },
+ {
+  "key": "56fc60af0b5fbf0b",
+  "take": 4,
+  "file": "56fc60af0b5fbf0b.t4.mp3",
+  "text": "اِشْتَرَيت لِعْبِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-02T17:03:15.597Z"
+ },
+ {
+  "key": "3c1d8b4b92c6dba7",
+  "take": 3,
+  "file": "3c1d8b4b92c6dba7.t3.mp3",
+  "text": "اِشْتَرَيْتْ هَدِيِّهْ لْعِيدْ اِلْمِيلَادْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-02T17:03:16.820Z"
+ },
+ {
+  "key": "3c1d8b4b92c6dba7",
+  "take": 4,
+  "file": "3c1d8b4b92c6dba7.t4.mp3",
+  "text": "اِشْتَرَيت هَدِيِّهْ لْعِيدْ اِلْمِيلَادْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-02T17:03:18.006Z"
+ },
+ {
+  "key": "be5fb2875d0d129e",
+  "take": 3,
+  "file": "be5fb2875d0d129e.t3.mp3",
+  "text": "بْتَعْرِفْنِي؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-02T17:03:18.892Z"
+ }
+]

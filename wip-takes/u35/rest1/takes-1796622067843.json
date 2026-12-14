@@ -1,0 +1,22 @@
+[
+ {
+  "key": "1e09f9450cbc5c02",
+  "take": 1,
+  "file": "1e09f9450cbc5c02.t1.mp3",
+  "text": "دوّرتْ عليها، وما لَئيتْها.",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-07T05:41:06.009Z"
+ },
+ {
+  "key": "4ba83aea82c27036",
+  "take": 1,
+  "file": "4ba83aea82c27036.t1.mp3",
+  "text": "الصورة؟ دوّرتْ عليها كتير، بس ما لَئيتْها.",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T05:41:07.843Z"
+ }
+]

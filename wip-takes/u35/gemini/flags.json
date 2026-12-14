@@ -1,0 +1,412 @@
+[
+ {
+  "key": "eb7065afb88a2064",
+  "ar": "بشوفك · بشوفِك · بشوفو · بشوفها · بشوفهم",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "بشوفك",
+    "heard": "bashūfik",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بشوفها",
+    "heard": "bashūfaha",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بشوفهم",
+    "heard": "bashūfuhom",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بشوفك",
+    "heard": "bashufek",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "38286339d2e6fa71",
+  "ar": "قلّي",
+  "problems": [
+   0.9,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "قلّي",
+    "heard": "alli",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "قلّي",
+    "heard": "'alli",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "60dd4d45c8afaaca",
+  "ar": "هاي لعبتي! أعطيني ياها!",
+  "problems": [
+   0.9,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "لعبتي",
+    "heard": "lu'bati",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4755f46073138611",
+  "ar": "هاي الصورة. بعتّلِك ياها هلّق على الواتساب.",
+  "problems": [
+   0.9,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "بعتّلِك",
+    "heard": "ba'atlak",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c4c44e58fc92b2e2",
+  "ar": "ما في مشكلة، بعطيكِ النصّ.",
+  "problems": [
+   0.9,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "بعطيكِ",
+    "heard": "ba'tiik",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بعطيكِ",
+    "heard": "ba'tik",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "56fc60af0b5fbf0b",
+  "ar": "اشتريت لعبة.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "اشتريت",
+    "heard": "ishtarētu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3c1d8b4b92c6dba7",
+  "ar": "اشتريت هديّة لعيد الميلاد.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "اشتريت",
+    "heard": "ishtarētu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a0549125aff87bdd",
+  "ar": "كلّ عام وإنتِ بخير يا جودي! جبتلِّك مفاجأة.",
+  "problems": [
+   0.8,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kūl",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kul",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "46dc9c53672ace13",
+  "ar": "بستنّاك بالبيت.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "بستنّاك",
+    "heard": "bastannāki",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بستنّاك",
+    "heard": "bastannaki",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "7232f495b110549d",
+  "ar": "ألو! وينك؟ بستنّاك من ساعة!",
+  "problems": [
+   0.95,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "وينك",
+    "heard": "wēnek",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بستنّاك",
+    "heard": "bastannāki",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "وينك",
+    "heard": "wenek",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "edcddb0168fc13e3",
+  "ar": "منيح. يلّا، بشوفِك بعد شوي!",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "بشوفِك",
+    "heard": "bshufak",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "7495933a8591b9e1",
+  "ar": "قلّي، شو صار؟",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "قلّي",
+    "heard": "alli",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "قلّي",
+    "heard": "'alli",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "fb39d5c7cfeca2dd",
+  "ar": "شفتو، وقلتلّو.",
+  "problems": [
+   0.85,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "وقلتلّو",
+    "heard": "waltallo",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "وقلتلّو",
+    "heard": "w-altallo",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "6f32e95ceb8ea4df",
+  "ar": "قلتلّو.",
+  "problems": [
+   0.85,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "قلتلّو",
+    "heard": "altallo",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "قلتلّو",
+    "heard": "'altillo",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c530946344991407",
+  "ar": "آه، إلك. كلّ عام وإنتِ بخير!",
+  "problems": [
+   0.85,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كلّ",
+    "heard": "kul",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "55601f0b5fde5db3",
+  "ar": "بشوفك بكرا!",
+  "problems": [
+   0.8,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "بشوفك",
+    "heard": "bashūfek",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بشوفك",
+    "heard": "bashufek",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "12ef1dec49b7a2ea",
+  "ar": "جودي فتحت الهديّة بعد الكعكة، وكانت مبسوطة كتير.",
+  "problems": [
+   0.7,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "فتحت",
+    "heard": "fataḥat",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الهديّة",
+    "heard": "el-hadye",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "فتحت",
+    "heard": "fatahat",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "e781878d89433dc0",
+  "ar": "قلّي يوم السبت.",
+  "problems": [
+   0.8,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "قلّي",
+    "heard": "ʾalli",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "قلّي",
+    "heard": "ʔalli",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "438cf12b25a9b7c3",
+  "ar": "وشو جبتلها؟",
+  "problems": [
+   0.7,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "جبتلها",
+    "heard": "jibtillaha",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "e6b1810d1f723bb2",
+  "ar": "ما بعتتلو إشي.",
+  "problems": [
+   0.8,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "بعتتلو",
+    "heard": "ba'attillo",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "بعتتلو",
+    "heard": "ba'attlo",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ }
+]

@@ -1,0 +1,341 @@
+[
+ {
+  "key": "bf2cfc10ff8184f5.t1",
+  "ar": "بعد ساعة اقلب الطنجرة على الصينية. ما تخاف!",
+  "problems": [
+   0.6,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba3da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "اقلب",
+    "heard": "i'leg",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "bf2cfc10ff8184f5.t2",
+  "ar": "بعد ساعة اقلب الطنجرة على الصينية. ما تخاف!",
+  "problems": [
+   0.6,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba3da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "اقلب",
+    "heard": "i'leg",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "bf2cfc10ff8184f5.t3",
+  "ar": "بعد ساعة اقلب الطنجرة على الصينية. ما تخاف!",
+  "problems": [
+   0.6,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba3da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "اقلب",
+    "heard": "i'leg",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "bf2cfc10ff8184f5.t4",
+  "ar": "بعد ساعة اقلب الطنجرة على الصينية. ما تخاف!",
+  "problems": [
+   0.6,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba'da",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "بعد",
+    "heard": "ba3da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "اقلب",
+    "heard": "i'leg",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "4b2cd30e0067726d.t1",
+  "ar": "بعد ساعة اقلبي الطنجرة على الصينية. ما تخافي!",
+  "problems": [
+   0.7,
+   0.5
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba3da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4b2cd30e0067726d.t2",
+  "ar": "بعد ساعة اقلبي الطنجرة على الصينية. ما تخافي!",
+  "problems": [
+   0.7,
+   0.5
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba3da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4b2cd30e0067726d.t3",
+  "ar": "بعد ساعة اقلبي الطنجرة على الصينية. ما تخافي!",
+  "problems": [
+   0.7,
+   0.5
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba3da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4b2cd30e0067726d.t4",
+  "ar": "بعد ساعة اقلبي الطنجرة على الصينية. ما تخافي!",
+  "problems": [
+   0.7,
+   0.5
+  ],
+  "trusted": [
+   {
+    "word": "بعد",
+    "heard": "ba3da",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c346117fda562ede.t1",
+  "ar": "خلّينا نروح على السوق بكرا الصبح.",
+  "problems": [
+   0.8,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "الصبح",
+    "heard": "uSbuH",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الصبح",
+    "heard": "uṣbu7",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "السوق",
+    "heard": "is-suuq",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "c346117fda562ede.t2",
+  "ar": "خلّينا نروح على السوق بكرا الصبح.",
+  "problems": [
+   0.8,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "الصبح",
+    "heard": "uSbuH",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الصبح",
+    "heard": "uṣbu7",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "السوق",
+    "heard": "is-suuq",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "66eaacd0a1939f18.t4",
+  "ar": "روح على السوق.",
+  "problems": [
+   0.85,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "روح",
+    "heard": "ruuHu",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "روح",
+    "heard": "ruu7u",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "السوق",
+    "heard": "is-suuq",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "e2207fbe777f6cda.t1",
+  "ar": "قريبة؟ خمس دقايق؟",
+  "problems": [
+   0.9,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "خمس",
+    "heard": "khamasa",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "خمس",
+    "heard": "khamse",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "دقايق",
+    "heard": "ed-daaye'",
+    "kind": "missing_or_extra_word"
+   },
+   {
+    "word": "قريبة؟",
+    "heard": "ʔariibe",
+    "kind": "intonation"
+   }
+  ]
+ },
+ {
+  "key": "e2207fbe777f6cda.t3",
+  "ar": "قريبة؟ خمس دقايق؟",
+  "problems": [
+   0.8,
+   0.75
+  ],
+  "trusted": [
+   {
+    "word": "خمس",
+    "heard": "khamsi",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "دقايق",
+    "heard": "daaye'",
+    "kind": "wrong_consonant"
+   },
+   {
+    "word": "قريبة؟",
+    "heard": "ʔariibe",
+    "kind": "intonation"
+   }
+  ]
+ },
+ {
+  "key": "e2207fbe777f6cda.t4",
+  "ar": "قريبة؟ خمس دقايق؟",
+  "problems": [
+   0.8,
+   0.75
+  ],
+  "trusted": [
+   {
+    "word": "خمس",
+    "heard": "khamsi",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "دقايق",
+    "heard": "daaye'",
+    "kind": "wrong_consonant"
+   },
+   {
+    "word": "قريبة؟",
+    "heard": "ʔariibe",
+    "kind": "intonation"
+   }
+  ]
+ }
+]

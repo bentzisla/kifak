@@ -1,0 +1,562 @@
+[
+ {
+  "key": "8bc27b902965ba20",
+  "ar": "وقّع هون",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "وقّع",
+    "heard": "wa'a'",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "وقّع",
+    "heard": "wa22a3",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "b0d13c358d357d0a",
+  "ar": "وصل الطرد؟",
+  "problems": [
+   0.5,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "الطرد",
+    "heard": "ot-tared",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "وصل",
+    "heard": "wisel ...",
+    "kind": "pause"
+   },
+   {
+    "word": "وصل",
+    "heard": "wiṣel [pause]",
+    "kind": "pause"
+   }
+  ]
+ },
+ {
+  "key": "e13203f657db25ca",
+  "ar": "وقّع هون.",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "وقّع",
+    "heard": "wa22a3",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "55a796662e054104",
+  "ar": "ناقصني ورقة.",
+  "problems": [
+   0.8,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "ناقصني",
+    "heard": "na'uṣni",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "ورقة",
+    "heard": "war'a",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "ناقصني",
+    "heard": "naa2uṣni",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4be18b45aa2b101f",
+  "ar": "ناقصني ورقة من البلديّة.",
+  "problems": [
+   1,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "ناقصني",
+    "heard": "na'uṣni",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "من",
+    "heard": "mina",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "البلديّة",
+    "heard": "al-baladiyyah",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ناقصني",
+    "heard": "naa2aṣni",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "ورقة",
+    "heard": "waraqatan",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "4dd3b940f3441fa8",
+  "ar": "ناقصني ورقة من البلديّة.",
+  "problems": [
+   1,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "ناقصني",
+    "heard": "na'uṣni",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "من",
+    "heard": "mina",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "البلديّة",
+    "heard": "al-baladiyyah",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "ناقصني",
+    "heard": "naa2aṣni",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "ورقة",
+    "heard": "waraqatun",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "627b37d2899435b7",
+  "ar": "ناقصني ورقة.",
+  "problems": [
+   0.8,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "ناقصني",
+    "heard": "na'uṣni",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "ورقة",
+    "heard": "war'a",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "ناقصني",
+    "heard": "naa2uṣni",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a5077e8e06fc9786",
+  "ar": "طيّب. معِك الهويّة؟",
+  "problems": [
+   0.9,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "معِك",
+    "heard": "ma'ak",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "معِك",
+    "heard": "ma3aki",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "f6b94e25376a8067",
+  "ar": "عبّي الورقة، واكتب اسمك هون.",
+  "problems": [
+   0.8,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "الورقة",
+    "heard": "el-wara",
+    "kind": "taa_marbuta"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الورقة",
+    "heard": "il-wara",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "f9fbe7b0c80cdfad",
+  "ar": "وقّع هون. بكرا كلّ إشي منيح.",
+  "problems": [
+   0.6,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "وقّع",
+    "heard": "wa22a3",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "5cb29fb15b2b3dc7",
+  "ar": "وقّعي هون. بكرا كلّ إشي منيح.",
+  "problems": [
+   0.6,
+   0.5
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "86f190d911f78488",
+  "ar": "أهلا! إجا دورك.",
+  "problems": [
+   0.8,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "دورك",
+    "heard": "dōrek",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "دورك",
+    "heard": "dorik",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "7f803b49e6a166d2",
+  "ar": "تمام. معِك هويّة؟",
+  "problems": [
+   0.7,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "معِك",
+    "heard": "ma'ēki",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "معِك",
+    "heard": "ma3eki",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4dfd6c22f939353e",
+  "ar": "ناقصك ورقة.",
+  "problems": [
+   0.9,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "ناقصك",
+    "heard": "naa'asak",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "ورقة",
+    "heard": "wara'",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "ناقصك",
+    "heard": "naa2aṣak",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "23530659dac5643c",
+  "ar": "ناقصني نسخة من الهويّة.",
+  "problems": [
+   0.95,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "نسخة",
+    "heard": "nuskhatan",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "الهويّة",
+    "heard": "al-huwiyya",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "ناقصني",
+    "heard": "na2asni",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "ناقصني",
+    "heard": "na'afni",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "4bf54607d397041a",
+  "ar": "معك ورقة.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "معك",
+    "heard": "ma'ek",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "معك",
+    "heard": "ma3ek",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "b41f7e475447a13c",
+  "ar": "حكيت. الموظّف قال: ارجع بكرا مع الهويّة.",
+  "problems": [
+   0.95,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "الموظّف",
+    "heard": "al-muwazzafu",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "الموظّف",
+    "heard": "al-muwaẓẓafu",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": [
+   {
+    "word": "قال",
+    "heard": "qal",
+    "kind": "qaf"
+   },
+   {
+    "word": "قال",
+    "heard": "qāl",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "d105bbcdd221f891",
+  "ar": "ميّة شيكل بس، لبكرا.",
+  "problems": [
+   0.7,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "ميّة",
+    "heard": "mi",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "ميّة",
+    "heard": "mī",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "e9d5dd792bd09ba3",
+  "ar": "أهلا. إجا دورك.",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "دورك",
+    "heard": "doorik",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "دورك",
+    "heard": "dōrek",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "65eb8236bc308893",
+  "ar": "مرحبا. وصل الطرد؟",
+  "problems": [
+   0.7,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "الطرد",
+    "heard": "eT-Tarad",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "مرحبا",
+    "heard": "marḥabe",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الطرد",
+    "heard": "eṭ-ṭarad",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "0fd02678363826da",
+  "ar": "شو اسمك؟",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "اسمك",
+    "heard": "ismik",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "اسمك",
+    "heard": "ismek",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "5fdcfaef62656265",
+  "ar": "هون. وهاد الطرد.",
+  "problems": [
+   0.7,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "الطرد",
+    "heard": "eT-Tarad",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الطرد",
+    "heard": "eṭ-ṭarad",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "وهاد",
+    "heard": "w-hād [pause]",
+    "kind": "pause"
+   }
+  ]
+ },
+ {
+  "key": "dc33a6a5cbf14457",
+  "ar": "آه، وصل الطرد.",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "الطرد",
+    "heard": "eT-Tarad",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الطرد",
+    "heard": "eṭ-ṭarad",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ }
+]

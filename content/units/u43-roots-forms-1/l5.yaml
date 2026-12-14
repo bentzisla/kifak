@@ -1,0 +1,157 @@
+id: u43.l5
+type: real_life
+titleHe: במעבדת התיקונים
+newItems:
+- c.jarrabt
+- c.jarrib
+reviewItems:
+- f.mumkin_tsalleh_X
+- c.bsalleh
+- c.sallaht
+- c.ma_tkhaaf
+exercises:
+- kind: intro_card
+  item: c.jarrabt
+- kind: intro_card
+  item: c.jarrib
+- kind: listen_select
+  prompt:
+    ar: التلفون خربان. جرّبت كلّ إشي!
+    heTranslit: אִתִּלִפוֹן ח'ַרְבַּאן. גַ'רַּבְּת כֻּלּ אִשִי!
+    speaker: majd
+  options:
+  - הטלפון מקולקל. ניסיתי הכול!
+  - הטלפון חדש. אני אוהב אותו!
+  - תיקנתי את הטלפון לבד.
+  - החלפתי את הטלפון.
+  answer: 0
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: أهلا! شو في؟
+      heTranslit: אַהְלַן! שוּ פִי?
+  - speaker: user
+    text:
+      ar: التلفون خربان. ممكن تصلّحه؟
+      heTranslit: אִתִּלִפוֹן ח'ַרְבַּאן. מֻמְכִּן תְצַלְּחוֹ?
+    userTask: say
+    hintHe: הטלפון מקולקל. אפשר לתקן אותו?
+  - speaker: abu_samir
+    text:
+      ar: جرّبت كلّ إشي؟ / جرّبتي كلّ إشي؟
+      heTranslit: גַ'רַּבְּת כֻּלּ אִשִי? / גַ'רַּבְּתִי כֻּלּ אִשִי?
+      byGender:
+        m:
+          ar: جرّبت كلّ إشي؟
+          heTranslit: גַ'רַּבְּת כֻּלּ אִשִי?
+        f:
+          ar: جرّبتي كلّ إشي؟
+          heTranslit: גַ'רַּבְּתִי כֻּלּ אִשִי?
+  - speaker: user
+    text:
+      ar: آه، جرّبت كلّ إشي.
+      heTranslit: אַהּ, גַ'רַּבְּת כֻּלּ אִשִי.
+    userTask: select
+    options:
+    - ar: آه، جرّبت كلّ إشي.
+      heTranslit: אַהּ, גַ'רַּבְּת כֻּלּ אִשִי.
+    - ar: تعلّمت أركب بسكليت.
+      heTranslit: תְעַלַּמְת אַרְכַּבּ בִּסְכְּלֵית.
+    - ar: نضّفت البيت.
+      heTranslit: נַצַּ'פְת אִלְבֵּית.
+    answer: 0
+    hintHe: כן, ניסיתי הכול.
+  - speaker: abu_samir
+    text:
+      ar: ما تخاف، بصلّح التلفون بكرا. / ما تخافي، بصلّح التلفون بكرا.
+      heTranslit: מַא תְח'ַאף, בַּצַלֵּח אִתִּלִפוֹן בֻּכְּרַא. / מַא תְח'ַאפִי, בַּצַלֵּח אִתִּלִפוֹן בֻּכְּרַא.
+      byGender:
+        m:
+          ar: ما تخاف، بصلّح التلفون بكرا.
+          heTranslit: מַא תְח'ַאף, בַּצַלֵּח אִתִּלִפוֹן בֻּכְּרַא.
+        f:
+          ar: ما تخافي، بصلّح التلفون بكرا.
+          heTranslit: מַא תְח'ַאפִי, בַּצַלֵּח אִתִּלִפוֹן בֻּכְּרַא.
+  - speaker: user
+    text:
+      ar: قدّيش بدّك؟
+      heTranslit: אַדֵּיש בִּדַּכּ?
+    userTask: tile_build
+    distractors:
+    - بسكليت
+    - رتّبت
+    hintHe: כמה אתה רוצה (לתשלום)?
+  - speaker: abu_samir
+    text:
+      ar: مية شيكل.
+      heTranslit: מִיֶּה שֵיכֶּל.
+  - speaker: user
+    text:
+      ar: تمام. يسلمو!
+      heTranslit: תַמַאם. יִסְלַמוּ!
+    userTask: speak
+    hintHe: מצוין. תודה!
+- kind: translate_select
+  promptHe: ניסיתי הכול
+  options:
+  - ar: جرّبت كلّ إشي.
+    heTranslit: גַ'רַּבְּת כֻּלּ אִשִי.
+  - ar: غيّرت كلّ إشي.
+    heTranslit: ע'ַיַּרְת כֻּלּ אִשִי.
+  - ar: كلّ إشي تغيّر.
+    heTranslit: כֻּלּ אִשִי תְע'ַיַּר.
+  - ar: صلّحت كلّ إشي.
+    heTranslit: צַלַּחְת כֻּלּ אִשִי.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: הטלפון מקולקל
+  target:
+    ar: التلفون خربان.
+    heTranslit: אִתִּלִפוֹן ח'ַרְבַּאן.
+- kind: tile_build
+  promptHe: '{נסה|נסי} עוד פעם'
+  answer:
+    ar: جرّب كمان مرّة. / جرّبي كمان مرّة.
+    heTranslit: גַ'רֵּבּ כַּמַאן מַרַּה. / גַ'רְּבִּי כַּמַאן מַרַּה.
+    byGender:
+      m:
+        ar: جرّب كمان مرّة.
+        heTranslit: גַ'רֵּבּ כַּמַאן מַרַּה.
+      f:
+        ar: جرّبي كمان مرّة.
+        heTranslit: גַ'רְּבִּי כַּמַאן מַרַּה.
+  distractors:
+  - تأخّرت
+  - صلّحت
+- kind: type_ar
+  promptHe: ניסיתי
+  answers:
+  - جرّبت
+  - جربت
+  answersTranslit:
+  - ג'רבת
+  - גרבת
+- kind: say_he_to_ar
+  promptHe: אני אתקן את המחשב מחר
+  target:
+    ar: بصلّح الكمبيوتر بكرا.
+    heTranslit: בַּצַלֵּח אִלְכּוֹמְפְּיוּטֶר בֻּכְּרַא.
+- kind: speak_respond
+  questionAudio:
+    ar: جرّبت كلّ إشي؟ / جرّبتي كلّ إشي؟
+    heTranslit: גַ'רַּבְּת כֻּלּ אִשִי? / גַ'רַּבְּתִי כֻּלּ אִשִי?
+    speaker: abu_samir
+    byGender:
+      m:
+        ar: جرّبت كلّ إشي؟
+        heTranslit: גַ'רַּבְּת כֻּלּ אִשִי?
+      f:
+        ar: جرّبتي كلّ إشي؟
+        heTranslit: גַ'רַּבְּתִי כֻּלּ אִשִי?
+  expected:
+  - ar: آه، جرّبت كلّ إشي.
+    heTranslit: אַהּ, גַ'רַּבְּת כֻּלּ אִשִי.
+  - ar: لأ، لسّا ما جرّبت.
+    heTranslit: לַאא, לִסַּא מַא גַ'רַּבְּת.
+  promptHe: 'אבו סמיר שואל אם ניסית הכול. {ענה|עני}: כן, ניסיתי הכול.'

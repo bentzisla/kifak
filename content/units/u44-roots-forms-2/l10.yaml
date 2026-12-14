@@ -1,0 +1,150 @@
+id: u44.l10
+type: real_life
+titleHe: קוראים לטכנאי
+newItems: []
+reviewItems:
+- c.ma_byishtghil
+- c.inkasar
+- c.ista3malt
+- c.istanneit
+- c.jarrabt
+- f.mumkin_tsalleh_X
+- c.bsalleh
+exercises:
+- kind: tip_card
+  titleHe: בטלפון עם טכנאי
+  bodyHe: |-
+    הטלפון לא עובד, ואתם מתקשרים להזמין טכנאי. שואלים אתכם מה הבעיה, {ar:شو المشكلة؟} (שוּ אִלְמֻשְכְּלֶה), ואתם מספרים:
+    - מה לא עובד: {ar:التلفون ما بيشتغل} (אִתִּלִפוֹן מַא בִּישְתְע'ֵל) = הטלפון לא עובד
+    - מה כבר ניסיתם: {ar:جرّبت كلّ إشي} (גַ'רַּבְּת כֻּלּ אִשִי) = ניסיתי הכול
+    - כמה חיכיתם: {ar:استنّيت كلّ اليوم} (אִסְתַנֵּית כֻּלּ אִלְיוֹם) = חיכיתי כל היום
+  examples:
+  - ar: ألو؟ شو المشكلة؟
+    heTranslit: אַלוֹ? שוּ אִלְמֻשְכְּלֶה?
+    meaningHe: הלו? מה הבעיה?
+    speaker: majd
+- kind: dialogue
+  lines:
+  - speaker: majd
+    text:
+      ar: ألو؟ شو المشكلة؟
+      heTranslit: אַלוֹ? שוּ אִלְמֻשְכְּלֶה?
+  - speaker: user
+    text:
+      ar: التلفون ما بيشتغل.
+      heTranslit: אִתִּלִפוֹן מַא בִּישְתְע'ֵל.
+    userTask: say
+    hintHe: הטלפון לא עובד.
+  - speaker: majd
+    text:
+      ar: جرّبت كلّ إشي؟ / جرّبتي كلّ إشي؟
+      heTranslit: גַ'רַּבְּת כֻּלּ אִשִי? / גַ'רַּבְּתִי כֻּלּ אִשִי?
+      byGender:
+        m:
+          ar: جرّبت كلّ إشي؟
+          heTranslit: גַ'רַּבְּת כֻּלּ אִשִי?
+        f:
+          ar: جرّبتي كلّ إشي؟
+          heTranslit: גַ'רַּבְּתִי כֻּלּ אִשִי?
+  - speaker: user
+    text:
+      ar: آه، جرّبت كلّ إشي.
+      heTranslit: אַהּ, גַ'רַּבְּת כֻּלּ אִשִי.
+    userTask: select
+    options:
+    - ar: آه، جرّبت كلّ إشي.
+      heTranslit: אַהּ, גַ'רַּבְּת כֻּלּ אִשִי.
+    - ar: انبسطت كتير.
+      heTranslit: אִנְבַּסַטְת כְּתִיר.
+    - ar: اجتمعنا كلّنا.
+      heTranslit: אִגְ'תַמַעְנַא כֻּלְּנַא.
+    answer: 0
+    hintHe: כן, ניסיתי הכול.
+  - speaker: majd
+    text:
+      ar: طيّب، بيجي الفنّي بكرا.
+      heTranslit: טַיֶּבּ, בִּיגִ'י אִלְפַנִּי בֻּכְּרַא.
+  - speaker: user
+    text:
+      ar: بكرا؟ استنّيت كلّ اليوم!
+      heTranslit: בֻּכְּרַא? אִסְתַנֵּית כֻּלּ אִלְיוֹם!
+    userTask: tile_build
+    distractors:
+    - انكسر
+    - كاسة
+    hintHe: מחר? חיכיתי כל היום!
+  - speaker: majd
+    text:
+      ar: بعرف، معك حق. بساعدك اليوم. / بعرف، معِك حق. بساعدِك اليوم.
+      heTranslit: בַּעְרֵף, מַעַכּ חַא. בַּסַאעְדַכּ אִלְיוֹם. / בַּעְרֵף, מַעִכּ חַא. בַּסַאעְדִכּ אִלְיוֹם.
+      byGender:
+        m:
+          ar: بعرف، معك حق. بساعدك اليوم.
+          heTranslit: בַּעְרֵף, מַעַכּ חַא. בַּסַאעְדַכּ אִלְיוֹם.
+        f:
+          ar: بعرف، معِك حق. بساعدِك اليوم.
+          heTranslit: בַּעְרֵף, מַעִכּ חַא. בַּסַאעְדִכּ אִלְיוֹם.
+  - speaker: user
+    text:
+      ar: يسلمو كتير.
+      heTranslit: יִסְלַמוּ כְּתִיר.
+    userTask: speak
+    hintHe: תודה רבה.
+- kind: listen_select
+  prompt:
+    ar: الفنّي بيجي بكرا الصبح.
+    heTranslit: אִלְפַנִּי בִּיגִ'י בֻּכְּרַא אִצֻּבְּח.
+    speaker: majd
+  options:
+  - הטכנאי יבוא מחר בבוקר.
+  - הטכנאי בא היום.
+  - הטכנאי לא יבוא.
+  - הטכנאי חיכה שעה.
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: التلفون انكسر، واستعملت تلفون صاحبي.
+    heTranslit: אִתִּלִפוֹן אִנְכַּסַר, וּאִסְתַעְמַלְת תִלִפוֹן צַאחְבִּי.
+  options:
+  - הטלפון נשבר, והשתמשתי בטלפון של חבר שלי.
+  - שברתי את הטלפון של חבר שלי.
+  - החבר שלי תיקן את הטלפון.
+  - הטלפון עובד מצוין.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: הטלפון לא עובד מאתמול
+  target:
+    ar: التلفون ما بيشتغل من مبارح.
+    heTranslit: אִתִּלִפוֹן מַא בִּישְתְע'ֵל מִן מְבַּארֵח.
+- kind: tile_build
+  promptHe: חיכיתי כל היום
+  answer:
+    ar: استنّيت كلّ اليوم.
+    heTranslit: אִסְתַנֵּית כֻּלּ אִלְיוֹם.
+  distractors:
+  - انكسر
+  - بستعمل
+- kind: type_ar
+  promptHe: חיכיתי
+  answers:
+  - استنّيت
+  - استنيت
+  answersTranslit:
+  - אסתניית
+  - אסתנית
+- kind: say_he_to_ar
+  promptHe: ניסיתי הכול
+  target:
+    ar: جرّبت كلّ إشي.
+    heTranslit: גַ'רַּבְּת כֻּלּ אִשִי.
+- kind: speak_respond
+  questionAudio:
+    ar: شو المشكلة؟
+    heTranslit: שוּ אִלְמֻשְכְּלֶה?
+    speaker: majd
+  expected:
+  - ar: التلفون ما بيشتغل.
+    heTranslit: אִתִּלִפוֹן מַא בִּישְתְע'ֵל.
+  - ar: التلفون انكسر.
+    heTranslit: אִתִּלִפוֹן אִנְכַּסַר.
+  promptHe: מג'ד שואל מה הבעיה. {ספר|ספרי} מה לא עובד.

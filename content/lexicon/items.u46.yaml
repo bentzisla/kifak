@@ -1,0 +1,440 @@
+items:
+- id: g.fillers
+  kind: grammar
+  text:
+    ar: يعني · هيك · يا عمّي · بتعرف شو؟ · وهيك
+    heTranslit: יַעְנִי · הֵיכּ · יַא עַמִּי · בְּתִעְרֵף שוּ? · וּהֵיכּ
+  he:
+  - |-
+    אלה מילים קטנות שלא מוסיפות מידע, כמו "כאילו" ו"נו" בעברית. הדובר אומר אותן כדי לקנות רגע לחשוב, או כדי למשוך תשומת לב.
+    לכן לא מתרגמים אותן אחת אחת, אלא מקשיבים למה שבא אחריהן.
+  heExamples:
+  - כאילו, כלומר
+  - ככה
+  - נו באמת, תקשיב
+  - אתה יודע מה?
+  - וכאלה
+  importance: 1
+  audio: []
+  introducedIn: u46.l1
+  tags:
+  - u46
+  reviewStatus: draft
+- id: c.ya_3ammi
+  kind: chunk
+  text:
+    ar: يا عمّي
+    heTranslit: יַא עַמִּי
+  he:
+  - נו באמת, תקשיב (מילת מילוי, לא רק לדוד)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u46.l1
+  tags:
+  - u46
+  reviewStatus: draft
+- id: c.bti3ref_shu
+  kind: chunk
+  text:
+    ar: بتعرف شو؟ / بتعرفي شو؟
+    heTranslit: בְּתִעְרֵף שוּ? / בְּתִעְרְפִי שוּ?
+  he:
+  - אתה יודע מה? (לגבר) / את יודעת מה? (לאישה)
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u46.l1
+  tags:
+  - u46
+  reviewStatus: draft
+- id: c.shu_biddi_ahkeelak
+  kind: chunk
+  text:
+    ar: شو بدّي أحكيلك / شو بدّي أحكيلِك
+    heTranslit: שוּ בִּדִּי אַחְכִּילַכּ / שוּ בִּדִּי אַחְכִּילִכּ
+  he:
+  - מה אני אגיד לך (לגבר) / מה אני אגיד לך (לאישה)
+  - מה אני אגיד לך (כשקשה לתאר)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u46.l1
+  tags:
+  - u46
+  reviewStatus: draft
+- id: c.w_hek
+  kind: chunk
+  text:
+    ar: وهيك
+    heTranslit: וּהֵיכּ
+  he:
+  - וכאלה, וכן הלאה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u46.l1
+  tags:
+  - u46
+  reviewStatus: draft
+- id: w.bardo
+  kind: word
+  text:
+    ar: برضو
+    heTranslit: בַּרְצ'וֹ
+  he:
+  - גם
+  - בכל זאת
+  importance: 1
+  pos: adv
+  audio: []
+  introducedIn: u46.l1
+  tags:
+  - u46
+  reviewStatus: draft
+- id: g.synonyms
+  kind: grammar
+  text:
+    ar: صح ← صحيح · زيّ ← متل · كمان ← برضو · ما بعرف ← مش عارف
+    heTranslit: צַח ← צַחִיח · זַיּ ← מִתְל · כַּמַאן ← בַּרְצ'וֹ · מַא בַּעְרֵף ← מִש עַארֵף
+  he:
+  - |-
+    שתי מילים שאומרות אותו דבר, כמו "אולי" ו"יכול להיות" בעברית. את המילה הראשונה בכל זוג כבר מכירים, ואת השנייה שומעים הרבה בשיחה מהירה.
+    מספיק לומר אחת מהן. את השנייה צריך רק להבין.
+  heExamples:
+  - נכון
+  - כמו
+  - גם
+  - לא יודע
+  importance: 1
+  audio: []
+  introducedIn: u46.l2
+  tags:
+  - u46
+  reviewStatus: draft
+- id: w.sahee7
+  kind: word
+  text:
+    ar: صحيح
+    heTranslit: צַחִיח
+  he:
+  - נכון, צודק
+  importance: 1
+  pos: adj
+  audio: []
+  introducedIn: u46.l2
+  tags:
+  - u46
+  reviewStatus: draft
+- id: w.mazboot
+  kind: word
+  text:
+    ar: مزبوط / مزبوطة
+    heTranslit: מַזְבּוּט / מַזְבּוּטַה
+  he:
+  - נכון, מדויק / נכונה, מדויקת
+  - נכון! (כשמסכימים)
+  importance: 1
+  pos: adj
+  audio: []
+  introducedIn: u46.l2
+  tags:
+  - u46
+  reviewStatus: draft
+- id: c.bilzabt
+  kind: chunk
+  text:
+    ar: بالزبط
+    heTranslit: בִּזַּבְּט
+  he:
+  - בדיוק
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u46.l2
+  tags:
+  - u46
+  reviewStatus: draft
+- id: w.tabee3i
+  kind: word
+  text:
+    ar: طبيعي / طبيعيّة
+    heTranslit: טַבִּיעִי / טַבִּיעִיֶּה
+  he:
+  - רגיל, טבעי / רגילה, טבעית
+  - ברור! (מובן מאליו)
+  importance: 1
+  pos: adj
+  audio: []
+  introducedIn: u46.l2
+  tags:
+  - u46
+  reviewStatus: draft
+- id: w.mitl
+  kind: word
+  text:
+    ar: متل
+    heTranslit: מִתְל
+  he:
+  - כמו
+  importance: 1
+  pos: prep
+  audio: []
+  introducedIn: u46.l2
+  tags:
+  - u46
+  reviewStatus: draft
+- id: c.mish_3aaref
+  kind: chunk
+  text:
+    ar: مش عارف / مش عارفة
+    heTranslit: מִש עַארֵף / מִש עַארְפֶה
+    byGender:
+      m:
+        ar: مش عارف
+        heTranslit: מִש עַארֵף
+      f:
+        ar: مش عارفة
+        heTranslit: מִש עַארְפֶה
+  he:
+  - '{אני לא יודע|אני לא יודעת}'
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u46.l2
+  tags:
+  - u46
+  reviewStatus: draft
+- id: c.ismahli
+  kind: chunk
+  text:
+    ar: اسمحلي / اسمحيلي
+    heTranslit: אִסְמַחְלִי / אִסְמַחִילִי
+  he:
+  - תרשה לי (לגבר) / תרשי לי (לאישה)
+  - תרשה לי (לפני שקוטעים)
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u46.l3
+  tags:
+  - u46
+  reviewStatus: draft
+- id: c.khalleeni_akammil
+  kind: chunk
+  text:
+    ar: خلّيني أكمّل
+    heTranslit: ח'ַלִּינִי אַכַּמֵּל
+  he:
+  - '{תן|תני} לי לסיים'
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u46.l3
+  tags:
+  - u46
+  reviewStatus: draft
+- id: c.kammil
+  kind: chunk
+  text:
+    ar: كمّل / كمّلي
+    heTranslit: כַּמֵּל / כַּמְּלִי
+  he:
+  - תמשיך (לגבר) / תמשיכי (לאישה)
+  importance: 1
+  pos: verb
+  audio: []
+  introducedIn: u46.l3
+  tags:
+  - u46
+  reviewStatus: draft
+- id: c.3ala_fikra
+  kind: chunk
+  text:
+    ar: على فكرة
+    heTranslit: עַלַא פִכְּרַה
+  he:
+  - דרך אגב
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u46.l3
+  tags:
+  - u46
+  reviewStatus: draft
+- id: c.ween_kunna
+  kind: chunk
+  text:
+    ar: وين كنّا؟
+    heTranslit: וֵין כֻּנַּא?
+  he:
+  - איפה היינו? (כשחוזרים לנושא)
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u46.l3
+  tags:
+  - u46
+  reviewStatus: draft
+- id: c.shu_kunt_bahki
+  kind: chunk
+  text:
+    ar: شو كنت بحكي؟
+    heTranslit: שוּ כֻּנְת בַּחְכִּי?
+  he:
+  - מה רציתי להגיד? (כשהחוט הלך)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u46.l3
+  tags:
+  - u46
+  reviewStatus: draft
+- id: c.nirja3_lamawdoo3na
+  kind: chunk
+  text:
+    ar: نرجع لموضوعنا
+    heTranslit: נִרְגַ'ע לְמַוְצ'וּעְנַא
+  he:
+  - בוא נחזור לעניין
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u46.l3
+  tags:
+  - u46
+  reviewStatus: draft
+- id: w.bshweesh
+  kind: word
+  text:
+    ar: بشويش
+    heTranslit: בְּשְוֵיש
+  he:
+  - לאט, בעדינות
+  importance: 1
+  pos: adv
+  audio: []
+  introducedIn: u46.l4
+  tags:
+  - u46
+  reviewStatus: draft
+- id: c.mumkin_t3eed
+  kind: chunk
+  text:
+    ar: ممكن تعيد؟ / ممكن تعيدي؟
+    heTranslit: מֻמְכִּן תְעִיד? / מֻמְכִּן תְעִידִי?
+  he:
+  - אתה יכול לחזור על זה? (לגבר) / את יכולה לחזור על זה? (לאישה)
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u46.l4
+  tags:
+  - u46
+  reviewStatus: draft
+- id: c.ma_li7i2t_3aleik
+  kind: chunk
+  text:
+    ar: ما لحقت عليك / ما لحقت عليكِ
+    heTranslit: מַא לְחִאְת עַלֵיכּ / מַא לְחִאְת עַלֵיכִּ
+  he:
+  - לא הספקתי לעקוב אחריך (לגבר) / לא הספקתי לעקוב אחרייך (לאישה)
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u46.l4
+  tags:
+  - u46
+  reviewStatus: draft
+- id: f.ya3ni_asdak_innu_X
+  kind: frame
+  text:
+    ar: يعني قصدك إنّو ___؟ / يعني قصدِك إنّو ___؟
+    heTranslit: יַעְנִי אַצְדַכּ אִנּוּ ___? / יַעְנִי אַצְדִכּ אִנּוּ ___?
+    byGender:
+      m:
+        ar: يعني قصدك إنّو ___؟
+        heTranslit: יַעְנִי אַצְדַכּ אִנּוּ ___?
+      f:
+        ar: يعني قصدِك إنّو ___؟
+        heTranslit: יַעְנִי אַצְדִכּ אִנּוּ ___?
+  he:
+  - כלומר, {אתה מתכוון|את מתכוונת} ש___?
+  importance: 1
+  audio: []
+  introducedIn: u46.l4
+  tags:
+  - u46
+  reviewStatus: draft
+- id: c.iza_fhimt_mnih
+  kind: chunk
+  text:
+    ar: إذا فهمت منيح
+    heTranslit: אִזַא פְהִמְת מְנִיח
+  he:
+  - אם הבנתי נכון
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u46.l4
+  tags:
+  - u46
+  reviewStatus: draft
+- id: c.bilmukhtasar
+  kind: chunk
+  text:
+    ar: بالمختصر
+    heTranslit: בִּלְמֻח'ְתַצַר
+  he:
+  - בקיצור
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u46.l4
+  tags:
+  - u46
+  reviewStatus: draft
+- id: g.contractions
+  kind: grammar
+  text:
+    ar: شو بدّك ← شبدّك · شو في ← شفي · ما في ← فش · شو اسمك ← شسمك · ما بعرف ← مبعرف
+    heTranslit: שוּ בִּדַּכּ ← שְבִּדַּכּ · שוּ פִי ← שְפִי · מַא פִי ← פִש · שוּ אִסְמַכּ ← שִסְמַכּ · מַא בַּעְרֵף ← מְבַּעְרֵף
+  he:
+  - |-
+    בדיבור מהיר, מילה קצרה נדבקת למילה שאחריה: מ-{ar:شو} (שוּ) נשארת רק ש, ומ-{ar:ما} (מַא) נשארת רק מ.
+    גם בעברית זה קורה: "מה אתה אומר?" נשמע "מתומר?".
+    כך שומעים את זה בשיחה. כשאתם עונים, הצורה המלאה שלמדתם מצוינת.
+  heExamples:
+  - מה {אתה רוצה|את רוצה}?
+  - מה יש?
+  - אין
+  - איך קוראים לך?
+  - אני לא {יודע|יודעת}
+  importance: 1
+  audio: []
+  introducedIn: u46.l5
+  tags:
+  - u46
+  reviewStatus: draft
+- id: g.village_q
+  kind: grammar
+  text:
+    ar: قال ← كال · قهوة ← كهوة · قدّيش ← كدّيش · كيف ← تشيف · كتير ← تشتير
+    heTranslit: אָאל ← כַּאל · אַהְוֶה ← כַּהְוֶה · אַדֵּיש ← כַּדֵּיש · כִּיף ← צ'ֵיף · כְּתִיר ← צ'ְתִיר
+    translitOverride: true
+  he:
+  - |-
+    בכפרים, למשל במשולש, מדברים במבטא אחר: ה-{ar:ق} נשמעת כּ, כמו ב"כן", ולפעמים ה-{ar:ك} נשמעת צ', כמו ב"צ'יפס".
+    אלה אותן מילים בצליל אחר. צריך רק להבין אותן: אתם ממשיכים לומר אותן כמו שלמדתם.
+  heExamples:
+  - אמר
+  - קפה
+  - כמה
+  - איך
+  - הרבה
+  importance: 2
+  audio: []
+  introducedIn: u46.l5
+  tags:
+  - u46
+  reviewStatus: draft

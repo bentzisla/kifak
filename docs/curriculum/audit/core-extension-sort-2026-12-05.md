@@ -143,7 +143,8 @@ words is a short lesson, so these may share a lesson with a neighbouring unit's 
 | u34 | 6 | | دفش, لمس, آمن, رفع, حذّر, غصب |
 
 Twelve more Oxford core rows are planned for PR #330's units: إلّا إذا in u36; لخبط, محرج, شجّع, طنّش and تعامل مع in
-u38; اعترف, يا ترى, هرب and سياسة in u41; أساسي and يا دوب in u42.
+u38; اعترف, يا ترى, هرب and سياسة in u41; أساسي and يا دوب in u42. The lessons of those units teach all twelve since
+2026-12-05: each row names its items.
 
 ## 5. The proven level
 
@@ -293,6 +294,8 @@ path lesson does not test an item that only extension lessons introduce.
   about 18 lessons, before A2 can be proven (§5).
 - The three lessons of §8 and the content work each needs before it moves.
 - `tools/importance` still reads every row with `items`, so an extension word keeps the tier of its level.
-- The unit templates, and what PR #330 does with u39, u40, u50 and u51 (§8).
+- The unit templates (§8). The four units of §8 are split since 2026-12-13, on PR #330's branch: u39, u40, u50 and
+  u51 each keep 15 lessons on the path, with their core words, and their other word lessons are extension lessons
+  under `extras` (4, 4, 4 and 5).
 - The rest of open item D25: `extras` in the unit schema and the bundle, the validator rule of §8, the extension area,
   the speaking tasks and the level map.

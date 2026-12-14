@@ -1,0 +1,18 @@
+[
+ {
+  "key": "e2207fbe777f6cda",
+  "take": 5,
+  "file": "e2207fbe777f6cda.t5.mp3",
+  "text": "أريبِهْ؟... خَمِس دْأايِءْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "e2207fbe777f6cda",
+  "take": 6,
+  "file": "e2207fbe777f6cda.t6.mp3",
+  "text": "أريبة؟ خمس دقايق؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+]

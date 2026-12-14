@@ -1,0 +1,52 @@
+[
+ {
+  "key": "2977918d938bb160",
+  "take": 12,
+  "file": "2977918d938bb160.t12.mp3",
+  "text": "أُلْتِلُّو الحفلِهْ يوم السبت.",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:12:56.687Z"
+ },
+ {
+  "key": "2977918d938bb160",
+  "take": 13,
+  "file": "2977918d938bb160.t13.mp3",
+  "text": "أُلْتِلُّو الحَفْلِه، يوم السبت.",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:12:57.899Z"
+ },
+ {
+  "key": "577d330de0f08f9f",
+  "take": 11,
+  "file": "577d330de0f08f9f.t11.mp3",
+  "text": "دَوَّرْتْ عَلِيهَا بْكُلّ البِيتْ، ومَا لَأِيتْهَا.",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:12:59.444Z"
+ },
+ {
+  "key": "577d330de0f08f9f",
+  "take": 12,
+  "file": "577d330de0f08f9f.t12.mp3",
+  "text": "دَوَّرْتْ عَلِيهَا بْكُلّ البِيتْ، ومَا لَأِيتْهَا.",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:13:01.049Z"
+ },
+ {
+  "key": "2977918d938bb160",
+  "take": 14,
+  "file": "2977918d938bb160.t14.mp3",
+  "text": "أُلْتِلُّو اِلْحَفْلِهْ يُومْ السَّبْتْ.",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:13:02.310Z"
+ }
+]

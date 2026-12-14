@@ -1,0 +1,7 @@
+# Ben 2026-12-13: آه A/B, t1 = اَه، t2 = أَ، (key|unit|take|note)
+4fde0aa005a05b30|u36|1|
+9d3ebf970f7206bd|u38|2|
+a57f7380568a3298|u39|-|
+993a41cbe940d374|u39|-|
+f12f00ec8808cb72|u40|2|in the take that won, جديدة is said jdid
+e4cfeaaee12b1e96|u42|1|

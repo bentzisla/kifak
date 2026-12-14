@@ -1,0 +1,22 @@
+[
+ {
+  "key": "2977918d938bb160",
+  "take": 6,
+  "file": "2977918d938bb160.t6.mp3",
+  "text": "أُلْتِلُّو الحَفْلِهْ يوم السبت.",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-12T09:55:17.053Z"
+ },
+ {
+  "key": "c19861153704c249",
+  "take": 6,
+  "file": "c19861153704c249.t6.mp3",
+  "text": "شَكَرْت كريم على الكتاب؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-12T09:55:17.999Z"
+ }
+]

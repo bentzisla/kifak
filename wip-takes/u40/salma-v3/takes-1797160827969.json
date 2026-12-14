@@ -1,0 +1,32 @@
+[
+ {
+  "key": "38267ef817c94782",
+  "take": 1,
+  "file": "38267ef817c94782.t1.mp3",
+  "text": "اِلْآعَه حلوِهْ، بس زغيرِهْ على كُلّ المعازيم.",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:20:25.320Z"
+ },
+ {
+  "key": "f12be45bd50c6490",
+  "take": 1,
+  "file": "f12be45bd50c6490.t1.mp3",
+  "text": "بَعْدْ الزَّفِّهْ، كُلّ اِلْمَعَازِيمْ بِالدَّبْكِهْ.",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:20:26.844Z"
+ },
+ {
+  "key": "70a24f4bb8158e91",
+  "take": 1,
+  "file": "70a24f4bb8158e91.t1.mp3",
+  "text": "يا سلام! منرأص كُلّ الليل!",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-13T11:20:27.969Z"
+ }
+]

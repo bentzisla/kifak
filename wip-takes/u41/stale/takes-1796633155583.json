@@ -1,0 +1,32 @@
+[
+ {
+  "key": "c9e8bd612d0abcae",
+  "take": 1,
+  "file": "c9e8bd612d0abcae.t1.mp3",
+  "text": "شو آلَّكْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:45:52.816Z"
+ },
+ {
+  "key": "600e54ca30e6e0b3",
+  "take": 1,
+  "file": "600e54ca30e6e0b3.t1.mp3",
+  "text": "شو آلِّكْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:45:53.976Z"
+ },
+ {
+  "key": "0ee789f402442cc4",
+  "take": 1,
+  "file": "0ee789f402442cc4.t1.mp3",
+  "text": "تَعْبانْ؟ شُو فِي؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-07T08:45:55.583Z"
+ }
+]

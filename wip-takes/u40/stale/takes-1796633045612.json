@@ -1,0 +1,282 @@
+[
+ {
+  "key": "428ce907924643f8",
+  "take": 1,
+  "file": "428ce907924643f8.t1.mp3",
+  "text": "اَه، عزمونا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:25.420Z"
+ },
+ {
+  "key": "563aafd9d797cfa6",
+  "take": 1,
+  "file": "563aafd9d797cfa6.t1.mp3",
+  "text": "توأم",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:26.030Z"
+ },
+ {
+  "key": "509ca37797e99f21",
+  "take": 1,
+  "file": "509ca37797e99f21.t1.mp3",
+  "text": "ابن أخوي وبنت أخوي توأم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:37.573Z"
+ },
+ {
+  "key": "3ac365b034dd0af2",
+  "take": 1,
+  "file": "3ac365b034dd0af2.t1.mp3",
+  "text": "بنت خالي عندها توأم، ولد وبنت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:38.660Z"
+ },
+ {
+  "key": "6bdfb5e45cc37b97",
+  "take": 1,
+  "file": "6bdfb5e45cc37b97.t1.mp3",
+  "text": "ژِدّي مَاتْ مِنْ عِشْرِينْ سِنِهْ، الله يِرْحَمُو.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:39.929Z"
+ },
+ {
+  "key": "f306d08eeb9064c4",
+  "take": 1,
+  "file": "f306d08eeb9064c4.t1.mp3",
+  "text": "الله يِرْحَمُو، اِلْبَأِيِّهْ بْحَيَاتَكْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:41.101Z"
+ },
+ {
+  "key": "20d4a525e11ba5cd",
+  "take": 1,
+  "file": "20d4a525e11ba5cd.t1.mp3",
+  "text": "تَأالِيدْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:41.869Z"
+ },
+ {
+  "key": "602c5b2fd6cefbfa",
+  "take": 1,
+  "file": "602c5b2fd6cefbfa.t1.mp3",
+  "text": "آعَه",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:42.516Z"
+ },
+ {
+  "key": "fa46b4cb3bada936",
+  "take": 1,
+  "file": "fa46b4cb3bada936.t1.mp3",
+  "text": "نْأُوطْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:43.140Z"
+ },
+ {
+  "key": "f209222ca1103acc",
+  "take": 1,
+  "file": "f209222ca1103acc.t1.mp3",
+  "text": "اِلْآعَه حلوِهْ، بس غاليِهْ كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:44.194Z"
+ },
+ {
+  "key": "ac0282f7abe78e35",
+  "take": 1,
+  "file": "ac0282f7abe78e35.t1.mp3",
+  "text": "نْأُوطْ أحسن.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:44.927Z"
+ },
+ {
+  "key": "14acb6ee7bb3dc7a",
+  "take": 1,
+  "file": "14acb6ee7bb3dc7a.t1.mp3",
+  "text": "نْأُوطْ، أكيد!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:45.744Z"
+ },
+ {
+  "key": "f12f00ec8808cb72",
+  "take": 1,
+  "file": "f12f00ec8808cb72.t1.mp3",
+  "text": "اَه، بدلِهْ جديدِهْ. والزفِّهْ الساعة سبعة.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:46.924Z"
+ },
+ {
+  "key": "2b10195007f38a0f",
+  "take": 1,
+  "file": "2b10195007f38a0f.t1.mp3",
+  "text": "والعرس بالصيف، وْإِنْتِهْ معزوم!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:47.973Z"
+ },
+ {
+  "key": "b17ee21a0bd38054",
+  "take": 1,
+  "file": "b17ee21a0bd38054.t1.mp3",
+  "text": "ما في مشكلِهْ، في وَءْتْ!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:48.874Z"
+ },
+ {
+  "key": "91f2824e745e8b15",
+  "take": 1,
+  "file": "91f2824e745e8b15.t1.mp3",
+  "text": "اَه، وكُلْنا منرأص!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:49.784Z"
+ },
+ {
+  "key": "fb466193cac60a37",
+  "take": 1,
+  "file": "fb466193cac60a37.t1.mp3",
+  "text": "تمام. وعُءْبال عِنْدِكْ!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:50.725Z"
+ },
+ {
+  "key": "184d64e50efbbd12",
+  "take": 1,
+  "file": "184d64e50efbbd12.t1.mp3",
+  "text": "الله يِرْحَمُو، كانْ زَلَمِهْ مْنِيحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:51.863Z"
+ },
+ {
+  "key": "6a1ad53a17ca4777",
+  "take": 1,
+  "file": "6a1ad53a17ca4777.t1.mp3",
+  "text": "اَه! هَادْ هُوِّهْ اِلْخَاتِمْ، لِسَّا مَعِي. وكانْ فِي مَهْرْ كَمَانْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:53.736Z"
+ },
+ {
+  "key": "ee7f8b2b6b9d1296",
+  "take": 1,
+  "file": "ee7f8b2b6b9d1296.t1.mp3",
+  "text": "فلوس من العريس للعروس. هيك كانت إِتَّأالِيدْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:55.096Z"
+ },
+ {
+  "key": "7d7711edde730684",
+  "take": 1,
+  "file": "7d7711edde730684.t1.mp3",
+  "text": "لا، ما كانْ في آعَه بالأريِهْ. العرس كانْ بالحارة، أُدّام إلْبيتْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:56.853Z"
+ },
+ {
+  "key": "9b334648b8e66e8f",
+  "take": 1,
+  "file": "9b334648b8e66e8f.t1.mp3",
+  "text": "شَهْرْ عسل؟! جدِّك رِجِع على إشُّغُلْ بَعْدْ يومين!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:58.281Z"
+ },
+ {
+  "key": "fa62a2f39e0648ef",
+  "take": 1,
+  "file": "fa62a2f39e0648ef.t1.mp3",
+  "text": "لأنّو ما كانْ في آعَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:43:59.201Z"
+ },
+ {
+  "key": "082d4abab12ff25d",
+  "take": 1,
+  "file": "082d4abab12ff25d.t1.mp3",
+  "text": "اَه، حلوِهْ كتير! مبروك ما إجاكم!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:44:00.464Z"
+ },
+ {
+  "key": "22bf3eece6336cdf",
+  "take": 1,
+  "file": "22bf3eece6336cdf.t1.mp3",
+  "text": "إِزَا اِلْآعَه غاليِهْ، مْنِعْمَلْ العرس بالحارة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:44:01.860Z"
+ },
+ {
+  "key": "90bcf79c801f9895",
+  "take": 1,
+  "file": "90bcf79c801f9895.t1.mp3",
+  "text": "عرس بنت خالي كانْ بْآعَه كبيرِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:44:03.118Z"
+ },
+ {
+  "key": "ed27d8524efedad3",
+  "take": 1,
+  "file": "ed27d8524efedad3.t1.mp3",
+  "text": "كنّتي حامل، وبتوأم كمان!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-07T08:44:04.303Z"
+ },
+ {
+  "key": "0144f5f661fb08f4",
+  "take": 1,
+  "file": "0144f5f661fb08f4.t1.mp3",
+  "text": "اَه! بس أختي بعيدِهْ، واشتأتلها.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:44:05.589Z"
+ }
+]

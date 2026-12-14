@@ -1,0 +1,82 @@
+[
+ {
+  "key": "af6ceaceb1495d8a",
+  "take": 1,
+  "file": "af6ceaceb1495d8a.t1.mp3",
+  "text": "رْبِحْتْ جَايْزِهْ؟ والله حَظَّكْ حِلُو!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "ab31a91a903e15ec",
+  "take": 1,
+  "file": "ab31a91a903e15ec.t1.mp3",
+  "text": "أَنَا؟ رْبِحْتْ؟ والله مَا توأّعتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ {
+  "key": "f8384828e299837e",
+  "take": 1,
+  "file": "f8384828e299837e.t1.mp3",
+  "text": "رْبِحْتْ اِلْجَايْزِهْ اِلْأْولَى؟ والله مَا توأّعتْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "a15fd3991f970542",
+  "take": 1,
+  "file": "a15fd3991f970542.t1.mp3",
+  "text": "والله مَا توأّعتْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "3f866c4802557946",
+  "take": 1,
+  "file": "3f866c4802557946.t1.mp3",
+  "text": "أه. نْجِحْتْ! والله مَا توأّعتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "838a884530f40dc1",
+  "take": 1,
+  "file": "838a884530f40dc1.t1.mp3",
+  "text": "والله الدِّنْيَا زْغِيرِهْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ {
+  "key": "4835caf94aba732d",
+  "take": 1,
+  "file": "4835caf94aba732d.t1.mp3",
+  "text": "والله؟ بْرَافُو عَلِيكْ!",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ {
+  "key": "6bdfb5e45cc37b97",
+  "take": 1,
+  "file": "6bdfb5e45cc37b97.t1.mp3",
+  "text": "ژِدّي مَاتْ مِنْ عِشْرِينْ سِنِهْ، الله يِرْحَمُو.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "f306d08eeb9064c4",
+  "take": 1,
+  "file": "f306d08eeb9064c4.t1.mp3",
+  "text": "الله يِرْحَمُو، اِلْبَأِيِّهْ بْحَيَاتَكْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "184d64e50efbbd12",
+  "take": 1,
+  "file": "184d64e50efbbd12.t1.mp3",
+  "text": "الله يِرْحَمُو، كانْ زَلَمِهْ مْنِيحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+]

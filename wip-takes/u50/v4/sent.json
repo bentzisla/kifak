@@ -1,0 +1,1062 @@
+{
+ "5bf68a8b994d01e3": {
+  "text": "وين الدور؟ · مين آخر واحد؟ · ورأة · توأيع",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5225ec92850427d9": {
+  "text": "وين الدور؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bdd10e43675fe3f4": {
+  "text": "مين آخر واحد؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7cccf1a3d09b7bc8": {
+  "text": "بلديِّهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c5500bd817977e8d": {
+  "text": "ورأة",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9f8d75ff77aa06a4": {
+  "text": "توأيع",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8bc27b902965ba20": {
+  "text": "وأّع هون",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "17253c4d516154e9": {
+  "text": "وأّعي هون",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "cfe162d6a58a2268": {
+  "text": "وين الدور؟",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "c897bc07fe5f2e83": {
+  "text": "مين آخر واحد؟",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "0eb46e9fc2ef7bc9": {
+  "text": "هويِّهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "af9b3d637dfabba1": {
+  "text": "مَوْعِدْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0abfc73534b9b868": {
+  "text": "بدّي أعمل ورأة بالبلديِّهْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "798dd108912d12ab": {
+  "text": "استنّى هون",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "775914c12e3c168e": {
+  "text": "اُؤْعُد هون",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8e389a3643d2c1a3": {
+  "text": "شو بِدَّك هون؟",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "360729228be542c5": {
+  "text": "شو بدِّك هون؟",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "7a0df3149b732cfb": {
+  "text": "بدّي أعمل ورأة بالبلديِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c09dec3e89a1db5d": {
+  "text": "بدّي أعمل ورأة. وين الدور؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2e7483e55658f910": {
+  "text": "بدّي أفتح حساب · بدّي أسحب فلوس · كرت · نسخة",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b3074a651c712014": {
+  "text": "حساب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ab56db051d3460b7": {
+  "text": "بدّي أفتح حساب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3afb0c2e232067ec": {
+  "text": "كرت",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "02b87f8224ebee5f": {
+  "text": "بدّي أسحب فلوس",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "19405178264acd41": {
+  "text": "نسخة",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ebb8ecf5c13867aa": {
+  "text": "بدّي أفتح حساب بالبنك.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "8b6f1b24bce62a03": {
+  "text": "بدّي أسحب فلوس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "55ddf03c43624f05": {
+  "text": "بدّي أدفع.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "58f6c2b0a00023fb": {
+  "text": "بدّي أفتح حساب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a3a74fd546e45ee3": {
+  "text": "ما معي فلوس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ced0a8c33f1ba807": {
+  "text": "معي نسخة من الهويِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8b3a026e0f7d0d9a": {
+  "text": "شو بِدَّك تعمل بالبنك؟",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "78515ddcab2f1b2a": {
+  "text": "شو بدِّك تعملي بالبنك؟",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "86f9894d4226d264": {
+  "text": "طرد · وصل الطرد؟ · عبّي الورأة · طابع",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "84f197b6aafb9e62": {
+  "text": "طرد",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7847446d5d640c5d": {
+  "text": "وصل الطرد",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "82642448e3331c59": {
+  "text": "عبّي الورأة",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "24d4e9fa70293d60": {
+  "text": "بدّي أبعت",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "48cedd0aaab3bae8": {
+  "text": "طابع",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b0d13c358d357d0a": {
+  "text": "وصل الطرد؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "be9a030368a708a0": {
+  "text": "رِسالِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1d66abd8f78aa412": {
+  "text": "عنوان",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ad4e579cd4a707d6": {
+  "text": "عبّي الورأة ووأّعي هون.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "eec6709e285d895b": {
+  "text": "بدّي أبعت طرد لإمّي.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "c525b8d5b1012769": {
+  "text": "وصل الطرد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "007d091bc528e220": {
+  "text": "وصل الطرد؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ad27262a994deb05": {
+  "text": "صارلي ساعة بستنّى.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c3461eda0fd95e35": {
+  "text": "عبّي الورأة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e13203f657db25ca": {
+  "text": "وأّع هون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bfecef1c77824feb": {
+  "text": "ابعتلي رِسالِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0f17ed2382474db7": {
+  "text": "شو بِدَّك من البوسطة؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "245eb9c6fcac77e9": {
+  "text": "شو بدِّك من البوسطة؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "af8ab7dcc4aafc6c": {
+  "text": "بدّي طابع.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "019dc624ef18f055": {
+  "text": "بستنّى طرد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "666f5290145351c3": {
+  "text": "ناأصني ورأة",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b0c7e106bf209d7b": {
+  "text": "ارجع بكرا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c3b2610e4880203c": {
+  "text": "ارجعي بكرا",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "94bd5128bd7384ea": {
+  "text": "ناأصك",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4e0660e46ce375b9": {
+  "text": "ناأصِك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "9957e728bee9bb78": {
+  "text": "ناأصو",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dca0891b1d6babdc": {
+  "text": "ضيّعت",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "55a796662e054104": {
+  "text": "ناأصني ورأة.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "4be18b45aa2b101f": {
+  "text": "ناأصني ورأة من البلديِّهْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "09761a490281a3b1": {
+  "text": "ضيّعت الكرت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c1b362a36c5fb313": {
+  "text": "نسيت الكرت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3dd92099c93887fc": {
+  "text": "معي الكرت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "96999b2474cccc2c": {
+  "text": "بدّي كرت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4dd3b940f3441fa8": {
+  "text": "ناأصني ورأة من البلديِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "627b37d2899435b7": {
+  "text": "ناأصني ورأة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "646dedbebc2ca369": {
+  "text": "ارجع بكرا مع الورأة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b666eefa3d7c0a7c": {
+  "text": "ارجعي بكرا مع الورأة.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "62108cc2336b090f": {
+  "text": "وين الهويِّهْ؟",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "e167a9f6dd4c2fca": {
+  "text": "ضيّعت الهويِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5f8e00fa84d3172d": {
+  "text": "ما معي الهويِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a52e8ded7168a2c1": {
+  "text": "في غلط",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6b0b522640705222": {
+  "text": "اكتب اسمك",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "86195cdcdc00b796": {
+  "text": "اُكْتْبي اسمِك",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "b40d1596e3866580": {
+  "text": "في غلط بالحساب.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "50fc80ec6458c47a": {
+  "text": "أهلا. إجا دورك.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ad20c56203f19078": {
+  "text": "أهلا. إجا دورِك.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "7c184729e23e9ab2": {
+  "text": "مرحبى. في غلط بالحساب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9fe5b4ff7be819cc": {
+  "text": "طيّب. معك الهويِّهْ؟",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "a5077e8e06fc9786": {
+  "text": "طيّب. معِك الهويِّهْ؟",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ab1e1944f9f5d9e1": {
+  "text": "آه، تفَضَّلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f6b94e25376a8067": {
+  "text": "عبّي الورأة، واكتب اسمك هون.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "6c4adec245278610": {
+  "text": "عبّي الورأة، واُكْتْبي اسمِك هون.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "eeb352921bc8e472": {
+  "text": "وين بوأّع؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f9fbe7b0c80cdfad": {
+  "text": "وأّع هون. بكرا كول إشي منيح.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "5cb29fb15b2b3dc7": {
+  "text": "وأّعي هون. بكرا كول إشي منيح.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "94aacc826d049471": {
+  "text": "يسلمو كتير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "70402e5f096b2f79": {
+  "text": "في غلط بالحساب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a171efe3671cf1ea": {
+  "text": "ما في حساب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a82c4839b8ba7bf4": {
+  "text": "الحساب لو سمحت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "16be1977b4ccdc1d": {
+  "text": "في غلط.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "699269e8bc393c3e": {
+  "text": "اكتب اسمك هون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f7ea19c23ee8b442": {
+  "text": "اُكْتْبي اسمِك هون.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "a43a1d8c79408e65": {
+  "text": "ما في إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "51cb6b97c0c6ca9c": {
+  "text": "شو المشكلِهْ؟",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "99588e3a35649c21": {
+  "text": "يا الله، شو في نَاسْ! وين الدور؟",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "46b99e651bfefadf": {
+  "text": "هون. مين آخر واحد؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ede5107617e61ebc": {
+  "text": "صارلي ساعة بستنّى.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "57a8fe562efdde5c": {
+  "text": "ما تزعل. إجا دورك!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "3b1e465596004f52": {
+  "text": "بدّي أعمل ورأة للشغل.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "a133e86dca35030f": {
+  "text": "الموظّف أال: ناأصك ورأة.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "889658047f367f3d": {
+  "text": "شو؟ ناأصني ورأة؟ مش مَعْءُولْ!",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "3ad639f9d75f8420": {
+  "text": "أال: ارجع بكرا مع الورأة.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "0ae45907ee6492a8": {
+  "text": "طيّب... بكرا بجي كمان مرّة.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "ca30d183df3252d7": {
+  "text": "ألف مبروك!",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "32f5d8adc16d174e": {
+  "text": "وصل الطرد.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "c760d8a3019363e1": {
+  "text": "ولا يْهِمَّك. أنا معك.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "deb382b169f71466": {
+  "text": "ناأصو ورأة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e22aba61a31db2b6": {
+  "text": "البلديِّهْ بعيدِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bfdfb4427214573a": {
+  "text": "ما معو هويِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "82845c25fb7c2657": {
+  "text": "ما في موظّف.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1548d5c3cedc46e4": {
+  "text": "ناأصني ورأة! شو بعمل هلّأ؟",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "acc60d51b7aa5a1c": {
+  "text": "ولا يْهِمَّك. أنا معك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9fa04a18030f5adc": {
+  "text": "عبّي الورأة، ووأّع هون.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "3a479d2dade963eb": {
+  "text": "لازم نسخة من الهويِّهْ.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "bdd07fbb50a57a58": {
+  "text": "وأّع هون.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "86f190d911f78488": {
+  "text": "أهلا! إجا دورك.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "a7a10d6a8834faea": {
+  "text": "أهلا! إجا دورِك.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "4bf937af58d2e2d4": {
+  "text": "مرحبى. بدّي أفتح حساب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d4260ed2c0ebc7b4": {
+  "text": "تمام. معك هويِّهْ؟",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "7f803b49e6a166d2": {
+  "text": "تمام. معِك هويِّهْ؟",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "0061287233206aff": {
+  "text": "آه، ومعي نسخة كمان.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "81fba504b04386cc": {
+  "text": "ممتاز. عبّي الورأة.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "46669671cce27c6e": {
+  "text": "هون. وبكرا بيوصل الكرت.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "96485e4e9188043f": {
+  "text": "يسلمو!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c0bf5b24c2fb1074": {
+  "text": "أبو سمير راح على البلديِّهْ، بس ناأصو ورأة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e724c282c1f38b40": {
+  "text": "ضيّعت كرت اِلْبَنْك.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "f0f5321a38fd7b35": {
+  "text": "لازم نسخة من الهويِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c229c9caf6e032bb": {
+  "text": "معي الهويِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9dcf9cb048e0505a": {
+  "text": "وين الهويِّهْ؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8d5615a957dd95bc": {
+  "text": "وأّع هون، وارجع بكرا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "786ab47b7709028b": {
+  "text": "وأّعي هون، وارجعي بكرا.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "9569b20285e67807": {
+  "text": "معك هويِّهْ؟",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "7b62be5fafc10701": {
+  "text": "معِك هويِّهْ؟",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "a19ad6c51ebaac85": {
+  "text": "لا، ضيّعت الهويِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7f7bf09380d66b29": {
+  "text": "أبوي ناأصو ورأة.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "4dfd6c22f939353e": {
+  "text": "ناأصك ورأة.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "23530659dac5643c": {
+  "text": "ناأصني نسخة من الهويِّهْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "97a07d4fdc937e9b": {
+  "text": "ناأصني نسخة من الهويِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2bcc85716937100c": {
+  "text": "أبوي ناأصو ورأة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "15495a182feb4a60": {
+  "text": "ناأصك ورأة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4bf54607d397041a": {
+  "text": "معك ورأة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4774db8063eba16d": {
+  "text": "ضيّعت الكرت، وفي غلط بالحساب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "47e61658d08cd643": {
+  "text": "بدّي أفتح حساب، بس ناأصني ورأة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5875e8f5230b5f28": {
+  "text": "على عيني.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fb0ae8b0ec401c68": {
+  "text": "شو ناأصك؟",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "c7c4e1699a0d88be": {
+  "text": "شو ناأصِك؟",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "0c6ab70f277ed4c2": {
+  "text": "جلعاد، شو مالك؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "735d2b446489da16": {
+  "text": "ضيّعت كرت اِلْبَنْك!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "47adf719678cde15": {
+  "text": "ما تخاف. احكي مع اِلْبَنْك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b41f7e475447a13c": {
+  "text": "حكيت. الموظّف أال: ارجع بكرا مع الهويِّهْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "5d57e5a2642ce659": {
+  "text": "طيّب، ما في مشكلِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "296ca38a68978470": {
+  "text": "بس بدّي أسحب فلوس اليوم، وما معي ولا شيكل!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "3d464677832b0357": {
+  "text": "ولا يْهِمَّك، أنا معك. أَدِّيش بِدَّك؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "30697dc465411471": {
+  "text": "وصل الطرد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "35cc8e7d3c8a3f40": {
+  "text": "ألف مبروك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d105bbcdd221f891": {
+  "text": "ميِّهْ شيكل بس، لبكرا.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "48f55948af4f60f1": {
+  "text": "تفَضَّلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8c812c5d720d0c58": {
+  "text": "يسلمو يا كريم! لولاك...",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "3dff4b2c1e077f19": {
+  "text": "الهويِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "24644952410c80ca": {
+  "text": "الكرت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7ef4ba43bd2e1806": {
+  "text": "ميِّهْ شيكل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e2231764898dfb24": {
+  "text": "طرد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3134bcb9eed5379d": {
+  "text": "ما تخاف. احكي مع اِلْبَنْك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b051c13bc6fcf496": {
+  "text": "ولا يْهِمَّك، أنا معك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7d870dd9690fec51": {
+  "text": "وصل طرد باسمي؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "e9d5dd792bd09ba3": {
+  "text": "أهلا. إجا دورك.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "f6eb80e8f2769c21": {
+  "text": "أهلا. إجا دورِك.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "65eb8236bc308893": {
+  "text": "مرحبى. وصل الطرد؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0fd02678363826da": {
+  "text": "شو اسمك؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "ec370e0a561ba31c": {
+  "text": "شو اسمِك؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "abfdd74eabf3d71a": {
+  "text": "اسمي دانيال.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "43b97bb62a07354d": {
+  "text": "اسمي دانيالا.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "eb0253229035ec33": {
+  "text": "آه، وصل. عبّي الورأة، واكتب اسمك.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "d784837209b0070e": {
+  "text": "آه، وصل. عبّي الورأة، واُكْتْبي اسمِك.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "5fdcfaef62656265": {
+  "text": "هون. وهاد الطرد.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "dc33a6a5cbf14457": {
+  "text": "آه، وصل الطرد.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "a08d217aa3c37045": {
+  "text": "شير بتشتغل بالبوسطة، ودانيال بِدّو طرد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e8eb8dbbad530214": {
+  "text": "عبّي الورأة، واكتب اسمك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e367ec2037f94778": {
+  "text": "عبّي الورأة، واُكْتْبي اسمِك.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "2f2c1a48a40f6cb4": {
+  "text": "شو بِدَّك اليوم؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "c22c0c63089b4d6e": {
+  "text": "شو بدِّك اليوم؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "cf3f8e18affaef38": {
+  "text": "بدّي أبعت طرد لحيفا.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "339004c7bd61c77a": {
+  "text": "بدّي أسحب فلوس.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "462abeeaefea4e0a": {
+  "text": "بدّي أفتح",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "68adb8ec6c579617": {
+  "text": "بدّي أسحب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3485253eb223311a": {
+  "text": "بدّي أبعت طرد لحيفا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "321387de6d782755": {
+  "text": "بدّي أفتح حساب بالبنك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0c83c541f14dc0a5": {
+  "text": "بدّي أبعت رِسالِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "042f626045dcff07": {
+  "text": "بدّي أعمل مَوْعِدْ بالبلديِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "662fdaa2c2749006": {
+  "text": "أهلا، تفَضَّلْ. شو بِدَّك؟",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "bb5ed3e9a662d2ba": {
+  "text": "أهلا، تْفَضَّلِي. شو بدِّك؟",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "95fe9b797cce45b6": {
+  "text": "سميرة، صارلي أسبوع بستنّى الطرد من إمّي.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "4f6ed0ca0395398b": {
+  "text": "يلّا، منروح على البوسطة.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "537ffe6e04428244": {
+  "text": "مرحبى. وصل الطرد باسمي؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "8f9b19b8cd11ca10": {
+  "text": "الموظّف أال: لا، ما وصل.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "0917960deedfa6b6": {
+  "text": "شو؟ مش مَعْءُولْ! يمكن في غلط بالعنوان.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "31379be3c0b4d5fe": {
+  "text": "أال: عبّي الورأة، وارجعي بكرا.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "5136d2618f9941bd": {
+  "text": "طيّب. بس إِزا ما وصل بكرا كمان؟",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "57b58a77ea35212e": {
+  "text": "ألف مبروك!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "609f8ac7cb841391": {
+  "text": "بدّي أسحب فلوس.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "d412fff00e24028a": {
+  "text": "ما تخافي. أكيد بيوصل.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "a5191c05704aac91": {
+  "text": "إن شاء الله. يسلمو يا سميرة.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "45e8232501dfe4b3": {
+  "text": "في غلط بالعنوان.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3a75958cc91ffb6a": {
+  "text": "البوسطة بعيدِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ee447cba3a307805": {
+  "text": "ما معها طابع.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "55710919f4127c3e": {
+  "text": "الطرد ما وصل!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "fd46c7feaa3e4e57": {
+  "text": "ما تخافي. أكيد بيوصل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7a05cd9ec4051240": {
+  "text": "يمكن في غلط بالعنوان.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+}

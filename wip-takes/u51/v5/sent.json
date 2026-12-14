@@ -1,0 +1,1172 @@
+{
+ "2b6271f801d18ef8": {
+  "text": "عم بتشتّي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e96a6fd3647b08f6": {
+  "text": "تلج",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3ea88d1bd70be814": {
+  "text": "في تلج",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e1295eb3fda8a421": {
+  "text": "هوا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f2ffa4e43849e403": {
+  "text": "عم بتشتّي!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "1b8accee057cffe7": {
+  "text": "في تلج برّا!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "89d6816b1715babb": {
+  "text": "عم بتشتّي!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7728432eaf1120e6": {
+  "text": "شتا · ربيع · صيف · خريف",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ccb00d62e4c7a420": {
+  "text": "ربيع",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c546ae71b20a6d27": {
+  "text": "خريف",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "18230f3118690ee7": {
+  "text": "غيم",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9ecd0ef5a6b07e09": {
+  "text": "الجوّ حلو",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "cce67dc2c797dc98": {
+  "text": "شتا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0d82a9366ecc168b": {
+  "text": "الجوّ حلو اليوم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6da392ab01acbf47": {
+  "text": "فندأ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4f185f8d18496666": {
+  "text": "بدّي أحجز",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "32ef97573effa04e": {
+  "text": "ليلِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1d24b720ea00e247": {
+  "text": "ليلتين",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d6aa43eb0995a290": {
+  "text": "غرفِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2a9264fb71f4a3d7": {
+  "text": "بدّي أحجز غرفِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "efa32bfc26411ba7": {
+  "text": "رحلِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6ff9618efb228dbc": {
+  "text": "جبل",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ca13ebcf42a472e5": {
+  "text": "طبيعة",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "989b4e717c3cb0b3": {
+  "text": "رحنا رحلِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "59cbf560104a3b38": {
+  "text": "منتمشّى",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dccded5c5ee6eb3a": {
+  "text": "بالربيع رحنا رحلِهْ على الجبل.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "8c96e7d61b201ac7": {
+  "text": "رحنا رحلِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2efe1cf5cb449764": {
+  "text": "رحنا على البحر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dfcd083bae226662": {
+  "text": "منتمشّى.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c150763ad380ba5f": {
+  "text": "بالربيع رحنا رحلِهْ على الجبل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e650c0d56555b0d3": {
+  "text": "يلّا، منتمشّى بالطبيعة!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a96f1308436e57df": {
+  "text": "رحنا رحلِهْ على الجبل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fb0ebdddc0c7b540": {
+  "text": "رحنا رحلِهْ بالطبيعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dfd4a1ed162694d7": {
+  "text": "شمسيِّهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fc60299d623ee272": {
+  "text": "رايح على البحر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e193ca718043d662": {
+  "text": "رايحة على البحر.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "4dbf72e083813c24": {
+  "text": "على البحر؟ بس عم بتشتّي، والدنيا برد!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "8450004e693b9a8e": {
+  "text": "في تلج.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f49b85030d529ac4": {
+  "text": "بكرا في شمس.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "6969d3c5bffec3f5": {
+  "text": "طيّب، بْروح بكرا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5875e8f5230b5f28": {
+  "text": "على عيني.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e0a996a3f2c9c762": {
+  "text": "عم بتشتّي، خود شمسيِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "31dc4fe1eab0d4a2": {
+  "text": "في تلج على الجبل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "770f504ddd329ac8": {
+  "text": "عم بتشتّي، وفي هوا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a43a1d8c79408e65": {
+  "text": "ما في إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9ebddd45fcb7dc0f": {
+  "text": "عم بتشتّي، والدنيا برد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "42a7e81949c83668": {
+  "text": "الجوّ حلو، في شمس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9cc8121505d4f54f": {
+  "text": "يلّا نروح رحلِهْ على الجبل!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "27d6e286c2c780a3": {
+  "text": "بس عم بتشتّي، والدنيا برد كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "14ab63e34dedd5dd": {
+  "text": "آه! كنتْ عارف إنّك بِدَّك.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "5fb100f09dadb21f": {
+  "text": "مبروك ما إجاكم!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "da242ff8b019b598": {
+  "text": "ناأصني ورأة.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "920ac57498d4ae28": {
+  "text": "معك حأ. يلّا، منتمشّى بالتلج!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5977e1310bc1006f": {
+  "text": "راح على الجبل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "86b2aa9e38bfde47": {
+  "text": "خود شمسيِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b30942d5457911a2": {
+  "text": "منتمشّى بالتلج.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "68962783e9f69f5b": {
+  "text": "بس عم بتشتّي، والدنيا برد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d417647bf3c33d97": {
+  "text": "في تلج!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "212dee86fc6c1d89": {
+  "text": "أنا بالفندأ بحيفا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ef30829d7ddecdad": {
+  "text": "هون عم بتشتّي كول اليوم!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "1da84d5d44a5aa76": {
+  "text": "يا حرام! تعال لهون!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d99f57d24597d703": {
+  "text": "يلّا، بشوفك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "142b9fcc974de5d9": {
+  "text": "بالخريف في هوا وغيم.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "66ec4cf8e2ecc0d9": {
+  "text": "بكرا في غيم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3468ad94f17488c4": {
+  "text": "بالمسا الهوا حلو.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ff84da654aa7c5cf": {
+  "text": "بالمسا عم بتشتّي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2000b913cd7d735f": {
+  "text": "بالليل في تلج.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2e7c0a1470bd7a94": {
+  "text": "رحنا رحلِهْ على الجبل.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "54c740344739689f": {
+  "text": "عم بتشتّي كتير اليوم.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "d57d7996fd54fd44": {
+  "text": "عم بتشتّي هلّأ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ffcd14fe3f0a1024": {
+  "text": "بالصيف عم بتشتّي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "cb544aad1fae4d0e": {
+  "text": "بالربيع في تلج.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e7943cf1b83e97a2": {
+  "text": "بالشتا في تلج على الجبل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "413e25350318029d": {
+  "text": "الجوّ حلو، منتمشّى بالطبيعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ad27262a994deb05": {
+  "text": "صارلي ساعة بستنّى.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "844ffb4e693b920f": {
+  "text": "في تلج!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1e8d42818cdbb6b2": {
+  "text": "شير، الموظّف أال: ما في غرفِهْ باسمنا!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "c35fb854d5993898": {
+  "text": "آه! هلّأ في غرفِهْ باسم شير.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "5174f2c6413e45a9": {
+  "text": "الحمد لله! برّا الدنيا برد!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "aba3ec1b526f8295": {
+  "text": "وبكرا الجوّ حلو، منتمشّى.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "c993254652f98004": {
+  "text": "ناأصني ورأة.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "e4d399b9ca8ac523": {
+  "text": "مبروك ما إجاكم!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "3d5c6d88925fd20d": {
+  "text": "يلّا! بس أوّل، بدّي أَهْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "559816585b373f0f": {
+  "text": "باسم شير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dee937038d8030c6": {
+  "text": "باسم سميرة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "99bc3e010554ef7e": {
+  "text": "باسم الموظّف.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a24d91c6960f170e": {
+  "text": "ما في غرفِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7df5d7275e159ef5": {
+  "text": "ما في غرفِهْ باسمنا!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "a89eb8a79767ff73": {
+  "text": "يمكن في غلط بالاسم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "179df8602f35794b": {
+  "text": "أهلا وسهلا بالفندأ!",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "01ea98dcb385300d": {
+  "text": "أهلا. بدّي أحجز غرفِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "864595ed9f80b86b": {
+  "text": "ليلتين.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "735f467500a1c9cb": {
+  "text": "رحلِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "89d67e6b1715b5a2": {
+  "text": "عم بتشتّي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fa9a0c1728792a67": {
+  "text": "تمام. اكتب اسمك هون.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "aad346f7c54dd010": {
+  "text": "تمام. اُكْتْبي اسمِك هون.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "1bd88bb14dda1c86": {
+  "text": "خمسميِّهْ شيكل، مع الفطور.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "e2eeb906e4c70a18": {
+  "text": "تمام. يسلمو!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "58d04ad905002467": {
+  "text": "خمسميِّهْ شيكل الليلِهْ، مع الفطور.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "3de2faa55eacc5db": {
+  "text": "بدّي أحجز غرفِهْ ليلتين.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1b53ed51e69c791c": {
+  "text": "ليلِهْ وحدِهْ بس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5822236f93eda084": {
+  "text": "يومين",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "03de11138b60cac1": {
+  "text": "ساعتين",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "15ea78295d6fabc3": {
+  "text": "أسبوعين بالإجازِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "610c4ffa720b87e2": {
+  "text": "أسبوع بالإجازِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "71ed89aa9e4c005e": {
+  "text": "يومين بالإجازِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4a19ae023cb5122d": {
+  "text": "شهرين بالإجازِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c6a966c7bc3209e7": {
+  "text": "كنّا بالفندأ ليلتين.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ea04ab8f4ea8aaa6": {
+  "text": "ساعتين بالطبيعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5e6fdce51accd6b9": {
+  "text": "ساعة بالطبيعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0722ffbdcf446dd3": {
+  "text": "يومين بالطبيعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2e11eee4322eced6": {
+  "text": "أسبوعين بالطبيعة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e04b8b0b7f99e4dc": {
+  "text": "كنتْ بالفندأ ليلتين.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bf3bffb1b6772ee8": {
+  "text": "سميرة! شوفي! في تلج!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "379dee90a8f81c4c": {
+  "text": "يلّا، منتمشّى شوي على الجبل.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "0f783f8d2af62b5f": {
+  "text": "ناأصني ورأة.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "7ce41edca38f231b": {
+  "text": "شمسيِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "96f264fb88bf1f5c": {
+  "text": "تلفون.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "32b709cea69ee672": {
+  "text": "شنطة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "eed4097c99782df8": {
+  "text": "البحر أحلى.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "72b4dc15415e3e6d": {
+  "text": "كانْ في غلط، بس بعدين كانْ في غرفِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "01a774079a83a8ab": {
+  "text": "بالصيف بدّي أروح على البحر أسبوعين.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d7425e498cf434c9": {
+  "text": "معك حأ. يلّا، بشوفك!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "5dd9bde2b0c3ddf9": {
+  "text": "معِك حأ. يلّا، بشوفِك!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "8b50345431074dbc": {
+  "text": "إدّنيا شوبْ · إدّنيا برد · عم بتشتّي · في تلج",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8e13f8ae074c9205": {
+  "text": "إدّنيا شوبْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e2b6ed26695754c2": {
+  "text": "إدّنيا برد",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f61e88247ddb4dc3": {
+  "text": "اليوم إدّنيا شوبْ كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "85e19e95ea221554": {
+  "text": "اليوم إدّنيا برد كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e3c48f77a502d8cc": {
+  "text": "اليوم إدّنيا برد كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "99285357b0e30173": {
+  "text": "كِيفْ إدّنيا برّا؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "11a6ab0b949b9f1b": {
+  "text": "إدّنيا برد، وعم بتشتّي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "64723646c60687d1": {
+  "text": "إدّنيا شوبْ كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8a8deb05cfcfd93a": {
+  "text": "كِيفْ الجوّ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b8785ff77128165e": {
+  "text": "بحبّ إرّبيع، إدّنيا مش شوبْ ومش برد.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "1085d1566d668ed3": {
+  "text": "كيفك اليوم؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ea230616acbd8a62": {
+  "text": "وين البحر؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1d5c0f87ff297a62": {
+  "text": "شو إسّاعة؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a150aa1c707ef5c5": {
+  "text": "بحبّ إرّبيع.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "43c6c0923c059d0b": {
+  "text": "شو أحلى، إصّيف ولّا إشّتا؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "69b8fecfbc83f336": {
+  "text": "بحبّ إصّيف، بحبّ البحر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "aa1d1d56d14de0b9": {
+  "text": "بحبّ إشّتا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "883f23a08c1d2c74": {
+  "text": "حجزتْ · فندأ · غرفِهْ · ليلتين",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b5b7736781bba75d": {
+  "text": "حجزتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4a543f53db7a618e": {
+  "text": "حجزتْ غرفِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ac620de7cc7a50b6": {
+  "text": "حجزتْ فندأ بحيفا.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "b3067a88c2dda2b3": {
+  "text": "حجزتْ غرفِهْ ليلتين.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "e288ae85fd9ab16a": {
+  "text": "حجزتْ غرفِهْ ليلتين.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2bde415df734b489": {
+  "text": "حجزتْ فندأ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "525f728bcdfa9db3": {
+  "text": "حجزتي فندأ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "7d6106e0a74b8bc2": {
+  "text": "آه، حجزتْ غرفِهْ ليلتين.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c427a00feb48d62b": {
+  "text": "لا، لسّا ما حجزتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "32db04eeff2a82b9": {
+  "text": "حجزتْ فندأ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0b02114fae2dbd15": {
+  "text": "شو عْمِلْت بالإجازِهْ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "a19515f883af57c7": {
+  "text": "شو عملتي بالإجازِهْ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "f466449c8cd692f7": {
+  "text": "خود جاكيتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "717e1062342f42dd": {
+  "text": "خدي جاكيتْ",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "20314c1c61948e4a": {
+  "text": "عم بتشتّي. خدي شمسيِّهْ وجاكيتْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "fdff4b316b57bf28": {
+  "text": "لوين رايح؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "c0a00cd39896f995": {
+  "text": "لوين رايحة؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "30c0e00397197a15": {
+  "text": "والله؟ كِيفْ الجوّ بكرا؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c7893b7df0f3e2e0": {
+  "text": "حجزتْ غرفِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4ad308608fc665c1": {
+  "text": "منيح. وخود جاكيتْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "6c86c5c963fae99a": {
+  "text": "منيح. وخدي جاكيتْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "85686cac950fe133": {
+  "text": "إدّنيا شوبْ، روح على البحر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8d7bc418f4317674": {
+  "text": "خود جاكيتْ، إدّنيا برد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9fa97aa5d3ad433e": {
+  "text": "خدي جاكيتْ، إدّنيا برد.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "25990c7bd847279a": {
+  "text": "كِيفْ الجوّ برّا؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "1e0ed7ac782bb610": {
+  "text": "كريم، شو بتعمل آخر الأسبوع؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "273f74ab6cf9e28c": {
+  "text": "ولا إشي. ليش؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5ba728cf0b6232ec": {
+  "text": "بالسبتْ في شمس. وأالوا في تلج على الجبل!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "47c0ce949f0f1338": {
+  "text": "تلج؟ يا سلام! ووين بدنا نروح؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f3e986204e78444a": {
+  "text": "حجزتْ غرفِهْ بفندأ، ليلتين.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "b7f993afdb8e559b": {
+  "text": "إنْتِهْ حجزتْ من هلّأ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "626262f9ce1d226d": {
+  "text": "حجزتْ غرفِهْ بفندأ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ac5821d535a4d892": {
+  "text": "يلّا! كِيفْ الجوّ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6db894c00f03b68e": {
+  "text": "بكرا في غيم، وبالسبتْ شتا.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "c778a040c80586d6": {
+  "text": "اليوم إدّنيا شوبْ، والهوا حلو بالمسا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bb5d82ce1a704615": {
+  "text": "ألو؟ وين إنْتِهْ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "f5a20739e0a689f1": {
+  "text": "ألو؟ وين إنتِ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "bf584aababd2d7a0": {
+  "text": "حلو! كِيفْ الجوّ عِنْدَكْ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "bfb2c23a8ba9bfc6": {
+  "text": "حلو! كِيفْ الجوّ عندِكْ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "334473030fe9544d": {
+  "text": "حجزتْ ليلتين.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "09761a490281a3b1": {
+  "text": "ضيّعتْ الكرتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c4e7634878b30749": {
+  "text": "يا ريتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "f10b15d6058ac61c": {
+  "text": "بالشتا في تلج على الجبل، وبالصيف إدّنيا شوبْ كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a48de5e7c3f74181": {
+  "text": "بالسبتْ إدّنيا برد، وفي هوا.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "3815a4d6b6a0ebaf": {
+  "text": "إصّبح إدّنيا برد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2e17912b73fe6653": {
+  "text": "كِيفْ الجوّ عِنْدَكْ اليوم؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "6bc5bdf11e624731": {
+  "text": "كِيفْ الجوّ عندِكْ اليوم؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "7f256c43ff2bbcae": {
+  "text": "عم بتشتّي، خلّينا بالبيتْ.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "776449c47a245366": {
+  "text": "بالصيف إدّنيا شوبْ، وبالشتا إدّنيا برد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2b65554a46d4aa11": {
+  "text": "بالشتا إدّنيا شوبْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "74e0d40c6e23616e": {
+  "text": "حجزتْ غرفِهْ، ورحنا رحلِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "245a74e6f6eaa9ff": {
+  "text": "إدّنيا شوبْ كتير اليوم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5a2db696a44b6d23": {
+  "text": "كِيفْ إدّنيا برّا؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "a63273998e235ffd": {
+  "text": "شو؟ مش مَعْءُولْ! أنا حجزتْ غرفِهْ ليلتين.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "cbe7038ea479b973": {
+  "text": "يمكن في غلط بالاسم؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "3b2701ef673c16d4": {
+  "text": "يمكن. حجزتْ باسمي، شير.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "c029934aa86af8a9": {
+  "text": "مش مَعْءُولْ! أنا حجزتْ غرفِهْ ليلتين.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f3ac2526ef076da5": {
+  "text": "أكيد. كم ليلِهْ؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "9636f6a551038598": {
+  "text": "أَدِّيش الليلِهْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "35937573b1bd1b39": {
+  "text": "شير حجزتْ غرفِهْ بحيفا ليلتين، مع الفطور.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bdd10e43675fe3f4": {
+  "text": "مين آخر واحد؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e1fc7d552ac41b30": {
+  "text": "كم ليلِهْ؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "23606abbba9dc34a": {
+  "text": "حجزتْ ليلتين.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "3d331eb2ff1e6fe2": {
+  "text": "إرّحلِهْ يومين.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "44ef1c7027f7e7e7": {
+  "text": "إرّحلِهْ يومين، ليلتين بالفندأ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "50e0e67da0be84da": {
+  "text": "إرّحلِهْ يومين.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5f1e833e4de00dd8": {
+  "text": "حجزتْ غرفِهْ ليلتين، مع الفطور.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2b7948f21b74661f": {
+  "text": "أَدِّيش كنتْ بالفندأ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "b6d91d557408dd2d": {
+  "text": "أَدِّيش كنتي بالفندأ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "9b7aec9a95d5c9a3": {
+  "text": "آه، حبيبتي! أوّل مرّة شفتي تلج؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "b86954a9518a99dc": {
+  "text": "آه! بس إدّنيا برد كتير!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "d1e74cf9c1d01f98": {
+  "text": "ألتلِّك: خدي جاكيتْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "7839cbd58036eba6": {
+  "text": "معِك حأ. هلّأ أخدتْ الجاكيتْ.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "18e2e6020bd7c53f": {
+  "text": "سميرة، بالصيف في تلج كمان؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "a371d1ab9116a005": {
+  "text": "حجزتْ ليلتين.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "3dede4d06ad096c7": {
+  "text": "لا! بالصيف إدّنيا شوبْ، ومنروح على البحر.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "14fc11296bd6988e": {
+  "text": "إتّلج أحلى من البحر!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "80f1f6bd5249a567": {
+  "text": "جاكيتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "597c8e64c5e133bc": {
+  "text": "شو أحلى، إتّلج ولّا البحر؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "91a4c3f25709ca86": {
+  "text": "إتّلج أحلى!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7a207b19859107b4": {
+  "text": "ألو؟ أهلين! كِيفْ كانتْ إرّحلِهْ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "75bebe7dc8c1995c": {
+  "text": "كانتْ حلوِهْ كتير! رحنا رحلِهْ على الجبل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "993e0c52e6762b57": {
+  "text": "يا سلام! وكِيفْ كانْ الجوّ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "e5159a935f6f589f": {
+  "text": "كانْ في تلج، والدنيا برد. بس أخدتْ جاكيتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "30ff658b0a726e08": {
+  "text": "حلو! وين كنتو بالليل؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "b2e87af2ca42a0f1": {
+  "text": "حجزتْ غرفِهْ بفندأ ليلتين.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9255106c8f83023d": {
+  "text": "والفندأ كانْ منيح؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "21312cdd0eab97f0": {
+  "text": "الحمد لله! وشو بِدَّك تعمل بالصيف؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "40c4f3594614e082": {
+  "text": "الحمد لله! وشو بِدِّك تعملي بالصيف؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "b15d902e4267f27b": {
+  "text": "شو أحلى، إتّلج ولّا البحر؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "26fb970419fc46c2": {
+  "text": "برأيي البحر أحلى، لأنّو إدّنيا شوبْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+}

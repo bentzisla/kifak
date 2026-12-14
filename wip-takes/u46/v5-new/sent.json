@@ -1,0 +1,114 @@
+{
+ "ad27262a994deb05": {
+  "text": "صَارْلِي سَاعَه بَسْتَنَّى.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:27.468Z"
+ },
+ "fe30ba92a7e172cd": {
+  "text": "صَارْلِي سِنِهْ ونُصّْ بِتْعَلَّمْ عَرَبي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:28.437Z"
+ },
+ "44ec7324219f86ca": {
+  "text": "مَا فِي إِشِي، بَسْ أَنَا تَعْبانْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:29.428Z"
+ },
+ "d0ecebf9d4ec9ff4": {
+  "text": "مَا فِي إِشِي، بَسْ أَنَا تَعْبَانِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:30.444Z"
+ },
+ "bf1a5c0074db2a6e": {
+  "text": "مَا فِي حَلّْ، لَازِمْ أَسْتَنَّى.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:31.495Z"
+ },
+ "a43a1d8c79408e65": {
+  "text": "مَا فِي إِشِي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:32.220Z"
+ },
+ "391526df48888403": {
+  "text": "مَا فِي كَهْرَبَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:32.969Z"
+ },
+ "f3f867087fc4d0ed": {
+  "text": "اِنْأَطْعَتْ اِلْكَهْرَبَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-06T05:15:33.904Z"
+ }
+}

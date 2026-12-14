@@ -1,0 +1,475 @@
+[
+ {
+  "key": "eb70e9180e9e3806.t2",
+  "ar": "لو بعرف · لو عندي · لو كنت · كان قلتلّك · كان رحت",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kawwant",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "كان قلتلّك",
+    "heard": "kaan ... iltillak",
+    "kind": "pause"
+   }
+  ]
+ },
+ {
+  "key": "29d4ffa4b73f801a.t1",
+  "ar": "لو كنت محلّك",
+  "problems": [
+   0.85,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kunti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "29d4ffa4b73f801a.t2",
+  "ar": "لو كنت محلّك",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kawwant",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "33af666c2eab76cc.t2",
+  "ar": "ما كنت عرفت",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kawwant",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "80765f20cd44c6b7.t1",
+  "ar": "لولاك، ما كنت عرفت.",
+  "problems": [
+   0.8,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "لولاك",
+    "heard": "lawlaaki",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "لولاك",
+    "heard": "lawlaki",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "80765f20cd44c6b7.t2",
+  "ar": "لولاك، ما كنت عرفت.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kawwant",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "6c81142cbb4d4863.t2",
+  "ar": "لو ربحت مليون شيكل، بترك الشغل.",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "ishghool",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "ربحت",
+    "heard": "ribḥet",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشغل",
+    "heard": "ašġūl",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "e1cc9b3e6079c7e0.t1",
+  "ar": "عملنا كعكة بالبيت.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كعكة",
+    "heard": "ka'kihi",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "e1cc9b3e6079c7e0.t2",
+  "ar": "عملنا كعكة بالبيت.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كعكة",
+    "heard": "ka'kihi",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "f5fc6b0504c4754c.t2",
+  "ar": "لو كنت محلّك، كان رحت على الدكتور.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kawwant",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الدكتور",
+    "heard": "ig-doktor",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "ba486708b9af0d2c.t2",
+  "ar": "ما كنت بعرف. لو بعرف، كان إجيت بكّير.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kawwant",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "c3ebf1c33b3207fd.t2",
+  "ar": "لو كنت محلِّك",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kawwant",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "36882a26ef26178e.t2",
+  "ar": "إذا شتّت، منضلّ بالبيت.",
+  "problems": [
+   0.8,
+   0.85
+  ],
+  "trusted": [
+   {
+    "word": "منضلّ",
+    "heard": "minḍalla",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "منضلّ",
+    "heard": "mnḍalla",
+    "kind": "msa_ending"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "381e0cc07647304f.t2",
+  "ar": "لولاك، ما كنت عرفت.",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kawant",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كنت",
+    "heard": "kawwant",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "bc879240ea6ab649.t2",
+  "ar": "لولا سميرة، ما كنت عرفت.",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "كنت",
+    "heard": "kawant",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "عرفت",
+    "heard": "'irfit",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كنت",
+    "heard": "kawwant",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3f2c4f0f5eaa50ce.t1",
+  "ar": "مش مشكلة. أنا بحبّ الشغل معك!",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "ashaghel",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "الشغل",
+    "heard": "ašaġġel",
+    "kind": "other"
+   }
+  ]
+ },
+ {
+  "key": "3f2c4f0f5eaa50ce.t2",
+  "ar": "مش مشكلة. أنا بحبّ الشغل معك!",
+  "problems": [
+   0.9,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "ashghol",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "الشغل",
+    "heard": "ašġol",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "94b5eaf94fb61e7d.t2",
+  "ar": "مرحبا! شو منعمل بكرا؟",
+  "problems": [
+   0.7,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "مرحبا",
+    "heard": "mar7abe",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "مرحبا",
+    "heard": "marḥabe",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "94b5eaf94fb61e7d.t3",
+  "ar": "مرحبا! شو منعمل بكرا؟",
+  "problems": [
+   1,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "مرحبا",
+    "heard": "mar7abe",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "مرحبا",
+    "heard": "marḥabe",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "منعمل",
+    "heard": "manya'mol",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "منعمل",
+    "heard": "man ya'mul",
+    "kind": "other"
+   }
+  ]
+ },
+ {
+  "key": "3c7ef42f260b0e0b.t3",
+  "ar": "بكرا عندك وقت؟ منروح على البحر؟",
+  "problems": [
+   0.7,
+   0.75
+  ],
+  "trusted": [
+   {
+    "word": "وقت",
+    "heard": "we'et",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "وقت",
+    "heard": "wē'et",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "f44102bb57decc49.t3",
+  "ar": "وإنتَ؟ لو ربحت، شو بتعمل؟",
+  "problems": [
+   0.8,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "بتعمل",
+    "heard": "btiamel",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "وإنتَ",
+    "heard": "winti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3c7ef42f260b0e0b.t4",
+  "ar": "بكرا عندك وقت؟ منروح على البحر؟",
+  "problems": [
+   0.7,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "عندك",
+    "heard": "3indik",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "3c7ef42f260b0e0b.t5",
+  "ar": "بكرا عندك وقت؟ منروح على البحر؟",
+  "problems": [
+   0.95,
+   0.95
+  ],
+  "trusted": [
+   {
+    "word": "عندك",
+    "heard": "3indik",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "البحر",
+    "heard": "al-ba7ar",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "وقت",
+    "heard": "waqt",
+    "kind": "qaf"
+   },
+   {
+    "word": "عندك",
+    "heard": "3anid dek",
+    "kind": "other"
+   }
+  ]
+ }
+]

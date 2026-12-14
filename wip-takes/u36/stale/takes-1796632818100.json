@@ -1,0 +1,22 @@
+[
+ {
+  "key": "1ef1b7fda54b29b4",
+  "take": 1,
+  "file": "1ef1b7fda54b29b4.t1.mp3",
+  "text": "شو مْنِعْمَلْ بكرا؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:40:16.664Z"
+ },
+ {
+  "key": "efcd8f1edd216593",
+  "take": 1,
+  "file": "efcd8f1edd216593.t1.mp3",
+  "text": "شو؟ رْبِحْتْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:40:18.099Z"
+ }
+]

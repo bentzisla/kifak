@@ -1,0 +1,292 @@
+[
+ {
+  "key": "1411c7e2b9baf725",
+  "take": 1,
+  "file": "1411c7e2b9baf725.t1.mp3",
+  "text": "صَارْلِي سِنِهْ، صَارْلَكْ شَهْرْ، صَارْلُو يُومِينْ، صَارِلْهَا سَاعَه",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:45:59.578Z"
+ },
+ {
+  "key": "0a4698632223ae6d",
+  "take": 1,
+  "file": "0a4698632223ae6d.t1.mp3",
+  "text": "كُلّ مَرَّه",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:00.362Z"
+ },
+ {
+  "key": "a7257d3fc5d53795",
+  "take": 1,
+  "file": "a7257d3fc5d53795.t1.mp3",
+  "text": "كُلّ مَرَّه بْروح عَلَى اِلْبَحْرْ، بَشُوفْ جِلْعَادْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:01.813Z"
+ },
+ {
+  "key": "ca54d1a395cdc696",
+  "take": 1,
+  "file": "ca54d1a395cdc696.t1.mp3",
+  "text": "بَلَّشْ يِشْتْغِلْ، ضَلّْ يِسْتَنَّى، بَطَّلْ يْدَخِّنْ، صَارْ يِحْكِي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:03.573Z"
+ },
+ {
+  "key": "e4cfeaaee12b1e96",
+  "take": 1,
+  "file": "e4cfeaaee12b1e96.t1.mp3",
+  "text": "اَه يَا خَالْتُو! صَارْلِي شَهْرْ بِتْعَلَّمْ عُودْ.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:05.258Z"
+ },
+ {
+  "key": "c3b1e87aca4d6df2",
+  "take": 1,
+  "file": "c3b1e87aca4d6df2.t1.mp3",
+  "text": "كُلّ مَرَّه بَعْزِفْ أُدّام النَّاسْ، بَغْلَطْ.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:06.529Z"
+ },
+ {
+  "key": "0dc65b21cc7ae557",
+  "take": 1,
+  "file": "0dc65b21cc7ae557.t1.mp3",
+  "text": "اَه، بَطَّلَتْ أُسْبُوعْ، وبَعْدِينْ رِجْعَتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:07.832Z"
+ },
+ {
+  "key": "f44102955ae6e12c",
+  "take": 1,
+  "file": "f44102955ae6e12c.t1.mp3",
+  "text": "اَه، رِجْعَتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:08.664Z"
+ },
+ {
+  "key": "81361c9a524f4217",
+  "take": 1,
+  "file": "81361c9a524f4217.t1.mp3",
+  "text": "اَه، صَارْلُو شَهْرْ بِيلْعَبْ مَعْنَا يُومْ السَّبْتْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:09.985Z"
+ },
+ {
+  "key": "477ad4edf2869129",
+  "take": 1,
+  "file": "477ad4edf2869129.t1.mp3",
+  "text": "والله مَرَّه وَحْدِهْ! بَسْ كُلّ مَرَّه بَشْرَب أَهْوِهْ، بِدِّي وَحْدِهْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:11.967Z"
+ },
+ {
+  "key": "740eae98ed957784",
+  "take": 1,
+  "file": "740eae98ed957784.t1.mp3",
+  "text": "اَه. صَارْلِي يُومِينْ بَشْرَب شَاي بَسْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:13.287Z"
+ },
+ {
+  "key": "4344cd3386f3cecd",
+  "take": 1,
+  "file": "4344cd3386f3cecd.t1.mp3",
+  "text": "اَه، صَارْلِي سِنْتِينْ بَشْتْغِل بْحِيفَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:14.391Z"
+ },
+ {
+  "key": "759f61fc2171dd7c",
+  "take": 1,
+  "file": "759f61fc2171dd7c.t1.mp3",
+  "text": "اَه، صَارْلِي سِنْتِينْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:15.599Z"
+ },
+ {
+  "key": "27312bd8b3fa1ea6",
+  "take": 1,
+  "file": "27312bd8b3fa1ea6.t1.mp3",
+  "text": "الصُّبْحْ بِالْمَكْتَبْ، كَرِيمْ بِيحْكِي مَعْ جِلْعَادْ عَنْ اِلْكُورَه.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:17.200Z"
+ },
+ {
+  "key": "4d04f2f9bf47376c",
+  "take": 1,
+  "file": "4d04f2f9bf47376c.t1.mp3",
+  "text": "اَه. لِعِبْ مَعْنَا سِنْتِينْ، وبَعْدِينْ بَطَّلْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:18.545Z"
+ },
+ {
+  "key": "64653e1351e20153",
+  "take": 1,
+  "file": "64653e1351e20153.t1.mp3",
+  "text": "بَسْ كُلّ أُسْبُوعْ كانْ يِيجِي عَلَى اِلْمَلْعَبْ، ومَا كانْ يِلْعَبْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:20.179Z"
+ },
+ {
+  "key": "696132b42879d068",
+  "take": 1,
+  "file": "696132b42879d068.t1.mp3",
+  "text": "اَه! مِنْ شَهْرْ رِجِع يِلْعَبْ، وهَلَّأْ صَارْ يِلْعَبْ أَحْسَنْ مِنْ أَبْل!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:22.116Z"
+ },
+ {
+  "key": "b7604dc74d954d25",
+  "take": 1,
+  "file": "b7604dc74d954d25.t1.mp3",
+  "text": "مَجْدْ بَطَّلْ يِلْعَبْ، بَسْ كانْ يِيجِي عَلَى اِلْمَلْعَبْ كُلّ أُسْبُوعْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:23.865Z"
+ },
+ {
+  "key": "60d03d40215b74d8",
+  "take": 1,
+  "file": "60d03d40215b74d8.t1.mp3",
+  "text": "اَه، صَارْلُو سَاعَه مِشْ شَغَّالْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:25.103Z"
+ },
+ {
+  "key": "01eb43feb79e5215",
+  "take": 1,
+  "file": "01eb43feb79e5215.t1.mp3",
+  "text": "اَه، فْهِمْتْ! الضَّو مِشْ شَغَّالْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:26.356Z"
+ },
+ {
+  "key": "49744903f8fb6971",
+  "take": 1,
+  "file": "49744903f8fb6971.t1.mp3",
+  "text": "اِلْوَاي فَاي بَطَّلْ يِشْتْغِلْ مِنْ الصُّبْحْ، بَسْ هَلَّأْ رِجِع يِشْتْغِلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:28.379Z"
+ },
+ {
+  "key": "60236af8b18af8d2",
+  "take": 1,
+  "file": "60236af8b18af8d2.t1.mp3",
+  "text": "اَه، رِجِع يِشْتْغِلْ مِنْ سَاعَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:29.473Z"
+ },
+ {
+  "key": "e89b6b25784af06f",
+  "take": 1,
+  "file": "e89b6b25784af06f.t1.mp3",
+  "text": "اَه، كُلّ يُومْ. وهَلَّأْ عَمْ بَشْتْغِل بِالْمُسْتَشْفَى، وبَحْكِي عَرَبي مَعْ النَّاسْ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:31.824Z"
+ },
+ {
+  "key": "6cd8d86e52e5d94f",
+  "take": 1,
+  "file": "6cd8d86e52e5d94f.t1.mp3",
+  "text": "اَه، سَمِيرَه كَمَانْ بْتِشْتْغِلْ مَعِي.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:32.969Z"
+ },
+ {
+  "key": "4f1c6568738952e0",
+  "take": 1,
+  "file": "4f1c6568738952e0.t1.mp3",
+  "text": "وكُلّ مَرَّه مَا بَعْرِفْ إِشِي، سَمِيرَه بِتْسَاعِدْنِي.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:34.287Z"
+ },
+ {
+  "key": "e3d5e5ee4e6b138b",
+  "take": 1,
+  "file": "e3d5e5ee4e6b138b.t1.mp3",
+  "text": "اَه! صَارِلْهَا سِنِهْ بْتِتْعَلَّمْ عِبْرَانِي مَعِي.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:35.606Z"
+ },
+ {
+  "key": "608fc8ef4c996eb9",
+  "take": 1,
+  "file": "608fc8ef4c996eb9.t1.mp3",
+  "text": "اَه، جُودِي حَكَتْلِي. آلَتْلِي إِنُّو بْتِعْزِفْ كُلّ يُومْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:37.208Z"
+ },
+ {
+  "key": "954c5be7443a2465",
+  "take": 1,
+  "file": "954c5be7443a2465.t1.mp3",
+  "text": "صَارِلْهَا أُسْبُوعْ، وكُلّ يُومْ بَسْتَنَّى اِلْبَاصْ سَاعَه!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:38.914Z"
+ },
+ {
+  "key": "4ffed2967fdc1954",
+  "take": 1,
+  "file": "4ffed2967fdc1954.t1.mp3",
+  "text": "مِنْرُوحْ الصُّبْحْ، السَّاعَه تِسْعَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:46:40.490Z"
+ }
+]

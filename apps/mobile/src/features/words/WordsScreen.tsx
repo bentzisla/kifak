@@ -1,4 +1,4 @@
-import { lessonOrder } from '@app/content-schema';
+import { extraLessonOrder, lessonOrder } from '@app/content-schema';
 import { PRACTICE_MAX_ITEMS, completedPathLessonIds, hardItems, retrievability } from '@app/core';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
@@ -60,6 +60,7 @@ export function WordsScreen() {
       buildWordRows({
         lexicon,
         lessonOrder: lessonOrder(course),
+        extraLessons: extraLessonOrder(course),
         completedLessonIds: completedPathLessonIds(steps, path, Object.keys(lessonProgress)),
         gender,
       }),

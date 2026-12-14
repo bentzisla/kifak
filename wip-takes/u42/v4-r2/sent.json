@@ -1,0 +1,1717 @@
+{
+ "1411c7e2b9baf725": {
+  "text": "صَارْلِي سِنِهْ · صَارْلَكْ شَهْرْ · صَارْلُو يُومِينْ · صَارِلْهَا سَاعَه",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ac26b73c52766553": {
+  "text": "صَارْلِي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a18d123c4be8dcac": {
+  "text": "صَارْلُو",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b28a051a15b7ad62": {
+  "text": "صَارِلْهَا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "604f158fa70200c4": {
+  "text": "أَدِّيش صَارْلَكْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2264848ec61ee269": {
+  "text": "أَدِّيش صَارْلِكْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "237489ebada99a2f": {
+  "text": "صَارْلِي سِنِهْ بِتْعَلَّمْ عَرَبي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3180183f1d29bcdd": {
+  "text": "مِنْ زَمَانْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f2aa0d9703e6e5f2": {
+  "text": "صَارْلِي سَاعَه بَسْتَنَّى جَنْبْ اِلْبَنْك.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "8f4ce8b0e3c23312": {
+  "text": "سَمِيرَه صَارِلْهَا سِنِهْ ساكْنِهْ بْحِيفَا.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "de934f08497f2961": {
+  "text": "صَارْلِي سَاعَه بَسْتَنَّى اِلْبَاصْ هُونْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "208304589e7a227a": {
+  "text": "كَرِيمْ صَارْلُو يُومِينْ مَرِيضْ بِالْبِيتْ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "12bb92880fd82a19": {
+  "text": "كَرِيمْ، أَدِّيش صَارْلَكْ بْتِشْتْغِلْ بْحِيفَا؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "02bdde885016ba53": {
+  "text": "صَارْلِي سِنِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8b01f001d54614f1": {
+  "text": "صَارْلُو يُومِينْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7d76fa52417ec331": {
+  "text": "صَارِلْهَا شَهْرْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e92949eb060ed275": {
+  "text": "أَنَا بَعْرِفْ سَمِيرَه مِنْ زَمَانْ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "de01e383d9d9e70d": {
+  "text": "صَارْلُو يُومِينْ مَرِيضْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bdb9101ac03dd6f0": {
+  "text": "أَدِّيش صَارْلَكْ سَاكِنْ هُونْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "19a5e12744d76f67": {
+  "text": "أَدِّيش صَارْلِكْ ساكْنِهْ هُونْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "a7edf4aefc65899c": {
+  "text": "صَارْلِي سِنِهْ سَاكِنْ هُونْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f24fbc835c27a70a": {
+  "text": "صَارْلِي سِنِهْ ساكْنِهْ هُونْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "bf5b9ea0169ee267": {
+  "text": "صَارْلِي سِنِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fe83b9b7b52ada30": {
+  "text": "من زمان ما شفتك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "21276a362c5f3f39": {
+  "text": "فَتْرَه",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1824bb5427bda497": {
+  "text": "مِنْ فَتْرَه",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "56ee0bb31c4be409": {
+  "text": "آخِرْ مَرَّه",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0a4698632223ae6d": {
+  "text": "كول مَرَّه",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ff7085e0ae357d1f": {
+  "text": "وَلَا مَرَّه",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ebbf1b296ed73dd3": {
+  "text": "سْنِينْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "837bfc0fde7209f3": {
+  "text": "مِنْ زَمَانْ مَا شُفْتِكْ يَا سَمِيرَه!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "417864b9ce9eeb4c": {
+  "text": "صَارْلِي أُسْبُوعْ مَا حَكِيتْ مَعْ سَمِيرَه.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "0e33b28e3701c553": {
+  "text": "كَرِيمْ! مِنْ زَمَانْ مَا شُفْتَكْ! كِيفَكْ؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "8d4a2df1453645ef": {
+  "text": "صَارْلِي سْنِينْ مَا رُوحْتْ عَلَى اِلْبَحْرْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a7257d3fc5d53795": {
+  "text": "كول مَرَّه بْروح عَلَى اِلْبَحْرْ، بَشُوفْ جِلْعَادْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b15b540401c663ac": {
+  "text": "مِنْ زَمَانْ مَا شُفْتَكْ يَا جِلْعَادْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "70c5eb9c93b06aa8": {
+  "text": "آخِرْ مَرَّه شُفْتْهَا، كَانَتْ مَرِيضَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bd3e24eb69d36b05": {
+  "text": "مَا شُفْتُو وَلَا مَرَّه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fcae5a550a7602b4": {
+  "text": "إِيمْتَى آخِرْ مَرَّه شُفْتْ كَرِيمْ؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "f54b44b82300e256": {
+  "text": "إِيمْتَى آخِرْ مَرَّه شُفْتِي كَرِيمْ؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "64866ce9c2a7652b": {
+  "text": "شُفْتُو مِنْ فَتْرَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dce60fd6ea6695f8": {
+  "text": "آخِرْ مَرَّه شُفْتُو كانْ مِنْ فَتْرَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ca54d1a395cdc696": {
+  "text": "بَلَّشْ يِشْتْغِلْ · ضَلّْ يِسْتَنَّى · بَطَّلْ يْدَخِّنْ · صَارْ يِحْكِي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "571ba2c59c420da6": {
+  "text": "بَلَّشْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d42dc9aac7e33a6c": {
+  "text": "بَلَّشْتْ أَتْعَلَّمْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "684613d2055cdc2d": {
+  "text": "ضَلّْ يِسْتَنَّى",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1e6a3f9f7bf5ddd3": {
+  "text": "بَطَّلْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "31569ed316e5ef9a": {
+  "text": "بَطَّلْتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b66fec10c12d217d": {
+  "text": "صَارْ يِحْكِي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b1b6ec8752b3b450": {
+  "text": "بَلَّشْتْ أَتْعَلَّمْ عَرَبي مِنْ سِنِهْ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "85fb19f133ac35d2": {
+  "text": "أَبُو سَمِيرْ بَطَّلْ يِشْتْغِلْ بالليل.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "7637ebf5725febda": {
+  "text": "مَجْدْ بَلَّشْ يِشْتْغِلْ بِالْمَطْعَمْ مِنْ شَهْرِينْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "064903aa1d62901b": {
+  "text": "بَطَّلْتْ أَشْرَبْ أَهْوِهْ بالليل.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "e96c54fde511ee12": {
+  "text": "بَلَّشْتْ أَتْعَلَّمْ عَرَبي مِنْ سِنِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e9765172b658d638": {
+  "text": "مَجْدْ صَارْ يِحْكِي عِبْرَانِي مْنِيحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9441d9adf146010c": {
+  "text": "ضَلّْ يِسْتَنَّى سَاعَه، ومَا حَدَا إِجَا.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "39f9fcf5ceb00bdc": {
+  "text": "بَلَّشْ يِشْتْغِلْ بِالْبَنْكْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2cd4cd76c9c42993": {
+  "text": "بَطَّلْتْ أَشْتْغِلْ بالليل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6885c2b3ea706f68": {
+  "text": "إنْتِهْ لِسَّا بْتِشْرَبْ أَهْوِهْ كْتِيرْ؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "666177ee1695d444": {
+  "text": "إِنْتِ لِسَّا بْتِشْرْبِي أَهْوِهْ كْتِيرْ؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "613326c07630e5c7": {
+  "text": "لَأْ، بَطَّلْتْ أَشْرَبْ أَهْوِهْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1ce63e21551e949c": {
+  "text": "لَأْ، بَطَّلْتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1bdcecc3dc344db7": {
+  "text": "بَطَّلْ يْدَخِّنْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "99b9df0321072903": {
+  "text": "رِجِع يِلْعَبْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ce87c92f690bed82": {
+  "text": "أَعَدْ يِحْكِي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "25f07896bc1ae27a": {
+  "text": "حَسِّيتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3a535d245bb4a550": {
+  "text": "حَلّْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ac20e57964fc22bc": {
+  "text": "مَا فِي حَلّْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d8209caf02cdee95": {
+  "text": "لَأَيْتْ حَلّْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "71f642931b2c20d0": {
+  "text": "مَجْدْ بَطَّلْ يِلْعَبْ كَوْرَة، بَسْ بَعْدْ سِنِهْ رِجِع يِلْعَبْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ad346488bf3c73e2": {
+  "text": "أَعَدْ يِحْكِي سَاعْتِينْ عَنْ إشُّغُلْ!",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "d9780b38624a7a18": {
+  "text": "أَبُو سَمِيرْ بَطَّلْ يْدَخِّنْ مِنْ شَهْرْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "ed9eb15ef3d56954": {
+  "text": "مَجْدْ رِجِع يِلْعَبْ كَوْرَة بَعْدْ سِنِهْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "0d58f161c3ec9bdc": {
+  "text": "لَأَيْتْ حَلّْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "78087f46986ebe16": {
+  "text": "مَا فِي حَلّْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ed7509ad531c7c65": {
+  "text": "حَسِّيتْ إِنُّو زَعْلَانْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3dff1f511f2af777": {
+  "text": "رِجِع يِلْعَبْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "032fb0228a5c3789": {
+  "text": "أَعَدْ يِحْكِي سَاعْتِينْ عَنْ إشُّغُلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f65ffef1d478c7cb": {
+  "text": "حَسِّيتْ إِنُّو زَعْلَانْ مِنِّي شْوَيْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d091a0aae0e98522": {
+  "text": "رِجِع يِلْعَبْ كَوْرَة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bf1a5c0074db2a6e": {
+  "text": "مَا فِي حَلّْ، لَازِمْ أَسْتَنَّى.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1cb65a048bb5b1de": {
+  "text": "أَبُو سَمِيرْ لِسَّا بِيدَخِّنْ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "60cfbb114586d33e": {
+  "text": "لَأْ، بَطَّلْ يْدَخِّنْ مِنْ شَهْرْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "15621758bfa5d53b": {
+  "text": "لَأْ، بَطَّلْ يْدَخِّنْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "677fb9bcb1de6e3e": {
+  "text": "والله زَمَانْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1e17e725de44f891": {
+  "text": "أَدِّيش صَارْلَكْ بْتِتْعَلَّمْ عَرَبي؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b6e7906e57076b8e": {
+  "text": "أَدِّيش صَارْلِكْ بْتِتْعَلَّمِي عَرَبي؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "d88f6f9d2e05efe6": {
+  "text": "عُودْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7f62d119477af42a": {
+  "text": "بْتِعْزِفْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "19ffb13c35dda039": {
+  "text": "بْتِعْزْفِي",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "5246523dfa51564f": {
+  "text": "بَعْزِفْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0e0814347a249735": {
+  "text": "شِيرْ، أَدِّيش صَارْلِكْ بْتِتْعَلَّمِي عَرَبي؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "0d6e9a6e6034f299": {
+  "text": "والله زَمَانْ! مِنْ زَمَانْ مَا شُفْتَكْ! وِينْ كُنْتْ؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "5090f5580fda7dc1": {
+  "text": "والله زَمَانْ! مِنْ زَمَانْ مَا شُفْتِكْ! وِينْ كُنْتِي؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "766cd13a89a2a449": {
+  "text": "والله زَمَانْ يَا أَبُو سَمِيرْ! كُنْتْ مَشْغُولْ كْتِيرْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "132bbca0fb9328bf": {
+  "text": "والله زَمَانْ يَا أَبُو سَمِيرْ! كُنْتْ مَشْغُولِهْ كْتِيرْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "8506ab36dd3cf8d3": {
+  "text": "صِرْتْ تِحْكِي عَرَبي مْنِيحْ! أَدِّيش صَارْلَكْ بْتِتْعَلَّمْ؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "9e3a3bb32bac47a1": {
+  "text": "صِرْتِي تِحْكِي عَرَبي مْنِيحْ! أَدِّيش صَارْلِكْ بْتِتْعَلَّمِي؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "fe30ba92a7e172cd": {
+  "text": "صَارْلِي سِنِهْ ونُصّْ بِتْعَلَّمْ عَرَبي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "68573e8776473fe7": {
+  "text": "صَارْلِي سِنِهْ مَا شُفْتَكْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2d0ff8209e12c6e3": {
+  "text": "بَلَّشْتْ أَشْتْغِلْ مِنْ سِنِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ba5e67b845a7da6e": {
+  "text": "مَا شَاءْ الله! وجودي صارلها شَهْرْ بتتعلّم عود. وْإِنْتِهْ، بتعزف إشي؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "22278a2c8b72aadc": {
+  "text": "مَا شَاءْ الله! وجودي صارلها شَهْرْ بتتعلّم عود. وإنْتي، بتعزفي إشي؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "8f638c682fe0e4cb": {
+  "text": "بَعْزِفْ عُودْ، بَسْ بَطَّلْتْ مِنْ فَتْرَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9ef0ca9846503237": {
+  "text": "لِيشْ بَطَّلْتْ؟ اِلْعُودْ حِلُو كْتِيرْ!",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "79a00da670a1f7f5": {
+  "text": "لِيشْ بَطَّلْتِي؟ اِلْعُودْ حِلُو كْتِيرْ!",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "976f9f73be7c43cc": {
+  "text": "لَأَنُّو مَا عِنْدِي وَءْتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a3360e24537aebae": {
+  "text": "لَأَيْتْ حَلّْ! جُودِي بْتِيجِي هُونْ يُومْ السَّبْتْ. تَعَالْ إنْتِهْ كَمَانْ!",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "4c10f7d1e74f6a1c": {
+  "text": "لَأَيْتْ حَلّْ! جُودِي بْتِيجِي هُونْ يُومْ السَّبْتْ. تَعَالِي إِنْتِ كَمَانْ!",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "55a26a7138ecfdea": {
+  "text": "فِكْرَه حِلْوِهْ! بَجِي يُومْ السَّبْتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c112039a22345130": {
+  "text": "يَلَّا، أهلا وسهلا!",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "b5e912cccc257f1f": {
+  "text": "صَارْلِي شَهْرْ بِتْعَلَّمْ عُودْ.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "b437a1a01fc0c473": {
+  "text": "صَارْلِي سِنْتِينْ بَعْزِفْ عُودْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "05ab3434a73ea72d": {
+  "text": "مَجْدْ، أَدِّيش صَارْلَكْ بْتِتْعَلَّمْ عُودْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a03604c325f6f3f9": {
+  "text": "أَدِّيش صَارْلَكْ بْتِتْعَلَّمْ عَرَبي؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e502e85ffd0c7df1": {
+  "text": "أَدِّيش صَارْلِكْ بْتِتْعَلَّمِي عَرَبي؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1153991d7f70bd32": {
+  "text": "جُودِي عِنْدْ سَمِيرَه، ومَعْهَا عُودْ جْدِيدْ.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "a6cc5a048d8f7194": {
+  "text": "جُودِي! شُو هَادْ؟ عُودْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "e4cfeaaee12b1e96": {
+  "text": "آهْ يَا خَالْتُو! صَارْلِي شَهْرْ بِتْعَلَّمْ عُودْ.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "0f4577170f644cae": {
+  "text": "لَأْ، مَا فِي حَلّْ.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "8371d4f8e1400c2c": {
+  "text": "أَعَدْ يِحْكِي سَاعْتِينْ.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "5e489e91a219cba6": {
+  "text": "مَا شَاءْ الله! وبتعزفي منيح؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "57be8bb0125283cc": {
+  "text": "اِلْمْعَلِّمِهْ آلَتْلِي إِنِّي بَعْزِفْ مْنِيحْ. بس…",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "0f92de5ccf5f22f8": {
+  "text": "بَسْ شُو؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "c3b1e87aca4d6df2": {
+  "text": "كول مَرَّه بَعْزِفْ أُدّام النَّاسْ، بَغْلَطْ.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "f8a2a0bd68a1fc34": {
+  "text": "وأَبْل أُسْبُوعْ حَسِّيتْ إِنِّي مَا بَعْرِفْ إِشِي، وبَطَّلْتْ.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "30e1a674894c9e5f": {
+  "text": "بَطَّلْتِي؟ وشُو آلَتْ اِلْمْعَلِّمِهْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "50944922eed615ab": {
+  "text": "آلَتْ إِنُّو هَادْ عَادِي.",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "b7a8adea3d95691e": {
+  "text": "وبَعْدْ أُسْبُوعْ رْجِعْتْ!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "88f0b29cba713ecd": {
+  "text": "بْرَافُو عَلِيكِ! وهَلَّأْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "e217d2fc01287495": {
+  "text": "هَلَّأْ بَعْزِفْ أَحْسَنْ مِنْ أَبْل!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "c276f70f8e2fee7c": {
+  "text": "يَلَّا، بِدِّي أَسْمَعْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "d5c9d83614880c3b": {
+  "text": "وجُودِي بْتِعْزِفْ، وسَمِيرَه مَبْسُوطَه كْتِيرْ.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "5bdadb4202cca943": {
+  "text": "آلَتْ إِنُّو هَادْ عَادِي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "053dc09fc2141e09": {
+  "text": "آلَتْ إِنُّو مَا فِي حَلّْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "40e5702ebc821a68": {
+  "text": "آلَتْ إِنُّو اِلْعُودْ غَالِي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f3bcbe155cdaa48d": {
+  "text": "آلَتْ إِنّْهَا مَا بْتِعْزِفْ مْنِيحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "120c68c325a7a362": {
+  "text": "جُودِي صَارِلْهَا شَهْرْ بْتِتْعَلَّمْ عُودْ، وبْتِعْزِفْ مْنِيحْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "d11d2903847ce3ef": {
+  "text": "جُودِي لِسَّا بْتِتْعَلَّمْ عُودْ؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "0dc65b21cc7ae557": {
+  "text": "أه. بَطَّلَتْ أُسْبُوعْ، وبَعْدِينْ رِجْعَتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f44102955ae6e12c": {
+  "text": "أه. رِجْعَتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b109d6399e27fad6": {
+  "text": "صَارْلِي شَهْرِينْ بَشْتْغِل بِالْمَطْعَمْ.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "3484e5fded7a2131": {
+  "text": "بَلَّشْتْ أَشْتْغِلْ بِالْمَطْعَمْ مِنْ شَهْرِينْ.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "0a83db6a3a900e1e": {
+  "text": "جِلْعَادْ صَارْلُو سِنْتِينْ بِيشْتْغِلْ مَعْنَا بِالْمَكْتَبْ.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "06f37ee6482baf36": {
+  "text": "سَمِيرَه بَطَّلَتْ تِشْرَبْ أَهْوِهْ مِنْ أُسْبُوعْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "2c058527d75dbb53": {
+  "text": "صَارْلِي سِنِهْ مَا رُوحْتْ عَلَى عَكَّا.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "b4454a0c41466ec1": {
+  "text": "شُفْتْ مَجْدْ مْبَارِحْ بِالْمَلْعَبْ. رِجِع يِلْعَبْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "fe00a32b75123ae8": {
+  "text": "عَنْ جَدّْ؟ مِنْ زَمَانْ مَا شُفْتُو!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f182a61f698b9256": {
+  "text": "بَطَّلْتْ أَشْرَبْ أَهْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "81361c9a524f4217": {
+  "text": "أه. صَارْلُو شَهْرْ بِيلْعَبْ مَعْنَا يُومْ السَّبْتْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "29f1e1c7c2f20f0b": {
+  "text": "آخِرْ مَرَّه شُفْتُو كانْ بِالْعُرْسْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3b43d13d53a46ea4": {
+  "text": "وآلِّي إِنُّو صَارْلُو شَهْرِينْ بِيشْتْغِلْ بْمَطْعَمْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "77c616adec0f75da": {
+  "text": "بْرَافُو عَلِيهْ! بِدِّي أَشُوفُو يُومْ السَّبْتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "82116bd1ada9afbe": {
+  "text": "يَلَّا، تَعَالْ مَعْنَا يُومْ السَّبْتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "1236135d7e01b3f8": {
+  "text": "يَلَّا، تَعَالِي مَعْنَا يُومْ السَّبْتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "c0202b5ced6fc704": {
+  "text": "جُودِي أَعَدَتْ تِحْكِي مَعِي سَاعَه عَنْ اِلْعُودْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "30b1b9115e07f94a": {
+  "text": "مِنْ فَتْرَه مَا شُفْتْ جُودِي، بَسْ سَمِيرَه حَكَتْلِي إِنّْهَا بْتِعْزِفْ عُودْ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "b1380b367429c3e2": {
+  "text": "سَمِيرَه صَارِلْهَا أُسْبُوعْ مَا حَكَتْ مَعِي.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "894f7cc6025a041d": {
+  "text": "صَارْلِي شَهْرْ بِلْعَبْ كَوْرَة مَعْ جِلْعَادْ.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "738ca3223e8b63f4": {
+  "text": "صَارْلُو سِنِهْ مَا إِجَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3d6f4bd9fe24343e": {
+  "text": "بَلَّشْتْ أَتْعَلَّمْ عُودْ مِنْ شَهْرْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6c68e86ec3967b73": {
+  "text": "شُو فِي جْدِيدْ مَعْ مَجْدْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4980cbe5b1ccb3ab": {
+  "text": "رِجِع يِلْعَبْ كَوْرَة، وصَارْلُو شَهْرِينْ بِيشْتْغِلْ بْمَطْعَمْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "faeed1b8e750dad3": {
+  "text": "أَبُو سَمِيرْ بَطَّلْ يْدَخِّنْ مِنْ شَهْرْ، وأُمْ سَمِيرْ مَبْسُوطَه كْتِيرْ.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "3fa612f9614e21da": {
+  "text": "سَمِيرَه! صَارْلِي شَهْرْ مَا شُفْتْ أَبُوكِي بِيدَخِّنْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "c87677fa1ecee772": {
+  "text": "والله؟ مَا شَاءْ الله! وكيفو؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "3c01ee20f7a35997": {
+  "text": "مْعَصَّبْ شْوَيْ، بَسْ مْنِيحْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "7ff93f3787855840": {
+  "text": "الحمد لله! برافو عليه!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "6c70aabf2b36cb71": {
+  "text": "بَعْدْ يُومِينْ، أُمْ سَمِيرْ حَكَتْ مَعْ سَمِيرَه مَرَّه تَانْيِهْ.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "c5e5bc3184b653b2": {
+  "text": "سَمِيرَه، اِلْجَارَه آلَتْلِي إِنُّو شَافَتْ أَبُوكِي بِيدَخِّنْ وَرَا الدُّكَّانْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "66b9133c59463cb7": {
+  "text": "اِلْجَارَه؟ يِمْكِنْ هَادْ كَلَامْ فَاضِي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "3ac51e71275d4fe6": {
+  "text": "صَارْلِي سِنِهْ ساكْنِهْ بْحِيفَا.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "576b2b2361c5bc6a": {
+  "text": "لَأْ، هِيكْ سْمِعْتْ. وكَمَانْ بِأْولُو إِنُّو رِجِع يْدَخِّنْ مِنْ أُسْبُوعْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "7095ce65476590f6": {
+  "text": "رَوّْأِي، رَوّْأِي! أَنَا بَحْكِي مَعُو.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "1026bb4685e47abe": {
+  "text": "سَمِيرَه حَكَتْ مَعْ أَبُوهَا.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "3488d4dd01c0ba16": {
+  "text": "صَحّْ إِنَّكْ رْجِعْتْ تْدَخِّنْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "36d7c94345ad4503": {
+  "text": "أَنَا؟ مِينْ آلِّكْ هِيكْ؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "18f29f417c5b2f52": {
+  "text": "إِمِّي حَكَتْلِي. واِلْجَارَه شَافَتَكْ وَرَا الدُّكَّانْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ad7aadcbe73e0c08": {
+  "text": "عِيبْ عَلَى اِلْجَارَه! بس… طَيِّبْ، مَرَّه وَحْدِهْ بَسْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "732ac932e3a0238b": {
+  "text": "مَرَّه وَحْدِهْ؟ وَلَّا كول يُومْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "477ad4edf2869129": {
+  "text": "والله مَرَّه وَحْدِهْ! بَسْ كول مَرَّه بَشْرَب أَهْوِهْ، بِدِّي وَحْدِهْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "887e5f39762c70ed": {
+  "text": "يَعْنِي مَا فِي حَلّْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "20d142252c92bb4d": {
+  "text": "لَأْ، لَأَيْتْ حَلّْ!",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "b6d6957611ae4f72": {
+  "text": "شُو هُوِّهْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "e81185762ef445a2": {
+  "text": "بَطَّلْتْ أَشْرَبْ أَهْوِهْ!",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "fe148d4a8dace1db": {
+  "text": "إنْتِهْ؟ بَطَّلْتْ تِشْرَبْ أَهْوِهْ؟ مِشْ مَعْءُولْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "740eae98ed957784": {
+  "text": "آهْ. صَارْلِي يُومِينْ بَشْرَب شَاي بَسْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "dec5f70a700823cf": {
+  "text": "بْرَافُو عَلِيكْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "d2fba69f5c644c92": {
+  "text": "بَطَّلْ اِلْأَهْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3b9af810b4ff8105": {
+  "text": "رِجِع يْدَخِّنْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "57b81a2c467ba8b1": {
+  "text": "بَطَّلْ يِحْكِي مَعْ اِلْجَارَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "57755d067b9cfda8": {
+  "text": "صَارْ يْدَخِّنْ بِالْبِيتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a4b23515402327a1": {
+  "text": "مِنْ يُومِينْ، أَبُو سَمِيرْ بَطَّلْ اِلْأَهْوِهْ، ومَا رِجِع يْدَخِّنْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "a6bf2706e98c0322": {
+  "text": "أَبُو سَمِيرْ رِجِع يْدَخِّنْ؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "c7dfae25d4d5f4db": {
+  "text": "لَأْ، مَرَّه وَحْدِهْ بَسْ، وبَطَّلْ اِلْأَهْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2c342af127bedfc0": {
+  "text": "لَأْ، مَرَّه وَحْدِهْ بَسْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9f5746eeaf47d1dd": {
+  "text": "صَارْلِي سِنْتِينْ بَشْتْغِل بْحِيفَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ce5fea424b91c352": {
+  "text": "بَلَّشْتْ أَشْتْغِلْ بْحِيفَا مِنْ سِنْتِينْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7dae392a7df72f23": {
+  "text": "سْمِعْتْ إِنُّو مَجْدْ رِجِع يِلْعَبْ كَوْرَة مَعْ جِلْعَادْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6fc41056f7b0d935": {
+  "text": "صَارْلِي سَاعَه بَسْتَنَّى اِلْبَاصْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "1d6dcc6be036ca1c": {
+  "text": "صَارْلِي سِنِهْ بَشْتْغِل",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e741f6334c6c5042": {
+  "text": "صَارْلِي سِنِهْ مَا اِشْتَغَلْتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "770876d22be9ae3f": {
+  "text": "بَلَّشْتْ أَشْتْغِلْ مِنْ سِنِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "cb055e07ca195e4c": {
+  "text": "بَطَّلْتْ أَشْتْغِلْ مِنْ سِنِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a3bbef674b9aaa10": {
+  "text": "رْجِعْتْ أَشْتْغِلْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2faa78544b00f2dc": {
+  "text": "بَطَّلْتْ أَشْرَبْ أَهْوِهْ، وصَارْلِي شَهْرْ بَشْرَب شَاي بَسْ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "af5bb41a57aad893": {
+  "text": "صَارْلِي شَهْرْ مَا شْرِبْت أَهْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "26964eacf2a674b5": {
+  "text": "اِلْمُدِيرْ طَلَبْ مِنِّي أَشْتْغِلْ بالليل، وصَارْلِي أُسْبُوعْ مَا شُفْتْ حَدَا.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "3e22a492c6609d10": {
+  "text": "ضَلّْ يِشْتْغِلْ لَحَدّْ الليل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e23dfb117cdb1209": {
+  "text": "صَارْلِي سِنِهْ مَا لْعِبْتْ كَوْرَة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e1e279e153ac47e8": {
+  "text": "صَارْلِي سِنِهْ بَشْتْغِل هُونْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b88f60fba9a83cb7": {
+  "text": "صَارْلِي سِنِهْ مَا رُوحْتْ عَلَى اِلْبَحْرْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ade35553997be556": {
+  "text": "بَطَّلْ يِيجِي عَلَى إشُّغُلْ مِنْ أُسْبُوعْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fc0d2834b610d85e": {
+  "text": "لِسَّا بْتِشْتْغِلْ بْحِيفَا؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "de0fbd15929c0e0c": {
+  "text": "لِسَّا بْتِشْتْغِلِي بْحِيفَا؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "4344cd3386f3cecd": {
+  "text": "أه. صَارْلِي سِنْتِينْ بَشْتْغِل بْحِيفَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "759f61fc2171dd7c": {
+  "text": "أه. صَارْلِي سِنْتِينْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "27312bd8b3fa1ea6": {
+  "text": "إصُّبْحْ بِالْمَكْتَبْ، كَرِيمْ بِيحْكِي مَعْ جِلْعَادْ عَنْ اِلْكُورَه.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "a543672bc514465e": {
+  "text": "شُو صَارْ يُومْ السَّبْتْ بِالْمَلْعَبْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0666765c122ab059": {
+  "text": "كانْ حِلُو كْتِيرْ! ومَجْدْ رِجِع يِلْعَبْ مَعْنَا.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "2ce5b66acd8bad58": {
+  "text": "مَجْدْ؟ مِشْ كانْ بَطَّلْ يِلْعَبْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4d04f2f9bf47376c": {
+  "text": "آهْ. لِعِبْ مَعْنَا سِنْتِينْ، وبَعْدِينْ بَطَّلْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "44bdcb69716e59b9": {
+  "text": "لِيشْ بَطَّلْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "31e60a7bfa4e7eb0": {
+  "text": "كانْ مَرِيضْ شَهْرْ، وبَعْدِينْ صَارْ عِنْدُو دِرَاسِهْ كْتِيرْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "64653e1351e20153": {
+  "text": "بَسْ كول أُسْبُوعْ كانْ يِيجِي عَلَى اِلْمَلْعَبْ، ومَا كانْ يِلْعَبْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "a8082590a03d141e": {
+  "text": "ومَرَّه أَعَدْ يِحْكِي مَعِي عَنْ اِلْكُورَه سَاعَه كَامْلِهْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ae14749d6ee6aead": {
+  "text": "وْإِنْتِهْ شُو عْمِلْتْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3cd35150b850d19d": {
+  "text": "سَأَلْتُو إِزَا بِدّو يِلْعَبْ مَعْنَا مَرَّه تَانْيِهْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "272b557da3da41ec": {
+  "text": "وشُو آلَّكْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0f9a64bbe8e4597e": {
+  "text": "بَطَّلْتْ أَشْرَبْ أَهْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7f4fa2fcde3cac69": {
+  "text": "يَلَّا، بِدِّي أَسْمَعْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ab49c464513275d7": {
+  "text": "آلِّي إِنُّو خَايِفْ مَا يِلْعَبْ مْنِيحْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "d05d7d97f15f1c60": {
+  "text": "أُلْتِلُّو: مَا فِي مُشْكْلِهْ، تَعَالْ بَسْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "f3ced579d66b56be": {
+  "text": "وإِجَا؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "696132b42879d068": {
+  "text": "آهْ! مِنْ شَهْرْ رِجِع يِلْعَبْ، وهَلَّأْ صَارْ يِلْعَبْ أَحْسَنْ مِنْ أَبْل!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "67e2a09ab515b116": {
+  "text": "بْرَافُو عَلِيهْ! وأَنَا صَارْلِي سِنِهْ مَا لْعِبْتْ كَوْرَة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d47069763171e2af": {
+  "text": "طَيِّبْ، بَجِي!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b7604dc74d954d25": {
+  "text": "مَجْدْ بَطَّلْ يِلْعَبْ، بَسْ كانْ يِيجِي عَلَى اِلْمَلْعَبْ كول أُسْبُوعْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "03b6fb17a8d2eb67": {
+  "text": "أُلْتِلُّو: مَا فِي مُشْكْلِهْ، تَعَالْ بَسْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "53bc234c7ae9ec02": {
+  "text": "أُلْتِلُّو إِنِّي خَايِفْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "90b2d985c49f3d2c": {
+  "text": "سَأَلْتُو إِزَا بِدّو أَهْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6b7dee4a016740fa": {
+  "text": "أُلْتِلُّو مَا يِيجِي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f358d93bd5ceecfa": {
+  "text": "لِيشْ مَجْدْ بَطَّلْ يِلْعَبْ كَوْرَة؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "0fce00fd7e9c8ba2": {
+  "text": "لَأَنُّو كانْ مَرِيضْ، وبَعْدِينْ صَارْ عِنْدُو دِرَاسِهْ كْتِيرْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3da2de889ff4b3d8": {
+  "text": "كانْ مَرِيضْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "890031fb22f790b9": {
+  "text": "اِلْكُمْبْيوتِرْ صَارْلُو يُومِينْ مِشْ شَغَّالْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ea3df152a977f975": {
+  "text": "رِجِع اِلْوَاي فَاي يِشْتْغِلْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ceff63c688abf61e": {
+  "text": "يَا جَمَاعَه، اِلْوَاي فَاي مِشْ شَغَّالْ!",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "60d03d40215b74d8": {
+  "text": "أه. صَارْلُو سَاعَه مِشْ شَغَّالْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4dca76786123492e": {
+  "text": "صَارْلِي سَاعَه بَسْتَنَّى اِلْبَاصْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "80a692d796625979": {
+  "text": "سَاعَه؟ وكَرِيمْ مَوْجُودْ؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "039feaee6e7c4f1a": {
+  "text": "لَأْ، مِشْ مَوْجُودْ. هُوِّهْ بِالْبِيتْ اِلْيومْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "adb614a6b6d8522d": {
+  "text": "يَا رَبّْ يِيجِي بْسُرْعَه! عِنْدِي اِجْتِمَاعْ بَعْدْ سَاعَه.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "739891766afead1c": {
+  "text": "رَوّْأِي، لَأَيْتْ حَلّْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fcc8b934299cc65f": {
+  "text": "شُو أَصْدَكْ؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "7faa634c293695c5": {
+  "text": "شُو أَصْدِكْ؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "5dcf5cd1e013abb5": {
+  "text": "أَصْدِي، مْنِشْتْغِلْ مِنْ إلْبيتْ اِلْيومْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b1a2901807f09539": {
+  "text": "واِلْاِجْتِمَاعْ؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "d200a2cdd7f15cd3": {
+  "text": "مْنِعْمَلْ اِلْاِجْتِمَاعْ بِالتِّلِفُونْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c4cc274dd04bea93": {
+  "text": "فِكْرَه حِلْوِهْ! يَلَّا، كُلْنا عَلَى إلْبيتْ!",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "7e5e3e1490ba6767": {
+  "text": "اِلْوَاي فَاي صَارْلُو سَاعْتِينْ مِشْ شَغَّالْ، ورَنَا عِنْدْهَا اِجْتِمَاعْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "69febde56efdb121": {
+  "text": "أَلُو؟ شُو صَارْ مَعْ اِلْوَاي فَاي؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a6d488cefa6466ed": {
+  "text": "صَارْلُو سَاعْتِينْ مِشْ شَغَّالْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d2963aae25cd3b5b": {
+  "text": "شُفْتْ، شُو اِسْمُو، اِلْإِشِي اللي جَنْبْ اِلْبَابْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2cadafb973be6d59": {
+  "text": "مَا فْهِمْتْ عَلِيكْ. شُو أَصْدَكْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f2c16a2da6e51716": {
+  "text": "يَا جَمَاعَه!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "461aa75e0b1a8178": {
+  "text": "أَصْدِي، اِلْإِشِي اللي فِيهْ ضَو أَخْضَرْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "01eb43feb79e5215": {
+  "text": "أه. فْهِمْتْ! الضَّو مِشْ شَغَّالْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e6c79c8ff4d981f0": {
+  "text": "طَيِّبْ، بَجِي بَعْدْ سَاعَه، وبَشُوفْ شُو اِلْمُشْكْلِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "be6cca6ab55215e8": {
+  "text": "فِكْرَه حِلْوِهْ! بْشُوفَكْ بَعْدْ سَاعَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "49744903f8fb6971": {
+  "text": "اِلْوَاي فَاي بَطَّلْ يِشْتْغِلْ مِنْ إصُّبْحْ، بَسْ هَلَّأْ رِجِع يِشْتْغِلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9e4f3a65f4ca73f0": {
+  "text": "صَارْلُو سَاعَه مِشْ شَغَّالْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6dfec978f4bac717": {
+  "text": "تِلِفُونِي صَارْلُو أُسْبُوعْ مِشْ شَغَّالْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "433ffcb0e354b8f8": {
+  "text": "يَا جَمَاعَه، اِلْاِجْتِمَاعْ بَعْدْ سَاعَه!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "40050063c8a99c01": {
+  "text": "لَأَيْتْ حَلّْ، مْنِعْمَلْ اِلْاِجْتِمَاعْ بِالتِّلِفُونْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0e135a73e2e6b11b": {
+  "text": "اِلْوَاي فَاي رِجِع يِشْتْغِلْ؟",
+  "model": "eleven_v3",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "60236af8b18af8d2": {
+  "text": "أه. رِجِع يِشْتْغِلْ مِنْ سَاعَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "49239999d983b3b9": {
+  "text": "لَأْ، لِسَّا مِشْ شَغَّالْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3fa32f9aa8f2cf86": {
+  "text": "جِلْعَادْ حَكَالِي إِنُّو صَارْلُو سْنِينْ بِيحْكِي عَرَبي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8a4ae8ab614b476b": {
+  "text": "سَأَلْنِي إِزَا صَارْلِي سِنِهْ سَاكِنْ بْحِيفَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "42d1e7b971938ac9": {
+  "text": "أُخْتِي صَارِلْهَا سِنْتِينْ بْتِعْزِفْ عُودْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "de240b6e4bf730b3": {
+  "text": "أَبُوي بَطَّلْ يْدَخِّنْ مِنْ سِنِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1fe4e6f3cd18cb0e": {
+  "text": "طَلَبْتْ مِنُّو يِيجِي مَعِي عَلَى اِلْبَحْرْ، بَسْ آلِّي إِنُّو بَطَّلْ يْرُوحْ عَلَى اِلْبَحْرْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "27e22b0b48e94eb9": {
+  "text": "والله زَمَانْ! مِنْ زَمَانْ مَا شُفْتِكْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2fcc05fbb891b359": {
+  "text": "صَارْلِي أُسْبُوعْ مَا شُفْتْ جُودِي.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "7663926015e6b46b": {
+  "text": "أَعَدْتْ أَحْكِي مَعْ سَمِيرَه سَاعْتِينْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "50dd5c00032db414": {
+  "text": "صَارْلُو أُسْبُوعْ مَا إِجَا عَلَى إشُّغُلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "67c20af951b7941c": {
+  "text": "رْجِعْتْ أَشْرَبْ أَهْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "48042d584d4f6cfc": {
+  "text": "أَدِّيش صَارْلَكْ بْتِعْزِفْ عُودْ؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "f9c3a8dec54c0cb0": {
+  "text": "أَدِّيش صَارْلِكْ بْتِعْزْفِي عُودْ؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh"
+ },
+ "d8a64815cd4c64e4": {
+  "text": "صَارْلِي سِنْتِينْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "af41319b9ef4294e": {
+  "text": "آخِرْ مَرَّه رُوحْتْ عَلَى عَكَّا كانْ مِنْ سِنِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "cde1efceaaace038": {
+  "text": "إِيمْتَى آخِرْ مَرَّه رُوحْتْ عَلَى اِلْبَحْرْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f5a8cbe83d6d6f4a": {
+  "text": "إِيمْتَى آخِرْ مَرَّه رُحْتِي عَلَى اِلْبَحْرْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c40f08ff873ee65b": {
+  "text": "مِنْ فَتْرَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fd74141466e324f6": {
+  "text": "شِيرْ وأُمْ سَمِيرْ آعْدين بِالْبِيتْ بْعَكَّا.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "cf944226f1d0e884": {
+  "text": "يَا شِيرْ، إِنْتِ بْتِحْكِي عَرَبي مْنِيحْ كْتِيرْ! أَدِّيش صَارْلِكْ بْتِتْعَلَّمِي؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "a41158095b62ffd7": {
+  "text": "صَارْلِي سِنْتِينْ. بَلَّشْتْ أَتْعَلَّمْ بِالْجَامْعَه.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "f26d9b5200c20f43": {
+  "text": "وكِيفْ كانْ بِالْأَوَّلْ؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "da59de46659073d8": {
+  "text": "بِالْأَوَّلْ مَا فْهِمْتْ إِشِي. أُلْت لْسَمِيرَه: اِحْكِي شْوَيْ شْوَيْ!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "a65bd4fcdd4cc6b3": {
+  "text": "وبَعْدِينْ؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "9dfe631cc3bb73b0": {
+  "text": "بَعْدْ سِنِهْ صِرْتْ أَحْكِي مَعْ سَمِيرَه بِالْعَرَبِي.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "d83544dad79993ab": {
+  "text": "وهَلَّأْ؟ لِسَّا بْتِتْعَلَّمِي؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "e89b6b25784af06f": {
+  "text": "أه. كول يُومْ. وهَلَّأْ عَمْ بَشْتْغِل بِالْمُسْتَشْفَى، وبَحْكِي عَرَبي مَعْ النَّاسْ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "ce95e3c062918d5c": {
+  "text": "مَا شَاءْ الله! صرتي ممرّضة؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "af46fc465413e47a": {
+  "text": "لِسَّا لَأْ، بَسْ بَعْدْ سِنِهْ بْصِيرْ مْمَرِّضَه.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "12378d6908279170": {
+  "text": "يَا رَبّْ! وسَمِيرَه كَمَانْ؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "a32a6728dc189b0c": {
+  "text": "بَطَّلْتْ أَشْرَبْ أَهْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "af14b16911a303e7": {
+  "text": "صَارْلِي سَاعَه بَسْتَنَّى.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "6cd8d86e52e5d94f": {
+  "text": "أه. سَمِيرَه كَمَانْ بْتِشْتْغِلْ مَعِي.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "4f1c6568738952e0": {
+  "text": "وكول مَرَّه مَا بَعْرِفْ إِشِي، سَمِيرَه بِتْسَاعِدْنِي.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "6edd7585c68add8e": {
+  "text": "وسَمِيرَه؟ صَارَتْ تِحْكِي عِبْرَانِي؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "e3d5e5ee4e6b138b": {
+  "text": "آهْ! صَارِلْهَا سِنِهْ بْتِتْعَلَّمْ عِبْرَانِي مَعِي.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "1d996a0a50773352": {
+  "text": "وأُمْ سَمِيرْ مَبْسُوطَه كْتِيرْ.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "7b92d312c9e94eb8": {
+  "text": "بَلَّشْتْ أَتْعَلَّمْ عَرَبي بِالْجَامْعَه، وبَعْدْ سِنِهْ صِرْتْ أَحْكِي مَعْ سَمِيرَه.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "405a4e5cec532f45": {
+  "text": "عَمْ بَشْتْغِل بِالْمُسْتَشْفَى.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "15efa368cea14e13": {
+  "text": "بَطَّلْتْ أَشْتْغِلْ بِالْمُسْتَشْفَى.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6165c52adc0ca784": {
+  "text": "صَارْلِي سِنِهْ مَا اِشْتَغَلْتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bf65af3951d94389": {
+  "text": "بَلَّشْتْ أَشْتْغِلْ بِالْمَطْعَمْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f40b63ec78e186f7": {
+  "text": "أَدِّيش صَارْلَكْ بْتِتْعَلَّمْ عَرَبي؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "16263b80b82570cf": {
+  "text": "أَدِّيش صَارْلِكْ بْتِتْعَلَّمِي عَرَبي؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "b1a1d3e210dd962f": {
+  "text": "صَارْلِي سِنِهْ بِتْعَلَّمْ عَرَبي، وصِرْتْ أَحْكِي مَعْ النَّاسْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "000041f28ad1e3a4": {
+  "text": "والله زَمَانْ! مِنْ زَمَانْ مَا شُفْتَكْ! كِيفَكْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "0dc906ca7cf29238": {
+  "text": "والله زَمَانْ! مِنْ زَمَانْ مَا شُفْتِكْ! كِيفِكْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "6b7dcda7a1dbe4be": {
+  "text": "منيح، الحمد لله! صارلي فترة مشغول كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "be663eee83a3eb65": {
+  "text": "منيحة، الحمد لله! صارلي فترة مشغولة كتير.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "d866b1617c9fb8e5": {
+  "text": "وصِرْتْ تِحْكِي عَرَبي مْنِيحْ! أَدِّيش صَارْلَكْ بْتِتْعَلَّمْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "fdf3bb07b4d3295f": {
+  "text": "وصِرْتِي تِحْكِي عَرَبي مْنِيحْ! أَدِّيش صَارْلِكْ بْتِتْعَلَّمِي؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "67fb41fc137124d1": {
+  "text": "بْرَافُو! وشُو فِي جْدِيدْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "d6a8f69af98e4fd6": {
+  "text": "بَطَّلْتْ اِلْكُورَه مِنْ سِنِهْ، وبَلَّشْتْ أَتْعَلَّمْ عُودْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4174ec35cbc2fc03": {
+  "text": "عُودْ؟ جُودِي كَمَانْ صَارِلْهَا شَهْرْ بْتِتْعَلَّمْ عُودْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "608fc8ef4c996eb9": {
+  "text": "أه. جُودِي حَكَتْلِي. آلَتْلِي إِنُّو بْتِعْزِفْ كول يُومْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c66e562dfc390cf9": {
+  "text": "وشُو عِنْدَكْ يُومْ السَّبْتْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "505f4f7f159bb9d3": {
+  "text": "وشُو عِنْدِكْ يُومْ السَّبْتْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "d16ab858fb7f04e4": {
+  "text": "بِدِّي أَرُوحْ عَلَى اِلْبَحْرْ مَعْ اِلْعِيلِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ab122f9a62a20d3b": {
+  "text": "حِلُو! أَنَا كَمَانْ بِدِّي أَرُوحْ، بَسْ سَيَّارْتِي خَرْبَانِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "42edb34a7934d8b3": {
+  "text": "أَدِّيش صَارِلْهَا خَرْبَانِهْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "954c5be7443a2465": {
+  "text": "صَارِلْهَا أُسْبُوعْ، وكول يُومْ بَسْتَنَّى اِلْبَاصْ سَاعَه!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "6ad39e5c7d52ab2e": {
+  "text": "لَأَيْتْ حَلّْ! بَوَصّْلِكْ أَنَا يُومْ السَّبْتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "91833165ba6b03aa": {
+  "text": "عَنْ جَدّْ؟ شكرا كْتِيرْ! إِيمْتَى مِنْرُوحْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "4ffed2967fdc1954": {
+  "text": "مِنْرُوحْ إصُّبْحْ، السَّاعَه تِسْعَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a9f466964dcae7b8": {
+  "text": "تَمَامْ! بْشُوفَكْ يُومْ السَّبْتْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "91b4883e76563fb2": {
+  "text": "تَمَامْ! بْشُوفِكْ يُومْ السَّبْتْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ }
+}

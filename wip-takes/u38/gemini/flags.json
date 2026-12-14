@@ -1,0 +1,596 @@
+[
+ {
+  "key": "1cf700e23f400920",
+  "ar": "اشتقتلها",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "اشتقتلها",
+    "heard": "ishta'talaha",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "eb422b36be1f8d21",
+  "ar": "اشتقتلها لإمّي.",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "اشتقتلها",
+    "heard": "ishta'talaha",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "8b2cb44f18c06145",
+  "ar": "قلتلّك",
+  "problems": [
+   0.95,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "قلتلّك",
+    "heard": "altellek",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "قلتلّك",
+    "heard": "ultillik",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "de5e093e852d89b3",
+  "ar": "جودي؟ اشتقتلها كتير.",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "اشتقتلها",
+    "heard": "ishta'talaha",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "اشتقتلها",
+    "heard": "ishta'talha",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "8fda676c11c319bc",
+  "ar": "مرحبا! صارلي زمان ما شفتك!",
+  "problems": [
+   0.85,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "شفتك",
+    "heard": "shuftek",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a3579848838669d6",
+  "ar": "إنتَ زعلان منّي؟",
+  "problems": [
+   0.7,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "إنتَ",
+    "heard": "inti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "4840dc2b3a04e509",
+  "ar": "ليش زعلانة؟ إنتِ زعلانة منّي؟",
+  "problems": [
+   0.7,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "زعلانة",
+    "heard": "za3lani",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "زعلانة",
+    "heard": "za'laani",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "cc82cacc54e2577f",
+  "ar": "زعلان منّو",
+  "problems": [
+   0.6,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "زعلان",
+    "heard": "za3len",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "زعلان",
+    "heard": "za'leen",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "8e1fe2ef7daa23b1",
+  "ar": "إنتَ زعلان منّي؟",
+  "problems": [
+   0.7,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "إنتَ",
+    "heard": "inti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "ea22787a69827ca2",
+  "ar": "إنتِ زعلانة منّي؟",
+  "problems": [
+   0.6,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "زعلانة",
+    "heard": "za3lani",
+    "kind": "taa_marbuta"
+   },
+   {
+    "word": "زعلانة",
+    "heard": "za'laani",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a7b0bd73baf2e740",
+  "ar": "شو مالك؟ إنتَ زعلان؟",
+  "problems": [
+   0.8,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "إنتَ",
+    "heard": "inti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "fdbe4537fa075cd4",
+  "ar": "لا، مش زعلان. بس زهقان من الشغل.",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "ash-shaghal",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "زعلان",
+    "heard": "za'leen",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "47bcd1b1e0bc1f29",
+  "ar": "شير قالت السرّ لكلّ الناس.",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "قالت",
+    "heard": "'alt",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "قالت",
+    "heard": "alt",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "11c347ba6fc829c0",
+  "ar": "لأنّو شير قالت السرّ لكلّ الناس.",
+  "problems": [
+   0.7,
+   0.7
+  ],
+  "trusted": [
+   {
+    "word": "قالت",
+    "heard": "'alt",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "قالت",
+    "heard": "alt",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "5155e80c8fe71df5",
+  "ar": "شير! شو مالِك؟",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "مالِك",
+    "heard": "malak",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "مالك",
+    "heard": "malak",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "806bf000d078f703",
+  "ar": "معك حق. بكرا بحكي معها.",
+  "problems": [
+   0.9,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "معك",
+    "heard": "ma'ek",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "حق",
+    "heard": "haq",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "c28d1ab4343449d9",
+  "ar": "كريم زهقان من الشغل، ورنا متضايقة منّو.",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "الشغل",
+    "heard": "ash-shaghal",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "ورنا",
+    "heard": "warna",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "7bdb6e0a0ffc0675",
+  "ar": "أنا مشتاق لإمّي.",
+  "problems": [
+   1,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "لإمّي",
+    "heard": "li-ummi",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "لإمي",
+    "heard": "li'ummi",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "مشتاق",
+    "heard": "mushtaaqun",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "2955b9ab181ba3b8",
+  "ar": "بعرف. وأنا كنت متضايقة كلّ الليل.",
+  "problems": [
+   0.7,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kūl",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كل",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a886d7b59172ce1c",
+  "ar": "شير قالت مش قصدها، وتصالحنا.",
+  "problems": [
+   0.85,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "قالت",
+    "heard": "'alt",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "قالت",
+    "heard": "alt",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "قصدها",
+    "heard": "asadha",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "e5e26548fb96dd78",
+  "ar": "أنا مشتاق لإمّي.",
+  "problems": [
+   0.95,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "لإمّي",
+    "heard": "li'ummī",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "لإمي",
+    "heard": "li'ummi",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "مشتاق",
+    "heard": "muštāqun",
+    "kind": "qaf"
+   },
+   {
+    "word": "مشتاق",
+    "heard": "mushtaaqun",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "1f7afefd1d983f06",
+  "ar": "إنتَ كمان مشتاق لإمّك؟",
+  "problems": [
+   0.95,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "مشتاق",
+    "heard": "mishtaa'u",
+    "kind": "msa_ending"
+   },
+   {
+    "word": "لإمّك",
+    "heard": "li-ummak",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "إنت",
+    "heard": "inti",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "لإمك",
+    "heard": "li'ummak",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "مشتاق",
+    "heard": "mushtaaqu",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "84d78dedb70a7d21",
+  "ar": "إنتِ كمان مشتاقة لإمّك؟",
+  "problems": [
+   0.95,
+   1
+  ],
+  "trusted": [
+   {
+    "word": "لإمّك",
+    "heard": "li-ummik",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "لإمك",
+    "heard": "li'ummik",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "مشتاقة",
+    "heard": "mishtaaqa",
+    "kind": "qaf"
+   },
+   {
+    "word": "مشتاقة",
+    "heard": "mushtaaqatu",
+    "kind": "qaf"
+   }
+  ]
+ },
+ {
+  "key": "40a0f2a1895756fe",
+  "ar": "إنتَ زعلان منّي؟",
+  "problems": [
+   0.8,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "إنتَ",
+    "heard": "inti",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "إنت",
+    "heard": "inti",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "زعلان",
+    "heard": "za'lam",
+    "kind": "wrong_consonant"
+   }
+  ]
+ },
+ {
+  "key": "7029fe04c02e1f0a",
+  "ar": "أنا مستحي. كلّ الناس هون.",
+  "problems": [
+   0.8,
+   0.6
+  ],
+  "trusted": [
+   {
+    "word": "كلّ",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كل",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "e8c4643b12422a74",
+  "ar": "آه، قاعدة قدّام. وكلّنا فخورين فيك.",
+  "problems": [
+   0.95,
+   0.9
+  ],
+  "trusted": [
+   {
+    "word": "قاعدة",
+    "heard": "a'eedu",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": []
+ },
+ {
+  "key": "a75bb8952c0ac6e7",
+  "ar": "بعد ما خلّص مجد، كلّ الناس قالوا: برافو!",
+  "problems": [
+   0.9,
+   0.8
+  ],
+  "trusted": [
+   {
+    "word": "قالوا",
+    "heard": "aalu-a",
+    "kind": "wrong_vowel"
+   },
+   {
+    "word": "كل",
+    "heard": "kool",
+    "kind": "wrong_vowel"
+   }
+  ],
+  "weak": [
+   {
+    "word": "برافو",
+    "heard": "gravo",
+    "kind": "wrong_consonant"
+   }
+  ]
+ }
+]

@@ -1,0 +1,210 @@
+[
+ {
+  "key": "f559dd3fef2bb4be",
+  "gender": "f",
+  "speaker": "shir",
+  "ar": "سميرة! اشتقتلِّك كتير، وين كنتي؟",
+  "heTranslit": "סַמִירַה! אִשְתַאְתִלִּכּ כְּתִיר, וֵין כֻּנְתִי?",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "tha": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "5d30aa2d7db5264e",
+  "gender": "m",
+  "speaker": "karim",
+  "ar": "أنا مشتاق لإمّي، صارلي شهر ما شفتها.",
+  "heTranslit": "אַנַא מִשְתַאא לְאִמִּי, צַארְלִי שַהְר מַא שֻפְתְהַא.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "82397382a6b30ec0",
+  "gender": "m",
+  "ar": "حكيتلها سرّ، وهي قالت لكلّ الناس.",
+  "heTranslit": "חַכֵּיתִלְהַא סִרּ, וּהִיֶּה אָאלַת לְכֻּלּ אִנַּאס.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "7e04a8edd9cbcd4a",
+  "gender": "m",
+  "ar": "بدّي أكون صريح معك.",
+  "heTranslit": "בִּדִּי אַכּוּן צַרִיח מַעַכּ.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "tha": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "5d5c85e6c54cecac",
+  "gender": "f",
+  "ar": "بدّي أكون صريحة معك.",
+  "heTranslit": "בִּדִּי אַכּוּן צַרִיחַה מַעַכּ.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "tha": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "47bcd1b1e0bc1f29",
+  "gender": "m",
+  "ar": "شير قالت السرّ لكلّ الناس.",
+  "heTranslit": "שִׁיר אָאלַת אִסִּרּ לְכֻּלּ אִנַּאס.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "89b38b0d77281541",
+  "gender": "f",
+  "speaker": "shir",
+  "ar": "سميرة... جبتلِّك قهوة.",
+  "heTranslit": "סַמִירַה... גִ'בְּתִלִּכּ אַהְוֶה.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "a68f76cb99393b56",
+  "gender": "f",
+  "speaker": "samira",
+  "ar": "كريم، بدّي أكون صريحة معك.",
+  "heTranslit": "כַּרִים, בִּדִּי אַכּוּן צַרִיחַה מַעַכּ.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "tha": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "e5e26548fb96dd78",
+  "gender": "m",
+  "speaker": "gilad",
+  "ar": "أنا مشتاق لإمّي.",
+  "heTranslit": "אַנַא מִשְתַאא לְאִמִּי.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "dcd6aba711f9ad5e",
+  "gender": "m",
+  "speaker": "gilad",
+  "ar": "إمّي بحيفا، وأنا مشتاق لها كتير.",
+  "heTranslit": "אִמִּי בְּחֵיפַא, וּאַנַא מִשְתַאא לְהַא כְּתִיר.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "47a5da84beb1d274",
+  "gender": "m",
+  "ar": "جلعاد مشتاق لإمّو، بس قلقان من الشغل.",
+  "heTranslit": "גִ'לְעַאד מִשְתַאא לְאִמּוֹ, בַּס אַלְאַאן מִן אִשֻּׁע'וֹל.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "1f7afefd1d983f06",
+  "gender": "m",
+  "speaker": "gilad",
+  "ar": "إنتَ كمان مشتاق لإمّك؟",
+  "heTranslit": "אִנְתֶה כַּמַאן מִשְתַאא לְאִמַּכּ?",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "84d78dedb70a7d21",
+  "gender": "m",
+  "speaker": "gilad",
+  "ar": "إنتِ كمان مشتاقة لإمِّك؟",
+  "heTranslit": "אִנְתִ כַּמַאן מִשְתַאאַה לְאִמִּכּ?",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "dbbd32ee1210de97",
+  "gender": "m",
+  "ar": "إنتِ مشتاقة؟",
+  "heTranslit": "אִנְתִ מִשְתַאאַה?",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "fca982d912560882",
+  "gender": "f",
+  "speaker": "shir",
+  "ar": "بالنسبة إلي، صحبتنا أحسن من أيّ إشي.",
+  "heTranslit": "בִּנִּסְבֶּה אִלִי, צֻחְבִּתְנַא אַחְסַן מִן אַיּ אִשִי.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "tha": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "a75bb8952c0ac6e7",
+  "gender": "f",
+  "speaker": "narrator",
+  "ar": "بعد ما خلّص مجد، كلّ الناس قالوا: برافو!",
+  "heTranslit": "בַּעְד מַא חַ'לַּץ מַג'ְד, כֻּלּ אִנַּאס אָאלוּ: בְּרַאפוֹ!",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "respell": true
+  }
+ }
+]

@@ -454,3 +454,50 @@ describe('introducedIdsAt', () => {
     expect(review.has('w.future')).toBe(false);
   });
 });
+
+describe('introducedIdsAt with extension lessons (ADR 0035 §3)', () => {
+  // u02 has two path lessons and two extension lessons (u02.l3, u02.l4); u03 has one of each.
+  const order = ['u01.l1', 'u02.l1', 'u02.l2', 'u03.l1'];
+  const extraLessons = ['u02.l3', 'u02.l4', 'u03.l2'];
+  const lex = {
+    'w.early': { id: 'w.early', introducedIn: 'u01.l1' },
+    'w.unit_end': { id: 'w.unit_end', introducedIn: 'u02.l2' },
+    'w.next_unit': { id: 'w.next_unit', introducedIn: 'u03.l1' },
+    'w.receipt': { id: 'w.receipt', introducedIn: 'u02.l3' },
+    'w.second_extra': { id: 'w.second_extra', introducedIn: 'u02.l4' },
+    'w.other_unit_extra': { id: 'w.other_unit_extra', introducedIn: 'u03.l2' },
+  };
+  type Over = Partial<Pick<Parameters<typeof introducedIdsAt>[0], 'exercises' | 'exerciseIndex' | 'learned'>>;
+  const ids = (lessonId: string, over: Over = {}) =>
+    [...introducedIdsAt({ lexicon: lex, lessonOrder: order, lessonId, exercises: [], exerciseIndex: 0, extraLessons, ...over })].sort();
+
+  it('an extension lesson counts the whole path of its unit, and nothing after it', () => {
+    expect(ids('u02.l3')).toEqual(['w.early', 'w.unit_end']);
+  });
+
+  it('an extension lesson counts the extension lessons before it in its unit, and its own word once its card is shown', () => {
+    const exercises = [{ kind: 'tip_card' }, { kind: 'intro_card', item: 'w.second_extra' }];
+    expect(ids('u02.l4', { exercises, exerciseIndex: 0 })).toEqual(['w.early', 'w.receipt', 'w.unit_end']);
+    expect(ids('u02.l4', { exercises, exerciseIndex: 1 })).toEqual(['w.early', 'w.receipt', 'w.second_extra', 'w.unit_end']);
+  });
+
+  it('an extension lesson does not count the extension words of another unit', () => {
+    expect(ids('u03.l2')).toEqual(['w.early', 'w.next_unit', 'w.unit_end']);
+  });
+
+  it('a path lesson, a checkpoint and a review do not count an extension word the learner has not learned', () => {
+    expect(ids('u03.l1')).toEqual(['w.early', 'w.unit_end']);
+    expect(ids('checkpoint.u02')).toEqual(['w.early', 'w.unit_end']);
+    expect(ids('review.2026-12-14')).toEqual(['w.early', 'w.next_unit', 'w.unit_end']);
+  });
+
+  it('an extension word the learner has learned counts in a later lesson and in a review', () => {
+    const learned = (id: string) => id === 'w.receipt';
+    expect(ids('u03.l1', { learned })).toEqual(['w.early', 'w.receipt', 'w.unit_end']);
+    expect(ids('review.2026-12-14', { learned })).toEqual(['w.early', 'w.next_unit', 'w.receipt', 'w.unit_end']);
+  });
+
+  it('a learned path word of a later lesson still does not count', () => {
+    expect(ids('u02.l1', { learned: () => true })).not.toContain('w.next_unit');
+  });
+});

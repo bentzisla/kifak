@@ -1,0 +1,162 @@
+[
+ {
+  "key": "4c2dddbd87bb4edb",
+  "take": 1,
+  "file": "4c2dddbd87bb4edb.t1.mp3",
+  "text": "يلّا بسرعة، وإلّا مْنِتْأَخَّرْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:39:52.132Z"
+ },
+ {
+  "key": "68f11fde8c5d85c2",
+  "take": 1,
+  "file": "68f11fde8c5d85c2.t1.mp3",
+  "text": "يا ريتْ! لو رْبِحْتْ، بسافر برّا البلاد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:39:53.761Z"
+ },
+ {
+  "key": "3506abd706b4b4fe",
+  "take": 1,
+  "file": "3506abd706b4b4fe.t1.mp3",
+  "text": "لو رْبِحْتْ، بسافر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:39:54.711Z"
+ },
+ {
+  "key": "15d8c8155e389d12",
+  "take": 1,
+  "file": "15d8c8155e389d12.t1.mp3",
+  "text": "بس تعال بكّير، وإلّا مْنِتْأَخَّرْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:39:56.029Z"
+ },
+ {
+  "key": "8b7704cbb3428624",
+  "take": 1,
+  "file": "8b7704cbb3428624.t1.mp3",
+  "text": "بس تَعَالِي بكّير، وإلّا مْنِتْأَخَّرْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:39:57.305Z"
+ },
+ {
+  "key": "af6ceaceb1495d8a",
+  "take": 1,
+  "file": "af6ceaceb1495d8a.t1.mp3",
+  "text": "رْبِحْتْ جَايْزِهْ؟ والله حَظَّكْ حِلُو!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:39:58.750Z"
+ },
+ {
+  "key": "ab31a91a903e15ec",
+  "take": 1,
+  "file": "ab31a91a903e15ec.t1.mp3",
+  "text": "أَنَا؟ رْبِحْتْ؟ والله مَا توأّعتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:40:00.944Z"
+ },
+ {
+  "key": "f8384828e299837e",
+  "take": 1,
+  "file": "f8384828e299837e.t1.mp3",
+  "text": "رْبِحْتْ اِلْجَايْزِهْ اِلْأْولَى؟ والله مَا توأّعتْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:40:02.673Z"
+ },
+ {
+  "key": "e3d40c1c20626d91",
+  "take": 1,
+  "file": "e3d40c1c20626d91.t1.mp3",
+  "text": "حْلِمْتْ إِنِّي رْبِحْتْ باللوتو، وإشْتَرَيْتْ بِيتْ عَلَى اِلْبَحْرْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": "custom",
+  "at": "2026-12-07T08:40:04.383Z"
+ },
+ {
+  "key": "d171189f78a7041a",
+  "take": 1,
+  "file": "d171189f78a7041a.t1.mp3",
+  "text": "اَه! نْجِحْتْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:40:05.266Z"
+ },
+ {
+  "key": "49ccd89799c1dc7c",
+  "take": 1,
+  "file": "49ccd89799c1dc7c.t1.mp3",
+  "text": "اَه، نْجِحْتْ بِالْاِمْتِحَانْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:40:06.406Z"
+ },
+ {
+  "key": "a15fd3991f970542",
+  "take": 1,
+  "file": "a15fd3991f970542.t1.mp3",
+  "text": "والله مَا توأّعتْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-07T08:40:07.361Z"
+ },
+ {
+  "key": "2b9cfb68b6f3e719",
+  "take": 1,
+  "file": "2b9cfb68b6f3e719.t1.mp3",
+  "text": "لو رْبِحْتْ، بشتري بيتْ على البحر.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:40:08.550Z"
+ },
+ {
+  "key": "3f866c4802557946",
+  "take": 1,
+  "file": "3f866c4802557946.t1.mp3",
+  "text": "اَه، نْجِحْتْ! والله مَا توأّعتْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:40:09.671Z"
+ },
+ {
+  "key": "61c392f136b60d37",
+  "take": 1,
+  "file": "61c392f136b60d37.t1.mp3",
+  "text": "اَه، نْجِحْتْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-07T08:40:10.438Z"
+ },
+ {
+  "key": "ec27330809743778",
+  "take": 1,
+  "file": "ec27330809743778.t1.mp3",
+  "text": "لو رْبِحْتْ باللوتو، بسافر برّا البلاد.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-07T08:40:11.633Z"
+ }
+]

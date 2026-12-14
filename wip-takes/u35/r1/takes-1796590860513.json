@@ -1,0 +1,52 @@
+[
+ {
+  "key": "5e648da7c1899938",
+  "take": 9,
+  "file": "5e648da7c1899938.t9.mp3",
+  "text": "آ، شَكَرْتُو عَلَى اِلْكْتَابْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T21:00:55.527Z"
+ },
+ {
+  "key": "5e648da7c1899938",
+  "take": 10,
+  "file": "5e648da7c1899938.t10.mp3",
+  "text": "آ، شَكَرْتُو عَلَى اِلْكْتَابْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T21:00:56.747Z"
+ },
+ {
+  "key": "5e648da7c1899938",
+  "take": 11,
+  "file": "5e648da7c1899938.t11.mp3",
+  "text": "أَ، شَكَرْتُو عَلَى اِلْكْتَابْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T21:00:58.104Z"
+ },
+ {
+  "key": "69cb019c691ad411",
+  "take": 9,
+  "file": "69cb019c691ad411.t9.mp3",
+  "text": "لَئِيتْهَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T21:00:59.074Z"
+ },
+ {
+  "key": "4147b0cf8baf61c7",
+  "take": 8,
+  "file": "4147b0cf8baf61c7.t8.mp3",
+  "text": "لَئِيتْهَا تَحْتْ اِلْكُرْسِي، بِالسَّيَّارَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-06T21:01:00.495Z"
+ }
+]

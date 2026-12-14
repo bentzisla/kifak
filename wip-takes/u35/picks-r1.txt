@@ -1,0 +1,18 @@
+# Ben 2026-12-02 17:00, u35 pick-r1, lines 1-17 (18-50 not answered yet: "עד כאן בינתיים")
+eb7065afb88a2064 -
+be5fb2875d0d129e - Ben: the vowelling בְּתַעְרְפְנִי makes no sense, so he cannot choose
+016fe20e10b2ab13 1
+f3c38fcaf5ff2bc7 - Ben: said אַלְתִלּוֹ with a patah instead of shuruk/u everywhere
+8143ca4f12c9020b 1
+38286339d2e6fa71 1
+5da26a1ed426ce91 1
+af201c0cdbf19491 1
+2d18195bfe1ba09e 2
+1dffac195330788b 1
+3da1ec78a0496627 1
+a5e4a35480299df6 1
+ad4afc6b0e59dff4 1
+0e47021b77502df3 - Ben: heard עַג'ַבְהַא instead of עַג'ַבְּהַא
+a68ba528d4748091 2
+56fc60af0b5fbf0b -
+3c1d8b4b92c6dba7 - Ben: heard אִשְתַרֵיתו

@@ -1,0 +1,127 @@
+id: u45.l3
+type: frame
+titleHe: כתוב ושבור
+newItems:
+- g.maf3ool
+- w.maktoob
+- w.maksoor
+- w.mashroob
+reviewItems:
+- c.kasart
+- c.inkasar
+- w.mamnoo3
+- w.masmooh
+- w.mashghool
+- w.kaateb
+exercises:
+- kind: intro_card
+  item: g.maf3ool
+- kind: intro_card
+  item: w.maktoob
+- kind: listen_select
+  prompt:
+    ar: شو مكتوب هون على الباب؟
+    heTranslit: שוּ מַכְּתוּבּ הוֹן עַלַא אִלְבַּאבּ?
+    speaker: karim
+  options:
+  - מה כתוב פה על הדלת?
+  - מי כתב את זה על הדלת?
+  - איפה הדלת של המשרד?
+  - מה שבור פה בדלת?
+  answer: 0
+- kind: intro_card
+  item: w.maksoor
+- kind: intro_card
+  item: w.mashroob
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مكتوب
+      heTranslit: מַכְּתוּבּ
+    he: כתוב
+  - ar:
+      ar: مكسور
+      heTranslit: מַכְּסוּר
+    he: שבור
+  - ar:
+      ar: ممنوع
+      heTranslit: מַמְנוּע
+    he: אסור
+  - ar:
+      ar: مشروب
+      heTranslit: מַשְרוּבּ
+    he: משקה
+- kind: fill_gap
+  sentence:
+    ar: الكاسة مكسورة.
+    heTranslit: אִלְכַּאסֶה מַכְּסוּרַה.
+    speaker: umm_samir
+  gapIndex: 1
+  options:
+  - مكسورة
+  - مكتوبة
+  - مشغولة
+  answer: 0
+  meaningHe: הכוס שבורה.
+  explainHe: |-
+    {ar:مكسور} (מַכְּסוּר) = שבור, מה ששברו אותו. הכוס היא נקבה, ולכן {ar:مكسورة} (מַכְּסוּרַה) = שבורה, עם {ar:ة} בסוף.
+    {ar:مكتوبة} (מַכְּתוּבֶּה) = כתובה, ו-{ar:مشغولة} (מַשְׁע'וּלֶה) = עסוקה. שתיהן בנויות אותו דבר, אבל לא מתאימות לכוס.
+- kind: tile_build
+  promptHe: מה כתוב פה?
+  answer:
+    ar: شو مكتوب هون؟
+    heTranslit: שוּ מַכְּתוּבּ הוֹן?
+  distractors:
+  - مكسور
+  - مشروب
+- kind: translate_select
+  promptHe: הטלפון שבור
+  options:
+  - ar: التلفون مكسور.
+    heTranslit: אִתִּלִפוֹן מַכְּסוּר.
+  - ar: كسرت التلفون.
+    heTranslit: כַּסַרְת אִתִּלִפוֹן.
+  - ar: التلفون مشغول.
+    heTranslit: אִתִּלִפוֹן מַשְׁע'וּל.
+  - ar: التلفون جديد.
+    heTranslit: אִתִּלִפוֹן גְ'דִיד.
+  answer: 0
+- kind: type_ar
+  promptHe: כתוב
+  answers:
+  - مكتوب
+  answersTranslit:
+  - מכתוב
+- kind: say_he_to_ar
+  promptHe: הטלפון שבור, הוא לא עובד
+  target:
+    ar: التلفون مكسور، ما بيشتغل.
+    heTranslit: אִתִּלִפוֹן מַכְּסוּר, מַא בִּישְתְע'ֵל.
+- kind: say_he_to_ar
+  promptHe: מה כתוב פה?
+  target:
+    ar: شو مكتوب هون؟
+    heTranslit: שוּ מַכְּתוּבּ הוֹן?
+- kind: speak
+  target:
+    ar: بدّي مشروب بارد.
+    heTranslit: בִּדִּי מַשְרוּבּ בַּארֵד.
+  promptHe: 'אמרו בקול: אני רוצה משקה קר.'
+- kind: speak_respond
+  questionAudio:
+    ar: شو بدّك تشرب؟ / شو بدِّك تشربي؟
+    heTranslit: שוּ בִּדַּכּ תִשְׁרַבּ? / שוּ בִּדִּכּ תִשְׁרְבִּי?
+    speaker: rana
+    byGender:
+      m:
+        ar: شو بدّك تشرب؟
+        heTranslit: שוּ בִּדַּכּ תִשְׁרַבּ?
+      f:
+        ar: شو بدِّك تشربي؟
+        heTranslit: שוּ בִּדִּכּ תִשְׁרְבִּי?
+  expected:
+  - ar: بدّي مشروب بارد.
+    heTranslit: בִּדִּי מַשְרוּבּ בַּארֵד.
+  - ar: بدّي قهوة.
+    heTranslit: בִּדִּי אַהְוֶה.
+  promptHe: 'רנא שואלת מה {תרצה|תרצי} לשתות. {ענה|עני}: משקה קר.'

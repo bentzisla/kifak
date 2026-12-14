@@ -1,3 +1,8 @@
+# The cast's relations (Ben, 2026-12-14): Abu Samir and Umm Samir are friends of Samira and Judy, not their family.
+# Samira and Judy come to them as guests and call them by their kunya (Judy says "uncle Abu Samir"); Samira's own
+# family (her grandmother in u35.l9) is not part of the cast. Every released unit is written this way (u09.l6, u21.l6,
+# u23.l6, u35.l9, u35.l13), so a new story does not make them her parents or Judy's grandparents.
+# What is still open: docs/open-items.md, D27.
 characters:
 - id: samira
   nameAr: سميرة
@@ -71,3 +76,27 @@ characters:
   gender: f
   voiceId: rana
   descriptionHe: מנהלת הצוות של כרים בחברת ההייטק בחיפה, בת 38. עבודה, ישיבות ומשוב.
+- id: abu_khalil
+  nameAr: أبو خليل
+  nameHe: אבו ח'ליל
+  gender: m
+  voiceId: abu_khalil
+  descriptionHe: חקלאי זיתים מכפר במשולש, בן 70, חבר ותיק של אבו סמיר שמוכר לו שמן זית. מדבר מהר ובמבטא כפרי (ق נשמעת k, ו-ك לפעמים č).
+- id: fadi
+  nameAr: فادي
+  nameHe: פאדי
+  gender: m
+  voiceId: fadi
+  descriptionHe: מוכר בחנות טלפונים בנצרת, בן 28, חבר של מג'ד מהשכונה. מדבר מהר ומשכנע; טלפונים, מבצעים ומחירים.
+- id: abu_nabil
+  nameAr: أبو نبيل
+  nameHe: אבו נביל
+  gender: m
+  voiceId: abu_nabil
+  descriptionHe: מכונאי בן 55 עם מוסך בנצרת, ליד הצומת. רגוע וקצת קשוח, מסביר לאט מה מצא ומה זה יעלה; מג'ד עובד אצלו בקיץ.
+- id: muna
+  nameAr: منى
+  nameHe: מונא
+  gender: f
+  voiceId: muna
+  descriptionHe: המחנכת של ג'ודי בבית הספר בחיפה, בת 40. סבלנית, מדברת ברור ולאט, ומפרגנת לתלמידים, גם לאלה שמדברים הרבה בשיעור.

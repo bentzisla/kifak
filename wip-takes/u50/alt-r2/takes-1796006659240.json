@@ -1,0 +1,74 @@
+[
+ {
+  "key": "07a88173a4b09c63",
+  "take": 1,
+  "file": "07a88173a4b09c63.t1.mp3",
+  "text": "أَانُونْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "c5e5af49014b26d6",
+  "take": 1,
+  "file": "c5e5af49014b26d6.t1.mp3",
+  "text": "اِلْمُخَالَفِهْ مِشْ حَسَبْ اِلْأَانُونْ، وأَنَا بْروح عَلَى اِلْمَحْكَمِهْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ {
+  "key": "20bddb98f5a2a5cb",
+  "take": 1,
+  "file": "20bddb98f5a2a5cb.t1.mp3",
+  "text": "عَلَى حَسَبْ اِلْأَانُونْ، لَازِمْ وَصْلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "cbbbe5bf555d062b",
+  "take": 1,
+  "file": "cbbbe5bf555d062b.t1.mp3",
+  "text": "أالَتْ: اِلْوَرَأَه اِلْأَصْلِيِّهْ مْنِيحَه، بَسْ اِلْمُعَامَلِهْ بِدْهَا خَتْمْ ومُوَافَأَه.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ {
+  "key": "a1ac885e79a6a727",
+  "take": 1,
+  "file": "a1ac885e79a6a727.t1.mp3",
+  "text": "أالَتْ: اِلْمُخَالَفِهْ مِشْ غَلَطْ. هِيكْ اِلْأَانُونْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ {
+  "key": "ccb01b10730c5d88",
+  "take": 1,
+  "file": "ccb01b10730c5d88.t1.mp3",
+  "text": "دَفَعْتْ اِلْمُخَالَفِهْ، لَأَنُّو هِيكْ اِلْأَانُونْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ {
+  "key": "f0266ec1b29afb40",
+  "take": 1,
+  "file": "f0266ec1b29afb40.t1.mp3",
+  "text": "أالَتْ: لَازِمْ خَتْمْ ومُوَافَأَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "2dcc5f4f441fed5e",
+  "take": 1,
+  "file": "2dcc5f4f441fed5e.t1.mp3",
+  "text": "أالَتْ: فِي تَأْخِيرْ بِالْبَلَدِيِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "fb3153178471a719",
+  "take": 1,
+  "file": "fb3153178471a719.t1.mp3",
+  "text": "اِلْمْوَظَّفِهْ اللي حَكِيتْ مَعْهَا أالَتْ: لَازِمْ اِلْأَصْلِي.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ }
+]

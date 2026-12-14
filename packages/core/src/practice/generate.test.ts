@@ -31,11 +31,12 @@ const GENDERS: Gender[] = ['m', 'f'];
  * `byGender`) is asked in its first form, with the first part of an "A / B" `he[0]`, else `he[0]`; any other item as is.
  * c.ilo (إلو / إلها) keeps both: إلو is c.alo's ألو؟ once normalized, so an answer could not be told apart; w.tayyeb (طيّب / طيّبة)
  * keeps both since u30's w.tayyeb_ok is طيّب, u30's w.saahbi (صاحبي / صاحبتي) since u07 has صاحبي, and u17's c.darast
- * (درست / درس) since u08's w.dars (a lesson) is درس. So does c.allah_ysalmak (الله يسلمَك / الله يسلمِك), since u35's
- * c.allah_ysallmak (الله يسلّمك, the reply to سلّملي على) is its first form once normalized.
+ * (درست / درس) since u08's w.dars (a lesson) is درس. So do u17's c.inbasatt (انبسطت / انبسط), since u44's c.inbasatt_ana
+ * is انبسطت, and c.allah_ysalmak (الله يسلمَك / الله يسلمِك), since u35's c.allah_ysallmak (الله يسلّمك, the reply to
+ * سلّملي على) is its first form once normalized.
  */
 const parts = (s: string) => s.split(' / ');
-const CLASHING = new Set(['c.ilo', 'w.tayyeb', 'w.saahbi', 'c.darast', 'c.allah_ysalmak']);
+const CLASHING = new Set(['c.ilo', 'w.tayyeb', 'w.saahbi', 'c.darast', 'c.inbasatt', 'c.allah_ysalmak']);
 /**
  * CC-X01: items whose two forms follow a third person, the thing described or the listener, never the learner, so they are
  * "A / B" items without byGender: a generated review asks every learner the same form with that form's own Hebrew and plays the
@@ -60,6 +61,35 @@ const REFERENT = [
   'w.mistanni', 'w.taale3', 'w.raaje3', 'w.msaafer',
   // u35: "I'll give it to you", "give it back to me", "I'll give it back to you": the ending follows the listener
   'c.ba3teek_yaah', 'c.rajji3li_yaah', 'c.barajji3lak_yaah',
+  // u38: feelings and character, said of the speaker, the listener or a third person; "he / she was jealous of"; "don't
+  // worry" said to a man or a woman
+  'w.mitdaayi2', 'w.ghayraan', 'w.mistihi', 'w.2al2aan', 'w.fakhoor', 'w.zahqaan',
+  'w.hazeen', 'w.mitwattir', 'w.masdoom', 'w.waathi2', 'w.hanoon', 'w.anaani', 'w.3aneed', 'w.sarii7', 'w.kazzaab',
+  'c.ghaar_min', 'c.ma_tshiil_hamm',
+  // u38 core words (2026-12-05): confused; "he / she ignored me", "encouraged me", "confused me", "treats me" (a third person)
+  'w.mlakhbat', 'c.tannashni', 'c.shajja3ni', 'c.lakhbatni', 'c.bit3aamal_ma3i',
+  // u39: an accountant, and who is responsible (the speaker, the listener or a third person)
+  'w.muhaaseb', 'w.mas2ool',
+  // u40: a fiancé(e), and who is invited; divorced, widowed, "he / she died", "he / she raised" (said of a third person)
+  'w.khateeb', 'w.ma3zoom', 'w.mtallaq', 'w.armal', 'c.maat', 'c.rabba',
+  // u41: "here, around" (said of a third person: كريم موجود؟)
+  'w.mawjood',
+  // u42: "long time no see!", said to a man or a woman (D12)
+  'c.min_zamaan_ma_shuftak',
+  // u42 core word (2026-12-05): basic, main (said of the thing described)
+  'w.asaasi',
+  // u42 core word (2026-12-14, the teacher's عايش): living, alive (the speaker, the listener or a third person)
+  'w.3aayesh',
+  // u46: right and normal (said of the thing described); you know what?, what can I tell you, allow me, go on, can you
+  // say it again?, I couldn't keep up with you (said to a man or a woman, D12)
+  'w.mazboot', 'w.tabee3i', 'c.bti3ref_shu', 'c.shu_biddi_ahkeelak', 'c.ismahli', 'c.kammil', 'c.mumkin_t3eed', 'c.ma_li7i2t_3aleik',
+  // u47: the prettiest one (a masculine or a feminine thing). Its fast, strong, light and heavy are u21's catch-up
+  // adjectives since the two met (w.saree3, w.awi, w.khafeef, w.taqeel, written there with byGender)
+  'c.ahla_waahad',
+  // u50: expired, original, official (said of a document, masculine or feminine)
+  'w.mintihi', 'w.asli', 'w.rasmi',
+  // u51: sunny, cloudy, warm, wet, dry (said of the weather or a thing); a tourist, a guide (a man or a woman)
+  'w.mshammes', 'w.mghayyem', 'w.daafi', 'w.mablool', 'w.naashef', 'w.saayeh', 'w.murshed',
 ];
 const twoForms = (i: LexiconItem) => !i.text.byGender && !hasBlank(i) && parts(i.text.ar).length > 1;
 const askedOf = (i: LexiconItem): { text: ArText; he: string } =>
@@ -296,7 +326,7 @@ describe('items written as two forms "A / B" (open item N5)', () => {
   const items = wordsAndChunks.filter((i) => twoForms(i) && !CLASHING.has(i.id));
   const stt = (ex: Exercise, transcript: string) => checkAnswer(ex, { kind: 'stt', transcript }, { addressGender: 'm', lexicon }).verdict;
 
-  it('are the chunks of u08, u14, u16-u18, the m/f words of u30 and u33, the formulas said to a listener (D12), and the catch-up items of u14-u26 (ADR 0023)', () => {
+  it('are the chunks of u08, u14, u16-u18, the m/f words of u30, u33, u35, u38, u39 and u40, the formulas said to a listener (D12), and the catch-up items of u14-u26 (ADR 0023)', () => {
     expect(wordsAndChunks.filter(twoForms).map((i) => i.id).sort()).toEqual(
       [
         'c.3aleeh', 'c.3ind_doktor', 'c.darast', 'c.fataht', 'c.fiha', 'c.haka', 'c.ilo', 'c.li3ibt', 'c.ma_booja3ni', 'c.meen_hada', 'c.nimt', 'c.sabht', 'c.shribt', 'c.shu_hada', 'c.smi3t', 'c.surt', 'c.bijannin', 'w.mumtaaz', 'w.miskeen', 'w.saahbi', 'w.majnoon',
@@ -304,7 +334,7 @@ describe('items written as two forms "A / B" (open item N5)', () => {
         'w.ndeef', 'w.wisekh', 'w.maftooh', 'w.msakkar', 'c.bidhak', 'c.babki', 'c.bkhaaf', 'c.inbasatt', 'c.tmashsheet', 'c.tarakt', 'c.inwaladt', 'c.3isht', 'c.ballasht', 'c.kammalt', 'w.dayf', 'c.3azamt',
         // CC-X01: a third person, the thing described or the listener, written as "A / B" instead of byGender
         ...REFERENT,
-        // two forms, but one is another item's Arabic, so they keep the whole text
+        // two forms, but one is another item's Arabic, so they keep the whole text (c.inbasatt is in the catch-up list above)
         'w.tayyeb', 'c.allah_ysalmak',
       ].filter((id) => lexicon[id]).sort(),
     );

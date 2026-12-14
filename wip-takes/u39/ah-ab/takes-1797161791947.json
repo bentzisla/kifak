@@ -1,0 +1,42 @@
+[
+ {
+  "key": "a57f7380568a3298",
+  "take": 1,
+  "file": "a57f7380568a3298.t1.mp3",
+  "text": "اَه، إشُّغُلْ متعب، بس بحبّ شغلي.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:28.164Z"
+ },
+ {
+  "key": "a57f7380568a3298",
+  "take": 2,
+  "file": "a57f7380568a3298.t2.mp3",
+  "text": "أَ، إشُّغُلْ متعب، بس بحبّ شغلي.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:29.589Z"
+ },
+ {
+  "key": "993a41cbe940d374",
+  "take": 1,
+  "file": "993a41cbe940d374.t1.mp3",
+  "text": "اَه، بدوّر على شغل بالصيف.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:30.824Z"
+ },
+ {
+  "key": "993a41cbe940d374",
+  "take": 2,
+  "file": "993a41cbe940d374.t2.mp3",
+  "text": "أَ، بدوّر على شغل بالصيف.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-13T11:36:31.947Z"
+ }
+]

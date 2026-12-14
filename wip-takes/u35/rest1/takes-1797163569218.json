@@ -1,0 +1,42 @@
+[
+ {
+  "key": "8984eeeb32edce2a",
+  "take": 1,
+  "file": "8984eeeb32edce2a.t1.mp3",
+  "text": "كريم! في هَدِيِّهْ إلِي ولّا لأ؟",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T12:06:04.307Z"
+ },
+ {
+  "key": "8984eeeb32edce2a",
+  "take": 2,
+  "file": "8984eeeb32edce2a.t2.mp3",
+  "text": "كريم! في هَدِيِّهْ إلِي ولّا لأ؟",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-13T12:06:05.820Z"
+ },
+ {
+  "key": "d597d0fc7b56217f",
+  "take": 1,
+  "file": "d597d0fc7b56217f.t1.mp3",
+  "text": "سميرة بعتتلي رِسالِهْ، وأُلْتِلْهَا أكيد.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-13T12:06:07.373Z"
+ },
+ {
+  "key": "d597d0fc7b56217f",
+  "take": 2,
+  "file": "d597d0fc7b56217f.t2.mp3",
+  "text": "سميرة بعتتلي رِسالِهْ، وأُلْتِلْهَا أكيد.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-13T12:06:09.217Z"
+ }
+]

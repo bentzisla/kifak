@@ -1,0 +1,111 @@
+[
+ {
+  "key": "139865b5dfdb5e62",
+  "gender": "m",
+  "speaker": "majd",
+  "ar": "أنا كمان بدّي مصلحة لحالي، زيّ أبو سمير!",
+  "heTranslit": "אַנַא כַּמַאן בִּדִּי מַצְלַחַה לַחַאלִי, זַיּ אַבּוּ סַמִיר!",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "tha": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "4a948e446943e309",
+  "gender": "m",
+  "speaker": "gilad",
+  "ar": "لقيت شغل جديد، والمعاش منيح.",
+  "heTranslit": "לַאֵית שֻׁע'וֹל גְ'דִיד, וּאִלְמַעַאש מְנִיח.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "d67aa72ddadba220",
+  "gender": "m",
+  "ar": "شغل جديد.",
+  "heTranslit": "שֻׁע'וֹל גְ'דִיד.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "16ad429b40bf916c",
+  "gender": "m",
+  "speaker": "gilad",
+  "ar": "لقيت شغل جديد بحيفا.",
+  "heTranslit": "לַאֵית שֻׁע'וֹל גְ'דִיד בְּחֵיפַא.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "30ca0a96aa9b0909",
+  "gender": "m",
+  "ar": "لقيت شغل جديد.",
+  "heTranslit": "לַאֵית שֻׁע'וֹל גְ'דִיד.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "efe90dcf43218038",
+  "gender": "m",
+  "speaker": "majd",
+  "ar": "بدّي مصلحة لحالي... شو رأيك؟",
+  "heTranslit": "בִּדִּי מַצְלַחַה לַחַאלִי... שוּ רַאְיַכּ?",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "tha": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "119694e0b9fbe9ee",
+  "gender": "m",
+  "speaker": "majd",
+  "ar": "بدّي مصلحة لحالي... شو رأيكِ؟",
+  "heTranslit": "בִּדִּי מַצְלַחַה לַחַאלִי... שוּ רַאְיִכּ?",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "tha": true,
+   "respell": true
+  }
+ },
+ {
+  "key": "0dba83e053471e0d",
+  "gender": "m",
+  "ar": "بدّي كهربجي منيح، مش غالي.",
+  "heTranslit": "בִּדִּי כַּהְרַבְּגִ'י מְנִיח, מִש ע'ַאלִי.",
+  "makeWith": {
+   "qaf": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "tha": true,
+   "respell": true
+  }
+ }
+]

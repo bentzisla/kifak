@@ -1,0 +1,142 @@
+{
+ "abu_khalil": [
+  {
+   "voice_id": "NeokBGcPJaElDOj380Qt",
+   "name": "Bader Eshtaya - Palestine - Arabic",
+   "accent": "palestinian",
+   "age": "middle_aged",
+   "gender": "m",
+   "notice_period": 730,
+   "description": "Palestine Arabic male voice.",
+   "folder": "wip-takes/voices-r1/abu_khalil/bader",
+   "already_in_account": true
+  },
+  {
+   "voice_id": "DthGWePxVzJGsApWb2We",
+   "name": "marwan",
+   "accent": "syrian",
+   "age": "middle_aged",
+   "gender": "m",
+   "notice_period": 730,
+   "description": "A warm, friendly, and professional Levantine Arabic male voice with a natural Syrian accent. Clear pronunciation, smooth delivery, and a calm, welcoming tone. The voice sounds authentic, trustworthy, and pleasant to listen to, with a balanced pace and natural emotional expression. Suitable for storytelling, audiobooks, videos, podcasts, advertisements, narration, and conversational content. Versatile, expressive, and easy to understand, with a natural conversational style.",
+   "folder": "wip-takes/voices-r1/abu_khalil/marwan",
+   "already_in_account": true
+  },
+  {
+   "voice_id": "bJ9NjytdzbUo4Vxy5pI5",
+   "name": "Mohammad - Syrian Storyteller",
+   "accent": "syrian",
+   "age": "middle_aged",
+   "gender": "m",
+   "notice_period": 730,
+   "description": "Native Syrian Arabic male voice with a natural Aleppo accent. Suitable for storytelling, documentaries, conversational narration, and educational videos in Syrian Arabic.",
+   "folder": "wip-takes/voices-r1/abu_khalil/mohammad-syrian",
+   "already_in_account": true
+  }
+ ],
+ "fadi": [
+  {
+   "voice_id": "oJQlz7pz2yWd7MRmDUXm",
+   "name": "Fadi - Lebanese Conversational Voice",
+   "accent": "levantine",
+   "age": "young",
+   "gender": "m",
+   "notice_period": 730,
+   "description": "A familiar and natural Lebanese voice that feels close and comfortable, like everyday conversation between people. A clear, smooth voice that conveys emotion before words, without any artificiality. Excellent for stories, commercials, social media content, podcasts, and any project that needs an authentic Lebanese voice to speak to its audience with confidence and simplicity.",
+   "folder": "wip-takes/voices-r1/fadi/fadi-lebanese",
+   "already_in_account": true
+  },
+  {
+   "voice_id": "Ughw9ouHSYmmbRa0am9u",
+   "name": "Rami - Friendly and Easygoing",
+   "accent": "levantine",
+   "age": "young",
+   "gender": "m",
+   "notice_period": 4015,
+   "description": "A warm, approachable male voice with a natural Levantine accent. His relaxed, conversational tone feels genuine and inviting, perfect for casual narration or customer engagement.",
+   "folder": "wip-takes/voices-r1/fadi/rami",
+   "already_in_account": true
+  },
+  {
+   "voice_id": "kU20U5bOr9ND3yqlsdwV",
+   "name": "Majdi - life style voice",
+   "accent": "jordanian",
+   "age": "young",
+   "gender": "m",
+   "notice_period": 730,
+   "description": "A great voice for natural Arabic.",
+   "folder": "wip-takes/voices-r1/fadi/majdi",
+   "already_in_account": true
+  }
+ ],
+ "abu_nabil": [
+  {
+   "voice_id": "f9dOKyDue8H7Ik3UXjB7",
+   "name": "Amin - Professional & Calm",
+   "accent": "palestinian",
+   "age": "middle_aged",
+   "gender": "m",
+   "notice_period": 730,
+   "description": "A great voice for voiceovers, presentations, and TTS applications.",
+   "folder": "wip-takes/voices-r1/abu_nabil/amin",
+   "already_in_account": true
+  },
+  {
+   "voice_id": "drMurExmkWVIH5nW8snR",
+   "name": "Khaled Alnajjar — Deep Arabic Narrator",
+   "accent": "palestinian",
+   "age": "middle_aged",
+   "gender": "m",
+   "notice_period": 365,
+   "description": "A heavy, melodious Arabic voice that symbolizes strength and chivalry. It is eloquent and expresses feelings and emotions, making you feel as if you are seeing the voice.",
+   "folder": "wip-takes/voices-r1/abu_nabil/khaled",
+   "already_in_account": true
+  },
+  {
+   "voice_id": "eTq3V7TvQdxiAcebi0bR",
+   "name": "Bilal - Deep, rich, grounded baritone.",
+   "accent": "jordanian",
+   "age": "middle_aged",
+   "gender": "m",
+   "notice_period": 730,
+   "description": "A 26-year-old Jordanian male voice with a rich, grounded baritone. It carries the earthy warmth of the Levant, anchored by firm, masculine consonants. His natural pace is calm and deliberate, projecting a thoughtful maturity. However, this steady flow often breaks into sudden, rhythmic bursts of speed when he is passionate, mirroring the energetic pulse of modern Amman. It is a voice of contrasts: slow, hospitable, and resonant, yet capable of sharp, rapid-fire precision when it matters.",
+   "folder": "wip-takes/voices-r1/abu_nabil/bilal-deep",
+   "already_in_account": true
+  }
+ ],
+ "muna": [
+  {
+   "voice_id": "0Pvzd85R50ZkRIxrIU5U",
+   "name": "Yasmine - Lebanese Female",
+   "accent": "levantine",
+   "age": "young",
+   "gender": "f",
+   "notice_period": 730,
+   "description": "A warm, natural Lebanese Arabic (Levantine/ Lebanese Dialect) voice, trained on extensive narration, conversational dialogue, and advertisement-style reads. Well suited for storytelling, e-learning, IVR, and brand narration where an authentic, native Lebanese accent matters.",
+   "folder": "wip-takes/voices-r1/muna/yasmine",
+   "already_in_account": true
+  },
+  {
+   "voice_id": "oOucsh1OZElozgDVjcfe",
+   "name": "Rafoush – Young Relatable Customer Care",
+   "accent": "levantine",
+   "age": "young",
+   "gender": "f",
+   "notice_period": 730,
+   "description": "Fresh, warm and instantly familiar — Rafoush brings the natural energy of a young Levantine Arabic voice that makes customers feel like they're talking to a real person, not a bot. His relaxed yet professional delivery handles queries, complaints, order updates, and support flows with the kind of easy relatability that formal Arabic voices simply cannot achieve. Perfect for ecommerce platforms, telecom brands, and consumer apps building Arabic customer care bots.",
+   "folder": "wip-takes/voices-r1/muna/rafoush",
+   "already_in_account": true
+  },
+  {
+   "voice_id": "albaa6OioIhKtKdCEkQw",
+   "name": "Laloosh – Soothing Arabic Conversation",
+   "accent": "levantine",
+   "age": "young",
+   "gender": "f",
+   "notice_period": 730,
+   "description": "Laloosh carries a soft, calm Arabic female voice with a naturally conversational Levantine warmth that instantly puts listeners at ease. Perfect for wellness podcasts, mental health audio series, mindfulness apps, and meditation content. Her soothing delivery works beautifully for lifestyle shows, self-improvement podcasts, and therapeutic audio platforms. Developers building Arabic wellness or mental health apps will find her tone ideal for in-app guidance and conversational audio experiences.",
+   "folder": "wip-takes/voices-r1/muna/laloosh-soothing",
+   "already_in_account": true
+  }
+ ]
+}
