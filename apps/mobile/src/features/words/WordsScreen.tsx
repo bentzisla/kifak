@@ -149,19 +149,24 @@ export function WordsScreen() {
   const controls = (
     // Wrapped, never scrolled sideways: in a row that scrolled, the chips past the edge were hidden and the learner had to
     // find them by dragging (Ben's report on 1.10.49, 2026-11-20, with a large system font).
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: theme.space.s2, paddingVertical: 2, marginBottom: theme.space.s3 }} testID="words-filters">
-      <Chip label="הכול" on={view === 'all'} onPress={() => setView('all')} testID="words-view-all" />
-      <Chip label="כדאי לחזק" on={view === 'hard'} onPress={() => setView('hard')} testID="words-view-hard" />
-      {view === 'all' ? (
-        <>
-          <ChipGap />
-          <Chip label="לפי יחידה" on={group === 'unit'} onPress={() => setGroup('unit')} testID="words-group-unit" />
-          <Chip label="א-ב" on={group === 'abc'} onPress={() => setGroup('abc')} testID="words-group-abc" />
-        </>
-      ) : null}
-      <ChipGap />
-      <Chip label="תרגול עצמי" toggle on={selfTest} onPress={() => onSelfTest(!selfTest)} testID="words-selftest" />
-      <Chip label="ערבית למעלה" toggle on={arabicFirst} onPress={() => setArabicFirst(!arabicFirst)} testID="words-direction" />
+    <View style={{ gap: 8, marginBottom: 12 }} testID="words-filters">
+      {/* Which words and in what order: one row of small chips. */}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+        <Chip label="הכול" on={view === 'all'} onPress={() => setView('all')} testID="words-view-all" />
+        <Chip label="כדאי לחזק" on={view === 'hard'} onPress={() => setView('hard')} testID="words-view-hard" />
+        {view === 'all' ? (
+          <>
+            <Chip label="לפי יחידה" on={group === 'unit'} onPress={() => setGroup('unit')} testID="words-group-unit" />
+            <Chip label="א-ב" on={group === 'abc'} onPress={() => setGroup('abc')} testID="words-group-abc" />
+          </>
+        ) : null}
+      </View>
+      {/* How the list shows: two switches that say what they do (Ben, 2026-12-14: "תרגול עצמי" did not say it hides
+          the translation). */}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+        <Chip label="הסתרת התרגום" icon="eyeOff" toggle on={selfTest} onPress={() => onSelfTest(!selfTest)} testID="words-selftest" />
+        <Chip label="ערבית למעלה" icon="swap" toggle on={arabicFirst} onPress={() => setArabicFirst(!arabicFirst)} testID="words-direction" />
+      </View>
     </View>
   );
   const selfTestNote = selfTest ? (
@@ -286,8 +291,11 @@ function ReviewFab() {
   );
 }
 
-/** A filter chip: ink when chosen. A `toggle` chip is a switch (on / off) to screen readers, the others pick one of a set. */
-function Chip({ label, on, onPress, testID, toggle }: { label: string; on: boolean; onPress: () => void; testID: string; toggle?: boolean }) {
+/**
+ * A filter chip, 32 dp high: ink when chosen. A `toggle` chip is a switch (on / off) to screen readers, with an icon that
+ * says what it does; the others pick one of a set.
+ */
+function Chip({ label, on, onPress, testID, toggle, icon }: { label: string; on: boolean; onPress: () => void; testID: string; toggle?: boolean; icon?: 'eyeOff' | 'swap' }) {
   const { theme } = useTheme();
   const c = theme.colors;
   return (
@@ -296,11 +304,11 @@ function Chip({ label, on, onPress, testID, toggle }: { label: string; on: boole
       onPress={onPress}
       accessibilityRole={toggle ? 'switch' : 'button'}
       accessibilityState={toggle ? { checked: on } : { selected: on }}
+      hitSlop={{ top: 8, bottom: 8 }}
       style={({ pressed }) => ({
-        // The mockup's `.fchips span`.
-        paddingVertical: mk(5),
-        paddingHorizontal: mk(10),
-        borderRadius: mk(14),
+        height: 32,
+        paddingHorizontal: 12,
+        borderRadius: 16,
         alignItems: 'center',
         justifyContent: 'center',
         flexDirection: 'row',
@@ -311,15 +319,11 @@ function Chip({ label, on, onPress, testID, toggle }: { label: string; on: boole
         opacity: pressed ? 0.75 : 1,
       })}
     >
-      {toggle && on ? <Icon name="check" size={14} color="bg" strokeWidth={2.5} /> : null}
-      <AppText variant="heSmall" style={{ color: on ? c.bg : c.text, fontFamily: 'Heebo_800ExtraBold', fontSize: mk(12), lineHeight: mk(17) }}>
+      {icon ? <Icon name={icon} size={16} color={on ? 'bg' : 'textSecondary'} strokeWidth={2} /> : null}
+      <AppText variant="heSmall" style={{ color: on ? c.bg : c.text, fontFamily: 'Heebo_700Bold', fontSize: 14, lineHeight: 20 }}>
         {label}
       </AppText>
     </Pressable>
   );
 }
 
-function ChipGap() {
-  const { theme } = useTheme();
-  return <View style={{ width: 1, marginHorizontal: 2, alignSelf: 'stretch', backgroundColor: theme.colors.border }} />;
-}

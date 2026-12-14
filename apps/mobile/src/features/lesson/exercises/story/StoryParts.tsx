@@ -2,7 +2,7 @@ import type { ArText, Character } from '@app/content-schema';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AppText, FocusPressable, Icon, elevation, fonts, mk, mockBg2, radius, space, surfaceShadow, useTheme } from '@/ui';
+import { AppText, FocusPressable, Icon, fonts, mk, mockBg2, radius, space, useTheme } from '@/ui';
 
 import { alignStart, bottomCorner, rowFromRight, startMargin, textAlignStart } from '../../components/layout';
 import { AudioButton } from '../../components/AudioButton';
@@ -87,6 +87,9 @@ export function StoryChatHeader({ titleHe, sceneHe, cast }: { titleHe: string; s
       {/* The mockup's story: the scene is a quiet grey line, not a coloured chip. */}
       <AppText variant="heSmall" color="textSecondary" testID="story-scene" style={{ textAlign: 'center', alignSelf: 'center', maxWidth: '92%' }}>
         {sceneHe}
+      </AppText>
+      <AppText variant="heCaption" color="textTertiary" testID="story-tap-hint" style={{ textAlign: 'center', alignSelf: 'center' }}>
+        לחיצה על מילה בערבית מציגה את התרגום
       </AppText>
     </View>
   );
@@ -175,7 +178,7 @@ export function StoryLineRow({
         // The mockup's chat (as the dialogue): the first speaker on the sunken paper, the second on a soft tint of the unit
         // colour, both in ink, no shadow.
         { backgroundColor: mine ? c.primarySoft : mockBg2(c, colorScheme) },
-        { [bottomCorner(mine ? 'left' : 'right')]: mk(4) },
+        { [bottomCorner(mine ? 'left' : 'right')]: 6 },
       ]}
     >
       <StoryText text={text} phrases={phrases} showTranslit={showTranslit} size="S" align="start" activePhrase={activePhrase} onPhrase={onPhrase} />
@@ -189,11 +192,11 @@ export function StoryLineRow({
           onPress={onReplay}
           accessibilityRole="button"
           accessibilityLabel={`השמעה, ${speaker.nameHe}`}
-          hitSlop={12}
+          hitSlop={8}
           testID={`story-replay-${index}`}
-          style={{ alignSelf: 'flex-start', paddingTop: space.s1 }}
+          style={{ alignSelf: 'flex-start', width: 32, height: 28, justifyContent: 'center', marginTop: -2 }}
         >
-          <Icon name="speaker" size={16} color="textTertiary" />
+          <Icon name="speaker" size={18} color="textSecondary" />
         </Pressable>
       ) : null}
     </View>
@@ -201,7 +204,7 @@ export function StoryLineRow({
   return (
     <View style={[styles.turn, { alignSelf: side, marginTop: first ? space.s3 : 0 }]} testID={`story-line-${index}`} accessibilityLabel={speaker.nameHe}>
       {first ? (
-        <AppText variant="heCaption" style={{ color: speaker.tint, fontFamily: fonts.fontUi[700], textAlign: mine ? 'left' : textAlignStart, marginHorizontal: 40 }}>
+        <AppText variant="heSmall" style={{ color: speaker.tint, fontFamily: fonts.fontUi[700], textAlign: mine ? 'left' : textAlignStart, marginHorizontal: 48 }}>
           {speaker.nameHe}
         </AppText>
       ) : null}
@@ -211,7 +214,7 @@ export function StoryLineRow({
       </View>
       {/* A hidden line (a `build` check) is there to be heard: it keeps its play and slow buttons too. */}
       {onReplay && current ? (
-        <View style={{ alignSelf: mine ? (alignStart === 'flex-end' ? 'flex-start' : 'flex-end') : alignStart, marginHorizontal: 40, marginTop: space.s2 }}>
+        <View style={{ alignSelf: mine ? (alignStart === 'flex-end' ? 'flex-start' : 'flex-end') : alignStart, marginHorizontal: 40, marginTop: space.s3 }}>
           <AudioPair onPlay={onReplay} onSlow={onReplaySlow} index={index} playing={playing} />
         </View>
       ) : null}
@@ -261,10 +264,14 @@ export function StoryOptions({
             onPress={() => onPick(i)}
             style={[
               styles.option,
+              m ? styles.optionMarked : null,
               { backgroundColor: m === 'right' ? c.successSoft : m === 'wrong' ? c.errorSoft : c.bg, borderColor: m === 'right' ? c.success : m === 'wrong' ? c.error : c.border },
             ]}
           >
-            {node}
+            <View style={styles.optionInner}>
+              <View style={{ flex: 1, minWidth: 0, alignItems: alignStart }}>{node}</View>
+              {m ? <Icon name={m === 'right' ? 'check' : 'close'} size={18} color={m === 'right' ? 'success' : 'error'} strokeWidth={3} /> : null}
+            </View>
           </FocusPressable>
         );
       })}
@@ -274,11 +281,11 @@ export function StoryOptions({
 
 /** The frame of a check, in place under the lines. */
 export function CheckFrame({ line, prompt, children, note }: { line: number; prompt: string; children: ReactNode; note?: { text: string; ok: boolean } }) {
-  const { theme, colorScheme } = useTheme();
+  const { theme } = useTheme();
   const c = theme.colors;
   return (
-    <View style={[styles.check, { backgroundColor: c.surface, ...(colorScheme === 'dark' ? { borderWidth: 1, borderColor: c.border } : surfaceShadow(elevation.shadowSm, colorScheme)) }]} testID={`story-check-${line}`}>
-      <AppText variant="heBodyStrong" testID={`story-check-prompt-${line}`} style={{ textAlign: textAlignStart }}>
+    <View style={[styles.check, { borderTopColor: c.border }]} testID={`story-check-${line}`}>
+      <AppText variant="heH3" testID={`story-check-prompt-${line}`} style={{ textAlign: textAlignStart, fontFamily: fonts.fontUi[800], fontSize: mk(15), lineHeight: mk(21) }}>
         {prompt}
       </AppText>
       {children}
@@ -296,28 +303,32 @@ const styles = StyleSheet.create({
   cast: { gap: space.s3 },
   castRow: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3 },
   narrator: { alignSelf: 'stretch', alignItems: 'center', gap: space.s2, paddingVertical: space.s3, paddingHorizontal: space.s6 },
-  turn: { maxWidth: '88%', minWidth: 0, gap: 3 },
+  turn: { maxWidth: '88%', minWidth: 0, gap: 4 },
   row: { flexDirection: rowFromRight, alignItems: 'flex-end', gap: space.s2, maxWidth: '100%', minWidth: 0 },
   bubble: {
     flexShrink: 1,
     minWidth: 0,
     maxWidth: '100%',
-    borderRadius: mk(18),
-    paddingHorizontal: mk(12),
-    paddingVertical: mk(7),
+    borderRadius: 20,
+    paddingHorizontal: 16,
+    paddingTop: 8,
+    paddingBottom: 10,
     gap: 2,
   },
   hidden: { borderWidth: 2, borderStyle: 'dashed', backgroundColor: 'transparent' },
   replay: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2, alignSelf: 'flex-start', minHeight: 44 },
-  check: { borderRadius: 20, padding: space.s4, gap: space.s3, alignSelf: 'stretch', marginTop: space.s3 },
+  check: { borderTopWidth: 1, paddingTop: space.s5, gap: space.s4, alignSelf: 'stretch', marginTop: space.s5 },
   options: { gap: space.s2, alignSelf: 'stretch' },
+  // The lesson's answer card (ChoiceList): a 1.5 line with a deeper one under it, text at the start, the mark at the end.
   option: {
-    minHeight: 52,
+    minHeight: 54,
     borderWidth: 1.5,
-    borderRadius: 16,
-    paddingHorizontal: space.s4,
-    paddingVertical: space.s2,
+    borderBottomWidth: 3.5,
+    borderRadius: mk(16),
+    paddingHorizontal: mk(14),
+    paddingVertical: mk(10) - 1,
     justifyContent: 'center',
-    alignItems: 'center',
   },
+  optionMarked: { borderWidth: 2, borderBottomWidth: 2, paddingVertical: mk(10) },
+  optionInner: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(10) },
 });

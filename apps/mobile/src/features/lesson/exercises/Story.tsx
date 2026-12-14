@@ -174,7 +174,9 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
   const startLabel = listenMode ? (listening !== null ? 'עצירה' : heard ? 'לשאלות' : 'האזנה') : button.label;
   useExerciseFooter(
     setFooter,
-    done ? null : { label: started ? button.label : startLabel, disabled: button.disabled, testID: started ? 'story-next' : 'story-start' },
+    // While a `build` check is open its own "בדיקה" is the only button: a greyed "המשך" under it read as a second,
+    // broken button (Ben, 2026-12-14).
+    done || open?.kind === 'build' ? null : { label: started ? button.label : startLabel, disabled: button.disabled, testID: started ? 'story-next' : 'story-start' },
     onContinue,
   );
 
@@ -272,7 +274,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     const opts = ch.kind === 'meaning' ? ch.optionsHe : storyReplyOptions(line).options;
     const nodes = opts.map((o, k) =>
       typeof o === 'string' ? (
-        <AppText key={k} variant="heBody" style={{ textAlign: 'center' }}>
+        <AppText key={k} variant="heBody" style={{ textAlign: 'auto', fontFamily: 'Heebo_700Bold', fontSize: 19, lineHeight: 26 }}>
           {o}
         </AppText>
       ) : (
