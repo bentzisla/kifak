@@ -54,6 +54,8 @@ newItems:
 - w.bilraa7a
 - c.iwa
 - c.isma3
+- w.tareeqa
+- c.naadi_3ala
 grammarTip:
   titleHe: ציווי לאחד, לאחת ולכמה
   bodyHe: |-
@@ -92,4 +94,5 @@ lessons:
 - l11
 - l12
 - l13
+- l14
 characterVoices: true

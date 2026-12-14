@@ -5,6 +5,10 @@ ships this log (open item D9, closed in 1.10.36): learners see only `whatsNew` i
 `apps/mobile/src/data/changelog.ts`, one sentence for each change a learner feels. Add an entry here with every
 version bump (`docs/release.md` §1).
 
+## 1.10.97 (2026-12-14)
+
+- שיעור ההשלמה u34.l14 חוזר למסלול, עם 30 הקלטות ElevenLabs שבן שמע ובחר: {ar:طريقة} (בצורה שהמורה כתבה, ולכן מאושרת בידי דוברת ילידית, ADR 0030; 184 בסך הכול) ו-{ar:نادي على}. השורות שלהן ב-`content/reference/level-vocab.yaml` עברו ל-`items`. עכשיו כל ששת שיעורי ההשלמה של המחברת והשורות שחיכו ליחידות 7 עד 12 ו-34 במסלול.
+
 ## 1.10.96 (2026-12-13)
 
 - שיעור ההשלמה u12.l13 ("התחביב שלי") חוזר למסלול, עם 26 הקלטות ElevenLabs שבן שמע ובחר: {ar:أغنية}, {ar:هوايتي}, {ar:مرّات كتير}, {ar:دورة} ו-{ar:تجربة}. השורות שלהם ב-`content/reference/level-vocab.yaml` עברו ל-`items`, ו-{ar:هواية} נלמדת כ-{ar:هوايتي} ("התחביב שלי", `lemma: true`). הצורה של המורה {ar:غنّاي} מתקבלת כתשובה ומופיעה ב"תשמעו גם" (N14). u34.l14 עוד מחכה לבחירת ההקלטות.

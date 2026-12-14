@@ -943,7 +943,7 @@
   "heTranslit": "בְּתִעְמַל",
   "send": "بْتِعْمَل",
   "heard": true,
-  "note": "you do (m.); heard bta3mal in every u33 round-3 spelling; Ben picked بْتِعْمَل (sukun on ب) in 2 lines and بتيعمل in 1 (2026-11-06)."
+  "note": "you do (m.); heard bta3mal in every u33 round-3 spelling; Ben picked بْتِعْمَل (sukun on ب) in 2 lines and بتيعمل in 1 (2026-11-06). Heard bta3mal again on v3 (u34.l14); Ben picked بتيعمل on v4 (8d12c04341e24d6b t1, 2026-12-14). Offer both."
  },
  {
   "ar": "تعملي",
@@ -957,7 +957,7 @@
   "heTranslit": "בְּתִעְמְלִי",
   "send": "بِتِعِمْلي",
   "heard": true,
-  "note": "you do (f.); heard bta3mli; Ben picked بِتِعِمْلي in 3 lines and بتيعملي in 1 (u33, 2026-11-05/06)."
+  "note": "you do (f.); heard bta3mli; Ben picked بِتِعِمْلي in 3 lines and بتيعملي in 1 (u33, 2026-11-05/06). Marked again on v3 (u34.l14); Ben picked بتيعملي on v4 (90015c8a902a3d43 t1, 2026-12-14). Offer both."
  },
  {
   "ar": "تصبح",
@@ -1806,5 +1806,17 @@
   "heTranslit": "בִּלְמַסַא",
   "send": "بالمَسَاءْ",
   "note": "in the evening; plain on v3 was cut off before the end (u12.l13); Ben picked بالمَسَاءْ (47466b8056c1ed1f t1 v4, 2026-12-13)."
+ },
+ {
+  "ar": "اقلبي",
+  "heTranslit": "אִאְלְבִּי",
+  "send": "إِءْلْبِي",
+  "note": "turn over (f); with --qaf األبي was heard albi (u34.l14); Ben picked إِءْلْبِي (00a01c6141813f89 t2, 7f39c446f4020e5f t1, v4, 2026-12-14). Also used in 4b2cd30e0067726d (u34)."
+ },
+ {
+  "ar": "طريقة",
+  "heTranslit": "טַרִיאִת",
+  "send": "طَرِيأِتْ",
+  "note": "way of (construct); plain طريأة was marked after هاي (u34.l14), though it passed after على; Ben picked طَرِيأِتْ (eb291233fc5a834b t1, 5e6f3a4db9885305 t1, v4, 2026-12-14)."
  }
 ]

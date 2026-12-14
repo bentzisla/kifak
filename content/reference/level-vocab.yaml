@@ -853,8 +853,8 @@ words:
   - { level: B1, ar: نصح, he: "המליץ, יעץ", catchUp: u28 }
   - { level: B1, ar: بشكل عام, he: באופן כללי, catchUp: u28 }
   - { level: B1, ar: أغلب, he: רוב, catchUp: u28 }
-  - { level: B1, ar: طريقة, he: "דרך, שיטה", catchUp: u34 }
-  - { level: B1, ar: نادى على, he: קרא ל-, catchUp: u34 }
+  - { level: B1, ar: طريقة, he: "דרך, שיטה", items: [w.tareeqa] }
+  - { level: B1, ar: نادى على, he: קרא ל-, items: [c.naadi_3ala], lemma: true }
   # Units that PR #330 writes
   - { level: B1, ar: ببيّن, he: "אני נראה (עייף, חולה)", plan: u38 }
   - { level: B1, ar: زواج, he: "נישואים, חתונה", plan: u40 }
