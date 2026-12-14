@@ -1,0 +1,287 @@
+[
+ {
+  "key": "a02c572da479e65c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طريقة",
+  "sent": "طريأة"
+ },
+ {
+  "key": "3224bb6363f6a8a6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نادي على",
+  "sent": "نادي على"
+ },
+ {
+  "key": "a95e0fe6ecd3fa80",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "هاي أحسن طريقة.",
+  "sent": "هاي أَحْسَن طَريأة"
+ },
+ {
+  "key": "1ef5eefab700f901",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم مقلوبة على طريقة ستّي.",
+  "sent": "اليوم مألوبِهْ على طريأة ستّي."
+ },
+ {
+  "key": "52d1e582ccbd15f0",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الأكل جاهز! نادي على الولاد.",
+  "sent": "الأكل جاهز! نادي على الولاد."
+ },
+ {
+  "key": "5879d291dc30f047",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نادي على أبو سمير، هو بالجنينة.",
+  "sent": "نادي على أبو سمير، هُوِّهْ بالجنينِهْ."
+ },
+ {
+  "key": "53e2ba69fe16d0db",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نادي على جودي يا سميرة.",
+  "sent": "نادي على جودي يا سميرة."
+ },
+ {
+  "key": "00a01c6141813f89",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "اقلبي الطنجرة على الصينية بالراحة. هاي أحسن طريقة.",
+  "sent": "إِءْلْبِي إطّنْجَرَهْ على الصّينيِهْ بالراحة. هاي أحسن طريأة."
+ },
+ {
+  "key": "9b9d329c1b6c7bbd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نادي على كريم، الأكل جاهز.",
+  "sent": "نادي على كريم، الأكل جاهز."
+ },
+ {
+  "key": "e33c77ca1d2d5362",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي أحسن طريقة.",
+  "sent": "هاي أحسن طريأة."
+ },
+ {
+  "key": "a7f158598dc5c70f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نادي على الولاد!",
+  "sent": "نادي على الولاد!"
+ },
+ {
+  "key": "c5a81a089e9138c3",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعال ساعدني! اليوم مقلوبة على طريقة ستّي.",
+  "sent": "تعال ساعدني! اليوم مألوبِهْ على طريأة ستّي."
+ },
+ {
+  "key": "e38727174a78ca08",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعالي ساعديني! اليوم مقلوبة على طريقة ستّي.",
+  "sent": "تعالي ساعديني! اليوم مألوبِهْ على طريأة ستّي."
+ },
+ {
+  "key": "cb338e1425aae9e9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "يا سلام! شو الطريقة؟",
+  "sent": "يا سلام! شو إطّريأة؟"
+ },
+ {
+  "key": "1784d4c146db4e93",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شوف: بالآخر، اقلب الطنجرة على الصينية، بالراحة.",
+  "sent": "شوف: بالآخر، األب إطّنجرة على الصينيِهْ، بالراحة."
+ },
+ {
+  "key": "7f39c446f4020e5f",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "شوفي: بالآخر، اقلبي الطنجرة على الصينية، بالراحة.",
+  "sent": "شوفي: بالآخر، إِءْلْبِي إطّنْجَرَهْ على الصّينيِهْ، بالراحة."
+ },
+ {
+  "key": "0a0c290cf52036eb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حاضر! بالراحة.",
+  "sent": "حاضر! بالراحة."
+ },
+ {
+  "key": "363b6f1b7963e859",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حاضر! بسرعة.",
+  "sent": "حاضر! بسرعة."
+ },
+ {
+  "key": "f3086b44eed96456",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا حرام! بالراحة.",
+  "sent": "يا حرام! بالراحة."
+ },
+ {
+  "key": "166b1e00fcfb44b7",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برافو عليك! يلّا، الأكل جاهز. نادي على الولاد.",
+  "sent": "برافو عليك! يلّا، الأكل جاهز. نادي على الولاد."
+ },
+ {
+  "key": "229c467aa88dc82c",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برافو عليكِ! يلّا، الأكل جاهز. نادي على الولاد.",
+  "sent": "برافو عليكِ! يلّا، الأكل جاهز. نادي على الولاد."
+ },
+ {
+  "key": "5f9c1d54ba8c2ef7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا ولاد! تعالوا، الأكل جاهز!",
+  "sent": "يا ولاد! تعالوا، الأكل جاهز!"
+ },
+ {
+  "key": "3f60f18769c732a9",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ونادي على أبو سمير كمان، هو بالجنينة.",
+  "sent": "ونادي على أبو سمير كمان، هُوِّهْ بالجنينِهْ."
+ },
+ {
+  "key": "8ad429b536306c32",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا أبو سمير! تعال، الأكل جاهز!",
+  "sent": "يا أبو سمير! تعال، الأكل جاهز!"
+ },
+ {
+  "key": "8d12c04341e24d6b",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كيف بتعمل المقلوبة؟",
+  "sent": "كِيفْ بتيعمل المألوبِهْ?"
+ },
+ {
+  "key": "90015c8a902a3d43",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كيف بتعملي المقلوبة؟",
+  "sent": "كِيفْ بتيعملي المألوبِهْ?"
+ },
+ {
+  "key": "c553a3d1c074e231",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على طريقة ستّي",
+  "sent": "على طريأة ستّي"
+ },
+ {
+  "key": "d2b01f87dc839a0b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على طريقة إمّي",
+  "sent": "على طريأة إمّي"
+ },
+ {
+  "key": "eb291233fc5a834b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "هاي طريقة ستّي",
+  "sent": "هاي طَرِيأِتْ سِتّي"
+ },
+ {
+  "key": "5e6f3a4db9885305",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "هاي طريقة إمّي",
+  "sent": "هاي طَرِيأِتْ إمّي"
+ }
+]

@@ -79,6 +79,10 @@ document how ElevenLabs sound problems were solved").
 | A short u or ō read as another vowel: أغنية (a), تجربة (i / a), دورة (da-ora) | The damma written out, v4: `أُغْنِيِّهْ` alone, `الأُغْنِيِهْ` in a sentence, `تَجْرُبِهْ` / `تَجْرُوبِهْ`, `بْدُورا` / `بدُورَة`, `إدُّورَة` (`respell.json` rows) | The plain words; `لُغْنِيِهْ`, `بِدورَة`, `الدُّورا` were offered and not picked | u12.l13, Ben 2026-12-13 |
 | حلو at the start of a line barely audible (`حلو! عشان العربي؟`, v3) | v4 with a full stop instead of `!`: `حِلوُ. عشان العربي?` | `حِلو!` on v3 and v4, `حِلُو!` were offered and not picked | u12.l13, Ben 2026-12-13 |
 | بالمسا at the end of a question cut off (v3, 1.2 s) | v4 `بالمَسَاءْ?` | v3 `بالمَسَاءْ؟` was offered and not picked | u12.l13, Ben 2026-12-13 |
+| اقلبي heard albi | `إِءْلْبِي إطّنْجَرَهْ على الصّينيِهْ`, v4 (a `respell.json` row for the verb) | The --qaf output `األبي`; `إِءِلْبي`, `إِأْلْبِي` were offered and not picked | u34.l14, Ben 2026-12-14 |
+| بتعمل / بتعملي heard with a, on v3 | The long yod `بتيعمل` / `بتيعملي` on v4 with a Latin `?` | The rows `بْتِعْمَل` / `بِتِعِمْلي` on v3; the same on v4 were offered and not picked | u34.l14, Ben 2026-12-14 |
+| طريقة in the construct state marked in `هاي طريقة ستّي` / `إمّي` (Ben did not say what he heard) | `طَرِيأِتْ`, v4 (a row) | `طريأة`; `طَريأِت`, `طَريئِة` were offered and not picked | u34.l14, Ben 2026-12-14 |
+| A gap after هاي (`هاي أحسن طريقة.`) | No final period, and the vowels written: `هاي أَحْسَن طَريأة`, v4 (the same fix as هاي صاحبتي, u07) | A linking vowel, `هايَ` / `هايِ`, was offered and not picked | u34.l14, Ben 2026-12-14 |
 
 ## Open
 
