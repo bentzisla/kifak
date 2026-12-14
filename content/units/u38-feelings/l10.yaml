@@ -17,7 +17,7 @@ reviewItems:
 exercises:
 - kind: story
   titleHe: סמירה ושיר רבו
-  sceneHe: ערב בבית בנצרת. סמירה חוזרת מהלימודים עם פרצוף עצוב, ואמא שלה מחכה במטבח.
+  sceneHe: ערב בעכו, במטבח של אום סמיר. סמירה באה לבקר אחרי הלימודים, עם פרצוף עצוב.
   lines:
   - speaker: umm_samir
     text:
@@ -42,7 +42,7 @@ exercises:
       - עם שיר
       - עם ג'ודי
       - עם כרים
-      - עם אמא שלה
+      - עם אום סמיר
       answer: 0
   - speaker: umm_samir
     text:
