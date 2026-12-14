@@ -336,7 +336,7 @@ items:
     heTranslit: שוּ אַלְבַּס?
   he:
   - מה ללבוש?
-  - מה אני לובש?
+  - מה אני {לובש|לובשת}?
   importance: 2
   pos: phrase
   audio: []
