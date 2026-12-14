@@ -1,0 +1,1976 @@
+{
+ "f28967800fd05adf": {
+  "from": "marked/f28967800fd05adf.t1.mp3",
+  "text": "خطوبِهْ، اتخطبوا، العريس، العروس",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5792563599c91977": {
+  "from": "v5/5792563599c91977.mp3",
+  "text": "خطوبِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "cccf9db363108648": {
+  "from": "v5/cccf9db363108648.mp3",
+  "text": "اتخطبوا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "c89dbb42aea332a3": {
+  "from": "v5/c89dbb42aea332a3.mp3",
+  "text": "خطيب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bf4dc824ac4f9049": {
+  "from": "v5/bf4dc824ac4f9049.mp3",
+  "text": "الله يتمّم بخير",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "823ca9ee717575a9": {
+  "from": "v5/823ca9ee717575a9.mp3",
+  "text": "عريس",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4296bea250c9c1ca": {
+  "from": "v5/4296bea250c9c1ca.mp3",
+  "text": "عروس",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "eb5bc7738e53a95e": {
+  "from": "v5/eb5bc7738e53a95e.mp3",
+  "text": "ابن خالي ورنا اتخطبوا!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "6ba9ded289dac811": {
+  "from": "v5/6ba9ded289dac811.mp3",
+  "text": "ابن خالي وبنتْ من حيفا اتخطبوا!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "60bb7d50cb325f05": {
+  "from": "v5/60bb7d50cb325f05.mp3",
+  "text": "الله يتمّم بخير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b43ba75a49780d89": {
+  "from": "v5/b43ba75a49780d89.mp3",
+  "text": "رمضان كريم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "972d8f30ce60339e": {
+  "from": "v5/972d8f30ce60339e.mp3",
+  "text": "يعطيك العافيِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "36d12b68c967c9fc": {
+  "from": "v5/36d12b68c967c9fc.mp3",
+  "text": "هاد خطيب بنتْ عمّي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "64791d343f8ca06c": {
+  "from": "v5/64791d343f8ca06c.mp3",
+  "text": "العروس حلوِهْ كتير.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "154f60d15514646b": {
+  "from": "v5/154f60d15514646b.mp3",
+  "text": "اتخطبوا!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "60bb7e50cb3260b8": {
+  "from": "v5/60bb7e50cb3260b8.mp3",
+  "text": "الله يتمّم بخير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "de04ab389969f697": {
+  "from": "v5/de04ab389969f697.mp3",
+  "text": "مبروك! الله يتمّم بخير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8ab9f6b70b3cc3f3": {
+  "from": "marked/8ab9f6b70b3cc3f3.t1.mp3",
+  "text": "حماي، حماتي، نسايب، جوز أختي، مرتْ أخوي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "68ba62ac6379afd2": {
+  "from": "v5/68ba62ac6379afd2.mp3",
+  "text": "حماي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0924db83db53de55": {
+  "from": "v5/0924db83db53de55.mp3",
+  "text": "حماتي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a9a33975db85b8f6": {
+  "from": "v5/a9a33975db85b8f6.mp3",
+  "text": "نسايب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ea847e35b770c54e": {
+  "from": "proof-stale/ea847e35b770c54e.t1.mp3",
+  "text": "جوز أُخْتِي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8aeff1e3df334788": {
+  "from": "v5/8aeff1e3df334788.mp3",
+  "text": "مرتْ أخوي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b5204d049975cebd": {
+  "from": "v5-proof/b5204d049975cebd.mp3",
+  "text": "حَمَاتِي ساكْنِهْ بِالنَّاصْرَه، مَعْ بِنْتْهَا.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "426563e0aea86705": {
+  "from": "v5/426563e0aea86705.mp3",
+  "text": "حماتي ساكْنِهْ بالناصرة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "15f4f6c0295a006b": {
+  "from": "proof-stale/15f4f6c0295a006b.t1.mp3",
+  "text": "جوز أُخْتِي من حيفا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "47a76f6e00e7c280": {
+  "from": "v5-sunfix/47a76f6e00e7c280.mp3",
+  "text": "النسايب من حيفا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e6a220964e1dc256": {
+  "from": "v5/e6a220964e1dc256.mp3",
+  "text": "مين هاد؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "7a5c803712abd1e7": {
+  "from": "proof-stale/7a5c803712abd1e7.t1.mp3",
+  "text": "هاد جوز أُخْتِي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "62acceb1530ab73d": {
+  "from": "v5/62acceb1530ab73d.mp3",
+  "text": "هاد حماي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "eefdcdf2ba628f8a": {
+  "from": "marked/eefdcdf2ba628f8a.t1.mp3",
+  "text": "حامل، جابتْ بنتْ، جابتْ ولد، مبروك ما إجاكم",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "950201a03d71ff16": {
+  "from": "v5/950201a03d71ff16.mp3",
+  "text": "حامل",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a53042fd1b6539b5": {
+  "from": "v5/a53042fd1b6539b5.mp3",
+  "text": "جابتْ بنتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "02dceed202add1f3": {
+  "from": "proof-stale/02dceed202add1f3.t1.mp3",
+  "text": "جابتْ وَلَد",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e0eacb4377217e53": {
+  "from": "v5/e0eacb4377217e53.mp3",
+  "text": "مبروك ما إجاكم",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "af8168d458abf685": {
+  "from": "v5/af8168d458abf685.mp3",
+  "text": "يتربّى بعزّكم",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3df90529e270ef97": {
+  "from": "v4-r2/3df90529e270ef97.mp3",
+  "text": "مَرْتْ أَخُوي حَامِلْ، وأَخُوي مَبْسُوطْ كْتِيرْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "eb6fc0befe7380ee": {
+  "from": "proof-stale/eb6fc0befe7380ee.t1.mp3",
+  "text": "أُخْتِي جابتْ بنتْ مبارح.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "e4dbcbd2ac342491": {
+  "from": "v5/e4dbcbd2ac342491.mp3",
+  "text": "يتربّى بعزّكم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ae394d39da1d5c69": {
+  "from": "v5/ae394d39da1d5c69.mp3",
+  "text": "عُءْبال عِنْدَكْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "86279b7ab9d9aaf5": {
+  "from": "proof-stale/86279b7ab9d9aaf5.t1.mp3",
+  "text": "أُخْتِي جابتْ وَلَد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5075d5a36de9dbb6": {
+  "from": "v5/5075d5a36de9dbb6.mp3",
+  "text": "مبروك ما إجاكم!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f3fe3a44261a89a9": {
+  "from": "proof-stale/f3fe3a44261a89a9.t1.mp3",
+  "text": "مَرْتْ أَخُوي جَابَتْ وَلَد بِالْمُسْتَشْفَى.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b1f0416d1d8e63ab": {
+  "from": "proof-stale/b1f0416d1d8e63ab.t1.mp3",
+  "text": "أُخْتِي جابتْ بنتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "42976ddd56338dcb": {
+  "from": "v5/42976ddd56338dcb.mp3",
+  "text": "والله؟ مبروك ما إجاكم!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "81174602522073de": {
+  "from": "v5/81174602522073de.mp3",
+  "text": "عزمونا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "890ed16cb48bf435": {
+  "from": "v5/890ed16cb48bf435.mp3",
+  "text": "معزوم",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6bb08efa20abd313": {
+  "from": "v4-r2/6bb08efa20abd313.mp3",
+  "text": "دَعْوِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "911621683b9992e4": {
+  "from": "v5/911621683b9992e4.mp3",
+  "text": "بدلِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9d702c01795c3d03": {
+  "from": "v5/9d702c01795c3d03.mp3",
+  "text": "شو ألبس؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1cf5036d703b2559": {
+  "from": "v5/1cf5036d703b2559.mp3",
+  "text": "ألف مبروك",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a027bdc33a3b9ba9": {
+  "from": "v5/a027bdc33a3b9ba9.mp3",
+  "text": "عزمونا على العرس!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "93d6c5de0dd6c04b": {
+  "from": "v5/93d6c5de0dd6c04b.mp3",
+  "text": "أنا معزومِهْ على عرس بالناصرة!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "7b0eb95ea6da5615": {
+  "from": "v5-proof/7b0eb95ea6da5615.mp3",
+  "text": "عِنْدِي دَعْوِهْ لْعُرْسْ بِالنَّاصْرَه، بَسْ مَا عِنْدِي فُسْتَانْ!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "efb6d93a3c7499bc": {
+  "from": "v5/efb6d93a3c7499bc.mp3",
+  "text": "شو ألبس على العرس؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d1367ed5b634ae9c": {
+  "from": "v5/d1367ed5b634ae9c.mp3",
+  "text": "إيمتى العرس؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "34638465f465470f": {
+  "from": "v5/34638465f465470f.mp3",
+  "text": "مين العريس؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ee34f0e2f2a3cb24": {
+  "from": "v5/ee34f0e2f2a3cb24.mp3",
+  "text": "وين العرس؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "39db370a60f4e431": {
+  "from": "v5/39db370a60f4e431.mp3",
+  "text": "عزمونا على العرس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0bc527b9121c682d": {
+  "from": "v5/0bc527b9121c682d.mp3",
+  "text": "أنا معزوم على العرس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2bdee36b925c0ac7": {
+  "from": "v5/2bdee36b925c0ac7.mp3",
+  "text": "أنا معزومِهْ على العرس.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "c684888d3e51c035": {
+  "from": "v4-r2/c684888d3e51c035.mp3",
+  "text": "عِنْدِي دَعْوِهْ لْعُرْسْ اِبْنْ خَالِي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6f7a4af5b480aae8": {
+  "from": "v5/6f7a4af5b480aae8.mp3",
+  "text": "ألف مبروك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2c4e581a3da445e3": {
+  "from": "v5/2c4e581a3da445e3.mp3",
+  "text": "إنْتِهْ معزوم على العرس؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "1471d998ff6b998e": {
+  "from": "v5/1471d998ff6b998e.mp3",
+  "text": "إنتِ معزومِهْ على العرس؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "6dbe14cf627a72f5": {
+  "from": "stale/6dbe14cf627a72f5.t1.mp3",
+  "text": "اَه، أنا معزوم! بس شو ألبس؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3ee1982375f3d789": {
+  "from": "stale/3ee1982375f3d789.t1.mp3",
+  "text": "اَه، أنا معزومِهْ! بس شو ألبس؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "428ce907924643f8": {
+  "from": "stale/428ce907924643f8.t1.mp3",
+  "text": "اَه، عزمونا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f1aa74671300628d": {
+  "from": "v5/f1aa74671300628d.mp3",
+  "text": "زفِّهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1d778fd7d3f9ca7b": {
+  "from": "v5/1d778fd7d3f9ca7b.mp3",
+  "text": "منرأص",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bdac67ea000eca21": {
+  "from": "v4-r2/bdac67ea000eca21.mp3",
+  "text": "دَبْكِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3d50ac7133147598": {
+  "from": "v5-sunfix/3d50ac7133147598.mp3",
+  "text": "الزفِّهْ إجتْ! يلّا، منرأص!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "bb3cb755577e3afc": {
+  "from": "v4-r2/bb3cb755577e3afc.mp3",
+  "text": "يَلَّا، مْنُرْأُصْ دَبْكِهْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "9d4f763439d26eeb": {
+  "from": "v4-r2/9d4f763439d26eeb.mp3",
+  "text": "تَعَالْ، هَادْ اِلْعَرِيسْ، اِبْنْ خَالِي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ade55afd5d0d61a1": {
+  "from": "v4-r2/ade55afd5d0d61a1.mp3",
+  "text": "تَعَالِي، هَادْ اِلْعَرِيسْ، اِبْنْ خَالِي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "3719335caa675df8": {
+  "from": "v5/3719335caa675df8.mp3",
+  "text": "إن شاء الله!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e7bcf9efda1d5d45": {
+  "from": "v5/e7bcf9efda1d5d45.mp3",
+  "text": "والعروس كمان هون. شو رأيك؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "11e54fce0a8637df": {
+  "from": "v5-proof/11e54fce0a8637df.mp3",
+  "text": "واِلْعَرُوسْ كَمَانْ هُونْ. شُو رَأْيِيك؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "8e4c6a03efd0937b": {
+  "from": "v5/8e4c6a03efd0937b.mp3",
+  "text": "العروس حلوِهْ كتير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "cfab463145bde087": {
+  "from": "v5-sunfix/cfab463145bde087.mp3",
+  "text": "يلّا، الزفِّهْ إجتْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "f6f49ef6acd4df59": {
+  "from": "v5/f6f49ef6acd4df59.mp3",
+  "text": "يلّا، منرأص!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "acfac3dcafe5f8c5": {
+  "from": "v5-proof/acfac3dcafe5f8c5.mp3",
+  "text": "بَعْدْ الزَّفِّهْ فِي دَبْكِهْ، وكُلْنا مْنُرْأُصْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ae395639da1d6bb4": {
+  "from": "v5/ae395639da1d6bb4.mp3",
+  "text": "عُءْبال عِنْدَكْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8e4c6703efd08e62": {
+  "from": "v5/8e4c6703efd08e62.mp3",
+  "text": "العروس حلوِهْ كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "238c65fef8ee0730": {
+  "from": "v4-r2/238c65fef8ee0730.mp3",
+  "text": "بَعْدْ الزَّفِّهْ، كُلْنا مْنُرْأُصْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "acadceb490b47c02": {
+  "from": "v5-proof/acadceb490b47c02.mp3",
+  "text": "أَنَا مَا بَعْرِفْ دَبْكِهْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "66aec125acde22b8": {
+  "from": "v4-r2/66aec125acde22b8.mp3",
+  "text": "أَرَايِبْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bb37890c83175a77": {
+  "from": "v4-r2/bb37890c83175a77.mp3",
+  "text": "كْبِرْتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ef328998dab7ecfa": {
+  "from": "v4-r2/ef328998dab7ecfa.mp3",
+  "text": "جِيلْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a0c6a21e9db8ac39": {
+  "from": "v4-r2/a0c6a21e9db8ac39.mp3",
+  "text": "عَادَاتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9aa471499fc2bb7e": {
+  "from": "v4-r2/9aa471499fc2bb7e.mp3",
+  "text": "أَعْزَبْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "95c6dea1006f6a1a": {
+  "from": "v4-r2/95c6dea1006f6a1a.mp3",
+  "text": "اِتْطَلَّأُوا",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2d60aadf9f08162b": {
+  "from": "v4-r2/2d60aadf9f08162b.mp3",
+  "text": "مات",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d433b00588c25cc8": {
+  "from": "v5-proof/d433b00588c25cc8.mp3",
+  "text": "كْبِرْتْ بْأَرْيِهْ زْغِيرِهْ جَنْبْ عَكَّا، وكُلّ أَرَايْبِي لِسَّا سَاكْنِينْ هُناك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bca2fa53ad8f2c62": {
+  "from": "v4-r2/bca2fa53ad8f2c62.mp3",
+  "text": "كْبِرْتْ بِالنَّاصْرَه، بَسْ هَلَّأْ ساكْنِهْ بْحِيفَا.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "87ab4685a5ffd561": {
+  "from": "v4-r2/87ab4685a5ffd561.mp3",
+  "text": "عِنْدِي أَرَايِبْ كْتِيرْ بِالنَّاصْرَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3c0f4e534185e89d": {
+  "from": "v4-r2/3c0f4e534185e89d.mp3",
+  "text": "بْجِيلْ سِتِّي، اِلْعُرْسْ كانْ أُسْبُوعْ كَامِلْ. هِيكْ كَانَتْ اِلْعَادَاتْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "bfcd0861af6894c3": {
+  "from": "v4-r2/bfcd0861af6894c3.mp3",
+  "text": "أَخُوي لِسَّا أَعْزَبْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "90b8ac215b683945": {
+  "from": "v5-proof/90b8ac215b683945.mp3",
+  "text": "سِتِّي مَاتَتْ مِنْ سِنِهْ، الله يِرْحَمْهَا.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "6bdfb5e45cc37b97": {
+  "from": "stale/6bdfb5e45cc37b97.t1.mp3",
+  "text": "ژِدّي مَاتْ مِنْ عِشْرِينْ سِنِهْ، الله يِرْحَمُو.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f13f5c21a0ba120b": {
+  "from": "v5-proof/f13f5c21a0ba120b.mp3",
+  "text": "هِيكْ كَانَتْ اِلْعَادَاتْ بْجِيلْ سِتِّي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0a96c9d0859f78ed": {
+  "from": "v4-r2/0a96c9d0859f78ed.mp3",
+  "text": "اِتْطَلَّأُوا مِنْ سِنِهْ، وْهَلَّأْ هِيِّهْ ساكْنِهْ مَعْ إِمّْهَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "582ddcc72d088428": {
+  "from": "v4-r2/582ddcc72d088428.mp3",
+  "text": "وِينْ كْبِرْتْ؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "668712ab1a10a76e": {
+  "from": "v4-r2/668712ab1a10a76e.mp3",
+  "text": "وِينْ كْبِرْتِي؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "ac3ed82ddb3c6b6d": {
+  "from": "v4-r2/ac3ed82ddb3c6b6d.mp3",
+  "text": "كْبِرْتْ بْأَرْيِهْ زْغِيرِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dae0b5769b4c4d3c": {
+  "from": "v4-r2/dae0b5769b4c4d3c.mp3",
+  "text": "أَنَا كْبِرْتْ بْأَرْيِهْ زْغِيرِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "afe71c6754c0f9bf": {
+  "from": "v5/afe71c6754c0f9bf.mp3",
+  "text": "سميرة، العرس بَعْدْ أسبوع، وفي شغل كتير!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "6e79d2611782b088": {
+  "from": "v5-proof/6e79d2611782b088.mp3",
+  "text": "عُرْسْ اِبْنْ خَالِكْ؟ مِينْ اِلْعَرُوسْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "fbe6fc4490ee463a": {
+  "from": "v5-proof/fbe6fc4490ee463a.mp3",
+  "text": "بِنْتْ مِنْ حِيفَا. اتخطبوا مِنْ سِنِهْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "43fa0accc7e4ba05": {
+  "from": "v5/43fa0accc7e4ba05.mp3",
+  "text": "الله يتمّم بخير! بس شو ألبس؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "de85f2725a5590bd": {
+  "from": "v5/de85f2725a5590bd.mp3",
+  "text": "فستانِك الأزرأ حلو كتير.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "019bccbfb2451063": {
+  "from": "v5-proof/019bccbfb2451063.mp3",
+  "text": "مَاشِي. وأَبُو سَمِيرْ؟ عِنْدُو بَدْلِهْ؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "70a24f4bb8158e91": {
+  "from": "salma-v3/70a24f4bb8158e91.t1.mp3",
+  "text": "يا سلام! منرأص كُلّ الليل!",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ae3dba19314cb08d": {
+  "from": "v5-sunfix/ae3dba19314cb08d.mp3",
+  "text": "وبَعْدْ العرس، النسايب عزمونا على الغدا.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "d89a9a56083838ff": {
+  "from": "v5/d89a9a56083838ff.mp3",
+  "text": "يتربّى بعزّكم.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "7cb1607cc5aed080": {
+  "from": "v5/7cb1607cc5aed080.mp3",
+  "text": "الله يرحمو.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "2bfc9ec683b12ad0": {
+  "from": "v5-proof/2bfc9ec683b12ad0.mp3",
+  "text": "يَا رِيتْ! أَلْفْ مَبْرُوكْ لَلْعَرِيسْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "475e1feca5608fa5": {
+  "from": "v5-proof/475e1feca5608fa5.mp3",
+  "text": "مِنْ سِنِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5697d7d6783709a0": {
+  "from": "v5/5697d7d6783709a0.mp3",
+  "text": "من أسبوع.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "72601bf4e702c899": {
+  "from": "v5/72601bf4e702c899.mp3",
+  "text": "مبارح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8f2f0b48db3d5123": {
+  "from": "v5/8f2f0b48db3d5123.mp3",
+  "text": "بَعْدْ العرس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e0ba0ce50452f1be": {
+  "from": "v5-proof/e0ba0ce50452f1be.mp3",
+  "text": "عُرْسْ اِبْنْ خَالِي بَعْدْ أُسْبُوعْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "39111edec3eadcb2": {
+  "from": "proof-stale/39111edec3eadcb2.t1.mp3",
+  "text": "ألو؟ مرتْ أخوي جابتْ وَلَد!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "fa8e0dfb26943b06": {
+  "from": "v5/fa8e0dfb26943b06.mp3",
+  "text": "حماي وحماتي عزمونا على الغدا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "044ecf8a9598859a": {
+  "from": "v4-r2/044ecf8a9598859a.mp3",
+  "text": "أُخْتِي حَامِلْ، واِلْبِيبِي جَاي بِالشِّتَا.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "4a194770c80fd428": {
+  "from": "v5/4a194770c80fd428.mp3",
+  "text": "ألو! وين إنْتِهْ؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "bbd54985465f6f44": {
+  "from": "v5/bbd54985465f6f44.mp3",
+  "text": "ألو! وين إنتِ؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "fa44e558d1595f54": {
+  "from": "v5/fa44e558d1595f54.mp3",
+  "text": "بالبيتْ. شو صار؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b369f16942b16c4c": {
+  "from": "proof-stale/b369f16942b16c4c.t1.mp3",
+  "text": "أُخْتِي وواحد من حيفا اتخطبوا!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "d0d77fc43fe50959": {
+  "from": "v5/d0d77fc43fe50959.mp3",
+  "text": "والله؟ الله يتمّم بخير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5075e0a36de9ee67": {
+  "from": "v5/5075e0a36de9ee67.mp3",
+  "text": "مبروك ما إجاكم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2b10195007f38a0f": {
+  "from": "stale/2b10195007f38a0f.t1.mp3",
+  "text": "والعرس بالصيف، وْإِنْتِهْ معزوم!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "fb7e936f8a7c9264": {
+  "from": "v5/fb7e936f8a7c9264.mp3",
+  "text": "والعرس بالصيف، وإنْتي معزومِهْ!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "a452c35cb21798b3": {
+  "from": "v5/a452c35cb21798b3.mp3",
+  "text": "يسلمو! بس شو ألبس؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b17ee21a0bd38054": {
+  "from": "stale/b17ee21a0bd38054.t1.mp3",
+  "text": "ما في مشكلِهْ، في وَءْتْ!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "d7db9d644c91ae33": {
+  "from": "v5/d7db9d644c91ae33.mp3",
+  "text": "جلعاد مبسوط كتير، لأنّو في بيبي بالعيلِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5ca23924b3ec0fc3": {
+  "from": "proof-stale/5ca23924b3ec0fc3.t1.mp3",
+  "text": "جوز أُخْتِي بيشتغل بحيفا.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "c70011cd0f0b0586": {
+  "from": "v5-new/c70011cd0f0b0586.mp3",
+  "text": "نْسِيتْ اِسْمْ خَطِيبْ أُخْتِي أُدّام كُلّ اِلْعِيلِهْ. كانْ مُحْرِجْ كْتِيرْ!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "9d4d19653a4c6393": {
+  "from": "v5-sunfix/9d4d19653a4c6393.mp3",
+  "text": "النسايب عزمونا على الغدا.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "858bb2be2e46f8e9": {
+  "from": "v4-r2/858bb2be2e46f8e9.mp3",
+  "text": "أُخْتِي حَامِلْ، وأَنَا مَبْسُوطْ كْتِيرْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "232c435adc72eb25": {
+  "from": "v4-r2/232c435adc72eb25.mp3",
+  "text": "أُخْتِي حَامِلْ، وأَنَا مَبْسُوطَه كْتِيرْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "550b617ea4f21fd5": {
+  "from": "v5/550b617ea4f21fd5.mp3",
+  "text": "عزمونا على الغدا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5782703c1ca10a13": {
+  "from": "v5/5782703c1ca10a13.mp3",
+  "text": "أكلنا الغدا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "434e26df8828f41f": {
+  "from": "v5/434e26df8828f41f.mp3",
+  "text": "ما في غدى.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "efac01d94e5465d9": {
+  "from": "v5/efac01d94e5465d9.mp3",
+  "text": "والله؟ مبروك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "49228f1614bd15c9": {
+  "from": "v5/49228f1614bd15c9.mp3",
+  "text": "شير، عندنا عرس بالعيلِهْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "43e2c136230be981": {
+  "from": "v5/43e2c136230be981.mp3",
+  "text": "والله؟ ألف مبروك! مين العريس؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "1623002d93c856fe": {
+  "from": "v5/1623002d93c856fe.mp3",
+  "text": "ابن خالي. وإنْتي معزومِهْ!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "603ae1c2d0befd89": {
+  "from": "v5/603ae1c2d0befd89.mp3",
+  "text": "أنا؟ يسلمو! بس شو ألبس؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "813e41452d2408ad": {
+  "from": "stale/813e41452d2408ad.t1.mp3",
+  "text": "فستان حلو، وبس. ما في مُشْكْلِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "2ddc8680a92bbe6e": {
+  "from": "v5/2ddc8680a92bbe6e.mp3",
+  "text": "وفي زفِّهْ؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "91f2824e745e8b15": {
+  "from": "stale/91f2824e745e8b15.t1.mp3",
+  "text": "اَه، وكُلْنا منرأص!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "a859fc91c2f6a8c2": {
+  "from": "v5/a859fc91c2f6a8c2.mp3",
+  "text": "بس أنا مستحيِهْ شوي...",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "48d105775517de83": {
+  "from": "v5/48d105775517de83.mp3",
+  "text": "يتربّى بعزّكم.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "ad6ccb639459180d": {
+  "from": "v5/ad6ccb639459180d.mp3",
+  "text": "اتخطبوا!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "89ca60745d9f2494": {
+  "from": "v5/89ca60745d9f2494.mp3",
+  "text": "ما تستحي! أنا معِك.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "fb466193cac60a37": {
+  "from": "stale/fb466193cac60a37.t1.mp3",
+  "text": "تمام. وعُءْبال عِنْدِكْ!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "0bf3c0bd3172ce6f": {
+  "from": "v5/0bf3c0bd3172ce6f.mp3",
+  "text": "منرأص.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fd6eea789dabf908": {
+  "from": "v5/fd6eea789dabf908.mp3",
+  "text": "العروس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8d6e3a6cced8c9d0": {
+  "from": "v5/8d6e3a6cced8c9d0.mp3",
+  "text": "الفستان.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dbbd840579f08537": {
+  "from": "v5/dbbd840579f08537.mp3",
+  "text": "الغدا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0c77c79ac4fb3bef": {
+  "from": "v5/0c77c79ac4fb3bef.mp3",
+  "text": "إنْتِهْ كمان معزوم على العرس!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "68ad6ee27e85c50c": {
+  "from": "v5/68ad6ee27e85c50c.mp3",
+  "text": "إنتِ كمان معزومِهْ على العرس!",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "e6f4f6d939ecaae4": {
+  "from": "v5/e6f4f6d939ecaae4.mp3",
+  "text": "يسلمو! ألف مبروك!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "409db8e53b7e9fae": {
+  "from": "v5/409db8e53b7e9fae.mp3",
+  "text": "مبروك ما إجاكم!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fd4b42d3190b4172": {
+  "from": "v5/fd4b42d3190b4172.mp3",
+  "text": "يتربّى بعزّكم.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "e2f96c76c1572f62": {
+  "from": "v4-r2/e2f96c76c1572f62.mp3",
+  "text": "يِسْلَمُو كْتِيرْ! يِتْرَبَّى بْعِزّْكُمْ.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "35afe2e075b1fd29": {
+  "from": "proof-stale/35afe2e075b1fd29.t1.mp3",
+  "text": "أُخْتِي جابتْ بنتْ، والبنتْ حلوِهْ كتير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "184d64e50efbbd12": {
+  "from": "stale/184d64e50efbbd12.t1.mp3",
+  "text": "الله يِرْحَمُو، كانْ زَلَمِهْ مْنِيحْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d1f059f11121e531": {
+  "from": "v5/d1f059f11121e531.mp3",
+  "text": "الله يبارِك فيك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8a80bf28d85378d3": {
+  "from": "v5-proof/8a80bf28d85378d3.mp3",
+  "text": "يُومْ اِلْجُمْعَه، جُودِي عِنْدْ أُمْ سَمِيرْ. مَعْهَا صُورَه أَدِيمِهْ كْتِيرْ.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "15f442de9ec4cb94": {
+  "from": "v5-proof/15f442de9ec4cb94.mp3",
+  "text": "أُمْ سَمِيرْ، مِينْ هَادْ الشَّبّْ اِلْحِلُو بِالصُّورَه؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "3c8a399e7d36d53c": {
+  "from": "v5-proof/3c8a399e7d36d53c.mp3",
+  "text": "هَادْ أَبُو سَمِيرْ، يُومْ اِلْعُرْسْ! مِنْ أَرْبْعِينْ سِنِهْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "b8d0db02714fc568": {
+  "from": "v4-r2/b8d0db02714fc568.mp3",
+  "text": "وَاو! وكِيفْ تْعَرَّفْتِي عَلِيهْ؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "38a3eb73d81dcd62": {
+  "from": "v5-proof/38a3eb73d81dcd62.mp3",
+  "text": "بْعُرْسْ اِبْنْ خَالِي. أَنَا كُنْتْ مَعْ أَرَايْبِي، وهُوِّهْ كانْ مَعْزُومْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "190fac7a1944f109": {
+  "from": "v4-r2/190fac7a1944f109.mp3",
+  "text": "وبَعْدِينْ؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "933417a0178da8f2": {
+  "from": "v4-r2/933417a0178da8f2.mp3",
+  "text": "بَعْدْ أُسْبُوعْ، إِجَا مَعْ أَهْلُو لْعِنْدْ أَبُوي.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "9f85fdd9bc72248f": {
+  "from": "v4-r2/9f85fdd9bc72248f.mp3",
+  "text": "لِيشْ لْعِنْدْ أَبُوكِ؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "6f993153fcf6ec14": {
+  "from": "marked/6f993153fcf6ec14.t1.mp3",
+  "text": "هِيكْ كَانَتْ اِلْعَادَاتْ بْجِيلْنَا. اِلْخْطُوبِهْ كَانَتْ بِالْبِيتْ، مَعْ كُلّ اِلْأَرَايِبْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "0d16be8a15d66532": {
+  "from": "v5-proof/0d16be8a15d66532.mp3",
+  "text": "ومِينْ هَاي اللي جَنْبِكْ بِالصُّورَه؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "dbbc8b88b313e65f": {
+  "from": "v5-proof/dbbc8b88b313e65f.mp3",
+  "text": "هَاي حَمَاتِي، الله يِرْحَمْهَا. مَاتَتْ مِنْ سِنْتِينْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "b952f16769182804": {
+  "from": "v5-proof/b952f16769182804.mp3",
+  "text": "واِلْعُرْسْ؟ وِينْ كانْ؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "d65e5899ee10fb7f": {
+  "from": "v5-proof/d65e5899ee10fb7f.mp3",
+  "text": "بِالْحَارَه اللي كْبِرْتْ فِيهَا، أُدّام إلْبيتْ. كُلّ اِلْأَرْيِهْ كَانَتْ مَعْزُومِهْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "d18f302879c41440": {
+  "from": "v5-proof/d18f302879c41440.mp3",
+  "text": "كُلّ اِلْأَرْيِهْ؟ بَلَا دَعْوِهْ؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "004f7d451a8d94c3": {
+  "from": "v5-proof/004f7d451a8d94c3.mp3",
+  "text": "بِالْأَرْيِهْ مَا حَدَا بِدّو دَعْوِهْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "e6b8ee78ce094600": {
+  "from": "v5-proof/e6b8ee78ce094600.mp3",
+  "text": "وبَعْدْ اِلْعُرْسْ، كانْ فِي إِجَازِهْ؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "cf808db84c4372c7": {
+  "from": "v5-proof/cf808db84c4372c7.mp3",
+  "text": "إِجَازِهْ؟! أَبُو سَمِيرْ رِجِع عَلَى إشُّغُلْ بَعْدْ يُومِينْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "87b8ddf3f5d4c7ed": {
+  "from": "v5-proof/87b8ddf3f5d4c7ed.mp3",
+  "text": "يَا حَرَامْ، يَا أُمْ سَمِيرْ!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "74990654774c75e1": {
+  "from": "v4-r2/74990654774c75e1.mp3",
+  "text": "لا، بالعكس! كُنْتْ مبسوطة كتير، الحمد لله.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "c004954a966a5533": {
+  "from": "v4-r2/c004954a966a5533.mp3",
+  "text": "بَعْدْ شْوَيْ، أَبُو سَمِيرْ بِيجِي مِنْ اِلْمَصْلَحَه.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP"
+ },
+ "b3aa0200db0deab5": {
+  "from": "v4-r2/b3aa0200db0deab5.mp3",
+  "text": "شُو يَا جُودِي؟ بْتِحْكِي عَنِّي؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "2b03a6bb2e4417e5": {
+  "from": "v5-proof/2b03a6bb2e4417e5.mp3",
+  "text": "أَبُو سَمِيرْ، لِيشْ مَا كانْ فِي إِجَازِهْ بَعْدْ اِلْعُرْسْ؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "982475edf78af3d9": {
+  "from": "v5-proof/982475edf78af3d9.mp3",
+  "text": "مَا كانْ مَعِي فْلُوسْ! كُلّ اِلْفْلُوسْ رَاحَتْ عَلَى اِلْعُرْسْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "a6a0ba1283969298": {
+  "from": "v4-r2/a6a0ba1283969298.mp3",
+  "text": "كْبِرْتْ بْأَرْيِهْ زْغِيرِهْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "70c1032a9d423c40": {
+  "from": "v4-r2/70c1032a9d423c40.mp3",
+  "text": "عِنْدِي دَعْوِهْ لْعُرْسْ اِبْنْ خَالِي.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "5e78d2f34d1d127e": {
+  "from": "v5-proof/5e78d2f34d1d127e.mp3",
+  "text": "بَسْ هَلَّأْ، بَعْدْ أَرْبْعِينْ سِنِهْ، بِدّي إِجَازِهْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "4e792ef0698c55dd": {
+  "from": "v4-r2/4e792ef0698c55dd.mp3",
+  "text": "مَاشِي، يَا حَبِيبْتِي! مِنْرُوحْ عَلَى اِلْبَحْرْ؟",
+  "model": "eleven_v3",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "aa772ca12559e2cd": {
+  "from": "proof-stale/aa772ca12559e2cd.t1.mp3",
+  "text": "وأَنَا كَمَانْ بِدّي أَرُوحْ مَعْكُمْ!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "0973f8c6130066cb": {
+  "from": "v4-r2/0973f8c6130066cb.mp3",
+  "text": "لَأَنُّو مَا كانْ مَعُو فْلُوسْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0d7abdea37a052ac": {
+  "from": "v5-proof/0d7abdea37a052ac.mp3",
+  "text": "لَأَنُّو مَا كانْ فِي دَعْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6b4a21f7be7bd0b6": {
+  "from": "v4-r2/6b4a21f7be7bd0b6.mp3",
+  "text": "لَأَنُّو كانْ مَرِيضْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4a4a12011f4e5373": {
+  "from": "v4-r2/4a4a12011f4e5373.mp3",
+  "text": "لَأَنُّو أُمْ سَمِيرْ مَا بِدّها.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "978f5174da40e321": {
+  "from": "v5-proof/978f5174da40e321.mp3",
+  "text": "تْعَرَّفْنَا بْعُرْسْ اِبْنْ خَالِي، مِنْ أَرْبْعِينْ سِنِهْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "7c33499092beeb2f": {
+  "from": "v5-proof/7c33499092beeb2f.mp3",
+  "text": "شُو أَحْسَنْ: عُرْسْ بْمَطْعَمْ وَلَّا بِالْحَارَه؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "8917894eee607380": {
+  "from": "v4-r2/8917894eee607380.mp3",
+  "text": "بِالْحَارَه، زَيّْ زَمَانْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "03d0e0f4234b8808": {
+  "from": "v4-r2/03d0e0f4234b8808.mp3",
+  "text": "بِالْحَارَه أَحْسَنْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "335018d13a2f3ea1": {
+  "from": "v5/335018d13a2f3ea1.mp3",
+  "text": "تفَضَّلْ، هاي البنتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "0c41fe48507ce527": {
+  "from": "v5/0c41fe48507ce527.mp3",
+  "text": "تْفَضَّلِي، هاي البنتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "4f274c1df63d0366": {
+  "from": "v5/4f274c1df63d0366.mp3",
+  "text": "أهلا! تفَضَّلْ، هاي البنتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "afe7206eda122bb8": {
+  "from": "v5/afe7206eda122bb8.mp3",
+  "text": "أهلا! تْفَضَّلِي، هاي البنتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "df7b422acbc26d5f": {
+  "from": "v5-proof/df7b422acbc26d5f.mp3",
+  "text": "مَا شَاءْ الله! مبروك مَا إجاكم!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3e832a07431607c9": {
+  "from": "stale/3e832a07431607c9.t1.mp3",
+  "text": "هاي هَدِيِّهْ للبيبي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "38d470ff5c0e2227": {
+  "from": "v5/38d470ff5c0e2227.mp3",
+  "text": "يسلمو! ما في داعي!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "1ee9cdaf98445721": {
+  "from": "v5/1ee9cdaf98445721.mp3",
+  "text": "وكِيفْ أختك؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6da94bd9bfad87c6": {
+  "from": "v5/6da94bd9bfad87c6.mp3",
+  "text": "منيحة، الحمد لله، بس تعبانة شوي.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "c46e10b633c176ab": {
+  "from": "proof-stale/c46e10b633c176ab.t1.mp3",
+  "text": "أُخْتِي منيحة، بس تعبانِهْ شوي.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "1c2e8b1d840c90a5": {
+  "from": "stale/1c2e8b1d840c90a5.t1.mp3",
+  "text": "في بيبي جديدِهْ بالعيلِهْ، وكريم معو هَدِيِّهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9edaeb6d44a36267": {
+  "from": "v5/9edaeb6d44a36267.mp3",
+  "text": "كِيفْ أختك؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2e8af00e39be8292": {
+  "from": "v5/2e8af00e39be8292.mp3",
+  "text": "شفتْ البنتْ؟ حلوِهْ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ad676d7f545532ac": {
+  "from": "v5/ad676d7f545532ac.mp3",
+  "text": "شفتي البنتْ؟ حلوِهْ؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "a1603b919823c6e0": {
+  "from": "v5-proof/a1603b919823c6e0.mp3",
+  "text": "مَا شَاءْ الله، حلوة كتير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "082d4abab12ff25d": {
+  "from": "stale/082d4abab12ff25d.t1.mp3",
+  "text": "اَه، حلوِهْ كتير! مبروك ما إجاكم!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7b00b55085add058": {
+  "from": "v5/7b00b55085add058.mp3",
+  "text": "حماي ساكن بعكّا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8075662bcd919b4b": {
+  "from": "v4-r2/8075662bcd919b4b.mp3",
+  "text": "حَمَاي سَاكِنْ بْعَكَّا، جَنْبْ اِلْبَحْرْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "900e45a9990fd4b7": {
+  "from": "v5-proof/900e45a9990fd4b7.mp3",
+  "text": "حَمَاتِي ساكْنِهْ بِالنَّاصْرَه.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "23fc4908164e4500": {
+  "from": "v5/23fc4908164e4500.mp3",
+  "text": "حماي ساكن بعكّا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b43e6c4d325b3d15": {
+  "from": "v5-sunfix/b43e6c4d325b3d15.mp3",
+  "text": "النسايب عزمونا على الغدا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e3c08c2fa7db1c17": {
+  "from": "v5/e3c08c2fa7db1c17.mp3",
+  "text": "مرتْ أخوي حامل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "7dd15dbf3568aee2": {
+  "from": "proof-stale/7dd15dbf3568aee2.t1.mp3",
+  "text": "جوز أُخْتِي ومرتْ أخوي بالعرس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "297811dabac02892": {
+  "from": "v4-r2/297811dabac02892.mp3",
+  "text": "حَمَاي وحَمَاتِي سَاكْنِينْ بِالنَّاصْرَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bf9421ddc2e2ee1a": {
+  "from": "v5/bf9421ddc2e2ee1a.mp3",
+  "text": "وين الغدا بكرا؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "731972c94a670335": {
+  "from": "marked/731972c94a670335.t1.mp3",
+  "text": "عِنْدْ حماي وحماتي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "20be167d07df9510": {
+  "from": "v5-sunfix/20be167d07df9510.mp3",
+  "text": "النسايب عزمونا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "769c4fc62d64af21": {
+  "from": "v4-r2/769c4fc62d64af21.mp3",
+  "text": "مِنْ يُومْ مَا مَاتْ ژِدّي، سِتِّي ساكْنِهْ مَعْنَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "d668bc7d6ea1272f": {
+  "from": "v5-proof/d668bc7d6ea1272f.mp3",
+  "text": "لَو مَعِي فْلُوسْ، كانْ رُحْنَا عَلَى اِلْبَحْرْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a06c147d19ce7be0": {
+  "from": "v4-r2/a06c147d19ce7be0.mp3",
+  "text": "مَعْ إِنُّو عُمْرُو أَرْبْعِينْ سِنِهْ، لِسَّا أَعْزَبْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "33ae076cfe868e22": {
+  "from": "v4-r2/33ae076cfe868e22.mp3",
+  "text": "بَعْدْ مَا اِتْطَلَّأُوا، سَاكِنْ لَحَالُو.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0e6436030265420f": {
+  "from": "v5-proof/0e6436030265420f.mp3",
+  "text": "اِلْأَرْيِهْ اللي كْبِرْتْ فِيهَا زْغِيرِهْ، وكُلّ النَّاسْ فِيهَا أَرَايِبْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "fa89d7cb4d19a259": {
+  "from": "v5-proof/fa89d7cb4d19a259.mp3",
+  "text": "اِبْنْ خَالِي اللي سَاكِنْ بْحِيفَا لِسَّا أَعْزَبْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "4eff2d9ae0cce75d": {
+  "from": "v5-proof/4eff2d9ae0cce75d.mp3",
+  "text": "بْجِيلْ أَبُوي، كُلّ اِلْأَرَايِبْ كانوا سَاكْنِينْ بِنَفْسْ اِلْحَارَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "318db2d875f80294": {
+  "from": "v4-r2/318db2d875f80294.mp3",
+  "text": "مِنْ يُومْ مَا اِتْجَوَّزْنَا، سَاكْنِينْ بْعَكَّا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "eeb99b12c7586549": {
+  "from": "v5-proof/eeb99b12c7586549.mp3",
+  "text": "إِزَا مَا عَزَمُونَا، مَا مِنْرُوحْ عَلَى اِلْعُرْسْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e96dbebbf640a2f8": {
+  "from": "v4-r2/e96dbebbf640a2f8.mp3",
+  "text": "أَخُوكْ مِتْجَوِّزْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "573bfc34ca90dbce": {
+  "from": "v4-r2/573bfc34ca90dbce.mp3",
+  "text": "أَخُوكِ مِتْجَوِّزْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "da37b73fc82a7e14": {
+  "from": "v4-r2/da37b73fc82a7e14.mp3",
+  "text": "لَا، لِسَّا أَعْزَبْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8d82814fcad9175e": {
+  "from": "v4-r2/8d82814fcad9175e.mp3",
+  "text": "لَا، أَخُوي لِسَّا أَعْزَبْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ec9dbeb9e41b98a1": {
+  "from": "v4-r2/ec9dbeb9e41b98a1.mp3",
+  "text": "كْبِرْتْ بْحِيفَا، بَسْ هَلَّأْ سَاكِنْ بْعَكَّا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "084b0ba278500b7f": {
+  "from": "v4-r2/084b0ba278500b7f.mp3",
+  "text": "كْبِرْتْ بْحِيفَا، بَسْ هَلَّأْ ساكْنِهْ بْعَكَّا.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "6418cb1772b6a8e6": {
+  "from": "v5-proof/6418cb1772b6a8e6.mp3",
+  "text": "عِنْدَكْ أَرَايِبْ بِالنَّاصْرَه؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "5fb84a21dc1747c0": {
+  "from": "v5-proof/5fb84a21dc1747c0.mp3",
+  "text": "عِنْدِكْ أَرَايِبْ بِالنَّاصْرَه؟",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "dcc0453c650db294": {
+  "from": "v5-proof/dcc0453c650db294.mp3",
+  "text": "اَه، عِنْدِي أَرَايِبْ كْتِيرْ هُناك.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e7fcc8b01fc5eff0": {
+  "from": "v5-proof/e7fcc8b01fc5eff0.mp3",
+  "text": "اَه، أَرَايِبْ كْتِيرْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fb3dbe31b3065464": {
+  "from": "proof-stale/fb3dbe31b3065464.t1.mp3",
+  "text": "كريم! أُخْتِي جابتْ بنتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "0bf9039e3a8b2ba3": {
+  "from": "v5/0bf9039e3a8b2ba3.mp3",
+  "text": "والله؟ مبروك ما إجاكم!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3fe79101c8d89009": {
+  "from": "v5/3fe79101c8d89009.mp3",
+  "text": "وكِيفْ أختك؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "76fb622a9dd319d2": {
+  "from": "v5/76fb622a9dd319d2.mp3",
+  "text": "منيحة، الحمد لله. هِيِّهْ مبسوطة كتير، وجوزها كمان.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "7ea77548f384e60b": {
+  "from": "stale/7ea77548f384e60b.t1.mp3",
+  "text": "وْإِنْتِهْ؟ مبسوط؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6c8ecd062eb80b96": {
+  "from": "v5-proof/6c8ecd062eb80b96.mp3",
+  "text": "اَه! بَسْ أُخْتِي بَعِيدِهْ، واِشْتَأْتِلْهَا.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "87812b4a22ba022f": {
+  "from": "v5/87812b4a22ba022f.mp3",
+  "text": "روح لعندها آخر الأسبوع!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4fe267eb3ce4146f": {
+  "from": "stale/4fe267eb3ce4146f.t1.mp3",
+  "text": "فكرة حلوِهْ. بشتري هَدِيِّهْ للبيبي.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "78ecb4487582ac74": {
+  "from": "v5/78ecb4487582ac74.mp3",
+  "text": "وأنا كمان بشتري إشي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5de3e60ff770ad1e": {
+  "from": "proof-stale/5de3e60ff770ad1e.t1.mp3",
+  "text": "بْروح لعند أُخْتِي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "a56b0be0e7168638": {
+  "from": "v5/a56b0be0e7168638.mp3",
+  "text": "بْروح على عرس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "62e970c50a2b1d56": {
+  "from": "v5/62e970c50a2b1d56.mp3",
+  "text": "بَشْتْغِل.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "469069556cd72421": {
+  "from": "v5-proof/469069556cd72421.mp3",
+  "text": "بَنَامْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ae79fec524626771": {
+  "from": "v4-r2/ae79fec524626771.mp3",
+  "text": "بِنْتْ خَالِي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6c5c133f1f6312ef": {
+  "from": "v4-r2/6c5c133f1f6312ef.mp3",
+  "text": "اِبْنْ أَخُوي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "875e904cf5f60cd6": {
+  "from": "v4-r2/875e904cf5f60cd6.mp3",
+  "text": "كَنِّهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "89a35b15562a82d7": {
+  "from": "v4-r2/89a35b15562a82d7.mp3",
+  "text": "صِهْرْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "563aafd9d797cfa6": {
+  "from": "stale/563aafd9d797cfa6.t1.mp3",
+  "text": "توأم",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "02c0bc28fa5de564": {
+  "from": "v4-r2/02c0bc28fa5de564.mp3",
+  "text": "سِلْفِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "32b5b0522363cf86": {
+  "from": "v4-r2/32b5b0522363cf86.mp3",
+  "text": "عِنْدْنَا أَرَايِبْ كْتِيرْ بْحِيفَا، وبِنْتْ خَالِي ساكْنِهْ هُناك.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "997af1d700910154": {
+  "from": "v4-r2/997af1d700910154.mp3",
+  "text": "بِنْتْ خَالِي ساكْنِهْ بْحِيفَا.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "6b3a6a39aba45bd8": {
+  "from": "v4-r2/6b3a6a39aba45bd8.mp3",
+  "text": "اِبْنْ أَخُوي زْغيرْ، عُمْرُو سِنْتِينْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "93e5ffa68c3cdb22": {
+  "from": "v4-r2/93e5ffa68c3cdb22.mp3",
+  "text": "كَنّْتِي ساكْنِهْ مَعْنَا، وصِهْرِي بِيشْتْغِلْ بْحِيفَا.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "509ca37797e99f21": {
+  "from": "stale/509ca37797e99f21.t1.mp3",
+  "text": "ابن أخوي وبنت أخوي توأم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3ac365b034dd0af2": {
+  "from": "stale/3ac365b034dd0af2.t1.mp3",
+  "text": "بنت خالي عندها توأم، ولد وبنت.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "09518dee818df2b1": {
+  "from": "v5-proof/09518dee818df2b1.mp3",
+  "text": "بِنْتْ أَخُوي عُمْرْهَا سِنْتِينْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "33b6c25d4210c66b": {
+  "from": "v5-proof/33b6c25d4210c66b.mp3",
+  "text": "صِهْرِي مِنْ حِيفَا، وبِيشْتْغِلْ بِالْمُسْتَشْفَى.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ed27d8524efedad3": {
+  "from": "stale/ed27d8524efedad3.t1.mp3",
+  "text": "كنّتي حامل، وبتوأم كمان!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "80badf6a1f2fc838": {
+  "from": "v4-r2/80badf6a1f2fc838.mp3",
+  "text": "مِينْ هَاي اللي بِالصُّورَه؟",
+  "model": "eleven_v3",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "4dcfd7e2a7771424": {
+  "from": "v4-r2/4dcfd7e2a7771424.mp3",
+  "text": "هَاي بِنْتْ خَالِي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "51459b0c73f7d7c7": {
+  "from": "v4-r2/51459b0c73f7d7c7.mp3",
+  "text": "هَاي بِنْتْ خَالِي مِنْ حِيفَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ea14b4497883644b": {
+  "from": "v4-r2/ea14b4497883644b.mp3",
+  "text": "وِلْدَتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "060a80ed7c5ea305": {
+  "from": "v4-r2/060a80ed7c5ea305.mp3",
+  "text": "مْطَلَّأْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "73d4df2851217e3b": {
+  "from": "v4-r2/73d4df2851217e3b.mp3",
+  "text": "أرمل",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "91c457948e2c1e16": {
+  "from": "v4-r2/91c457948e2c1e16.mp3",
+  "text": "جْنَازِهْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "0c01d9bec2242f5a": {
+  "from": "v4-r2/0c01d9bec2242f5a.mp3",
+  "text": "مَرْتْ أَخُوي وِلْدَتْ مْبَارِحْ بالليل، واِلْبِيبِي مْنِيحْ كْتِيرْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "d0cb291338f7e9ff": {
+  "from": "v4-r2/d0cb291338f7e9ff.mp3",
+  "text": "خَالْتِي أَرْمَلِهْ مِنْ سِنْتِينْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "ff2b1c9ea8f367a9": {
+  "from": "v4-r2/ff2b1c9ea8f367a9.mp3",
+  "text": "عَمِّي أَرْمَلْ، وبِنْتُو مْطَلّْأَه، وساكْنِهْ مَعُو.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "515716de1450fa5c": {
+  "from": "v5-proof/515716de1450fa5c.mp3",
+  "text": "مَرْتْ أَخُوي وِلْدَتْ تُوأَمْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6e21371dedf0c4da": {
+  "from": "marked/6e21371dedf0c4da.t1.mp3",
+  "text": "اِلْجْنَازِهْ بُكْرَا الصُّبْحْ بِالْأَرْيِهْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "c18fc39505562ca7": {
+  "from": "v4-r2/c18fc39505562ca7.mp3",
+  "text": "بِنْتْ خَالِي اللي ساكْنِهْ بْحِيفَا وِلْدَتْ مْبَارِحْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "043adfa79fa47f7e": {
+  "from": "v4-r2/043adfa79fa47f7e.mp3",
+  "text": "أُخْتِي وِلْدَتْ مْبَارِحْ بِالْمُسْتَشْفَى.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "6085cb12984d10da": {
+  "from": "v5-proof/6085cb12984d10da.mp3",
+  "text": "خَالِي مْطَلَّأْ، وسَاكِنْ لَحَالُو.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "dc7a33eaafcd8ac2": {
+  "from": "v4-r2/dc7a33eaafcd8ac2.mp3",
+  "text": "ژِدّي مَاتْ مْبَارِحْ، واِلْجْنَازِهْ اِلْيومْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f306d08eeb9064c4": {
+  "from": "stale/f306d08eeb9064c4.t1.mp3",
+  "text": "الله يِرْحَمُو، اِلْبَأِيِّهْ بْحَيَاتَكْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "bbb192500bbfd6ab": {
+  "from": "v4-r2/bbb192500bbfd6ab.mp3",
+  "text": "ربّى",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "3df741a4ae419bd4": {
+  "from": "v4-r2/3df741a4ae419bd4.mp3",
+  "text": "خَاتِمْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "20d4a525e11ba5cd": {
+  "from": "stale/20d4a525e11ba5cd.t1.mp3",
+  "text": "تَأالِيدْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "85fb85f94e5e1a48": {
+  "from": "v4-r2/85fb85f94e5e1a48.mp3",
+  "text": "مَهْرْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8fbfedb6208cd192": {
+  "from": "v4-r2/8fbfedb6208cd192.mp3",
+  "text": "كْبِرْتْ بْأَرْيِهْ زْغِيرِهْ جَنْبْ عَكَّا، وسِتِّي رَبَّتْنَا، لَأَنُّو أَبُوي وإِمِّي كانوا بِالشُّغُلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "21e35c6207e679c1": {
+  "from": "v4-r2/21e35c6207e679c1.mp3",
+  "text": "إِمِّي رَبَّتْنَا لَحَالْهَا.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "1198e7322a48b6e6": {
+  "from": "v4-r2/1198e7322a48b6e6.mp3",
+  "text": "اِلْخَاتِمْ اللي اِشْتَرِيتُو لْأُمْ سَمِيرْ كانْ غَالِي كْتِيرْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "ee7f8b2b6b9d1296": {
+  "from": "stale/ee7f8b2b6b9d1296.t1.mp3",
+  "text": "فلوس من العريس للعروس. هيك كانت إِتَّأالِيدْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "db55270d3a746248": {
+  "from": "marked/db55270d3a746248.t1.mp3",
+  "text": "مَا كانْ مَعِي فْلُوسْ! كُلّ اِلْفْلُوسْ رَاحَتْ عَلَى اِلْمَهْرْ واِلْعُرْسْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ },
+ "cdbf2cd04d4d532a": {
+  "from": "v4-r2/cdbf2cd04d4d532a.mp3",
+  "text": "اِلْعَرِيسْ اِشْتَرَى لَلْعَرُوسْ خَاتِمْ حِلُو.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "1a4fa3494c759f0c": {
+  "from": "v4-r2/1a4fa3494c759f0c.mp3",
+  "text": "هَادْ خَاتِمْ سِتِّي، مِنْ جِيلْ لْجِيلْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "83ff55118734fdf4": {
+  "from": "v4-r2/83ff55118734fdf4.mp3",
+  "text": "سِتِّي اللي رَبَّتْنَا، عُمْرْهَا تِسْعِينْ سِنِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "65886e6e5d049809": {
+  "from": "v4-r2/65886e6e5d049809.mp3",
+  "text": "اِلْمَهْرْ كانْ مِنْ عَادَاتْ زَمَانْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "9082ac45bb6e71bf": {
+  "from": "v4-r2/9082ac45bb6e71bf.mp3",
+  "text": "شُو يَعْنِي مَهْرْ؟",
+  "model": "eleven_v3",
+  "voice": "hxVLXZtpLMZepthqBUI4"
+ },
+ "8cae3954fe1df714": {
+  "from": "v5-proof/8cae3954fe1df714.mp3",
+  "text": "فْلُوسْ مِنْ اِلْعَرِيسْ لَلْعَرُوسْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "e73e25f4fb288141": {
+  "from": "v5-proof/e73e25f4fb288141.mp3",
+  "text": "اِلْمَهْرْ فْلُوسْ مِنْ اِلْعَرِيسْ لَلْعَرُوسْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "8c80db9ff9017983": {
+  "from": "v4-r2/8c80db9ff9017983.mp3",
+  "text": "تَحْضِيرَاتْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "602c5b2fd6cefbfa": {
+  "from": "stale/602c5b2fd6cefbfa.t1.mp3",
+  "text": "آعَه",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "34510a96537cfa77": {
+  "from": "v4-r2/34510a96537cfa77.mp3",
+  "text": "مَعَازِيمْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "fa46b4cb3bada936": {
+  "from": "stale/fa46b4cb3bada936.t1.mp3",
+  "text": "نْأُوطْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "b5c79c9543b70431": {
+  "from": "v4-r2/b5c79c9543b70431.mp3",
+  "text": "شَهْرْ عَسَلْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "5f7cce108bdac791": {
+  "from": "v4-r2/5f7cce108bdac791.mp3",
+  "text": "فِي تَحْضِيرَاتْ كْتِيرْ لَلْعُرْسْ، والدعوِهْ لِسَّا مِشْ جاهْزِهْ.",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H"
+ },
+ "38267ef817c94782": {
+  "from": "salma-v3/38267ef817c94782.t1.mp3",
+  "text": "اِلْآعَه حلوِهْ، بس زغيرِهْ على كُلّ المعازيم.",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ae54c11ab9bccf1b": {
+  "from": "v5-proof/ae54c11ab9bccf1b.mp3",
+  "text": "هَدِيِّهْ وَلَّا نْأُوطْ؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "f29a0b428e15cff7": {
+  "from": "v4-r2/f29a0b428e15cff7.mp3",
+  "text": "بَعْدْ اِلْعُرْسْ، اِلْعَرِيسْ واِلْعَرُوسْ راحوا شَهْرْ عَسَلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f12be45bd50c6490": {
+  "from": "salma-v3/f12be45bd50c6490.t1.mp3",
+  "text": "بَعْدْ الزَّفِّهْ، كُلّ اِلْمَعَازِيمْ بِالدَّبْكِهْ.",
+  "model": "eleven_v3",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "f209222ca1103acc": {
+  "from": "stale/f209222ca1103acc.t1.mp3",
+  "text": "اِلْآعَه حلوِهْ، بس غاليِهْ كتير.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "22bf3eece6336cdf": {
+  "from": "stale/22bf3eece6336cdf.t1.mp3",
+  "text": "إِزَا اِلْآعَه غاليِهْ، مْنِعْمَلْ العرس بالحارة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "39010825245f49a2": {
+  "from": "v4-r2/39010825245f49a2.mp3",
+  "text": "لَو مَعِي فْلُوسْ، كانْ رُحْنَا شَهْرْ عَسَلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "98c9d7492b7b1422": {
+  "from": "v5-proof/98c9d7492b7b1422.mp3",
+  "text": "أَنَا مَعْزُومِهْ عَلَى عُرْسْ بِالنَّاصْرَه. هَدِيِّهْ وَلَّا نْأُوطْ؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE"
+ },
+ "ac0282f7abe78e35": {
+  "from": "stale/ac0282f7abe78e35.t1.mp3",
+  "text": "نْأُوطْ أحسن.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "14acb6ee7bb3dc7a": {
+  "from": "stale/14acb6ee7bb3dc7a.t1.mp3",
+  "text": "نْأُوطْ، أكيد!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+}
