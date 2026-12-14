@@ -149,7 +149,7 @@ exercises:
 - kind: listen_select
   prompt:
     ar: شير قالت مش قصدها، وتصالحنا.
-    heTranslit: שִׁיר אַאלַת מִש אַצְדְהַא, וּתְצַאלַחְנַא.
+    heTranslit: שִׁיר אָאלַת מִש אַצְדְהַא, וּתְצַאלַחְנַא.
     speaker: samira
   options:
   - שיר אמרה שהיא לא התכוונה, והשלמנו.
