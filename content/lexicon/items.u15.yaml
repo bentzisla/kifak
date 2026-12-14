@@ -278,7 +278,7 @@ items:
         ar: ابعتيلي
         heTranslit: אִבְּעַתִילִי
   he:
-  - "{שלח לי|שלחי לי}"
+  - '{שלח לי|שלחי לי}!'
   pos: phrase
   msaContrast:
     ar: أرسل لي
@@ -362,7 +362,7 @@ items:
         ar: رنّي عليّ
         heTranslit: רִנִּי עַלַיּ
   he:
-  - "{תתקשר אליי|תתקשרי אליי}"
+  - '{תתקשר אליי|תתקשרי אליי}!'
   pos: phrase
   hearAlso:
   - ar: كلّمني
@@ -390,7 +390,7 @@ items:
         ar: ردّي على التلفون
         heTranslit: רֻדִּי עַלַא אִתִּלִפוֹן
   he:
-  - "{ענה לטלפון|עני לטלפון}"
+  - '{ענה לטלפון|עני לטלפון}!'
   pos: phrase
   audio: []
   introducedIn: u15.l3
@@ -457,8 +457,8 @@ items:
     ar: احكي شوي شوي
     heTranslit: אִחְכִּי שְוַיּ שְוַיּ
   he:
-  - דבר לאט
-  - דברי לאט
+  - דבר לאט!
+  - דברי לאט!
   pos: phrase
   hearAlso:
   - ar: على مهلك
@@ -596,7 +596,7 @@ items:
         ar: شوفي
         heTranslit: שוּפִי
   he:
-  - "{תראה|תראי}"
+  - '{תראה|תראי}!'
   pos: phrase
   msaContrast:
     ar: انظر

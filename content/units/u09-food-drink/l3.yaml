@@ -67,7 +67,7 @@ exercises:
         f:
           ar: شبعانة
           heTranslit: שַבְּעַאנֶה
-    he: שבע / שבעה
+    he: שָׂבֵעַ / שְׂבֵעָה
 - kind: listen_type
   audio: c.sahhteen
   answers:
@@ -86,7 +86,7 @@ exercises:
   - ar:
       ar: شبعان
       heTranslit: שַבְּעַאן
-    he: שבע
+    he: שָׂבֵעַ
   - ar:
       ar: عنب
       heTranslit: עִנַבּ
@@ -152,7 +152,7 @@ exercises:
       f:
         ar: تفضّلي، صحّتين!
         heTranslit: תְפַצַּ'לִי, צַחְתֵין!
-  promptHe: מגישים לך אוכל ואומרים בתיאבון. {הודה|הודי} להם.
+  promptHe: 'מגישים לך אוכל ואומרים בתיאבון. {הודה|הודי} להם: תודה רבה.'
   expected:
   - ar: يسلمو!
     heTranslit: יִסְלַמוּ!

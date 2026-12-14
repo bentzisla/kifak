@@ -107,7 +107,7 @@ exercises:
   answer: 0
   explainHe: "{ar:جوّا} = בתוך, בפנים."
 - kind: type_ar
-  promptHe: "{כתוב|כתבי}: מברשת"
+  promptHe: מברשת
   answers:
   - فرشاية
   - فرشايه

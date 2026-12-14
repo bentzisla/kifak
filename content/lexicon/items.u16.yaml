@@ -551,7 +551,7 @@ items:
     ar: تمّ
     heTranslit: תֻמּ
   he:
-  - פה
+  - פֶּה
   pos: noun
   msaContrast:
     ar: فم
@@ -579,7 +579,7 @@ items:
         ar: روحي عند الدكتور
         heTranslit: רוּחִי עִנְד אִדֹּכְּתוֹר
   he:
-  - "{לך לרופא|לכי לרופא}"
+  - '{לך לרופא|לכי לרופא}!'
   pos: phrase
   msaContrast:
     ar: اذهب إلى الطبيب

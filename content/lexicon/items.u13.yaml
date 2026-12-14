@@ -366,7 +366,7 @@ items:
         ar: وقّفي هون
         heTranslit: וַאְאְפִי הוֹן
   he:
-  - "{עצור כאן|עצרי כאן}"
+  - '{עצור כאן|עצרי כאן}!'
   pos: phrase
   msaContrast:
     ar: توقف هنا
@@ -394,7 +394,7 @@ items:
         ar: اطلعي
         heTranslit: אִטְלַעִי
   he:
-  - "{עלה|עלי}"
+  - '{עלה|עלי}!'
   pos: phrase
   msaContrast:
     ar: اصعد
@@ -422,7 +422,7 @@ items:
         ar: انزلي
         heTranslit: אִנְזְלִי
   he:
-  - "{רד|רדי}"
+  - '{רד|רדי}!'
   pos: phrase
   audio: []
   introducedIn: u13.l3

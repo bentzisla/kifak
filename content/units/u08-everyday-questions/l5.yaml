@@ -140,7 +140,7 @@ exercises:
     heTranslit: תַמַאם, אִלְחַמְדִלְלַה
   - ar: الحمد لله
     heTranslit: אִלְחַמְדִלְלַה
-  promptHe: סמירה שואלת מה נשמע. {ענה|עני} בקצרה.
+  promptHe: 'סמירה שואלת מה נשמע. {ענה|עני} בקצרה: מצוין, ברוך השם.'
 - kind: speak_respond
   questionAudio:
     ar: شو هاد؟

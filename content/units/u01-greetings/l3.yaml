@@ -128,7 +128,7 @@ exercises:
   questionAudio: *id004
   expected:
   - *id003
-  promptHe: מישהו אומר לך "בוקר טוב". {ענה|עני}.
+  promptHe: 'מישהו אומר לך "בוקר טוב". {ענה|עני}: בוקר אור.'
 - kind: speak_respond
   questionAudio:
     ar: كيفك؟
@@ -152,4 +152,4 @@ exercises:
       f:
         ar: منيحة، الحمد لله
         heTranslit: מְנִיחַה, אִלְחַמְדִלְלַה
-  promptHe: שואלים אותך מה שלומך. {ענה|עני}.
+  promptHe: 'שואלים אותך מה שלומך. {ענה|עני}: הולך, ברוך השם. אפשר גם: טוב, ברוך השם.'

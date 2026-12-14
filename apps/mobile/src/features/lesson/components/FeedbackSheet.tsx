@@ -317,7 +317,8 @@ function CorrectAnswer({ value, gender, showTranslit, bothForms = false }: { val
       <View style={styles.answerRow}>
         {audible ? <AudioButton size="sm" muted={!enabled} onPress={() => play(value)} testID="feedback-audio" /> : null}
         <View style={styles.answerText}>
-          <ArabicBlock text={value} gender={gender} showTranslit={showTranslit} size="M" bothForms={bothForms} />
+          {/* `start`: beside its speaker, under the label. Centred (the block's default), a short answer floated mid-sheet (a learner's report, 2026-12-13). */}
+          <ArabicBlock text={value} gender={gender} showTranslit={showTranslit} size="M" align="start" bothForms={bothForms} />
         </View>
       </View>
     );

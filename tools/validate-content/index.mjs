@@ -1047,6 +1047,9 @@ function validateExercise(ctx, file, ex, where) {
       // `answers` is required even with `answersByGender` (Zod `answers.min(1)`, docs/05 §2): it is what a learner
       // whose gender has no list of its own is matched against.
       if (!Array.isArray(ex.answers) || ex.answers.length === 0) report.error(file, where, 'type_ar needs non-empty answers (answersByGender only adds gender forms)');
+      if (isStr(ex.promptHe) && TYPE_PREFIX_RE.test(ex.promptHe)) {
+        report.error(file, `${where}.promptHe`, `type_ar promptHe must not start with "{כתוב|כתבי}": the player shows "{כתוב|כתבי} בערבית" above it ("${ex.promptHe}")`);
+      }
       if (ex.answersByGender !== undefined) {
         if (!isObj(ex.answersByGender)) report.error(file, where, 'answersByGender must be an object');
         else for (const [g, l] of Object.entries(ex.answersByGender)) {
@@ -1097,6 +1100,11 @@ function validateExercise(ctx, file, ex, where) {
         report.error(file, `${where}.promptHe`, 'speak promptHe must be "<instruction>: <the Hebrew meaning of the shown sentence>" (e.g. "אמרו בקול: יש לי חום")');
       }
       break;
+    case 'speak_respond':
+      if (isStr(ex.promptHe) && BARE_ANSWER_INSTRUCTION_RE.test(lastSentenceOf(ex.promptHe))) {
+        report.error(file, `${where}.promptHe`, `speak_respond promptHe ends with a bare instruction ("${lastSentenceOf(ex.promptHe)}"): say what to answer ("…{ענה|עני} לה: הרמה שלי טובה"), or "{ענה|עני} בתשובה הקבועה" for a formula`);
+      }
+      break;
     case 'say_he_to_ar':
       validateSayHeToAr(ctx, file, ex, where);
       break;
@@ -1109,6 +1117,22 @@ function validateExercise(ctx, file, ex, where) {
       break;
     default:
   }
+}
+
+/** The player shows "{כתוב|כתבי} בערבית" above a `type_ar` prompt, so a prompt that opens with it reads it twice (Ben, 2026-12-13). */
+const TYPE_PREFIX_RE = /^\s*(?:\{כתוב\|כתבי\}|כתבו)(?![א-ת])/;
+
+/**
+ * A `speak_respond` prompt says what to answer (Ben's report on u08.l10, 2026-12-14: "the learner has no way to know what the
+ * app expects him to answer"): the situation, then the instruction and the answer's meaning ("…{ענה|עני} לה: הרמה שלי
+ * טובה"), or the fixed reply of a formula ("{ענה|עני} לו בתשובה הקבועה"). A last sentence that is only an instruction, with
+ * at most its addressee and a manner ("{ענה|עני}.", "{ענה|עני} לה בקול.", "{עודד|עודדי} אותו בקול."), leaves the answer open.
+ */
+const BARE_ANSWER_INSTRUCTION_RE =
+  /^(?:\{[^{}|:]+\|[^{}]+\}|ענו|אמרו|הגיבו|ספרו|עודדו)(?:\s+(?:לו|לה|להם|לי|אותו|אותה|אותם))?(?:[\s,]+(?:בקול|בקצרה|בנימוס|בחום|בהתלהבות))*\s*[.!]?\s*$/;
+function lastSentenceOf(s) {
+  const parts = s.trim().split(/(?<=[.!?])\s+/);
+  return parts[parts.length - 1] ?? '';
 }
 
 /** ADR 0017 §5, the parts of `say_he_to_ar` that do not depend on its lesson. */

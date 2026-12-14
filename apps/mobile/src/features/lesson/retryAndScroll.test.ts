@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { recallButtonsShown, recallResultAction } from './components/recallRetry';
+import { recallButtonsShown, recallLineHe, recallResultAction } from './components/recallRetry';
 import { FOLLOW_MS, followUntil, isNearEnd, shouldFollow } from './autoScroll';
 import { judgeLineAttempt } from './dialogueRetry';
 import { selfOkAnswer, sttAnswer } from './components/speakRetry';
@@ -55,6 +55,24 @@ describe('the retry rule of the recall flow (say_he_to_ar)', () => {
     expect(recallButtonsShown(0, true)).toBe(false);
     expect(recallButtonsShown(1, true)).toBe(true);
     expect(recallButtonsShown(1, false)).toBe(true);
+  });
+
+  it('the line over the buttons: a miss, a practice pass, a practice miss', () => {
+    expect(recallLineHe(0, false, undefined)).toBe('לא בדיוק. הנה איך אומרים');
+    expect(recallLineHe(1, true, undefined)).toBe('יפה, ככה אומרים');
+    expect(recallLineHe(2, false, undefined)).toBe('עדיין לא בדיוק. אפשר לנסות שוב');
+  });
+
+  it('only "אמרתי נכון" says that the learner marked it right', () => {
+    expect(recallLineHe(0, false, 'self')).toBe('סימנת שאמרת נכון');
+    expect(recallLineHe(2, false, 'self')).toBe('סימנת שאמרת נכון');
+  });
+
+  it('"המשך" is graded wrong, so its line never says "סימנת שאמרת נכון" (a learner report, 2026-12-13), nor offers another try', () => {
+    expect(recallLineHe(0, false, 'continue')).toBe('לא בדיוק. הנה איך אומרים');
+    expect(recallLineHe(1, true, 'continue')).toBe('יפה, ככה אומרים');
+    expect(recallLineHe(2, false, 'continue')).toBe('עדיין לא בדיוק');
+    for (const attempt of [0, 1, 3]) for (const passed of [true, false]) expect(recallLineHe(attempt, passed, 'continue')).not.toContain('סימנת');
   });
 });
 

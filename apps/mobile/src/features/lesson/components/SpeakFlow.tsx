@@ -11,7 +11,7 @@ import { AppText, Button, Icon, fonts, mk, space, useReduceMotion, useTheme } fr
 import { AudioButton } from './AudioButton';
 import { BarSlot, BarSlotLink } from './BottomBar';
 import { rowFromRight } from './layout';
-import { recallButtonsShown, recallResultAction } from './recallRetry';
+import { recallButtonsShown, recallLineHe, recallResultAction, type RecallClosedBy } from './recallRetry';
 import { speechOffNote } from './speechOff';
 
 interface Props {
@@ -730,7 +730,9 @@ function RecallStt({
   const listening = state === 'listening';
   const passed = state === 'result' && result?.verdict === 'correct';
   const [offer, setOffer] = useState(false);
-  const [done, setDone] = useState(false);
+  // Which button closed the result: both lock the buttons, only "אמרתי נכון" changes the line (`recallLineHe`).
+  const [closedBy, setClosedBy] = useState<RecallClosedBy>();
+  const done = closedBy !== undefined;
   // The first result is the attempt the engine grades; the results after "לנסות שוב" are practice (see ./recallRetry).
   const heard = useRef(0);
   const firstTranscript = useRef('');
@@ -777,8 +779,7 @@ function RecallStt({
           <Heard transcript={transcript} marked={marked} />
           {buttons && (
             <AppText variant="heBody" testID="speech-miss">
-              {/* After "אמרתי נכון" the sheet says "נכון!": the miss line would contradict it (Ben's report on u01.l7, 2026-11-09). */}
-              {done ? 'סימנת שאמרת נכון' : attempt === 0 ? 'לא בדיוק. הנה איך אומרים' : passed ? 'יפה, ככה אומרים' : 'עדיין לא בדיוק. אפשר לנסות שוב'}
+              {recallLineHe(attempt, passed, closedBy)}
             </AppText>
           )}
           {buttons && (
@@ -790,7 +791,7 @@ function RecallStt({
                   disabled={disabled || done}
                   testID="self-ok"
                   onPress={() => {
-                    setDone(true);
+                    setClosedBy('self');
                     onSelf(true);
                   }}
                 />
@@ -806,7 +807,7 @@ function RecallStt({
                   testID="miss-continue"
                   // The transcript of the FIRST attempt is the answer: the engine grades it wrong and names the words it missed.
                   onPress={() => {
-                    setDone(true);
+                    setClosedBy('continue');
                     onStt(firstTranscript.current);
                   }}
                 />,
