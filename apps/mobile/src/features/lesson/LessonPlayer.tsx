@@ -1,5 +1,5 @@
 import type { Exercise, Lesson } from '@app/content-schema';
-import { lessonOrder } from '@app/content-schema';
+import { extraLessonOrder, lessonOrder } from '@app/content-schema';
 import {
   advance,
   exerciseGlosses,
@@ -234,16 +234,20 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep, resume }: Props)
 
   // A reading drill (ADR 0025 §6) hides the prompt's aids until answered and grades a one-letter slip wrong.
   const readingDrill = !!getUnit(unitId ?? '')?.readingDrill;
+  // An extension word (ADR 0035 §3) counts outside the extension lessons of its own unit only once the learner has learned
+  // it, which is when it has a card: a warm-up reviews it inside a later lesson, and a tap shows its meaning there.
+  const cardStability = useAppStore((s) => s.cardStability);
+  const learned = useCallback((itemId: string) => cardStability[itemId] !== undefined, [cardStability]);
   // Arabic shared by several lexicon items is graded as the one this lesson has already introduced (BUG-06).
   const ctx = useMemo(
     () => ({
       addressGender: gender,
       lexicon,
       knownWords: knownWords(),
-      introducedBefore: introducedByLesson(lexicon, lessonOrder(course), contextId),
+      introducedBefore: introducedByLesson(lexicon, lessonOrder(course), contextId, { extraLessons: extraLessonOrder(course), learned }),
       strictLetters: readingDrill,
     }),
-    [gender, contextId, readingDrill],
+    [gender, contextId, readingDrill, learned],
   );
   const cur = current(session);
   const feedback = session.phase === 'feedback' ? session.lastResult : undefined;
@@ -280,11 +284,13 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep, resume }: Props)
       introducedIdsAt({
         lexicon,
         lessonOrder: lessonOrder(course),
+        extraLessons: extraLessonOrder(course),
         lessonId: contextId,
         exercises: lesson.exercises,
         exerciseIndex,
+        learned,
       }),
-    [lesson, exerciseIndex, contextId],
+    [lesson, exerciseIndex, contextId, learned],
   );
   const order = useMemo(() => lessonOrder(course), []);
   // The unit's final speak_respond keeps the learner's recording on the device (ADR 0016 §4); a review or a checkpoint has none.

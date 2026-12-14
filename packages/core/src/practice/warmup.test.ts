@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { lessonOrder } from '@app/content-schema';
-import type { CourseBundle, Gender, ItemId, Lesson } from '@app/content-schema';
+import type { CourseBundle, Exercise, Gender, ItemId, Lesson, LexiconItem } from '@app/content-schema';
 import course from '../../../../generated/content/course.json';
 import { advance, correctAnswerFor, createSession, current, finishSession, isFinished, isGraded, submit, testedItems } from '../engine';
 import { newCard, pickPracticeItems, type ItemState } from '../srs';
@@ -233,4 +233,34 @@ describe('pickWarmup with never-introduced items (ADR 0019 §4)', () => {
       }
     });
   }
+});
+
+describe('pickWarmup with extension lessons (ADR 0035 §3)', () => {
+  const word = (id: string, arabic: string, he: string, introducedIn: string): LexiconItem => ({
+    id,
+    kind: 'word',
+    text: { ar: arabic, heTranslit: arabic },
+    he: [he],
+    audio: [],
+    introducedIn,
+    reviewStatus: 'draft',
+  });
+  const lex = Object.fromEntries([word('w.door', 'باب', 'דלת', 'u02.l2'), word('w.receipt', 'وصل', 'קבלה', 'u02.l3')].map((i) => [i.id, i]));
+  // On the path وصل is "arrived" (no item of its own); the extension lesson u02.l3, which teaches the receipt, has only its card.
+  const arrived: Exercise = { kind: 'type_ar', promptHe: 'הגיע', answers: ['وصل'] };
+  const pathLesson: Lesson = { id: 'u02.l2', type: 'frame', newItems: ['w.door'], reviewItems: [], exercises: [arrived] };
+  const extraLesson: Lesson = { id: 'u02.l3', type: 'intro', newItems: ['w.receipt'], reviewItems: [], exercises: [{ kind: 'intro_card', item: 'w.receipt' }] };
+
+  it('never warms up a due extension word with a path homograph', () => {
+    const out = pickWarmup(
+      base([card('w.receipt')], {
+        lessons: [pathLesson, extraLesson],
+        lexicon: lex,
+        learned: new Set(['w.door', 'w.receipt']),
+        lessonOrder: ['u02.l1', 'u02.l2'],
+        extraLessons: ['u02.l3'],
+      }),
+    );
+    expect(out).not.toContainEqual(arrived);
+  });
 });

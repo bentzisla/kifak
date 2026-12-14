@@ -1,4 +1,4 @@
-import { lessonOrder, type CourseBundle, type Exercise, type ItemId, type Lesson } from '@app/content-schema';
+import { extraLessonOrder, lessonOrder, type CourseBundle, type Exercise, type ItemId, type Lesson } from '@app/content-schema';
 import { isProductionKind } from '../challenge/skills';
 import { introducedByLesson, testedItems } from '../engine/answers';
 import { constituentMatches, constituentTexts } from '../engine/constituents';
@@ -181,10 +181,12 @@ export function buildUnitTest(bundle: CourseBundle, unitId: string, seed: string
   }
 
   const order = lessonOrder(bundle);
+  // The test is made of path lessons: a word only an extension lesson teaches is never one of its items (ADR 0035 §3).
+  const extraLessons = extraLessonOrder(bundle);
   const introducedBefore = new Map<string, (itemId: ItemId) => boolean>();
   const reviewItems: ItemId[] = [];
   const exercises = shuffle(picked, rand).map((c) => {
-    if (!introducedBefore.has(c.lessonId)) introducedBefore.set(c.lessonId, introducedByLesson(bundle.lexicon, order, c.lessonId));
+    if (!introducedBefore.has(c.lessonId)) introducedBefore.set(c.lessonId, introducedByLesson(bundle.lexicon, order, c.lessonId, { extraLessons }));
     const accepted = introducedBefore.get(c.lessonId)!;
     // Whole-text matches plus the words / chunks occurring inside the exercise sentences (constituent credit, ADR 0008).
     const inside = constituentTexts(c.exercise, { lexicon: bundle.lexicon, addressGender: 'm' }).flatMap((t) => [...constituentMatches(t, bundle.lexicon).keys()]);
