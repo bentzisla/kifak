@@ -189,6 +189,7 @@
 | `w.mawdoo3` | u31.l1 | موضوع | first pass, new material, "Classroom words" |
 | `c.awwal_marra` | u32.l1 | أوّل مرّة | notebook, "Words from the lesson" |
 | `w.waja3` | u32.l2 | وجع | notebook, "Words from the lesson" |
+| `w.tareeqa` | u34.l14 | طريقة | 2026-12-02: طَريقة "a way, a method", beside طَريق "a road" |
 
 ## Looked at and not marked
 
@@ -199,7 +200,6 @@
 | `w.shmaal` | She gave شمال as "north"; the item teaches "left". |
 | `c.raah` | She writes راح for the future; the item is "he went". |
 | `w.sa3teen`, `w.elmaghrib` and the 60 or so words listed in the [notebook match](audit/native-teacher-notebook-2026-11-28.md) §3 | The form appears in her notebook only inside another phrase or in a sentence with no translation. |
-| `w.tareeqa` | u34.l14 | طريقة | 2026-12-02: طَريقة "a way, a method", beside طَريق "a road" |
 | Items with a masculine and a feminine form of which the notes record one (`w.faahem`, `w.mit2aa3ed`, `w.mumtaaz`, `w.hadi`, `w.ahmar`, `w.bayyaa3`, `w.muallim`, `w.mubarmij`, `w.doktor`, `w.faadi`, `w.taweel`, `w.jdeed`, `w.mudeer`, `w.kbeer`, `c.tfaddal`, `c.law_samaht`, `c.tisbah_3ala_kheer`) | Marked when the notes record both forms. |
 
 The whole notebook was matched on 2026-11-28 (open item I51, closed), and again with her lesson of 2026-12-02 ([third pass](audit/native-teacher-2026-12-02.md)). That pass found 43 more items her notes support on branches not merged yet (§2 there, open item I58): they are marked in the PR that brings them to `main`. New notes from her are matched the same way (ADR 0030 §5).
