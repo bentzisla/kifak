@@ -98,7 +98,7 @@ exercises:
 - kind: listen_select
   prompt:
     ar: الشبّ اللي ساكن هون مهندس.
-    heTranslit: אִשַּבּ אִלִּי סַאכֶּן הוֹן מֻהַנְדִס.
+    heTranslit: אִשַּבּ אִלִּי סַאכֶּן הוֹן מְהַנְדֶס.
     speaker: karim
   options:
   - הבחור שגר כאן מהנדס.
