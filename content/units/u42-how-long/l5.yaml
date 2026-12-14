@@ -169,6 +169,7 @@ exercises:
     text:
       ar: لأنّو ما عندي وقت.
       heTranslit: לַאַנּוּ מַא עִנְדִי וַאְת.
+    userTask: say
     hintHe: כי אין לי זמן.
   - speaker: abu_samir
     text:
