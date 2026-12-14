@@ -1,0 +1,72 @@
+[
+ {
+  "key": "8bf77d848d834eee",
+  "take": 1,
+  "file": "8bf77d848d834eee.t1.mp3",
+  "text": "بِدّي نفس الكتاب.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:26:20.967Z"
+ },
+ {
+  "key": "7199bb1b788120f8",
+  "take": 1,
+  "file": "7199bb1b788120f8.t1.mp3",
+  "text": "بِدّي نفس الجبنِهْ اللي اشتريتها مبارح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:26:22.372Z"
+ },
+ {
+  "key": "a6f6e7031eaa9f02",
+  "take": 1,
+  "file": "a6f6e7031eaa9f02.t1.mp3",
+  "text": "أَيْ إِشِي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:26:23.349Z"
+ },
+ {
+  "key": "3129c5f3fd82760a",
+  "take": 1,
+  "file": "3129c5f3fd82760a.t1.mp3",
+  "text": "إِزَا بِدَّك أَيْ إِشِي، اِحْكِيلِي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:26:24.819Z"
+ },
+ {
+  "key": "e72288be44e3ce0b",
+  "take": 1,
+  "file": "e72288be44e3ce0b.t1.mp3",
+  "text": "إِزَا بِدِّك أَيْ إِشِي، اِحْكِيلِي.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-14T13:26:26.265Z"
+ },
+ {
+  "key": "20f05cdb6b7ff46d",
+  "take": 1,
+  "file": "20f05cdb6b7ff46d.t1.mp3",
+  "text": "بِالنِّسْبِهْ إِلِي، أَيْ إِشِي مَاشِي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:26:27.929Z"
+ },
+ {
+  "key": "c44af07ae67d2beb",
+  "take": 1,
+  "file": "c44af07ae67d2beb.t1.mp3",
+  "text": "أَيْ إِشِي، خُصُوصًا اِلْحُمُّصْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:26:29.573Z"
+ }
+]

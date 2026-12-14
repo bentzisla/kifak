@@ -1,0 +1,62 @@
+[
+ {
+  "key": "139865b5dfdb5e62",
+  "take": 1,
+  "file": "139865b5dfdb5e62.t1.mp3",
+  "text": "أَنَا كَمَانْ بِدّي مَصْلَحَه لَحَالِي، زَيّْ أَبُو سَمِيرْ!",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-14T13:30:08.348Z"
+ },
+ {
+  "key": "4a948e446943e309",
+  "take": 1,
+  "file": "4a948e446943e309.t1.mp3",
+  "text": "لَأَيْتْ شغل جْدِيدْ، والمعاش منيح.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-14T13:30:09.676Z"
+ },
+ {
+  "key": "d67aa72ddadba220",
+  "take": 1,
+  "file": "d67aa72ddadba220.t1.mp3",
+  "text": "شغل جْدِيدْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:30:10.598Z"
+ },
+ {
+  "key": "16ad429b40bf916c",
+  "take": 1,
+  "file": "16ad429b40bf916c.t1.mp3",
+  "text": "لَأَيْتْ شغل جْدِيدْ بحيفا.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-14T13:30:11.742Z"
+ },
+ {
+  "key": "30ca0a96aa9b0909",
+  "take": 1,
+  "file": "30ca0a96aa9b0909.t1.mp3",
+  "text": "لَأَيْتْ شغل جْدِيدْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:30:12.770Z"
+ },
+ {
+  "key": "0dba83e053471e0d",
+  "take": 1,
+  "file": "0dba83e053471e0d.t1.mp3",
+  "text": "بِدّي كَهْرَبْجِي مْنِيحْ، مِشْ غَالِي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:30:14.191Z"
+ }
+]

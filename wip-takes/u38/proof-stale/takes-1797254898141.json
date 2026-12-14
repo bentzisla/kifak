@@ -1,0 +1,122 @@
+[
+ {
+  "key": "5d30aa2d7db5264e",
+  "take": 1,
+  "file": "5d30aa2d7db5264e.t1.mp3",
+  "text": "أنا مِشْتاءْ لإمّي، صارلي شَهْرْ ما شفتها.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:28:01.404Z"
+ },
+ {
+  "key": "82397382a6b30ec0",
+  "take": 1,
+  "file": "82397382a6b30ec0.t1.mp3",
+  "text": "حكيتلها سرّ، وهِيِّهْ آلَتْ لكلّ الناس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:28:03.320Z"
+ },
+ {
+  "key": "7e04a8edd9cbcd4a",
+  "take": 1,
+  "file": "7e04a8edd9cbcd4a.t1.mp3",
+  "text": "بِدّي أَكُونْ صَرِيحْ مَعَكْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:28:04.472Z"
+ },
+ {
+  "key": "5d5c85e6c54cecac",
+  "take": 1,
+  "file": "5d5c85e6c54cecac.t1.mp3",
+  "text": "بِدّي أَكُونْ صَرِيحَه مَعَكْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-14T13:28:06.016Z"
+ },
+ {
+  "key": "47bcd1b1e0bc1f29",
+  "take": 1,
+  "file": "47bcd1b1e0bc1f29.t1.mp3",
+  "text": "شير آلَتْ السرّ لكلّ الناس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:28:07.117Z"
+ },
+ {
+  "key": "89b38b0d77281541",
+  "take": 1,
+  "file": "89b38b0d77281541.t1.mp3",
+  "text": "سميرة... جِبْتِلِّكْ أَهْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-14T13:28:08.293Z"
+ },
+ {
+  "key": "a68f76cb99393b56",
+  "take": 1,
+  "file": "a68f76cb99393b56.t1.mp3",
+  "text": "كَرِيمْ، بِدّي أَكُونْ صَرِيحَه مَعَكْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-14T13:28:09.861Z"
+ },
+ {
+  "key": "e5e26548fb96dd78",
+  "take": 1,
+  "file": "e5e26548fb96dd78.t1.mp3",
+  "text": "أنا مِشْتاءْ لإمّي.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-14T13:28:10.838Z"
+ },
+ {
+  "key": "dcd6aba711f9ad5e",
+  "take": 1,
+  "file": "dcd6aba711f9ad5e.t1.mp3",
+  "text": "إمّي بحيفا، وأنا مِشْتاءْ لها كتير.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-14T13:28:12.371Z"
+ },
+ {
+  "key": "47a5da84beb1d274",
+  "take": 1,
+  "file": "47a5da84beb1d274.t1.mp3",
+  "text": "جلعاد مِشْتاءْ لإمّو، بس ألأان من إشُّغُلْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:28:14.148Z"
+ },
+ {
+  "key": "fca982d912560882",
+  "take": 1,
+  "file": "fca982d912560882.t1.mp3",
+  "text": "بِالنِّسْبِهْ إِلِي، صُحْبِتْنَا أَحْسَنْ مِنْ أَيْ إِشِي.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-14T13:28:16.009Z"
+ },
+ {
+  "key": "a75bb8952c0ac6e7",
+  "take": 1,
+  "file": "a75bb8952c0ac6e7.t1.mp3",
+  "text": "بَعْدْ ما خلّص مجد، كُلّ الناس آلوا: برافو!",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP",
+  "opts": "custom",
+  "at": "2026-12-14T13:28:18.140Z"
+ }
+]

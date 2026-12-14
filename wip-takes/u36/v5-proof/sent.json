@@ -1,0 +1,16 @@
+{
+ "a7ce9e9e7e2d10ef": {
+  "text": "شُو اِلْخِطَّه؟ مِنْرُوحْ عَلَى اِلْبَحْرْ وَلَّا مِنْضَلّْ بِالْبِيتْ؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:25:18.236Z"
+ }
+}

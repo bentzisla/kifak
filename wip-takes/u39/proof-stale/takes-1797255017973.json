@@ -1,0 +1,22 @@
+[
+ {
+  "key": "efe90dcf43218038",
+  "take": 1,
+  "file": "efe90dcf43218038.t1.mp3",
+  "text": "بِدّي مَصْلَحَه لَحَالِي... شُو رَأْيَكْ؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-14T13:30:16.108Z"
+ },
+ {
+  "key": "119694e0b9fbe9ee",
+  "take": 1,
+  "file": "119694e0b9fbe9ee.t1.mp3",
+  "text": "بِدّي مَصْلَحَه لَحَالِي... شُو رَأْيِيك؟",
+  "model": "eleven_v3",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": "custom",
+  "at": "2026-12-14T13:30:17.972Z"
+ }
+]

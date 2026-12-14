@@ -1,0 +1,42 @@
+[
+ {
+  "key": "f559dd3fef2bb4be",
+  "take": 1,
+  "file": "f559dd3fef2bb4be.t1.mp3",
+  "text": "سَمِيرَه! اِشْتَأْتِلِّكْ كْتِيرْ، وِينْ كُنْتِي؟",
+  "model": "eleven_v3",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-14T13:28:20.366Z"
+ },
+ {
+  "key": "1f7afefd1d983f06",
+  "take": 1,
+  "file": "1f7afefd1d983f06.t1.mp3",
+  "text": "إنْتِهْ كمان مِشْتاءْ لإمّك؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-14T13:28:21.542Z"
+ },
+ {
+  "key": "84d78dedb70a7d21",
+  "take": 1,
+  "file": "84d78dedb70a7d21.t1.mp3",
+  "text": "إنتِ كمان مِشْتاأَه لإمِّك؟",
+  "model": "eleven_v3",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-14T13:28:22.598Z"
+ },
+ {
+  "key": "dbbd32ee1210de97",
+  "take": 1,
+  "file": "dbbd32ee1210de97.t1.mp3",
+  "text": "إنتِ مِشْتاأَه؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:28:23.596Z"
+ }
+]
