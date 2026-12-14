@@ -9,9 +9,7 @@ import CircleCheck from 'lucide-react-native/icons/circle-check';
 import Clock from 'lucide-react-native/icons/clock';
 import CloudOff from 'lucide-react-native/icons/cloud-off';
 import Download from 'lucide-react-native/icons/download';
-import ArrowUpDown from 'lucide-react-native/icons/arrow-up-down';
 import EqualApproximately from 'lucide-react-native/icons/equal-approximately';
-import EyeOff from 'lucide-react-native/icons/eye-off';
 import Flag from 'lucide-react-native/icons/flag';
 import Flame from 'lucide-react-native/icons/flame';
 import Hand from 'lucide-react-native/icons/hand';
@@ -60,8 +58,6 @@ const ICONS = {
   clock: Clock,
   cloudOff: CloudOff,
   download: Download,
-  eyeOff: EyeOff,
-  swap: ArrowUpDown,
   almost: EqualApproximately,
   flag: Flag,
   pin: MapPin,

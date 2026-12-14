@@ -5,8 +5,8 @@ import { lexicon, useAppStore } from '@/data';
 import { Image } from 'expo-image';
 
 import { characterImages } from '@/features/characters/art';
-import { bottomCorner, rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
-import { AppText, ArabicText, useTheme } from '@/ui';
+import { alignStart, textAlignStart } from '@/features/lesson/components/layout';
+import { AppText, ArabicText, mk, useTheme } from '@/ui';
 
 /** A taught line the preview shows (u03), addressed to the learner, so the address setting visibly changes it. */
 const PREVIEW_ITEM = 'c.shu_biddak';
@@ -23,31 +23,26 @@ export function SettingsPreview() {
   const item = lexicon[PREVIEW_ITEM];
   const art = characterImages('samira', 'idle');
   if (!item) return null;
-  // A line of the lesson as the lesson draws it (the story chat): Samira's face at the start and a shrink-wrapped bubble
-  // beside it on the page, the label above as a section title. A full-width grey card around a short line looked empty
-  // and too wide (Ben, 2026-12-14).
   return (
-    <View testID="settings-preview" style={{ gap: 8 }}>
-      <AppText variant="heSmall" color="textSecondary" style={{ fontFamily: 'Heebo_700Bold', textAlign: textAlignStart }}>
-        ככה זה ייראה בשיעור
-      </AppText>
-      <View style={{ flexDirection: rowFromRight, alignItems: 'flex-end', gap: 8 }}>
-        <View style={{ width: 36, height: 36, borderRadius: 18, overflow: 'hidden', backgroundColor: '#EBDCC0' }}>
-          {art ? <Image source={art.head} style={{ width: '100%', height: '100%' }} contentFit="cover" contentPosition="top" accessible={false} /> : null}
-        </View>
-        <View
-          style={{
-            flexShrink: 1,
-            minWidth: 0,
-            borderRadius: 20,
-            [bottomCorner('right')]: 6,
-            backgroundColor: colorScheme === 'dark' ? c.surface : c.bgSunken,
-            paddingHorizontal: 16,
-            paddingTop: 6,
-            paddingBottom: 8,
-          }}
-        >
-          <ArabicText text={resolveGender(item.text, gender)} size="M" tier={translit === false ? 'T0' : 'T3'} style={{ textAlign: textAlignStart }} />
+    <View
+      testID="settings-preview"
+      style={{ flexDirection: 'row', alignItems: 'center', gap: mk(10), borderRadius: mk(18), backgroundColor: colorScheme === 'dark' ? c.surface : c.bgSunken, paddingVertical: mk(8), paddingHorizontal: mk(12) }}
+    >
+      {/* The mockup's `.prev .av`: a round face on sand. */}
+      <View style={{ width: mk(40), height: mk(40), borderRadius: mk(20), overflow: 'hidden', backgroundColor: '#EBDCC0' }}>
+        {art ? <Image source={art.head} style={{ width: '100%', height: '100%' }} contentFit="cover" contentPosition="top" accessible={false} /> : null}
+      </View>
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <AppText variant="heCaption" color="textTertiary" style={{ fontFamily: 'Heebo_800ExtraBold', fontSize: mk(10.5), lineHeight: mk(15) }}>
+          ככה זה ייראה בשיעור
+        </AppText>
+        {/* "By stage" shows the transliteration here: it is what a new learner sees. */}
+        {/* Shrink-wrapped at the start edge, so the transliteration sits under the Arabic (as in a chat bubble). */}
+        <View style={{ alignSelf: alignStart, maxWidth: '100%' }}>
+          {/* No extra padding above and below the Arabic line (ArabicText adds half the leading on each side for a line
+              that stands alone): its 50 dp line already clears the vowel marks, and the padding made the card twice as
+              tall as its content (Ben, 2026-12-14: "make it less tall"). */}
+          <ArabicText text={resolveGender(item.text, gender)} size="M" tier={translit === false ? 'T0' : 'T3'} style={{ textAlign: textAlignStart, paddingTop: 0, paddingBottom: 0 }} />
         </View>
       </View>
     </View>

@@ -2,11 +2,11 @@ import { lessonOrder } from '@app/content-schema';
 import { PRACTICE_MAX_ITEMS, completedPathLessonIds, hardItems, retrievability } from '@app/core';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { FlatList, Pressable, ScrollView, View } from 'react-native';
+import { FlatList, ScrollView, View } from 'react-native';
 
 import { course, getUnit, lexicon, useAppStore } from '@/data';
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Button, Card, Icon, Screen, mk, useTheme } from '@/ui';
+import { AppText, Button, Card, Screen, SegmentedControl, Toggle, mk, useTheme } from '@/ui';
 import { minutesFor } from '@/features/practice/PracticeParts';
 
 import { filterWords } from './filter';
@@ -143,29 +143,39 @@ export function WordsScreen() {
 
   const empty = rows.length === 0;
 
-  // One row of chips, as in the mockups' Words tab (docs/plans/2026-11-redesign.md, screens 8-9): which words, their order,
-  // and the two display toggles. Each chip says what it does (Ben's report 2026-10-21); the order chips hide under
-  // "קשות לך", which is not grouped. The toggles are switches to screen readers.
+  // Two rows (Ben, 2026-12-14: the chips "look like a mess"). The first picks the list: which words and in what order, as
+  // the settings screen's pill tracks, one per choice, so a dark pill always means "the one picked of these". The second
+  // is how the list shows: two labelled switches that say what they do. Wrapped, never scrolled sideways (Ben's report
+  // on 1.10.49 with a large system font: a sideways row hid the chips past the edge).
   const controls = (
-    // Wrapped, never scrolled sideways: in a row that scrolled, the chips past the edge were hidden and the learner had to
-    // find them by dragging (Ben's report on 1.10.49, 2026-11-20, with a large system font).
-    <View style={{ gap: 8, marginBottom: 12 }} testID="words-filters">
-      {/* Which words and in what order: one row of small chips. */}
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-        <Chip label="הכול" on={view === 'all'} onPress={() => setView('all')} testID="words-view-all" />
-        <Chip label="כדאי לחזק" on={view === 'hard'} onPress={() => setView('hard')} testID="words-view-hard" />
+    <View style={{ gap: theme.space.s3, marginBottom: theme.space.s4 }} testID="words-filters">
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: theme.space.s2 }}>
+        <SegmentedControl<WordsView>
+          compact
+          label="אילו מילים"
+          value={view}
+          onChange={setView}
+          options={[
+            { value: 'all', label: 'הכול', testID: 'words-view-all' },
+            { value: 'hard', label: 'כדאי לחזק', testID: 'words-view-hard' },
+          ]}
+        />
         {view === 'all' ? (
-          <>
-            <Chip label="לפי יחידה" on={group === 'unit'} onPress={() => setGroup('unit')} testID="words-group-unit" />
-            <Chip label="א-ב" on={group === 'abc'} onPress={() => setGroup('abc')} testID="words-group-abc" />
-          </>
+          <SegmentedControl<GroupMode>
+            compact
+            label="סידור"
+            value={group}
+            onChange={setGroup}
+            options={[
+              { value: 'unit', label: 'לפי יחידה', testID: 'words-group-unit' },
+              { value: 'abc', label: 'א-ב', testID: 'words-group-abc' },
+            ]}
+          />
         ) : null}
       </View>
-      {/* How the list shows: two switches that say what they do (Ben, 2026-12-14: "תרגול עצמי" did not say it hides
-          the translation). */}
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-        <Chip label="הסתרת התרגום" icon="eyeOff" toggle on={selfTest} onPress={() => onSelfTest(!selfTest)} testID="words-selftest" />
-        <Chip label="ערבית למעלה" icon="swap" toggle on={arabicFirst} onPress={() => setArabicFirst(!arabicFirst)} testID="words-direction" />
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', rowGap: theme.space.s2, columnGap: theme.space.s4 }}>
+        <SwitchPair label="הסתרת התרגום" value={selfTest} onChange={onSelfTest} testID="words-selftest" />
+        <SwitchPair label="ערבית למעלה" value={arabicFirst} onChange={setArabicFirst} testID="words-direction" />
       </View>
     </View>
   );
@@ -291,39 +301,14 @@ function ReviewFab() {
   );
 }
 
-/**
- * A filter chip, 32 dp high: ink when chosen. A `toggle` chip is a switch (on / off) to screen readers, with an icon that
- * says what it does; the others pick one of a set.
- */
-function Chip({ label, on, onPress, testID, toggle, icon }: { label: string; on: boolean; onPress: () => void; testID: string; toggle?: boolean; icon?: 'eyeOff' | 'swap' }) {
-  const { theme } = useTheme();
-  const c = theme.colors;
+/** A switch with its label before it; the label toggles it too. */
+function SwitchPair({ label, value, onChange, testID }: { label: string; value: boolean; onChange: (v: boolean) => void; testID: string }) {
   return (
-    <Pressable
-      testID={testID}
-      onPress={onPress}
-      accessibilityRole={toggle ? 'switch' : 'button'}
-      accessibilityState={toggle ? { checked: on } : { selected: on }}
-      hitSlop={{ top: 8, bottom: 8 }}
-      style={({ pressed }) => ({
-        height: 32,
-        paddingHorizontal: 12,
-        borderRadius: 16,
-        alignItems: 'center',
-        justifyContent: 'center',
-        flexDirection: 'row',
-        gap: 6,
-        backgroundColor: on ? c.text : c.bg,
-        borderWidth: 1,
-        borderColor: on ? c.text : c.border,
-        opacity: pressed ? 0.75 : 1,
-      })}
-    >
-      {icon ? <Icon name={icon} size={16} color={on ? 'bg' : 'textSecondary'} strokeWidth={2} /> : null}
-      <AppText variant="heSmall" style={{ color: on ? c.bg : c.text, fontFamily: 'Heebo_700Bold', fontSize: 14, lineHeight: 20 }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      <AppText variant="heSmall" onPress={() => onChange(!value)} accessible={false} style={{ fontFamily: 'Heebo_700Bold', fontSize: 15, lineHeight: 20 }}>
         {label}
       </AppText>
-    </Pressable>
+      <Toggle size="small" value={value} onValueChange={onChange} accessibilityLabel={label} testID={testID} />
+    </View>
   );
 }
-

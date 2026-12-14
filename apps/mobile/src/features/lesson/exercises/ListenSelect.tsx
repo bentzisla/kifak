@@ -20,6 +20,7 @@ import { apartEms, fitSize, joinedEms } from './readingFit';
 /** listen_select (audio -> Hebrew option) and read_select (Arabic text -> Hebrew option). */
 export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, disabled, result, onCantListen, hideSlowAudio }: ExerciseProps<'listen_select'>) {
   const { play, playing, enabled, hasClip } = useArabicAudio();
+  const hintFill = useTheme().theme.colors.primarySoft;
   useAutoPlayOnce(exercise.prompt);
   const promptText = typeof exercise.prompt === 'string' ? lexicon[exercise.prompt]?.text : exercise.prompt;
   // No clip on this device for what is said (a unit whose audio has not been downloaded, a line still waiting for its take):
@@ -47,9 +48,11 @@ export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, d
             accessibilityLabel={`רמז: הצגת הטקסט. ${HINT_COST_HE}`}
             testID="listen-show-text"
             hitSlop={8}
-            style={styles.hint}
+            style={[styles.hint, { backgroundColor: hintFill }]}
           >
-            <AppText variant="heCaption" color="primary" style={{ textDecorationLine: 'underline' }}>
+            {/* A soft pill in the unit colour, as the "×0.7" beside the play button: an underlined 11 pt link under the big
+                disc was hard to see and to hit. */}
+            <AppText variant="heSmall" color="primary" style={{ fontFamily: fonts.fontUi[700], fontSize: 14, lineHeight: 20 }}>
               רמז: הצגת הטקסט
             </AppText>
           </Pressable>
@@ -202,7 +205,7 @@ export function letterClusters(word: string): string[] {
 const styles = StyleSheet.create({
   wrap: { gap: space.s6, alignSelf: 'stretch' },
   audio: { alignItems: 'center', gap: space.s3 },
-  hint: { paddingVertical: space.s2, paddingHorizontal: space.s3 },
+  hint: { height: 32, paddingHorizontal: 14, borderRadius: 16, justifyContent: 'center', alignSelf: 'center' },
   readQ: { fontFamily: fonts.fontUi[800], fontSize: mk(16), lineHeight: Math.round(mk(16) * 1.35), textAlign: 'center', paddingTop: mk(8) },
   rword: { height: mk(120), marginTop: mk(16), justifyContent: 'center' },
   rwordAr: { position: 'absolute', left: 0, right: 0, textAlign: 'center', fontFamily: fonts.fontAr[500], writingDirection: 'rtl' },

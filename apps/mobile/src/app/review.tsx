@@ -36,10 +36,16 @@ export default function ReviewRoute() {
   if (!lesson) {
     return (
       <Screen>
-        <AppText variant="heH2" style={{ textAlign: 'center', marginTop: 80 }}>
-          אין מה לחזור עליו כרגע
-        </AppText>
-        <Button title="אחורה" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
+        {/* The message in the middle of the screen and the way back at the bottom, full width, as every screen's main
+            action (it sat under the title as a small black pill at the edge). */}
+        <View style={{ flex: 1, justifyContent: 'center', paddingHorizontal: 24 }}>
+          <AppText variant="heH2" style={{ textAlign: 'center' }}>
+            אין מה לחזור עליו כרגע
+          </AppText>
+        </View>
+        <View style={{ paddingBottom: 16 }}>
+          <Button title="אחורה" fullWidth onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
+        </View>
       </Screen>
     );
   }

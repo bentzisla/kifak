@@ -4,8 +4,9 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText, FocusPressable, Icon, fonts, mk, mockBg2, radius, space, useTheme } from '@/ui';
 
-import { alignStart, bottomCorner, rowFromRight, startMargin, textAlignStart } from '../../components/layout';
-import { AudioButton } from '../../components/AudioButton';
+import Svg, { Path } from 'react-native-svg';
+
+import { alignStart, endEdge, rowFromRight, startEdge, startMargin, textAlignStart, topCorner } from '../../components/layout';
 import { Avatar } from '../dialogue/parts';
 import { StoryText } from './StoryText';
 
@@ -96,10 +97,13 @@ export function StoryChatHeader({ titleHe, sceneHe, cast }: { titleHe: string; s
 }
 
 /**
- * A line of the story as a chat message (the story chat, "E2" on the redesign canvas, Ben 2026-10-21): the first character
- * on the start side in a white card, the second on the other side in a deep sea bubble, each with their face and name at
- * the start of a run of their lines; every line at full strength (a chat does not fade older messages). The newest line
- * gets the play and slow buttons under it; older lines keep a small replay icon. The narrator is centred plain text.
+ * A line of the story as a chat message, drawn as a messaging app draws a group chat (Ben, 2026-12-14: "more like
+ * WhatsApp messages", in the app's own colours): the lines sit on a tinted chat wall (`StoryChatWall`), the first
+ * character on the start side in a white bubble and the second on the other side in a soft tint of the unit colour. The
+ * first bubble of a run has a tail at its top corner, pointing at the speaker's round face, and the speaker's name in
+ * their colour inside it; the bubbles after it in the run stack under it without face or tail. Every bubble ends with
+ * its replay controls in its bottom corner, where a messaging app puts the time: the newest line has play and slow,
+ * older lines a small replay. The narrator is a centred notice, as a chat's system message.
  */
 export function StoryLineRow({
   index,
@@ -121,7 +125,7 @@ export function StoryLineRow({
   index: number;
   speaker: StoryCast | undefined;
   current: boolean;
-  /** The first line of a run by this speaker: the name above the bubble and the face beside it. */
+  /** The first line of a run by this speaker: the name, the face and the tail. */
   first: boolean;
   text: ArText;
   phrases: readonly Phrase[];
@@ -141,95 +145,125 @@ export function StoryLineRow({
 }) {
   const { theme, colorScheme } = useTheme();
   const c = theme.colors;
+  const controls = onReplay ? (
+    <LineAudio index={index} current={current} playing={playing} onPlay={onReplay} onSlow={onReplaySlow} label={speaker?.nameHe} />
+  ) : null;
 
   if (!speaker) {
     return (
-      <View style={styles.narrator} testID={`story-line-${index}`} accessibilityLabel="קריינות">
+      <View style={[styles.notice, { backgroundColor: colorScheme === 'dark' ? c.surfaceRaised : c.warningSoft }]} testID={`story-line-${index}`} accessibilityLabel="קריינות">
         {hidden ? (
-          <AppText variant="heBody" color="textSecondary" testID={`story-hidden-${index}`}>
+          <AppText variant="heBodyStrong" color="primary" testID={`story-hidden-${index}`} style={{ textAlign: 'center' }}>
             {hiddenLabel}
           </AppText>
         ) : (
           <StoryText text={text} phrases={phrases} showTranslit={showTranslit} size="S" align="center" activePhrase={activePhrase} onPhrase={onPhrase} />
         )}
-        {onReplay && current ? <AudioPair onPlay={onReplay} onSlow={onReplaySlow} index={index} playing={playing} /> : null}
+        {controls ? <View style={{ alignSelf: 'center' }}>{controls}</View> : null}
       </View>
     );
   }
 
-  const mine = speaker.atEnd; // the second speaker: the other side, the deep sea bubble
+  const mine = speaker.atEnd; // the second speaker: the other side, the tinted bubble
+  const physical: 'right' | 'left' = mine ? 'left' : 'right';
+  const fill = hidden ? 'transparent' : mine ? c.primarySoft : colorScheme === 'dark' ? c.surfaceRaised : c.surface;
   const side = mine ? (alignStart === 'flex-end' ? 'flex-start' : 'flex-end') : alignStart;
-  const face = first ? (
-    <Avatar id={speaker.id} label={speaker.nameHe} size={32} tint={speaker.tint} talking={playing} />
-  ) : (
-    <View style={{ width: 32 }} />
-  );
-  const bubble = hidden ? (
-    // The line is heard, not read: a dashed outline in the speaker's place, with the clip to play again.
-    <View style={[styles.bubble, styles.hidden, { borderColor: c.primary, [bottomCorner(mine ? 'left' : 'right')]: radius.sm / 2 }]}>
-      <AppText variant="heBodyStrong" color="primary" testID={`story-hidden-${index}`}>
-        {hiddenLabel}
-      </AppText>
-    </View>
-  ) : (
-    <View
-      style={[
-        styles.bubble,
-        // The mockup's chat (as the dialogue): the first speaker on the sunken paper, the second on a soft tint of the unit
-        // colour, both in ink, no shadow.
-        { backgroundColor: mine ? c.primarySoft : mockBg2(c, colorScheme) },
-        { [bottomCorner(mine ? 'left' : 'right')]: 6 },
-      ]}
-    >
-      <StoryText text={text} phrases={phrases} showTranslit={showTranslit} size="S" align="start" activePhrase={activePhrase} onPhrase={onPhrase} />
-      {mark ? (
-        <AppText variant="heSmall" style={{ color: mark === 'wrong' ? c.textSecondary : c.success, fontFamily: fonts.fontUi[600] }}>
-          {mark === 'wrong' ? 'כך אומרים את זה' : '✓ נכון!'}
-        </AppText>
-      ) : null}
-      {onReplay && !current ? (
-        <Pressable
-          onPress={onReplay}
-          accessibilityRole="button"
-          accessibilityLabel={`השמעה, ${speaker.nameHe}`}
-          hitSlop={8}
-          testID={`story-replay-${index}`}
-          style={{ alignSelf: 'flex-start', width: 32, height: 28, justifyContent: 'center', marginTop: -2 }}
-        >
-          <Icon name="speaker" size={18} color="textSecondary" />
-        </Pressable>
-      ) : null}
-    </View>
-  );
+  const endOfBubble = alignStart === 'flex-start' ? 'flex-end' : 'flex-start';
   return (
     <View style={[styles.turn, { alignSelf: side, marginTop: first ? space.s3 : 0 }]} testID={`story-line-${index}`} accessibilityLabel={speaker.nameHe}>
-      {first ? (
-        <AppText variant="heSmall" style={{ color: speaker.tint, fontFamily: fonts.fontUi[700], textAlign: mine ? 'left' : textAlignStart, marginHorizontal: 48 }}>
-          {speaker.nameHe}
-        </AppText>
-      ) : null}
       <View style={[styles.row, { flexDirection: mine ? (rowFromRight === 'row' ? 'row-reverse' : 'row') : rowFromRight }]}>
-        {face}
-        {bubble}
-      </View>
-      {/* A hidden line (a `build` check) is there to be heard: it keeps its play and slow buttons too. */}
-      {onReplay && current ? (
-        <View style={{ alignSelf: mine ? (alignStart === 'flex-end' ? 'flex-start' : 'flex-end') : alignStart, marginHorizontal: 40, marginTop: space.s3 }}>
-          <AudioPair onPlay={onReplay} onSlow={onReplaySlow} index={index} playing={playing} />
+        {first ? <Avatar id={speaker.id} label={speaker.nameHe} size={FACE} tint={speaker.tint} talking={playing} round /> : <View style={{ width: FACE }} />}
+        <View
+          style={[
+            styles.bubble,
+            { backgroundColor: fill },
+            !mine && !hidden && colorScheme !== 'dark' ? styles.lifted : null,
+            hidden ? [styles.hidden, { borderColor: c.primary }] : null,
+            first ? { [topCorner(physical)]: 0 } : null,
+          ]}
+        >
+          {first && !hidden ? <Tail side={physical} color={fill} /> : null}
+          {first ? (
+            <AppText variant="heSmall" style={{ color: speaker.tint, fontFamily: fonts.fontUi[700], fontSize: 13, lineHeight: 18, textAlign: textAlignStart }}>
+              {speaker.nameHe}
+            </AppText>
+          ) : null}
+          {hidden ? (
+            <AppText variant="heBodyStrong" color="primary" testID={`story-hidden-${index}`} style={{ paddingVertical: space.s2 }}>
+              {hiddenLabel}
+            </AppText>
+          ) : (
+            <StoryText text={text} phrases={phrases} showTranslit={showTranslit} size="S" align="start" activePhrase={activePhrase} onPhrase={onPhrase} />
+          )}
+          {mark || controls ? (
+            <View style={styles.meta}>
+              {mark ? (
+                <AppText variant="heSmall" style={{ color: mark === 'wrong' ? c.textSecondary : c.success, fontFamily: fonts.fontUi[700], fontSize: 13, lineHeight: 18 }}>
+                  {mark === 'wrong' ? 'כך אומרים את זה' : '✓ נכון!'}
+                </AppText>
+              ) : <View />}
+              <View style={{ alignSelf: endOfBubble }}>{controls}</View>
+            </View>
+          ) : null}
         </View>
+      </View>
+    </View>
+  );
+}
+
+/** The round face beside the first bubble of a run. */
+const FACE = 30;
+
+/** A bubble's tail: a small wedge at its top corner, on the speaker's side, in the bubble's own fill. */
+function Tail({ side, color }: { side: 'right' | 'left'; color: string }) {
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', top: 0, [side === 'right' ? startEdge : endEdge]: -7, width: 8, height: 12 }}>
+      <Svg width={8} height={12} viewBox="0 0 8 12">
+        <Path d={side === 'right' ? 'M0 0 H6.5 Q8 0 7.2 1.2 L0 12 Z' : 'M8 0 H1.5 Q0 0 0.8 1.2 L8 12 Z'} fill={color} />
+      </Svg>
+    </View>
+  );
+}
+
+/**
+ * A line's sound, in the bubble's bottom corner: the newest line plays at normal speed and slowed (a speaker and "×0.7"),
+ * an older line has the speaker alone. The speaker is in the unit colour while its line plays.
+ */
+function LineAudio({ index, current, playing, onPlay, onSlow, label }: { index: number; current: boolean; playing: boolean; onPlay: () => void; onSlow?: () => void; label?: string }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  return (
+    <View style={{ flexDirection: rowFromRight, alignItems: 'center', gap: 2 }}>
+      <Pressable
+        onPress={onPlay}
+        accessibilityRole="button"
+        accessibilityLabel={label ? `השמעה, ${label}` : 'השמעה'}
+        hitSlop={8}
+        testID={`story-replay-${index}`}
+        style={({ pressed }) => [styles.audio, { opacity: pressed ? 0.6 : 1 }]}
+      >
+        <Icon name="speaker" size={20} color={playing ? 'primary' : current ? 'text' : 'textTertiary'} strokeWidth={2.2} />
+      </Pressable>
+      {current && onSlow ? (
+        <Pressable
+          onPress={onSlow}
+          accessibilityRole="button"
+          accessibilityLabel="השמעה איטית"
+          hitSlop={8}
+          testID={`story-replay-slow-${index}`}
+          style={({ pressed }) => [styles.audio, { opacity: pressed ? 0.6 : 1 }]}
+        >
+          <AppText style={{ fontFamily: fonts.fontUi[800], fontSize: 13, lineHeight: 16, color: c.textSecondary, writingDirection: 'ltr' }}>×0.7</AppText>
+        </Pressable>
       ) : null}
     </View>
   );
 }
 
-/** The newest line's play and slow buttons (the app's audio discs). */
-function AudioPair({ onPlay, onSlow, index, playing }: { onPlay: () => void; onSlow?: () => void; index: number; playing: boolean }) {
-  return (
-    <View style={{ flexDirection: rowFromRight, gap: space.s3, alignItems: 'center' }}>
-      <AudioButton size="sm" strong playing={playing} onPress={onPlay} testID={`story-replay-${index}`} label="השמעה" />
-      {onSlow ? <AudioButton size="sm" slow onPress={onSlow} testID={`story-replay-slow-${index}`} /> : null}
-    </View>
-  );
+/** The chat's wall: the tinted ground the bubbles sit on (a messaging app's wallpaper, in the app's grey). */
+export function StoryChatWall({ children }: { children: ReactNode }) {
+  const { theme, colorScheme } = useTheme();
+  return <View style={[styles.wall, { backgroundColor: colorScheme === 'dark' ? theme.colors.bgSunken : mockBg2(theme.colors, colorScheme) }]}>{children}</View>;
 }
 
 export type OptionMark = 'right' | 'wrong' | undefined;
@@ -302,21 +336,24 @@ const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: radius.md, padding: space.s4, gap: space.s3, alignSelf: 'stretch' },
   cast: { gap: space.s3 },
   castRow: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3 },
-  narrator: { alignSelf: 'stretch', alignItems: 'center', gap: space.s2, paddingVertical: space.s3, paddingHorizontal: space.s6 },
-  turn: { maxWidth: '88%', minWidth: 0, gap: 4 },
-  row: { flexDirection: rowFromRight, alignItems: 'flex-end', gap: space.s2, maxWidth: '100%', minWidth: 0 },
+  notice: { alignSelf: 'center', alignItems: 'center', maxWidth: '92%', borderRadius: 12, paddingHorizontal: space.s4, paddingTop: space.s1, paddingBottom: space.s2, marginVertical: space.s2, gap: 0 },
+  turn: { maxWidth: '86%', minWidth: 0 },
+  row: { flexDirection: rowFromRight, alignItems: 'flex-start', gap: 8, maxWidth: '100%', minWidth: 0 },
   bubble: {
     flexShrink: 1,
     minWidth: 0,
     maxWidth: '100%',
-    borderRadius: 20,
-    paddingHorizontal: 16,
-    paddingTop: 8,
-    paddingBottom: 10,
-    gap: 2,
+    borderRadius: 14,
+    paddingHorizontal: 12,
+    paddingTop: 6,
+    paddingBottom: 4,
   },
-  hidden: { borderWidth: 2, borderStyle: 'dashed', backgroundColor: 'transparent' },
-  replay: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2, alignSelf: 'flex-start', minHeight: 44 },
+  // A white bubble on the grey wall: the faint lower edge of a messaging app's bubble.
+  lifted: { shadowColor: '#0B1220', shadowOpacity: 0.08, shadowRadius: 1, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
+  hidden: { borderWidth: 2, borderStyle: 'dashed' },
+  meta: { flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'space-between', gap: space.s3, marginTop: -4 },
+  audio: { minWidth: 26, height: 24, alignItems: 'center', justifyContent: 'center' },
+  wall: { alignSelf: 'stretch', borderRadius: 20, paddingHorizontal: space.s3, paddingVertical: space.s3, gap: 4 },
   check: { borderTopWidth: 1, paddingTop: space.s5, gap: space.s4, alignSelf: 'stretch', marginTop: space.s5 },
   options: { gap: space.s2, alignSelf: 'stretch' },
   // The lesson's answer card (ChoiceList): a 1.5 line with a deeper one under it, text at the start, the mark at the end.

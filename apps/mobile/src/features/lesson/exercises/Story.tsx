@@ -33,7 +33,7 @@ import {
 } from '../storyFlow';
 import { translitByWord } from '../text';
 import type { ExerciseProps } from '../types';
-import { CheckFrame, StoryChatHeader, StoryIntro, StoryLineRow, StoryOptions, type OptionMark, type StoryCast } from './story/StoryParts';
+import { CheckFrame, StoryChatHeader, StoryChatWall, StoryIntro, StoryLineRow, StoryOptions, type OptionMark, type StoryCast } from './story/StoryParts';
 import { useSectionTranslit } from '../components/useTranslitFade';
 
 type Line = ExerciseProps<'story'>['exercise']['lines'][number];
@@ -433,7 +433,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
           ) : null}
         </View>
       ) : null}
-      {started ? <View style={styles.lines}>{rows}</View> : null}
+      {started ? <StoryChatWall>{rows}</StoryChatWall> : null}
     </View>
   );
 }
@@ -488,5 +488,4 @@ function BuildCheck({
 
 const styles = StyleSheet.create({
   wrap: { gap: space.s4, alignSelf: 'stretch' },
-  lines: { gap: space.s2, alignSelf: 'stretch' },
 });

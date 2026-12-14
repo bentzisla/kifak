@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useAppStore, type CardRef } from '@/data';
-import { AppText, Icon, space, touch, useTheme } from '@/ui';
+import { AppText, fonts, space, touch, useTheme } from '@/ui';
 
 import { rowFromRight } from './layout';
 
@@ -65,8 +65,8 @@ export function CardFeedbackButtons({ cardRef }: { cardRef: CardRef }) {
 }
 
 /**
- * The same two choices for the `explainHe` line of the feedback sheet, as small icons at the line's end (a check, a
- * question mark), well away from "המשך".
+ * The same two choices for the `explainHe` line of the feedback sheet, as two small labelled pills at the line's end, well
+ * away from "המשך".
  */
 export function ExplainFeedbackIcons({ cardRef }: { cardRef: CardRef }) {
   const { theme } = useTheme();
@@ -82,18 +82,15 @@ export function ExplainFeedbackIcons({ cardRef }: { cardRef: CardRef }) {
         accessibilityRole="button"
         accessibilityLabel={label}
         accessibilityState={{ selected }}
-        // 32 + 2 × 8 = the 48 dp minimum target (audit UI-11).
-        hitSlop={(touch.minHit - 32) / 2}
+        // 30 + 2 × 9 = the 48 dp minimum target (audit UI-11).
+        hitSlop={(touch.minHit - 30) / 2}
         onPress={() => choose(kind)}
         style={[styles.icon, { borderColor: selected ? c.primary : c.outline, backgroundColor: selected ? c.primarySoft : 'transparent' }]}
       >
-        {kind === 'helped' ? (
-          <Icon name="check" size={16} color={fg} strokeWidth={2.5} />
-        ) : (
-          <AppText variant="heCaption" style={{ color: fg, fontWeight: '800' }}>
-            ?
-          </AppText>
-        )}
+        {/* Words, not a lone check and question mark: nobody could tell what the two circles were for. */}
+        <AppText variant="heCaption" style={{ color: fg, fontFamily: fonts.fontUi[600], fontSize: 13, lineHeight: 18 }}>
+          {label}
+        </AppText>
       </Pressable>
     );
   };
@@ -109,5 +106,5 @@ const styles = StyleSheet.create({
   wrap: { gap: space.s2 },
   row: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2 },
   option: { minHeight: touch.minHit, paddingHorizontal: space.s4, borderWidth: 1, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
-  icon: { width: 32, height: 32, borderWidth: 1, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  icon: { height: 30, paddingHorizontal: 12, borderWidth: 1, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
 });
