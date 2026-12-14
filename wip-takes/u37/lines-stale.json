@@ -1,33 +1,10 @@
 [
  {
-  "key": "8bf77d848d834eee",
+  "key": "97c794b45c74b989",
   "gender": "m",
-  "ar": "بدّي نفس الكتاب.",
-  "heTranslit": "בִּדִּי נַפְס אִלְכְּתַאבּ.",
-  "makeWith": {
-   "qaf": true,
-   "imala": true,
-   "rules": true,
-   "respell": true
-  }
- },
- {
-  "key": "7199bb1b788120f8",
-  "gender": "m",
-  "ar": "بدّي نفس الجبنة اللي اشتريتها مبارح.",
-  "heTranslit": "בִּדִּי נַפְס אִלְגִ'בְּנֶה אִלִּי אִשְתַרֵיתְהַא מְבַּארֵח.",
-  "makeWith": {
-   "qaf": true,
-   "imala": true,
-   "rules": true,
-   "respell": true
-  }
- },
- {
-  "key": "a6f6e7031eaa9f02",
-  "gender": "m",
-  "ar": "أيّ إشي",
-  "heTranslit": "אַיּ אִשִי",
+  "speaker": "karim",
+  "ar": "أهلا يا شير! ليش متأخّرة؟",
+  "heTranslit": "אַהְלַן יַא שִׁיר! לֵיש מִתְאַחַּ'רַה?",
   "makeWith": {
    "qaf": true,
    "imala": true,
@@ -38,52 +15,11 @@
   }
  },
  {
-  "key": "3129c5f3fd82760a",
+  "key": "7cc17296a82877ea",
   "gender": "m",
-  "ar": "إذا بدّك أيّ إشي، احكيلي.",
-  "heTranslit": "אִזַא בִּדַּכּ אַיּ אִשִי, אִחְכִּילִי.",
-  "makeWith": {
-   "qaf": true,
-   "imala": true,
-   "rules": true,
-   "vowel": true,
-   "tha": true,
-   "respell": true
-  }
- },
- {
-  "key": "e72288be44e3ce0b",
-  "gender": "f",
-  "ar": "إذا بدِّك أيّ إشي، احكيلي.",
-  "heTranslit": "אִזַא בִּדִּכּ אַיּ אִשִי, אִחְכִּילִי.",
-  "makeWith": {
-   "qaf": true,
-   "imala": true,
-   "rules": true,
-   "vowel": true,
-   "tha": true,
-   "respell": true
-  }
- },
- {
-  "key": "20f05cdb6b7ff46d",
-  "gender": "m",
-  "ar": "بالنسبة إلي، أيّ إشي ماشي.",
-  "heTranslit": "בִּנִּסְבֶּה אִלִי, אַיּ אִשִי מַאשִי.",
-  "makeWith": {
-   "qaf": true,
-   "imala": true,
-   "rules": true,
-   "vowel": true,
-   "tha": true,
-   "respell": true
-  }
- },
- {
-  "key": "c44af07ae67d2beb",
-  "gender": "m",
-  "ar": "أيّ إشي، خصوصا الحمّص.",
-  "heTranslit": "אַיּ אִשִי, ח'ֻצוּצַן אִלְחֻמֻּצ.",
+  "speaker": "karim",
+  "ar": "أهلا وسهلا يا أبو سمير! تفضّل!",
+  "heTranslit": "אַהְלַן וּסַהְלַן יַא אַבּוּ סַמִיר! תְפַצַּ'ל!",
   "makeWith": {
    "qaf": true,
    "imala": true,
