@@ -129,7 +129,7 @@ exercises:
   promptHe: התעצבנתי, כי הוא צעק עליי
   target:
     ar: عصّبت لأنّو صرّخ عليّ.
-    heTranslit: עַצַּבְּת לַאנּוּ צַרַּח' עַלַיּ.
+    heTranslit: עַצַּבְּת לַאַנּוּ צַרַּח' עַלַיּ.
 - kind: say_he_to_ar
   promptHe: אני לא {סובל|סובלת} פקקים
   target:

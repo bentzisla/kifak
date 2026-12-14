@@ -1770,13 +1770,6 @@
   "note": "stressed (m). Alone (the intro of متوتّر / متوتّرة) the plain spelling may be read mutawattir, the written form (u38.l6, 2026-11-29). Not heard yet."
  },
  {
-  "ar": "تخانقنا",
-  "heTranslit": "תְח'אנַאְנַא",
-  "send": "تْخَانَأْنَا",
-  "heard": false,
-  "note": "we fought; the heTranslit has no vowel on the ח' before the long a, so the vowelling sent تْخْانَأْنَا; the row gives it the a (u38, 2026-11-29). Not heard yet."
- },
- {
   "ar": "تشيل",
   "heTranslit": "תְשִיל",
   "send": "تْشِيلْ",
@@ -2270,5 +2263,12 @@
   "heTranslit": "בִּלְמַסַא",
   "send": "بالمَسَاءْ",
   "note": "in the evening; plain on v3 was cut off before the end (u12.l13); Ben picked بالمَسَاءْ (47466b8056c1ed1f t1 v4, 2026-12-13)."
+ },
+ {
+  "ar": "قالوا",
+  "heTranslit": "אָאלוּ",
+  "send": "آلوا",
+  "heard": false,
+  "note": "they said. By analogy with قال sent آل and قالت sent آلَتْ, which Ben picked (u18): --qaf alone sends أالوا, the أا spelling he did not choose for قال (FIXES.md: أ before a long vowel comes out wrong). u18's one-word line passed as plain قالوا and is applied. u38.l18 كلّ الناس قالوا (2026-12-14). Not heard yet."
  }
 ]

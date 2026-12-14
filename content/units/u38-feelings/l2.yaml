@@ -97,7 +97,7 @@ exercises:
 - kind: listen_type
   audio:
     ar: زعلت منّو كتير، لأنّو ما إجا.
-    heTranslit: זְעִלְת מִנּוֹ כְּתִיר, לַאנּוּ מַא אִגַ'א.
+    heTranslit: זְעִלְת מִנּוֹ כְּתִיר, לַאַנּוּ מַא אִגַ'א.
     speaker: samira
   answers:
   - زعلت منو كتير لأنو ما إجا
