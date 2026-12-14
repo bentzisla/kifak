@@ -60,7 +60,7 @@ exercises:
   - ar: إمّي عاملة بمصنع بحيفا.
     heTranslit: אִמִּי עַאמְלֶה בְּמַצְנַע בְּחֵיפַא.
     meaningHe: אמא שלי פועלת במפעל בחיפה.
-    speaker: gilad
+    speaker: shir
 - kind: read_select
   prompt:
     ar: متعب كتير. شيفت ليل، وساعات إضافية كلّ أسبوع.
