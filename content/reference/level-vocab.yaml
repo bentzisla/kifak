@@ -853,8 +853,8 @@ words:
   - { level: B1, ar: نصح, he: "המליץ, יעץ", catchUp: u28 }
   - { level: B1, ar: بشكل عام, he: באופן כללי, catchUp: u28 }
   - { level: B1, ar: أغلب, he: רוב, catchUp: u28 }
-  - { level: B1, ar: طريقة, he: "דרך, שיטה", catchUp: u34 }
-  - { level: B1, ar: نادى على, he: קרא ל-, catchUp: u34 }
+  - { level: B1, ar: طريقة, he: "דרך, שיטה", items: [w.tareeqa] }
+  - { level: B1, ar: نادى على, he: קרא ל-, items: [c.naadi_3ala], lemma: true }
   # Units that PR #330 writes
   - { level: B1, ar: ببيّن, he: "אני נראה (עייף, חולה)", plan: u38 }
   - { level: B1, ar: زواج, he: "נישואים, חתונה", plan: u40 }
@@ -1895,7 +1895,7 @@ words:
   - { level: B1, ar: لزق, he: "להדביק, להידבק", catchUp: u34, extra: true }
   - { level: B1, ar: غصب, he: להכריח, catchUp: u34 }   # غصب عنّي = against my will
   - { level: B1, ar: وطّى, he: "להתכופף, להנמיך", catchUp: u34, extra: true }   # the verb of ممكن توطّي الصوت؟ (u29)
-  # u36 אם ולו (released in 1.10.97: its core word is taught on its path; the extension word waits for an extension lesson, catchUp until then)
+  # u36 אם ולו (released in 1.10.98: its core word is taught on its path; the extension word waits for an extension lesson, catchUp until then)
   - { level: B1, ar: إلّا إذا, he: אלא אם, items: [c.illa_iza] }
   - { level: B1, ar: خيالي, he: דמיוני, catchUp: u36, extra: true }
   # u38 רגשות ויחסים (planned: PR #330 writes it, and teaches the core words there or moves them on purpose)
