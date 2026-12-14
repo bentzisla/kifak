@@ -41,6 +41,17 @@ export function lessonOrder(bundle: CourseBundle): string[] {
     .flatMap((cu) => byId.get(cu.id)?.lessonsData.map((l) => l.id) ?? []);
 }
 
+/**
+ * Extension lesson ids (ADR 0035 §3, a unit's `extras`) in course order: section order, then unit order, then the order of
+ * `extras`. They are not on the path (`lessonOrder`), and neither are the items they introduce.
+ */
+export function extraLessonOrder(bundle: CourseBundle): string[] {
+  const byId = new Map(bundle.units.map((u) => [u.id, u]));
+  return bundle.course.sections
+    .flatMap((s) => s.units)
+    .flatMap((cu) => byId.get(cu.id)?.extrasData?.map((l) => l.id) ?? []);
+}
+
 /** Shapes of the YAML files that wrap a list. */
 export const CharactersFile = z.strictObject({ characters: z.array(Character) });
 export const LexiconFile = z.strictObject({ items: z.array(LexiconItem) });

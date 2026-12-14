@@ -370,29 +370,59 @@ export function unitEndOf(lessonId: string): string | undefined {
   return unitIdOfUnitTest(lessonId);
 }
 
+/** What `introducedByLesson` needs to know about extension lessons (ADR 0035 §3). */
+export interface ExtensionLessonsOptions {
+  /** The ids of the extension lessons in course order (`extraLessonOrder(bundle)`). Absent = the course has none. */
+  extraLessons?: readonly string[];
+  /**
+   * Whether the learner has learned an item (it has a card). An extension item is accepted outside the extension lessons
+   * of its own unit only then: that is how a warm-up reviews it inside a later lesson. Absent = no item is.
+   */
+  learned?: (itemId: ItemId) => boolean;
+}
+
 /**
  * Predicate for `TestedItemsOptions.introducedBefore` while `lessonId` is being played: true for an item whose
  * `introducedIn` is that lesson or an earlier one in `lessonOrder` (`lessonOrder(bundle)`). A checkpoint and a unit test
  * count as the end of their unit (ENG-05: a unit test is made of the unit's own exercises, so it must not credit the
  * later items their sentences contain). A lesson that is not on the path (a review) and an `introducedIn` that is not on
  * the path accept everything, so nothing is dropped on a guess.
+ *
+ * Extension lessons (`opts.extraLessons`) are not on the path, and neither is what they introduce (the validator's rule,
+ * ADR 0035 §3). A path lesson, a checkpoint and a unit test never accept an item an extension lesson introduces: its
+ * Arabic there is another word (وصل, "arrived" on the path of u50 and "a receipt" in its extension lesson), and a learner
+ * who stays on the path must get no card for it. An extension lesson stands at the end of its unit's path, and also
+ * accepts what the extension lessons of its own unit introduce up to itself. Anywhere else such an item is accepted only
+ * once the learner has learned it (`opts.learned`).
  */
 export function introducedByLesson(
   lexicon: Record<string, LexiconItem>,
   lessonOrder: readonly string[],
   lessonId: string,
+  opts: ExtensionLessonsOptions = {},
 ): (itemId: ItemId) => boolean {
+  const extraLessons = opts.extraLessons ?? [];
+  const extraAt = extraLessons.indexOf(lessonId);
+  // An extension lesson id is `<unit>.<key>`, like a path lesson's.
+  const unitId = unitEndOf(lessonId) ?? (extraAt >= 0 ? lessonId.slice(0, lessonId.indexOf('.')) : undefined);
   let here = lessonOrder.indexOf(lessonId);
-  const unitId = unitEndOf(lessonId);
   if (unitId !== undefined) {
     const unitPrefix = `${unitId}.`;
     here = lessonOrder.reduce((last, id, i) => (id.startsWith(unitPrefix) ? i : last), -1);
   }
   if (here < 0) return () => true;
   const position = new Map(lessonOrder.map((id, i) => [id, i]));
+  const extraPosition = new Map(extraLessons.map((id, i) => [id, i]));
+  const ownUnitPrefix = extraAt >= 0 ? `${unitId}.` : undefined;
   return (itemId) => {
     const introducedIn = lexicon[itemId]?.introducedIn;
-    const at = introducedIn === undefined ? undefined : position.get(introducedIn);
+    if (introducedIn === undefined) return true;
+    const extra = extraPosition.get(introducedIn);
+    if (extra !== undefined) {
+      const ownUnit = ownUnitPrefix !== undefined && introducedIn.startsWith(ownUnitPrefix) && extra <= extraAt;
+      return ownUnit || opts.learned?.(itemId) === true;
+    }
+    const at = position.get(introducedIn);
     return at === undefined || at <= here;
   };
 }

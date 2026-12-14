@@ -208,3 +208,76 @@ describe('ENG-06: frames and later items in whole-text matching', () => {
     expect(testedItems(say, lex, { introducedBefore: introducedByLesson(lex, order2, 'u06.l4') })).toEqual(['g.number_noun']);
   });
 });
+
+describe('ADR 0035 §3: what an extension lesson introduces is not on the path', () => {
+  // u02 has two path lessons and two extension lessons (u02.l3, u02.l4); u03 has one of each.
+  const path = ['u01.l1', 'u02.l1', 'u02.l2', 'u03.l1'];
+  const extraLessons = ['u02.l3', 'u02.l4', 'u03.l2'];
+  const lex: Record<string, LexiconItem> = Object.fromEntries(
+    [
+      item({ id: 'w.early', text: ar('بيت'), introducedIn: 'u01.l1' }),
+      item({ id: 'w.unit_end', text: ar('باب'), introducedIn: 'u02.l2' }),
+      item({ id: 'w.next_unit', text: ar('شبّاك'), introducedIn: 'u03.l1' }),
+      // The receipt of u50 (وصل, a homograph of the path's "arrived"): only an extension lesson teaches it.
+      item({ id: 'w.receipt', text: ar('وصل'), introducedIn: 'u02.l3' }),
+      item({ id: 'w.second_extra', text: ar('طابع'), introducedIn: 'u02.l4' }),
+      item({ id: 'w.other_unit_extra', text: ar('ختم'), introducedIn: 'u03.l2' }),
+    ].map((i) => [i.id, i]),
+  );
+  const accepts = (lessonId: string, learned?: (itemId: string) => boolean) =>
+    introducedByLesson(lex, path, lessonId, { extraLessons, ...(learned ? { learned } : {}) });
+
+  it('a path lesson never accepts an extension item, of its own unit or of an earlier one', () => {
+    expect(accepts('u02.l2')('w.receipt')).toBe(false);
+    expect(accepts('u03.l1')('w.receipt')).toBe(false);
+    expect(accepts('u03.l1')('w.unit_end')).toBe(true);
+  });
+
+  it('a checkpoint and a unit test do not accept the extension items of their unit', () => {
+    for (const id of ['checkpoint.u02', 'unittest.u02']) {
+      expect(accepts(id)('w.receipt'), id).toBe(false);
+      expect(accepts(id)('w.unit_end'), id).toBe(true);
+    }
+  });
+
+  it('an extension lesson stands at the end of the path of its unit', () => {
+    const accept = accepts('u02.l3');
+    expect(accept('w.early')).toBe(true);
+    expect(accept('w.unit_end')).toBe(true);
+    expect(accept('w.next_unit')).toBe(false);
+  });
+
+  it('an extension lesson accepts its own items and those of the extension lessons before it in its unit', () => {
+    expect(accepts('u02.l3')('w.receipt')).toBe(true);
+    expect(accepts('u02.l3')('w.second_extra')).toBe(false);
+    expect(accepts('u02.l4')('w.receipt')).toBe(true);
+    expect(accepts('u02.l4')('w.second_extra')).toBe(true);
+  });
+
+  it('an extension lesson does not accept the extension items of another unit', () => {
+    expect(accepts('u03.l2')('w.receipt')).toBe(false);
+    expect(accepts('u02.l4')('w.other_unit_extra')).toBe(false);
+  });
+
+  it('an extension item the learner has learned is accepted in a later lesson (a warm-up reviews it there)', () => {
+    const learned = (itemId: string) => itemId === 'w.receipt';
+    expect(accepts('u03.l1', learned)('w.receipt')).toBe(true);
+    expect(accepts('u03.l2', learned)('w.receipt')).toBe(true);
+    expect(accepts('u03.l1', learned)('w.second_extra')).toBe(false);
+  });
+
+  it('a learned path item of a later lesson is still not accepted', () => {
+    expect(accepts('u02.l1', () => true)('w.next_unit')).toBe(false);
+  });
+
+  it('a review accepts every extension item', () => {
+    expect(accepts('review.2026-12-14')('w.receipt')).toBe(true);
+  });
+
+  it('a path sentence with the homograph grades the path word only; the extension lesson grades both', () => {
+    const ex: Exercise = { kind: 'type_ar', promptHe: 'x', answers: ['وصل باب'] };
+    const play = (lessonId: string) => grades([ex], [], { addressGender: 'm', lexicon: lex, introducedBefore: accepts(lessonId) });
+    expect(play('u02.l2')).toEqual({ 'w.unit_end': 'good' });
+    expect(play('u02.l3')).toEqual({ 'w.receipt': 'good', 'w.unit_end': 'good' });
+  });
+});

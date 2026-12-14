@@ -1,4 +1,4 @@
-import { lessonOrder, type Lesson } from '@app/content-schema';
+import { extraLessonOrder, lessonOrder, type Lesson } from '@app/content-schema';
 import { PRACTICE_MAX_ITEMS, buildReviewLesson, isReviewableItem, isUnlearned, leechItems, metItems, missedItems, partnersOf, testedItemsOfEveryAnswer, type CardJson, type ConfusionPair } from '@app/core';
 
 import { course, lexicon } from '../content';
@@ -61,6 +61,8 @@ export function buildReview(state: ReviewBuildState, cards: Record<string, CardJ
     learned,
     lexicon,
     lessonOrder: order,
+    // ADR 0035 §3: a path exercise never stands for an extension word that shares its Arabic.
+    extraLessons: extraLessonOrder(course),
     seedOrNow: now,
     day: today(now),
     enabledKinds: course.course.enabledExerciseKinds,
