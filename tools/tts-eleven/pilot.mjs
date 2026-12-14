@@ -7,7 +7,8 @@
 // it is made with the gender voice, for trying out only: apply.mjs leaves it out too unless --allow-pending).
 // --text ttsText sends the vowelled respelling Azure gets (a lines.json entry needs a ttsText field).
 // --respell <file> (with --text ar) replaces a word by its entry's `send` spelling when the line's heTranslit has the
-// entry's heTranslit word; tools/tts-eleven/respell.json holds the words whose plain spelling is read wrongly.
+// entry's heTranslit word (the same letters and vowels: text.mjs `reading`); tools/tts-eleven/respell.json holds
+// the words whose plain spelling is read wrongly.
 // A row with "heard": false is a guess: the run ends by listing the clips that used one.
 // --qaf (with --text ar) also writes ق as أ in a word whose heTranslit word (same position) has no ק: the course
 // reads ق as a glottal stop, and v4 often says q or g.

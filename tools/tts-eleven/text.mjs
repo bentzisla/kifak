@@ -136,6 +136,48 @@ export function vowelizeWord(arWord, heWord) {
   return vowelize(arWord, heWord);
 }
 
+// One reading of a word, however its heTranslit is typed: each letter with its geresh and its vowel, in a fixed order.
+// A respelling row is matched on its Arabic word and its heTranslit, so that two readings of one spelling get their own
+// rows (سمعت: סְמִעְת "I heard", סִמְעַת "she heard"). Until 2026-12-14 the heTranslit had to be the row's string exactly,
+// and a lesson that typed the same reading another way went out without the fix Ben had picked for that word:
+//  - a letter's marks in another order (בְּ as shva + dagesh or dagesh + shva), or the geresh after the vowel (חַ' / ח'ַ);
+//  - no shin dot (u42 בַּשוּף beside בַּשׁוּף; the course writes no sin) or no dagesh (u38 מִשְתַאא beside u16's מִשְתַּאא):
+//    a dagesh says nothing the row's Arabic word, shadda included, does not say (--vowel takes the shadda from the
+//    Arabic too). Only וּ with no vowel of its own is kept: there the dot is the vowel u;
+//  - a patah for a qamats (u38 אַאלַת beside u18's אָאלַת, whose row sends the آلَتْ Ben picked): one a, as in heVowel;
+//  - a shva written or left out (גְ'דִיד / ג'דִיד): no vowel either way (docs/04 §4 writes it only inside a word).
+// e (segol, tsere) stays apart from i, and o from u. Punctuation left on the word is skipped as well.
+// The points are written as escapes: 05b0 shva, 05b2 hataf patah, 05b7 patah, 05b8 qamats, 05b1-05bb the vowel points
+// from hataf segol to qubuts, 05c7 qamats qatan, 05bc dagesh / shuruk, 05c1 shin dot, 05c2 sin dot, 05d5 vav.
+const vowelPoint = /[\u05b1-\u05bb\u05c7]/;
+const aPoint = /[\u05b2\u05b7\u05b8]/;
+const reading = (heWord) => {
+  const out = [];
+  for (const ch of heWord) {
+    if (/[\u05d0-\u05ea]/.test(ch)) out.push({ letter: ch, geresh: '', dot: false, points: new Set() });
+    else if (!out.length) continue;
+    else if (/['\u05f3\u2019]/.test(ch)) out.at(-1).geresh = "'";
+    else if (ch === '\u05bc') out.at(-1).dot = true;
+    else if (aPoint.test(ch)) out.at(-1).points.add('\u05b7');
+    else if (vowelPoint.test(ch) || ch === '\u05c2') out.at(-1).points.add(ch);
+  }
+  return out
+    .map((t) => t.letter + t.geresh + [...t.points].sort().join('') + (t.letter === '\u05d5' && t.dot && !t.points.size ? '\u05bc' : ''))
+    .join('');
+};
+
+/**
+ * The respelling row of an Arabic word in a line: the row with that word whose heTranslit is one of the line's words
+ * (`he`), as written, or else in the same reading.
+ */
+const respellRow = (respell, word, he) => {
+  const exact = respell.find((e) => e.ar === word && he.includes(e.heTranslit));
+  if (exact) return exact;
+  const read = new Set(he.map(reading));
+  read.delete('');
+  return respell.find((e) => e.ar === word && read.has(reading(e.heTranslit)));
+};
+
 // Returns { text, unheard }: unheard lists the respell rows marked "heard": false that the text used, so their clips
 // get a listen first.
 export const makeTextOf = ({ field = 'ar', qaf = false, tha = false, imala = false, rules = false, vowel = false, respell = [] }) => (line) => {
@@ -155,7 +197,7 @@ export const makeTextOf = ({ field = 'ar', qaf = false, tha = false, imala = fal
       index += 1;
       const bare = arBare[index];
       for (const word of [bare, bare.replace(/^و/, '')]) {
-        const r = respell.find((e) => e.ar === word && he.includes(e.heTranslit));
+        const r = respellRow(respell, word, he);
         if (r) {
           if (r.heard === false) unheard.push(r.ar);
           return w.replace(word, r.send);
@@ -215,7 +257,7 @@ export function respellHits(line, respell = []) {
   const hits = [];
   for (const w of line.ar.split(/\s+/).filter(Boolean)) {
     const bare = w.replace(arPunct, '');
-    const r = [bare, bare.replace(/^و/, '')].map((word) => respell.find((e) => e.ar === word && he.includes(e.heTranslit))).find(Boolean);
+    const r = [bare, bare.replace(/^و/, '')].map((word) => respellRow(respell, word, he)).find(Boolean);
     if (r) hits.push(r);
   }
   return hits;

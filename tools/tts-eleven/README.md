@@ -71,7 +71,7 @@ Voices: Hadi N (male) and Salma (female) for every line that is not a character 
 
 - `--model <id>`: default `eleven_v4`. The u15.l5 pilot used `eleven_v3`.
 - `--text ar|ttsText`: `ar` (default) sends the authored Arabic; `ttsText` sends the vowelled respelling Azure gets (a `lines.json` entry then needs a `ttsText` field). Plain spelling was far better in v4 (plan, section 6).
-- `--respell <file>` (with `--text ar`): replaces a word by its table row's `send` spelling when the line's `heTranslit` contains the row's `heTranslit` word (a leading و / ו is handled). Use `tools/tts-eleven/respell.json`.
+- `--respell <file>` (with `--text ar`): replaces a word by its table row's `send` spelling when the line's `heTranslit` contains the row's `heTranslit` word (a leading و / ו is handled). The word counts as the row's when it has the same letters with the same vowels: the order of a letter's marks, the place of a geresh among them, a shin dot, a dagesh, a shva written or left out, and a patah for a qamats do not matter; e stays apart from i and o from u (since 2026-12-14; before, a lesson that wrote מִשְתַאא never met the row of מִשְתַּאא, nor אַאלַת the row of אָאלַת). A row written exactly as the line wins. Use `tools/tts-eleven/respell.json`.
 - `--qaf` (with `--text ar`): writes ق as أ in a word whose `heTranslit` word, at the same position, has no ק. The course reads ق as a glottal stop; v4 often says q or g.
 - `--imala` (with `--text ar`): writes a final ة as ِهْ (kasra, ه, sukun) when the `heTranslit` word at the same position ends in e (ֶה or ֵה). v4 reads every final ة as -a; the course says -e. Without the sukun (ِه) v4 adds -hu or says -i inside a sentence (u21).
 
@@ -86,7 +86,7 @@ A list of rows for words whose plain spelling v4 reads as the wrong form (28 row
 | Field | Meaning |
 |---|---|
 | `ar` | The Arabic word as authored (without the و prefix). |
-| `heTranslit` | The `heTranslit` form of that word that triggers the row (the same Arabic can have several readings). |
+| `heTranslit` | The `heTranslit` form of that word that triggers the row (the same Arabic can have several readings): its letters and vowels, see `--respell` above. |
 | `send` | The spelling to send instead (usually with short vowels or a sukun on a final ه). |
 | `note` | What went wrong and in which unit it was found. |
 | `heard` | Optional. `false` marks a **guess** nobody has listened to; `pilot.mjs` ends the run by listing the clips that used such a row so they get a listen first. Delete the field once a clip with it was heard and accepted. |
