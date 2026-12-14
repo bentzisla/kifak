@@ -12,6 +12,8 @@ reviewItems:
 - c.jarrabt
 - c.ya_doob
 - c.arkab_bisklet
+- w.3aayesh
+- c.t3awwadt
 exercises:
 - kind: tip_card
   titleHe: לשמוע את הכפולה
@@ -56,6 +58,17 @@ exercises:
   - החלפתי עבודה.
   - אני לא אוהבת את העבודה החדשה.
   - איחרתי לעבודה.
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: صارلي خمس سنين عايشة بحيفا، وتعوّدت على المدينة.
+    heTranslit: צַארְלִי ח'ַמְס סְנִין עַאיְשֶה בְּחֵיפַא, וּתְעַוַּדְת עַלַא אִלְמַדִינֶה.
+    speaker: shir
+  options:
+  - אני חיה בחיפה כבר חמש שנים, והתרגלתי לעיר.
+  - באתי לחיפה לפני חמש שנים, ועוד לא התרגלתי לעיר.
+  - אני חיה בחיפה כבר חמישה חודשים, והעיר השתנתה.
+  - עבדתי בחיפה חמש שנים, ואז עזבתי את העיר.
   answer: 0
 - kind: listen_type
   audio:

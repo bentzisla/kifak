@@ -78,6 +78,8 @@ const REFERENT = [
   'c.min_zamaan_ma_shuftak',
   // u42 core word (2026-12-05): basic, main (said of the thing described)
   'w.asaasi',
+  // u42 core word (2026-12-14, the teacher's عايش): living, alive (the speaker, the listener or a third person)
+  'w.3aayesh',
   // u46: right and normal (said of the thing described); you know what?, what can I tell you, allow me, go on, can you
   // say it again?, I couldn't keep up with you (said to a man or a woman, D12)
   'w.mazboot', 'w.tabee3i', 'c.bti3ref_shu', 'c.shu_biddi_ahkeelak', 'c.ismahli', 'c.kammil', 'c.mumkin_t3eed', 'c.ma_li7i2t_3aleik',

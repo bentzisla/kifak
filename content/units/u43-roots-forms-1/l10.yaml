@@ -9,6 +9,7 @@ reviewItems:
 - c.ba3allem
 - c.jarrib
 - c.t3awwadt
+- w.3aayesh
 exercises:
 - kind: tip_card
   titleHe: בשיעור
@@ -116,6 +117,18 @@ exercises:
   target:
     ar: صارلي سنة بتعلّم عربي.
     heTranslit: צַארְלִי סִנֶה בִּתְעַלַּם עַרַבִּי.
+- kind: say_he_to_ar
+  promptHe: אני {חי|חיה} בחיפה כבר חמש שנים
+  target:
+    ar: صارلي خمس سنين عايش بحيفا. / صارلي خمس سنين عايشة بحيفا.
+    heTranslit: צַארְלִי ח'ַמְס סְנִין עַאיֵש בְּחֵיפַא. / צַארְלִי ח'ַמְס סְנִין עַאיְשֶה בְּחֵיפַא.
+    byGender:
+      m:
+        ar: صارلي خمس سنين عايش بحيفا.
+        heTranslit: צַארְלִי ח'ַמְס סְנִין עַאיֵש בְּחֵיפַא.
+      f:
+        ar: صارلي خمس سنين عايشة بحيفا.
+        heTranslit: צַארְלִי ח'ַמְס סְנִין עַאיְשֶה בְּחֵיפַא.
 - kind: tile_build
   promptHe: '{נסה|נסי} עוד פעם, לאט לאט'
   answer:

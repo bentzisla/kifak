@@ -856,13 +856,14 @@ words:
   - { level: B1, ar: طريقة, he: "דרך, שיטה", catchUp: u34 }
   - { level: B1, ar: نادى على, he: קרא ל-, catchUp: u34 }
   # Units that PR #330 wrote (u38-u51 exist since 2026-12-13, so these are catchUp rows now). Sorted by the
-  # record's §7 (docs/curriculum/audit/core-extension-sort-2026-12-05.md): the 11 core rows wait for a path lesson
-  # of their unit, before it ships; the 17 extension rows wait for an extension lesson there.
-  - { level: B1, ar: ببيّن, he: "אני נראה (עייף, חולה)", catchUp: u38 }
+  # record's §7 (docs/curriculum/audit/core-extension-sort-2026-12-05.md): the 11 core rows get a path lesson of
+  # their unit before it ships (ببيّن in u38.l1 and عايش in u42.l7 have theirs since 2026-12-14; the nine of u45 and
+  # u49 wait); the 17 extension rows wait for an extension lesson there.
+  - { level: B1, ar: ببيّن, he: "אני נראה (עייף, חולה)", items: [c.babayyen] }
   - { level: B1, ar: زواج, he: "נישואים, חתונה", catchUp: u40, extra: true }
   - { level: B1, ar: دهب, he: זהב, catchUp: u40, extra: true }
   - { level: B1, ar: بدا, he: התחיל, catchUp: u42, extra: true }
-  - { level: B1, ar: عايش, he: חי, catchUp: u42 }
+  - { level: B1, ar: عايش, he: חי, items: [w.3aayesh] }
   - { level: B1, ar: أساس, he: בסיס, catchUp: u42, extra: true }
   - { level: B1+, ar: مجموعة, he: קבוצה, catchUp: u45 }
   - { level: B1+, ar: جمع, he: אסף, catchUp: u45, extra: true }

@@ -13,6 +13,7 @@ reviewItems:
 - c.alo
 - c.lakhbatni
 - w.mudeer
+- c.babayyen
 exercises:
 - kind: tip_card
   titleHe: מקשיבים להודעה
@@ -130,6 +131,17 @@ exercises:
   - יש לי ראיון בבית החולים.
   - אני עובדת בבוקר בבית החולים.
   - עזבתי את העבודה בבית החולים.
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: ببيّن تعبانة؟ اشتغلت شيفت ليل، وما نمت.
+    heTranslit: בַּבַּיֵּן תַּעְבַּאנֶה? אִשְׁתַעַ'לְת שִיפְת לֵיל, וּמַא נִמְת.
+    speaker: samira
+  options:
+  - אני נראית עייפה? עבדתי משמרת לילה, ולא ישנתי.
+  - את נראית עייפה. עבדת משמרת לילה?
+  - אני לא עייפה, כי לא עבדתי בלילה.
+  - אני עייפה, כי יש לי משמרת לילה היום.
   answer: 0
 - kind: tile_build_he
   prompt:
