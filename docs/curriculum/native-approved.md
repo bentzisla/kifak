@@ -2,7 +2,7 @@
 
 [ADR 0030](../adr/0030-teacher-forms-are-native-approved.md): an item is `reviewStatus: native_approved`, `reviewedBy: teacher-galilee` when its taught Arabic is a form Ben's teacher wrote or said and her lesson notes record it. The mark covers the Arabic form and its meaning, not the transliteration, the clip, the variants or the sentences. She speaks Galilee Arabic.
 
-**184 items**: 83 from the first pass (2026-11-14) over the two notes files ([first pass](audit/native-teacher-2026-10-23.md), [second pass](audit/native-teacher-2026-11-03.md)), 93 from matching her whole notebook word by word (2026-11-28, [notebook match](audit/native-teacher-notebook-2026-11-28.md); rows whose note starts with "notebook"), 4 from her lesson of 2026-12-02 ([third pass](audit/native-teacher-2026-12-02.md); rows whose note starts with "2026-12-02"), and 3 that the catch-up lessons for her words (third pass §5) teach in the form her notes record: 2 from the first pass's new material, 2 from her lesson of 2026-12-02. Her other §5 words that her notes record (تعارف, ترجمة, بسطة, وجه الصبح, على بين, حلقة) are extension words ([sort of 2026-12-05](audit/core-extension-sort-2026-12-05.md)) and get their rows with the extension lessons that teach them (ADR 0035). Add a row in the PR that marks an item; remove it in the PR that edits the item's Arabic.
+**185 items**: 83 from the first pass (2026-11-14) over the two notes files ([first pass](audit/native-teacher-2026-10-23.md), [second pass](audit/native-teacher-2026-11-03.md)), 93 from matching her whole notebook word by word (2026-11-28, [notebook match](audit/native-teacher-notebook-2026-11-28.md); rows whose note starts with "notebook"), 5 from her lesson of 2026-12-02 ([third pass](audit/native-teacher-2026-12-02.md); rows whose note starts with "2026-12-02"; the fifth, نتيجة, came with u36 in 1.11.1), and 4 that the catch-up lessons for her words (third pass §5) teach in the form her notes record: 2 from the first pass's new material, 2 from her lesson of 2026-12-02. Her other §5 words that her notes record (تعارف, ترجمة, بسطة, وجه الصبح, على بين, حلقة) are extension words ([sort of 2026-12-05](audit/core-extension-sort-2026-12-05.md)) and get their rows with the extension lessons that teach them (ADR 0035). Add a row in the PR that marks an item; remove it in the PR that edits the item's Arabic.
 
 | Item | First taught | Taught form | The note that supports it |
 |---|---|---|---|
@@ -190,6 +190,7 @@
 | `c.awwal_marra` | u32.l1 | أوّل مرّة | notebook, "Words from the lesson" |
 | `w.waja3` | u32.l2 | وجع | notebook, "Words from the lesson" |
 | `w.tareeqa` | u34.l14 | طريقة | 2026-12-02: طَريقة "a way, a method", beside طَريق "a road" |
+| `w.natiije` | u36.l9 | نتيجة | 2026-12-02, "Words from the lesson" (نَتيجِة - نَتايِج, "result, results") |
 
 ## Looked at and not marked
 

@@ -71,3 +71,18 @@ describe('learnedWordCount', () => {
     expect(learnedWordCount({ lexicon, lessonOrder, completedLessonIds: lessonOrder.slice(0, 0), gender: 'm' })).toBe(0);
   });
 });
+
+describe('buildWordRows with extension lessons (ADR 0035 §3)', () => {
+  it('orders the words of an extension lesson after the path words of its unit and before the next unit', () => {
+    // u01 has two extension lessons, u01.l3 and u01.l4, beside its two path lessons.
+    const lex = { ...lexicon, 'w.y': item('w.y', 'u01.l4', 'בול', 'طابع'), 'w.x': item('w.x', 'u01.l3', 'קבלה', 'وصل') };
+    const rows = buildWordRows({
+      lexicon: lex,
+      lessonOrder,
+      extraLessons: ['u01.l3', 'u01.l4'],
+      completedLessonIds: [...lessonOrder, 'u01.l3', 'u01.l4'],
+      gender: 'm',
+    });
+    expect([...rows].sort((a, b) => a.order - b.order).map((r) => r.id)).toEqual(['w.a', 'w.b', 'w.x', 'w.y', 'c.c']);
+  });
+});

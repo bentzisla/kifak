@@ -8,7 +8,7 @@ rules and pointers; the detail lives in the docs it links (audit DOC-17: keep it
 **כיפכ** (Kifak; package and bundle id `app.kifak`, scheme `kifak://`), a short-lesson app (iOS, Android, web) teaching
 **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, built to get learners speaking everyday sentences as
 fast as possible. The spec phase is closed: scope changes go through a new ADR (`docs/adr/README.md` is the index). The
-app plays Units 1–35 (u36 onward are titles only in `content/course.yaml`); the syllabus runs to U79 (docs/07, ordered conversation-first from U34 by ADR 0034): B2 at U62, then deepening with no C1/C2 claim (ADR 0027 §6).
+app plays Units 1–36 (u37 onward are titles only in `content/course.yaml`); the syllabus runs to U79 (docs/07, ordered conversation-first from U34 by ADR 0034): B2 at U62, then deepening with no C1/C2 claim (ADR 0027 §6).
 No native reviewer is available for now (ADR 0024); the only native-approved items are the forms recorded from Ben's teacher (ADR 0030, `docs/curriculum/native-approved.md`).
 
 ## Commands
@@ -73,7 +73,7 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 
 ## Where things are
 
-- `packages/content-schema`: Zod mirror of docs/05 §2, the compiled `CourseBundle`, `lessonOrder()`.
+- `packages/content-schema`: Zod mirror of docs/05 §2, the compiled `CourseBundle`, `lessonOrder()` (the path) and `extraLessonOrder()` (extension lessons, ADR 0035 §3).
 - `packages/core`: `engine/` (lesson session, kind traits, checkpoint, story), `lesson/` (glosses and hints), `answer-match/`, `progress/` (XP, streak, guided path and Continue, test-out, refresh, level), `srs/`, `practice/`, `challenge/`, `sync/`, `signals/` (ADR 0018), `usage/` (ADR 0029's usage log), `text/`, `tts/` (clip keys).
 - `packages/sync-protocol`: the wire format shared by the app and the Worker.
 - `backend/api`: the Cloudflare Worker (Hono + Drizzle on D1): auth, sync, friends, reports, content packs, the web app. Hand-written migrations. Its README has setup, deploy, limits and costs.

@@ -968,35 +968,35 @@ words:
   - { level: B1, ar: ياها, he: "אותה (אחרי \"לי\", \"לך\")", items: [g.yaah] }
   - { level: B1, ar: علبة, he: קופסה, items: [w.3ilbe], extra: true }
   # Planned: u36 (אם ולו, docs/07 §5)
-  - { level: B1, ar: لولا, he: לולא, plan: u36 }
-  - { level: B1, ar: وإلّا, he: "אחרת, או ש-", plan: u36 }
-  - { level: B1, ar: مستحيل, he: בלתי אפשרי, plan: u36 }
-  - { level: B1, ar: احتمال, he: "סיכוי, אפשרות", plan: u36 }
-  - { level: B1, ar: فرصة, he: הזדמנות, plan: u36 }
-  - { level: B1, ar: حظّ, he: מזל, plan: u36 }
-  - { level: B1, ar: لوتو, he: לוטו, plan: u36, extra: true }
-  - { level: B1, ar: فقير, he: עני, plan: u36 }
-  - { level: B1, ar: حلم, he: חלום, plan: u36 }
-  - { level: B1, ar: حلم, he: חלם, plan: u36 }
-  - { level: B1, ar: تمنّى, he: "איחל, קיווה", plan: u36 }
-  - { level: B1, ar: أمل, he: תקווה, plan: u36 }
-  - { level: B1, ar: تغيّر, he: השתנה, plan: u36 }
-  - { level: B1, ar: نجح, he: הצליח, plan: u36 }
-  - { level: B1, ar: فشل, he: נכשל, plan: u36 }
-  - { level: B1, ar: بدل ما, he: במקום ש-, plan: u36 }
-  - { level: B1, ar: على شرط, he: בתנאי ש-, plan: u36 }
-  - { level: B1, ar: حتّى لو, he: אפילו אם, plan: u36 }
-  - { level: B1, ar: المهمّ, he: העיקר, plan: u36 }
-  - { level: B1, ar: نتيجة, he: תוצאה, plan: u36 }
-  - { level: B1, ar: سبب, he: סיבה, plan: u36 }
-  - { level: B1, ar: ظروف, he: נסיבות, plan: u36 }
-  - { level: B1, ar: حالة, he: "מצב, מקרה", plan: u36 }
-  - { level: B1, ar: قرار, he: החלטה, plan: u36 }
-  - { level: B1, ar: خطّة, he: תוכנית, plan: u36 }
-  - { level: B1, ar: ندم, he: התחרט, plan: u36 }
-  - { level: B1, ar: توقّع, he: "ציפה, חזה", plan: u36 }
-  - { level: B1, ar: محلّك, he: במקומך, plan: u36 }
-  - { level: B1, ar: جايزة, he: פרס, plan: u36, extra: true }
+  - { level: B1, ar: لولا, he: לולא, items: [c.lawlaak, f.lawla_X], lemma: true }
+  - { level: B1, ar: وإلّا, he: "אחרת, או ש-", items: [c.willa] }
+  - { level: B1, ar: مستحيل, he: בלתי אפשרי, items: [w.mustahiil] }
+  - { level: B1, ar: احتمال, he: "סיכוי, אפשרות", items: [w.ihtimaal] }
+  - { level: B1, ar: فرصة, he: הזדמנות, items: [w.fursa] }
+  - { level: B1, ar: حظّ, he: מזל, items: [w.hazz] }
+  - { level: B1, ar: لوتو, he: לוטו, items: [w.lotto], extra: true }
+  - { level: B1, ar: فقير, he: עני, items: [w.faqeer] }
+  - { level: B1, ar: حلم, he: חלום, items: [w.hilim] }
+  - { level: B1, ar: حلم, he: חלם, items: [c.hlimt], lemma: true }
+  - { level: B1, ar: تمنّى, he: "איחל, קיווה", items: [c.batmanna], lemma: true }
+  - { level: B1, ar: أمل, he: תקווה, items: [w.amal] }
+  - { level: B1, ar: تغيّر, he: השתנה, plan: u43, late: true, belongs: u36 }
+  - { level: B1, ar: نجح, he: הצליח, items: [c.nji7t], lemma: true }
+  - { level: B1, ar: فشل, he: נכשל, items: [c.fshilt], lemma: true }
+  - { level: B1, ar: بدل ما, he: במקום ש-, items: [c.badal_ma] }
+  - { level: B1, ar: على شرط, he: בתנאי ש-, items: [c.3ala_shart] }
+  - { level: B1, ar: حتّى لو, he: אפילו אם, items: [c.hatta_law] }
+  - { level: B1, ar: المهمّ, he: העיקר, items: [c.elmuhimm] }
+  - { level: B1, ar: نتيجة, he: תוצאה, items: [w.natiije] }
+  - { level: B1, ar: سبب, he: סיבה, items: [w.sabab] }
+  - { level: B1, ar: ظروف, he: נסיבות, items: [c.3ala_hasab_ezzuroof], lemma: true }
+  - { level: B1, ar: حالة, he: "מצב, מקרה", items: [c.bhay_elhaale], lemma: true }
+  - { level: B1, ar: قرار, he: החלטה, items: [c.akhadt_araar], lemma: true }
+  - { level: B1, ar: خطّة, he: תוכנית, items: [w.khitta] }
+  - { level: B1, ar: ندم, he: התחרט, items: [c.ndimt], lemma: true }
+  - { level: B1, ar: توقّع, he: "ציפה, חזה", items: [c.twa22a3t], lemma: true }
+  - { level: B1, ar: محلّك, he: במקומך, items: [c.law_kunt_mahallak], lemma: true }
+  - { level: B1, ar: جايزة, he: פרס, items: [w.jaayze], extra: true }
   # Planned: u37 (משפטים מורכבים, docs/07 §5)
   - { level: B1, ar: وين ما, he: "לאן ש-, איפה ש-", plan: u37 }
   - { level: B1, ar: شو ما, he: "מה ש-, לא משנה מה", plan: u37 }
@@ -1247,6 +1247,9 @@ words:
   - { level: B1+, ar: دافي, he: חמים, plan: u51 }
   - { level: B1+, ar: ناشف, he: יבש, plan: u51 }
   - { level: B1+, ar: مبلول, he: רטוב, plan: u51 }
+  # Taught by u36 (written before the B1 list, on claude/project-thread-gci6zl). تأخّر gains u43's items when u43 ships.
+  - { level: B1, ar: على حسب, he: תלוי, items: [c.3ala_hasab] }
+  - { level: B1, ar: تأخّر, he: לאחר, items: [c.mnit2akhkhar, w.mit2akhkher], lemma: true }
   # From the Oxford 3000 check (docs/curriculum/audit/oxford-3000-a1-a2-2026-12-03.md, oxford-3000-b1-2026-12-04.md):
   # every A1-B1 word of the Oxford 3000 (American English, 2022) that no unit teaches and no row plans, under the unit
   # whose topic it belongs to (Ben, 2026-12-03). Sorted on 2026-12-05 (ADR 0035): 104 are core, 578 are extension words.
@@ -1892,9 +1895,9 @@ words:
   - { level: B1, ar: لزق, he: "להדביק, להידבק", catchUp: u34, extra: true }
   - { level: B1, ar: غصب, he: להכריח, catchUp: u34 }   # غصب عنّي = against my will
   - { level: B1, ar: وطّى, he: "להתכופף, להנמיך", catchUp: u34, extra: true }   # the verb of ممكن توطّي الصوت؟ (u29)
-  # u36 אם ולו (planned: PR #330 writes it, and teaches the core words there or moves them on purpose)
-  - { level: B1, ar: إلّا إذا, he: אלא אם, plan: u36 }
-  - { level: B1, ar: خيالي, he: דמיוני, plan: u36, extra: true }
+  # u36 אם ולו (released in 1.11.1: its core word is taught on its path; the extension word waits for an extension lesson, catchUp until then)
+  - { level: B1, ar: إلّا إذا, he: אלא אם, items: [c.illa_iza] }
+  - { level: B1, ar: خيالي, he: דמיוני, catchUp: u36, extra: true }
   # u38 רגשות ויחסים (planned: PR #330 writes it, and teaches the core words there or moves them on purpose)
   - { level: B1, ar: معجب, he: "מעריץ, מתפעל מ-", plan: u38, extra: true }
   - { level: B1, ar: نرفز, he: לעצבן, plan: u38, extra: true }   # بنرفز = annoying

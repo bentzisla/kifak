@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { lessonOrder } from '@app/content-schema';
-import type { CourseBundle, Exercise, Gender, ItemId, Lesson } from '@app/content-schema';
+import type { CourseBundle, Exercise, Gender, ItemId, Lesson, LexiconItem } from '@app/content-schema';
 import course from '../../../../generated/content/course.json';
 import {
   advance,
@@ -690,5 +690,48 @@ describe('buildReviewLesson with never-introduced items (more of them than a rev
     expect(k).toBeGreaterThan(0);
     const before = new Set(lesson.exercises.slice(0, k).filter(isIntro).map(introItem));
     for (const id of testedOf(pairs)) expect(before.has(id)).toBe(true);
+  });
+});
+
+describe('buildReviewLesson with extension lessons (ADR 0035 §3)', () => {
+  const word = (id: string, arabic: string, he: string, introducedIn: string): LexiconItem => ({
+    id,
+    kind: 'word',
+    text: { ar: arabic, heTranslit: arabic },
+    he: [he],
+    audio: [],
+    introducedIn,
+    reviewStatus: 'draft',
+  });
+  const lex = Object.fromEntries([word('w.door', 'باب', 'דלת', 'u02.l2'), word('w.receipt', 'وصل', 'קבלה', 'u02.l3')].map((i) => [i.id, i]));
+  // On the path وصل is "arrived", a verb form with no item of its own; the extension lesson u02.l3 teaches the receipt.
+  const arrived: Exercise = { kind: 'type_ar', promptHe: 'הגיע', answers: ['وصل'] };
+  const doorAndArrived: Exercise = {
+    kind: 'match_pairs',
+    pairs: [
+      { ar: { ar: 'باب', heTranslit: 'בַּאבּ' }, he: 'דלת' },
+      { ar: { ar: 'وصل', heTranslit: 'וִצֵל' }, he: 'הגיע' },
+    ],
+  };
+  const receipt: Exercise = { kind: 'type_ar', promptHe: 'קבלה', answers: ['وصل'] };
+  const pathLesson: Lesson = { id: 'u02.l2', type: 'frame', newItems: ['w.door'], reviewItems: [], exercises: [arrived, doorAndArrived] };
+  const extraLesson: Lesson = { id: 'u02.l3', type: 'intro', newItems: ['w.receipt'], reviewItems: [], exercises: [{ kind: 'intro_card', item: 'w.receipt' }, receipt] };
+  const review = (items: ItemId[], learned: ItemId[]) =>
+    buildReviewLesson({
+      items,
+      lessons: [pathLesson, extraLesson],
+      lexicon: lex,
+      seedOrNow: 's',
+      learned: new Set(learned),
+      lessonOrder: ['u02.l1', 'u02.l2'],
+      extraLessons: ['u02.l3'],
+    });
+
+  it('reviews an extension word with the exercises of its extension lesson, never with a path homograph', () => {
+    expect(review(['w.receipt'], ['w.door', 'w.receipt']).exercises).toEqual([receipt]);
+  });
+
+  it('keeps a path exercise that holds the homograph for a learner who never learned the extension word', () => {
+    expect(review(['w.door'], ['w.door']).exercises).toEqual([doorAndArrived]);
   });
 });

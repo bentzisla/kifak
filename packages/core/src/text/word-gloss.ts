@@ -1,9 +1,7 @@
 import type { Exercise, Gender, LexiconItem } from '@app/content-schema';
 import { normalizeArabic, normalizeArabicShadda } from '../answer-match/arabic';
 import { normalizeTranslit } from '../answer-match/translit';
-import { CHECKPOINT_LESSON_PREFIX, isCheckpointLessonId } from '../engine/checkpoint';
-import { unitIdOfUnitTest } from '../engine/unittest';
-import { allForms, bothGenders, resolveGender } from '../engine/answers';
+import { allForms, bothGenders, resolveGender, unitEndOf } from '../engine/answers';
 import { slashAlternatives } from '../answer-match/alternatives';
 import { heG } from './gendered';
 import { HEBREW_MARKS } from './hebrew';
@@ -383,6 +381,11 @@ const COURSE_LESSON = /^[ur]\d+\.l\d+$/;
  * Previous lessons count in full. Items of the current lesson count once their `intro_card`
  * is on screen or already passed. A checkpoint or a unit test counts the whole unit. A review (any other id)
  * counts every item whose `introducedIn` is on the course path.
+ *
+ * Extension lessons (`extraLessons`, ADR 0035 §3) follow `introducedByLesson`: an extension lesson counts the whole path
+ * of its unit and the extension lessons before it in its unit. What an extension lesson introduces counts nowhere else
+ * (on the path its Arabic is another word), unless the learner has learned it (`learned`): then it counts in every lesson
+ * and in a review.
  */
 export function introducedIdsAt(args: {
   lexicon: Record<string, { id: string; introducedIn: string }>;
@@ -390,13 +393,19 @@ export function introducedIdsAt(args: {
   lessonId: string;
   exercises: readonly { kind: string; item?: string }[];
   exerciseIndex: number;
+  /** The ids of the extension lessons in course order (`extraLessonOrder(bundle)`). Absent = the course has none. */
+  extraLessons?: readonly string[];
+  /** Whether the learner has learned an item (it has a card). Absent = no extension item counts as learned. */
+  learned?: (itemId: string) => boolean;
 }): Set<string> {
   const { lexicon, lessonOrder, lessonId, exercises, exerciseIndex } = args;
-  // A checkpoint and a unit test (ENG-05) count the whole unit.
-  const unitId = isCheckpointLessonId(lessonId) ? lessonId.slice(CHECKPOINT_LESSON_PREFIX.length) : unitIdOfUnitTest(lessonId);
-  const checkpoint = unitId !== undefined;
+  const extraLessons = args.extraLessons ?? [];
+  const extraAt = extraLessons.indexOf(lessonId);
+  // A checkpoint and a unit test (ENG-05) count the whole unit, and so does an extension lesson (its id is `<unit>.<key>`).
+  const unitId = unitEndOf(lessonId) ?? (extraAt >= 0 ? lessonId.slice(0, lessonId.indexOf('.')) : undefined);
+  const wholeUnit = unitId !== undefined;
   let here = lessonOrder.indexOf(lessonId);
-  if (checkpoint) {
+  if (wholeUnit) {
     let last = -1;
     lessonOrder.forEach((id, i) => {
       if (id.startsWith(`${unitId}.`)) last = i;
@@ -408,10 +417,17 @@ export function introducedIdsAt(args: {
     if (i <= exerciseIndex && ex.kind === 'intro_card' && ex.item) seen.add(ex.item);
   });
   const out = new Set<string>();
-  const review = here < 0 && !checkpoint && !COURSE_LESSON.test(lessonId);
+  const review = here < 0 && !wholeUnit && !COURSE_LESSON.test(lessonId);
+  const ownUnitPrefix = extraAt >= 0 ? `${unitId}.` : undefined;
   for (const item of Object.values(lexicon)) {
     if (seen.has(item.id)) {
       out.add(item.id);
+      continue;
+    }
+    const extra = extraLessons.indexOf(item.introducedIn);
+    if (extra >= 0) {
+      const before = ownUnitPrefix !== undefined && item.introducedIn.startsWith(ownUnitPrefix) && extra < extraAt;
+      if (before || args.learned?.(item.id) === true) out.add(item.id);
       continue;
     }
     const at = lessonOrder.indexOf(item.introducedIn);

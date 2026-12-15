@@ -1,0 +1,2719 @@
+[
+ {
+  "key": "e92961f07a993a5c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا بدّك · إذا في وقت · إذا شتّت · إذا إجيت",
+  "sent": "إِزا بِدَّك · إِزا في وَءْت · إِزا شتّتْ · إِزا إجيتْ"
+ },
+ {
+  "key": "0fb91a82124beea5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t4",
+  "ar": "إذا في وقت",
+  "sent": "إِزَا في وَءْتْ..."
+ },
+ {
+  "key": "8179613557dca25f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا إجيت",
+  "sent": "إِزا إجيتْ"
+ },
+ {
+  "key": "35d641691313f7e6",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا إجيتي",
+  "sent": "إِزا إجيتي"
+ },
+ {
+  "key": "fed0c06cbf3b1013",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منروح",
+  "sent": "منروح"
+ },
+ {
+  "key": "8d01aa4e83d6815b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "إذا شتّت",
+  "sent": "إِزَا شتّتْ"
+ },
+ {
+  "key": "f91eb9f7de7a70fe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منضلّ",
+  "sent": "منضلّ"
+ },
+ {
+  "key": "7f026c24f9a0db61",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "إذا في وقت، منروح على البحر.",
+  "sent": "إِزَا في وَءْتْ، منروح على البحر."
+ },
+ {
+  "key": "2b4feff77789df83",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا بدّك، منروح سوا.",
+  "sent": "إِزا بِدَّك، منروح سوا."
+ },
+ {
+  "key": "25a2dc92c1e25e94",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا في وقت بكرا، منروح على البحر.",
+  "sent": "إِزا في وَءْت بكرا، منروح على البحر."
+ },
+ {
+  "key": "e8c55d187921d7c7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بكرا",
+  "sent": "بكرا"
+ },
+ {
+  "key": "9dea36ed6d439d07",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم، إذا إجيت بكرا، منروح سوا.",
+  "sent": "كريم، إِزا إجيتْ بكرا، منروح سوا."
+ },
+ {
+  "key": "39181efc7d36db99",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا شتّت بكرا، منضلّ بالبيت.",
+  "sent": "إِزا شتّتْ بكرا، منضلّ بالبيتْ."
+ },
+ {
+  "key": "94467fd3fee6d4b6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا إجيت، منروح سوا.",
+  "sent": "إِزا إجيتْ، منروح سوا."
+ },
+ {
+  "key": "19a307e2c0aa1379",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا إجيتي، منروح سوا.",
+  "sent": "إِزا إجيتي، منروح سوا."
+ },
+ {
+  "key": "afeb97605b144ee5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا شتّت، منضلّ بالبيت.",
+  "sent": "إِزا شتّتْ، منضلّ بالبيتْ."
+ },
+ {
+  "key": "241895b50f32467d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "إذا في وقت، منروح.",
+  "sent": "إِزَا في وَءْتْ، منروح."
+ },
+ {
+  "key": "b1be52014328f1a2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا بدّك، بروح.",
+  "sent": "إِزا بِدَّك، بْروح."
+ },
+ {
+  "key": "e008cb2d17321d7e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا في وقت، منروح على البحر.",
+  "sent": "إِزا في وَءْت، منروح على البحر."
+ },
+ {
+  "key": "eb70e9180e9e3806",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لو بعرف · لو عندي · لو كنت · كان قلتلّك · كان رحت",
+  "sent": "لو بعرف · لو عِنْدِي · لو كُنْتْ · كانْ أُلْتِلَّكْ · كانْ رُحْت"
+ },
+ {
+  "key": "90f48eb097916f94",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو بعرف",
+  "sent": "لو بعرف"
+ },
+ {
+  "key": "035de7e008aded1c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كان قلتلّك",
+  "sent": "كانْ أُلْتِلَّكْ"
+ },
+ {
+  "key": "6224800c50fe9749",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كان قلتلِّك",
+  "sent": "كانْ أُلْتِلِّكْ"
+ },
+ {
+  "key": "0231d434ff34b53c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لو عندي وقت",
+  "sent": "لو عِنْدِي وَءْتْ"
+ },
+ {
+  "key": "1eaa6965cab8f75d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان رحت",
+  "sent": "كانْ رُحْت"
+ },
+ {
+  "key": "29d4ffa4b73f801a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t1",
+  "ar": "لو كنت محلّك",
+  "sent": "لو كنت محلّك"
+ },
+ {
+  "key": "c3ebf1c33b3207fd",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "لو كنت محلِّك",
+  "sent": "لو كُنتْ، مَحَلِّك"
+ },
+ {
+  "key": "f48e2c9bca606a73",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لو بعرف، كان قلتلّك.",
+  "sent": "لو بعرف، كانْ أُلْتِلَّكْ."
+ },
+ {
+  "key": "be6ea440151c39b0",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو عندي وقت، كان رحت معك.",
+  "sent": "لو عندي وَءْت، كانْ رُحْت معك."
+ },
+ {
+  "key": "11066f0e714fc33a",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو بعرف إنّو الحفلة اليوم، كان إجيت.",
+  "sent": "لو بعرف إنّو الحفلِهْ اليوم، كانْ إجيتْ."
+ },
+ {
+  "key": "599b905f96ade997",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو عندي وقت، كان رحت على البحر.",
+  "sent": "لو عندي وَءْت، كانْ رُحْت على البحر."
+ },
+ {
+  "key": "139373a7fa009010",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو بعرف، كان قلتلها.",
+  "sent": "لو بعرف، كانْ ألتلها."
+ },
+ {
+  "key": "694953dd4707a42b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لو بعرف، كان قلتلّك.",
+  "sent": "لو بعرف، كانْ أُلْتِلَّكْ."
+ },
+ {
+  "key": "bd8a1f613e3e1509",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو كنت محلّك، كان رحت على البيت.",
+  "sent": "لو كنتْ محلّك، كانْ رُحْت على البيتْ."
+ },
+ {
+  "key": "c70b937664c2d88b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو عندي وقت، كان رحت معك.",
+  "sent": "لو عندي وَءْت، كانْ رُحْت معك."
+ },
+ {
+  "key": "dcd8c640fac97b4b",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "ليش ما إجيتي على الحفلة؟",
+  "sent": "ليش ما إجيتي على الحفلِهْ؟"
+ },
+ {
+  "key": "c83cab7e7dd56e95",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما كنت بعرف! لو بعرف، كان إجيت.",
+  "sent": "ما كنتْ بعرف! لو بعرف، كانْ إجيتْ."
+ },
+ {
+  "key": "5b103cc094212c75",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو عندي وقت، كان إجيت.",
+  "sent": "لو عندي وَءْت، كانْ إجيتْ."
+ },
+ {
+  "key": "1a7b1347e266b93a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإلّا · لولا · لولاك",
+  "sent": "وإلّا · لولا · لولاك"
+ },
+ {
+  "key": "60a2b308d99daf00",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإلّا",
+  "sent": "وإلّا"
+ },
+ {
+  "key": "aac749f41ed68ed7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "منتأخّر",
+  "sent": "مْنِتْأَخَّرْ"
+ },
+ {
+  "key": "e5a92d61d4a3d446",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لولاك",
+  "sent": "لولاك"
+ },
+ {
+  "key": "d5cbdc79a104b8b6",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لولاكِ",
+  "sent": "لولاكِ"
+ },
+ {
+  "key": "80a979f4dfd71d02",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لولا",
+  "sent": "لولا"
+ },
+ {
+  "key": "0245134f3eb7d68e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عرفت",
+  "sent": "عرفتْ"
+ },
+ {
+  "key": "33af666c2eab76cc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t3",
+  "ar": "ما كنت عرفت",
+  "sent": "ما كُنْتْ عرفتْ"
+ },
+ {
+  "key": "e0772cd9e24b9eb5",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا، وإلّا منتأخّر!",
+  "sent": "يلّا، وإلّا منتأخّر!"
+ },
+ {
+  "key": "381e0cc07647304f",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "لولاك، ما كنت عرفت.",
+  "sent": "لولاك، ما كُنْت عرفتْ."
+ },
+ {
+  "key": "728ed21058bb88a5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا، وإلّا منتأخّر.",
+  "sent": "يلّا، وإلّا منتأخّر."
+ },
+ {
+  "key": "bc879240ea6ab649",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t3",
+  "ar": "لولا سميرة، ما كنت عرفت.",
+  "sent": "لولا سميرة، ما كُنْتْ عرفتْ."
+ },
+ {
+  "key": "80765f20cd44c6b7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "لولاك، ما كنت عرفت.",
+  "sent": "لولاك، ما كُنْت عرفتْ."
+ },
+ {
+  "key": "9fbb1ae3b2a6a4ce",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "منروح هلّق؟",
+  "sent": "منروح هلّأ؟"
+ },
+ {
+  "key": "4fde0aa005a05b30",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آه، يلّا، وإلّا منتأخّر!",
+  "sent": "آه، يلّا، وإلّا مْنِتْأَخَّرْ!"
+ },
+ {
+  "key": "6679a2d9cbef363a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لوتو",
+  "sent": "لوتو"
+ },
+ {
+  "key": "3dcc3199f91291bc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ربحت",
+  "sent": "رْبِحْتْ"
+ },
+ {
+  "key": "3d6a25630a18627f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بسافر",
+  "sent": "بسافر"
+ },
+ {
+  "key": "2ca6f2bd6f663623",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشتري",
+  "sent": "بشتري"
+ },
+ {
+  "key": "2ecb8e016c94ef40",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بترك",
+  "sent": "بترك"
+ },
+ {
+  "key": "3168567ec8b02b4d",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو ربحت باللوتو، بشتري بيت كبير.",
+  "sent": "لو ربحتْ باللوتو، بشتري بيتْ كبير."
+ },
+ {
+  "key": "14e84c079fe76aa7",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "لو ربحت، بسافر برّا البلاد.",
+  "sent": "لو ربِحْتْ، بسافر برّا البلاد."
+ },
+ {
+  "key": "e4c4175c5d2c3159",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو ربحت باللوتو، بشتري سيّارة جديدة.",
+  "sent": "لو ربحتْ باللوتو، بشتري سيّارة جْدِيدِهْ."
+ },
+ {
+  "key": "6c81142cbb4d4863",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لو ربحت مليون شيكل، بترك الشغل.",
+  "sent": "لو رْبِحْتْ مليون شيكل، بَتْرُكْ إشُّغُلْ."
+ },
+ {
+  "key": "278b402497ecc2af",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو ربحت، بسافر برّا البلاد.",
+  "sent": "لو ربحتْ، بسافر برّا البلاد."
+ },
+ {
+  "key": "32696af3046a97b2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لو ربحت باللوتو، بشتري بيت كبير.",
+  "sent": "لو رْبِحْتْ باللوتو، بشتري بِيتْ كبير."
+ },
+ {
+  "key": "b8d9195b646bd037",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لو ربحت، بترك الشغل.",
+  "sent": "لو رْبِحْتْ، بَتْرُكْ إشُّغُلْ."
+ },
+ {
+  "key": "20aea74bb37032c8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "شو منعمل؟",
+  "sent": "شو مْنِعْمَلْ؟"
+ },
+ {
+  "key": "89240aaabbb50218",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على حسب",
+  "sent": "على حسب"
+ },
+ {
+  "key": "a688f550c76d894b",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو منعمل بكرا؟ إذا في شمس، منروح على البحر.",
+  "sent": "شو منعمل بكرا؟ إِزا في شمس، منروح على البحر."
+ },
+ {
+  "key": "94b5eaf94fb61e7d",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مرحبا! شو منعمل بكرا؟",
+  "sent": "مرحبى! شو مْنِعْمَلْ بكرا؟"
+ },
+ {
+  "key": "21b8fb99cfb0e7ac",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على حسب. إذا في شمس، منروح على البحر.",
+  "sent": "على حسب. إِزا في شمس، منروح على البحر."
+ },
+ {
+  "key": "b883c36823ef6346",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لولاكِ، ما كنت عرفت.",
+  "sent": "لولاكِ، ما كنتْ عرفتْ."
+ },
+ {
+  "key": "2a3bc5e496285a95",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وإذا شتّت؟",
+  "sent": "وإِزا شتّتْ؟"
+ },
+ {
+  "key": "adc98bc526fa65f3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وأنا كمان! يلّا، إن شاء الله في شمس.",
+  "sent": "وأنا كمان! يلّا، إن شاء الله في شمس."
+ },
+ {
+  "key": "f37a66f3a2cf2521",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا شتّت بكرا، منضلّ بالبيت.",
+  "sent": "إِزا شتّتْ بكرا، منضلّ بالبيتْ."
+ },
+ {
+  "key": "9a2ff6266deade64",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "منروح على البحر بكرا؟",
+  "sent": "منروح على البحر بكرا؟"
+ },
+ {
+  "key": "18d4dc8f1c61233b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على حسب. إذا في شمس، منروح.",
+  "sent": "على حسب. إِزا في شمس، منروح."
+ },
+ {
+  "key": "218507bfa4106ff4",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم وجلعاد بالشغل. هلّق استراحة.",
+  "sent": "كريم وجلعاد بالشغل. هلّأ استراحة."
+ },
+ {
+  "key": "bdb74f650a5d2c56",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شوف! اشتريت لوتو. يوم الجمعة في مليون شيكل!",
+  "sent": "شوف! اشتريتْ لوتو. يوم الجمعة في مليون شيكل!"
+ },
+ {
+  "key": "5503b761f3644bab",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "واو! ولو ربحت، شو بتعمل؟",
+  "sent": "واو! ولو ربحتْ، شو بْتِعْمَل؟"
+ },
+ {
+  "key": "41a8bf711b5830ae",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو ربحت، بترك الشغل أوّل إشي!",
+  "sent": "لو ربحتْ، بترك إشّغل أوّل إشي!"
+ },
+ {
+  "key": "ce6ce2127f95a1ba",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بسافر برّا البلاد، وبشتري بيت كبير على البحر.",
+  "sent": "بسافر برّا البلاد، وبشتري بيتْ كبير على البحر."
+ },
+ {
+  "key": "023f7ed3985df58e",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وأنا؟ شو إلي؟",
+  "sent": "وأنا؟ شو إلي؟"
+ },
+ {
+  "key": "9cf1943cf59168a9",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إلك سيّارة جديدة!",
+  "sent": "إلك سيّارة جْدِيدِهْ!"
+ },
+ {
+  "key": "33c9a9c51b70c5e4",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا، وإلّا منتأخّر.",
+  "sent": "يلّا، وإلّا منتأخّر."
+ },
+ {
+  "key": "5555252840ae73f2",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا شتّت، منضلّ بالبيت.",
+  "sent": "إِزا شتّتْ، منضلّ بالبيتْ."
+ },
+ {
+  "key": "af59e5d4936bf78e",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يوم الأحد، بالشغل.",
+  "sent": "يوم الأحد، بالشغل."
+ },
+ {
+  "key": "d890a2247b53b9a4",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا، ما ربحت ولا شيكل!",
+  "sent": "لا، ما ربحتْ ولا شيكل!"
+ },
+ {
+  "key": "3f2c4f0f5eaa50ce",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "مش مشكلة. أنا بحبّ الشغل معك!",
+  "sent": "مِشْ مشكلِهْ. أنا بَحِبّ الشُّغُل مَعَك!"
+ },
+ {
+  "key": "7c832102854414ff",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سيّارة جديدة.",
+  "sent": "سيّارة جْدِيدِهْ."
+ },
+ {
+  "key": "8b741d4e286734c6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيت على البحر.",
+  "sent": "بيتْ على البحر."
+ },
+ {
+  "key": "0fe5cc158778e3fc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لوتو.",
+  "sent": "لوتو."
+ },
+ {
+  "key": "8eecfa1a6fba5de6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ولا إشي.",
+  "sent": "ولا إشي."
+ },
+ {
+  "key": "f5f6e54c6de8403c",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وإنتَ، لو ربحت باللوتو، شو بتعمل؟",
+  "sent": "وإنْتِهْ، لو ربحتْ باللوتو، شو بْتِعْمَل؟"
+ },
+ {
+  "key": "c02596689de5c68a",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وإنتِ، لو ربحتي باللوتو، شو بتعملي؟",
+  "sent": "وإنْتي، لو ربحتي باللوتو، شو بِتِعِمْلي؟"
+ },
+ {
+  "key": "c5e4f45904ea63de",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "لو ربحت، بشتري بيت كبير.",
+  "sent": "لو ربِحْتْ، بشتري بيت كبير."
+ },
+ {
+  "key": "d9c1cadcd4f9a84f",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا في وقت، منروح.",
+  "sent": "إِزا في وَءْت، منروح."
+ },
+ {
+  "key": "9e342611f7202114",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو بعرف، كان رحت.",
+  "sent": "لو بعرف، كانْ رُحْت."
+ },
+ {
+  "key": "3def3b197f04cd48",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "إذا في شمس بكرا، منروح على البحر الصبح.",
+  "sent": "إزا في شمس بكرا، منروح على البحر إصُّبُح."
+ },
+ {
+  "key": "510e4076f27000e4",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو بعرف إنّو في شتا، ما كان رحت على البحر.",
+  "sent": "لو بعرف إنّو في شتا، ما كانْ رُحْت على البحر."
+ },
+ {
+  "key": "6375dd496b285d7b",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا شتّت، منضلّ بالبيت.",
+  "sent": "إِزا شتّتْ، منضلّ بالبيتْ."
+ },
+ {
+  "key": "39a045329e634e40",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "ألو! إذا في وقت بكرا، منروح على البحر؟",
+  "sent": "ألو! إِزا في وَءْت بكرا، منروح على البحر؟"
+ },
+ {
+  "key": "e20c07ae4a9ed032",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على حسب. إذا ما شتّت، أكيد!",
+  "sent": "على حسب. إِزا ما شتّتْ، أكيد!"
+ },
+ {
+  "key": "69e69fba6b801f6e",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وإذا شتّت؟",
+  "sent": "وإِزا شتّتْ؟"
+ },
+ {
+  "key": "26f0597270fcee31",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طيّب. بس تعال بكّير، وإلّا منتأخّر.",
+  "sent": "طيّب. بس تعال بكّير، وإلّا منتأخّر."
+ },
+ {
+  "key": "8d4d9ece02f9f2cb",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "طيّب. بس تعالي بكّير، وإلّا منتأخّر.",
+  "sent": "طيّب. بس تَعَالِي بكّير، وإلّا مْنِتْأَخَّرْ."
+ },
+ {
+  "key": "8e0408351dc96a1c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو بعرف، كان رحت.",
+  "sent": "لو بعرف، كانْ رُحْت."
+ },
+ {
+  "key": "cbaa747aef7d5732",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لولاكِ!",
+  "sent": "لولاكِ!"
+ },
+ {
+  "key": "b708f4c88a87d113",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا يا مجد، وإلّا منتأخّر على الباص!",
+  "sent": "يلّا يا مجد، وإلّا منتأخّر على الباص!"
+ },
+ {
+  "key": "81bf4b95ad337e85",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو عندي وقت، كان رحت معكم.",
+  "sent": "لو عندي وَءْت، كانْ رُحْت معكم."
+ },
+ {
+  "key": "26757bb9d7461224",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا إجيت بكّير، منروح سوا.",
+  "sent": "إِزا إجيتْ بكّير، منروح سوا."
+ },
+ {
+  "key": "96b3337b95f2d65a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على حسب. إذا ما شتّت، منروح.",
+  "sent": "على حسب. إِزا ما شتّتْ، منروح."
+ },
+ {
+  "key": "9b05f880b1c3b907",
+  "gender": "f",
+  "speaker": "shir",
+  "voice": "Sara",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "منروح على البحر بكرا؟",
+  "sent": "منروح على البحر بكرا؟"
+ },
+ {
+  "key": "050e9310cf697de9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا ما شتّت، أكيد!",
+  "sent": "إِزا ما شتّتْ، أكيد!"
+ },
+ {
+  "key": "137cf4a973a47c92",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو معي فلوس، بشتري سيّارة.",
+  "sent": "لو معي فلوس، بشتري سيّارة."
+ },
+ {
+  "key": "16c11142b57c62a0",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا ما في وقت، منروح بكرا.",
+  "sent": "إِزا ما في وَءْت، منروح بكرا."
+ },
+ {
+  "key": "7cbadfb738fc32e5",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو معي فلوس، كان اشتريت بيت.",
+  "sent": "لو معي فلوس، كانْ اشتريتْ بيتْ."
+ },
+ {
+  "key": "ff179470b2b09193",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا ما في وقت، منروح بكرا.",
+  "sent": "إِزا ما في وَءْت، منروح بكرا."
+ },
+ {
+  "key": "7e6690dfdbf0b13a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو معي فلوس، بشتري سيّارة.",
+  "sent": "لو معي فلوس، بشتري سيّارة."
+ },
+ {
+  "key": "cd5e6cd7f9f4f83b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا بدّك، منروح سوا.",
+  "sent": "إِزا بِدَّك، منروح سوا."
+ },
+ {
+  "key": "944e15c1e5d19228",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا بدِّك، منروح سوا.",
+  "sent": "إِزا بِدِّك، منروح سوا."
+ },
+ {
+  "key": "a77cf8110bc18204",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لو بعرف، كان قلتلّك.",
+  "sent": "لو بعرف، كانْ أُلْتِلَّكْ."
+ },
+ {
+  "key": "2dc419f2704ff796",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا إجيت بكرا، بفرجيك البيت الجديد.",
+  "sent": "إِزا إجيتْ بكرا، بفرجيك البيتْ الجديد."
+ },
+ {
+  "key": "8627e9c6cdac4a42",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "لو معك مليون شيكل، شو بتعمل؟",
+  "sent": "لو معك مليون شيكل، شو بْتِعْمَل؟"
+ },
+ {
+  "key": "c16afdcfd845323c",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "لو معِك مليون شيكل، شو بتعملي؟",
+  "sent": "لو معِك مليون شيكل، شو بِتِعِمْلي؟"
+ },
+ {
+  "key": "19d6da752d615bb6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشتري بيت على البحر.",
+  "sent": "بشتري بيتْ على البحر."
+ },
+ {
+  "key": "36882a26ef26178e",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "إذا شتّت، منضلّ بالبيت.",
+  "sent": "إِزَا شتّتْ، مِنْضَلّْ بالبيتْ."
+ },
+ {
+  "key": "8e4cb8601a4df146",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على حسب. إذا في شمس، منروح.",
+  "sent": "على حسب. إِزا في شمس، منروح."
+ },
+ {
+  "key": "7fd323eaf41f175b",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يوم الجمعة. مجد بدّو يروح على البحر.",
+  "sent": "يوم الجمعة. مجد بِدّو يروح على البحر."
+ },
+ {
+  "key": "c9549a32c0fdf114",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "سميرة! بكرا منروح على البحر؟",
+  "sent": "سميرة! بكرا منروح على البحر؟"
+ },
+ {
+  "key": "9e27a44214baccee",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وإذا شتّت؟",
+  "sent": "وإِزا شتّتْ؟"
+ },
+ {
+  "key": "2845a48b8e4c5f3d",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا! يا ريت في شمس بكرا!",
+  "sent": "لا! يا ريتْ في شمس بكرا!"
+ },
+ {
+  "key": "5f1a45bfcfc87aa3",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ثاني يوم الصبح، في شتا كتير.",
+  "sent": "ثاني يوم إصُّبْحْ، في شتا كتير."
+ },
+ {
+  "key": "d2ccd266a48624c8",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا! لو بعرف، كان رحت مبارح.",
+  "sent": "لا! لو بعرف، كانْ رُحْت مبارح."
+ },
+ {
+  "key": "5c003b0a1b34d52c",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مش مشكلة. منضلّ بالبيت، ومنعمل كعكة.",
+  "sent": "مِشْ مشكلِهْ. مِنْضَلّْ بالبيتْ، وْمْنِعْمَلْ كَعْكِهْ."
+ },
+ {
+  "key": "130a174a832d5fe1",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كعكة؟ ماشي! بس إذا في شمس السبت الجاي، منروح على البحر!",
+  "sent": "كعكِهْ؟ ماشي! بس إِزا في شمس إسّبتْ الجاي، منروح على البحر!"
+ },
+ {
+  "key": "d231242915be4c4c",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكيد، إن شاء الله!",
+  "sent": "أكيد، إن شاء الله!"
+ },
+ {
+  "key": "86a12afa3128632f",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو ربحت، بسافر.",
+  "sent": "لو ربحتْ، بسافر."
+ },
+ {
+  "key": "c6a206f75ba77970",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لولاك، ما كنت عرفت.",
+  "sent": "لولاك، ما كنتْ عرفتْ."
+ },
+ {
+  "key": "c047005eea87cfff",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شتّت كتير، وعملنا كعكة بالبيت.",
+  "sent": "شتّتْ كتير، وعملنا كعكِهْ بالبيتْ."
+ },
+ {
+  "key": "ff4075c8d5dc9de3",
+  "gender": "m",
+  "speaker": "majd",
+  "voice": "Bilal A",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو عملنا لمّا شتّت؟",
+  "sent": "شو عملنا لمّا شتّتْ؟"
+ },
+ {
+  "key": "e1cc9b3e6079c7e0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t3",
+  "ar": "عملنا كعكة بالبيت.",
+  "sent": "عْمِلْنا كَعْكِهْ بِلْبيت."
+ },
+ {
+  "key": "f388b7d4d67b3443",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "عملنا كعكة.",
+  "sent": "عملنا كَعْكِهْ."
+ },
+ {
+  "key": "63158512b482deb9",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو ربحت، بسافر مع أم سمير.",
+  "sent": "لو ربحتْ، بسافر مع أم سمير."
+ },
+ {
+  "key": "4570853c2d618c36",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو ربحت باللوتو، بسافر مع أم سمير برّا البلاد.",
+  "sent": "لو ربحتْ باللوتو، بسافر مع أم سمير برّا البلاد."
+ },
+ {
+  "key": "c61a7f2dd2bb99e2",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا! شفت؟ اللوتو يوم الجمعة فيه مليون شيكل!",
+  "sent": "أهلا! شفتْ؟ اللوتو يوم الجمعة فيه مليون شيكل!"
+ },
+ {
+  "key": "4fa784c9b45f9544",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا! شفتي؟ اللوتو يوم الجمعة فيه مليون شيكل!",
+  "sent": "أهلا! شفتي؟ اللوتو يوم الجمعة فيه مليون شيكل!"
+ },
+ {
+  "key": "c9fa0ed5befdb86c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "واو! وإنتَ اشتريت لوتو؟",
+  "sent": "واو! وإنْتِهْ اشتريتْ لوتو؟"
+ },
+ {
+  "key": "7ca9de9cd9476ef7",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكيد! بشتري كلّ أسبوع.",
+  "sent": "أكيد! بشتري كول أسبوع."
+ },
+ {
+  "key": "14e8cfbfffcd41c8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "ولو ربحت، شو بتعمل؟",
+  "sent": "ولو ربحتْ، شو بْتِعْمَل؟"
+ },
+ {
+  "key": "09f16c1f0bb71aba",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو ربحت؟ بسافر مع أم سمير برّا البلاد!",
+  "sent": "لو ربحتْ؟ بسافر مع أم سمير برّا البلاد!"
+ },
+ {
+  "key": "a18e90cfac85a05f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وأنا؟ وين بشرب قهوة؟",
+  "sent": "وأنا؟ وين بَشْرَب أَهْوِهْ؟"
+ },
+ {
+  "key": "a1c749b61c4775d9",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما تخاف! لولا القهوة، ما بعرف شو بعمل.",
+  "sent": "ما تخاف! لولا الأهوِهْ، ما بعرف شو بعمل."
+ },
+ {
+  "key": "d57ec3aa8f1ab1bb",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما تخافي! لولا القهوة، ما بعرف شو بعمل.",
+  "sent": "ما تخافي! لولا الأهوِهْ، ما بعرف شو بعمل."
+ },
+ {
+  "key": "b25ffb7c8dceaf1c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبو سمير اشترى لوتو يوم الجمعة.",
+  "sent": "أبو سمير اشترى لوتو يوم الجمعة."
+ },
+ {
+  "key": "392ad1912b51f6c2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لولا القهوة، ما بعرف شو بعمل.",
+  "sent": "لولا الأهوِهْ، ما بعرف شو بعمل."
+ },
+ {
+  "key": "f44102bb57decc49",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "وإنتَ؟ لو ربحت، شو بتعمل؟",
+  "sent": "وْإِنْتِهْ؟ لو رْبِحْتْ، شو بْتِعْمَلْ؟"
+ },
+ {
+  "key": "fde4a80a8eedf133",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وإنتِ؟ لو ربحتي، شو بتعملي؟",
+  "sent": "وإنْتي؟ لو ربحتي، شو بِتِعِمْلي؟"
+ },
+ {
+  "key": "6da29eac6aaf60f0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو بعرف، كان إجيت!",
+  "sent": "لو بعرف، كانْ إجيتْ!"
+ },
+ {
+  "key": "b91d335ede81f38f",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا إجيت بكرا، منروح سوا.",
+  "sent": "إِزا إجيتْ بكرا، منروح سوا."
+ },
+ {
+  "key": "47a84103fb3f1efe",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو إجيت مبارح، كان شفتها.",
+  "sent": "لو إجيتْ مبارح، كانْ شفتها."
+ },
+ {
+  "key": "fb7dfa8d98c5ca0b",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا في وقت بكرا، منروح على البحر.",
+  "sent": "إِزا في وَءْت بكرا، منروح على البحر."
+ },
+ {
+  "key": "44633792977bc50e",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو بعرف إنّو الحفلة مبارح، كان إجيت.",
+  "sent": "لو بعرف إنّو الحفلِهْ مبارح، كانْ إجيتْ."
+ },
+ {
+  "key": "f5fc6b0504c4754c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لو كنت محلّك، كان رحت على الدكتور.",
+  "sent": "لو كُنْتْ محلّك، كانْ رُحْت على إدِّكْتُورْ."
+ },
+ {
+  "key": "e7dcf869803f57da",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا إجيت بكرا، منروح سوا.",
+  "sent": "إِزا إجيتْ بكرا، منروح سوا."
+ },
+ {
+  "key": "c30df3a95e14ab2f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا إجيتي بكرا، منروح سوا.",
+  "sent": "إِزا إجيتي بكرا، منروح سوا."
+ },
+ {
+  "key": "ae9ab3d838c62348",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لولاك، ما كنت عرفت وين البيت.",
+  "sent": "لولاك، ما كنتْ عرفتْ وين البيتْ."
+ },
+ {
+  "key": "5aea4ce505f22c43",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو عندي وقت، كان رحت معك.",
+  "sent": "لو عندي وَءْت، كانْ رُحْت معك."
+ },
+ {
+  "key": "3c7ef42f260b0e0b",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بكرا عندك وقت؟ منروح على البحر؟",
+  "sent": "بكرا عِنْدَكْ وَءْتْ؟ منروح على البحر؟"
+ },
+ {
+  "key": "d176a67a68880695",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "بكرا عندِك وقت؟ منروح على البحر؟",
+  "sent": "بكرا عِنْدِكْ وَءْتْ؟ منروح على البحر؟"
+ },
+ {
+  "key": "e732f6ebc7aa4932",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على حسب. إذا في وقت، منروح.",
+  "sent": "على حسب. إِزا في وَءْت، منروح."
+ },
+ {
+  "key": "7d01b772413d64da",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم متأخّر على الاجتماع.",
+  "sent": "كريم مِتْأَخَّر على الاجتماع."
+ },
+ {
+  "key": "d12a803a532145bd",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح الخير يا كريم. الاجتماع كان الساعة تسعة!",
+  "sent": "صباح الخير يا كريم. الاجتماع كانْ إسّاعة تسعة!"
+ },
+ {
+  "key": "75961ed9cbaa41be",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آسف! لو بعرف، كان إجيت بكّير.",
+  "sent": "آسف! لو بعرف، كانْ إجيتْ بكّير."
+ },
+ {
+  "key": "8ae47d0d09ea80fc",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بس بعتّلك رسالة مبارح!",
+  "sent": "بس بَعَتّْلَكْ رِسالِهْ مبارح!"
+ },
+ {
+  "key": "f7bbe527bf150230",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه... نسيت التلفون بالشغل.",
+  "sent": "آه... نسيتْ إتّلفون بالشغل."
+ },
+ {
+  "key": "41271c7eae7e3cf3",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مش مشكلة. بس التقرير جاهز؟",
+  "sent": "مِشْ مشكلِهْ. بس إتّأْرير جاهز؟"
+ },
+ {
+  "key": "cbe9aa8abccbefe1",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه! خلّصتو مبارح بالليل.",
+  "sent": "آه! خلّصتو مبارح بالليل."
+ },
+ {
+  "key": "8e53de53021409dd",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سلام! لولاك، ما كان في تقرير اليوم.",
+  "sent": "يا سلام! لولاك، ما كانْ في تأرير اليوم."
+ },
+ {
+  "key": "7d0a9abea0b97196",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو! بس إذا في اجتماع بكرا، قوليلي مرّتين!",
+  "sent": "يسلمو! بس إِزا في اجتماع بكرا، أوليلي مرّتين!"
+ },
+ {
+  "key": "db4671da47504e0e",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ماشي، وإلّا منتأخّر كمان مرّة!",
+  "sent": "ماشي، وإلّا منتأخّر كمان مرّة!"
+ },
+ {
+  "key": "f930b7537810831c",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو ربحت، بسافر.",
+  "sent": "لو ربحتْ، بسافر."
+ },
+ {
+  "key": "53b708ce389266eb",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا شتّت، منضلّ بالبيت.",
+  "sent": "إِزا شتّتْ، منضلّ بالبيتْ."
+ },
+ {
+  "key": "3dae190d9c682a30",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لولاك، ما كان في تقرير اليوم.",
+  "sent": "لولاك، ما كانْ في تأرير اليوم."
+ },
+ {
+  "key": "038c1cce10106f1f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وين التقرير؟",
+  "sent": "وين إتّأْرير؟"
+ },
+ {
+  "key": "8edea244717e7ace",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التقرير مش جاهز.",
+  "sent": "إتّأْرير مش جاهز."
+ },
+ {
+  "key": "ff7955e202905397",
+  "gender": "f",
+  "speaker": "rana",
+  "voice": "Layla",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "ليش كنت متأخّر؟",
+  "sent": "ليش كنتْ مِتْأَخَّر؟"
+ },
+ {
+  "key": "ba486708b9af0d2c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ما كنت بعرف. لو بعرف، كان إجيت بكّير.",
+  "sent": "ما كُنْتْ بعرف. لو بعرف، كانْ إجيتْ بكّير."
+ },
+ {
+  "key": "aad6c15a34503478",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آسف، ما كنت بعرف.",
+  "sent": "آسف، ما كنتْ بعرف."
+ },
+ {
+  "key": "da84abd7a7a52236",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t3",
+  "ar": "بكرا منروح على البحر؟",
+  "sent": "بكرا منروح عَلَى البحر؟"
+ },
+ {
+  "key": "995fbe0a5be62cc5",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ليش ما إجيت على الحفلة؟",
+  "sent": "ليش ما إجيتْ عَلَى الحفلِهْ?"
+ },
+ {
+  "key": "4c2dddbd87bb4edb",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "يلّا بسرعة، وإلّا منتأخّر!",
+  "sent": "يلّا بسرعة، وإلّا مْنِتْأَخَّرْ!"
+ },
+ {
+  "key": "a7251147e3d39e17",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بسرعة، وإلّا منتأخّر على الاجتماع!",
+  "sent": "بْسُرْعَه، وإِلَّا مْنِتْأَخَّرْ عَلَى اِلْاِجْتِمَاعْ!"
+ },
+ {
+  "key": "8bd873ad2edd33fe",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بشتري بيت على البحر.",
+  "sent": "بَشْتْرِي بيتْ على البحر."
+ },
+ {
+  "key": "68f11fde8c5d85c2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "يا ريت! لو ربحت، بسافر برّا البلاد.",
+  "sent": "يا ريتْ! لو رْبِحْتْ، بسافر برّا البلاد."
+ },
+ {
+  "key": "ab9090e6eb6bf6b8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إلّا إذا",
+  "sent": "إِلَّا إِزَا"
+ },
+ {
+  "key": "3506abd706b4b4fe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لو ربحت، بسافر.",
+  "sent": "لو رْبِحْتْ، بسافر."
+ },
+ {
+  "key": "15d8c8155e389d12",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بس تعال بكّير، وإلّا منتأخّر.",
+  "sent": "بس تعال بكّير، وإلّا مْنِتْأَخَّرْ."
+ },
+ {
+  "key": "8b7704cbb3428624",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بس تعالي بكّير، وإلّا منتأخّر.",
+  "sent": "بس تَعَالِي بكّير، وإلّا مْنِتْأَخَّرْ."
+ },
+ {
+  "key": "d731a1d357ca3561",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ماشي! بشوفِك بكرا.",
+  "sent": "ماشي! بشوفِك بكرا."
+ },
+ {
+  "key": "1ef1b7fda54b29b4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t1",
+  "ar": "شو منعمل بكرا؟",
+  "sent": "شو مْنِعْمَلْ بكرا؟"
+ },
+ {
+  "key": "62c2ab6a6f382adc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وين منروح هلّق؟",
+  "sent": "وين منروح هلّأ؟"
+ },
+ {
+  "key": "bd40561cf492c1c2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على حسب.",
+  "sent": "على حسب."
+ },
+ {
+  "key": "46b37ce303a43b30",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو منعمل إذا شتّت بكرا؟",
+  "sent": "شُو مْنِعْمَلْ إِزَا شَتَّتْ بُكْرَا؟"
+ },
+ {
+  "key": "9b626dd0dc01853a",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منروح على البحر بكرا، إلّا إذا شتّت.",
+  "sent": "مِنْرُوحْ عَلَى اِلْبَحْرْ بُكْرَا، إِلَّا إِزَا شَتَّتْ."
+ },
+ {
+  "key": "64677cf89956fc28",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منضلّ بالبيت بكرا، إلّا إذا في شمس.",
+  "sent": "مِنْضَلّْ بِالْبِيتْ بُكْرَا، إِلَّا إِزَا فِي شَمْسْ."
+ },
+ {
+  "key": "8c3768ddaa2946fa",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا جاي، إلّا إذا في مشكلة.",
+  "sent": "أَنَا جَاي، إِلَّا إِزَا فِي مُشْكْلِهْ."
+ },
+ {
+  "key": "4a5352b149219a1c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بروح، إلّا إذا إجيت معي.",
+  "sent": "مَا بْروح، إِلَّا إِزَا إِجِيتْ مَعِي."
+ },
+ {
+  "key": "0581d236b2eda77f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منروح على البحر بكرا، إلّا إذا شتّت.",
+  "sent": "مِنْرُوحْ عَلَى اِلْبَحْرْ بُكْرَا، إِلَّا إِزَا شَتَّتْ."
+ },
+ {
+  "key": "bd424d19bb597efc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "جايزة",
+  "sent": "ژَايْزِهْ"
+ },
+ {
+  "key": "639b3a956b165797",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "حظّ",
+  "sent": "حَضّْ"
+ },
+ {
+  "key": "ddb2eb3022e655e2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "توقّعت",
+  "sent": "تْوَأَّعْتْ"
+ },
+ {
+  "key": "3c4046bd4bca5811",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "احتمال",
+  "sent": "اِحْتِمَالْ"
+ },
+ {
+  "key": "b57f5961b2af1a70",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مستحيل",
+  "sent": "مُسْتَحِيلْ"
+ },
+ {
+  "key": "0dce8d0b8eb26733",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فرصة",
+  "sent": "فُرْصَه"
+ },
+ {
+  "key": "af6ceaceb1495d8a",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ربحت جايزة؟ والله حظّك حلو!",
+  "sent": "رْبِحْتْ جَايْزِهْ؟ والله حَظَّكْ حِلُو!"
+ },
+ {
+  "key": "f4b6bf33ab1efaaf",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في احتمال كبير إنّو كريم ييجي بكرا.",
+  "sent": "فِي اِحْتِمَالْ كْبِيرْ إِنُّو كَرِيمْ يِيجِي بُكْرَا."
+ },
+ {
+  "key": "f8384828e299837e",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ربحت الجايزة الأولى؟ والله ما توقّعت!",
+  "sent": "رْبِحْتْ اِلْجَايْزِهْ اِلْأْولَى؟ والله مَا توأّعتْ!"
+ },
+ {
+  "key": "d6cb63f48a641fdb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو عندي حظّ، كان ربحت الجايزة.",
+  "sent": "لَو عِنْدِي حَظّْ، كانْ رْبِحْتْ اِلْجَايْزِهْ."
+ },
+ {
+  "key": "2f44cc6946e5e8ce",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما عندي حظّ اليوم.",
+  "sent": "مَا عِنْدِي حَظّْ اِلْيومْ."
+ },
+ {
+  "key": "c57dc8cecbb7485c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مستحيل! ما توقّعت هيك.",
+  "sent": "مُسْتَحِيلْ! مَا تْوَأَّعْتْ هِيكْ."
+ },
+ {
+  "key": "cebc1884c05c4f53",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "واو، حظّك حلو!",
+  "sent": "وَاو، حَظَّكْ حِلُو!"
+ },
+ {
+  "key": "2beccf778721fd4d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حظّك حلو!",
+  "sent": "حَظَّكْ حِلُو!"
+ },
+ {
+  "key": "b957baa4538a2f98",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مبروك! حظّك حلو!",
+  "sent": "مَبْرُوكْ! حَظَّكْ حِلُو!"
+ },
+ {
+  "key": "cf9a06b0dbf5a13b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلم",
+  "sent": "حِلْمْ"
+ },
+ {
+  "key": "b46b9f15b1981d14",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلمت",
+  "sent": "حْلِمْتْ"
+ },
+ {
+  "key": "072c3513f38c9cc5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتمنّى",
+  "sent": "بَتْمَنَّى"
+ },
+ {
+  "key": "ad24a89d1f8df103",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أمل",
+  "sent": "أَمَلْ"
+ },
+ {
+  "key": "95b57aa561b6d6cc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المهمّ",
+  "sent": "اِلْمُهِمّْ"
+ },
+ {
+  "key": "aba0174e20506fe1",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتمنّى تيجي معنا على البحر.",
+  "sent": "بَتْمَنَّى تِيجِي مَعْنَا عَلَى اِلْبَحْرْ."
+ },
+ {
+  "key": "0c929cb6c56cdfdb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتمنّى تيجي معنا.",
+  "sent": "بَتْمَنَّى تِيجِي مَعْنَا."
+ },
+ {
+  "key": "d4b0e7e779fc32d6",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان فقير كتير، وهلّق عندو بيت كبير.",
+  "sent": "كانْ فَأِيرْ كْتِيرْ، وْهَلَّأْ عِنْدُو بِيتْ كْبِيرْ."
+ },
+ {
+  "key": "5ee069a374d02cef",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلمت إنّي ربحت جايزة.",
+  "sent": "حْلِمْتْ إِنِّي رْبِحْتْ جَايْزِهْ."
+ },
+ {
+  "key": "27703519f13ec5dd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا في أمل!",
+  "sent": "لِسَّا فِي أَمَلْ!"
+ },
+ {
+  "key": "2a390e790d012237",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "وإنتَ؟ شو حلمك؟",
+  "sent": "وْإِنْتِه? شو حِلْمَكْ?"
+ },
+ {
+  "key": "fd8955dd4ddaec19",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وإنتِ؟ شو حلمِك؟",
+  "sent": "وإنْتي؟ شُو حِلْمِكْ؟"
+ },
+ {
+  "key": "068739ff85d77828",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلمي بيت على البحر.",
+  "sent": "حِلْمِي بِيتْ عَلَى اِلْبَحْرْ."
+ },
+ {
+  "key": "804afd90fe9d37ee",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلمي بيت كبير على البحر.",
+  "sent": "حِلْمِي بِيتْ كْبِيرْ عَلَى اِلْبَحْرْ."
+ },
+ {
+  "key": "05a168f376c97399",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلمي سيّارة جديدة.",
+  "sent": "حِلْمِي سَيَّارَه جْدِيدِهْ."
+ },
+ {
+  "key": "2a9caa83daa7291a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خطّة",
+  "sent": "خِطَّه"
+ },
+ {
+  "key": "f795fd6891280d02",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "أخدت قرار",
+  "sent": "أَخَدِتْ أَرَارْ"
+ },
+ {
+  "key": "5f0a31b9e95e017c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سبب",
+  "sent": "سَبَبْ"
+ },
+ {
+  "key": "4929d81d2a8723e0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على حسب الظروف",
+  "sent": "عَلَى حَسَبْ الظُّرُوفْ"
+ },
+ {
+  "key": "b0a6fffbf576c406",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بهاي الحالة",
+  "sent": "بْهَاي اِلْحَالِهْ"
+ },
+ {
+  "key": "0602ad42707dc737",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدل ما",
+  "sent": "بَدَلْ مَا"
+ },
+ {
+  "key": "30e13ccb6390a01c",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو الخطّة اليوم؟",
+  "sent": "شُو اِلْخِطَّه اِلْيومْ؟"
+ },
+ {
+  "key": "a66b1b3274db39c8",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدل ما نروح على البحر، منضلّ بالبيت.",
+  "sent": "بَدَلْ مَا نْرُوحْ عَلَى اِلْبَحْرْ، مِنْضَلّْ بِالْبِيتْ."
+ },
+ {
+  "key": "2b2b4fd301b5ab25",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدل ما نروح على البحر، منعمل كعكة بالبيت.",
+  "sent": "بَدَلْ مَا نْرُوحْ عَلَى اِلْبَحْرْ، مْنِعْمَلْ كَعْكِهْ بِالْبِيتْ."
+ },
+ {
+  "key": "076335d31ca4e48c",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على حسب الظروف. إذا في وقت، منروح بكرا.",
+  "sent": "عَلَى حَسَبْ الظُّرُوفْ. إِزَا فِي وَءْتْ، مِنْرُوحْ بُكْرَا."
+ },
+ {
+  "key": "76e63f60c73efd48",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أخدت قرار: ما بروح اليوم.",
+  "sent": "أَخَدْتْ أَرَارْ: مَا بْروح اِلْيومْ."
+ },
+ {
+  "key": "7839264a6e28721c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بهاي الحالة، منروح بكرا.",
+  "sent": "بْهَاي اِلْحَالِهْ، مِنْرُوحْ بُكْرَا."
+ },
+ {
+  "key": "d93e078f43a1d70a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على حسب الظروف.",
+  "sent": "عَلَى حَسَبْ الظُّرُوفْ."
+ },
+ {
+  "key": "a40d2d432b37cbb3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على حسب الظروف. إذا في شمس، منروح.",
+  "sent": "عَلَى حَسَبْ الظُّرُوفْ. إِزَا فِي شَمْسْ، مِنْرُوحْ."
+ },
+ {
+  "key": "7f5bbca2b8b21c0c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نتيجة",
+  "sent": "نَتِيجِهْ"
+ },
+ {
+  "key": "e001098b7e528044",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نجحت",
+  "sent": "نْجِحْتْ"
+ },
+ {
+  "key": "ab4a0f7c1a68e623",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فشلت",
+  "sent": "فْشِلْتْ"
+ },
+ {
+  "key": "a5f5ab592036cca0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ندمت",
+  "sent": "نْدِمْتْ"
+ },
+ {
+  "key": "7d27262a2db5af51",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حتّى لو",
+  "sent": "حَتَّى لَو"
+ },
+ {
+  "key": "3c256f9442534054",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على شرط",
+  "sent": "عَلَى شَرْطْ"
+ },
+ {
+  "key": "cf0b5ce038231f91",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ماشي، على شرط تيجي معي.",
+  "sent": "مَاشِي، عَلَى شَرْطْ تِيجِي مَعِي."
+ },
+ {
+  "key": "6cff68939f74ad0b",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إجت النتيجة: نجحت بالامتحان!",
+  "sent": "إِجَتْ النَّتِيجِهْ: نْجِحْتْ بِالْاِمْتِحَانْ!"
+ },
+ {
+  "key": "6d4aa911143433b1",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما رحت على الحفلة، وندمت كتير.",
+  "sent": "مَا رُوحْتْ عَلَى اِلْحَفْلِهْ، ونْدِمْتْ كْتِيرْ."
+ },
+ {
+  "key": "e3d3533e2bc6167b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ندمت إنّي ما رحت معكم.",
+  "sent": "نْدِمْتْ إِنِّي مَا رُوحْتْ مَعْكُمْ."
+ },
+ {
+  "key": "7b3a7787e03ea35c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فشلت، بس ما ندمت.",
+  "sent": "فْشِلْتْ، بَسْ مَا نْدِمْتْ."
+ },
+ {
+  "key": "cc42be8277dc5afe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بروح، على شرط تيجي معي.",
+  "sent": "بْروح، عَلَى شَرْطْ تِيجِي مَعِي."
+ },
+ {
+  "key": "c354c527c58d885b",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "إجت نتيجة الامتحان؟",
+  "sent": "إِجَتْ نَتِيجِت اِلْاِمْتِحَانْ؟"
+ },
+ {
+  "key": "d171189f78a7041a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "آه! نجحت!",
+  "sent": "اَه! نْجِحْتْ!"
+ },
+ {
+  "key": "49ccd89799c1dc7c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t3",
+  "ar": "آه، نجحت بالامتحان!",
+  "sent": "اَه، نْجِحْتْ بِالْاِمْتِحَانْ!"
+ },
+ {
+  "key": "bc0d8984d25d9b54",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نجحت بالامتحان!",
+  "sent": "نْجِحْتْ بِالْاِمْتِحَانْ!"
+ },
+ {
+  "key": "cb3beea4529ba2d9",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "وبعدين؟",
+  "sent": "وبعدين؟"
+ },
+ {
+  "key": "efcd8f1edd216593",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t1",
+  "ar": "شو؟ ربحت؟",
+  "sent": "شو؟ رْبِحْتْ؟"
+ },
+ {
+  "key": "c4c322b2de97b65e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "لو كنت محلّك، كان رحت على الحفلة.",
+  "sent": "لو كنتْ محلّك، كانْ رُحْت على الحفلِهْ."
+ },
+ {
+  "key": "00b4b91cf35b6cc8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حتّى لو ما في وقت، منروح سوا.",
+  "sent": "حَتَّى لَو مَا فِي وَءْتْ، مِنْرُوحْ سَوَا."
+ },
+ {
+  "key": "0f70e287aa9de28e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا جاي بكرا، إلّا إذا في مشكلة.",
+  "sent": "أَنَا جَاي بُكْرَا، إِلَّا إِزَا فِي مُشْكْلِهْ."
+ },
+ {
+  "key": "dbc1c2b9062c806e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو معي مليون، بسافر برّا البلاد.",
+  "sent": "لو معي مليون، بسافر برّا البلاد."
+ },
+ {
+  "key": "71fddc5b6425147c",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم بتيجي نتيجة الامتحان الكبير.",
+  "sent": "اِلْيومْ بْتِيجِي نَتِيجِت اِلْاِمْتِحَانْ اِلْكْبِيرْ."
+ },
+ {
+  "key": "70b66c0efce3116a",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بعرف. في احتمال إنّي فشلت.",
+  "sent": "مَا بَعْرِفْ. فِي اِحْتِمَالْ إِنِّي فْشِلْتْ."
+ },
+ {
+  "key": "f7dc8bc6af3a5556",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتمنّى! لسّا في أمل.",
+  "sent": "بَتْمَنَّى! لِسَّا فِي أَمَلْ."
+ },
+ {
+  "key": "a15fd3991f970542",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "والله ما توقّعت!",
+  "sent": "والله مَا توأّعتْ!"
+ },
+ {
+  "key": "ca24cd69b85cfc8a",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "مش حظّ! درست كتير.",
+  "sent": "مِشْ حَضّْ! دَرَسِتْ كْتِيرْ."
+ },
+ {
+  "key": "751e6405e61df19b",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t2",
+  "ar": "أخدت قرار: بدل ما نعمل حفلة بالبيت، منروح كلّنا على البحر!",
+  "sent": "أَخَدْتْ أَرَارْ: بَدَلْ مَا نَعْمَلْ حَفْلِهْ بِالْبِيتْ، مِنْرُوحْ كُلْنا عَلَى اِلْبَحْرْ!"
+ },
+ {
+  "key": "edb227ab8dca8fac",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلمت إنِّك نجحتي!",
+  "sent": "حْلِمْتْ إِنِّكْ نْجِحْتِي!"
+ },
+ {
+  "key": "f247a398fc5c34fe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "حلمت إنّي ربحت جايزة كبيرة.",
+  "sent": "حلِمْت إنّي ربِحْت ژَايْزِهْ كبيرِهْ."
+ },
+ {
+  "key": "3d6de74b721dc763",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "حلمت إنِّك فشلتي بالامتحان.",
+  "sent": "حلِمْت إنِّك فْشِلْتي بالامتحان."
+ },
+ {
+  "key": "39bda89f7e975fc0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلمت إنّي ربحت باللوتو.",
+  "sent": "حْلِمْتْ إِنِّي رْبِحْتْ باللوتو."
+ },
+ {
+  "key": "3d5929cdfed1b58a",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نجحت بالامتحان، ومنروح كلّنا على البحر!",
+  "sent": "نْجِحْتْ بِالْاِمْتِحَانْ، ومِنْرُوحْ كُلْنا عَلَى اِلْبَحْرْ!"
+ },
+ {
+  "key": "12c90de0587c782c",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t0",
+  "ar": "شو الخطّة؟ وين منروح؟",
+  "sent": "شُو اِلْخِطَّه؟ وِينْ مِنْرُوحْ؟"
+ },
+ {
+  "key": "7fbc372e7aeb8967",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v3",
+  "take": "t1",
+  "ar": "بدل ما نروح على الحفلة، منضلّ بالبيت.",
+  "sent": "بَدَلْ مَا نْرُوحْ عَلَى اِلْحَفْلِه، مِنْضَلّْ بِالْبِيتْ."
+ }
+]

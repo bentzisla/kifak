@@ -19,6 +19,8 @@ export interface PickWarmupInput {
   learned: ReadonlySet<ItemId>;
   /** Course order (`lessonOrder(bundle)`). */
   lessonOrder: readonly string[];
+  /** The extension lessons in course order (`extraLessonOrder(bundle)`): see `BuildReviewInput.extraLessons`. */
+  extraLessons?: readonly string[];
   /** Deterministic shuffling / generation seed (the app passes e.g. the lesson id plus the local day). */
   seed: string;
   /** How many due items (and so exercises, at most) to warm up with. Default `WARMUP_MAX_EXERCISES` (3); never above 15. */
@@ -57,7 +59,7 @@ export interface PickWarmupInput {
  * (the learner has nothing to review yet; nothing here knows which lesson is first, the caller decides).
  */
 export function pickWarmup(input: PickWarmupInput): Exercise[] {
-  const { states, now, importanceOf, lessons, lexicon, learned, lessonOrder, seed, enabledKinds, lessonCompletedAt, skipSpeaking, contrasts, reintroduce, notIntroduced } = input;
+  const { states, now, importanceOf, lessons, lexicon, learned, lessonOrder, extraLessons, seed, enabledKinds, lessonCompletedAt, skipSpeaking, contrasts, reintroduce, notIntroduced } = input;
   const max = Math.min(Math.floor(input.max ?? WARMUP_MAX_EXERCISES), PRACTICE_MAX_ITEMS);
   if (!(max > 0)) return [];
   // A never-introduced item is not warmed up (its first review shows its intro card, ADR 0019 §4).
@@ -73,6 +75,7 @@ export function pickWarmup(input: PickWarmupInput): Exercise[] {
     enabledKinds,
     learned,
     lessonOrder,
+    ...(extraLessons ? { extraLessons } : {}),
     generate: { learned, stabilityOf: (id) => stability.get(id), lessonOrder, ...(skipSpeaking ? { skipSpeaking } : {}) },
     exercisesPerItem: 1,
     ...(contrasts ? { contrasts } : {}),

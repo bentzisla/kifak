@@ -3,15 +3,19 @@
 #   he:         the task, in the infinitive (no gender): something to do in a conversation, never a grammar name. One
 #               line of a phone path, about 40 characters.
 #   units:      the units that teach it. The goal is reached when every path step of them is done, and the path draws
-#               it after the last one. Every written unit (u01–u34) is in a goal, so the lessons left to the next
-#               goal are all the lessons on the way to it.
+#               it after the last one. Every unit of A1, A2 and B1 (u01–u42) is in a goal, so the lessons left to the
+#               next goal are all the lessons on the way to it, and the extension lessons of a level in the path come
+#               right after the goal their unit leads to (ADR 0036 §6).
 #   checkpoint: the last unit's checkpoint, where it asks for the task. u16's (CP2) asks for the tasks of
 #               a1.restaurant-market and a1.work-home, which end before it, so no goal names it.
 #   say:        one or two lexicon items that do the task, taught by a path lesson at or before the last unit: whole
 #               utterances with no blank, whose first meaning reads right for a man and for a woman.
-# B1's last two goals name units that are not written yet (u36, u41 and u42 are titles in course.yaml; ADR 0034). Their
-# say is the taught sentence the unit grows out of (docs/07-syllabus.md §3): give each the unit's own sentence when the
-# unit is written, and look again then at how B1 is cut (u35 and u37–u40 are in no goal).
+# B1 was cut again on 2026-12-13, with u35–u42 written. It is 18 units and 194 path lessons, and a level has six goals
+# at most, so its goals follow the lessons: two in Section 4 (u25–u32, 48 lessons) and four in Section 5 (u33–u42, 146).
+# b1.life ends at u40, so the extension lessons of u39 and u40 follow their own units and not u42.
+# On main, while u36–u42 are released one at a time, a goal names its released units only and takes its `say` from
+# them, and a goal with no released unit keeps its units and shows a taught sentence of an earlier unit
+# (docs/open-items.md I60 has each release's copy).
 goals:
   # A1 (u01–u16): a first conversation, and getting things done in a café, a market and on the way.
   - id: a1.introduce
@@ -81,7 +85,8 @@ goals:
     checkpoint: u24
     say: [c.awwal_shi, c.3ashaan_hek]
 
-  # B1 (u25–u42): manners and opinions, work and the clinic, then conditions, what someone said and a whole experience.
+  # B1 (u25–u42): manners, opinions and the clinic, then the conversation of every day: what is happening, what to do,
+  # what happens if, how people feel and what is new, what someone said and a whole experience.
   - id: b1.guest
     level: B1
     he: להתארח בבית ערבי, ולברך בחגים ובשמחות
@@ -89,28 +94,28 @@ goals:
     say: [c.la_tghallib_halak, c.mabrook]
   - id: b1.opinion
     level: B1
-    he: להביע דעה, ולהתלונן בלי לריב
-    units: [u28, u29, u30]
-    say: [c.bra2yi, c.mish_ma3ool]
-  - id: b1.work-clinic
-    level: B1
-    he: להשתתף בישיבה בעבודה, ולהסתדר במרפאה
-    units: [u31, u32]
+    he: להביע דעה ולהתלונן, בעבודה ובמרפאה
+    units: [u28, u29, u30, u31, u32]
     checkpoint: u32
-    say: [c.yalla_nballish, c.min_emta]
+    say: [c.bra2yi, c.mish_ma3ool]
   - id: b1.now
     level: B1
-    he: לספר מה קורה עכשיו, ולתת הוראות
-    units: [u33, u34]
-    say: [c.shu_3am_bta3mal, c.la_tinsa]
+    he: לספר מה קורה עכשיו, לבקש ולתת הוראות
+    units: [u33, u34, u35]
+    say: [c.shu_3am_bta3mal, c.aateeni_yaah]
   - id: b1.if
     level: B1
-    he: לתכנן לפי מה שיקרה, ולחלום בקול
-    units: [u36]
-    say: [c.iza_biddak]   # stands in until u36 is written
+    he: לתכנן לפי מה שיקרה, ולחלום בקול   # with u37: "לתכנן לפי מה שיקרה, ולחבר משפטים לסיפור"
+    units: [u36]   # u37 joins when it is released, with c.ba3d_ma_khallast
+    say: [c.iza_fi_wa2t]
+  - id: b1.life
+    level: B1
+    he: לספר מה מרגישים, ומה חדש בעבודה ובמשפחה
+    units: [u38, u39, u40]
+    say: [c.shu_saar_ma3ak]   # stands in until u38 is released (c.ishta2tillak, then c.la2eet_shughol with u39)
   - id: b1.experience
     level: B1
     he: לספר חוויה ומה אמרו לך, גם כשמילה בורחת
     units: [u41, u42]
     checkpoint: u42
-    say: [c.saarli_sa3a_bastanna]   # stands in until u41 and u42 are written
+    say: [c.saarli_sa3a_bastanna]   # stands in until u41 is released (c.shu_ismu, then c.saarli_sane_bat3allam with u42)
