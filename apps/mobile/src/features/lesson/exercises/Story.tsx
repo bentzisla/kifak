@@ -402,7 +402,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
       {started ? (
         <StoryTitle titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} />
       ) : (
-        <StoryIntro titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} cast={cast} />
+        <StoryIntro titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} cast={cast} speaking={listening !== null ? lines[listening]!.speaker : null} />
       )}
       {!started && listenMode ? (
         <View style={styles.start}>
@@ -432,7 +432,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
           />
           <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }} testID="story-listen-status">
             {listening !== null
-              ? `${listening + 1} מתוך ${lines.length}`
+              ? `${speakerLabel(lines[listening]!.speaker)} · ${listening + 1} מתוך ${lines.length}`
               : heard
                 ? heG('שמעת את כל הסיפור. עכשיו {קרא|קראי} אותו, או {עבור|עברי} ישר לשאלות', gender)
                 : heG('{נסה|נסי} להבין את הסיפור באוזן לפני שקוראים', gender)}

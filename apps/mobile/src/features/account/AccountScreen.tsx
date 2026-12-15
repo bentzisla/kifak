@@ -5,7 +5,7 @@ import { AccessibilityInfo, ActivityIndicator, BackHandler, Linking, Platform, P
 
 import { useAppStore } from '@/data';
 import { reportError } from '@/features/errors/report';
-import { AppText, Button, Card, Icon, Screen, SheetGrabber, SheetRise, Star8, fonts, mk, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, Button, Card, Icon, Screen, SheetGrabber, SheetRise, Star8, fonts, mk, useTheme } from '@/ui';
 import { textAlignStart } from '@/features/lesson/components/layout';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { personInitialSource, personName } from '@/features/friends/display';
@@ -362,16 +362,16 @@ function FirstLessonSheet({ onLeave, children }: { onLeave: () => void; children
       <Pressable accessibilityRole="button" accessibilityLabel={copy.firstLesson.skip} importantForAccessibility="no" accessibilityElementsHidden style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0 }} onPress={onLeave} />
       <SheetRise
         accessibilityViewIsModal
-        style={{ backgroundColor: c.surfaceRaised, borderTopLeftRadius: mk(30), borderTopRightRadius: mk(30), paddingHorizontal: mk(16), paddingTop: mk(12), paddingBottom: mk(16) + insets.bottom, gap: mk(10), width: '100%', maxWidth: 560, alignSelf: 'center' }}
+        style={{ backgroundColor: c.surfaceRaised, borderTopLeftRadius: mkRadius(30), borderTopRightRadius: mkRadius(30), paddingHorizontal: mk(16), paddingTop: mk(12), paddingBottom: mk(16) + insets.bottom, gap: mk(10), width: '100%', maxWidth: 560, alignSelf: 'center' }}
       >
         <SheetGrabber />
-        <AppText accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mk(18), lineHeight: mk(26), color: c.text, textAlign: textAlignStart }}>
+        <AppText accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mkFont(18), lineHeight: mkLine(26), color: c.text, textAlign: textAlignStart }}>
           {copy.firstLesson.title}
         </AppText>
-        <AppText style={{ fontFamily: fonts.fontUi[400], fontSize: mk(13), lineHeight: mk(20), color: c.textSecondary, textAlign: textAlignStart }}>{copy.firstLesson.body}</AppText>
+        <AppText style={{ fontFamily: fonts.fontUi[400], fontSize: mkFont(13), lineHeight: mkLine(20), color: c.textSecondary, textAlign: textAlignStart }}>{copy.firstLesson.body}</AppText>
         {children}
         <Pressable testID="account-skip" accessibilityRole="button" onPress={onLeave} hitSlop={8} style={{ minHeight: 44, justifyContent: 'center' }}>
-          <AppText style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13), lineHeight: mk(18), color: c.textSecondary, textAlign: 'center' }}>{copy.firstLesson.skip}</AppText>
+          <AppText style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(13), lineHeight: mkLine(18), color: c.textSecondary, textAlign: 'center' }}>{copy.firstLesson.skip}</AppText>
         </Pressable>
       </SheetRise>
     </View>

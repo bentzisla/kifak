@@ -1,5 +1,5 @@
 import { textAlignStart } from '@/features/lesson/components/layout';
-import { AppText, FocusPressable, fonts, mk, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, FocusPressable, fonts, mk, useTheme } from '@/ui';
 
 type Props = {
   testID: string;
@@ -18,7 +18,7 @@ export function Choice({ testID, title, subtitle, selected, onPress }: Props) {
   const c = theme.colors;
   return (
     <FocusPressable
-      ringRadius={mk(16)}
+      ringRadius={mkRadius(16)}
       testID={testID}
       onPress={onPress}
       accessibilityRole="radio"
@@ -29,7 +29,7 @@ export function Choice({ testID, title, subtitle, selected, onPress }: Props) {
         minHeight: mk(52),
         justifyContent: 'center',
         gap: 1,
-        borderRadius: mk(16),
+        borderRadius: mkRadius(16),
         borderWidth: selected ? 2 : 1.5,
         borderBottomWidth: selected ? 2 : 3.5,
         borderColor: selected ? c.primary : c.border,
@@ -39,9 +39,9 @@ export function Choice({ testID, title, subtitle, selected, onPress }: Props) {
         transform: [{ scale: pressed ? 0.99 : 1 }],
       })}
     >
-      <AppText variant="heBodyStrong" style={{ fontFamily: fonts.fontUi[800], fontSize: mk(14), lineHeight: mk(20), color: c.text, textAlign: textAlignStart }}>{title}</AppText>
+      <AppText variant="heBodyStrong" style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(14), lineHeight: mkLine(20), color: c.text, textAlign: textAlignStart }}>{title}</AppText>
       {subtitle ? (
-        <AppText variant="heSmall" style={{ fontFamily: fonts.fontUi[600], fontSize: mk(11), lineHeight: mk(15), color: c.textSecondary, textAlign: textAlignStart }}>{subtitle}</AppText>
+        <AppText variant="heSmall" style={{ fontFamily: fonts.fontUi[600], fontSize: mkFont(11), lineHeight: mkLine(15), color: c.textSecondary, textAlign: textAlignStart }}>{subtitle}</AppText>
       ) : null}
     </FocusPressable>
   );

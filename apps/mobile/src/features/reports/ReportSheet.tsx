@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { BackHandler, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppText, Button, PillButton, SheetGrabber, SheetRise, Toggle, fonts, mk, space, surfaceShadow, elevation, useKeyboardHeight, useKeyboardInput, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, Button, PillButton, SheetGrabber, SheetRise, Toggle, fonts, mk, space, surfaceShadow, elevation, useKeyboardHeight, useKeyboardInput, useTheme } from '@/ui';
 
 import { reasonsOf, type ReportTarget } from './build';
 import { copy } from './copy';
@@ -112,7 +112,7 @@ export function ReportSheet({ target, shot: captured, onClose, onSend }: Props) 
           ]}
         >
           <SheetGrabber />
-          <AppText variant="heH2" accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mk(17), lineHeight: mk(23) }}>
+          <AppText variant="heH2" accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mkFont(17), lineHeight: mkLine(23) }}>
             {copy.title}
           </AppText>
           <ScrollView
@@ -293,8 +293,8 @@ const styles = StyleSheet.create({
   tip: { borderWidth: 1, borderRadius: 16, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
   tipHead: { minHeight: 32, flexDirection: rowFromRight, alignItems: 'center' },
   reasons: { flexDirection: rowFromRight, flexWrap: 'wrap', gap: mk(6) },
-  reason: { minHeight: 40, justifyContent: 'center', borderWidth: 1.5, borderRadius: mk(16), paddingHorizontal: mk(12), paddingVertical: mk(6) },
-  reasonText: { fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(17) },
+  reason: { minHeight: 40, justifyContent: 'center', borderWidth: 1.5, borderRadius: mkRadius(16), paddingHorizontal: mk(12), paddingVertical: mk(6) },
+  reasonText: { fontFamily: fonts.fontUi[800], fontSize: mkFont(12), lineHeight: mkLine(17) },
   shotRow: {
     flexDirection: rowFromRight,
     alignItems: 'center',

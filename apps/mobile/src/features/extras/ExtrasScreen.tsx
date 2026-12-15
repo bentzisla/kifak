@@ -8,7 +8,7 @@ import { unitLabelHe, useContinueAction } from '@/features/learn/ContinuePath';
 import { extrasCostLine, lessonsHe, lineLevelShort, lineLevelTitle, wordsHe } from '@/features/learn/lineFormat';
 import { lessonArabic, usePathLine } from '@/features/learn/usePathLine';
 import { startMargin, textAlignStart } from '@/features/lesson/components/layout';
-import { Icon, ProgressBar, Screen, accentForUnit, accents, fonts, mk, mockBg2, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  Icon, ProgressBar, Screen, accentForUnit, accents, fonts, mk, mockBg2, useTheme } from '@/ui';
 
 /** A unit's group shows this many lessons; the rest fold into "ועוד {n} שיעורים" until it is opened. */
 const GROUP_SHOWN = 3;
@@ -39,22 +39,22 @@ export function ExtrasScreen({ level }: { level: LineLevel }) {
         <Pressable testID="extras-back" accessibilityRole="button" accessibilityLabel="חזרה למסלול" onPress={back} hitSlop={10} style={{ width: mk(32), height: mk(32), justifyContent: 'center', [startMargin]: mk(-6) }}>
           <Icon name="back" size={mk(17.5)} color="text" strokeWidth={2.5} />
         </Pressable>
-        <Text accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mk(23.5), lineHeight: mk(29), letterSpacing: -0.8, color: c.text, textAlign: textAlignStart }}>
+        <Text accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mkFont(23.5), lineHeight: mkLine(29), letterSpacing: -0.8, color: c.text, textAlign: textAlignStart }}>
           מילים נוספות
         </Text>
-        <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mk(11.3), lineHeight: mk(16), color: c.textSecondary, textAlign: textAlignStart }}>{lineLevelTitle(level)}</Text>
-        <Text style={{ marginTop: mk(8), fontFamily: fonts.fontUi[500], fontSize: mk(12), lineHeight: mk(18), color: c.text, textAlign: textAlignStart, writingDirection: 'rtl' }}>
+        <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mkFont(11.3), lineHeight: mkLine(16), color: c.textSecondary, textAlign: textAlignStart }}>{lineLevelTitle(level)}</Text>
+        <Text style={{ marginTop: mk(8), fontFamily: fonts.fontUi[500], fontSize: mkFont(12), lineHeight: mkLine(18), color: c.text, textAlign: textAlignStart, writingDirection: 'rtl' }}>
           {`מילים שלא צריך כדי לדבר ב${level === 'reading' || level === 'deep' ? short : `-${short}`}, אבל טוב להכיר. הן לא חוסמות את ההתקדמות ולא משנות את הרמה.`}
         </Text>
 
         {!extras ? (
-          <Text testID="extras-none" style={{ marginTop: mk(14), fontFamily: fonts.fontUi[600], fontSize: mk(12), lineHeight: mk(18), color: c.textSecondary, textAlign: textAlignStart }}>
+          <Text testID="extras-none" style={{ marginTop: mk(14), fontFamily: fonts.fontUi[600], fontSize: mkFont(12), lineHeight: mkLine(18), color: c.textSecondary, textAlign: textAlignStart }}>
             עוד אין שיעורים של מילים נוספות לרמה הזאת.
           </Text>
         ) : (
           <>
-            <View accessibilityRole="radiogroup" style={{ marginTop: mk(13), padding: mk(10), borderRadius: mk(17.5), backgroundColor: mockBg2(c, colorScheme), gap: mk(6) }}>
-              <Text accessibilityRole="header" style={{ paddingHorizontal: mk(3), fontFamily: fonts.fontUi[800], fontSize: mk(12.4), lineHeight: mk(17.5), color: c.text, textAlign: textAlignStart }}>
+            <View accessibilityRole="radiogroup" style={{ marginTop: mk(13), padding: mk(10), borderRadius: mkRadius(17.5), backgroundColor: mockBg2(c, colorScheme), gap: mk(6) }}>
+              <Text accessibilityRole="header" style={{ paddingHorizontal: mk(3), fontFamily: fonts.fontUi[800], fontSize: mkFont(12.4), lineHeight: mkLine(17.5), color: c.text, textAlign: textAlignStart }}>
                 איך ללמוד אותן?
               </Text>
               <Choice testID="extras-beside" title="בצד, כשבא לי" body="המסלול ממשיך בלעדיהן" selected={!inPath} onPress={() => void useAppStore.getState().setExtrasInPath(level, false)} />
@@ -69,8 +69,8 @@ export function ExtrasScreen({ level }: { level: LineLevel }) {
 
             <View style={{ marginTop: mk(16), gap: mk(6) }}>
               <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: mk(6) }}>
-                <Text accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mk(14.5), lineHeight: mk(19.5), color: c.text }}>{lessonsHe(extras.lessons)}</Text>
-                <Text testID="extras-words" style={{ fontFamily: fonts.fontUi[700], fontSize: mk(11), lineHeight: mk(16), color: c.textSecondary }}>{`${extras.wordsLearned} מתוך ${wordsHe(extras.words)}`}</Text>
+                <Text accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mkFont(14.5), lineHeight: mkLine(19.5), color: c.text }}>{lessonsHe(extras.lessons)}</Text>
+                <Text testID="extras-words" style={{ fontFamily: fonts.fontUi[700], fontSize: mkFont(11), lineHeight: mkLine(16), color: c.textSecondary }}>{`${extras.wordsLearned} מתוך ${wordsHe(extras.words)}`}</Text>
               </View>
               <ProgressBar ratio={extras.words > 0 ? extras.wordsLearned / extras.words : 0} variant="thin" />
             </View>
@@ -100,19 +100,19 @@ function Choice({ title, body, selected, onPress, testID }: { title: string; bod
         gap: mk(9),
         paddingVertical: mk(9),
         paddingHorizontal: mk(10),
-        borderRadius: mk(13),
+        borderRadius: mkRadius(13),
         backgroundColor: c.surface,
         borderWidth: selected ? 2 : 1.5,
         borderColor: selected ? c.text : c.border,
         opacity: pressed ? 0.85 : 1,
       })}
     >
-      <View style={{ marginTop: mk(1.5), width: mk(16), height: mk(16), borderRadius: mk(8), borderWidth: 2, borderColor: selected ? c.text : c.outline, alignItems: 'center', justifyContent: 'center' }}>
-        {selected ? <View style={{ width: mk(8), height: mk(8), borderRadius: mk(4), backgroundColor: c.text }} /> : null}
+      <View style={{ marginTop: mk(1.5), width: mk(16), height: mk(16), borderRadius: mkRadius(8), borderWidth: 2, borderColor: selected ? c.text : c.outline, alignItems: 'center', justifyContent: 'center' }}>
+        {selected ? <View style={{ width: mk(8), height: mk(8), borderRadius: mkRadius(4), backgroundColor: c.text }} /> : null}
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12.4), lineHeight: mk(17.5), color: c.text, textAlign: textAlignStart }}>{title}</Text>
-        <Text style={{ fontFamily: fonts.fontUi[500], fontSize: mk(10.6), lineHeight: mk(15.3), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>{body}</Text>
+        <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(12.4), lineHeight: mkLine(17.5), color: c.text, textAlign: textAlignStart }}>{title}</Text>
+        <Text style={{ fontFamily: fonts.fontUi[500], fontSize: mkFont(10.6), lineHeight: mkLine(15.3), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>{body}</Text>
       </View>
     </Pressable>
   );
@@ -129,8 +129,8 @@ function UnitGroup({ unitId, lessons, highlight }: { unitId: string; lessons: Ex
   return (
     <View testID={`extras-group-${unitId}`} style={{ marginTop: mk(14) }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: mk(6), marginBottom: mk(3) }}>
-        <View style={{ width: mk(7), height: mk(7), borderRadius: mk(3.5), backgroundColor: accents[accentForUnit(unitId)][colorScheme].primaryFill }} />
-        <Text accessibilityRole="header" style={{ flex: 1, fontFamily: fonts.fontUi[800], fontSize: mk(10.2), lineHeight: mk(14.5), color: c.textSecondary, textAlign: textAlignStart }}>
+        <View style={{ width: mk(7), height: mk(7), borderRadius: mkRadius(3.5), backgroundColor: accents[accentForUnit(unitId)][colorScheme].primaryFill }} />
+        <Text accessibilityRole="header" style={{ flex: 1, fontFamily: fonts.fontUi[800], fontSize: mkFont(10.2), lineHeight: mkLine(14.5), color: c.textSecondary, textAlign: textAlignStart }}>
           {`אחרי ${unitLabelHe(unitId) ?? ''} · ${getUnit(unitId)?.titleHe ?? ''}`}
         </Text>
       </View>
@@ -142,7 +142,7 @@ function UnitGroup({ unitId, lessons, highlight }: { unitId: string; lessons: Ex
           <View style={{ width: mk(26), alignItems: 'center' }}>
             <Icon name="chevronDown" size={mk(13)} color="textSecondary" strokeWidth={2.5} />
           </View>
-          <Text style={{ flex: 1, fontFamily: fonts.fontUi[700], fontSize: mk(11), lineHeight: mk(16), color: c.textSecondary, textAlign: textAlignStart }}>
+          <Text style={{ flex: 1, fontFamily: fonts.fontUi[700], fontSize: mkFont(11), lineHeight: mkLine(16), color: c.textSecondary, textAlign: textAlignStart }}>
             {`ועוד ${lessonsHe(hidden.length)}${hiddenTopics.length ? `: ${hiddenTopics.join(', ')}` : ''}`}
           </Text>
         </Pressable>
@@ -178,7 +178,7 @@ function ExtraLessonRow({ lesson: e, highlighted }: { lesson: ExtensionProgress;
         paddingVertical: mk(7),
         paddingHorizontal: highlighted ? mk(7) : mk(3),
         marginHorizontal: highlighted ? mk(-4) : 0,
-        borderRadius: mk(16),
+        borderRadius: mkRadius(16),
         backgroundColor: highlighted ? mockBg2(c, colorScheme) : 'transparent',
         opacity: locked ? 0.55 : pressed ? 0.8 : 1,
       })}
@@ -207,14 +207,14 @@ function ExtraLessonRow({ lesson: e, highlighted }: { lesson: ExtensionProgress;
         )}
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13), lineHeight: mk(19), color: c.text, textAlign: textAlignStart, writingDirection: 'rtl' }}>{title}</Text>
+        <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(13), lineHeight: mkLine(19), color: c.text, textAlign: textAlignStart, writingDirection: 'rtl' }}>{title}</Text>
         {arabic && !locked ? (
-          <Text numberOfLines={1} accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mk(12.4), lineHeight: mk(22), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>
+          <Text numberOfLines={1} accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mkFont(12.4), lineHeight: mkLine(22), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>
             {arabic}
           </Text>
         ) : null}
       </View>
-      <Text style={{ fontFamily: fonts.fontUi[done ? 800 : 700], fontSize: mk(10.6), lineHeight: mk(14.5), color: done ? c.text : c.textTertiary }}>
+      <Text style={{ fontFamily: fonts.fontUi[done ? 800 : 700], fontSize: mkFont(10.6), lineHeight: mkLine(14.5), color: done ? c.text : c.textTertiary }}>
         {done ? `${e.wordsLearned} מתוך ${e.newItems.length}` : wordsHe(e.newItems.length)}
       </Text>
     </Pressable>

@@ -6,7 +6,7 @@ import { FlatList, ScrollView, View } from 'react-native';
 
 import { course, getUnit, lexicon, useAppStore } from '@/data';
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Button, Card, Screen, SegmentedControl, Toggle, mk, useTheme } from '@/ui';
+import { mkLine, mkFont, AppText, Button, Card, Screen, SegmentedControl, Toggle, useTheme } from '@/ui';
 import { minutesFor } from '@/features/practice/PracticeParts';
 
 import { filterWords } from './filter';
@@ -36,6 +36,7 @@ function unitHeading(unitId: string | undefined): string {
  * (docs/screens/words.md). The top (back, title, count, search) stays put while the list scrolls.
  */
 export function WordsScreen() {
+  const router = useRouter();
   const { theme } = useTheme();
   const gender = useAppStore((s) => s.prefs.addressGender);
   const steps = useAppStore((s) => s.steps);
@@ -189,7 +190,7 @@ export function WordsScreen() {
     <Screen>
       <View style={{ gap: theme.space.s3, paddingTop: theme.space.s4, paddingBottom: theme.space.s3 }}>
         <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: theme.space.s3 }}>
-          <AppText variant="heDisplay" accessibilityRole="header" style={{ fontFamily: 'Heebo_900Black', fontSize: mk(28), lineHeight: mk(36), letterSpacing: -0.8 }}>מילים</AppText>
+          <AppText variant="heDisplay" accessibilityRole="header" style={{ fontFamily: 'Heebo_800ExtraBold', fontSize: 28, lineHeight: 36 }}>מילים</AppText>
           {tab === 'letters' ? <CountChip count={lettersKnown} label={`${lettersKnown} מתוך ${ALPHABET.length} אותיות`} /> : empty ? null : <CountChip count={rows.length} />}
         </View>
         <Segmented
@@ -208,8 +209,12 @@ export function WordsScreen() {
           <LettersPanel />
         </ScrollView>
       ) : empty ? (
+        // An empty screen invites the next step (review of 1.10.99): Today holds the lesson to start.
         <Card variant="soft" testID="words-empty">
-          <AppText variant="heBody">עדיין אין מילים. הן יופיעו כאן אחרי השיעורים.</AppText>
+          <View style={{ gap: theme.space.s4 }}>
+            <AppText variant="heBody">המילים שלמדת יופיעו כאן אחרי השיעור הראשון.</AppText>
+            <Button title="למסך היום" size="sm" variant="ink" testID="words-empty-start" onPress={() => router.navigate('/learn')} />
+          </View>
         </Card>
       ) : (
         <FlatList
@@ -238,7 +243,7 @@ export function WordsScreen() {
           renderItem={({ item }) =>
             item.kind === 'header' ? (
               <View style={{ backgroundColor: theme.colors.bg, paddingTop: theme.space.s3, paddingBottom: theme.space.s2 }}>
-                <AppText variant="heCaption" color="textTertiary" accessibilityRole="header" style={{ fontFamily: 'Heebo_800ExtraBold', fontSize: mk(11.5), lineHeight: mk(16) }}>
+                <AppText variant="heCaption" color="textTertiary" accessibilityRole="header" style={{ fontFamily: 'Heebo_800ExtraBold', fontSize: mkFont(11.5), lineHeight: mkLine(16) }}>
                   {item.title}
                 </AppText>
               </View>

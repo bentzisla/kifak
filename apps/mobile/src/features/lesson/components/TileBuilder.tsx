@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { Animated as RNAnimated, PanResponder, Platform, StyleSheet, Text, View, type LayoutRectangle } from 'react-native';
 
-import { fonts, FocusPressable, mk, mockBg2, useReduceMotion, useTheme } from '@/ui';
+import { mkFont, mkLine,  fonts, FocusPressable, mk, mockBg2, useReduceMotion, useTheme } from '@/ui';
 
 import { rowFromRight } from './layout';
 import { useShake } from './useShake';
@@ -278,7 +278,7 @@ const webNoSelect = Platform.OS === 'web' ? ({ userSelect: 'none', cursor: 'grab
 const LINE = mk(51);
 const LINE_COMPACT = mk(42);
 const RULE = 2;
-const TILE_RADIUS = mk(14);
+const TILE_RADIUS = 12;
 
 const styles = StyleSheet.create({
   wrap: { alignSelf: 'stretch' },
@@ -316,13 +316,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   tileCompact: { minHeight: mk(40) - 2, paddingTop: 1, paddingBottom: 0, paddingHorizontal: mk(10) },
-  arCompact: { fontSize: mk(18), lineHeight: Math.round(mk(18) * 1.35) },
+  arCompact: { fontSize: mkFont(18), lineHeight: Math.round(mk(18) * 1.35) },
   ghost: { opacity: 0.4 },
   lifted: { zIndex: 10, elevation: 6 },
   flying: { zIndex: 2 },
   raised: { zIndex: 5 },
   slot: { borderRadius: TILE_RADIUS },
-  ar: { fontFamily: fonts.fontAr[500], fontSize: mk(21), lineHeight: Math.round(mk(21) * 1.35), writingDirection: 'rtl' },
-  he: { fontFamily: fonts.fontUi[700], fontSize: mk(15), lineHeight: mk(24), writingDirection: 'rtl' },
-  tr: { fontFamily: fonts.fontUi[400], fontSize: mk(10), lineHeight: mk(11), writingDirection: 'rtl' },
+  ar: { fontFamily: fonts.fontAr[500], fontSize: mkFont(21), lineHeight: Math.round(mk(21) * 1.35), writingDirection: 'rtl' },
+  he: { fontFamily: fonts.fontUi[700], fontSize: mkFont(15), lineHeight: mkLine(24), writingDirection: 'rtl' },
+  tr: { fontFamily: fonts.fontUi[400], fontSize: mkFont(10), lineHeight: mkLine(11), writingDirection: 'rtl' },
 });

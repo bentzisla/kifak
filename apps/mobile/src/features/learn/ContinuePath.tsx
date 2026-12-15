@@ -8,7 +8,7 @@ import { endEdge, endMargin, endPadding, rowFromRight } from '@/features/lesson/
 import { useArabicAudio } from '@/features/audio';
 import { Breathe } from '@/features/characters/Breathe';
 import { characterImages } from '@/features/characters/art';
-import { AccentProvider, Icon, accentForUnit, mk, useTheme } from '@/ui';
+import { mkFont, mkLine, AccentProvider, Icon, accentForUnit, mk, useTheme, balancedProps, balancedStyle } from '@/ui';
 
 import { useHeroZoom } from './HeroZoom';
 import { catchUpLine, heroDetail, heroSubtitle, heroTitle, waitingLine } from './continueHero';
@@ -153,7 +153,7 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
     <View
       ref={zoom.card}
       testID="continue-block"
-      style={{ backgroundColor: c.primaryFill, borderRadius: mk(28), paddingTop: mk(16), paddingHorizontal: mk(16), paddingBottom: mk(14), minHeight: mk(236), overflow: 'hidden' }}
+      style={{ backgroundColor: c.primaryFill, borderRadius: 24, paddingTop: 20, paddingHorizontal: 20, paddingBottom: 20, minHeight: mk(236), overflow: 'hidden' }}
     >
       {art ? (
         // The art is cut at mid-torso: it stands on the card's bottom edge, so the cut is the card's edge, and the button
@@ -163,10 +163,10 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
         </Breathe>
       ) : null}
       <View style={{ [endPadding]: art ? mk(80) * fit : 0 }}>
-        <Text testID="continue-detail" style={[styles.k, muted]}>
+        <Text testID="continue-detail" {...balancedProps} style={[styles.k, muted, balancedStyle]}>
           {detail}
         </Text>
-        <Text testID="continue-caption" style={[styles.h5, { color: white }]} accessibilityRole="header">
+        <Text testID="continue-caption" {...balancedProps} style={[styles.h5, { color: white }, fit < 1 && styles.h5Small, balancedStyle]} accessibilityRole="header">
           {title}
         </Text>
         {catchUpNote ? (
@@ -190,7 +190,7 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
                 accessibilityLabel="השמעה"
                 onPress={() => play(sayId!)}
                 hitSlop={8}
-                style={({ pressed }) => ({ width: mk(28), height: mk(28), borderRadius: mk(14), alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.25)', opacity: pressed ? 0.7 : 1 })}
+                style={({ pressed }) => ({ width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.25)', opacity: pressed ? 0.7 : 1 })}
               >
                 {playing ? (
                   <Icon name="speaker" size={mk(13)} color="onPrimaryFill" />
@@ -215,9 +215,9 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
         accessibilityRole="button"
         accessibilityLabel={`המשך, ${title}${unitLabel !== undefined ? `, ${unitLabel}` : ''}, ${subtitle}`}
         onPress={() => (startsLesson ? zoom.start(onContinue) : onContinue())}
-        style={({ pressed }) => ({ height: mk(44), borderRadius: mk(22), backgroundColor: c.onPrimaryFill, alignItems: 'center', justifyContent: 'center', [endMargin]: art ? mk(84) * fit : 0, transform: [{ scale: pressed ? 0.97 : 1 }] })}
+        style={({ pressed }) => ({ height: 52, borderRadius: 26, backgroundColor: c.onPrimaryFill, alignItems: 'center', justifyContent: 'center', [endMargin]: art ? mk(84) * fit : 0, transform: [{ scale: pressed ? 0.97 : 1 }] })}
       >
-        <Text numberOfLines={1} style={[styles.go, { color: c.primaryFill, fontSize: mk(15) * fit }]}>{startsLesson ? 'יאללה, מתחילים' : 'המשך'}</Text>
+        <Text numberOfLines={1} style={[styles.go, { color: c.primaryFill, fontSize: fit < 1 ? 16 : 18 }]}>{startsLesson ? 'יאללה, מתחילים' : 'המשך'}</Text>
       </Pressable>
       {zoom.overlay}
     </View>
@@ -225,13 +225,15 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  k: { fontFamily: 'Heebo_700Bold', fontSize: mk(11), lineHeight: mk(16), textAlign: 'auto', writingDirection: 'rtl' },
-  h5: { fontFamily: 'Heebo_900Black', fontSize: mk(21), lineHeight: mk(28), marginTop: mk(2), letterSpacing: -0.4, textAlign: 'auto', writingDirection: 'rtl' },
-  say: { fontFamily: 'Heebo_600SemiBold', fontSize: mk(11), lineHeight: mk(16), marginTop: mk(12), textAlign: 'auto', writingDirection: 'rtl' },
-  ar: { fontFamily: 'NotoNaskhArabic_500Medium', fontSize: mk(30), lineHeight: mk(45), marginTop: mk(-2), writingDirection: 'rtl', flexShrink: 1, minWidth: 0 },
-  arLong: { fontSize: mk(22), lineHeight: mk(36), marginTop: mk(2) },
+  k: { fontFamily: 'Heebo_500Medium', fontSize: 14, lineHeight: 20, textAlign: 'auto', writingDirection: 'rtl' },
+  h5: { fontFamily: 'Heebo_800ExtraBold', fontSize: 28, lineHeight: 36, marginTop: 4, textAlign: 'auto', writingDirection: 'rtl' },
+  // A phone narrower than 390 (the art keeps its share of the width): one step down, so a two-word title fits a line.
+  h5Small: { fontSize: 24, lineHeight: 32 },
+  say: { fontFamily: 'Heebo_500Medium', fontSize: 14, lineHeight: 20, marginTop: 16, textAlign: 'auto', writingDirection: 'rtl' },
+  ar: { fontFamily: 'NotoNaskhArabic_500Medium', fontSize: mkFont(30), lineHeight: mkLine(45), marginTop: mk(-2), writingDirection: 'rtl', flexShrink: 1, minWidth: 0 },
+  arLong: { fontSize: mkFont(22), lineHeight: mkLine(36), marginTop: mk(2) },
   // Two forms side by side (كيفَك؟ / كيفِك؟) stay on one line beside the character.
-  arLonger: { fontSize: mk(18), lineHeight: mk(30), marginTop: mk(4) },
-  trw: { fontFamily: 'Heebo_500Medium', fontSize: mk(12), lineHeight: mk(17), textAlign: 'auto', writingDirection: 'rtl' },
-  go: { fontFamily: 'Heebo_900Black', fontSize: mk(15) },
+  arLonger: { fontSize: mkFont(18), lineHeight: mkLine(30), marginTop: mk(4) },
+  trw: { fontFamily: 'Heebo_500Medium', fontSize: 14, lineHeight: 20, textAlign: 'auto', writingDirection: 'rtl' },
+  go: { fontFamily: 'Heebo_700Bold', fontSize: 18 },
 });

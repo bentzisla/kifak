@@ -4,7 +4,7 @@ import { Fragment, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
-import { fonts, mk, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius, fonts, mk, useTheme } from '@/ui';
 
 import { ArabicBlock } from './ArabicBlock';
 import { rowFromRight } from './layout';
@@ -118,17 +118,17 @@ function Play({ ex, size }: { ex: TipExample; size: number }): ReactNode {
 
 const styles = StyleSheet.create({
   wrap: { gap: mk(7), alignSelf: 'stretch' },
-  table: { borderRadius: mk(14), paddingVertical: mk(4), paddingHorizontal: mk(8) },
+  table: { borderRadius: mkRadius(14), paddingVertical: mk(4), paddingHorizontal: mk(8) },
   hair: { height: StyleSheet.hairlineWidth * 2 },
   formRow: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(6), minHeight: mk(30), paddingVertical: mk(2) },
   formAr: { width: mk(56) },
   // A table with a two-word form ("بدّك شاي؟"): the mockup's column broke it over two lines.
   formArWide: { width: mk(84) },
-  formTr: { minWidth: mk(50), maxWidth: '45%', flexShrink: 1, fontFamily: fonts.fontUi[400], fontSize: mk(11), lineHeight: mk(15), textAlign: 'auto' },
+  formTr: { minWidth: mk(50), maxWidth: '45%', flexShrink: 1, fontFamily: fonts.fontUi[400], fontSize: mkFont(11), lineHeight: mkLine(15), textAlign: 'auto' },
   formMeaning: { flex: 1, minWidth: 0 },
-  meaning: { fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(14.5), textAlign: 'auto' },
-  meaningSmall: { fontFamily: fonts.fontUi[600], fontSize: mk(10.5), lineHeight: mk(13), textAlign: 'auto' },
-  sentence: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(8), borderRadius: mk(14), paddingVertical: mk(6), paddingHorizontal: mk(10) },
-  under: { fontFamily: fonts.fontUi[400], fontSize: mk(10.5), lineHeight: mk(14), textAlign: 'auto' },
+  meaning: { fontFamily: fonts.fontUi[800], fontSize: mkFont(12), lineHeight: mkLine(14.5), textAlign: 'auto' },
+  meaningSmall: { fontFamily: fonts.fontUi[600], fontSize: mkFont(10.5), lineHeight: mkLine(13), textAlign: 'auto' },
+  sentence: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(8), borderRadius: mkRadius(14), paddingVertical: mk(6), paddingHorizontal: mk(10) },
+  under: { fontFamily: fonts.fontUi[400], fontSize: mkFont(10.5), lineHeight: mkLine(14), textAlign: 'auto' },
   tri: { width: 0, height: 0, marginLeft: 2, borderStyle: 'solid', borderTopColor: 'transparent', borderBottomColor: 'transparent' },
 });

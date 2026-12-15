@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 
 import { appVersion, defaultPrefs, useAppStore, type UserPrefs } from "@/data";
-import { AppText, Button, Icon, Screen, fonts, mk, mockBg2, useTheme } from "@/ui";
+import { AppText, Button, Icon, Screen, fonts, mk, mkFont, mkLine, mkRadius, mockBg2, useTheme } from "@/ui";
 import { usageCopy } from "@/features/usage/copy";
 import { usageSendingAvailable } from "@/features/usage/usage";
 import { accountAvailable, useAccountStore } from "@/features/account";
@@ -129,9 +129,9 @@ export default function OnboardingScreen() {
         contentContainerStyle={{ flexGrow: 1, gap: mk(14), paddingTop: mk(12), paddingBottom: theme.space.s5 }}
       >
         {step === 0 && (
-          <View style={{ gap: mk(14) }}>
+          <View style={{ gap: 16, flex: 1, justifyContent: "center" }}>
             <SamiraCard />
-            <Text style={[styles.h, { color: c.text, textAlign: "center" }]} accessibilityRole="header">
+            <Text style={[styles.h, { color: c.text, textAlign: "center", marginTop: 8 }]} accessibilityRole="header">
               {"אהלן! אני סמירה.\nאיך קוראים לך?"}
             </Text>
             <TextInput
@@ -145,7 +145,7 @@ export default function OnboardingScreen() {
               textAlign="right"
               style={[styles.field, { borderColor: c.border, backgroundColor: c.bg, color: c.text }]}
             />
-            <Pressable testID="onb-which" accessibilityRole="button" accessibilityState={{ expanded: whichOpen }} onPress={() => setWhichOpen((v) => !v)} hitSlop={8}>
+            <Pressable testID="onb-which" accessibilityRole="button" accessibilityState={{ expanded: whichOpen }} onPress={() => setWhichOpen((v) => !v)} style={styles.skip}>
               <Text style={[styles.link, { color: c.primary }]}>איזו ערבית לומדים כאן?</Text>
             </Pressable>
             {whichOpen ? (
@@ -167,7 +167,7 @@ export default function OnboardingScreen() {
               איך לפנות אליך?
             </Text>
             <Text style={[styles.sub, { color: c.textSecondary }]}>בערבית פונים אחרת לגבר ולאישה. ככה זה יישמע:</Text>
-            <View style={{ flexDirection: "row", gap: mk(8) }}>
+            <View style={{ flexDirection: "row", gap: 12, marginTop: 8 }}>
               <AddressCard testID="gender-m" title="אליי בזכר" ar="شو بدّك؟" tr="שוּ בִּדַּכּ?" selected={gender === "m"} onPress={() => setGender("m")} />
               <AddressCard testID="gender-f" title="אליי בנקבה" ar="شو بدِّك؟" tr="שוּ בִּדִּכּ?" selected={gender === "f"} onPress={() => setGender("f")} />
             </View>
@@ -216,8 +216,8 @@ export default function OnboardingScreen() {
                 );
               })}
             </View>
-            <Text style={[styles.sub, { color: c.textSecondary, textAlign: "center" }]}>דקות. אפשר לשנות בכל רגע.</Text>
-            <GoalPaceNote testID="onb-goal-pace" minutes={goal} center />
+            <Text style={[styles.sub, { color: c.textSecondary, fontSize: 14, lineHeight: 20 }]}>דקות ביום. אפשר לשנות בכל רגע.</Text>
+            <GoalPaceNote testID="onb-goal-pace" minutes={goal} />
             <Group>
               <SwitchRow testID="onb-reminder" title="תזכורת יומית" value={remind} onChange={setRemind} />
               {remind ? (
@@ -258,7 +258,7 @@ export default function OnboardingScreen() {
         )}
       </ScrollView>
 
-      <View style={{ gap: theme.space.s2, paddingVertical: theme.space.s4 }}>
+      <View style={{ gap: 8, paddingTop: 12, paddingBottom: 16 }}>
         {failed && (
           <AppText testID="onb-error" variant="heSmall" color="error" style={{ textAlign: "center" }}>
             {"לא הצלחנו לשמור את ההגדרות. {נסה|נסי} שוב."}
@@ -339,21 +339,21 @@ const styles = StyleSheet.create({
   back: { paddingVertical: 4 },
   // The first step at the start (right), as the lesson's progress bar fills.
   segs: { flex: 1, flexDirection: rowFromRight, gap: mk(3) },
-  seg: { flex: 1, height: mk(4), borderRadius: mk(2) },
-  h: { fontFamily: fonts.fontUi[900], fontSize: mk(19), lineHeight: Math.round(mk(19) * 1.3), textAlign: "auto" },
-  sub: { fontFamily: fonts.fontUi[400], fontSize: mk(12.5), lineHeight: Math.round(mk(12.5) * 1.5), textAlign: "auto" },
-  hero: { height: mk(180), borderRadius: mk(22), overflow: "hidden", backgroundColor: "#F5D9A8" },
-  field: { minHeight: mk(46), borderRadius: mk(16), borderWidth: 1.5, paddingHorizontal: mk(14), fontFamily: fonts.fontUi[700], fontSize: mk(16), writingDirection: "rtl" },
-  link: { textAlign: "center", fontFamily: fonts.fontUi[800], fontSize: mk(12.5), lineHeight: mk(18), textDecorationLine: "underline" },
-  card: { flex: 1, alignItems: "center", gap: mk(2), borderRadius: mk(18), borderWidth: 1.5, paddingVertical: mk(14), paddingHorizontal: mk(8) },
-  cardTitle: { fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(17) },
-  cardAr: { fontFamily: fonts.fontAr[500], fontSize: mk(22), lineHeight: mk(36) },
-  cardTr: { fontFamily: fonts.fontUi[400], fontSize: mk(11), lineHeight: mk(15) },
-  word: { fontFamily: fonts.fontAr[700], fontSize: mk(44), lineHeight: mk(70), textAlign: "center" },
-  goal: { flex: 1, height: mk(56), borderRadius: mk(16), borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
-  goalText: { fontFamily: fonts.fontUi[900], fontSize: mk(20), lineHeight: mk(26) },
-  time: { borderRadius: mk(12), paddingHorizontal: mk(12), paddingVertical: mk(6), minHeight: 36, justifyContent: "center" },
-  timeText: { fontFamily: fonts.fontUi[700], fontSize: mk(13), lineHeight: mk(18) },
-  skip: { alignItems: "center", justifyContent: "center", minHeight: 40 },
-  skipText: { fontFamily: fonts.fontUi[800], fontSize: mk(12.5), lineHeight: mk(18) },
+  seg: { flex: 1, height: mk(4), borderRadius: mkRadius(2) },
+  h: { fontFamily: fonts.fontUi[800], fontSize: 24, lineHeight: 32, textAlign: "auto" },
+  sub: { fontFamily: fonts.fontUi[400], fontSize: 16, lineHeight: 24, textAlign: "auto" },
+  hero: { height: 240, borderRadius: 24, overflow: "hidden", backgroundColor: "#F5D9A8" },
+  field: { minHeight: 56, borderRadius: 16, borderWidth: 1.5, paddingHorizontal: 16, fontFamily: fonts.fontUi[500], fontSize: 18, writingDirection: "rtl" },
+  link: { textAlign: "center", fontFamily: fonts.fontUi[700], fontSize: 16, lineHeight: 24 },
+  card: { flex: 1, alignItems: "center", justifyContent: "center", gap: 4, minHeight: 168, borderRadius: 16, borderWidth: 1.5, paddingVertical: 20, paddingHorizontal: 12 },
+  cardTitle: { fontFamily: fonts.fontUi[700], fontSize: 16, lineHeight: 24, marginBottom: 4 },
+  cardAr: { fontFamily: fonts.fontAr[500], fontSize: mkFont(22), lineHeight: mkLine(36) },
+  cardTr: { fontFamily: fonts.fontUi[500], fontSize: 14, lineHeight: 20 },
+  word: { fontFamily: fonts.fontAr[700], fontSize: mkFont(44), lineHeight: mkLine(70), textAlign: "center" },
+  goal: { flex: 1, height: 64, borderRadius: 16, borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
+  goalText: { fontFamily: fonts.fontUi[800], fontSize: 24, lineHeight: 32 },
+  time: { borderRadius: mkRadius(12), paddingHorizontal: mk(12), paddingVertical: mk(6), minHeight: 36, justifyContent: "center" },
+  timeText: { fontFamily: fonts.fontUi[700], fontSize: mkFont(13), lineHeight: mkLine(18) },
+  skip: { alignItems: "center", justifyContent: "center", minHeight: 48 },
+  skipText: { fontFamily: fonts.fontUi[700], fontSize: 16, lineHeight: 24 },
 });

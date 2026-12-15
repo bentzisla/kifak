@@ -7,7 +7,7 @@ import { Pressable, RefreshControl, Text, View } from 'react-native';
 import { resolveGender } from '@app/core';
 
 import { getUnit, lexicon, useAppStore } from '@/data';
-import { AccentProvider, AppText, Button, Card, Icon, Screen, accentForUnit, fonts, light, mk, mockBg2, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AccentProvider, AppText, Button, Card, Icon, Screen, accentForUnit, fonts, light, mk, mockBg2, useTheme } from '@/ui';
 import { rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
 import { Choice } from '@/features/onboarding/Choice';
 
@@ -84,9 +84,9 @@ function Kpi({ value, label, testID }: { value: string; label: string; testID?: 
   const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   return (
-    <View style={{ flex: 1, backgroundColor: mockBg2(c, colorScheme), borderRadius: mk(16), padding: mk(8), alignItems: 'center' }} accessible accessibilityLabel={`${value} ${label}`} testID={testID}>
-      <Text numberOfLines={1} adjustsFontSizeToFit style={{ fontFamily: fonts.fontUi[900], fontSize: mk(20), lineHeight: mk(26), color: c.text, fontVariant: ['tabular-nums'] }}>{value}</Text>
-      <Text style={{ fontFamily: fonts.fontUi[600], fontSize: mk(11), lineHeight: mk(15), color: c.textSecondary, textAlign: 'center' }}>{label}</Text>
+    <View style={{ flex: 1, backgroundColor: mockBg2(c, colorScheme), borderRadius: mkRadius(16), padding: mk(8), alignItems: 'center' }} accessible accessibilityLabel={`${value} ${label}`} testID={testID}>
+      <Text numberOfLines={1} adjustsFontSizeToFit style={{ fontFamily: fonts.fontUi[900], fontSize: mkFont(20), lineHeight: mkLine(26), color: c.text, fontVariant: ['tabular-nums'] }}>{value}</Text>
+      <Text style={{ fontFamily: fonts.fontUi[600], fontSize: mkFont(11), lineHeight: mkLine(15), color: c.textSecondary, textAlign: 'center' }}>{label}</Text>
     </View>
   );
 }
@@ -103,9 +103,9 @@ function GreyAction({ title, onPress, disabled, testID, accessibilityLabel }: { 
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => ({ minHeight: mk(46), borderRadius: mk(23), alignItems: 'center', justifyContent: 'center', paddingHorizontal: mk(14), backgroundColor: mockBg2(c, colorScheme), opacity: disabled ? 0.6 : pressed ? 0.8 : 1 })}
+      style={({ pressed }) => ({ minHeight: mk(46), borderRadius: mkRadius(23), alignItems: 'center', justifyContent: 'center', paddingHorizontal: mk(14), backgroundColor: mockBg2(c, colorScheme), opacity: disabled ? 0.6 : pressed ? 0.8 : 1 })}
     >
-      <AppText style={{ fontFamily: fonts.fontUi[800], fontSize: mk(15), lineHeight: mk(20), color: c.text }}>{title}</AppText>
+      <AppText style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(15), lineHeight: mkLine(20), color: c.text }}>{title}</AppText>
     </Pressable>
   );
 }
@@ -120,12 +120,12 @@ function ArchAvatar({ name, userId, photoUrl, showPhoto }: { name: string; userI
     <View
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      style={{ width: w, height: h, borderTopLeftRadius: w / 2, borderTopRightRadius: w / 2, borderBottomLeftRadius: mk(14), borderBottomRightRadius: mk(14), overflow: 'hidden', alignItems: 'center', justifyContent: 'center', backgroundColor: avatarTone(userId) }}
+      style={{ width: w, height: h, borderTopLeftRadius: w / 2, borderTopRightRadius: w / 2, borderBottomLeftRadius: mkRadius(14), borderBottomRightRadius: mkRadius(14), overflow: 'hidden', alignItems: 'center', justifyContent: 'center', backgroundColor: avatarTone(userId) }}
     >
       {photo ? (
         <Image source={{ uri: photo }} style={{ width: w, height: h }} contentFit="cover" onError={() => setFailed(true)} />
       ) : (
-        <Text style={{ color: light.onPrimaryFill, fontFamily: fonts.fontUi[900], fontSize: mk(34), lineHeight: mk(44) }}>{initialsOf(name)}</Text>
+        <Text style={{ color: light.onPrimaryFill, fontFamily: fonts.fontUi[900], fontSize: mkFont(34), lineHeight: mkLine(44) }}>{initialsOf(name)}</Text>
       )}
     </View>
   );
@@ -147,12 +147,12 @@ function WhereBody({ keyWord, label }: { keyWord: string | null; label: string }
   const { theme } = useTheme();
   const c = theme.colors;
   return (
-    <View testID="friend-where" accessible accessibilityLabel={`${copy.profile.nowIn} ${label}`} style={{ minHeight: mk(44), borderRadius: mk(14), backgroundColor: c.primaryFill, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: mk(14), paddingVertical: mk(4), gap: mk(10) }}>
+    <View testID="friend-where" accessible accessibilityLabel={`${copy.profile.nowIn} ${label}`} style={{ minHeight: mk(44), borderRadius: mkRadius(14), backgroundColor: c.primaryFill, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: mk(14), paddingVertical: mk(4), gap: mk(10) }}>
       <View style={{ flex: 1 }}>
-        <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mk(11), lineHeight: mk(14), color: c.onPrimaryFill, opacity: 0.9, textAlign: textAlignStart }}>{copy.profile.nowIn}</Text>
-        <Text numberOfLines={1} style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13), lineHeight: mk(18), color: c.onPrimaryFill, textAlign: textAlignStart }}>{label}</Text>
+        <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mkFont(11), lineHeight: mkLine(14), color: c.onPrimaryFill, opacity: 0.9, textAlign: textAlignStart }}>{copy.profile.nowIn}</Text>
+        <Text numberOfLines={1} style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(13), lineHeight: mkLine(18), color: c.onPrimaryFill, textAlign: textAlignStart }}>{label}</Text>
       </View>
-      {keyWord ? <Text accessibilityLanguage="ar" numberOfLines={1} style={{ fontFamily: fonts.fontAr[500], fontSize: mk(22), lineHeight: mk(34), color: c.onPrimaryFill, writingDirection: 'rtl', maxWidth: '45%' }}>{keyWord}</Text> : null}
+      {keyWord ? <Text accessibilityLanguage="ar" numberOfLines={1} style={{ fontFamily: fonts.fontAr[500], fontSize: mkFont(22), lineHeight: mkLine(34), color: c.onPrimaryFill, writingDirection: 'rtl', maxWidth: '45%' }}>{keyWord}</Text> : null}
     </View>
   );
 }
@@ -165,12 +165,12 @@ function MonthSquares({ days }: { days: readonly ActivityDay[] }) {
   const rows = [days.slice(0, 10), days.slice(10, 20), days.slice(20, 30)];
   return (
     <View style={{ gap: mk(6) }} testID="friend-activity" accessible accessibilityLabel={copy.profile.activityA11y(n, days.length)}>
-      <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(16), color: c.text, textAlign: textAlignStart }}>{copy.profile.activity30Title}</Text>
+      <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(12), lineHeight: mkLine(16), color: c.text, textAlign: textAlignStart }}>{copy.profile.activity30Title}</Text>
       <View style={{ gap: mk(4) }}>
         {rows.map((row, r) => (
           <View key={r} style={{ flexDirection: rowFromRight, gap: mk(4) }}>
             {row.map((d) => (
-              <View key={d.day} style={{ flex: 1, aspectRatio: 1, borderRadius: mk(4), backgroundColor: d.active ? c.primaryFill : mockBg2(c, colorScheme) }} />
+              <View key={d.day} style={{ flex: 1, aspectRatio: 1, borderRadius: mkRadius(4), backgroundColor: d.active ? c.primaryFill : mockBg2(c, colorScheme) }} />
             ))}
           </View>
         ))}
@@ -431,11 +431,11 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
       <View style={{ gap: mk(12) }}>
         <View style={{ alignItems: 'center', gap: 2 }}>
           <ArchAvatar name={personInitialSource(data)} userId={data.id} photoUrl={full?.avatarUrl} showPhoto={showPhoto} />
-          <Text accessibilityRole="header" testID="friend-name" style={{ marginTop: mk(6), fontFamily: fonts.fontUi[900], fontSize: mk(20), lineHeight: mk(28), color: theme.colors.text, textAlign: 'center' }}>
+          <Text accessibilityRole="header" testID="friend-name" style={{ marginTop: mk(6), fontFamily: fonts.fontUi[900], fontSize: mkFont(20), lineHeight: mkLine(28), color: theme.colors.text, textAlign: 'center' }}>
             {name}
           </Text>
           {handleLine ? (
-            <Text testID="friend-handle" style={{ fontFamily: fonts.fontUi[500], fontSize: mk(12), lineHeight: mk(17), color: theme.colors.textSecondary, textAlign: 'center' }}>
+            <Text testID="friend-handle" style={{ fontFamily: fonts.fontUi[500], fontSize: mkFont(12), lineHeight: mkLine(17), color: theme.colors.textSecondary, textAlign: 'center' }}>
               {handleLine}
             </Text>
           ) : null}

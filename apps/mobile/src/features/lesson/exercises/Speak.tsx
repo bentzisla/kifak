@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { lexicon } from '@/data';
 import { voiceStore } from '@/data/voice';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { AppText, Button, mk, mockBg2, space, useTheme } from '@/ui';
+import { mkRadius,  AppText, Button, mk, mockBg2, space, useTheme } from '@/ui';
 
 import { answerCardSize } from '../answerCardSize';
 import { ArabicBlock } from '../components/ArabicBlock';
@@ -172,13 +172,13 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: space.s5, alignSelf: 'stretch' },
+  wrap: { gap: space.s5, alignSelf: 'stretch', flexGrow: 1, justifyContent: 'center', paddingBottom: 48 },
   card: { alignItems: 'center', gap: space.s3 },
   target: { alignItems: 'center', gap: space.s1, paddingTop: space.s3 },
   answerCard: { alignSelf: 'stretch' },
   questionCard: { alignItems: 'stretch', gap: space.s4 },
   label: { textAlign: 'center' },
   // The revealed answer in the mockup's quiet grey box (`.gbox`).
-  hint: { alignSelf: 'stretch', borderRadius: mk(18), padding: mk(12) },
+  hint: { alignSelf: 'stretch', borderRadius: mkRadius(18), padding: mk(12) },
   otherAnswer: { alignItems: 'center', gap: space.s1 },
 });

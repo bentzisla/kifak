@@ -1,7 +1,7 @@
 import type { FriendRow } from '@app/sync-protocol';
 import { Pressable, Text, View } from 'react-native';
 
-import { fonts, mk, space, useTheme } from '@/ui';
+import { mkFont, mkLine,  fonts, mk, space, useTheme } from '@/ui';
 import { endPadding, rowFromRight, startPadding, textAlignStart } from '@/features/lesson/components/layout';
 
 import { ltr } from '../account/format';
@@ -74,10 +74,10 @@ export function FriendListRow({
       >
         <PersonAvatar name={personInitialSource(row)} userId={row.id} size="md" photoUrl={row.avatarUrl} showPhoto />
         <View style={{ flex: 1, minWidth: 0 }}>
-          <Text numberOfLines={1} style={{ fontFamily: fonts.fontUi[700], fontSize: mk(14), lineHeight: mk(20), color: c.text, textAlign: textAlignStart }}>
+          <Text numberOfLines={1} style={{ fontFamily: fonts.fontUi[700], fontSize: mkFont(14), lineHeight: mkLine(20), color: c.text, textAlign: textAlignStart }}>
             {name}
           </Text>
-          <Text numberOfLines={1} testID={`friend-streak-${row.id}`} style={{ fontFamily: fonts.fontUi[400], fontSize: mk(11.5), lineHeight: mk(16), color: c.textSecondary, textAlign: textAlignStart }}>
+          <Text numberOfLines={1} testID={`friend-streak-${row.id}`} style={{ fontFamily: fonts.fontUi[400], fontSize: mkFont(11.5), lineHeight: mkLine(16), color: c.textSecondary, textAlign: textAlignStart }}>
             {sub}
           </Text>
           <View style={{ display: 'none' }}>

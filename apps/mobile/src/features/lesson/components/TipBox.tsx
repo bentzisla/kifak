@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { fonts, mk, mockBg2, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  fonts, mk, mockBg2, useTheme } from '@/ui';
 
 import { rowFromRight } from './layout';
 import { RichLine, RLM, markArabic } from './TipBody';
@@ -28,9 +28,9 @@ export function TipBox({ tag = 'כדאי לדעת', title, children, testID }: {
 }
 
 const styles = StyleSheet.create({
-  box: { borderRadius: mk(22), padding: mk(14), gap: mk(8), alignSelf: 'stretch' },
+  box: { borderRadius: mkRadius(22), padding: mk(14), gap: mk(8), alignSelf: 'stretch' },
   tag: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(6) },
-  dot: { width: mk(8), height: mk(8), borderRadius: mk(4), borderWidth: 1, borderColor: 'rgba(0,0,0,0.15)' },
-  tagText: { fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: mk(15) },
-  title: { fontFamily: fonts.fontUi[900], fontSize: mk(16), lineHeight: Math.round(mk(16) * 1.4) },
+  dot: { width: mk(8), height: mk(8), borderRadius: mkRadius(4), borderWidth: 1, borderColor: 'rgba(0,0,0,0.15)' },
+  tagText: { fontFamily: fonts.fontUi[800], fontSize: mkFont(11), lineHeight: mkLine(15) },
+  title: { fontFamily: fonts.fontUi[900], fontSize: mkFont(16), lineHeight: Math.round(mk(16) * 1.4) },
 });

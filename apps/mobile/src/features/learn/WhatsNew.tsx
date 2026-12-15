@@ -4,7 +4,7 @@ import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { appVersion, pendingWhatsNew, useAppStore, whatsNew, whatsNewItems } from '@/data';
-import { AppText, Button, SheetGrabber, SheetRise, fonts, mk, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, Button, SheetGrabber, SheetRise, fonts, mk, useTheme } from '@/ui';
 import { textAlignStart } from '@/features/lesson/components/layout';
 
 /**
@@ -50,13 +50,13 @@ export function WhatsNew() {
         <SheetRise
           testID="whats-new"
           accessibilityViewIsModal
-          style={{ backgroundColor: c.surfaceRaised, borderTopLeftRadius: mk(30), borderTopRightRadius: mk(30), paddingHorizontal: mk(16), paddingTop: mk(12), paddingBottom: mk(16) + insets.bottom, gap: mk(8), maxHeight: '85%', width: '100%', maxWidth: 560, alignSelf: 'center' }}
+          style={{ backgroundColor: c.surfaceRaised, borderTopLeftRadius: mkRadius(30), borderTopRightRadius: mkRadius(30), paddingHorizontal: mk(16), paddingTop: mk(12), paddingBottom: mk(16) + insets.bottom, gap: mk(8), maxHeight: '85%', width: '100%', maxWidth: 560, alignSelf: 'center' }}
         >
           <SheetGrabber />
           <View style={{ alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: mk(9), paddingVertical: mk(2), backgroundColor: c.mark }}>
-            <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mk(12), lineHeight: mk(17), letterSpacing: 0.5, color: c.onMark }}>{`גרסה ${appVersion.split('.').slice(0, 2).join('.')}`}</Text>
+            <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mkFont(12), lineHeight: mkLine(17), letterSpacing: 0.5, color: c.onMark }}>{`גרסה ${appVersion.split('.').slice(0, 2).join('.')}`}</Text>
           </View>
-          <AppText accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mk(19), lineHeight: mk(27), color: c.text, textAlign: textAlignStart }}>
+          <AppText accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mkFont(19), lineHeight: mkLine(27), color: c.text, textAlign: textAlignStart }}>
             מה חדש
           </AppText>
           {/* A long list scrolls inside the sheet; the button below always stays on screen (Ben, 1.9.68). */}
@@ -66,8 +66,8 @@ export function WhatsNew() {
                 const { title, body } = splitItem(heG(item, gender));
                 return (
                   <View key={item} testID="whats-new-item">
-                    {title ? <AppText style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13.5), lineHeight: mk(20), color: c.text, textAlign: textAlignStart }}>{title}</AppText> : null}
-                    <AppText style={{ fontFamily: fonts.fontUi[400], fontSize: mk(12.5), lineHeight: mk(18), color: c.textSecondary, textAlign: textAlignStart }}>{body}</AppText>
+                    {title ? <AppText style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(13.5), lineHeight: mkLine(20), color: c.text, textAlign: textAlignStart }}>{title}</AppText> : null}
+                    <AppText style={{ fontFamily: fonts.fontUi[400], fontSize: mkFont(12.5), lineHeight: mkLine(18), color: c.textSecondary, textAlign: textAlignStart }}>{body}</AppText>
                   </View>
                 );
               })}

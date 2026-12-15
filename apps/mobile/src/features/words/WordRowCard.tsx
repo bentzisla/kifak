@@ -1,7 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Card, fonts, mk, useTheme, type } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, Card, fonts, mk, useTheme, type } from '@/ui';
 
 import type { WordRow } from './learned';
 
@@ -23,7 +23,7 @@ function ArabicLine({ ar, small }: { ar: string; small?: boolean }) {
   const { theme } = useTheme();
   const scale = useAppStore((s) => s.prefs.arabicScale);
   // The mockup's `.wr .ar`: 21 pt on its 284 pt screen.
-  const base = small ? { fontFamily: type.arS.fontFamily, fontSize: type.arS.fontSize, lineHeight: type.arS.lineHeight } : { fontFamily: fonts.fontAr[500], fontSize: mk(21), lineHeight: mk(30.5) };
+  const base = small ? { fontFamily: type.arS.fontFamily, fontSize: type.arS.fontSize, lineHeight: type.arS.lineHeight } : { fontFamily: fonts.fontAr[500], fontSize: mkFont(21), lineHeight: mkLine(30.5) };
   return (
     <Text
       style={{
@@ -57,7 +57,7 @@ function PlayButton({ row, onPlay, enabled }: { row: WordRow; onPlay: () => void
       style={{
         width: mk(28),
         height: mk(28),
-        borderRadius: mk(14),
+        borderRadius: mkRadius(14),
         alignItems: 'center',
         justifyContent: 'center',
         // The mockup's list: a soft grey disc, no outline.
@@ -162,8 +162,8 @@ export function WordRowCard({ row, strength, arabicFirst, selfTest, revealed, on
   // transliteration on the second line, so six or seven words fit on a screen.
   // Arabic first (the mockups' list): "transliteration · Hebrew" under it.
   const second = arabicFirst ? (
-    <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto', fontSize: mk(12), lineHeight: mk(17) }}>
-      {row.heTranslit ? <AppText variant="trS" color="textSecondary" style={{ fontSize: mk(12), lineHeight: mk(17) }}>{`${row.heTranslit} · `}</AppText> : null}
+    <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto', fontSize: mkFont(12), lineHeight: mkLine(17) }}>
+      {row.heTranslit ? <AppText variant="trS" color="textSecondary" style={{ fontSize: mkFont(12), lineHeight: mkLine(17) }}>{`${row.heTranslit} · `}</AppText> : null}
       {row.he}
     </AppText>
   ) : (

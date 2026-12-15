@@ -6,7 +6,7 @@ import { Animated, Linking, Platform, Pressable, StyleSheet, Text, View, type La
 import { afterListening, micUsable, useArabicAudio, useMicPermission, useMicRecording } from '@/features/audio';
 import { useAppStore } from '@/data';
 import { getSpeechStatus, recordAttempt, useSpeechCheck, type SpeechCheck } from '@/features/speech';
-import { AppText, Button, Icon, fonts, mk, space, useReduceMotion, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, Button, Icon, fonts, mk, space, useReduceMotion, useTheme } from '@/ui';
 
 import { AudioButton } from './AudioButton';
 import { BarSlot, BarSlotLink } from './BottomBar';
@@ -956,11 +956,11 @@ const styles = StyleSheet.create({
   selfRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s4 },
   micCol: { alignItems: 'center', gap: mk(4) },
   wave: { flexDirection: 'row', alignItems: 'center', gap: mk(3), height: mk(30) },
-  waveBar: { width: mk(4), borderRadius: mk(2) },
+  waveBar: { width: mk(4), borderRadius: mkRadius(2) },
   micWrap: { width: mk(66) + 2 * mk(8) + 16, height: mk(66) + 2 * mk(8) + 16, alignItems: 'center', justifyContent: 'center' },
-  micRing: { position: 'absolute', width: mk(66), height: mk(66), borderRadius: mk(33), borderWidth: 4 },
+  micRing: { position: 'absolute', width: mk(66), height: mk(66), borderRadius: mkRadius(33), borderWidth: 4 },
   // The mockup's `.mic`: a 66 pt disc in the unit colour inside an 8 pt halo of it.
-  mic: { width: mk(66), height: mk(66), borderRadius: mk(33), alignItems: 'center', justifyContent: 'center' },
+  mic: { width: mk(66), height: mk(66), borderRadius: mkRadius(33), alignItems: 'center', justifyContent: 'center' },
   stopSquare: { width: 22, height: 22, borderRadius: 4 },
   heard: { alignItems: 'center', gap: space.s2, alignSelf: 'stretch' },
   heardLine: { flexDirection: rowFromRight, flexWrap: 'wrap', justifyContent: 'center', alignItems: 'baseline', columnGap: space.s2 },
@@ -974,8 +974,8 @@ const styles = StyleSheet.create({
   offer: { borderWidth: 1, borderRadius: 16, padding: space.s4, gap: space.s3, alignItems: 'center', alignSelf: 'stretch' },
   barButtons: { gap: space.s3 },
   okPill: { minHeight: 44, justifyContent: 'center' },
-  okInner: { borderRadius: mk(16), paddingHorizontal: mk(12), paddingVertical: mk(8) },
-  okText: { fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(16) },
+  okInner: { borderRadius: mkRadius(16), paddingHorizontal: mk(12), paddingVertical: mk(8) },
+  okText: { fontFamily: fonts.fontUi[800], fontSize: mkFont(12), lineHeight: mkLine(16) },
   barRow: { flexDirection: 'row', gap: space.s3 },
   barCell: { flex: 1 },
 });

@@ -3,7 +3,7 @@ import { ReactNode, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
-import { FocusPressable, Icon, mk, useTheme } from '@/ui';
+import { mkRadius,  FocusPressable, Icon, mk, useTheme } from '@/ui';
 
 import { AudioButton } from './AudioButton';
 import { alignStart, endEdge, rowFromRight } from './layout';
@@ -64,7 +64,7 @@ export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndex
         return (
           <View key={item.key} style={grid ? styles.cell : styles.row}>
             <FocusPressable
-              ringRadius={mk(16)}
+              ringRadius={mkRadius(16)}
               testID={`option-${i}`}
               accessibilityRole="radio"
               accessibilityState={{ selected: isSel, disabled: locked }}
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     minHeight: 54,
     borderWidth: 1.5,
     borderBottomWidth: 3.5,
-    borderRadius: mk(16),
+    borderRadius: mkRadius(16),
     paddingHorizontal: mk(14),
     paddingVertical: mk(10) - 1,
     justifyContent: 'center',

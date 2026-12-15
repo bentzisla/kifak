@@ -279,33 +279,33 @@ export const type = {
   // Hebrew UI styles
   heDisplay: {
     fontFamily: 'Heebo_800ExtraBold',
-    fontSize: 34,
-    lineHeight: 42,
+    fontSize: 32,
+    lineHeight: 40,
   },
   heH1: {
     fontFamily: 'Heebo_800ExtraBold',
-    fontSize: 26,
-    lineHeight: 32,
+    fontSize: 28,
+    lineHeight: 36,
   },
   heH2: {
-    fontFamily: 'Heebo_600SemiBold',
+    fontFamily: 'Heebo_700Bold',
     fontSize: 20,
-    lineHeight: 26,
+    lineHeight: 28,
   },
   heH3: {
-    fontFamily: 'Heebo_600SemiBold',
-    fontSize: 17,
+    fontFamily: 'Heebo_700Bold',
+    fontSize: 18,
     lineHeight: 24,
   },
   heBody: {
     fontFamily: 'Heebo_400Regular',
     fontSize: 16,
-    lineHeight: 26,
+    lineHeight: 24,
   },
   heBodyStrong: {
-    fontFamily: 'Heebo_600SemiBold',
+    fontFamily: 'Heebo_700Bold',
     fontSize: 16,
-    lineHeight: 26,
+    lineHeight: 24,
   },
   heButton: {
     fontFamily: 'Heebo_700Bold',
@@ -315,7 +315,7 @@ export const type = {
   heSmall: {
     fontFamily: 'Heebo_500Medium',
     fontSize: 14,
-    lineHeight: 22,
+    lineHeight: 20,
   },
   heCaption: {
     fontFamily: 'Heebo_500Medium',
@@ -324,15 +324,15 @@ export const type = {
   },
   // Stat numbers (Lesson Complete, Profile); add `fontVariant: ['tabular-nums']` where digits must align.
   heNumber: {
-    fontFamily: 'Heebo_600SemiBold',
+    fontFamily: 'Heebo_700Bold',
     fontSize: 32,
-    lineHeight: 38,
+    lineHeight: 40,
   },
   // The Hebrew prompt of an exercise.
   hePrompt: {
-    fontFamily: 'Heebo_600SemiBold',
-    fontSize: 21,
-    lineHeight: 30,
+    fontFamily: 'Heebo_700Bold',
+    fontSize: 20,
+    lineHeight: 28,
   },
 
   // Arabic content styles (§3.2), one step larger than before; line height stays ≥ 1.8× for vowelled text.
@@ -385,10 +385,10 @@ export const fonts = {
   fontUi: {
     400: 'Heebo_400Regular',
     500: 'Heebo_500Medium',
-    600: 'Heebo_600SemiBold',
+    600: 'Heebo_700Bold',
     700: 'Heebo_700Bold',
     800: 'Heebo_800ExtraBold',
-    900: 'Heebo_900Black',
+    900: 'Heebo_800ExtraBold',
   } as const,
   fontAr: {
     500: 'NotoNaskhArabic_500Medium',

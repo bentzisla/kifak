@@ -6,7 +6,7 @@ import { heG } from '@app/core';
 import { appVersion, contentDownloadsEnabled, whatsNew, WHATS_NEW_SETTINGS_VERSIONS, useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
 import type { AudioSpeed } from '@/data/deviceState';
 import { voiceStore } from '@/data/voice';
-import { AppText, Button, Icon, Screen, SegmentedControl, mk, useTheme } from '@/ui';
+import { AppText, Button, Icon, Screen, SegmentedControl, useTheme } from '@/ui';
 
 import { AccountCard } from '@/features/account/AccountCard';
 
@@ -217,15 +217,13 @@ export function SettingsScreen() {
       <Screen scroll>
         <View style={{ gap: theme.space.s5 }} testID="app-settings-screen">
           {/* The mockup's `.sethead h4`: a back chevron and the title on one line. */}
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: mk(8) }}>
-            <Pressable onPress={back} testID="app-settings-back" accessibilityRole="button" accessibilityLabel="אחורה" hitSlop={10} style={{ minWidth: 32, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
-              <View style={{ transform: [{ rotate: '-90deg' }] }}>
-                <Icon name="chevronDown" size={mk(20)} color="text" />
-              </View>
-            </Pressable>
-            <AppText variant="heDisplay" accessibilityRole="header" style={{ fontFamily: 'Heebo_900Black', fontSize: mk(24), lineHeight: mk(32), letterSpacing: -0.5 }}>
+          <View style={{ height: 56, justifyContent: 'center', alignItems: 'center' }}>
+            <AppText accessibilityRole="header" style={{ fontFamily: 'Heebo_700Bold', fontSize: 20, lineHeight: 28 }}>
               הגדרות
             </AppText>
+            <Pressable onPress={back} testID="app-settings-back" accessibilityRole="button" accessibilityLabel="אחורה" style={{ position: 'absolute', right: -12, top: 4, width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name="back" size={24} color="text" />
+            </Pressable>
           </View>
           <SettingsPreview />
           <AccountCard compact />

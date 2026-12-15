@@ -17,13 +17,16 @@ export function LessonHeader({
   onExplanation,
   done = 0,
   total = 0,
+  highlight = false,
 }: {
+  highlight?: boolean;
   ratio: number;
   onClose: () => void;
   onExplanation?: () => void;
   done?: number;
   total?: number;
 }) {
+  const { theme } = useTheme();
   return (
     <View style={styles.row}>
       <Pressable testID="close" accessibilityRole="button" accessibilityLabel="יציאה מהשיעור" onPress={onClose} style={styles.close}>
@@ -39,7 +42,9 @@ export function LessonHeader({
       {/* The mockup's `.lh`: the close mark, the segments, and the lightbulb at the far end. */}
       {onExplanation ? (
         <Pressable testID="last-explanation" accessibilityRole="button" accessibilityLabel="ההסבר האחרון" onPress={onExplanation} style={styles.close}>
-          <Icon name="lightbulb" size={26} color="textSecondary" />
+          <View style={[styles.bulb, highlight ? { backgroundColor: theme.colors.primarySoft } : null]}>
+            <Icon name="lightbulb" size={24} color={highlight ? 'primary' : 'textSecondary'} />
+          </View>
         </Pressable>
       ) : null}
     </View>
@@ -89,6 +94,7 @@ const styles = StyleSheet.create({
   segment: { flex: 1, borderRadius: radius.pill, overflow: 'hidden', flexDirection: rowFromRight },
   segmentFill: { height: '100%', borderRadius: radius.pill },
   row: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, height: 56, paddingHorizontal: space.gutter },
+  bulb: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   close: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   bar: { flex: 1, [endMargin]: space.s2 },
 });

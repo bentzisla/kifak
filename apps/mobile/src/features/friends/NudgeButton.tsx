@@ -1,6 +1,6 @@
 import { Pressable, Text } from 'react-native';
 
-import { Icon, fonts, mk, mockBg2, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  Icon, fonts, mk, mockBg2, useTheme } from '@/ui';
 
 import { rowFromRight } from '@/features/lesson/components/layout';
 
@@ -30,7 +30,7 @@ export function NudgeButton({ userId, state, name, onPress }: { userId: string; 
         flexDirection: rowFromRight,
         alignItems: 'center',
         gap: mk(4),
-        borderRadius: mk(14),
+        borderRadius: mkRadius(14),
         paddingVertical: mk(5),
         paddingHorizontal: mk(10),
         backgroundColor: mockBg2(c, colorScheme),
@@ -39,7 +39,7 @@ export function NudgeButton({ userId, state, name, onPress }: { userId: string; 
       })}
     >
       {sent ? null : <Icon name="hand" size={mk(15)} color="text" />}
-      <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(16), color: c.text }}>{sent ? nudgeCopy.sentToday : nudgeCopy.button}</Text>
+      <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(12), lineHeight: mkLine(16), color: c.text }}>{sent ? nudgeCopy.sentToday : nudgeCopy.button}</Text>
     </Pressable>
   );
 }

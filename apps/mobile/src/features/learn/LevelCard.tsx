@@ -6,7 +6,7 @@ import { Pressable, Text, View } from 'react-native';
 import { rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
 
 import { useAppStore } from '@/data';
-import { AppText, Card, Icon, fonts, mk, mockBg2, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, Card, Icon, fonts, mk, mockBg2, useTheme } from '@/ui';
 
 import { CAN_DO, formatMonths, formatPaceMinutes, IN_ISRAEL, iso, LADDER_NAME, levelGapText, MEANING } from './levelFormat';
 import { useLevel, type LearnerLevel } from './useLevel';
@@ -215,23 +215,23 @@ function LevelLadder({ material, proven, selected, onSelect }: { material: numbe
               gap: mk(10),
               paddingVertical: mk(7),
               paddingHorizontal: mk(6),
-              borderRadius: mk(18),
+              borderRadius: mkRadius(18),
               backgroundColor: isSelected ? c.bgSunken : 'transparent',
               opacity: pressed ? 0.7 : 1,
             })}
           >
-            <View style={{ width: mk(52), height: mk(52), borderRadius: mk(16), alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.primaryFill : mockBg2(c, colorScheme) }}>
-              <Text style={{ fontFamily: fonts.fontUi[900], fontSize: mk(lv.length > 2 ? 12 : 14), color: on ? c.onPrimaryFill : i < at ? c.text : c.textTertiary }}>{iso(lv)}</Text>
+            <View style={{ width: mk(52), height: mk(52), borderRadius: mkRadius(16), alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.primaryFill : mockBg2(c, colorScheme) }}>
+              <Text style={{ fontFamily: fonts.fontUi[900], fontSize: mkFont(lv.length > 2 ? 12 : 14), color: on ? c.onPrimaryFill : i < at ? c.text : c.textTertiary }}>{iso(lv)}</Text>
             </View>
             <View style={{ flex: 1, gap: 1 }}>
-              <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mk(12.5), lineHeight: mk(18), color: on || i < at ? c.text : c.textTertiary, textAlign: textAlignStart }}>
+              <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mkFont(12.5), lineHeight: mkLine(18), color: on || i < at ? c.text : c.textTertiary, textAlign: textAlignStart }}>
                 {LADDER_NAME[lv] ?? lv}
               </Text>
               {tags.map((t, k) => (
                 <Text
                   key={t}
                   testID={k === 0 && on ? 'level-here' : undefined}
-                  style={{ fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: mk(15), color: t.startsWith('למדת') ? c.primary : c.success, textAlign: textAlignStart }}
+                  style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(11), lineHeight: mkLine(15), color: t.startsWith('למדת') ? c.primary : c.success, textAlign: textAlignStart }}
                 >
                   {t}
                 </Text>

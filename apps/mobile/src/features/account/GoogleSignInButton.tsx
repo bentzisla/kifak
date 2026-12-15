@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { AppText, fonts, mk, useTheme } from '@/ui';
+import { mkFont, mkRadius,  AppText, fonts, mk, useTheme } from '@/ui';
 
 import { copy } from './copy';
 import { requestGoogleIdToken } from './google';
@@ -46,7 +46,7 @@ export function GoogleSignInButton({ onResult, loading = false, offline = false,
       style={({ pressed }) => ({
         // The mockup's `.btn` on white with a 1.5 pt line: a full pill, ink text.
         minHeight: mk(46),
-        borderRadius: mk(23),
+        borderRadius: mkRadius(23),
         paddingHorizontal: theme.space.s5,
         flexDirection: 'row',
         alignItems: 'center',
@@ -67,7 +67,7 @@ export function GoogleSignInButton({ onResult, loading = false, offline = false,
       ) : (
         <>
           <GoogleMark size={20} />
-          <AppText variant="heButton" maxFontSizeMultiplier={1.4} style={{ fontFamily: fonts.fontUi[800], fontSize: mk(15), color: theme.colors.text }}>
+          <AppText variant="heButton" maxFontSizeMultiplier={1.4} style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(15), color: theme.colors.text }}>
             {copy.google.cta}
           </AppText>
         </>
