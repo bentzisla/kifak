@@ -92,7 +92,9 @@ function Face({ cast, talking }: { cast: StoryCast; talking: boolean }) {
 }
 
 /** The opening card: who is in the scene (their figures on a stage), the title and the scene. No Arabic is played yet. */
-export function StoryIntro({ titleHe, sceneHe, cast }: { titleHe: string; sceneHe: string; cast: StoryCast[] }) {
+/** `speaking`: while the story plays with no text, the character whose line is playing stays bright and the others fade,
+ * so the learner sees who talks (review of 1.10.99: the screen showed only a counter). The narrator dims no one. */
+export function StoryIntro({ titleHe, sceneHe, cast, speaking }: { titleHe: string; sceneHe: string; cast: StoryCast[]; speaking?: string | null }) {
   const { theme } = useTheme();
   const c = theme.colors;
   const withDescriptions = cast.length <= 2;
@@ -103,7 +105,7 @@ export function StoryIntro({ titleHe, sceneHe, cast }: { titleHe: string; sceneH
           {cast.map((ch) => {
             const art = characterImages(ch.id, 'idle');
             return (
-              <View key={ch.id} style={styles.figure}>
+              <View key={ch.id} style={[styles.figure, speaking && speaking !== ch.id && cast.some((x) => x.id === speaking) ? { opacity: 0.35 } : null]}>
                 {art ? (
                   <Image source={art.full} style={styles.figureArt} contentFit="contain" contentPosition="bottom" transition={0} accessible={false} />
                 ) : (

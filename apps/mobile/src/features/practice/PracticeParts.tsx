@@ -5,7 +5,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { lexicon, readingLessons, reviewStatesOf, soundLessons, useAppStore } from '@/data';
-import { AppText, Button, Icon, fonts, mk, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, Button, Icon, fonts, mk, useTheme } from '@/ui';
 import { textAlignStart } from '@/features/lesson/components/layout';
 
 /** ~20 seconds per exercise, 1.2 exercises per item, rounded up. */
@@ -55,11 +55,11 @@ export function ReviewCard() {
     <View testID="practice-hero" style={{ gap: mk(6) }}>
       {/* The mockup's `.rev`: the title in bold 13, the count beside it in grey 11.5. */}
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: mk(8), flexWrap: 'wrap', paddingHorizontal: mk(4) }}>
-        <AppText variant="heBody" testID={allDone ? 'practice-done' : undefined} style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13), lineHeight: mk(19) }}>
+        <AppText variant="heBody" testID={allDone ? 'practice-done' : undefined} style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(13), lineHeight: mkLine(19) }}>
           {title}
         </AppText>
         {!none && !allDone ? (
-          <AppText variant="heSmall" color="textSecondary" testID="practice-count" style={{ fontSize: mk(11.5), lineHeight: mk(17) }}>
+          <AppText variant="heSmall" color="textSecondary" testID="practice-count" style={{ fontSize: mkFont(11.5), lineHeight: mkLine(17) }}>
             {countText}
           </AppText>
         ) : null}
@@ -118,8 +118,8 @@ function FadingWords() {
       {words.map((w) => {
         const bars = Math.max(1, Math.min(4, Math.ceil(w.r * 4)));
         return (
-          <View key={w.id} style={{ flex: 1, borderRadius: mk(14), borderWidth: 1, borderColor: c.border, paddingHorizontal: mk(8), paddingVertical: mk(6), alignItems: 'center' }}>
-            <Text numberOfLines={1} adjustsFontSizeToFit accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mk(17), lineHeight: mk(25.5), color: c.text, writingDirection: 'rtl' }}>
+          <View key={w.id} style={{ flex: 1, borderRadius: mkRadius(14), borderWidth: 1, borderColor: c.border, paddingHorizontal: mk(8), paddingVertical: mk(6), alignItems: 'center' }}>
+            <Text numberOfLines={1} adjustsFontSizeToFit accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mkFont(17), lineHeight: mkLine(25.5), color: c.text, writingDirection: 'rtl' }}>
               {resolveGender(lexicon[w.id]!.text, gender).ar}
             </Text>
             <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: mk(2), height: mk(10) }} accessibilityLabel={`חוזק ${bars} מתוך 4`}>
@@ -186,7 +186,7 @@ function LessonListCard(props: {
   if (props.lessons.length === 0) return null;
   const doneCount = props.lessons.filter((l) => props.done(l.id)).length;
   return (
-    <View style={{ borderRadius: mk(18), borderWidth: 1, borderColor: c.border, overflow: 'hidden' }}>
+    <View style={{ borderRadius: mkRadius(18), borderWidth: 1, borderColor: c.border, overflow: 'hidden' }}>
       <Pressable
         testID={`${props.idPrefix}-toggle`}
         accessibilityRole="button"
@@ -197,10 +197,10 @@ function LessonListCard(props: {
       >
         <Icon name={props.icon} size={mk(18)} color="textSecondary" />
         <View style={{ flex: 1, minWidth: 0 }}>
-          <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13.5), lineHeight: mk(19), color: c.text, textAlign: textAlignStart }}>{props.title}</Text>
-          {open ? <Text style={{ fontFamily: fonts.fontUi[400], fontSize: mk(11.5), lineHeight: mk(16), color: c.textSecondary, textAlign: textAlignStart }}>{props.note}</Text> : null}
+          <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(13.5), lineHeight: mkLine(19), color: c.text, textAlign: textAlignStart }}>{props.title}</Text>
+          {open ? <Text style={{ fontFamily: fonts.fontUi[400], fontSize: mkFont(11.5), lineHeight: mkLine(16), color: c.textSecondary, textAlign: textAlignStart }}>{props.note}</Text> : null}
         </View>
-        <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(16), color: c.textSecondary }}>{open ? 'סגירה' : `${doneCount} מתוך ${props.lessons.length} ‹`}</Text>
+        <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(12), lineHeight: mkLine(16), color: c.textSecondary }}>{open ? 'סגירה' : `${doneCount} מתוך ${props.lessons.length} ‹`}</Text>
       </Pressable>
       {open
         ? props.lessons.map((l, i) => {

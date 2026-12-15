@@ -3,7 +3,7 @@ import { Pressable, View } from 'react-native';
 
 import { Divider } from '@/features/profile/parts';
 import { startEdge } from '@/features/lesson/components/layout';
-import { AppText, Button, Card, Icon, fonts, mk, useTheme, type IconName } from '@/ui';
+import { mkFont, mkLine,  AppText, Button, Card, Icon, fonts, mk, useTheme, type IconName } from '@/ui';
 
 import { AccountIcon, type AccountIconName } from './AccountIcon';
 import { copy } from './copy';
@@ -15,7 +15,7 @@ export function BackRow({ onPress, testID, title }: { onPress: () => void; testI
     // The mockup's sub-screen header: the name centred in heavy type, the back mark at the right edge pointing right (I56).
     return (
       <View style={{ height: mk(44), justifyContent: 'center', alignItems: 'center' }}>
-        <AppText accessibilityRole="header" style={{ fontFamily: fonts.fontUi[800], fontSize: mk(14), lineHeight: mk(20) }}>
+        <AppText accessibilityRole="header" style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(14), lineHeight: mkLine(20) }}>
           {title}
         </AppText>
         <Pressable

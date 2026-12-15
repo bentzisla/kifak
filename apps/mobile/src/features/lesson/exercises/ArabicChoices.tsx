@@ -53,7 +53,7 @@ export function TranslateSelect({ exercise, ...rest }: ExerciseProps<'translate_
   return (
     <View style={styles.wrap}>
       <Prompt>{rest.readingDrill ? 'איך כותבים:' : 'איך אומרים:'}</Prompt>
-      <GlossableHebrew text={exercise.promptHe} variant="heH2" style={{ textAlign: 'auto' }} />
+      <GlossableHebrew text={exercise.promptHe} variant="heH2" style={{ textAlign: 'auto', fontFamily: 'Heebo_800ExtraBold', fontSize: 28, lineHeight: 36, marginTop: -8 }} />
       <ArabicChoices options={exercise.options} answer={exercise.answer} bothForms {...rest} />
     </View>
   );

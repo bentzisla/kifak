@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { course, getUnit, lexicon, useAppStore } from '@/data';
 import { unitNumbers } from '@/features/profile/voiceCopy';
-import { AccentProvider, AppText, Button, Icon, accentForUnit, fonts, mk, mockBg2, space, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AccentProvider, AppText, Button, Icon, accentForUnit, fonts, mk, mockBg2, space, useTheme } from '@/ui';
 
 import { rowFromRight, startEdge } from './layout';
 
@@ -136,18 +136,18 @@ function UnitHero({ unitId }: { unitId: string }) {
 const styles = StyleSheet.create({
   safe: { flex: 1 },
   header: { height: mk(44), justifyContent: 'center', alignItems: 'center', paddingHorizontal: space.gutter },
-  headerTitle: { fontFamily: fonts.fontUi[800], fontSize: mk(14), lineHeight: mk(20) },
+  headerTitle: { fontFamily: fonts.fontUi[800], fontSize: mkFont(14), lineHeight: mkLine(20) },
   back: { position: 'absolute', [startEdge]: space.gutter, top: 0, bottom: 0, justifyContent: 'center' },
   scroll: { paddingHorizontal: space.gutter, paddingTop: mk(10), paddingBottom: space.s6, gap: mk(12) },
-  hero: { flexDirection: rowFromRight, alignItems: 'center', borderRadius: mk(22), paddingHorizontal: mk(18), paddingVertical: mk(22), gap: mk(12) },
-  heroKicker: { fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: mk(15), opacity: 0.85, textAlign: 'auto' },
-  heroTitle: { fontFamily: fonts.fontUi[900], fontSize: mk(19), lineHeight: mk(25), textAlign: 'auto' },
-  heroAr: { fontFamily: fonts.fontAr[700], fontSize: mk(34), lineHeight: mk(52) },
-  heading: { fontFamily: fonts.fontUi[900], fontSize: mk(18), lineHeight: Math.round(mk(18) * 1.3), textAlign: 'auto' },
-  sub: { fontFamily: fonts.fontUi[400], fontSize: mk(12.5), lineHeight: Math.round(mk(12.5) * 1.55), textAlign: 'auto' },
+  hero: { flexDirection: rowFromRight, alignItems: 'center', borderRadius: mkRadius(22), paddingHorizontal: mk(18), paddingVertical: mk(22), gap: mk(12) },
+  heroKicker: { fontFamily: fonts.fontUi[800], fontSize: mkFont(11), lineHeight: mkLine(15), opacity: 0.85, textAlign: 'auto' },
+  heroTitle: { fontFamily: fonts.fontUi[900], fontSize: mkFont(19), lineHeight: mkLine(25), textAlign: 'auto' },
+  heroAr: { fontFamily: fonts.fontAr[700], fontSize: mkFont(34), lineHeight: mkLine(52) },
+  heading: { fontFamily: fonts.fontUi[900], fontSize: mkFont(18), lineHeight: Math.round(mk(18) * 1.3), textAlign: 'auto' },
+  sub: { fontFamily: fonts.fontUi[400], fontSize: mkFont(12.5), lineHeight: Math.round(mk(12.5) * 1.55), textAlign: 'auto' },
   stats: { flexDirection: rowFromRight, gap: mk(8) },
-  stat: { flex: 1, borderRadius: mk(16), paddingVertical: mk(12), alignItems: 'center', gap: 2 },
-  statValue: { fontFamily: fonts.fontUi[900], fontSize: mk(20), lineHeight: mk(26) },
-  statLabel: { fontFamily: fonts.fontUi[700], fontSize: mk(11), lineHeight: mk(15) },
+  stat: { flex: 1, borderRadius: mkRadius(16), paddingVertical: mk(12), alignItems: 'center', gap: 2 },
+  statValue: { fontFamily: fonts.fontUi[900], fontSize: mkFont(20), lineHeight: mkLine(26) },
+  statLabel: { fontFamily: fonts.fontUi[700], fontSize: mkFont(11), lineHeight: mkLine(15) },
   bottom: { paddingHorizontal: space.gutter, paddingBottom: space.s5, paddingTop: space.s3 },
 });

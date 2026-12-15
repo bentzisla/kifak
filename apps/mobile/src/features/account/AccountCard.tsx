@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Card, Icon, fonts, mk, mockBg2, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, Card, Icon, fonts, mk, mockBg2, useTheme } from '@/ui';
 
 import { personInitialSource, personName } from '@/features/friends/display';
 
@@ -73,7 +73,7 @@ export function AccountCard({ compact = false }: { compact?: boolean } = {}) {
           gap: mk(10),
           paddingVertical: mk(10),
           paddingHorizontal: mk(12),
-          borderRadius: mk(18),
+          borderRadius: mkRadius(18),
           backgroundColor: mockBg2(c, colorScheme),
           opacity: unavailable ? 0.7 : pressed ? 0.8 : 1,
         })}
@@ -82,17 +82,17 @@ export function AccountCard({ compact = false }: { compact?: boolean } = {}) {
           style={{
             width: mk(40),
             height: mk(46),
-            borderTopLeftRadius: mk(20),
-            borderTopRightRadius: mk(20),
-            borderBottomLeftRadius: mk(8),
-            borderBottomRightRadius: mk(8),
+            borderTopLeftRadius: mkRadius(20),
+            borderTopRightRadius: mkRadius(20),
+            borderBottomLeftRadius: mkRadius(8),
+            borderBottomRightRadius: mkRadius(8),
             backgroundColor: signedIn ? c.primaryFill : c.primarySoft,
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
           {initial ? (
-            <AppText variant="heH3" style={{ color: c.onPrimaryFill, fontFamily: fonts.fontUi[900], fontSize: mk(18), lineHeight: mk(24) }}>
+            <AppText variant="heH3" style={{ color: c.onPrimaryFill, fontFamily: fonts.fontUi[900], fontSize: mkFont(18), lineHeight: mkLine(24) }}>
               {initial}
             </AppText>
           ) : (
@@ -100,15 +100,15 @@ export function AccountCard({ compact = false }: { compact?: boolean } = {}) {
           )}
         </View>
         <View style={{ flex: 1, minWidth: 0 }}>
-          <AppText variant="heH3" color={unavailable ? 'textSecondary' : 'text'} style={{ fontFamily: fonts.fontUi[800], fontSize: mk(14), lineHeight: mk(19) }}>
+          <AppText variant="heH3" color={unavailable ? 'textSecondary' : 'text'} style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(14), lineHeight: mkLine(19) }}>
             {title}
           </AppText>
-          <AppText variant="heSmall" color="textSecondary" style={{ fontSize: mk(11.5), lineHeight: mk(16) }}>
+          <AppText variant="heSmall" color="textSecondary" style={{ fontSize: mkFont(11.5), lineHeight: mkLine(16) }}>
             {body}
           </AppText>
         </View>
         {unavailable ? null : (
-          <AppText variant="heSmall" color="textSecondary" style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13) }}>
+          <AppText variant="heSmall" color="textSecondary" style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(13) }}>
             ‹
           </AppText>
         )}

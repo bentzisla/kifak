@@ -9,7 +9,7 @@ import { course, getLesson, getUnit, useAppStore } from '@/data';
 import { useArabicAudio } from '@/features/audio';
 import { RichLine } from '@/features/lesson/components/TipBody';
 import { rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
-import { AccentProvider, SheetGrabber, accents, fonts, light, mk, mockBg2, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AccentProvider, SheetGrabber, accents, fonts, light, mk, mockBg2, useTheme } from '@/ui';
 
 /** The 28 letters of the alphabet in their order, as the mockup's grid lists them. */
 export const ALPHABET = ['ا', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'ه', 'و', 'ي'] as const;
@@ -149,14 +149,14 @@ function LetterSheet({ letter, card, onClose, bg2 }: { letter: string; card: Let
             <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
               {card ? (
                 <>
-                  <RichLine line={card.titleHe} variant="heBody" style={{ fontFamily: fonts.fontUi[900], fontSize: mk(16), lineHeight: mk(22) }} />
+                  <RichLine line={card.titleHe} variant="heBody" style={{ fontFamily: fonts.fontUi[900], fontSize: mkFont(16), lineHeight: mkLine(22) }} />
                   {/* The whole explanation: cut at three lines it ended in "…" mid-sentence (Ben's report on 1.10.49, 2026-11-20). */}
-                  <Text style={{ fontFamily: fonts.fontUi[400], fontSize: mk(11.5), lineHeight: mk(17), color: c.textSecondary, textAlign: textAlignStart }}>
+                  <Text style={{ fontFamily: fonts.fontUi[400], fontSize: mkFont(11.5), lineHeight: mkLine(17), color: c.textSecondary, textAlign: textAlignStart }}>
                     {card.bodyHe.replace(/\{ar:([^}]*)\}/g, '$1').replace(/\{b:([^}]*)\}/g, '$1')}
                   </Text>
                 </>
               ) : (
-                <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mk(13), lineHeight: mk(19), color: c.textSecondary, textAlign: textAlignStart }}>
+                <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mkFont(13), lineHeight: mkLine(19), color: c.textSecondary, textAlign: textAlignStart }}>
                   האות הזאת תגיע בהמשך מסלול הקריאה.
                 </Text>
               )}
@@ -217,26 +217,26 @@ const GAP = mk(5);
 
 const styles = StyleSheet.create({
   grid: { flexDirection: rowFromRight, flexWrap: 'wrap', gap: GAP },
-  cell: { width: 40, aspectRatio: 1, borderRadius: mk(10), alignItems: 'center', justifyContent: 'center' },
-  cellAr: { fontFamily: fonts.fontAr[500], fontSize: mk(19), lineHeight: mk(30) },
+  cell: { width: 40, aspectRatio: 1, borderRadius: mkRadius(10), alignItems: 'center', justifyContent: 'center' },
+  cellAr: { fontFamily: fonts.fontAr[500], fontSize: mkFont(19), lineHeight: mkLine(30) },
   legend: { flexDirection: rowFromRight, justifyContent: 'center', gap: mk(10), marginTop: mk(4) },
   legendItem: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(4) },
   legendSwatch: { width: mk(9), height: mk(9), borderRadius: 3 },
-  legendText: { fontFamily: fonts.fontUi[400], fontSize: mk(10.5), lineHeight: mk(14) },
-  sheet: { borderTopLeftRadius: mk(28), borderTopRightRadius: mk(28), paddingTop: mk(6), paddingHorizontal: mk(16), gap: mk(8) },
+  legendText: { fontFamily: fonts.fontUi[400], fontSize: mkFont(10.5), lineHeight: mkLine(14) },
+  sheet: { borderTopLeftRadius: mkRadius(28), borderTopRightRadius: mkRadius(28), paddingTop: mk(6), paddingHorizontal: mk(16), gap: mk(8) },
   shadow: { shadowColor: '#000', shadowOpacity: 0.14, shadowRadius: 34, shadowOffset: { width: 0, height: -10 }, elevation: 16 },
   lc1: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(12) },
-  big: { width: mk(70), height: mk(70), borderRadius: mk(20), alignItems: 'center', justifyContent: 'center' },
-  bigAr: { fontFamily: fonts.fontAr[500], fontSize: mk(52), lineHeight: mk(80) },
-  play: { width: mk(34), height: mk(34), borderRadius: mk(17), alignItems: 'center', justifyContent: 'center' },
+  big: { width: mk(70), height: mk(70), borderRadius: mkRadius(20), alignItems: 'center', justifyContent: 'center' },
+  bigAr: { fontFamily: fonts.fontAr[500], fontSize: mkFont(52), lineHeight: mkLine(80) },
+  play: { width: mk(34), height: mk(34), borderRadius: mkRadius(17), alignItems: 'center', justifyContent: 'center' },
   tri: { width: 0, height: 0, marginLeft: 2, borderStyle: 'solid', borderTopWidth: 5, borderBottomWidth: 5, borderLeftWidth: 8, borderTopColor: 'transparent', borderBottomColor: 'transparent' },
   forms: { flexDirection: rowFromRight, gap: mk(6) },
-  form: { flex: 1, borderRadius: mk(12), paddingVertical: mk(4), alignItems: 'center' },
-  formAr: { fontFamily: fonts.fontAr[500], fontSize: mk(26), lineHeight: mk(38) },
-  small: { fontFamily: fonts.fontUi[400], fontSize: mk(10), lineHeight: mk(14) },
+  form: { flex: 1, borderRadius: mkRadius(12), paddingVertical: mk(4), alignItems: 'center' },
+  formAr: { fontFamily: fonts.fontAr[500], fontSize: mkFont(26), lineHeight: mkLine(38) },
+  small: { fontFamily: fonts.fontUi[400], fontSize: mkFont(10), lineHeight: mkLine(14) },
   rwords: { flexDirection: rowFromRight, gap: mk(6) },
-  rword: { flex: 1, borderRadius: mk(12), borderWidth: 1, paddingVertical: mk(3), alignItems: 'center' },
-  rwordAr: { fontFamily: fonts.fontAr[500], fontSize: mk(20), lineHeight: mk(30) },
-  btn: { height: mk(46), borderRadius: mk(23), alignItems: 'center', justifyContent: 'center', marginTop: mk(2) },
-  btnText: { fontFamily: fonts.fontUi[800], fontSize: mk(15), lineHeight: mk(20) },
+  rword: { flex: 1, borderRadius: mkRadius(12), borderWidth: 1, paddingVertical: mk(3), alignItems: 'center' },
+  rwordAr: { fontFamily: fonts.fontAr[500], fontSize: mkFont(20), lineHeight: mkLine(30) },
+  btn: { height: mk(46), borderRadius: mkRadius(23), alignItems: 'center', justifyContent: 'center', marginTop: mk(2) },
+  btnText: { fontFamily: fonts.fontUi[800], fontSize: mkFont(15), lineHeight: mkLine(20) },
 });

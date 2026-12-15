@@ -1,7 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { fonts, mk, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  fonts, mk, useTheme } from '@/ui';
 import { rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
 
 import { PersonAvatar } from '../account/PersonAvatar';
@@ -32,12 +32,12 @@ export function IncomingNudge() {
   return (
     <View
       testID="friends-nudge"
-      style={{ flexDirection: rowFromRight, alignItems: 'center', gap: mk(10), borderRadius: mk(18), paddingVertical: mk(10), paddingHorizontal: mk(12), backgroundColor: TINT[colorScheme] }}
+      style={{ flexDirection: rowFromRight, alignItems: 'center', gap: mk(10), borderRadius: mkRadius(18), paddingVertical: mk(10), paddingHorizontal: mk(12), backgroundColor: TINT[colorScheme] }}
     >
       <PersonAvatar name={personInitialSource(newest.from)} userId={newest.from.id} size="md" photoUrl={newest.from.avatarUrl} showPhoto />
       <View style={{ flex: 1, minWidth: 0 }} accessible accessibilityLabel={`${head}. ${message}`}>
-        <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mk(13), lineHeight: mk(18), color: c.text, textAlign: textAlignStart }}>{[head]}</Text>
-        <Text numberOfLines={2} style={{ fontFamily: fonts.fontUi[400], fontSize: mk(12), lineHeight: mk(17), color: c.textSecondary, textAlign: textAlignStart }}>
+        <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mkFont(13), lineHeight: mkLine(18), color: c.text, textAlign: textAlignStart }}>{[head]}</Text>
+        <Text numberOfLines={2} style={{ fontFamily: fonts.fontUi[400], fontSize: mkFont(12), lineHeight: mkLine(17), color: c.textSecondary, textAlign: textAlignStart }}>
           {[`"${message}"`]}
         </Text>
       </View>
@@ -46,9 +46,9 @@ export function IncomingNudge() {
         accessibilityRole="button"
         onPress={() => void useFriendsStore.getState().dismissNudges()}
         hitSlop={8}
-        style={({ pressed }) => ({ borderRadius: mk(14), paddingVertical: mk(5), paddingHorizontal: mk(12), backgroundColor: c.text, transform: [{ scale: pressed ? 0.96 : 1 }] })}
+        style={({ pressed }) => ({ borderRadius: mkRadius(14), paddingVertical: mk(5), paddingHorizontal: mk(12), backgroundColor: c.text, transform: [{ scale: pressed ? 0.96 : 1 }] })}
       >
-        <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(16), color: c.bg }}>תודה</Text>
+        <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(12), lineHeight: mkLine(16), color: c.bg }}>תודה</Text>
       </Pressable>
     </View>
   );

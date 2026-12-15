@@ -5,7 +5,7 @@ import { TextInput, View } from 'react-native';
 import { useAppStore } from '@/data';
 import { lightHaptic } from '@/features/lesson/haptics';
 import { textAlignStart } from '@/features/lesson/components/layout';
-import { AppText, Button, FocusPressable, fonts, mk, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, Button, FocusPressable, fonts, mk, useTheme } from '@/ui';
 
 import { nudgeCopy, nudgeFailureText, nudgeOptions, type FixedNudge } from './nudgeCopy';
 import { Overlay } from './parts';
@@ -54,12 +54,12 @@ export function NudgeSheet({ visible, userId, name, onClose }: { visible: boolea
 
   return (
     <Overlay visible={visible} placement="bottom" onClose={onClose} dismissable={!busy} scroll testID="nudge-sheet">
-      <AppText accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mk(18), lineHeight: mk(26), color: c.text, textAlign: textAlignStart }}>
+      <AppText accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mkFont(18), lineHeight: mkLine(26), color: c.text, textAlign: textAlignStart }}>
         {nudgeCopy.sheetTitle(name)}
       </AppText>
       {customUnlocked ? (
-        <View style={{ borderRadius: mk(16), borderWidth: 2, borderColor: usingCustom ? c.text : c.border, paddingHorizontal: mk(12), paddingVertical: mk(8), gap: 2 }}>
-          <AppText style={{ fontFamily: fonts.fontUi[800], fontSize: mk(10.5), lineHeight: mk(14), color: c.textTertiary, textAlign: textAlignStart }}>{nudgeCopy.customLabel}</AppText>
+        <View style={{ borderRadius: mkRadius(16), borderWidth: 2, borderColor: usingCustom ? c.text : c.border, paddingHorizontal: mk(12), paddingVertical: mk(8), gap: 2 }}>
+          <AppText style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(10.5), lineHeight: mkLine(14), color: c.textTertiary, textAlign: textAlignStart }}>{nudgeCopy.customLabel}</AppText>
           <TextInput
             testID="nudge-custom"
             value={custom}
@@ -74,7 +74,7 @@ export function NudgeSheet({ visible, userId, name, onClose }: { visible: boolea
               minHeight: mk(24),
               padding: 0,
               fontFamily: fonts.fontUi[400],
-              fontSize: mk(13.5),
+              fontSize: mkFont(13.5),
               color: c.text,
               textAlign: 'auto',
               writingDirection: 'auto',
@@ -88,7 +88,7 @@ export function NudgeSheet({ visible, userId, name, onClose }: { visible: boolea
           return (
             <FocusPressable
               key={option.id}
-              ringRadius={mk(14)}
+              ringRadius={mkRadius(14)}
               testID={`nudge-option-${option.id}`}
               accessibilityRole="radio"
               accessibilityState={{ selected: on, checked: on }}
@@ -99,7 +99,7 @@ export function NudgeSheet({ visible, userId, name, onClose }: { visible: boolea
                 lightHaptic();
               }}
               style={({ pressed }) => ({
-                borderRadius: mk(14),
+                borderRadius: mkRadius(14),
                 borderWidth: on ? 2 : 1,
                 borderColor: on ? c.text : c.border,
                 paddingHorizontal: on ? mk(12) - 1 : mk(12),
@@ -107,7 +107,7 @@ export function NudgeSheet({ visible, userId, name, onClose }: { visible: boolea
                 opacity: pressed ? 0.7 : 1,
               })}
             >
-              <AppText style={{ fontFamily: fonts.fontUi[on ? 600 : 400], fontSize: mk(13), lineHeight: mk(19), color: on ? c.text : c.textSecondary, textAlign: textAlignStart }}>{option.text}</AppText>
+              <AppText style={{ fontFamily: fonts.fontUi[on ? 600 : 400], fontSize: mkFont(13), lineHeight: mkLine(19), color: on ? c.text : c.textSecondary, textAlign: textAlignStart }}>{option.text}</AppText>
             </FocusPressable>
           );
         })}

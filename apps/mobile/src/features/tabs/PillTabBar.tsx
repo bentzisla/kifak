@@ -1,5 +1,6 @@
 import type { BottomTabBarProps } from 'expo-router/tabs';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { useTheme } from '@/ui';
 
@@ -15,6 +16,19 @@ export function PillTabBar({ state, descriptors, navigation, insets }: BottomTab
   // It stays in the layout (not absolute), so no screen's last row hides under it.
   return (
     <View style={{ backgroundColor: c.bg, paddingHorizontal: 16, paddingTop: 6, paddingBottom: Math.max(insets.bottom, 12) + 4 }}>
+    {/* A 24 dp fade above the bar: a scrolled list melts into the page instead of being cut on a hard line (review of
+        1.10.99). It draws over the screen's last pixels and never takes a touch. */}
+    <View pointerEvents="none" style={styles.fade}>
+      <Svg width="100%" height="100%">
+        <Defs>
+          <LinearGradient id="tabbar-fade" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={c.bg} stopOpacity={0} />
+            <Stop offset="1" stopColor={c.bg} stopOpacity={1} />
+          </LinearGradient>
+        </Defs>
+        <Rect x="0" y="0" width="100%" height="100%" fill="url(#tabbar-fade)" />
+      </Svg>
+    </View>
     <View
       style={[
         styles.bar,
@@ -73,6 +87,7 @@ export function PillTabBar({ state, descriptors, navigation, insets }: BottomTab
 const styles = StyleSheet.create({
   // Row direction follows the layout: under RTL the first tab (Today) sits at the right edge.
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', height: 72, borderRadius: 36, paddingHorizontal: 8, borderWidth: 1 },
+  fade: { position: 'absolute', left: 0, right: 0, top: -24, height: 24 },
   slot: { alignItems: 'center', justifyContent: 'center', minHeight: 52 },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 54, minWidth: 54, paddingHorizontal: 16, borderRadius: 27, justifyContent: 'center' },
   ink: { borderRadius: 27 },

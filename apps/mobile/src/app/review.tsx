@@ -8,7 +8,7 @@ import { lexicon, reviewResultOf, useAppStore } from '@/data';
 import { SessionIntro } from '@/features/lesson/components/SessionIntro';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
 import { recordAndHandOff } from '@/features/lesson/result';
-import { AppText, Button, Screen, mk, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, Button, Screen, mk, useTheme } from '@/ui';
 
 /**
  * `/review`: plays the synthetic review lesson built by `startReview` (Practice tab or Learn "Continue").
@@ -84,9 +84,9 @@ function RefreshIntro({ lesson, sectionId, onStart }: { lesson: Lesson; sectionI
           {words.map((w) => (
             <View
               key={w.id}
-              style={{ borderRadius: mk(14), borderWidth: 1.5, borderBottomWidth: 3.5, borderColor: theme.colors.border, paddingHorizontal: mk(12), paddingVertical: mk(2) }}
+              style={{ borderRadius: mkRadius(14), borderWidth: 1.5, borderBottomWidth: 3.5, borderColor: theme.colors.border, paddingHorizontal: mk(12), paddingVertical: mk(2) }}
             >
-              <AppText variant="arS" style={{ fontSize: mk(19), lineHeight: mk(30) }}>
+              <AppText variant="arS" style={{ fontSize: mkFont(19), lineHeight: mkLine(30) }}>
                 {resolveGender(w.text, gender).ar}
               </AppText>
             </View>

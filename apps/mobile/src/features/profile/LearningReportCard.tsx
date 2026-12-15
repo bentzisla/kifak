@@ -5,7 +5,7 @@ import { useAppStore } from '@/data';
 import { today } from '@/data/store/helpers';
 import { weekStartOf } from '@/data/sync/clientStats';
 import { ltr } from '@/features/account/format';
-import { AppText, fonts, mk, mockBg2, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, fonts, mk, mockBg2, useTheme } from '@/ui';
 
 import { textAlignStart, rowFromRight } from '@/features/lesson/components/layout';
 
@@ -28,11 +28,11 @@ export function LearningReportCard() {
   const hasData = report.strengthenedWeek > 0 || report.coreRetention !== null || report.accuracyWeek !== null;
   const bg2 = mockBg2(c, colorScheme);
   const tile = (value: string, label: string, testID: string) => (
-    <View key={testID} style={{ flex: 1, borderRadius: mk(16), backgroundColor: bg2, paddingVertical: mk(12), alignItems: 'center', gap: 2 }}>
-      <Text testID={testID} style={{ fontFamily: fonts.fontUi[900], fontSize: mk(20), lineHeight: mk(26), color: c.text }}>
+    <View key={testID} style={{ flex: 1, borderRadius: mkRadius(16), backgroundColor: bg2, paddingVertical: mk(12), alignItems: 'center', gap: 2 }}>
+      <Text testID={testID} style={{ fontFamily: fonts.fontUi[900], fontSize: mkFont(20), lineHeight: mkLine(26), color: c.text }}>
         {ltr(value)}
       </Text>
-      <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mk(11), lineHeight: mk(15), color: c.textSecondary, textAlign: 'center' }}>{label}</Text>
+      <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mkFont(11), lineHeight: mkLine(15), color: c.textSecondary, textAlign: 'center' }}>{label}</Text>
     </View>
   );
   const meaning =
@@ -68,9 +68,9 @@ export function LearningReportCard() {
             </AppText>
           ) : null}
           {meaning ? (
-            <View style={{ borderRadius: mk(18), backgroundColor: bg2, padding: mk(14), gap: mk(6) }}>
-              <Text style={{ fontFamily: fonts.fontUi[900], fontSize: mk(13.5), lineHeight: mk(19), color: c.text, textAlign: textAlignStart }}>מה זה אומר</Text>
-              <Text style={{ fontFamily: fonts.fontUi[400], fontSize: mk(12.5), lineHeight: mk(19), color: c.textSecondary, textAlign: textAlignStart }}>{meaning}</Text>
+            <View style={{ borderRadius: mkRadius(18), backgroundColor: bg2, padding: mk(14), gap: mk(6) }}>
+              <Text style={{ fontFamily: fonts.fontUi[900], fontSize: mkFont(13.5), lineHeight: mkLine(19), color: c.text, textAlign: textAlignStart }}>מה זה אומר</Text>
+              <Text style={{ fontFamily: fonts.fontUi[400], fontSize: mkFont(12.5), lineHeight: mkLine(19), color: c.textSecondary, textAlign: textAlignStart }}>{meaning}</Text>
             </View>
           ) : null}
         </>
@@ -78,12 +78,12 @@ export function LearningReportCard() {
       {/* Sunday at the start (right), as the week row on Today: `row-reverse` drew it on the left (UX audit 2026-11-21). */}
       <View style={{ flexDirection: rowFromRight, alignItems: 'flex-end', gap: mk(6), height: mk(60), marginTop: mk(10) }} testID="report-week-bars" accessible accessibilityLabel="XP השבוע לפי יום">
         {days.map((d) => (
-          <View key={d.l} style={{ flex: 1, height: Math.max(mk(2), (d.xp / max) * mk(50)), borderRadius: mk(3), backgroundColor: d.xp > 0 ? c.primaryFill : c.border }} />
+          <View key={d.l} style={{ flex: 1, height: Math.max(mk(2), (d.xp / max) * mk(50)), borderRadius: mkRadius(3), backgroundColor: d.xp > 0 ? c.primaryFill : c.border }} />
         ))}
       </View>
       <View style={{ flexDirection: rowFromRight, gap: mk(6) }}>
         {days.map((d) => (
-          <Text key={d.l} style={{ flex: 1, textAlign: 'center', fontFamily: fonts.fontUi[700], fontSize: mk(10), color: c.textTertiary }}>
+          <Text key={d.l} style={{ flex: 1, textAlign: 'center', fontFamily: fonts.fontUi[700], fontSize: mkFont(10), color: c.textTertiary }}>
             {d.l}
           </Text>
         ))}

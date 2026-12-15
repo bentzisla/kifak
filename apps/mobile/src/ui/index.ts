@@ -32,5 +32,6 @@ export { useReduceMotion } from './useReduceMotion';
 export { useNow } from './useNow';
 export { dismissKeyboard, useKeyboardHeight, useKeyboardInput } from './useKeyboardHeight';
 export type { IconName } from './Icon';
-export { MOCK_SCALE, mk, mockBg2 } from './mockScale';
+export { MOCK_SCALE, mk, mkFont, mkLine, mkRadius, mockBg2 } from './mockScale';
 export { Toggle } from './Toggle';
+export { balancedProps, balancedStyle } from './balancedText';

@@ -2,7 +2,7 @@ import { heG, resolveGender } from '@app/core';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { AppText, FocusPressable, fonts, mk, mockBg2, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, FocusPressable, fonts, mk, mockBg2, useTheme } from '@/ui';
 
 import { rowFromRight } from '../components/layout';
 import { Prompt } from '../components/Prompt';
@@ -74,7 +74,7 @@ export function FillGap({ exercise, gender, showTranslit, onAnswerChange, disabl
         {/* A Hebrew word opens its Arabic in this sentence only as a hint that costs that item (ADR 0020 §5). */}
         {exercise.meaningHe ? (
           <View testID="fill-gap-meaning" style={{ alignSelf: 'center', marginTop: mk(4) }}>
-            <GlossableHebrew text={heG(exercise.meaningHe, gender)} variant="heSmall" style={{ textAlign: 'center', color: c.textSecondary, fontSize: mk(11.5), lineHeight: mk(17) }} />
+            <GlossableHebrew text={heG(exercise.meaningHe, gender)} variant="heSmall" style={{ textAlign: 'center', color: c.textSecondary, fontSize: mkFont(11.5), lineHeight: mkLine(17) }} />
           </View>
         ) : null}
       </View>
@@ -85,7 +85,7 @@ export function FillGap({ exercise, gender, showTranslit, onAnswerChange, disabl
           return (
             <FocusPressable
               key={i}
-              ringRadius={mk(14)}
+              ringRadius={mkRadius(14)}
               ringInset={3}
               testID={`option-${i}`}
               accessibilityRole="radio"
@@ -98,7 +98,7 @@ export function FillGap({ exercise, gender, showTranslit, onAnswerChange, disabl
                 <Text style={[styles.tileAr, { color: c.text }]}>{o}</Text>
                 {tr ? <Text style={[styles.tileTr, { color: c.textSecondary }]}>{tr}</Text> : null}
               </View>
-              {used ? <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: mk(14), backgroundColor: mockBg2(c, colorScheme) }]} /> : null}
+              {used ? <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: mkRadius(14), backgroundColor: mockBg2(c, colorScheme) }]} /> : null}
             </FocusPressable>
           );
         })}
@@ -114,11 +114,11 @@ const styles = StyleSheet.create({
   wrap: { gap: mk(22), alignSelf: 'stretch' },
   sentence: { flexDirection: rowFromRight, flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', columnGap: mk(6), rowGap: mk(6), marginTop: mk(10) },
   // `.gap`: radius 12, 0 10 padding, a 2-pt line in the unit colour (after "בדיקה", the verdict's colour).
-  gap: { minWidth: mk(62), minHeight: mk(40), paddingHorizontal: mk(10), borderRadius: mk(12), borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-  ar: { fontFamily: fonts.fontAr[500], fontSize: mk(26), lineHeight: Math.round(mk(26) * 1.7), writingDirection: 'rtl' },
-  gapAr: { fontFamily: fonts.fontAr[500], fontSize: mk(24), lineHeight: Math.round(mk(24) * 1.5), writingDirection: 'rtl' },
+  gap: { minWidth: mk(62), minHeight: mk(40), paddingHorizontal: mk(10), borderRadius: mkRadius(12), borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  ar: { fontFamily: fonts.fontAr[500], fontSize: mkFont(26), lineHeight: Math.round(mk(26) * 1.7), writingDirection: 'rtl' },
+  gapAr: { fontFamily: fonts.fontAr[500], fontSize: mkFont(24), lineHeight: Math.round(mk(24) * 1.5), writingDirection: 'rtl' },
   bank: { flexDirection: rowFromRight, flexWrap: 'wrap', justifyContent: 'center', gap: mk(7) },
-  tile: { minHeight: mk(49) - 2, minWidth: mk(40), paddingTop: mk(4) - 1.5, paddingBottom: mk(5) - 3.5, paddingHorizontal: mk(12), borderRadius: mk(14), borderWidth: 1.5, borderBottomWidth: 3.5, alignItems: 'center', justifyContent: 'center' },
-  tileAr: { fontFamily: fonts.fontAr[500], fontSize: mk(21), lineHeight: Math.round(mk(21) * 1.35), writingDirection: 'rtl' },
-  tileTr: { fontFamily: fonts.fontUi[400], fontSize: mk(10), lineHeight: mk(11), writingDirection: 'rtl' },
+  tile: { minHeight: mk(49) - 2, minWidth: mk(40), paddingTop: mk(4) - 1.5, paddingBottom: mk(5) - 3.5, paddingHorizontal: mk(12), borderRadius: mkRadius(14), borderWidth: 1.5, borderBottomWidth: 3.5, alignItems: 'center', justifyContent: 'center' },
+  tileAr: { fontFamily: fonts.fontAr[500], fontSize: mkFont(21), lineHeight: Math.round(mk(21) * 1.35), writingDirection: 'rtl' },
+  tileTr: { fontFamily: fonts.fontUi[400], fontSize: mkFont(10), lineHeight: mkLine(11), writingDirection: 'rtl' },
 });
