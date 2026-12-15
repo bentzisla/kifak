@@ -45,5 +45,10 @@
   "url": "https://claude.ai/artifact/LkJW7yaDzpFTsuunHMukaR",
   "what": "mark page of the 12 lines of u37-u42 made again with the أهلًا / وسهلًا rows (wip-takes/ahlan-page.json names each take); on the rest1 pages these lines still play the older take",
   "made": "2026-12-15"
+ },
+ "u36-two": {
+  "url": "https://claude.ai/artifact/W5wxPzajWY9wHMTcUFb5Yc",
+  "what": "pick page of the two u36 lines changed in proofreading and so not on the rest1 page: a7ce9e9e7e2d10ef (l8, replaces page line 31, fe8f0f98bfedf461; take 1 = v5-proof v3, take 2 = proof-l8 t1 v4) and 66314013b9c597f8 (take 1 = proof-stale t1)",
+  "made": "2026-12-15"
  }
 }
