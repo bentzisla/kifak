@@ -61,6 +61,9 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
   /** Sound is off (the preference, or "I can't listen now"): no playback, no replay, no `build` check. */
   const silent = !!skipListening;
   const audioOn = useAppStore((st) => st.prefs.audioOn);
+  /** Until the learner taps a word in a story, the newest readable line carries a bubble saying words can be tapped. */
+  const storyTapSeen = useAppStore((st) => st.storyTapSeen);
+  const markStoryTapSeen = useAppStore((st) => st.markStoryTapSeen);
   /** ADR 0032: the story is heard first, with no text, and then its checks are asked. */
   const listenMode = exercise.listen === true && !silent && audioOn;
 
@@ -255,6 +258,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     return id && id.startsWith(prefix) ? Number(id.slice(prefix.length)) : null;
   };
   const onPhrase = (i: number, p: number) => {
+    if (!storyTapSeen) void markStoryTapSeen();
     const phrase = lines[i]!.phrases[p]!;
     gloss?.toggle(phraseId(i, p), phrase.ar, { itemId: 'story.phrase', ar: phrase.ar, he: phrase.he });
   };
@@ -296,6 +300,14 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     );
   };
 
+  // The tap bubble sits over the newest line that can be read (not a hidden `build` line), so it is always in view.
+  let coachLine = -1;
+  for (let k = flow.shown - 1; k >= 0 && !questionsOnly; k--) {
+    if (!(askedKind(lines[k], silent) === 'build' && builds[k] === undefined)) {
+      coachLine = k;
+      break;
+    }
+  }
   const lineRow = (i: number, hidden: boolean, hiddenLabel?: string) => {
     const line = lines[i]!;
     const kind = askedKind(line, silent);
@@ -316,6 +328,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
         onPhrase={(p) => onPhrase(i, p)}
         onReplay={silent ? undefined : () => play(line.text, lineAudio(line.speaker))}
         onReplaySlow={silent ? undefined : () => play(line.text, { ...lineAudio(line.speaker), slow: true })}
+        coach={!storyTapSeen && !hidden && i === coachLine ? heG('{לחץ|לחצי} על מילה כדי לראות את התרגום', gender) : undefined}
       />
     );
   };
@@ -387,7 +400,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
   return (
     <View style={styles.wrap}>
       {started ? (
-        <StoryTitle titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} tapHint={heG('{לחץ|לחצי} על מילה כדי לראות את התרגום', gender)} />
+        <StoryTitle titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} />
       ) : (
         <StoryIntro titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} cast={cast} />
       )}

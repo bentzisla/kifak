@@ -32,6 +32,8 @@ export const EGG_DISCOVERIES_KEY = 'egg_discoveries';
 export const NUDGE_PREFS_KEY = 'nudge_prefs';
 export const SPOKEN_BY_DAY_KEY = 'spoken_by_day';
 export const HINT_COST_SEEN_KEY = 'hint_cost_seen';
+/** The story's "tap a word" bubble was dismissed by a tap on a word (it shows until then). Device-only. */
+export const STORY_TAP_SEEN_KEY = 'story_tap_seen';
 export const AUDIO_SPEED_KEY = 'audio_speed';
 export const EXTRAS_IN_PATH_KEY = 'extras_in_path';
 export const LEVEL_ENDS_SEEN_KEY = 'level_ends_seen';
@@ -128,6 +130,14 @@ export async function loadHintCostSeen(r: ProgressRepo): Promise<boolean> {
 
 export async function saveHintCostSeen(r: ProgressRepo): Promise<void> {
   await r.setKv(HINT_COST_SEEN_KEY, '1');
+}
+
+export async function loadStoryTapSeen(r: ProgressRepo): Promise<boolean> {
+  return (await r.getKv(STORY_TAP_SEEN_KEY)) === '1';
+}
+
+export async function saveStoryTapSeen(r: ProgressRepo): Promise<void> {
+  await r.setKv(STORY_TAP_SEEN_KEY, '1');
 }
 
 /**

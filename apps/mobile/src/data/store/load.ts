@@ -2,7 +2,7 @@ import { ACCOUNT_PREF_KEYS } from '@app/core';
 
 import { getAccountOwner } from '../accountOwner';
 import { buildPath } from '../content';
-import { loadAudioSpeed, loadChallengeState, loadExtrasInPath, loadHintCostSeen, loadLatencyHistory, loadLevelEndsSeen, loadNudgePrefs } from '../deviceState';
+import { loadAudioSpeed, loadChallengeState, loadExtrasInPath, loadHintCostSeen, loadLatencyHistory, loadStoryTapSeen, loadLevelEndsSeen, loadNudgePrefs } from '../deviceState';
 import { newId } from '../ids';
 import { rescheduleIfOutdated } from '../schedule';
 import { effectiveIncludeSection0 } from '../readingTrack';
@@ -86,6 +86,7 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
     usageConsent,
     extrasInPath,
     levelEndsSeen,
+    storyTapSeen,
   ] = await Promise.all([
     r.getStreak(),
     r.getLessonProgress(),
@@ -104,6 +105,7 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
     loadUsageConsent(r),
     loadExtrasInPath(r),
     loadLevelEndsSeen(r),
+    loadStoryTapSeen(r),
   ]);
   const signals = await loadSignals(r, now);
   return {
@@ -115,6 +117,7 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
     usageConsent,
     extrasInPath,
     levelEndsSeen,
+    storyTapSeen,
     ...numbers,
     prefs,
     steps,

@@ -6,7 +6,7 @@ import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { characterImages } from '@/features/characters/art';
 import { AppText, FocusPressable, Icon, fonts, useReduceMotion, useTheme } from '@/ui';
 
-import { alignStart, rowFromRight, startEdge, textAlignStart } from '../../components/layout';
+import { alignStart, rowFromRight, startEdge, startMargin, textAlignStart } from '../../components/layout';
 import { StoryText } from './StoryText';
 
 /**
@@ -140,8 +140,8 @@ export function StoryIntro({ titleHe, sceneHe, cast }: { titleHe: string; sceneH
   );
 }
 
-/** Above the lines once the story has started: the title and the scene, and how to see a translation. */
-export function StoryTitle({ titleHe, sceneHe, tapHint }: { titleHe: string; sceneHe: string; tapHint?: string }) {
+/** Above the lines once the story has started: the title and the scene. */
+export function StoryTitle({ titleHe, sceneHe }: { titleHe: string; sceneHe: string }) {
   return (
     <View style={styles.title}>
       <AppText variant="heH2" testID="story-title" style={styles.center}>
@@ -150,11 +150,6 @@ export function StoryTitle({ titleHe, sceneHe, tapHint }: { titleHe: string; sce
       <AppText variant="heSmall" color="textSecondary" testID="story-scene" style={styles.center}>
         {sceneHe}
       </AppText>
-      {tapHint ? (
-        <AppText variant="heCaption" color="textTertiary" style={[styles.center, { marginTop: 8 }]}>
-          {tapHint}
-        </AppText>
-      ) : null}
     </View>
   );
 }
@@ -232,6 +227,7 @@ export function StoryLineRow({
   onPhrase,
   onReplay,
   onReplaySlow,
+  coach,
 }: {
   index: number;
   speaker: StoryCast | undefined;
@@ -250,9 +246,12 @@ export function StoryLineRow({
   /** Absent when sound is off. */
   onReplay?: () => void;
   onReplaySlow?: () => void;
+  /** The first-time bubble over the line ("tap a word to see its translation"), until the learner taps a word. */
+  coach?: string;
 }) {
   const { theme } = useTheme();
   const c = theme.colors;
+  const tip = coach ? <CoachTip text={coach} /> : null;
 
   const body = (
     <View style={styles.lineBody}>
@@ -285,6 +284,7 @@ export function StoryLineRow({
     return (
       <Enter>
         <View style={styles.narration} testID={`story-line-${index}`} accessibilityLabel="קריינות">
+          {tip}
           {body}
         </View>
       </Enter>
@@ -293,15 +293,39 @@ export function StoryLineRow({
 
   return (
     <Enter>
+      {/* Over the bubble, not over the portrait: the portrait stays level with its bubble. */}
+      {tip ? <View style={{ [startMargin]: S.face + S.faceGap }}>{tip}</View> : null}
       <View style={styles.turn} testID={`story-line-${index}`} accessibilityLabel={speaker.nameHe}>
         <Face cast={speaker} talking={playing} />
         <View style={styles.bubbleWrap}>
-          <View style={[styles.bubble, { backgroundColor: c.surface, borderColor: c.border }]}>{body}</View>
-          {/* The tail: a square turned 45°, bordered on the two sides that face the portrait, over the bubble's border. */}
-          <View pointerEvents="none" style={[styles.tail, { backgroundColor: c.surface, borderColor: c.border }]} />
+          <View style={styles.bubbleBox}>
+            <View style={[styles.bubble, { backgroundColor: c.surface, borderColor: c.border }]}>{body}</View>
+            {/* The tail: a square turned 45°, bordered on the two sides that face the portrait, over the bubble's border. */}
+            <View pointerEvents="none" style={[styles.tail, { backgroundColor: c.surface, borderColor: c.border }]} />
+          </View>
         </View>
       </View>
     </Enter>
+  );
+}
+
+/**
+ * A small filled bubble over a line with its point down towards the text: how a learner finds out that a word can be
+ * tapped (nothing marks a word at rest). Shown until the first tap on a word, then never again (`storyTapSeen`).
+ */
+function CoachTip({ text }: { text: string }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  return (
+    <View style={styles.coach} testID="story-tap-coach" accessibilityLiveRegion="polite">
+      <View style={[styles.coachPill, { backgroundColor: c.primaryFill }]}>
+        <Icon name="hand" size={16} color="onPrimaryFill" />
+        <AppText variant="heSmall" style={{ color: c.onPrimaryFill, fontFamily: fonts.fontUi[700], flexShrink: 1 }}>
+          {text}
+        </AppText>
+      </View>
+      <View style={[styles.coachPoint, { backgroundColor: c.primaryFill }]} />
+    </View>
   );
 }
 
@@ -415,6 +439,7 @@ const styles = StyleSheet.create({
   faceArt: { width: '100%', height: '100%' },
   faceDisc: { height: S.face, borderRadius: S.face / 2, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
   bubbleWrap: { flexShrink: 1, minWidth: 0, alignItems: alignStart },
+  bubbleBox: { maxWidth: '100%', minWidth: 0 },
   bubble: {
     maxWidth: '100%',
     minWidth: 0,
@@ -435,6 +460,10 @@ const styles = StyleSheet.create({
     transform: [{ rotate: '45deg' }],
   },
   narration: { alignSelf: 'stretch' },
+  coach: { alignSelf: 'stretch', alignItems: alignStart, marginBottom: 8 },
+  coachPill: { flexDirection: rowFromRight, alignItems: 'center', gap: 8, borderRadius: 12, paddingVertical: 8, paddingHorizontal: 12, maxWidth: '100%' },
+  // A square turned 45° under the pill, half of it showing: the point, over the first words of the line.
+  coachPoint: { position: 'absolute', bottom: -5, [startEdge]: 48, width: 12, height: 12, borderRadius: 2, transform: [{ rotate: '45deg' }] },
   lineBody: { flexDirection: rowFromRight, alignItems: 'flex-start', gap: S.discGap, minWidth: 0 },
   // The first Arabic line is 40 dp tall: the 32 dp disc sits 4 dp down so it is centred on it.
   audioCol: { gap: 4, paddingTop: 4 },
