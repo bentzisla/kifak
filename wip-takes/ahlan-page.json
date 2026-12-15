@@ -1,0 +1,86 @@
+{
+ "7cc17296a82877ea": {
+  "unit": "u37",
+  "from": "ahlan/7cc17296a82877ea.t1.mp3",
+  "text": "أهلًا وسهلًا يَا أَبُو سَمِيرْ! تفَضَّلْ!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "97c794b45c74b989": {
+  "unit": "u37",
+  "from": "ahlan/97c794b45c74b989.t1.mp3",
+  "text": "أهلًا يَا شِيرْ! لِيشْ مِتْأَخَّرَه؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "636e1c8104355f6c": {
+  "unit": "u38",
+  "from": "ahlan/636e1c8104355f6c.t1.mp3",
+  "text": "أهلًا...",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "485913bdeb25906a": {
+  "unit": "u38",
+  "from": "ahlan/485913bdeb25906a.t1.mp3",
+  "text": "أهلًا! تْخَانَأْنَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "750c73abde794116": {
+  "unit": "u38",
+  "from": "ahlan/750c73abde794116.t1.mp3",
+  "text": "أهلًا! أنا فخور.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "49d97376fd63c05f": {
+  "unit": "u38",
+  "from": "ahlan/49d97376fd63c05f.t1.mp3",
+  "text": "أهلًا جلعاد! شو مالك؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "2949fe19737df272": {
+  "unit": "u39",
+  "from": "ahlan/2949fe19737df272.t1.mp3",
+  "text": "أهلًا وسهلًا. احكيلي عن حالك.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "9dae6315165585e0": {
+  "unit": "u39",
+  "from": "ahlan/9dae6315165585e0.t1.mp3",
+  "text": "أهلًا وسهلًا. احكيلي عن حالِك.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs"
+ },
+ "176a7a2047e8f37b": {
+  "unit": "u39",
+  "from": "ahlan/176a7a2047e8f37b.t1.mp3",
+  "text": "أهلًا رنا! كيفِك؟",
+  "model": "eleven_v3",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "4f274c1df63d0366": {
+  "unit": "u40",
+  "from": "ahlan/4f274c1df63d0366.t1.mp3",
+  "text": "أهلًا! تفَضَّلْ، هاي البنتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "afe7206eda122bb8": {
+  "unit": "u40",
+  "from": "ahlan/afe7206eda122bb8.t1.mp3",
+  "text": "أهلًا! تْفَضَّلِي، هاي البنتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "c112039a22345130": {
+  "unit": "u42",
+  "from": "ahlan/c112039a22345130.t1.mp3",
+  "text": "يَلَّا، أهلًا وسهلًا!",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F"
+ }
+}

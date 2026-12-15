@@ -35,5 +35,15 @@
   "url": "https://claude.ai/artifact/RjS7gTSepsUMhYaaS9SfjC",
   "what": "mark page of the fresh takes (wip-takes/u37/v5-marked) of the 40 lines Ben marked in round 1 (2026-11-26)",
   "made": "2026-12-14"
+ },
+ "u36-pick-r8": {
+  "url": "https://claude.ai/artifact/7aLxkvguZBaPBPzLn7a6cH",
+  "what": "pick page of round 8: 15 takes (wip-takes/u36/r8) of the 3 lines left open after round 7",
+  "made": "2026-12-15"
+ },
+ "ahlan-12": {
+  "url": "https://claude.ai/artifact/LkJW7yaDzpFTsuunHMukaR",
+  "what": "mark page of the 12 lines of u37-u42 made again with the أهلًا / وسهلًا rows (wip-takes/ahlan-page.json names each take); on the rest1 pages these lines still play the older take",
+  "made": "2026-12-15"
  }
 }
