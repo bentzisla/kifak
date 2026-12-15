@@ -1,0 +1,172 @@
+[
+ {
+  "key": "ea847e35b770c54e",
+  "take": 1,
+  "file": "ea847e35b770c54e.t1.mp3",
+  "text": "جوز أُخْتِي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:31:56.560Z"
+ },
+ {
+  "key": "15f4f6c0295a006b",
+  "take": 1,
+  "file": "15f4f6c0295a006b.t1.mp3",
+  "text": "جوز أُخْتِي من حيفا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:31:57.605Z"
+ },
+ {
+  "key": "7a5c803712abd1e7",
+  "take": 1,
+  "file": "7a5c803712abd1e7.t1.mp3",
+  "text": "هاد جوز أُخْتِي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:31:58.621Z"
+ },
+ {
+  "key": "02dceed202add1f3",
+  "take": 1,
+  "file": "02dceed202add1f3.t1.mp3",
+  "text": "جابتْ وَلَد",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:31:59.568Z"
+ },
+ {
+  "key": "eb6fc0befe7380ee",
+  "take": 1,
+  "file": "eb6fc0befe7380ee.t1.mp3",
+  "text": "أُخْتِي جابتْ بنتْ مبارح.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-14T13:32:00.943Z"
+ },
+ {
+  "key": "86279b7ab9d9aaf5",
+  "take": 1,
+  "file": "86279b7ab9d9aaf5.t1.mp3",
+  "text": "أُخْتِي جابتْ وَلَد.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:32:02.097Z"
+ },
+ {
+  "key": "f3fe3a44261a89a9",
+  "take": 1,
+  "file": "f3fe3a44261a89a9.t1.mp3",
+  "text": "مَرْتْ أَخُوي جَابَتْ وَلَد بِالْمُسْتَشْفَى.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:32:04.010Z"
+ },
+ {
+  "key": "b1f0416d1d8e63ab",
+  "take": 1,
+  "file": "b1f0416d1d8e63ab.t1.mp3",
+  "text": "أُخْتِي جابتْ بنتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-14T13:32:05.199Z"
+ },
+ {
+  "key": "39111edec3eadcb2",
+  "take": 1,
+  "file": "39111edec3eadcb2.t1.mp3",
+  "text": "ألو؟ مرتْ أخوي جابتْ وَلَد!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": "custom",
+  "at": "2026-12-14T13:32:06.670Z"
+ },
+ {
+  "key": "b369f16942b16c4c",
+  "take": 1,
+  "file": "b369f16942b16c4c.t1.mp3",
+  "text": "أُخْتِي وواحد من حيفا اتخطبوا!",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": "custom",
+  "at": "2026-12-14T13:32:08.089Z"
+ },
+ {
+  "key": "5ca23924b3ec0fc3",
+  "take": 1,
+  "file": "5ca23924b3ec0fc3.t1.mp3",
+  "text": "جوز أُخْتِي بيشتغل بحيفا.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": "custom",
+  "at": "2026-12-14T13:32:09.382Z"
+ },
+ {
+  "key": "35afe2e075b1fd29",
+  "take": 1,
+  "file": "35afe2e075b1fd29.t1.mp3",
+  "text": "أُخْتِي جابتْ بنتْ، والبنتْ حلوِهْ كتير!",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:32:11.313Z"
+ },
+ {
+  "key": "aa772ca12559e2cd",
+  "take": 1,
+  "file": "aa772ca12559e2cd.t1.mp3",
+  "text": "وأَنَا كَمَانْ بِدّي أَرُوحْ مَعْكُمْ!",
+  "model": "eleven_v4",
+  "voice": "hxVLXZtpLMZepthqBUI4",
+  "opts": "custom",
+  "at": "2026-12-14T13:32:13.142Z"
+ },
+ {
+  "key": "c46e10b633c176ab",
+  "take": 1,
+  "file": "c46e10b633c176ab.t1.mp3",
+  "text": "أُخْتِي منيحة، بس تعبانِهْ شوي.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-14T13:32:14.884Z"
+ },
+ {
+  "key": "7dd15dbf3568aee2",
+  "take": 1,
+  "file": "7dd15dbf3568aee2.t1.mp3",
+  "text": "جوز أُخْتِي ومرتْ أخوي بالعرس.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:32:16.364Z"
+ },
+ {
+  "key": "fb3dbe31b3065464",
+  "take": 1,
+  "file": "fb3dbe31b3065464.t1.mp3",
+  "text": "كريم! أُخْتِي جابتْ بنتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-14T13:32:17.489Z"
+ },
+ {
+  "key": "5de3e60ff770ad1e",
+  "take": 1,
+  "file": "5de3e60ff770ad1e.t1.mp3",
+  "text": "بْروح لعند أُخْتِي.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-14T13:32:18.600Z"
+ }
+]

@@ -1,83 +1,10 @@
 [
  {
-  "key": "c276f70f8e2fee7c",
-  "gender": "f",
-  "speaker": "samira",
-  "ar": "يلّا، بدّي أسمع!",
-  "heTranslit": "יַלַּא, בִּדִּי אַסְמַע!",
-  "makeWith": {
-   "qaf": true,
-   "imala": true,
-   "rules": true,
-   "vowel": true,
-   "tha": true,
-   "respell": true
-  }
- },
- {
-  "key": "77c616adec0f75da",
+  "key": "c112039a22345130",
   "gender": "m",
-  "ar": "برافو عليه! بدّي أشوفو يوم السبت.",
-  "heTranslit": "בְּרַאפוֹ עַלֵיה! בִּדִּי אַשׁוּפוֹ יוֹם אִסַּבְּת.",
-  "makeWith": {
-   "qaf": true,
-   "imala": true,
-   "rules": true,
-   "vowel": true,
-   "tha": true,
-   "respell": true
-  }
- },
- {
-  "key": "7f4fa2fcde3cac69",
-  "gender": "m",
-  "speaker": "karim",
-  "ar": "يلّا، بدّي أسمع!",
-  "heTranslit": "יַלַּא, בִּדִּי אַסְמַע!",
-  "makeWith": {
-   "qaf": true,
-   "imala": true,
-   "rules": true,
-   "vowel": true,
-   "tha": true,
-   "respell": true
-  }
- },
- {
-  "key": "e6c79c8ff4d981f0",
-  "gender": "m",
-  "speaker": "karim",
-  "ar": "طيّب، بجي بعد ساعة، وبشوف شو المشكلة.",
-  "heTranslit": "טַיֵּבּ, בַּג'ִי בַּעְד סַאעַה, וּבַּשוּף שוּ אִלְמֻשְכְּלֶה.",
-  "makeWith": {
-   "qaf": true,
-   "imala": true,
-   "rules": true,
-   "vowel": true,
-   "tha": true,
-   "respell": true
-  }
- },
- {
-  "key": "d16ab858fb7f04e4",
-  "gender": "m",
-  "ar": "بدّي أروح على البحر مع العيلة.",
-  "heTranslit": "בִּדִּי אַרוּח עַלַא אִלְבַּחְר מַע אִלְעֵילֶה.",
-  "makeWith": {
-   "qaf": true,
-   "imala": true,
-   "rules": true,
-   "vowel": true,
-   "tha": true,
-   "respell": true
-  }
- },
- {
-  "key": "ab122f9a62a20d3b",
-  "gender": "f",
-  "speaker": "samira",
-  "ar": "حلو! أنا كمان بدّي أروح، بس سيّارتي خربانة.",
-  "heTranslit": "חִלוּ! אַנַא כַּמַאן בִּדִּי אַרוּח, בַּס סַיַּארְתִי ח'ַרְבַּאנֶה.",
+  "speaker": "abu_samir",
+  "ar": "يلّا، أهلا وسهلا!",
+  "heTranslit": "יַלַּא, אַהְלַן וּסַהְלַן!",
   "makeWith": {
    "qaf": true,
    "imala": true,

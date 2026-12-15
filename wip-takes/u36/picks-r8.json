@@ -1,0 +1,23 @@
+{
+ "ca24cd69b85cfc8a": {
+  "file": "wip-takes/u36/r8/ca24cd69b85cfc8a.t3.mp3",
+  "take": 3,
+  "text": "مِشْ حَضّْ! دَرَسِتْ كْتِيرْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "f795fd6891280d02": {
+  "file": "wip-takes/u36/r8/f795fd6891280d02.t3.mp3",
+  "take": 3,
+  "text": "أَخَدِتْ أَرَارْ",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "f247a398fc5c34fe": {
+  "file": "wip-takes/u36/r8/f247a398fc5c34fe.t1.mp3",
+  "take": 1,
+  "text": "حلِمْت إنّي ربِحْت ژَايْزِهْ كبيرِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+}

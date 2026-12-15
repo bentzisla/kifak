@@ -1,0 +1,54 @@
+{
+ "about": "Listening pages of 2026-12-14 for the lines of u37-u42 Ben has not heard (the newest take of each; wip-takes/<unit>/rest1-page.json names it). A unit with more than 220 such lines has two pages: a = lines with no speaker (the general voices), b = the characters' lines.",
+ "u36": [
+  "https://claude.ai/artifact/MQ3aSfp76VwUCUCv1LAohC"
+ ],
+ "u37": [
+  "https://claude.ai/artifact/9mbCV37yYa3RD1Kgygriyw"
+ ],
+ "u38": [
+  "https://claude.ai/artifact/6wUk9Zv4dtWrjrNG6XtUkm",
+  "https://claude.ai/artifact/RW3ZcoMjMT4EYSAx9NeSh4"
+ ],
+ "u39": [
+  "https://claude.ai/artifact/8kPan21FqQzXZwi3jDWQPE",
+  "https://claude.ai/artifact/XerDv7rhZSF6aRfGo7kvx9"
+ ],
+ "u40": [
+  "https://claude.ai/artifact/SZxSUZxH6z8sZYHy8UspSd",
+  "https://claude.ai/artifact/MAnxHM1QnJK7KR6CBcGPMa"
+ ],
+ "u41": [
+  "https://claude.ai/artifact/8karAxEFDxy2urUYmKfxZ9",
+  "https://claude.ai/artifact/1p7GFtA7YtyPR4LgVJZVpk"
+ ],
+ "u42": [
+  "https://claude.ai/artifact/Jovw7fsrggPS9UWMeq3sfV",
+  "https://claude.ai/artifact/3PWtwAW5UQBsTuQW71N73W"
+ ],
+ "u36-pick-r7": {
+  "url": "https://claude.ai/artifact/WrFxsGpnjRzco8b4Lp7fQU",
+  "what": "pick page of round 7: 59 takes (wip-takes/u36/r7) of the 16 lines Ben marked in lines 1-100 of the rest1 page, in the page order of those lines",
+  "made": "2026-12-14"
+ },
+ "u37-marked-r2": {
+  "url": "https://claude.ai/artifact/RjS7gTSepsUMhYaaS9SfjC",
+  "what": "mark page of the fresh takes (wip-takes/u37/v5-marked) of the 40 lines Ben marked in round 1 (2026-11-26)",
+  "made": "2026-12-14"
+ },
+ "u36-pick-r8": {
+  "url": "https://claude.ai/artifact/7aLxkvguZBaPBPzLn7a6cH",
+  "what": "pick page of round 8: 15 takes (wip-takes/u36/r8) of the 3 lines left open after round 7",
+  "made": "2026-12-15"
+ },
+ "ahlan-12": {
+  "url": "https://claude.ai/artifact/LkJW7yaDzpFTsuunHMukaR",
+  "what": "mark page of the 12 lines of u37-u42 made again with the أهلًا / وسهلًا rows (wip-takes/ahlan-page.json names each take); on the rest1 pages these lines still play the older take",
+  "made": "2026-12-15"
+ },
+ "u36-two": {
+  "url": "https://claude.ai/artifact/W5wxPzajWY9wHMTcUFb5Yc",
+  "what": "pick page of the two u36 lines changed in proofreading and so not on the rest1 page: a7ce9e9e7e2d10ef (l8, replaces page line 31, fe8f0f98bfedf461; take 1 = v5-proof v3, take 2 = proof-l8 t1 v4) and 66314013b9c597f8 (take 1 = proof-stale t1)",
+  "made": "2026-12-15"
+ }
+}

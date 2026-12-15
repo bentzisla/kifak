@@ -1,0 +1,240 @@
+{
+ "2816d84797e3caf1": {
+  "text": "صَارْلِي سْنِينْ مَا رُوحْتْ عَلَى اِلْبَحْرْ.",
+  "model": "eleven_v4",
+  "voice": "iIIMrkfGuAyFOZsShpgf",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:32:41.437Z"
+ },
+ "b46ad21fd3a82d9b": {
+  "text": "بَلَّشْتْ أَتْعَلَّمْ عَرَبي مِنْ سِنْتِينْ.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:32:43.280Z"
+ },
+ "281b883302f891b2": {
+  "text": "عايش",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:32:44.103Z"
+ },
+ "d1c8261397253258": {
+  "text": "جُودِي أَعْدَتْ تِحْكِي مَعِي سَاعَه عَنْ اِلْعُودْ.",
+  "model": "eleven_v4",
+  "voice": "ImbiOuCPuOOSk0iSh31F",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:32:45.941Z"
+ },
+ "0b3e43cfc18f7a35": {
+  "text": "ژِدّي لِسَّا عَايِشْ، عُمْرُو تِسْعِينْ سِنِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:32:48.043Z"
+ },
+ "95e39ac261fbf73e": {
+  "text": "صَارْلِي خَمْسْ سْنِينْ عَايْشِهْ بْحِيفَا.",
+  "model": "eleven_v4",
+  "voice": "jAAHNNqlbAX9iWjJPEtE",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:32:49.807Z"
+ },
+ "53f73e6c04f3421e": {
+  "text": "أَخُوي عَايِشْ بَرَّا اِلْبْلَادْ، وصَارْلِي سِنِهْ مَا شُفْتُو.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:32:52.202Z"
+ },
+ "c41c9b3122daf22f": {
+  "text": "أُخْتِي صَارِلْهَا سِنْتِينْ عَايْشِهْ بْحِيفَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:32:54.130Z"
+ },
+ "6753b316de325adf": {
+  "text": "سَمِيرَه! صَارْلِي شَهْرْ مَا شُفْتْ أَبُو سَمِيرْ بِيدَخِّنْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:32:56.318Z"
+ },
+ "ca6bda71aa5d0c89": {
+  "text": "سَمِيرَه، اِلْجَارَه آلَتْلِي إِنُّو شَافَتْ أَبُو سَمِيرْ بِيدَخِّنْ وَرَا الدُّكَّانْ!",
+  "model": "eleven_v4",
+  "voice": "Yo6x25A93cpBAqe9B91H",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:32:59.315Z"
+ },
+ "771b018b72020db7": {
+  "text": "سَمِيرَه حَكَتْ مَعْ أَبُو سَمِيرْ.",
+  "model": "eleven_v4",
+  "voice": "rFDdsCQRZCUL8cPOWtnP",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:33:01.097Z"
+ },
+ "c7239ce9d7dd3b6c": {
+  "text": "أُمْ سَمِيرْ حَكَتْلِي. واِلْجَارَه شَافَتَكْ وَرَا الدُّكَّانْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:33:03.759Z"
+ },
+ "ed56184b0873b369": {
+  "text": "صَارْلِي شَهْرِينْ مَا لْعِبْتْ كَوْرَة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:33:05.601Z"
+ },
+ "4a6ba697b8cbaf2e": {
+  "text": "صَارْلِي سِنِهْ عَايِشْ هُونْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:33:06.800Z"
+ },
+ "c66d08a70be0d6bc": {
+  "text": "صَارْلِي سِنِهْ عَايْشِهْ هُونْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:33:08.109Z"
+ },
+ "e6fc735aa8e0161e": {
+  "text": "بْرَافُو عَلِيهْ! وأَنَا صَارْلِي شَهْرِينْ مَا لْعِبْتْ كَوْرَة.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:33:10.417Z"
+ },
+ "2dd31f2eae89b709": {
+  "text": "سَأَلْنِي إِزَا صَارْلِي سِنِهْ عَايِشْ بْحِيفَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:33:12.382Z"
+ }
+}

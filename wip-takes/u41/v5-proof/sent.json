@@ -1,0 +1,58 @@
+{
+ "81fcc5a25b1a41c5": {
+  "text": "اَه، سَمِيرَه حَكَتْلِي، وطَلْبَتْ مِنِّي أَجِي بَكِّيرْ.",
+  "model": "eleven_v4",
+  "voice": "jN2L0WufWIAXnexEWTfh",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:32:21.384Z"
+ },
+ "5623fcd7c371546e": {
+  "text": "رَنَا طَلْبَتْ مِنِّي أَسْتَنَّى جَنْبْ اِلْبَنْك.",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:32:23.193Z"
+ },
+ "c55f32d8a08198dd": {
+  "text": "رَنَا طَلْبَتْ مِنِّي أَجِي مَعْ اِلْكُمْبْيوتِرْ السَّاعَه عَشْرَه.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:32:24.900Z"
+ },
+ "057aa5701192229b": {
+  "text": "طَلْبَتْ مِنِّي أَحْكِي مَعُو.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": {
+   "qaf": true,
+   "tha": true,
+   "imala": true,
+   "rules": true,
+   "vowel": true,
+   "respell": true
+  },
+  "at": "2026-12-14T13:32:26.174Z"
+ }
+}

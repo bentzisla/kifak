@@ -1,0 +1,22 @@
+[
+ {
+  "key": "2949fe19737df272",
+  "take": 1,
+  "file": "2949fe19737df272.t1.mp3",
+  "text": "أهلًا وسهلًا. احكيلي عن حالك.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs",
+  "opts": "custom",
+  "at": "2026-12-15T13:07:48.112Z"
+ },
+ {
+  "key": "9dae6315165585e0",
+  "take": 1,
+  "file": "9dae6315165585e0.t1.mp3",
+  "text": "أهلًا وسهلًا. احكيلي عن حالِك.",
+  "model": "eleven_v4",
+  "voice": "g3YpdjT1OTh9cunaumJs",
+  "opts": "custom",
+  "at": "2026-12-15T13:07:49.261Z"
+ }
+]

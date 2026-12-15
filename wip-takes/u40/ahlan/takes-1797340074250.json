@@ -1,0 +1,22 @@
+[
+ {
+  "key": "4f274c1df63d0366",
+  "take": 1,
+  "file": "4f274c1df63d0366.t1.mp3",
+  "text": "أهلًا! تفَضَّلْ، هاي البنتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-15T13:07:52.928Z"
+ },
+ {
+  "key": "afe7206eda122bb8",
+  "take": 1,
+  "file": "afe7206eda122bb8.t1.mp3",
+  "text": "أهلًا! تْفَضَّلِي، هاي البنتْ!",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-15T13:07:54.250Z"
+ }
+]

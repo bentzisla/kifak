@@ -1,0 +1,32 @@
+[
+ {
+  "key": "636e1c8104355f6c",
+  "take": 1,
+  "file": "636e1c8104355f6c.t1.mp3",
+  "text": "أهلًا...",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ",
+  "opts": "custom",
+  "at": "2026-12-15T13:07:42.888Z"
+ },
+ {
+  "key": "485913bdeb25906a",
+  "take": 1,
+  "file": "485913bdeb25906a.t1.mp3",
+  "text": "أهلًا! تْخَانَأْنَا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-15T13:07:43.804Z"
+ },
+ {
+  "key": "750c73abde794116",
+  "take": 1,
+  "file": "750c73abde794116.t1.mp3",
+  "text": "أهلًا! أنا فخور.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0",
+  "opts": "custom",
+  "at": "2026-12-15T13:07:44.855Z"
+ }
+]
