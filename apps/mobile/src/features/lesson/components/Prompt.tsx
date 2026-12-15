@@ -2,15 +2,15 @@ import { sayAskerOf } from '@app/core';
 import { Image, View } from 'react-native';
 
 import { characterImages } from '@/features/characters/art';
-import { fonts, mk, mockBg2, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  fonts, mk, mockBg2, useTheme } from '@/ui';
 
 import { rowFromRight, topCorner } from './layout';
 import { GlossableHebrew } from './WordGloss';
 
 /** The mockup's `.instr` (the sentence builder): 16 pt, 800, line height 1.35. */
-const INSTR = { textAlign: 'auto', fontFamily: fonts.fontUi[800], fontSize: mk(16), lineHeight: Math.round(mk(16) * 1.35) } as const;
+const INSTR = { textAlign: 'auto', fontFamily: fonts.fontUi[800], fontSize: 20, lineHeight: 28 } as const;
 /** The mockup's `.gq`, every other exercise's question: 17 pt black, line height 1.3. */
-const GQ = { textAlign: 'auto', fontFamily: fonts.fontUi[900], fontSize: mk(17), lineHeight: Math.round(mk(17) * 1.3) } as const;
+const GQ = { textAlign: 'auto', fontFamily: fonts.fontUi[800], fontSize: 20, lineHeight: 28 } as const;
 
 /**
  * Exercise instruction (heH3, aligned to the start/right edge). System copy by default ("מה שמעתם?", "השלימו את
@@ -79,7 +79,7 @@ export function AskBubble({
           style={{
             flexShrink: 1,
             backgroundColor: mockBg2(theme.colors, colorScheme),
-            borderRadius: mk(18),
+            borderRadius: mkRadius(18),
             [topCorner('right')]: mk(4),
             paddingVertical: small ? mk(9) : mk(8),
             paddingHorizontal: mk(12),
@@ -92,8 +92,8 @@ export function AskBubble({
             accessibilityRole={instruction ? undefined : 'header'}
             style={
               small
-                ? { textAlign: 'auto', fontFamily: fonts.fontUi[400], fontSize: mk(13.5), lineHeight: Math.round(mk(13.5) * 1.45) }
-                : { textAlign: 'auto', fontFamily: fonts.fontUi[700], fontSize: mk(17), lineHeight: mk(24) }
+                ? { textAlign: 'auto', fontFamily: fonts.fontUi[400], fontSize: mkFont(13.5), lineHeight: Math.round(mk(13.5) * 1.45) }
+                : { textAlign: 'auto', fontFamily: fonts.fontUi[700], fontSize: mkFont(17), lineHeight: mkLine(24) }
             }
           />
         </View>

@@ -1,16 +1,16 @@
 import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { AppText, SegmentedControl, Toggle, fonts, mk, mockBg2, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, SegmentedControl, Toggle, fonts, mk, mockBg2, useTheme } from '@/ui';
 
 /** The mockup's settings row text (`.it`: 13 pt semibold) and its note (`.it small`). */
-const rowTitle = { fontFamily: fonts.fontUi[600], fontSize: mk(13), lineHeight: mk(18) };
-const rowNote = { fontSize: mk(11), lineHeight: mk(15) };
+const rowTitle = { fontFamily: fonts.fontUi[600], fontSize: mkFont(13), lineHeight: mkLine(18) };
+const rowNote = { fontSize: mkFont(11), lineHeight: mkLine(15) };
 
 export function SectionTitle({ children }: { children: string }) {
   return (
     // The mockup's settings: a small grey label over each group, like a phone's settings.
-    <AppText variant="heCaption" color="textTertiary" accessibilityRole="header" style={{ marginTop: 4, marginBottom: -8, paddingHorizontal: mk(6), fontFamily: fonts.fontUi[800], fontSize: mk(11.5), lineHeight: mk(16) }}>
+    <AppText variant="heCaption" color="textTertiary" accessibilityRole="header" style={{ marginTop: 4, marginBottom: -8, paddingHorizontal: mk(6), fontFamily: fonts.fontUi[800], fontSize: mkFont(11.5), lineHeight: mkLine(16) }}>
       {children}
     </AppText>
   );
@@ -95,11 +95,11 @@ export function Group({ title, children, testID }: { title?: string; children: R
   return (
     <View testID={testID}>
       {title ? (
-        <AppText variant="heCaption" color="textTertiary" accessibilityRole="header" style={{ paddingHorizontal: mk(6), paddingBottom: mk(6), fontFamily: fonts.fontUi[800], fontSize: mk(11.5), lineHeight: mk(16) }}>
+        <AppText variant="heCaption" color="textTertiary" accessibilityRole="header" style={{ paddingHorizontal: mk(6), paddingBottom: mk(6), fontFamily: fonts.fontUi[800], fontSize: mkFont(11.5), lineHeight: mkLine(16) }}>
           {title}
         </AppText>
       ) : null}
-      <View style={{ borderRadius: mk(18), backgroundColor: mockBg2(theme.colors, colorScheme), overflow: 'hidden', paddingHorizontal: mk(12) }}>{children}</View>
+      <View style={{ borderRadius: mkRadius(18), backgroundColor: mockBg2(theme.colors, colorScheme), overflow: 'hidden', paddingHorizontal: mk(12) }}>{children}</View>
     </View>
   );
 }
@@ -149,9 +149,9 @@ export function DisclosureRow({
           ) : null}
         </View>
         {tone === 'danger' ? null : (
-          <AppText variant="heSmall" color="textSecondary" style={{ fontFamily: fonts.fontUi[600], fontSize: mk(12.5), lineHeight: mk(18) }}>
+          <AppText variant="heSmall" color="textSecondary" style={{ fontFamily: fonts.fontUi[600], fontSize: mkFont(12.5), lineHeight: mkLine(18) }}>
             {value ? `${value} ` : ''}
-            <AppText variant="heSmall" color="textSecondary" style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12.5), lineHeight: mk(18) }}>
+            <AppText variant="heSmall" color="textSecondary" style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(12.5), lineHeight: mkLine(18) }}>
               {open ? '⌄' : '‹'}
             </AppText>
           </AppText>

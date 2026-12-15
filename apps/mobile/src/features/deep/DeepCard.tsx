@@ -6,7 +6,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { getUnit, useAppStore } from '@/data';
 import { characterImages } from '@/features/characters/art';
 import { rowFromRight } from '@/features/lesson/components/layout';
-import { AccentProvider, accentForUnit, fonts, mk, mockBg2, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AccentProvider, accentForUnit, fonts, mk, mockBg2, useTheme } from '@/ui';
 
 import { TUTOR_ID } from './parts';
 import { DEEP_LENGTHS, deepPlans } from './plan';
@@ -60,12 +60,12 @@ export function DeepCard() {
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: mk(22), padding: mk(12), gap: mk(8) },
+  card: { borderRadius: mkRadius(22), padding: mk(12), gap: mk(8) },
   top: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(10) },
-  face: { width: mk(42), height: mk(42), borderRadius: mk(21), overflow: 'hidden', backgroundColor: '#F5D9A8' },
-  title: { fontFamily: fonts.fontUi[800], fontSize: mk(14), lineHeight: mk(19), textAlign: 'auto' },
-  sub: { fontFamily: fonts.fontUi[400], fontSize: mk(11.5), lineHeight: mk(16), textAlign: 'auto' },
+  face: { width: mk(42), height: mk(42), borderRadius: mkRadius(21), overflow: 'hidden', backgroundColor: '#F5D9A8' },
+  title: { fontFamily: fonts.fontUi[800], fontSize: mkFont(14), lineHeight: mkLine(19), textAlign: 'auto' },
+  sub: { fontFamily: fonts.fontUi[400], fontSize: mkFont(11.5), lineHeight: mkLine(16), textAlign: 'auto' },
   chips: { flexDirection: rowFromRight, gap: mk(6) },
-  chip: { flex: 1, height: mk(30), borderRadius: mk(15), alignItems: 'center', justifyContent: 'center' },
-  chipText: { fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(16) },
+  chip: { flex: 1, height: mk(30), borderRadius: mkRadius(15), alignItems: 'center', justifyContent: 'center' },
+  chipText: { fontFamily: fonts.fontUi[800], fontSize: mkFont(12), lineHeight: mkLine(16) },
 });

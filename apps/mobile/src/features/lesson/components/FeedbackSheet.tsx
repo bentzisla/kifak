@@ -5,7 +5,7 @@ import { AccessibilityInfo, Animated, Easing, ScrollView, StyleSheet, Text, View
 
 import { useArabicAudio } from '@/features/audio';
 import { ReportButton } from '@/features/reports/ReportButton';
-import { AppText, Button, Icon, fonts, mk, space, type, useReduceMotion, useTheme, type IconName } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, Button, Icon, fonts, mk, space, type, useReduceMotion, useTheme, type IconName } from '@/ui';
 
 import { lexicon, type CardRef } from '@/data';
 import { answerCardLabel, feedbackBodyMaxHeight, listenMeaning, wordChangeLines } from '../feedbackLayout';
@@ -192,7 +192,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
               adjustsFontSizeToFit={runMilestone}
               minimumFontScale={0.7}
               // The mockup's `.okh` / `.noh`: 18 pt black, in the verdict's own colour.
-              style={{ color: tone === 'almost' ? palette.fg : palette.accent, flexShrink: 1, fontFamily: fonts.fontUi[900], fontSize: mk(18), lineHeight: mk(25) }}
+              style={{ color: tone === 'almost' ? palette.fg : palette.accent, flexShrink: 1, fontFamily: fonts.fontUi[900], fontSize: mkFont(18), lineHeight: mkLine(25) }}
             >
               {title}
             </AppText>
@@ -278,7 +278,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
           </View>
         )}
         {requeued && (
-          <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto', fontSize: mk(11.5), lineHeight: mk(16) }}>
+          <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto', fontSize: mkFont(11.5), lineHeight: mkLine(16) }}>
             עוד ננסה את זה שוב בהמשך
           </AppText>
         )}
@@ -506,7 +506,7 @@ function ChangeLines({ words, diff, color, verb }: { words: WordDiff[] | undefin
   return (
     <View testID="feedback-changes" style={{ gap: space.s1 }}>
       {lines.map((l, i) => (
-        <AppText key={i} variant="heSmall" style={{ color, textAlign: 'auto', fontSize: mk(12.5), lineHeight: mk(18) }}>
+        <AppText key={i} variant="heSmall" style={{ color, textAlign: 'auto', fontSize: mkFont(12.5), lineHeight: mkLine(18) }}>
           {l}
         </AppText>
       ))}
@@ -583,7 +583,7 @@ const styles = StyleSheet.create({
   // The mockup's `.sheet` / `.fb.open`: 30 pt top corners, 18 pt inset.
   sheet: { flexShrink: 1 },
   sheetIn: { flexShrink: 1, paddingHorizontal: mk(18), paddingTop: mk(18), paddingBottom: mk(22), gap: mk(8) },
-  iconCircle: { width: mk(26), height: mk(26), borderRadius: mk(13), alignItems: 'center', justifyContent: 'center' },
+  iconCircle: { width: mk(26), height: mk(26), borderRadius: mkRadius(13), alignItems: 'center', justifyContent: 'center' },
   // Verdict (check + title) at the start edge, the report icon at the opposite corner.
   titleRow: { flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'space-between', gap: space.s3 },
   verdict: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(8), flexShrink: 1 },
@@ -596,7 +596,7 @@ const styles = StyleSheet.create({
   hintRow: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, flexWrap: 'wrap' },
   hintAr: { fontFamily: type.arS.fontFamily, fontSize: type.arS.fontSize, lineHeight: type.arS.lineHeight, writingDirection: 'rtl' },
   // The mockup's `.diff`: 24 pt Arabic with room for the marks (line height 2.1).
-  arL: { fontFamily: type.arM.fontFamily, fontSize: mk(24), lineHeight: mk(24 * 1.9), writingDirection: 'rtl', textAlign: 'auto' },
+  arL: { fontFamily: type.arM.fontFamily, fontSize: mkFont(24), lineHeight: mkLine(24 * 1.9), writingDirection: 'rtl', textAlign: 'auto' },
   heL: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize + 4, lineHeight: type.heBody.lineHeight + 6, writingDirection: 'rtl', textAlign: 'auto' },
   answerRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', gap: space.s3 },
   // The mockup's `.diff`: words a space apart, the inserted one on a soft green chip (radius 8, 0 6 padding).

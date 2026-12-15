@@ -1,6 +1,6 @@
 import { Pressable, Text, TextInput, View } from 'react-native';
 
-import { AppText, Icon, fonts, mk, mockBg2, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, Icon, fonts, mk, mockBg2, useTheme } from '@/ui';
 import { rowFromRight } from '@/features/lesson/components/layout';
 
 /** "‹ אחורה" link at the top of the words screen. */
@@ -37,7 +37,7 @@ export function CountChip({ count, label }: { count: number; label?: string }) {
         paddingVertical: mk(3),
       }}
     >
-      <AppText variant="heSmall" style={{ fontFamily: 'Heebo_800ExtraBold', fontSize: mk(11), lineHeight: mk(16) }}>{label ?? String(count)}</AppText>
+      <AppText variant="heSmall" style={{ fontFamily: 'Heebo_700Bold', fontSize: 14, lineHeight: 20 }}>{label ?? `${count} מילים`}</AppText>
     </View>
   );
 }
@@ -47,7 +47,7 @@ export function Segmented<T extends string>({ value, options, onChange }: { valu
   const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   return (
-    <View accessibilityRole="tablist" style={{ flexDirection: rowFromRight, backgroundColor: mockBg2(c, colorScheme), borderRadius: mk(14), padding: 3 }}>
+    <View accessibilityRole="tablist" style={{ flexDirection: rowFromRight, backgroundColor: mockBg2(c, colorScheme), borderRadius: mkRadius(14), padding: 3 }}>
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -58,11 +58,11 @@ export function Segmented<T extends string>({ value, options, onChange }: { valu
             accessibilityState={{ selected: on }}
             onPress={() => onChange(o.value)}
             style={[
-              { flex: 1, alignItems: 'center', paddingVertical: mk(6), borderRadius: mk(11) },
+              { flex: 1, alignItems: 'center', paddingVertical: mk(6), borderRadius: mkRadius(11) },
               on ? { backgroundColor: colorScheme === 'dark' ? c.surfaceRaised : c.bg, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, elevation: 1 } : null,
             ]}
           >
-            <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12.5), lineHeight: mk(17), color: on ? c.text : c.textSecondary }}>{o.label}</Text>
+            <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(12.5), lineHeight: mkLine(17), color: on ? c.text : c.textSecondary }}>{o.label}</Text>
           </Pressable>
         );
       })}
@@ -83,7 +83,7 @@ export function SearchField({ value, onChange }: { value: string; onChange: (v: 
         // The mockup's search: a grey pill with no outline.
         minHeight: mk(38),
         paddingHorizontal: mk(14),
-        borderRadius: mk(19),
+        borderRadius: mkRadius(19),
         backgroundColor: mockBg2(c, colorScheme),
       }}
     >
@@ -102,7 +102,7 @@ export function SearchField({ value, onChange }: { value: string; onChange: (v: 
           flex: 1,
           paddingVertical: theme.space.s2,
           fontFamily: theme.type.heBody.fontFamily,
-          fontSize: mk(13),
+          fontSize: mkFont(13),
           color: c.text,
           textAlign: 'auto',
           writingDirection: 'rtl',

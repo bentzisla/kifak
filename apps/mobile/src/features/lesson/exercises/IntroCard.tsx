@@ -5,7 +5,7 @@ import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { getLesson, lexicon, metOf, useAppStore } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { AppText, Card, Icon, fonts, mk, space, type, useReduceMotion, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, Card, Icon, fonts, mk, space, type, useReduceMotion, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { alignStart, rowFromRight, startEdge } from '../components/layout';
@@ -267,7 +267,7 @@ function Pill({ label, a11y, testID, muted, onPress, ltr }: { label: string; a11
       hitSlop={6}
       style={({ pressed }) => ({
         height: mk(36),
-        borderRadius: mk(18),
+        borderRadius: mkRadius(18),
         paddingHorizontal: mk(14),
         alignItems: 'center',
         justifyContent: 'center',
@@ -276,7 +276,7 @@ function Pill({ label, a11y, testID, muted, onPress, ltr }: { label: string; a11
         transform: [{ scale: pressed && !muted ? 0.95 : 1 }],
       })}
     >
-      <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12), color: c.text, writingDirection: ltr ? 'ltr' : 'rtl' }}>{label}</Text>
+      <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(12), color: c.text, writingDirection: ltr ? 'ltr' : 'rtl' }}>{label}</Text>
     </Pressable>
   );
 }
@@ -337,7 +337,7 @@ function InSentence({ example, gender, showTranslit }: { example: IntroExample; 
         </View>
         {words[2]!.map((w, i) => word(w, `c${i}`))}
       </View>
-      <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto', fontSize: mk(11.5), lineHeight: mk(17) }}>
+      <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto', fontSize: mkFont(11.5), lineHeight: mkLine(17) }}>
         {[showTranslit ? resolved.heTranslit : undefined, example.he].filter(Boolean).join(' · ')}
       </AppText>
     </View>
@@ -345,26 +345,26 @@ function InSentence({ example, gender, showTranslit }: { example: IntroExample; 
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: mk(22), alignSelf: 'stretch' },
+  wrap: { gap: 24, alignSelf: 'stretch', flexGrow: 1, justifyContent: 'center', paddingBottom: 32 },
   card: { alignItems: 'center', gap: mk(12) },
   tag: { flexDirection: 'row', alignItems: 'center', gap: mk(6), marginTop: mk(8) },
-  tagDot: { width: mk(8), height: mk(8), borderRadius: mk(4) },
-  tagText: { fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: mk(16) },
+  tagDot: { width: mk(8), height: mk(8), borderRadius: mkRadius(4) },
+  tagText: { fontFamily: fonts.fontUi[700], fontSize: 14, lineHeight: 20 },
   word: { alignItems: 'center', alignSelf: 'stretch', marginTop: mk(6) },
   headword: { alignSelf: 'center', paddingHorizontal: space.s2 },
   hl: { alignSelf: 'center', paddingHorizontal: mk(12), maxWidth: '100%' },
   hlWord: { alignSelf: 'center', maxWidth: '100%' },
   // The mockup's `.hl::before`: on the lower half of the line, anchored right (it grows the way Arabic is written).
   hlBar: { position: 'absolute', borderTopLeftRadius: 8, borderTopRightRadius: 18, borderBottomRightRadius: 10, borderBottomLeftRadius: 16 },
-  t1: { fontFamily: fonts.fontUi[700], fontSize: mk(20), lineHeight: mk(28), marginTop: mk(-4), textAlign: 'center', writingDirection: 'rtl' },
-  t2: { fontFamily: fonts.fontUi[400], fontSize: mk(15), lineHeight: mk(21), textAlign: 'center', writingDirection: 'rtl' },
+  t1: { fontFamily: fonts.fontUi[700], fontSize: 24, lineHeight: 32, marginTop: 0, textAlign: 'center', writingDirection: 'rtl' },
+  t2: { fontFamily: fonts.fontUi[400], fontSize: 18, lineHeight: 24, textAlign: 'center', writingDirection: 'rtl' },
   examples: { alignSelf: 'stretch' },
   example: { alignSelf: 'stretch', alignItems: 'center', paddingVertical: space.s3, borderTopWidth: 1 },
   exampleFirst: { borderTopWidth: 0 },
   aud: { alignItems: 'center', justifyContent: 'center', gap: mk(10), marginTop: mk(4) },
   genderRow: { flexDirection: 'row', gap: space.s6 },
-  ex: { borderRadius: mk(20), paddingVertical: mk(12), paddingHorizontal: mk(14), gap: mk(2) },
-  exLabel: { fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: mk(16) },
+  ex: { borderRadius: 16, paddingVertical: 16, paddingHorizontal: 16, gap: 4 },
+  exLabel: { fontFamily: fonts.fontUi[700], fontSize: 14, lineHeight: 20 },
   msa: { alignItems: 'stretch', gap: space.s2, paddingVertical: space.s3 },
   msaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.s3 },
   msaLabel: { minWidth: 56, textAlign: 'center' },

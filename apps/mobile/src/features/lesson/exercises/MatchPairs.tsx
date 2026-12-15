@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
-import { AppText, FocusPressable, Icon, fonts, mk, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, FocusPressable, Icon, fonts, mk, useTheme } from '@/ui';
 
 import { endEdge, rowFromRight } from '../components/layout';
 import { Prompt } from '../components/Prompt';
@@ -141,7 +141,7 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
                 style={[styles.card, ...style('he', h)]}
               >
                 <View style={styles.content}>
-                  <AppText variant="heBody" numberOfLines={3} style={{ textAlign: 'center', fontFamily: fonts.fontUi[700], fontSize: mk(14), lineHeight: mk(19), color: textColor('he', h) ?? c.text }}>{heG(exercise.pairs[h]!.he, gender)}</AppText>
+                  <AppText variant="heBody" numberOfLines={3} style={{ textAlign: 'center', fontFamily: fonts.fontUi[700], fontSize: mkFont(14), lineHeight: mkLine(19), color: textColor('he', h) ?? c.text }}>{heG(exercise.pairs[h]!.he, gender)}</AppText>
                 </View>
                 {badge('he', h)}
               </FocusPressable>
@@ -186,10 +186,10 @@ const styles = StyleSheet.create({
   wrap: { gap: mk(16), alignSelf: 'stretch' },
   rows: { gap: mk(8) },
   row: { flexDirection: rowFromRight, gap: mk(8), alignItems: 'stretch' },
-  card: { flex: 1, minHeight: CARD_MIN_HEIGHT, borderWidth: 1.5, borderBottomWidth: 3.5, borderRadius: mk(14), paddingHorizontal: mk(8), paddingVertical: mk(4), alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  card: { flex: 1, minHeight: CARD_MIN_HEIGHT, borderWidth: 1.5, borderBottomWidth: 3.5, borderRadius: mkRadius(14), paddingHorizontal: mk(8), paddingVertical: mk(4), alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   marked: { borderWidth: 2, borderBottomWidth: 2 },
   content: { alignSelf: 'stretch', alignItems: 'center' },
   badge: { position: 'absolute', top: 4, [endEdge]: 6 },
-  ar: { fontFamily: 'NotoNaskhArabic_500Medium', fontSize: mk(20), lineHeight: mk(30), textAlign: 'center', writingDirection: 'rtl' },
-  tr: { fontFamily: fonts.fontUi[500], fontSize: mk(11), lineHeight: mk(14), textAlign: 'center' },
+  ar: { fontFamily: 'NotoNaskhArabic_500Medium', fontSize: mkFont(20), lineHeight: mkLine(30), textAlign: 'center', writingDirection: 'rtl' },
+  tr: { fontFamily: fonts.fontUi[500], fontSize: mkFont(11), lineHeight: mkLine(14), textAlign: 'center' },
 });

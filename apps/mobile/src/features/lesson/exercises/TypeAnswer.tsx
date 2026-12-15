@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { lexicon, useAppStore } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { AppText, fonts, mk, mockBg2, space, type, useKeyboardInput, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, fonts, mk, mockBg2, space, type, useKeyboardInput, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
@@ -97,7 +97,7 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
         >
           {(['translit', 'ar'] as const).map((m) => (
             <View key={m} testID={`mode-${m}`} style={[styles.half, mode === m && [styles.halfOn, { backgroundColor: c.bg }]]}>
-              <AppText variant="heSmall" style={{ color: mode === m ? c.text : c.textSecondary, fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(17) }}>
+              <AppText variant="heSmall" style={{ color: mode === m ? c.text : c.textSecondary, fontFamily: fonts.fontUi[800], fontSize: mkFont(12), lineHeight: mkLine(17) }}>
                 {m === 'ar' ? 'ערבית' : 'תעתיק'}
               </AppText>
             </View>
@@ -138,7 +138,7 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
         ]}
       />
       {offScript ? (
-        <AppText testID="typing-off-script" accessibilityLiveRegion="polite" variant="heSmall" style={{ textAlign: 'center', color: c.textSecondary, fontFamily: fonts.fontUi[700], fontSize: mk(12), lineHeight: mk(17) }}>
+        <AppText testID="typing-off-script" accessibilityLiveRegion="polite" variant="heSmall" style={{ textAlign: 'center', color: c.textSecondary, fontFamily: fonts.fontUi[700], fontSize: mkFont(12), lineHeight: mkLine(17) }}>
           {allowModes
             ? offScript === 'ar'
               ? 'כתבת בערבית, אז נבדוק בערבית'
@@ -209,11 +209,11 @@ const styles = StyleSheet.create({
   audio: { alignItems: 'center', gap: space.s3 },
   field: { gap: space.s4, alignSelf: 'stretch' },
   // The mode switch as two short ink pills (as in Settings), and the field as the mockup's white box with a hairline.
-  toggle: { flexDirection: 'row', alignSelf: 'center', padding: 3, borderRadius: mk(14) },
-  half: { minHeight: 32, paddingHorizontal: mk(14), paddingVertical: mk(4), borderRadius: mk(11), alignItems: 'center', justifyContent: 'center' },
+  toggle: { flexDirection: 'row', alignSelf: 'center', padding: 3, borderRadius: mkRadius(14) },
+  half: { minHeight: 32, paddingHorizontal: mk(14), paddingVertical: mk(4), borderRadius: mkRadius(11), alignItems: 'center', justifyContent: 'center' },
   halfOn: { shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
   // The mockup's `.typed`: an 18-pt-round box, a 1.5 line, 64 pt tall, the Arabic at 22.
-  input: { minHeight: mk(52), borderWidth: 1.5, borderRadius: mk(16), paddingHorizontal: mk(14), paddingVertical: mk(10), writingDirection: 'rtl', textAlign: 'auto' },
-  inputAr: { fontFamily: type.arM.fontFamily, fontSize: mk(22) },
-  inputHe: { fontFamily: fonts.fontUi[700], fontSize: mk(16) },
+  input: { minHeight: mk(52), borderWidth: 1.5, borderRadius: mkRadius(16), paddingHorizontal: mk(14), paddingVertical: mk(10), writingDirection: 'rtl', textAlign: 'auto' },
+  inputAr: { fontFamily: type.arM.fontFamily, fontSize: mkFont(22) },
+  inputHe: { fontFamily: fonts.fontUi[700], fontSize: mkFont(16) },
 });

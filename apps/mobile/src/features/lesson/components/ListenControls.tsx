@@ -24,7 +24,7 @@ export function ListenControls({
 }) {
   const { theme, colorScheme } = useTheme();
   const c = theme.colors;
-  const d = mk(84);
+  const d = 96;
   const pill = (text: string, onPress: () => void, testID: string, a11y: string) => (
     <Pressable
       testID={testID}
@@ -68,10 +68,10 @@ export function ListenControls({
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'center', gap: mk(10), alignSelf: 'stretch' },
+  row: { flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'center', gap: 16, alignSelf: 'stretch' },
   // `.bigplay`: a shadow in the unit colour under the disc.
   disc: { alignItems: 'center', justifyContent: 'center', shadowOpacity: 0.45, shadowRadius: mk(14), shadowOffset: { width: 0, height: mk(8) }, elevation: 8 },
-  pill: { height: mk(36), borderRadius: mk(18), paddingHorizontal: mk(14), alignItems: 'center', justifyContent: 'center' },
-  pillText: { fontFamily: fonts.fontUi[800], fontSize: mk(12), writingDirection: 'ltr' },
-  spacer: { width: mk(56) },
+  pill: { height: 48, minWidth: 64, borderRadius: 24, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' },
+  pillText: { fontFamily: fonts.fontUi[700], fontSize: 16, lineHeight: 24, writingDirection: 'ltr' },
+  spacer: { width: 64 },
 });

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Pressable, RefreshControl, Text, View } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Button, Card, Screen, fonts, mk, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, Button, Card, Screen, fonts, mk, useTheme } from '@/ui';
 import { rowFromRight, startMargin, textAlignStart } from '@/features/lesson/components/layout';
 
 import { PersonAvatar } from '../account/PersonAvatar';
@@ -163,7 +163,7 @@ function SignedInFriends({ userId }: { userId: string }) {
         <View style={{ gap: mk(8) }}>
           {/* The mockup's `.ptitle`: the big title at the start, add-a-friend and settings as quiet icons at the end. */}
           <View style={{ flexDirection: rowFromRight, alignItems: 'flex-end', justifyContent: 'space-between', paddingBottom: mk(2) }}>
-            <Text accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mk(28), lineHeight: mk(36), letterSpacing: -0.03 * mk(28), color: c.text }}>
+            <Text accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mkFont(28), lineHeight: mkLine(36), letterSpacing: -0.03 * mk(28), color: c.text }}>
               {copy.title}
             </Text>
             <View style={{ flexDirection: rowFromRight, alignItems: 'center', gap: mk(2) }}>
@@ -199,19 +199,19 @@ function SignedInFriends({ userId }: { userId: string }) {
               accessibilityRole="button"
               accessibilityState={{ expanded: requestsOpen }}
               onPress={() => setRequestsOpen((v) => !v)}
-              style={({ pressed }) => ({ flexDirection: rowFromRight, alignItems: 'center', gap: mk(10), borderRadius: mk(18), borderWidth: 1, borderColor: c.border, paddingVertical: mk(8), paddingHorizontal: mk(12), opacity: pressed ? 0.75 : 1 })}
+              style={({ pressed }) => ({ flexDirection: rowFromRight, alignItems: 'center', gap: mk(10), borderRadius: mkRadius(18), borderWidth: 1, borderColor: c.border, paddingVertical: mk(8), paddingHorizontal: mk(12), opacity: pressed ? 0.75 : 1 })}
             >
               <View style={{ flexDirection: rowFromRight }}>
                 {requests.slice(0, 3).map((r, i) => (
-                  <View key={r.id} style={{ [startMargin]: i === 0 ? 0 : -mk(8), borderRadius: mk(16), borderWidth: 2, borderColor: c.bg }}>
+                  <View key={r.id} style={{ [startMargin]: i === 0 ? 0 : -mk(8), borderRadius: mkRadius(16), borderWidth: 2, borderColor: c.bg }}>
                     <PersonAvatar name={personInitialSource(r)} userId={r.id} size="xs" />
                   </View>
                 ))}
               </View>
-              <Text style={{ flex: 1, fontFamily: fonts.fontUi[700], fontSize: mk(13), lineHeight: mk(18), color: c.text, textAlign: textAlignStart }}>
+              <Text style={{ flex: 1, fontFamily: fonts.fontUi[700], fontSize: mkFont(13), lineHeight: mkLine(18), color: c.text, textAlign: textAlignStart }}>
                 {requests.length === 1 ? 'בקשת חברות אחת' : `${requests.length} בקשות חברות`}
               </Text>
-              <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(16), color: c.textSecondary }}>{requestsOpen ? 'סגירה' : 'לראות ‹'}</Text>
+              <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(12), lineHeight: mkLine(16), color: c.textSecondary }}>{requestsOpen ? 'סגירה' : 'לראות ‹'}</Text>
             </Pressable>
           ) : null}
 
@@ -243,10 +243,10 @@ function SignedInFriends({ userId }: { userId: string }) {
           {following.length > 0 || (hasData && followersCount > 0) ? (
             // The mockup's `.wsec` "השבוע", the followers count at its other end.
             <View style={{ flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'space-between', paddingTop: mk(10) }}>
-              <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(11.5), lineHeight: mk(16), color: c.textTertiary }}>השבוע</Text>
+              <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(11.5), lineHeight: mkLine(16), color: c.textTertiary }}>השבוע</Text>
               {hasData && followersCount > 0 ? (
                 <Pressable testID="friends-followers" accessibilityRole="button" accessibilityLabel={followersLabel(followersCount)} onPress={() => setFollowersOpen(true)} hitSlop={10}>
-                  <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(16), color: c.textSecondary }}>{`${followersLabel(followersCount)} ‹`}</Text>
+                  <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(12), lineHeight: mkLine(16), color: c.textSecondary }}>{`${followersLabel(followersCount)} ‹`}</Text>
                 </Pressable>
               ) : null}
             </View>
@@ -281,7 +281,7 @@ function SignedInFriends({ userId }: { userId: string }) {
               style={({ pressed }) => ({ flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'center', gap: mk(6), marginTop: mk(12), opacity: pressed || sharing ? 0.6 : 1 })}
             >
               <FriendsIcon name="link" size={mk(18)} color="textSecondary" />
-              <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13), lineHeight: mk(18), color: c.textSecondary }}>הזמנת חבר בקישור</Text>
+              <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(13), lineHeight: mkLine(18), color: c.textSecondary }}>הזמנת חבר בקישור</Text>
             </Pressable>
           ) : null}
         </View>

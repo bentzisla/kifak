@@ -12,7 +12,7 @@ export type WhatsNewEntry = { version: string; date: string; items: string[] };
  */
 export const whatsNew: WhatsNewEntry[] = [
   {
-    version: '1.11.0',
+    version: '1.11.1',
     date: '2026-12-15',
     items: ['יחידה חדשה, 36: אם ולו. איך מתכננים לפי מה שיקרה ("אם ירד גשם, נישאר בבית") וחולמים בקול ("לו זכיתי בלוטו…"), ומגלים מה גלעד היה עושה עם מיליון שקל'],
   },

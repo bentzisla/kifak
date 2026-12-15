@@ -4,7 +4,7 @@ import { Animated, Easing, PixelRatio, Pressable, StyleSheet, Text, View } from 
 
 import { lexicon } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { AppText, fonts, mk, mockBg2, space, useReduceMotion, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius, AppText, fonts, mk, mockBg2, space, useReduceMotion, useTheme } from '@/ui';
 
 import { GlossableHebrew, HINT_COST_HE, useGloss } from '../components/WordGloss';
 
@@ -206,19 +206,19 @@ const styles = StyleSheet.create({
   wrap: { gap: space.s6, alignSelf: 'stretch' },
   audio: { alignItems: 'center', gap: space.s3 },
   hint: { height: 32, paddingHorizontal: 14, borderRadius: 16, justifyContent: 'center', alignSelf: 'center' },
-  readQ: { fontFamily: fonts.fontUi[800], fontSize: mk(16), lineHeight: Math.round(mk(16) * 1.35), textAlign: 'center', paddingTop: mk(8) },
+  readQ: { fontFamily: fonts.fontUi[800], fontSize: mkFont(16), lineHeight: Math.round(mk(16) * 1.35), textAlign: 'center', paddingTop: mk(8) },
   rword: { height: mk(120), marginTop: mk(16), justifyContent: 'center' },
   rwordAr: { position: 'absolute', left: 0, right: 0, textAlign: 'center', fontFamily: fonts.fontAr[500], writingDirection: 'rtl' },
   hideTr: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: mk(6) },
-  hideBar: { width: mk(46), height: mk(9), borderRadius: mk(5) },
-  hideTxt: { fontFamily: fonts.fontUi[400], fontSize: mk(11.5), lineHeight: mk(16) },
-  readTr: { fontFamily: fonts.fontUi[700], fontSize: mk(15), lineHeight: mk(20), textAlign: 'center' },
-  splitBtn: { borderRadius: mk(14), paddingVertical: mk(5), paddingHorizontal: mk(12) },
-  splitTxt: { fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(16) },
+  hideBar: { width: mk(46), height: mk(9), borderRadius: mkRadius(5) },
+  hideTxt: { fontFamily: fonts.fontUi[400], fontSize: mkFont(11.5), lineHeight: mkLine(16) },
+  readTr: { fontFamily: fonts.fontUi[700], fontSize: mkFont(15), lineHeight: mkLine(20), textAlign: 'center' },
+  splitBtn: { borderRadius: mkRadius(14), paddingVertical: mk(5), paddingHorizontal: mk(12) },
+  splitTxt: { fontFamily: fonts.fontUi[800], fontSize: mkFont(12), lineHeight: mkLine(16) },
 });
 
 /** A reading in a `.ropts` tile: 17 pt bold, centred. */
-const OPTION_READ = { textAlign: 'center', fontFamily: fonts.fontUi[700], fontSize: mk(17), lineHeight: mk(24) } as const;
+const OPTION_READ = { textAlign: 'center', fontFamily: fonts.fontUi[700], fontSize: mkFont(17), lineHeight: mkLine(24) } as const;
 
 /** The mockup's `.gopt` text: 14 pt bold, at the start edge. */
-const OPTION_HE = { textAlign: textAlignStart, fontFamily: fonts.fontUi[700], fontSize: mk(14), lineHeight: mk(20) } as const;
+const OPTION_HE = { textAlign: textAlignStart, fontFamily: fonts.fontUi[700], fontSize: mkFont(14), lineHeight: mkLine(20) } as const;

@@ -6,7 +6,7 @@ import Svg, { Line, Path } from 'react-native-svg';
 
 import { course, getLesson, lexicon, useAppStore } from '@/data';
 import { rowFromRight, startEdge, startMargin, textAlignStart } from '@/features/lesson/components/layout';
-import { Icon, fonts, mk, mockBg2, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  Icon, fonts, mk, mockBg2, useTheme } from '@/ui';
 
 import { unitLabelHe, useContinueAction } from './ContinuePath';
 import { goalLeftHe, lessonsHe, lineLevelLead, lineLevelShort, lineLevelTitle, spurSubtitle, spurTitle, spurTopics, stationLeftLine, wordsHe } from './lineFormat';
@@ -121,7 +121,7 @@ function StationNode({ level, state }: { level: LineLevel; state: LineStation['s
       {state === 'done' ? (
         <Icon name="check" size={mk(13)} color={c.bg} strokeWidth={3} />
       ) : label ? (
-        <Text style={{ fontFamily: fonts.fontUi[900], fontSize: mk(11), lineHeight: mk(15), color: filled ? c.bg : c.textSecondary }}>{label}</Text>
+        <Text style={{ fontFamily: fonts.fontUi[900], fontSize: mkFont(11), lineHeight: mkLine(15), color: filled ? c.bg : c.textSecondary }}>{label}</Text>
       ) : (
         <Icon name={level === 'reading' ? 'book' : 'sparkles'} size={mk(13)} color={filled ? c.bg : c.textSecondary} strokeWidth={2.5} />
       )}
@@ -171,20 +171,20 @@ export function StationRow(props: {
     return (
       <LineRow rail={<Rail line="solid" node={<StationNode level={level} state={state} />} nodeTop={mk(26)} {...(first ? { from: 'node' as const } : {})} />}>
         <View testID={`station-${level}`} style={{ paddingTop: mk(10), paddingBottom: mk(13), gap: mk(4) }}>
-          <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mk(9.8), lineHeight: mk(13), color: c.textSecondary, textAlign: textAlignStart }}>
+          <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mkFont(9.8), lineHeight: mkLine(13), color: c.textSecondary, textAlign: textAlignStart }}>
             {gender === 'f' ? 'לומדת עכשיו' : 'לומד עכשיו'}
           </Text>
-          <Text accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mk(16), lineHeight: mk(20.5), letterSpacing: -0.3, color: c.text, textAlign: textAlignStart }}>
+          <Text accessibilityRole="header" style={{ fontFamily: fonts.fontUi[900], fontSize: mkFont(16), lineHeight: mkLine(20.5), letterSpacing: -0.3, color: c.text, textAlign: textAlignStart }}>
             {lineLevelTitle(level)}
           </Text>
           <View style={{ flexDirection: 'row', gap: mk(3), marginTop: mk(4) }} accessible accessibilityLabel={`${Math.round((station.unitShares.reduce((a, b) => a + b, 0) / Math.max(1, units)) * 100)}% מהיחידות של ${lineLevelShort(level)}`}>
             {station.unitShares.map((share, i) => (
-              <View key={station.units[i]} style={{ flex: 1, height: mk(5), borderRadius: mk(3), backgroundColor: c.border, overflow: 'hidden' }}>
+              <View key={station.units[i]} style={{ flex: 1, height: mk(5), borderRadius: mkRadius(3), backgroundColor: c.border, overflow: 'hidden' }}>
                 <View style={{ position: 'absolute', top: 0, bottom: 0, [startEdge]: 0, width: `${Math.round(share * 100)}%`, backgroundColor: c.text }} />
               </View>
             ))}
           </View>
-          <Text testID="station-left" style={{ fontFamily: fonts.fontUi[600], fontSize: mk(10.2), lineHeight: mk(14.5), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>
+          <Text testID="station-left" style={{ fontFamily: fonts.fontUi[600], fontSize: mkFont(10.2), lineHeight: mkLine(14.5), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>
             {left}
           </Text>
           {props.inPath ? (
@@ -195,7 +195,7 @@ export function StationRow(props: {
               style={({ pressed }) => ({ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: mk(6), marginTop: mk(3), minHeight: mk(26), paddingHorizontal: mk(9), borderRadius: 999, borderWidth: 1.5, borderStyle: 'dashed', borderColor: c.outline, opacity: pressed ? 0.75 : 1 })}
             >
               <Icon name="plus" size={mk(11.5)} color="textSecondary" strokeWidth={2.5} />
-              <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mk(10.6), lineHeight: mk(14.5), color: c.textSecondary }}>מילים נוספות: בתוך המסלול · לשנות</Text>
+              <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mkFont(10.6), lineHeight: mkLine(14.5), color: c.textSecondary }}>מילים נוספות: בתוך המסלול · לשנות</Text>
             </Pressable>
           ) : null}
         </View>
@@ -213,11 +213,11 @@ export function StationRow(props: {
           accessibilityRole="button"
           accessibilityState={{ expanded: open }}
           onPress={onToggle}
-          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: mk(7), marginVertical: mk(4), paddingVertical: mk(8.5), paddingHorizontal: mk(11.5), borderRadius: mk(16), backgroundColor: mockBg2(c, colorScheme), opacity: pressed ? 0.8 : 1 })}
+          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: mk(7), marginVertical: mk(4), paddingVertical: mk(8.5), paddingHorizontal: mk(11.5), borderRadius: mkRadius(16), backgroundColor: mockBg2(c, colorScheme), opacity: pressed ? 0.8 : 1 })}
         >
           <View style={{ flex: 1 }}>
-            <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13), lineHeight: mk(19), color: c.text, textAlign: textAlignStart }}>{name}</Text>
-            <Text style={{ fontFamily: fonts.fontUi[600], fontSize: mk(10.2), lineHeight: mk(15.3), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>{sub}</Text>
+            <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(13), lineHeight: mkLine(19), color: c.text, textAlign: textAlignStart }}>{name}</Text>
+            <Text style={{ fontFamily: fonts.fontUi[600], fontSize: mkFont(10.2), lineHeight: mkLine(15.3), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>{sub}</Text>
           </View>
           <View style={{ transform: [{ rotate: open ? '180deg' : '0deg' }] }}>
             <Icon name="chevronDown" size={mk(14.5)} color="textSecondary" strokeWidth={2.5} />
@@ -237,8 +237,8 @@ export function StationRow(props: {
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: mk(7), paddingTop: mk(8.5), paddingBottom: mk(14.5), opacity: pressed ? 0.75 : 1 })}
       >
         <View style={{ flex: 1, gap: mk(2) }}>
-          <Text style={{ fontFamily: fonts.fontUi[900], fontSize: mk(14.5), lineHeight: mk(19.5), color: c.textSecondary, textAlign: textAlignStart }}>{lineLevelTitle(level)}</Text>
-          <Text style={{ fontFamily: fonts.fontUi[600], fontSize: mk(10.2), lineHeight: mk(14.5), color: c.textTertiary, textAlign: textAlignStart, writingDirection: 'rtl' }}>{sub}</Text>
+          <Text style={{ fontFamily: fonts.fontUi[900], fontSize: mkFont(14.5), lineHeight: mkLine(19.5), color: c.textSecondary, textAlign: textAlignStart }}>{lineLevelTitle(level)}</Text>
+          <Text style={{ fontFamily: fonts.fontUi[600], fontSize: mkFont(10.2), lineHeight: mkLine(14.5), color: c.textTertiary, textAlign: textAlignStart, writingDirection: 'rtl' }}>{sub}</Text>
         </View>
         <View style={{ transform: [{ rotate: open ? '180deg' : '0deg' }] }}>
           <Icon name="chevronDown" size={mk(14.5)} color="textTertiary" strokeWidth={2.5} />
@@ -322,10 +322,10 @@ export function GoalRow({ goal, phase, anchorRef }: { goal: GoalProgress; phase:
     return (
       <LineRow rail={<Rail line={line} node={<GoalNode state="reached" />} nodeTop={mk(21)} />}>
         <View testID={`goal-${goal.goal.id}`} accessible accessibilityLabel={`עכשיו אפשר ${goal.goal.he}`} style={{ paddingTop: mk(9), paddingBottom: mk(10) }}>
-          <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mk(9.8), lineHeight: mk(14), color: c.textSecondary, textAlign: textAlignStart }}>עכשיו אפשר</Text>
-          <MarkedText text={goal.goal.he} style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12.75), lineHeight: mk(18) }} />
+          <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mkFont(9.8), lineHeight: mkLine(14), color: c.textSecondary, textAlign: textAlignStart }}>עכשיו אפשר</Text>
+          <MarkedText text={goal.goal.he} style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(12.75), lineHeight: mkLine(18) }} />
           {arabic ? (
-            <Text accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mk(12.4), lineHeight: mk(22), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>
+            <Text accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mkFont(12.4), lineHeight: mkLine(22), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>
               {arabic}
             </Text>
           ) : null}
@@ -342,22 +342,22 @@ export function GoalRow({ goal, phase, anchorRef }: { goal: GoalProgress; phase:
           testID={`goal-${goal.goal.id}`}
           accessible
           accessibilityLabel={`היעד הבא, ${goalLeftHe(goal.stepsLeft)}: ${goal.goal.he}`}
-          style={{ marginTop: mk(6), marginBottom: mk(9), paddingTop: mk(9), paddingBottom: mk(10), paddingHorizontal: mk(11.5), borderRadius: mk(16), backgroundColor: c.markSoft }}
+          style={{ marginTop: mk(6), marginBottom: mk(9), paddingTop: mk(9), paddingBottom: mk(10), paddingHorizontal: mk(11.5), borderRadius: mkRadius(16), backgroundColor: c.markSoft }}
         >
-          <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(9.8), lineHeight: mk(14), color: c.onMarkSoft, textAlign: textAlignStart }}>{`היעד הבא · ${goalLeftHe(goal.stepsLeft)}`}</Text>
-          <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12.75), lineHeight: mk(18), color: c.text, textAlign: textAlignStart, writingDirection: 'rtl' }}>{goal.goal.he}</Text>
+          <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(9.8), lineHeight: mkLine(14), color: c.onMarkSoft, textAlign: textAlignStart }}>{`היעד הבא · ${goalLeftHe(goal.stepsLeft)}`}</Text>
+          <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(12.75), lineHeight: mkLine(18), color: c.text, textAlign: textAlignStart, writingDirection: 'rtl' }}>{goal.goal.he}</Text>
           {arabic ? (
-            <Text accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mk(12.4), lineHeight: mk(22), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>
+            <Text accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mkFont(12.4), lineHeight: mkLine(22), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>
               {arabic}
             </Text>
           ) : null}
           <View style={{ flexDirection: 'row', gap: mk(3), marginTop: mk(6) }}>
             {segments ? (
               Array.from({ length: goal.stepsTotal }, (_, i) => (
-                <View key={i} style={{ flex: 1, height: mk(4.4), borderRadius: mk(2.2), backgroundColor: c.text, opacity: i < goal.stepsDone ? 1 : 0.14 }} />
+                <View key={i} style={{ flex: 1, height: mk(4.4), borderRadius: mkRadius(2.2), backgroundColor: c.text, opacity: i < goal.stepsDone ? 1 : 0.14 }} />
               ))
             ) : (
-              <View style={{ flex: 1, height: mk(4.4), borderRadius: mk(2.2), overflow: 'hidden' }}>
+              <View style={{ flex: 1, height: mk(4.4), borderRadius: mkRadius(2.2), overflow: 'hidden' }}>
                 <View style={[StyleSheet.absoluteFill, { backgroundColor: c.text, opacity: 0.14 }]} />
                 <View style={{ position: 'absolute', top: 0, bottom: 0, [startEdge]: 0, width: `${Math.round((goal.stepsDone / Math.max(1, goal.stepsTotal)) * 100)}%`, backgroundColor: c.text }} />
               </View>
@@ -369,7 +369,7 @@ export function GoalRow({ goal, phase, anchorRef }: { goal: GoalProgress; phase:
   }
   return (
     <LineRow rail={<Rail line={line} node={<GoalNode state="ahead" />} />}>
-      <Text testID={`goal-${goal.goal.id}`} style={{ paddingVertical: mk(6), fontFamily: fonts.fontUi[700], fontSize: mk(11), lineHeight: mk(16), color: c.textTertiary, textAlign: textAlignStart, writingDirection: 'rtl' }}>
+      <Text testID={`goal-${goal.goal.id}`} style={{ paddingVertical: mk(6), fontFamily: fonts.fontUi[700], fontSize: mkFont(11), lineHeight: mkLine(16), color: c.textTertiary, textAlign: textAlignStart, writingDirection: 'rtl' }}>
         {goal.goal.he}
       </Text>
     </LineRow>
@@ -412,7 +412,7 @@ function ExtraTag() {
   const c = theme.colors;
   return (
     <View style={{ borderRadius: 999, borderWidth: 1.5, borderStyle: 'dashed', borderColor: c.outline, paddingHorizontal: mk(7), paddingVertical: mk(1) }}>
-      <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mk(9.5), lineHeight: mk(14), color: c.textSecondary }}>מילים נוספות</Text>
+      <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mkFont(9.5), lineHeight: mkLine(14), color: c.textSecondary }}>מילים נוספות</Text>
     </View>
   );
 }
@@ -444,8 +444,8 @@ export function ExtrasRows({ unitId, level, lessons, phase, onLocked }: { unitId
           <LineRow rail={<Rail line={line} node={<ExtraNode state="done" current={false} />} />}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: mk(7), paddingVertical: mk(6.5) }}>
               <View style={{ flex: 1, minWidth: 0 }}>
-                <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13.5), lineHeight: mk(19), color: c.text, textAlign: textAlignStart }}>{`${unitLabelHe(unitId) ?? ''}: ${lessonsHe(done.length)}`}</Text>
-                <Text style={{ fontFamily: fonts.fontUi[600], fontSize: mk(11), lineHeight: mk(16), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>{[wordsHe(doneWords), doneTopics.join(', ')].filter(Boolean).join(' · ')}</Text>
+                <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(13.5), lineHeight: mkLine(19), color: c.text, textAlign: textAlignStart }}>{`${unitLabelHe(unitId) ?? ''}: ${lessonsHe(done.length)}`}</Text>
+                <Text style={{ fontFamily: fonts.fontUi[600], fontSize: mkFont(11), lineHeight: mkLine(16), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>{[wordsHe(doneWords), doneTopics.join(', ')].filter(Boolean).join(' · ')}</Text>
               </View>
               <ExtraTag />
             </View>
@@ -463,11 +463,11 @@ export function ExtrasRows({ unitId, level, lessons, phase, onLocked }: { unitId
             accessibilityRole="button"
             accessibilityHint={locked ? 'נפתח בסוף היחידה' : undefined}
             onPress={() => (locked ? onLocked() : router.push({ pathname: '/lesson/[id]', params: { id: e.lessonId, step: '-1' } }))}
-            style={{ borderRadius: mk(18), backgroundColor: current ? mockBg2(c, colorScheme) : 'transparent' }}
+            style={{ borderRadius: mkRadius(18), backgroundColor: current ? mockBg2(c, colorScheme) : 'transparent' }}
           >
             <LineRow rail={<Rail line={current ? 'split' : line} node={<ExtraNode state={e.state} current={current} />} />}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: mk(7), paddingVertical: mk(10) }}>
-                <Text style={{ flex: 1, minWidth: 0, fontFamily: fonts.fontUi[800], fontSize: mk(13.5), lineHeight: mk(19), color: locked ? c.textTertiary : c.text, textAlign: textAlignStart, writingDirection: 'rtl' }}>{title}</Text>
+                <Text style={{ flex: 1, minWidth: 0, fontFamily: fonts.fontUi[800], fontSize: mkFont(13.5), lineHeight: mkLine(19), color: locked ? c.textTertiary : c.text, textAlign: textAlignStart, writingDirection: 'rtl' }}>{title}</Text>
                 <ExtraTag />
               </View>
             </LineRow>
@@ -478,7 +478,7 @@ export function ExtrasRows({ unitId, level, lessons, phase, onLocked }: { unitId
         <Pressable accessibilityRole="button" onPress={openArea}>
           <LineRow rail={<Rail line={line} />}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: mk(6), paddingVertical: mk(8) }}>
-              <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mk(11), lineHeight: mk(16), color: c.textSecondary, textAlign: textAlignStart }}>{`ועוד ${lessonsHe(more)} של מילים נוספות`}</Text>
+              <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mkFont(11), lineHeight: mkLine(16), color: c.textSecondary, textAlign: textAlignStart }}>{`ועוד ${lessonsHe(more)} של מילים נוספות`}</Text>
               <Icon name="chevron" size={mk(12)} color="textSecondary" strokeWidth={2.5} />
             </View>
           </LineRow>
@@ -531,24 +531,24 @@ export function SpurRow({ level, extras, phase, topics }: { level: LineLevel; ex
             [startMargin]: mk(19),
             paddingVertical: mk(8),
             paddingHorizontal: mk(10),
-            borderRadius: mk(14.5),
+            borderRadius: mkRadius(14.5),
             borderWidth: 2,
             borderStyle: 'dashed',
             borderColor: c.outline,
             opacity: pressed ? 0.75 : 1,
           })}
         >
-          <View style={{ width: mk(23), height: mk(23), borderRadius: mk(11.5), borderWidth: 2, borderStyle: 'dashed', borderColor: c.outline, alignItems: 'center', justifyContent: 'center' }}>
+          <View style={{ width: mk(23), height: mk(23), borderRadius: mkRadius(11.5), borderWidth: 2, borderStyle: 'dashed', borderColor: c.outline, alignItems: 'center', justifyContent: 'center' }}>
             <Icon name="plus" size={mk(11.5)} color="textSecondary" strokeWidth={2.5} />
           </View>
           <View style={{ flex: 1, minWidth: 0 }}>
-            <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(11.65), lineHeight: mk(16.75), color: c.text, textAlign: textAlignStart }}>{spurTitle(level)}</Text>
-            <Text style={{ fontFamily: fonts.fontUi[600], fontSize: mk(10.2), lineHeight: mk(14.5), color: c.textSecondary, textAlign: textAlignStart }}>{spurSubtitle(extras)}</Text>
+            <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(11.65), lineHeight: mkLine(16.75), color: c.text, textAlign: textAlignStart }}>{spurTitle(level)}</Text>
+            <Text style={{ fontFamily: fonts.fontUi[600], fontSize: mkFont(10.2), lineHeight: mkLine(14.5), color: c.textSecondary, textAlign: textAlignStart }}>{spurSubtitle(extras)}</Text>
             {chips.length > 0 ? (
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: mk(3.6), marginTop: mk(5) }}>
                 {chips.map((t) => (
                   <View key={t} style={{ borderRadius: 999, backgroundColor: mockBg2(c, colorScheme), paddingHorizontal: mk(6.5), paddingVertical: mk(0.7) }}>
-                    <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mk(9.5), lineHeight: mk(14), color: c.textSecondary }}>{t}</Text>
+                    <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mkFont(9.5), lineHeight: mkLine(14), color: c.textSecondary }}>{t}</Text>
                   </View>
                 ))}
               </View>

@@ -12,7 +12,7 @@ import { ExampleRows } from '@/features/lesson/components/ExampleRows';
 import { rowFromRight } from '@/features/lesson/components/layout';
 import { RLM, RichLine, RichLines, markArabic } from '@/features/lesson/components/TipBody';
 import { hasListItems, noteLines } from '@/features/lesson/components/tipLines';
-import { Icon, fonts, mk, mockBg2, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  Icon, fonts, mk, mockBg2, useTheme } from '@/ui';
 
 import { timeLeft, type Segment } from './plan';
 
@@ -25,7 +25,7 @@ export const TUTOR_ID = 'samira';
  */
 function Rich({ text, gender, size = 13.5, color, bold }: { text: string; gender: Gender; size?: number; color?: string; bold?: boolean }) {
   const lineHeight = Math.round(mk(size) * 1.45);
-  const style = { fontFamily: bold ? fonts.fontUi[800] : fonts.fontUi[400], fontSize: mk(size), lineHeight };
+  const style = { fontFamily: bold ? fonts.fontUi[800] : fonts.fontUi[400], fontSize: mkFont(size), lineHeight };
   const resolved = heG(text, gender);
   if (hasListItems(resolved)) {
     return (
@@ -290,40 +290,40 @@ export function InsightBeat({ beat, gender }: { beat: Extract<DeepBeat, { kind: 
 const styles = StyleSheet.create({
   col: { gap: mk(12), alignSelf: 'stretch' },
   teach: { flexDirection: rowFromRight, alignItems: 'flex-start', gap: mk(9), alignSelf: 'stretch' },
-  face: { width: mk(40), height: mk(40), borderRadius: mk(20), overflow: 'hidden', backgroundColor: '#F5D9A8' },
-  bubble: { flexShrink: 1, borderRadius: mk(18), borderTopRightRadius: mk(4), paddingVertical: mk(9), paddingHorizontal: mk(12), gap: mk(4) },
+  face: { width: mk(40), height: mk(40), borderRadius: mkRadius(20), overflow: 'hidden', backgroundColor: '#F5D9A8' },
+  bubble: { flexShrink: 1, borderRadius: mkRadius(18), borderTopRightRadius: mkRadius(4), paddingVertical: mk(9), paddingHorizontal: mk(12), gap: mk(4) },
   wide: { flexGrow: 1 },
   lines: { gap: mk(4), alignSelf: 'stretch' },
   dsh: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(8), paddingHorizontal: mk(14), paddingTop: mk(2) },
   ring: { width: mk(34), height: mk(34), alignItems: 'center', justifyContent: 'center' },
-  ringText: { position: 'absolute', fontFamily: fonts.fontUi[900], fontSize: mk(8.5), fontVariant: ['tabular-nums'] },
+  ringText: { position: 'absolute', fontFamily: fonts.fontUi[900], fontSize: mkFont(8.5), fontVariant: ['tabular-nums'] },
   chap: { flex: 1, alignItems: 'center' },
-  chapTitle: { fontFamily: fonts.fontUi[900], fontSize: mk(13), lineHeight: mk(17) },
-  chapSub: { fontFamily: fonts.fontUi[700], fontSize: mk(10.5), lineHeight: mk(14) },
+  chapTitle: { fontFamily: fonts.fontUi[900], fontSize: mkFont(13), lineHeight: mkLine(17) },
+  chapSub: { fontFamily: fonts.fontUi[700], fontSize: mkFont(10.5), lineHeight: mkLine(14) },
   x: { width: mk(28), height: mk(28), alignItems: 'center', justifyContent: 'center' },
   ticks: { flexDirection: rowFromRight, gap: mk(3), paddingHorizontal: mk(16), paddingTop: mk(8) },
-  tick: { flex: 1, height: mk(4), borderRadius: mk(2) },
+  tick: { flex: 1, height: mk(4), borderRadius: mkRadius(2) },
   tlabelRow: { flexDirection: rowFromRight, justifyContent: 'center', alignItems: 'center', gap: mk(8), marginTop: mk(4) },
-  tlabel: { fontFamily: fonts.fontUi[800], fontSize: mk(10.5), lineHeight: mk(14), letterSpacing: 0.4 },
-  nohint: { borderRadius: mk(12), paddingHorizontal: mk(10), paddingVertical: mk(2) },
-  nohintText: { fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: mk(15) },
-  stage: { height: mk(150), borderRadius: mk(22), overflow: 'hidden' },
+  tlabel: { fontFamily: fonts.fontUi[800], fontSize: mkFont(10.5), lineHeight: mkLine(14), letterSpacing: 0.4 },
+  nohint: { borderRadius: mkRadius(12), paddingHorizontal: mk(10), paddingVertical: mk(2) },
+  nohintText: { fontFamily: fonts.fontUi[800], fontSize: mkFont(11), lineHeight: mkLine(15) },
+  stage: { height: mk(150), borderRadius: mkRadius(22), overflow: 'hidden' },
   shelf: { position: 'absolute', top: mk(26), left: mk(20), right: mk(20), height: mk(5), borderRadius: 3, backgroundColor: '#B98552' },
   actor: { position: 'absolute', bottom: -mk(40), left: mk(8), width: mk(150), height: mk(190) },
   counter: { position: 'absolute', left: 0, right: 0, bottom: 0, height: mk(34), backgroundColor: '#7A4A28', borderTopWidth: mk(5), borderTopColor: '#93603A' },
   // Held inside the stage on both sides: a long line's pill ran past the image's edge (Ben's report on deep.u31.d3, 2026-11-17).
   lineup: { position: 'absolute', bottom: mk(40), right: mk(12), left: mk(12), gap: mk(4), alignItems: 'flex-end' },
-  lineupItem: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(6), borderRadius: mk(12), paddingHorizontal: mk(10), paddingVertical: mk(1), maxWidth: '100%' },
-  lineupAr: { fontFamily: fonts.fontAr[500], fontSize: mk(16), lineHeight: mk(26), flexShrink: 1 },
-  lineupHe: { fontFamily: fonts.fontUi[400], fontSize: mk(10), lineHeight: mk(14), flexShrink: 1 },
-  bigMark: { alignSelf: 'center', borderRadius: mk(14), paddingHorizontal: mk(14) },
-  bigAr: { fontFamily: fonts.fontAr[700], fontSize: mk(44), lineHeight: mk(66) },
+  lineupItem: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(6), borderRadius: mkRadius(12), paddingHorizontal: mk(10), paddingVertical: mk(1), maxWidth: '100%' },
+  lineupAr: { fontFamily: fonts.fontAr[500], fontSize: mkFont(16), lineHeight: mkLine(26), flexShrink: 1 },
+  lineupHe: { fontFamily: fonts.fontUi[400], fontSize: mkFont(10), lineHeight: mkLine(14), flexShrink: 1 },
+  bigMark: { alignSelf: 'center', borderRadius: mkRadius(14), paddingHorizontal: mk(14) },
+  bigAr: { fontFamily: fonts.fontAr[700], fontSize: mkFont(44), lineHeight: mkLine(66) },
   opts: { gap: mk(8) },
-  opt: { borderWidth: 1.5, borderRadius: mk(16), paddingVertical: mk(11), paddingHorizontal: mk(14), alignItems: 'center' },
+  opt: { borderWidth: 1.5, borderRadius: mkRadius(16), paddingVertical: mk(11), paddingHorizontal: mk(14), alignItems: 'center' },
   examples: { gap: mk(8) },
-  src: { flexDirection: rowFromRight, alignSelf: 'flex-start', alignItems: 'center', gap: mk(4), borderWidth: 1, borderRadius: mk(10), paddingHorizontal: mk(8), paddingVertical: mk(2) },
-  srcText: { fontFamily: fonts.fontUi[800], fontSize: mk(10.5), lineHeight: mk(15) },
+  src: { flexDirection: rowFromRight, alignSelf: 'flex-start', alignItems: 'center', gap: mk(4), borderWidth: 1, borderRadius: mkRadius(10), paddingHorizontal: mk(8), paddingVertical: mk(2) },
+  srcText: { fontFamily: fonts.fontUi[800], fontSize: mkFont(10.5), lineHeight: mkLine(15) },
   whyBar: { flexDirection: rowFromRight, justifyContent: 'center', gap: mk(8) },
-  whyChip: { borderWidth: 1.5, borderRadius: mk(14), paddingHorizontal: mk(12), paddingVertical: mk(6) },
-  whyText: { fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(16) },
+  whyChip: { borderWidth: 1.5, borderRadius: mkRadius(14), paddingHorizontal: mk(12), paddingVertical: mk(6) },
+  whyText: { fontFamily: fonts.fontUi[800], fontSize: mkFont(12), lineHeight: mkLine(16) },
 });

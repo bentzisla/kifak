@@ -66,7 +66,7 @@ import { registerLessonContext } from '@/features/reports/registry';
 import { routeTracker } from '@/features/reports/routes';
 import { openExerciseReport } from '@/features/reports/store';
 import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
-import { AccentProvider, AppText, accentForUnit, Button, PillButton, Screen, Tag, dismissKeyboard, space, useKeyboardHeight, useReduceMotion, useTheme } from '@/ui';
+import { AccentProvider, AppText, accentForUnit, Button, Screen, Tag, dismissKeyboard, space, useKeyboardHeight, useReduceMotion, useTheme } from '@/ui';
 
 import { cardRefOf, explainRefOf } from './cardRef';
 import { ExerciseView } from './exercises';
@@ -84,7 +84,7 @@ import { promptAids } from './readingDrill';
 import { TranslitSectionContext } from './components/useTranslitFade';
 import { isNewWord, newWordKeys } from './newWords';
 import { e2ePlain } from './e2e';
-import { backChipLabel, explanationToRemember, showBackChip, type LastExplanation } from './explanation';
+import { explanationToRemember, showBackChip, type LastExplanation } from './explanation';
 import { followUntil, isNearEnd, shouldFollow } from './autoScroll';
 import { almostHaptic, correctHaptic, lightHaptic, streakHaptic, wrongHaptic } from './haptics';
 import { lessonKeyboardPadding } from './keyboardPadding';
@@ -668,6 +668,7 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep, resume }: Props)
           total={session.totalGraded}
           onClose={() => setExitOpen(true)}
           onExplanation={lastExplanation && session.phase === 'answering' ? () => setExplanationOpen(true) : undefined}
+          highlight={!!lastExplanation && session.phase === 'answering' && showBackChip(session.cursor, lastExplanation.cursor)}
         />
         )}
         <TopHost wrap={(content) => <View style={[styles.top, { backgroundColor: theme.colors.bg }]}>{content}</View>} />
@@ -685,9 +686,8 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep, resume }: Props)
         >
           {cur?.warmup ? <WarmupChip /> : null}
           {cur?.remedy ? <RemedyChip /> : null}
-          {lastExplanation && session.phase === 'answering' && showBackChip(session.cursor, lastExplanation.cursor) ? (
-            <BackChip label={backChipLabel(lastExplanation.exercise.kind)} onPress={() => setExplanationOpen(true)} />
-          ) : null}
+          {/* No "ההסבר הקודם" chip above the exercise: it pushed the title down on some steps. The lightbulb in the top bar
+              lights up instead (screen polish, review of 1.10.99). */}
           {cur && beat ? (
             <ExerciseEnter key={showing} animate={reduceMotion !== null} reduceMotion={reduceMotion === true}>
               {beat.body}
@@ -821,15 +821,6 @@ function WarmupChip() {
 /** Marks the card that opens a lesson because an earlier mistake or "לא הבנתי" asked for it (ADR 0018 §4). A label. */
 function RemedyChip() {
   return <Tag testID="remedy-chip" icon="lightbulb" label="חוזרים על הסבר" style={styles.chip} />;
-}
-
-/** Reopens the explanation card the learner just passed (shown on the exercise right after it). A button: `PillButton`. */
-function BackChip({ label, onPress }: { label: string; onPress: () => void }) {
-  return (
-    <View style={styles.chip}>
-      <PillButton testID="back-to-tip" icon="back" label={label} onPress={onPress} />
-    </View>
-  );
 }
 
 const styles = StyleSheet.create({

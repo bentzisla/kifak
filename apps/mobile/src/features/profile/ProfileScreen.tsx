@@ -50,7 +50,7 @@ function NameField() {
       maxLength={30}
       returnKeyType="done"
       style={{
-        fontFamily: 'Heebo_900Black',
+        fontFamily: 'Heebo_800ExtraBold',
         fontSize: theme.type.heH1.fontSize,
         color: theme.colors.text,
         textAlign: 'center',
@@ -83,9 +83,9 @@ function ProfileHeader({ onSettings }: { onSettings: () => void }) {
         accessibilityRole="button"
         accessibilityLabel="הגדרות"
         hitSlop={8}
-        style={{ position: 'absolute', top: 0, [endEdge]: 0, width: 44, height: 44, alignItems: 'center', justifyContent: 'center', zIndex: 1 }}
+        style={{ position: 'absolute', top: 0, [endEdge]: -12, width: 48, height: 48, alignItems: 'center', justifyContent: 'center', zIndex: 1 }}
       >
-        <Icon name="settings" size={24} color="textSecondary" />
+        <Icon name="settings" size={24} color="text" />
       </Pressable>
       <AccentProvider accent={accentForUnit(unitId ?? 'u01')}>
         <Avatar initial={initial} />

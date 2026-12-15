@@ -6,7 +6,7 @@ import { Image } from 'expo-image';
 
 import { characterImages } from '@/features/characters/art';
 import { alignStart, textAlignStart } from '@/features/lesson/components/layout';
-import { AppText, ArabicText, mk, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius, AppText, ArabicText, mk, useTheme } from '@/ui';
 
 /** A taught line the preview shows (u03), addressed to the learner, so the address setting visibly changes it. */
 const PREVIEW_ITEM = 'c.shu_biddak';
@@ -26,14 +26,14 @@ export function SettingsPreview() {
   return (
     <View
       testID="settings-preview"
-      style={{ flexDirection: 'row', alignItems: 'center', gap: mk(10), borderRadius: mk(18), backgroundColor: colorScheme === 'dark' ? c.surface : c.bgSunken, paddingVertical: mk(8), paddingHorizontal: mk(12) }}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: mk(10), borderRadius: mkRadius(18), backgroundColor: colorScheme === 'dark' ? c.surface : c.bgSunken, paddingVertical: mk(8), paddingHorizontal: mk(12) }}
     >
       {/* The mockup's `.prev .av`: a round face on sand. */}
-      <View style={{ width: mk(40), height: mk(40), borderRadius: mk(20), overflow: 'hidden', backgroundColor: '#EBDCC0' }}>
+      <View style={{ width: mk(40), height: mk(40), borderRadius: mkRadius(20), overflow: 'hidden', backgroundColor: '#EBDCC0' }}>
         {art ? <Image source={art.head} style={{ width: '100%', height: '100%' }} contentFit="cover" contentPosition="top" accessible={false} /> : null}
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
-        <AppText variant="heCaption" color="textTertiary" style={{ fontFamily: 'Heebo_800ExtraBold', fontSize: mk(10.5), lineHeight: mk(15) }}>
+        <AppText variant="heCaption" color="textTertiary" style={{ fontFamily: 'Heebo_800ExtraBold', fontSize: mkFont(10.5), lineHeight: mkLine(15) }}>
           ככה זה ייראה בשיעור
         </AppText>
         {/* "By stage" shows the transliteration here: it is what a new learner sees. */}

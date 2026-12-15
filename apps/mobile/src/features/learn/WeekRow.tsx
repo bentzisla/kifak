@@ -2,7 +2,7 @@ import { View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
 import { deviceTimeZone, useAppStore } from '@/data';
-import { AppText, Icon, mk, useNow, useTheme } from '@/ui';
+import { mkFont, mkLine,  AppText, Icon, mk, useNow, useTheme } from '@/ui';
 import { toLocalDay } from '@app/core';
 
 import { ringState } from './continueHero';
@@ -35,7 +35,7 @@ export function WeekStrip({ onFill = false }: { onFill?: boolean } = {}) {
     >
       {days.map((d) => (
         <View key={d.day} style={{ alignItems: 'center', gap: 4, flex: 1 }}>
-          <AppText variant="heCaption" style={{ color: onFill ? 'rgba(255,255,255,0.8)' : d.state === 'today' ? theme.colors.text : theme.colors.textTertiary, fontFamily: 'Heebo_700Bold', fontSize: mk(10.5), lineHeight: mk(14) }}>
+          <AppText variant="heCaption" style={{ color: onFill ? 'rgba(255,255,255,0.8)' : d.state === 'today' ? theme.colors.text : theme.colors.textTertiary, fontFamily: 'Heebo_700Bold', fontSize: mkFont(10.5), lineHeight: mkLine(14) }}>
             {d.letter}
           </AppText>
           <Dot state={d.state} fraction={goal.fraction} reached={goal.reached} onFill={onFill} />

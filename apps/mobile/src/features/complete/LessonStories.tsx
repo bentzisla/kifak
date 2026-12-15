@@ -16,7 +16,7 @@ import { LESSON_MINUTES } from '@/features/learn/continueHero';
 import { WeekStrip } from '@/features/learn/WeekRow';
 import { LevelUpChips, TestOutOfferCard } from '@/features/lesson/components/CompleteParts';
 import { rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
-import { AppText, fonts, mk, useReduceMotion, useTheme } from '@/ui';
+import { mkRadius, mkLine, mkFont, AppText, fonts, mk, useReduceMotion, useTheme } from '@/ui';
 
 import { AccuracySheet } from './AccuracySheet';
 import { Celebration } from './Celebration';
@@ -111,7 +111,7 @@ export function LessonStories(p: Props) {
             accessibilityState={{ selected: i === page }}
             onPress={() => setPage(i)}
             hitSlop={{ top: 12, bottom: 12 }}
-            style={{ flex: 1, height: mk(3), borderRadius: mk(2), backgroundColor: i <= page ? WHITE : 'rgba(255,255,255,0.3)' }}
+            style={{ flex: 1, height: mk(3), borderRadius: mkRadius(2), backgroundColor: i <= page ? WHITE : 'rgba(255,255,255,0.3)' }}
           />
         ))}
       </View>
@@ -124,7 +124,7 @@ export function LessonStories(p: Props) {
           accessibilityRole="button"
           accessibilityState={{ disabled: !p.armed }}
           onPress={go(primary.onPress)}
-          style={({ pressed }) => ({ height: mk(46), borderRadius: mk(23), backgroundColor: WHITE, alignItems: 'center', justifyContent: 'center', transform: [{ scale: pressed ? 0.97 : 1 }] })}
+          style={({ pressed }) => ({ height: mk(46), borderRadius: mkRadius(23), backgroundColor: WHITE, alignItems: 'center', justifyContent: 'center', transform: [{ scale: pressed ? 0.97 : 1 }] })}
         >
           <Text style={[s.btn, { color: c.primaryFill }]}>{primary.label}</Text>
         </Pressable>
@@ -233,9 +233,9 @@ function CanSayCard(p: Props & { onAccuracy: () => void }) {
         </View>
         {/* A tap on the percentage explains it (the mockup's "למה לא 100%"). */}
         <Pressable testID="complete-accuracy-open" accessibilityRole="button" accessibilityLabel={`דיוק ${p.pct}%. הסבר`} onPress={p.onAccuracy} style={{ alignItems: 'center' }}>
-          <View style={{ flexDirection: rowFromRight, alignItems: 'center', gap: mk(4), backgroundColor: 'rgba(255,255,255,0.18)', borderRadius: mk(14), paddingHorizontal: mk(10), paddingVertical: mk(3) }}>
+          <View style={{ flexDirection: rowFromRight, alignItems: 'center', gap: mk(4), backgroundColor: 'rgba(255,255,255,0.18)', borderRadius: mkRadius(14), paddingHorizontal: mk(10), paddingVertical: mk(3) }}>
             <Text testID="complete-accuracy" style={[s.qb, { writingDirection: 'ltr' }]}>{`${Math.round(p.pct * k)}%`}</Text>
-            <Text style={[s.qb, { fontSize: mk(15) }]}>‹</Text>
+            <Text style={[s.qb, { fontSize: mkFont(15) }]}>‹</Text>
           </View>
           <Text style={s.q}>דיוק</Text>
         </Pressable>
@@ -281,9 +281,9 @@ function CanLine({ testID, audioTestID, ar, sub, disabled, onPlay }: { testID: s
   const { WHITE } = s;
   const scale = useAppStore((st) => st.prefs.arabicScale);
   return (
-    <View testID={testID} style={{ flexDirection: rowFromRight, alignItems: 'center', gap: mk(10), backgroundColor: 'rgba(255,255,255,0.13)', borderRadius: mk(16), paddingVertical: mk(6), paddingHorizontal: mk(12) }}>
+    <View testID={testID} style={{ flexDirection: rowFromRight, alignItems: 'center', gap: mk(10), backgroundColor: 'rgba(255,255,255,0.13)', borderRadius: mkRadius(16), paddingVertical: mk(6), paddingHorizontal: mk(12) }}>
       <View style={{ flex: 1 }}>
-        <Text accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mk(19) * scale, lineHeight: mk(28.5) * scale, color: WHITE, writingDirection: 'rtl', textAlign: textAlignStart }}>
+        <Text accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mkFont(19) * scale, lineHeight: mkLine(28.5) * scale, color: WHITE, writingDirection: 'rtl', textAlign: textAlignStart }}>
           {ar}
         </Text>
         {/* AppText: a meaning or a situation may quote Arabic as {ar:…} (a learner's report, 2026-12-13: the markup showed raw). */}
@@ -381,7 +381,7 @@ function NextCard(p: Props & { nextLesson: ReturnType<typeof getLesson>; nextExt
       {l ? (
         <Paper testID="complete-next-up" style={{ marginTop: mk(16), gap: mk(4) }}>
           <Text style={[s.paperT, ink]}>{`${p.nextExtra ? 'מילים נוספות' : 'השיעור הבא'} · ${LESSON_MINUTES} דק׳`}</Text>
-          <Text style={[s.paperB, ink, { fontSize: mk(17), lineHeight: mk(24) }]}>{l.titleHe ?? ''}</Text>
+          <Text style={[s.paperB, ink, { fontSize: mkFont(17), lineHeight: mkLine(24) }]}>{l.titleHe ?? ''}</Text>
           {arabic ? <PaperArabic text={arabic} /> : null}
         </Paper>
       ) : null}
@@ -415,7 +415,7 @@ function UnitMilestoneOnPaper(props: { lessonId: string; stepIndex: number; show
 function PaperArabic({ text }: { text: string }) {
   const { theme } = useTheme();
   return (
-    <Text accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mk(19), lineHeight: mk(28.5), color: theme.colors.text, writingDirection: 'rtl', textAlign: textAlignStart }}>
+    <Text accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mkFont(19), lineHeight: mkLine(28.5), color: theme.colors.text, writingDirection: 'rtl', textAlign: textAlignStart }}>
       {text}
     </Text>
   );
@@ -430,7 +430,7 @@ function usePaperInk() {
 function Paper({ children, testID, style }: { children: ReactNode; testID?: string; style?: object }) {
   const { theme } = useTheme();
   return (
-    <View testID={testID} style={[{ marginTop: mk(10), borderRadius: mk(20), backgroundColor: theme.colors.bg, paddingVertical: mk(12), paddingHorizontal: mk(14), gap: mk(10) }, style]}>
+    <View testID={testID} style={[{ marginTop: mk(10), borderRadius: mkRadius(20), backgroundColor: theme.colors.bg, paddingVertical: mk(12), paddingHorizontal: mk(14), gap: mk(10) }, style]}>
       {children}
     </View>
   );
@@ -444,15 +444,15 @@ function useStoryStyles() {
 }
 
 const makeStyles = (WHITE: string) => StyleSheet.create({
-  h5: { fontFamily: 'Heebo_900Black', fontSize: mk(22), lineHeight: mk(30), letterSpacing: -0.4, color: WHITE, textAlign: 'center' },
-  small: { fontFamily: 'Heebo_500Medium', fontSize: mk(11), lineHeight: mk(15), color: WHITE, opacity: 0.88, writingDirection: 'rtl' },
-  q: { fontFamily: 'Heebo_700Bold', fontSize: mk(11.5), lineHeight: mk(16), color: WHITE, opacity: 0.95, textAlign: 'center' },
-  qb: { fontFamily: 'Heebo_900Black', fontSize: mk(15), lineHeight: mk(20), color: WHITE, textAlign: 'center', fontVariant: ['tabular-nums'] },
-  big: { flex: 1, backgroundColor: 'rgba(255,255,255,0.14)', borderRadius: mk(18), padding: mk(10), alignItems: 'center' },
-  bigB: { fontFamily: 'Heebo_900Black', fontSize: mk(28), lineHeight: mk(36), color: WHITE, fontVariant: ['tabular-nums'] },
-  bigL: { fontFamily: 'Heebo_700Bold', fontSize: mk(11.5), lineHeight: mk(16), color: WHITE },
-  paperB: { fontFamily: 'Heebo_900Black', fontSize: mk(13), lineHeight: mk(19), textAlign: textAlignStart, writingDirection: 'rtl' },
-  paperT: { fontFamily: 'Heebo_500Medium', fontSize: mk(11.5), lineHeight: mk(17), textAlign: textAlignStart, writingDirection: 'rtl', opacity: 0.75 },
-  btn: { fontFamily: 'Heebo_800ExtraBold', fontSize: mk(15) },
-  link: { fontFamily: 'Heebo_800ExtraBold', fontSize: mk(13) },
+  h5: { fontFamily: 'Heebo_800ExtraBold', fontSize: mkFont(22), lineHeight: mkLine(30), letterSpacing: -0.4, color: WHITE, textAlign: 'center' },
+  small: { fontFamily: 'Heebo_500Medium', fontSize: mkFont(11), lineHeight: mkLine(15), color: WHITE, opacity: 0.88, writingDirection: 'rtl' },
+  q: { fontFamily: 'Heebo_700Bold', fontSize: mkFont(11.5), lineHeight: mkLine(16), color: WHITE, opacity: 0.95, textAlign: 'center' },
+  qb: { fontFamily: 'Heebo_800ExtraBold', fontSize: mkFont(15), lineHeight: mkLine(20), color: WHITE, textAlign: 'center', fontVariant: ['tabular-nums'] },
+  big: { flex: 1, backgroundColor: 'rgba(255,255,255,0.14)', borderRadius: mkRadius(18), padding: mk(10), alignItems: 'center' },
+  bigB: { fontFamily: 'Heebo_800ExtraBold', fontSize: mkFont(28), lineHeight: mkLine(36), color: WHITE, fontVariant: ['tabular-nums'] },
+  bigL: { fontFamily: 'Heebo_700Bold', fontSize: mkFont(11.5), lineHeight: mkLine(16), color: WHITE },
+  paperB: { fontFamily: 'Heebo_800ExtraBold', fontSize: mkFont(13), lineHeight: mkLine(19), textAlign: textAlignStart, writingDirection: 'rtl' },
+  paperT: { fontFamily: 'Heebo_500Medium', fontSize: mkFont(11.5), lineHeight: mkLine(17), textAlign: textAlignStart, writingDirection: 'rtl', opacity: 0.75 },
+  btn: { fontFamily: 'Heebo_800ExtraBold', fontSize: mkFont(15) },
+  link: { fontFamily: 'Heebo_800ExtraBold', fontSize: mkFont(13) },
 });

@@ -7,7 +7,7 @@ import { useEffect, type ReactNode } from 'react';
 import { BackHandler, Modal, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppText, ArchFrame, Button, SheetGrabber, SheetRise, fonts, light, mk, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, ArchFrame, Button, SheetGrabber, SheetRise, fonts, light, mk, useTheme } from '@/ui';
 
 import { AccountIcon } from '../account/AccountIcon';
 import { ToastHost } from './toast';
@@ -114,8 +114,8 @@ export function StatePanel({
         // The mockup's friends: three overlapping faces in a row, not an icon.
         <View style={{ flexDirection: 'row', marginBottom: mk(8) }} accessible={false}>
           {FACES.map((f, i) => (
-            <View key={f.l} style={{ width: mk(46), height: mk(46), borderRadius: mk(23), backgroundColor: f.bg, borderWidth: 3, borderColor: theme.colors.bg, alignItems: 'center', justifyContent: 'center', marginLeft: i === 0 ? 0 : -mk(10) }}>
-              <Text style={{ color: light.onPrimaryFill, fontFamily: fonts.fontUi[900], fontSize: mk(18), lineHeight: mk(24) }}>{f.l}</Text>
+            <View key={f.l} style={{ width: mk(46), height: mk(46), borderRadius: mkRadius(23), backgroundColor: f.bg, borderWidth: 3, borderColor: theme.colors.bg, alignItems: 'center', justifyContent: 'center', marginLeft: i === 0 ? 0 : -mk(10) }}>
+              <Text style={{ color: light.onPrimaryFill, fontFamily: fonts.fontUi[900], fontSize: mkFont(18), lineHeight: mkLine(24) }}>{f.l}</Text>
             </View>
           ))}
         </View>
@@ -126,11 +126,11 @@ export function StatePanel({
           </View>
         </ArchFrame>
       )}
-      <AppText variant="heH2" style={{ textAlign: 'center', fontFamily: fonts.fontUi[900], fontSize: mk(17), lineHeight: mk(23) }} accessibilityRole="header">
+      <AppText variant="heH2" style={{ textAlign: 'center', fontFamily: fonts.fontUi[900], fontSize: mkFont(17), lineHeight: mkLine(23) }} accessibilityRole="header">
         {title}
       </AppText>
       {body ? (
-        <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center', fontSize: mk(12.5), lineHeight: Math.round(mk(12.5) * 1.5), marginBottom: mk(8) }}>
+        <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center', fontSize: mkFont(12.5), lineHeight: Math.round(mk(12.5) * 1.5), marginBottom: mk(8) }}>
           {body}
         </AppText>
       ) : null}

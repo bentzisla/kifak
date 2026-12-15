@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { characterVoicesOf, course, knownWords, lexicon, useAppStore } from '@/data';
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Button, Icon, fonts, mk, space, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius,  AppText, Button, Icon, fonts, mk, space, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { ChoiceList } from '../components/ChoiceList';
@@ -290,7 +290,7 @@ export function Dialogue({
         // Your turn's tool, in a card under the chat (where a chat app has its input).
         <View style={[styles.task, { backgroundColor: colorScheme === 'dark' ? c.surface : c.bg }, taskEdge]} testID="dialogue-task">
           {/* The mockup's `.turn`: a sheet that rises under the chat, "תורך" on top. */}
-          <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center', fontSize: mk(11.5), lineHeight: mk(16) }}>
+          <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center', fontSize: mkFont(11.5), lineHeight: mkLine(16) }}>
             תורך
           </AppText>
           {line.userTask !== 'say' && line.hintHe ? (
@@ -299,7 +299,7 @@ export function Dialogue({
               <GlossableHebrew
                 text={heG(line.hintHe, gender)}
                 variant="heBodyStrong"
-                style={{ textAlign: 'center', fontFamily: fonts.fontUi[800], fontSize: mk(15), lineHeight: mk(21) }}
+                style={{ textAlign: 'center', fontFamily: fonts.fontUi[800], fontSize: mkFont(15), lineHeight: mkLine(21) }}
                 arabic={[resolveGender(line.text, gender).ar]}
               />
             </View>
@@ -334,7 +334,7 @@ function ChatHeader({ title, line, total }: { title: string; line: number; total
   const c = theme.colors;
   return (
     <View style={[styles.header, { borderBottomColor: c.border }]} testID="dialogue-scene">
-      <AppText variant="heBodyStrong" style={{ flex: 1, minWidth: 0, textAlign: textAlignStart, fontFamily: fonts.fontUi[800], fontSize: mk(14), lineHeight: mk(20) }}>
+      <AppText variant="heBodyStrong" style={{ flex: 1, minWidth: 0, textAlign: textAlignStart, fontFamily: fonts.fontUi[800], fontSize: mkFont(14), lineHeight: mkLine(20) }}>
         {title}
       </AppText>
       <AppText
@@ -342,7 +342,7 @@ function ChatHeader({ title, line, total }: { title: string; line: number; total
         color="textSecondary"
         testID="dialogue-progress"
         accessibilityLabel={`שורה ${line} מתוך ${total}`}
-        style={{ fontSize: mk(11.5), lineHeight: mk(16), writingDirection: 'ltr' }}
+        style={{ fontSize: mkFont(11.5), lineHeight: mkLine(16), writingDirection: 'ltr' }}
       >
         {`${line}/${total}`}
       </AppText>
@@ -484,7 +484,7 @@ function Turn({
           </Pressable>
           {current && onReplaySlow ? (
             <Pressable onPress={onReplaySlow} accessibilityRole="button" accessibilityLabel="השמעה איטית" hitSlop={12} testID={`dialogue-replay-slow-${index}`}>
-              <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: 16, color: colors.textTertiary, writingDirection: 'ltr' }}>×0.7</Text>
+              <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(11), lineHeight: 16, color: colors.textTertiary, writingDirection: 'ltr' }}>×0.7</Text>
             </Pressable>
           ) : null}
         </View>
@@ -660,7 +660,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     minWidth: 0,
     maxWidth: '100%',
-    borderRadius: mk(18),
+    borderRadius: mkRadius(18),
     paddingHorizontal: mk(12),
     paddingVertical: mk(7),
     gap: 2,
@@ -669,8 +669,8 @@ const styles = StyleSheet.create({
   // Edge to edge, out to the screen's sides and down to the bar under it (the lesson body's gutter and bottom padding).
   task: {
     gap: mk(10),
-    borderTopLeftRadius: mk(28),
-    borderTopRightRadius: mk(28),
+    borderTopLeftRadius: mkRadius(28),
+    borderTopRightRadius: mkRadius(28),
     paddingTop: mk(14),
     paddingHorizontal: mk(16),
     paddingBottom: mk(16),
