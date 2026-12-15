@@ -2,7 +2,7 @@ import type { ArText } from '@app/content-schema';
 import { Pressable, Text, View, type TextStyle } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, fonts, space, type, useTheme } from '@/ui';
+import { AppText, fonts, type, useTheme } from '@/ui';
 
 import { useTranslitFade } from '../../components/useTranslitFade';
 import { alignStart, textAlignStart } from '../../components/layout';
@@ -12,52 +12,44 @@ import { phraseIndexAt } from '../../storyFlow';
 type Phrase = { ar: string; he: string };
 
 /**
- * The Arabic of one story line. A tap on a word marks the whole phrase it belongs to (`phrases`, ADR 0014 §4) and
- * the shell shows that phrase's Hebrew; the per-word gloss of the lexicon is not used in a story. The transliteration
- * under the Arabic follows `showTranslit` (and its fade, as in `ArabicBlock`).
+ * The Arabic of one story line, from the start edge, with its transliteration under it. A tap on a word marks the whole
+ * phrase it belongs to (`phrases`, ADR 0014 §4) in the unit colour and the shell shows that phrase's Hebrew. Nothing marks
+ * a word at rest: a dotted line reads as letter dots (audit LIVE-01) and Android draws an underline in the text colour,
+ * so a line of underlined words looked struck through; the title block says words can be tapped instead.
  */
 export function StoryText({
   text,
   phrases,
   showTranslit,
-  size,
-  align,
   activePhrase,
   onPhrase,
   testID,
-  onFill = false,
 }: {
   text: ArText;
   phrases: readonly Phrase[];
   showTranslit: boolean;
-  size: 'S' | 'M';
-  align: 'center' | 'start';
   activePhrase: number | null;
   onPhrase: (phraseIndex: number) => void;
   testID?: string;
-  /** On a deep sea bubble (the second speaker in the story chat): light text, light underline. */
-  onFill?: boolean;
 }) {
   const { theme } = useTheme();
   const c = theme.colors;
   const scale = useAppStore((s) => s.prefs.arabicScale);
   const fade = useTranslitFade(text, 'm', showTranslit);
   const translit = showTranslit && !fade.hidden;
-  const base = type[size === 'S' ? 'arS' : 'arM'];
-  const tr = type[size === 'S' ? 'trS' : 'trM'];
+  const base = type.arS;
   const arStyle: TextStyle = {
     fontFamily: base.fontFamily,
     fontSize: base.fontSize * scale,
     lineHeight: base.lineHeight * scale,
-    color: onFill ? c.onPrimaryFill : c.text,
+    color: c.text,
     writingDirection: 'rtl',
   };
   const tokens = glossTokens(text, translit);
   const phraseOf = tokens.map((_, i) => phraseIndexAt({ text, phrases: [...phrases], speaker: '' }, i));
-  const textAlign = align === 'center' ? 'center' : textAlignStart;
   return (
-    <View style={{ alignSelf: 'stretch', maxWidth: '100%', minWidth: 0, gap: space.s1 }} testID={testID}>
-      <Text style={[arStyle, { textAlign, maxWidth: '100%' }]} accessibilityLanguage="ar">
+    <View style={{ alignSelf: 'stretch', maxWidth: '100%', minWidth: 0, gap: 0 }} testID={testID}>
+      <Text style={[arStyle, { textAlign: textAlignStart, maxWidth: '100%' }]} accessibilityLanguage="ar">
         {tokens.map((t, i) => {
           const p = phraseOf[i]!;
           const on = p >= 0 && p === activePhrase;
@@ -71,18 +63,8 @@ export function StoryText({
                 accessibilityRole={p >= 0 ? 'button' : undefined}
                 accessibilityLabel={p >= 0 ? `תרגום: ${phrases[p]!.he}` : undefined}
                 testID="story-word"
-                // The tapped phrase is marked by colour and a solid underline, never a background: Android paints a nested
-                // Text's background over the whole line box (tall blocks), as WordGloss learned in 1.9.41.
-                style={[
-                  arStyle,
-                  {
-                    textDecorationLine: 'underline',
-                    // Solid even at rest: dots under Arabic read as letter dots (audit LIVE-01).
-                    textDecorationStyle: 'solid',
-                    textDecorationColor: onFill ? c.onPrimaryFill : c.primary,
-                  },
-                  on ? { color: onFill ? c.onPrimaryFill : c.primary, fontFamily: fonts.fontAr[700] } : null,
-                ]}
+                // Colour and weight only, never a background: Android paints a nested Text's background over the whole line box.
+                style={[arStyle, on ? { color: c.primary, fontFamily: fonts.fontAr[700] } : null]}
               >
                 {(joined ? ' ' : '') + t.display}
               </Text>
@@ -91,7 +73,7 @@ export function StoryText({
         })}
       </Text>
       {translit && text.heTranslit ? (
-        <AppText variant={size === 'S' ? 'trS' : 'trM'} color={onFill ? 'onPrimaryFillMuted' : 'textSecondary'} style={{ textAlign, alignSelf: 'stretch', fontSize: tr.fontSize, lineHeight: tr.lineHeight }}>
+        <AppText variant="trS" color="textSecondary" style={{ textAlign: textAlignStart, alignSelf: 'stretch' }}>
           {text.heTranslit}
         </AppText>
       ) : null}
@@ -102,9 +84,9 @@ export function StoryText({
           accessibilityLabel="הצגת התעתיק"
           hitSlop={12}
           onPress={fade.reveal}
-          style={{ paddingVertical: space.s2, alignSelf: align === 'center' ? 'center' : alignStart }}
+          style={{ paddingVertical: 4, alignSelf: alignStart }}
         >
-          <AppText variant="heCaption" color={onFill ? 'onPrimaryFill' : 'primary'} style={{ textDecorationLine: 'underline' }}>
+          <AppText variant="heCaption" color="primary" style={{ fontFamily: fonts.fontUi[700] }}>
             הצגת התעתיק
           </AppText>
         </Pressable>

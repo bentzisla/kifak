@@ -9,6 +9,7 @@ import {
   saveEggDiscoveries,
   saveExtrasInPath,
   saveHintCostSeen,
+  saveStoryTapSeen,
   saveLevelEndsSeen,
   saveNudgePrefs,
   type AudioSpeed,
@@ -46,6 +47,9 @@ export type PrefsSlice = {
   /** A hint was taken once on this device after its cost was said: later hints open at once. Device-only, never synced. */
   hintCostSeen: boolean;
   markHintCostSeen(): Promise<void>;
+  /** The learner has tapped a word in a story: the "tap a word" bubble does not show again. */
+  storyTapSeen: boolean;
+  markStoryTapSeen(): Promise<void>;
 
   /** How fast Arabic clips play (Settings, full scan #20). Device-only, never synced. */
   audioSpeed: AudioSpeed;
@@ -74,6 +78,7 @@ export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set
   prefs: { ...defaultPrefs },
   nudgePrefs: { ...defaultNudgePrefs },
   hintCostSeen: false,
+  storyTapSeen: false,
   audioSpeed: 'normal',
   usageConsent: true,
   extrasInPath: [],
@@ -126,6 +131,12 @@ export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set
     const before = await loadEggDiscoveries(r);
     await saveEggDiscoveries(r, before + 1);
     return before;
+  },
+
+  async markStoryTapSeen() {
+    if (get().storyTapSeen) return;
+    set({ storyTapSeen: true });
+    await saveStoryTapSeen(getRepo());
   },
 
   async markHintCostSeen() {

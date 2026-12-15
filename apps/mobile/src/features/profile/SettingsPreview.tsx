@@ -26,20 +26,23 @@ export function SettingsPreview() {
   return (
     <View
       testID="settings-preview"
-      style={{ flexDirection: 'row', alignItems: 'center', gap: mk(10), borderRadius: mk(18), backgroundColor: colorScheme === 'dark' ? c.surface : c.bgSunken, paddingVertical: mk(10), paddingHorizontal: mk(12) }}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: mk(10), borderRadius: mk(18), backgroundColor: colorScheme === 'dark' ? c.surface : c.bgSunken, paddingVertical: mk(8), paddingHorizontal: mk(12) }}
     >
       {/* The mockup's `.prev .av`: a round face on sand. */}
       <View style={{ width: mk(40), height: mk(40), borderRadius: mk(20), overflow: 'hidden', backgroundColor: '#EBDCC0' }}>
         {art ? <Image source={art.head} style={{ width: '100%', height: '100%' }} contentFit="cover" contentPosition="top" accessible={false} /> : null}
       </View>
-      <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+      <View style={{ flex: 1, minWidth: 0 }}>
         <AppText variant="heCaption" color="textTertiary" style={{ fontFamily: 'Heebo_800ExtraBold', fontSize: mk(10.5), lineHeight: mk(15) }}>
           ככה זה ייראה בשיעור
         </AppText>
         {/* "By stage" shows the transliteration here: it is what a new learner sees. */}
         {/* Shrink-wrapped at the start edge, so the transliteration sits under the Arabic (as in a chat bubble). */}
         <View style={{ alignSelf: alignStart, maxWidth: '100%' }}>
-          <ArabicText text={resolveGender(item.text, gender)} size="M" tier={translit === false ? 'T0' : 'T3'} style={{ textAlign: textAlignStart }} />
+          {/* No extra padding above and below the Arabic line (ArabicText adds half the leading on each side for a line
+              that stands alone): its 50 dp line already clears the vowel marks, and the padding made the card twice as
+              tall as its content (Ben, 2026-12-14: "make it less tall"). */}
+          <ArabicText text={resolveGender(item.text, gender)} size="M" tier={translit === false ? 'T0' : 'T3'} style={{ textAlign: textAlignStart, paddingTop: 0, paddingBottom: 0 }} />
         </View>
       </View>
     </View>
