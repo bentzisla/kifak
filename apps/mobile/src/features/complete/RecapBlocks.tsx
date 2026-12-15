@@ -116,7 +116,9 @@ export function WordPairRow({
       {leading}
       <AppText variant="heBody" color="textSecondary" style={{ flex: 1, minWidth: 0 }}>{he}</AppText>
       <View style={{ flexShrink: 1, minWidth: 0, maxWidth: '60%' }}>
-        <ArabicText text={item.text} size="S" tier={tier} gender={gender} />
+        {/* No half-leading pad above and below (ArabicText's default for a line that stands alone): in a list it left the
+            transliteration a line's height under its Arabic and made every row twice as tall. */}
+        <ArabicText text={item.text} size="S" tier={tier} gender={gender} style={{ paddingTop: 0, paddingBottom: 0 }} />
       </View>
     </View>
   );

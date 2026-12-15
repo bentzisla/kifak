@@ -131,23 +131,29 @@ function DualScale({ material, proven }: { material: number; proven: number }) {
     </View>
   );
   const fill = (p: number, color: string, opacity = 1) => share(p, <View style={{ flex: p / top, borderRadius: 5, backgroundColor: color, opacity }} />);
-  /** A flag on the track at `p`: a pill with a pointer toward the track, kept inside the scale near its ends. */
+  /**
+   * A flag on the track at `p`: a pill joined to the track by a short straight stem that stands exactly at `p`, the pill
+   * kept inside the scale near its ends. (The rotated-square pointer of 1.10.x sat at the pill's corner, away from the
+   * point it marked, and read as a stray arrow: Ben, 2026-12-14.)
+   */
   const flag = (p: number, color: string, ink: string, label: string, below: boolean, testID: string) => {
     const align = p < 0.5 ? 'flex-start' : p > top - 0.5 ? 'flex-end' : 'center';
-    const pointer = <View style={{ width: 8, height: 8, backgroundColor: color, transform: [{ rotate: '45deg' }], marginVertical: -4 }} />;
+    const stem = <View style={{ width: 2, height: 8, borderRadius: 1, backgroundColor: color }} />;
+    const pill = (
+      <View style={{ width: 0, alignItems: align }}>
+        <View testID={testID} style={{ backgroundColor: color, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4 }}>
+          <Text style={{ fontFamily: fonts.fontUi[700], fontSize: 12, lineHeight: 16, color: ink }} numberOfLines={1}>
+            {label}
+          </Text>
+        </View>
+      </View>
+    );
     return (
-      <View style={{ flexDirection: 'row', height: 30 }}>
+      <View style={{ flexDirection: 'row', height: 32 }}>
         <View style={{ flex: p / top }} />
-        <View style={{ width: 0, alignItems: align, justifyContent: below ? 'flex-start' : 'flex-end' }}>
-          <View style={{ alignItems: align === 'center' ? 'center' : align, flexDirection: 'column' }}>
-            {below ? pointer : null}
-            <View testID={testID} style={{ backgroundColor: color, borderRadius: 11, paddingHorizontal: 9, paddingVertical: 3, marginHorizontal: align === 'center' ? 0 : -6 }}>
-              <Text style={{ fontFamily: fonts.fontUi[800], fontSize: 12, lineHeight: 16, color: ink }} numberOfLines={1}>
-                {label}
-              </Text>
-            </View>
-            {below ? null : pointer}
-          </View>
+        <View style={{ width: 0, alignItems: 'center', justifyContent: below ? 'flex-start' : 'flex-end' }}>
+          {below ? stem : pill}
+          {below ? pill : stem}
         </View>
         <View style={{ flex: Math.max(0, 1 - p / top) }} />
       </View>
@@ -156,7 +162,7 @@ function DualScale({ material, proven }: { material: number; proven: number }) {
   const inControl = heG('{שולט|שולטת}', gender);
   return (
     <View accessible accessibilityLabel={`סולם הרמות: למדת עד ${at(material)}, ${inControl} ב-${at(proven)}`} style={{ gap: theme.space.s1 }} testID="level-dual-scale">
-      <View style={{ paddingHorizontal: '10%', gap: 4 }}>
+      <View style={{ paddingHorizontal: '10%', gap: 0 }}>
         {flag(material, c.primaryFill, c.onPrimaryFill, `למדת · ${iso(at(material))}`, false, 'level-flag-learned')}
         <View style={{ height: 10, borderRadius: 5, backgroundColor: c.bgSunken, overflow: 'hidden' }}>
           {material > 0 ? fill(material, c.primaryFill, 0.35) : null}
