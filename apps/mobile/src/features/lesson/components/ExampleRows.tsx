@@ -40,6 +40,8 @@ export function ExampleRows({ examples, gender }: { examples: TipExample[]; gend
 
 function FormsTable({ items, gender }: { items: TipExample[]; gender: Gender }) {
   const c = useTheme().theme.colors;
+  // One width for the whole table, so the transliterations and meanings stay in columns.
+  const wide = items.some((ex) => resolveGender(ex, gender).ar.trim().includes(' '));
   return (
     <View style={[styles.table, { backgroundColor: c.bg }]}>
       {items.map((ex, i) => {
@@ -48,7 +50,7 @@ function FormsTable({ items, gender }: { items: TipExample[]; gender: Gender }) 
           <Fragment key={i}>
             {i > 0 ? <View style={[styles.hair, { backgroundColor: c.border }]} /> : null}
             <View style={styles.formRow}>
-              <View style={styles.formAr}>
+              <View style={wide ? styles.formArWide : styles.formAr}>
                 <ArabicBlock text={ex} gender={gender} showTranslit={false} size="S" align="start" glossable />
               </View>
               <Text style={[styles.formTr, { color: c.textSecondary }]}>
@@ -120,6 +122,8 @@ const styles = StyleSheet.create({
   hair: { height: StyleSheet.hairlineWidth * 2 },
   formRow: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(6), minHeight: mk(30), paddingVertical: mk(2) },
   formAr: { width: mk(56) },
+  // A table with a two-word form ("بدّك شاي؟"): the mockup's column broke it over two lines.
+  formArWide: { width: mk(84) },
   formTr: { minWidth: mk(50), maxWidth: '45%', flexShrink: 1, fontFamily: fonts.fontUi[400], fontSize: mk(11), lineHeight: mk(15), textAlign: 'auto' },
   formMeaning: { flex: 1, minWidth: 0 },
   meaning: { fontFamily: fonts.fontUi[800], fontSize: mk(12), lineHeight: mk(14.5), textAlign: 'auto' },

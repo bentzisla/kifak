@@ -28,7 +28,9 @@ const isWordOrPhrase = (itemId: string): boolean => {
 
 function Measure({ value, label, testID, color }: { value: number; label: string; testID: string; color?: 'warning' }) {
   return (
-    <View style={{ minWidth: '28%', flexGrow: 1, gap: 2 }} accessible accessibilityLabel={`${value} ${label}`}>
+    // Three equal columns (a long label wraps inside its own): with widths from the labels the third measure fell to a
+    // line of its own.
+    <View style={{ flexBasis: 0, flexGrow: 1, minWidth: 0, gap: 2 }} accessible accessibilityLabel={`${value} ${label}`}>
       <AppText variant="heH2" color={color} testID={testID}>
         {String(value)}
       </AppText>
@@ -71,7 +73,7 @@ export function KnowledgeCard({ data }: { data: ProfileMeasuresData | undefined 
         </AppText>
       ) : (
         <View style={{ gap: theme.space.s3 }}>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.space.s4 }}>
+          <View style={{ flexDirection: 'row', gap: theme.space.s3 }}>
             <Measure value={known.learned} label={LEARNED_LABEL} testID="knowledge-learned" />
             <Measure value={known.solid} label={SOLID_LABEL} testID="knowledge-solid" />
             <Measure value={known.fading} label={FADING_LABEL} testID="knowledge-fading" color={known.fading > 0 ? 'warning' : undefined} />

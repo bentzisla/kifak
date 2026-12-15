@@ -5,10 +5,11 @@ import { useReduceMotion } from './useReduceMotion';
 import { mk } from './mockScale';
 import { useTheme } from './theme';
 
-const W = mk(44);
-const H = mk(26);
-const KNOB = mk(20);
-const PAD = (H - KNOB) / 2;
+const SIZES = {
+  regular: { W: mk(44), H: mk(26), KNOB: mk(20) },
+  // Beside a 40 dp control in a toolbar (the Words screen), where the regular one stood taller than the row.
+  small: { W: 44, H: 26, KNOB: 20 },
+};
 
 /**
  * The mockup's switch (`.tg`): a 44 × 26 pill, grey when off and green when on, with a white knob that slides across in
@@ -22,6 +23,7 @@ export function Toggle({
   testID,
   accessibilityLabel,
   onColor,
+  size = 'regular',
 }: {
   value: boolean;
   onValueChange: (v: boolean) => void;
@@ -30,7 +32,10 @@ export function Toggle({
   accessibilityLabel?: string;
   /** The track when on; the success green by default. */
   onColor?: string;
+  size?: keyof typeof SIZES;
 }) {
+  const { W, H, KNOB } = SIZES[size];
+  const PAD = (H - KNOB) / 2;
   const { theme } = useTheme();
   const c = theme.colors;
   const reduceMotion = useReduceMotion();
