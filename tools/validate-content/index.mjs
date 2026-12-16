@@ -1934,7 +1934,7 @@ export function validate(contentDir, options = {}) {
   report.newCombinations = countNewCombinations(comboUnits, [...ctx.lexicon.values()].flatMap(({ item }) => practiceStrings([item.text, item.hearAlso, item.acceptedVariants])));
   warnFewNewCombinations(report.newCombinations, report);
   warnNotRecycled(ctx, recallUnits);
-  checkLevelVocab(contentDir, ctx.lexicon, new Set(unitIds.values()), report, ctx.extraLessons);
+  checkLevelVocab(contentDir, ctx.lexicon, new Set(unitIds.values()), report, ctx.extraLessons, unitLessons);
   const courseOrder = isObj(course) && Array.isArray(course.sections)
     ? course.sections.flatMap((sec) => (isObj(sec) && Array.isArray(sec.units) ? sec.units : []).map((u) => (isObj(u) ? u.id : undefined))).filter(isStr)
     : [...unitData.keys()].sort();

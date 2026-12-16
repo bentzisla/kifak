@@ -1,0 +1,36 @@
+# Lessons of the path whose new items are mostly extension words (ADR 0035 §3), and what keeps each one on the path.
+#
+# The path teaches core words (ADR 0035 §1). A lesson that teaches mostly extension words (more than half of its new
+# items are items of `extra: true` rows of level-vocab.yaml only) is an extension lesson: it is listed under its unit's
+# `extras`, and the validator rejects it under `lessons`. The lessons below were on the path before that rule and stay
+# there while a path lesson depends on them (ADR 0035 §3: "once no path lesson depends on it"): each entry says which
+# core words the lesson also teaches and which path lessons use its extension words. The validator rejects an entry
+# for a lesson that is not on the path, or that no longer teaches mostly extension words.
+#
+# Do not add a new lesson here to get it past the validator: list it under `extras`. An entry is for a lesson that
+# later path lessons already use; say which ones.
+#
+# Checked on 2026-12-16 against main (units 1-35) and against the units written and not released yet (u36-u51).
+lessons:
+  u09.l4: >-
+    Teaches the pattern بدّي + verb, بحبّ ___ and ما بحبّ ___. Its four words (ملح, زيت, بصل, ثوم) are used by u09.l5,
+    u09.l6, u10.l2, u10.l4, u10.l6, u10.l7, u26.l4, u34.l4-l6, u34.l13, u35.l6 and u35.l16.
+  u09.l7: >-
+    Teaches the core word حامي (used by u09.l10, u12.l8, u21.l5, u25.l6, u34.l6). u10.l7 uses all five table words in
+    its dialogue; u21.l5 and u34.l3 use صحن, and so does u44 (written, not released) in ten exercises and tip cards.
+  u12.l8: >-
+    Teaches the core words موظّف and كلّ. The stories of u13.l6, u14.l6 and u33.l6 use the professions (بيّاع, محامي,
+    شرطي, طبّاخ), and u45 (written, not released) uses طبّاخ.
+  u16.l10: >-
+    Teaches the core words وجّ and جسم. The clinic unit uses قحّة in u32.l2 and u32.l5.
+  u20.l9: >-
+    Teaches the core word فندق. u20.l10 uses جبل, and u51 (written, not released) is built on جبل, ثلج, ربيع and خريف
+    in 13 of its 15 path lessons.
+  u32.l5: >-
+    The unit's real-life scene (the nurse and the medicine). It also teaches اشرب and ارتاح, which u32.l6, u34.l9 and
+    u34.l10 use. No other lesson uses أنتيبيوتيك, شراب or إبرة.
+  u34.l4: >-
+    The recipe the unit's instructions run on: u34.l5, l6, l7, l9, l13 and l14 use its words (مقلوبة, طنجرة, نار,
+    بيتنجان, زهرة, قطّع).
+  u35.l8: >-
+    Teaches the core chunks خبّيت and كبّيت. The story u35.l13 uses علبة and دوّرت, and u35.l16 uses دوّرت.
