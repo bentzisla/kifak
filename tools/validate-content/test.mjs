@@ -1439,6 +1439,44 @@ console.log('ADR 0035 §3: extension lessons, off the path');
   });
   check('a core word taught only by an extension lesson is an error', hasErr(vocab(false), /a core word, but only extension lessons teach it \(u01\.l2\)/), JSON.stringify(vocab(false).json?.errors));
   check('an extension word may be taught by an extension lesson', !hasErr(vocab(true), /only extension lessons teach it/));
+
+  // ADR 0035 §1: a lesson of the path whose new items are mostly extension words (l2 teaches w.salam alone).
+  const MARHABA = { level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.marhaba'] };
+  const SALAM_EXTRA = { level: 'A1', ar: 'السلام', he: 'שלום', items: ['w.salam'], extra: true };
+  const MOSTLY = /teaches mostly extension words/;
+  const KEPT_FILE = 'reference/path-extension-lessons.yaml';
+  const keptErr = (r, re) => r.json && r.json.errors.some((e) => e.file === KEPT_FILE && re.test(e.message));
+  /** The level list `words`; `kept` is path-extension-lessons.yaml when given; `more` edits the copy further. */
+  const onPath = (words, kept, more) => mutated((edit, tmp) => {
+    write(tmp, 'reference/level-vocab.yaml', { levels: { A1: ['u01', 'u16'] }, words });
+    if (kept !== undefined) write(tmp, KEPT_FILE, kept);
+    more?.(edit, tmp);
+  });
+  /** w.shu as a second new item of l2, with its intro card. */
+  const shuInL2 = (edit) => {
+    edit('lexicon/items.yaml', (d) => { d.items.find((i) => i.id === 'w.shu').introducedIn = 'u01.l2'; });
+    edit('units/u01-test/unit.yaml', (d) => { d.newItems.push('w.shu'); });
+    edit(L2, (d) => { d.newItems.push('w.shu'); d.exercises.splice(1, 0, { kind: 'intro_card', item: 'w.shu' }); });
+  };
+  const mostly = onPath([MARHABA, SALAM_EXTRA]);
+  check('a path lesson that teaches mostly extension words is an error', mostly.json?.errors.some((e) => e.file === L2 && /u01\.l2 teaches mostly extension words \(1 of its 1 new items: w\.salam\)/.test(e.message)), JSON.stringify(mostly.json?.errors));
+  check('the error says where such a lesson goes', hasErr(mostly, /listed under the unit's extras/) && hasErr(mostly, /reference\/path-extension-lessons\.yaml/));
+  check('the same lesson beside the path passes', !hasErr(vocab(true), MOSTLY), JSON.stringify(vocab(true).json?.errors));
+  check('a lesson of core words passes', !hasErr(onPath([MARHABA, { ...SALAM_EXTRA, extra: undefined }]), MOSTLY));
+  check('a new item with no row is not an extension word', !hasErr(onPath([MARHABA]), MOSTLY));
+  const SHU = { level: 'A1', ar: 'شو', he: 'מה', items: ['w.shu'] };
+  check('half of the new items is not mostly', !hasErr(onPath([MARHABA, SALAM_EXTRA, SHU], undefined, shuInL2), MOSTLY));
+  check('an item counts as extension only when every row of it is an extension row', !hasErr(onPath([MARHABA, SALAM_EXTRA, { level: 'A1', ar: 'السلام', he: 'ברכה', items: ['w.salam'] }]), MOSTLY));
+  const bothExtra = onPath([MARHABA, SALAM_EXTRA, { ...SHU, extra: true }], undefined, shuInL2);
+  check('every extension item of the lesson is named', hasErr(bothExtra, /2 of its 2 new items: w\.salam, w\.shu/), JSON.stringify(bothExtra.json?.errors));
+  // The lessons that stay on the path, each with its reason.
+  const kept = onPath([MARHABA, SALAM_EXTRA], { lessons: { 'u01.l2': 'a later path lesson uses السلام' } });
+  check('a lesson listed with its reason stays on the path', !hasErr(kept, MOSTLY) && !kept.json?.errors.some((e) => e.file === KEPT_FILE), JSON.stringify(kept.json?.errors));
+  check('a listed lesson needs a reason', keptErr(onPath([MARHABA, SALAM_EXTRA], { lessons: { 'u01.l2': ' ' } }), /u01\.l2: give the reason it stays on the path/));
+  check('the file maps lesson ids to reasons', keptErr(onPath([MARHABA, SALAM_EXTRA], { lessons: ['u01.l2'] }), /lessons must map a lesson id to the reason/) && keptErr(onPath([MARHABA, SALAM_EXTRA], ['u01.l2']), /lessons must map a lesson id to the reason/));
+  check('an entry that is not a path lesson is an error', keptErr(onPath([MARHABA, SALAM_EXTRA], { lessons: { 'u01.l2': 'x', 'u01.l7': 'x' } }), /u01\.l7 is not a lesson of the path/));
+  check('an entry of an extension lesson is an error', keptErr(onPath([MARHABA, SALAM_EXTRA], { lessons: { 'u01.l2': 'x' } }, asExtra), /u01\.l2 is an extension lesson \(extras\): remove the entry/));
+  check('an entry the lesson no longer needs is an error', keptErr(onPath([MARHABA, SALAM_EXTRA, SHU], { lessons: { 'u01.l2': 'x' } }, shuInL2), /u01\.l2 no longer teaches mostly extension words \(1 of its 2 new items\): remove the entry/));
 }
 
 console.log('ADR 0036 §2: the speaking goals');

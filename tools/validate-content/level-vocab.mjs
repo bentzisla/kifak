@@ -5,12 +5,16 @@
 // ADR 0035 §2: a row with `extra: true` is an extension word (a word of one field that a speaker can do without); every
 // other row is core. An extension word has no deadline: it may name the unit of its topic (one of items, plan, catchUp)
 // or none, never `late` or `belongs`, and it is in no late or catch-up count.
+// ADR 0035 §1, §3: the path teaches core words, so a lesson of the path whose new items are mostly extension words is an
+// error: it is an extension lesson (`extras`). content/reference/path-extension-lessons.yaml lists the lessons that stay
+// on the path all the same, each with what keeps it there (`checkPathLessons`).
 import fs from 'fs';
 import path from 'path';
 import { parse as parseYaml } from 'yaml';
 import { normalizeArabic } from './answer-normalize.mjs';
 
 export const LEVEL_VOCAB_FILE = 'reference/level-vocab.yaml';
+export const PATH_EXTENSION_FILE = 'reference/path-extension-lessons.yaml';
 const UNIT_RE = /^u\d\d$/;
 const WORD_KEYS = new Set(['level', 'ar', 'he', 'items', 'plan', 'catchUp', 'late', 'belongs', 'note', 'lemma', 'extra']);
 /** Every Arabic form an item teaches or accepts: text (both genders, each side of "A / B"), hearAlso, acceptedVariants. */
@@ -42,8 +46,9 @@ const unitOf = (lessonId) => (typeof lessonId === 'string' ? lessonId.slice(0, 3
  * @param unitIds the ids of the units that exist (unit.yaml `id`)
  * @param report Report (error / warn)
  * @param extraLessons lesson id -> { unitId } of the units' extension lessons (ADR 0035 §3); a core word is taught on the path
+ * @param lessons every lesson that loaded, on the path or beside it: { id, file, newItems }
  */
-export function checkLevelVocab(contentDir, lexicon, unitIds, report, extraLessons = new Map()) {
+export function checkLevelVocab(contentDir, lexicon, unitIds, report, extraLessons = new Map(), lessons = []) {
   const file = LEVEL_VOCAB_FILE;
   const units = [...unitIds].filter((u) => typeof u === 'string' && UNIT_RE.test(u)).sort();
   const p = path.join(contentDir, file);
@@ -148,5 +153,49 @@ export function checkLevelVocab(contentDir, lexicon, unitIds, report, extraLesso
       report.warn(file, `levels.${lv}`, `${s.plannedLate + s.taughtLate} of ${s.count} ${lv} core words reach learners after ${end} (${s.taughtLate} taught late, ${s.plannedLate} planned late)`);
     }
     if (s && s.catchUp > 0) report.warn(file, `levels.${lv}`, `${s.catchUp} of ${s.count} ${lv} core words wait for a catch-up lesson (ADR 0023)`);
+  }
+  checkPathLessons(contentDir, words, lessons, extraLessons, report);
+}
+
+/**
+ * ADR 0035 §1, §3: a lesson of the path (`lessons`, not `extras`) teaches mostly extension words when more than half of
+ * its new items are items of extension rows only (an item with a core row, or with no row, is not one). Such a lesson is
+ * an extension lesson, unless reference/path-extension-lessons.yaml lists it with the reason it stays on the path: the
+ * file is `{ lessons: { <lesson id>: <reason> } }`, and an entry that no path lesson needs is an error too.
+ */
+function checkPathLessons(contentDir, words, lessons, extraLessons, report) {
+  const extensionOnly = new Map(); // item id -> every row that lists it is an extension row
+  for (const w of words) {
+    if (!w || typeof w !== 'object' || !Array.isArray(w.items)) continue;
+    for (const id of w.items) extensionOnly.set(id, (extensionOnly.get(id) ?? true) && w.extra === true);
+  }
+  const pathLessons = new Map(); // lesson id -> { file, n, ext }
+  for (const { id, file, newItems } of lessons) {
+    if (extraLessons.has(id)) continue;
+    pathLessons.set(id, { file, n: newItems.length, ext: newItems.filter((item) => extensionOnly.get(item) === true) });
+  }
+  const mostly = ({ n, ext }) => ext.length * 2 > n;
+
+  const kept = new Map(); // lesson id -> reason
+  const keptPath = path.join(contentDir, PATH_EXTENSION_FILE);
+  if (fs.existsSync(keptPath)) {
+    let data;
+    try { data = parseYaml(fs.readFileSync(keptPath, 'utf-8')); } catch (e) { report.error(PATH_EXTENSION_FILE, '', `Failed to parse YAML: ${e.message.split('\n')[0]}`); }
+    const map = data && typeof data === 'object' && !Array.isArray(data) && data.lessons && typeof data.lessons === 'object' && !Array.isArray(data.lessons) ? data.lessons : null;
+    if (data !== undefined && !map) report.error(PATH_EXTENSION_FILE, 'lessons', 'lessons must map a lesson id to the reason it stays on the path, e.g. u09.l7: "u10.l7 uses صحن"');
+    for (const [id, reason] of Object.entries(map ?? {})) {
+      const where = `lessons.${id}`;
+      kept.set(id, reason);
+      const lesson = pathLessons.get(id);
+      if (extraLessons.has(id)) report.error(PATH_EXTENSION_FILE, where, `${id} is an extension lesson (extras): remove the entry`);
+      else if (!lesson) report.error(PATH_EXTENSION_FILE, where, `${id} is not a lesson of the path`);
+      else if (!mostly(lesson)) report.error(PATH_EXTENSION_FILE, where, `${id} no longer teaches mostly extension words (${lesson.ext.length} of its ${lesson.n} new items): remove the entry`);
+      else if (typeof reason !== 'string' || !reason.trim()) report.error(PATH_EXTENSION_FILE, where, `${id}: give the reason it stays on the path (the path lessons that use its words, the core words it teaches)`);
+    }
+  }
+
+  for (const [id, lesson] of pathLessons) {
+    if (!mostly(lesson) || kept.has(id)) continue;
+    report.error(lesson.file, 'newItems', `${id} teaches mostly extension words (${lesson.ext.length} of its ${lesson.n} new items: ${lesson.ext.join(', ')}): an extension lesson is listed under the unit's extras, not its lessons (ADR 0035 §3). A lesson that stays on the path because later path lessons use its words is listed in ${PATH_EXTENSION_FILE} with the reason`);
   }
 }
