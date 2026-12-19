@@ -106,7 +106,9 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
   function screenIndexOf(texts, options, answer) {
     const want = options[answer];
     if (want === undefined) return undefined;
-    const exact = texts.findIndex((t) => strip(t) === strip(optionText(want)));
+    // The text as written first: options that differ only in a vowel mark (كيفَك / كيفِك, u01.l4) strip to the same text.
+    const raw = texts.findIndex((t) => t.trim() === optionText(want).trim());
+    const exact = raw >= 0 ? raw : texts.findIndex((t) => strip(t) === strip(optionText(want)));
     const idx = exact >= 0 ? exact : texts.findIndex((t) => sameOption(t, want));
     return idx >= 0 ? idx : undefined;
   }
