@@ -30,7 +30,10 @@ Deferred (Ben, 2026-10-28, [ADR 0024](adr/0024-work-without-a-native-reviewer.md
 | A7 | u25 `أنا مريض. كنت في المستشفى.` (key `a6d9e8cd65888130`) says "kuntu"; both `كُنتْ فِ` takes of 2026-11-07 still did (the same spelling fixed the two other u25 lines). | Another spelling, or `eleven_v3`; [ElevenLabs plan](plans/2026-10-elevenlabs-tts.md) §16 |
 | A8 | Character voices before u27 (ADR 0015 §1c, 2026-11-21): u18 is switched on (1.10.59, 27 lines). About 620 `char:` lines left in u01–u17 and u19–u26 (u12 54, u09 41, u10 36, u02 35, u11 34, the rest 10–32 each), in path order. Spellings that fixed u18: المسا as المَسَااءْ for the narrator, نمت as نِمْت فِلْبيت, نام as نَامْ، , شو as شُو. | Per unit: `characterVoices: true` in its `unit.yaml`, then `tools/tts-eleven/README.md` steps 1–7, in one PR |
 | A9 | بكرا المسا (Azure key `85105621828f9897`, u11.l2) is still stressed MA-sa: Ben rejected all three مَسَاءْ takes of 2026-11-21 (the other eight مسا clips were retaken that day). | Another spelling or `eleven_v3`, Ben picks |
-| A6 | `c.nawwart` (نوّرت): the stress falls on the n, not on the doubled w (Ben's report 2026-12-09, review say_he_to_ar, 1.10.88). | A new ElevenLabs take, respelled toward nawWArt; Ben picks it (`tools/tts-eleven/README.md`). |
+| A6 | `c.nawwart` (نوّرت): the stress falls on the n, not on the doubled w (Ben's report 2026-12-09, review say_he_to_ar, 1.10.88). Clips `8b401aaa299c95db` (the item), `3a834924b512d7ce` (u26.l2 tip), `a4771f8a4077e9e1` (u26.l2 speak_respond), all v4 take 0 of the plain spelling. | New takes spelled `نَوَّرْتْ` (v4 and v3); Ben picks them (`tools/tts-eleven/README.md`). |
+| A10 | `عشان شو؟` (`c.3ashaan_shu`) still plays its Azure clip (`1ec71db17c5fad4a`, frozen legacy; Ben's report 2026-12-15, heard in u20.l11). | An ElevenLabs take, a question: v4 with `?` and v3 with `؟` (FIXES.md); Ben picks it. |
+| A11 | `تجربة حلوة كتير!` (`9af4c9334129c4ba`, u12.l13 dialogue 17): تجربة said wrong (Ben's report 2026-12-14). Its take 0 went out as plain `تجربِهْ`, before the `تجربة` row of `respell.json`. | New takes with `تَجْرُوبِهْ` / `تَجْرُبِهْ` (v4); Ben picks one. |
+| A12 | `دوق` is heard with a q (Ben's reports 2026-12-02 and 2026-12-05, u34.l6 and u34.l9 match_pairs): `b19740bd326dd8a8` (the item) and `572388a97f30965e` (`دوق الرز!`) went out as plain `دوق` on v3. The feminine takes, spelled `دُوئي`, are right. | New takes spelled `دُوءْ` / `دُوءْ الرُّزّ!` (v4 and v3); Ben picks them. |
 
 ## 4. Learner reports left open
 
@@ -43,14 +46,13 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | u32.l4 type_ar #15 (1.10.48, marked_wrong) | لازم تجي نص الساعة قبل الموعد for "צריך לבוא חצי שעה לפני התור". | Native check N10. |
 | u09.l9 listen_type #1 (1.10.44, other) | "The explanation could be better." The card has a link to the previous explanation; unclear which text is meant. | Ask Ben which explanation. |
 | u29.l3 dialogue #12 (1.10.7, display, ×2) | "The window does not fit" and "why is there an ✕ on the right answer?" (no screenshot). | Not reproduced on 1.10.51 (the choice marks moved off the text then); watch. |
-| u34.l6 / u34.l9 match_pairs (1.10.84, 1.10.86, audio, ×2) | `دوق` is heard with a q, not the glottal stop. | Waits for Ben's ear: a new ElevenLabs take of `c.dooq`, respelled toward the glottal stop. |
-| u18.l6 story (1.10.48, stuck) | Both characters have the same voice, and some of Judy's lines are not ElevenLabs. | u18 predates character voices (ADR 0015 §1c); it opts in when Ben picks its takes. |
 | review say_he_to_ar "כן" (1.10.88, stuck) | The recognizer returned nothing for `آه`. "אמרתי נכון" was still offered. | Watch: a one-syllable word; no fix in the matcher. |
 | review say_he_to_ar "קח" (1.10.83, marked_wrong) | The recognizer wrote `خذ` (the standard spelling) for `خود`. The feminine answer shown was the 1.10.89 gender fix. | Watch whether the masculine form now passes; a vowel-letter allowance in the matcher is the next step. |
-| review say_he_to_ar "הכי טוב" (1.10.84, other) | `أحسن` alone for `أحسن شي`. | `أحسن` is taught as "טוב יותר"; Ben decides if it is accepted for "הכי טוב". |
 | u33.l5 speak_respond #8 (1.10.61, stuck) | After a correct answer the sheet shows the Arabic with no Hebrew. | An open answer has no Hebrew in the data; needs a `meaningHe` per expected answer (proposal). |
-| /learn (1.10.84, stuck) | "Typing exercises for words just learned" (no lesson named). | Needs a repro: the validator has rejected it since 2026-11-27. |
 | u33.l4 intro_card (1.10.61, display) | `بحاول أحكي عربيّ` wraps with `عربيّ` alone on the second line. | Watch. |
+| u21.l11 speak #13 (1.11.0, stuck) | The recognizer wrote فولان for حوالين; "אמרתי נכון" was offered. | Watch. |
+| u20.l11, u12.l13 dialogue #17, review say_he_to_ar, u34.l6 / u34.l9 match_pairs (audio) | عشان شو؟ on Azure, تجربة, نوّرت and دوق said wrong. | A10, A11, A6 and A12 in §3. |
+| u34.l6 exercise 11 (other) | عن or على in `شيلي الطنجرة عن النار`. | Native check N17. |
 
 ## 5. Proposed improvements (not started)
 

@@ -322,7 +322,7 @@ const styles = StyleSheet.create({
   flying: { zIndex: 2 },
   raised: { zIndex: 5 },
   slot: { borderRadius: TILE_RADIUS },
-  ar: { fontFamily: fonts.fontAr[500], fontSize: mkFont(21), lineHeight: Math.round(mk(21) * 1.35), writingDirection: 'rtl' },
+  ar: { fontFamily: fonts.fontAr[500], fontSize: mkFont(19), lineHeight: Math.round(mk(19) * 1.5), writingDirection: 'rtl' },
   he: { fontFamily: fonts.fontUi[700], fontSize: mkFont(15), lineHeight: mkLine(24), writingDirection: 'rtl' },
   tr: { fontFamily: fonts.fontUi[400], fontSize: mkFont(10), lineHeight: mkLine(11), writingDirection: 'rtl' },
 });

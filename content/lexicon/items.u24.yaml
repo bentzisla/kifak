@@ -497,6 +497,9 @@ items:
   - הכי טוב
   - הדבר הכי טוב
   pos: phrase
+  # Ben, 2026-12-19 (a learner's report): أحسن alone is accepted for "הכי טוב".
+  acceptedVariants:
+  - أحسن
   audio: []
   introducedIn: u24.l5
   tags:

@@ -190,6 +190,6 @@ const styles = StyleSheet.create({
   marked: { borderWidth: 2, borderBottomWidth: 2 },
   content: { alignSelf: 'stretch', alignItems: 'center' },
   badge: { position: 'absolute', top: 4, [endEdge]: 6 },
-  ar: { fontFamily: 'NotoNaskhArabic_500Medium', fontSize: mkFont(20), lineHeight: mkLine(30), textAlign: 'center', writingDirection: 'rtl' },
+  ar: { fontFamily: fonts.fontAr[500], fontSize: mkFont(18), lineHeight: mkLine(30), textAlign: 'center', writingDirection: 'rtl' },
   tr: { fontFamily: fonts.fontUi[500], fontSize: mkFont(11), lineHeight: mkLine(14), textAlign: 'center' },
 });

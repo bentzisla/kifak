@@ -3,7 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import { useAppStore } from '@/data';
 import { mkFont, mkLine, mkRadius,  AppText, Card, fonts, mk, useTheme, type } from '@/ui';
 
-import type { WordRow } from './learned';
+import { firstFormOf, type WordRow } from './learned';
 
 type Props = {
   row: WordRow;
@@ -23,7 +23,7 @@ function ArabicLine({ ar, small }: { ar: string; small?: boolean }) {
   const { theme } = useTheme();
   const scale = useAppStore((s) => s.prefs.arabicScale);
   // The mockup's `.wr .ar`: 21 pt on its 284 pt screen.
-  const base = small ? { fontFamily: type.arS.fontFamily, fontSize: type.arS.fontSize, lineHeight: type.arS.lineHeight } : { fontFamily: fonts.fontAr[500], fontSize: mkFont(21), lineHeight: mkLine(30.5) };
+  const base = small ? { fontFamily: type.arS.fontFamily, fontSize: type.arS.fontSize, lineHeight: type.arS.lineHeight } : { fontFamily: fonts.fontAr[500], fontSize: mkFont(19), lineHeight: mkLine(30.5) };
   return (
     <Text
       style={{
@@ -136,9 +136,9 @@ export function PairRowCard({ a, b, arabicFirst, onPlay, audioEnabled, ...test }
   const { theme } = useTheme();
   return (
     <Card variant="flat" testID={`hard-pair-${a.id}-${b.id}`} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: theme.space.s3, paddingVertical: theme.space.s4 }}>
-      <PairHalf row={a} arabicFirst={arabicFirst} onPlay={() => onPlay(a)} audioEnabled={audioEnabled} {...test} />
+      <PairHalf row={firstFormOf(a)} arabicFirst={arabicFirst} onPlay={() => onPlay(a)} audioEnabled={audioEnabled} {...test} />
       <View style={{ alignSelf: 'stretch', width: 1, backgroundColor: theme.colors.border }} />
-      <PairHalf row={b} arabicFirst={arabicFirst} onPlay={() => onPlay(b)} audioEnabled={audioEnabled} {...test} />
+      <PairHalf row={firstFormOf(b)} arabicFirst={arabicFirst} onPlay={() => onPlay(b)} audioEnabled={audioEnabled} {...test} />
     </Card>
   );
 }

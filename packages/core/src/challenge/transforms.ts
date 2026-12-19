@@ -1,6 +1,6 @@
-import type { ArText, Exercise, LexiconItem } from '@app/content-schema';
-import { normalizeArabic } from '../answer-match';
-import { resolveGender } from '../engine/answers';
+import type { ArText, Exercise, ItemId, LexiconItem } from '@app/content-schema';
+import { normalizeArabic, slashAlternatives } from '../answer-match';
+import { allForms, itemsForArabic, resolveGender } from '../engine/answers';
 import { constituentMatches } from '../engine/constituents';
 import type { ChallengeLevel } from './controller';
 import type { Skill } from './skills';
@@ -269,12 +269,16 @@ function listenSelectToListenType(ex: Of<'listen_select'>, ctx: TransformContext
   if (!text) return undefined;
   const forms = formsOf(text);
   if (!usable([forms]) || forms.all.some((a) => wordCount(a) > LISTEN_TYPE_MAX_WORDS)) return undefined;
+  // What the audio means is the option the learner would have picked: the dictation shows it after the check, as an
+  // authored one does (Ben's report on u21.l11, 2026-12-19: a transformed dictation showed no translation).
+  const meaningHe = ex.options[ex.answer]?.trim();
   return {
     kind: 'listen_type',
     ...withExplain(ex.explainHe),
     audio: ex.prompt,
     answers: forms.all,
     ...(forms.translit.length > 0 ? { answersTranslit: forms.translit } : {}),
+    ...(meaningHe ? { meaningHe } : {}),
   };
 }
 
@@ -283,14 +287,14 @@ function halveDistractors(ex: Of<'tile_build'>): Exercise {
   return keep === ex.distractors.length ? ex : { ...ex, distractors: ex.distractors.slice(0, keep) };
 }
 
-function transformKind(ex: Exercise, levels: Record<Skill, ChallengeLevel>, ctx: TransformContext): Exercise {
+function transformKind(ex: Exercise, levels: Record<Skill, ChallengeLevel>, ctx: TransformContext, keepChoice: boolean): Exercise {
   switch (ex.kind) {
     case 'translate_select':
-      return levels.recognition >= TRANSFORM_LEVELS.translateToTyping ? (translateSelectToTypeAr(ex, ctx) ?? ex) : ex;
+      return !keepChoice && levels.recognition >= TRANSFORM_LEVELS.translateToTyping ? (translateSelectToTypeAr(ex, ctx) ?? ex) : ex;
     case 'listen_select':
-      return levels.listening >= TRANSFORM_LEVELS.listenToDictation ? (listenSelectToListenType(ex, ctx) ?? ex) : ex;
+      return !keepChoice && levels.listening >= TRANSFORM_LEVELS.listenToDictation ? (listenSelectToListenType(ex, ctx) ?? ex) : ex;
     case 'tile_build': {
-      if (levels.production >= TRANSFORM_LEVELS.tileToTyping) {
+      if (!keepChoice && levels.production >= TRANSFORM_LEVELS.tileToTyping) {
         const typed = tileBuildToTypeAr(ex, ctx);
         if (typed) return typed;
       }
@@ -301,6 +305,15 @@ function transformKind(ex: Exercise, levels: Record<Skill, ChallengeLevel>, ctx:
   }
 }
 
+/** Options of `transformExercise`. */
+export interface TransformOptions {
+  /**
+   * Keep a choice a choice: a `translate_select` / `listen_select` is not turned into typing and a `tile_build` keeps its
+   * tiles (they may still be halved). Set for the first exercise where the learner picks a new word (`transformLesson`).
+   */
+  keepChoice?: boolean;
+}
+
 /**
  * Re-present `ex` for the learner's current challenge levels. Level 0 everywhere returns the same object.
  * `ui.hideSlowAudio` is decided from the original kind, so it also applies to a listen_select that stays a choice.
@@ -309,12 +322,114 @@ export function transformExercise(
   ex: Exercise,
   levels: Record<Skill, ChallengeLevel>,
   ctx: TransformContext,
+  opts?: TransformOptions,
 ): TransformResult {
   return {
-    exercise: transformKind(ex, levels, ctx),
+    exercise: transformKind(ex, levels, ctx, opts?.keepChoice === true),
     ui: {
       hideSlowAudio:
         levels.listening >= TRANSFORM_LEVELS.hideSlowAudio && (ex.kind === 'listen_select' || ex.kind === 'listen_type'),
     },
   };
+}
+
+// ---- pick before recall (Ben, 2026-11-27) --------------------------------------------------------
+
+/**
+ * The kinds where the learner picks the Arabic, or its meaning, among what is on screen: the validator's SELECTION_KINDS
+ * (docs/05 §3, tools/validate-content). A dialogue picks in its `select` and `tile_build` lines.
+ */
+const PICK_KINDS: ReadonlySet<Exercise['kind']> = new Set([
+  'listen_select',
+  'read_select',
+  'translate_select',
+  'what_would_you_say',
+  'fill_gap',
+  'match_pairs',
+  'tile_build_he',
+  'tile_build',
+]);
+
+/** Every Arabic form of `t`: both genders, each side of an "A / B" text. */
+function arabicForms(t: ArText): string[] {
+  return allForms(t).flatMap((f) => {
+    const alts = slashAlternatives(f.ar);
+    return alts.length > 0 ? alts : [f.ar];
+  });
+}
+
+/** The Arabic the learner picks in `ex` (its answer, prompt, pairs or picking lines), with the item ids it names. */
+function pickedArabic(ex: Exercise, lexicon: Record<string, LexiconItem>): { texts: string[]; ids: ItemId[] } {
+  const ofPrompt = (p: ArText | string) => {
+    if (typeof p !== 'string') return { texts: arabicForms(p), ids: [] };
+    const item = lexicon[p];
+    return { texts: item ? arabicForms(item.text) : [], ids: [p] };
+  };
+  const ofTexts = (ts: (ArText | undefined)[]) => ({ texts: ts.flatMap((t) => (t ? arabicForms(t) : [])), ids: [] });
+  switch (ex.kind) {
+    case 'listen_select':
+      return ofPrompt(ex.prompt);
+    case 'read_select':
+    case 'tile_build_he':
+      return ofTexts([ex.prompt]);
+    case 'translate_select':
+    case 'what_would_you_say':
+      return ofTexts([ex.options[ex.answer]]);
+    case 'fill_gap': {
+      const option = ex.options[ex.answer];
+      return { texts: [...arabicForms(ex.sentence), ...(option ? [option] : [])], ids: [] };
+    }
+    case 'match_pairs':
+      return ofTexts(ex.pairs.map((p) => p.ar));
+    case 'tile_build':
+      return ofTexts([ex.answer, ...(ex.alsoAccept ?? [])]);
+    case 'dialogue':
+      return ofTexts(ex.lines.filter((l) => l.userTask === 'select' || l.userTask === 'tile_build').map((l) => l.text));
+    default:
+      return { texts: [], ids: [] };
+  }
+}
+
+/** The items of `newIds` the learner picks in `ex` (by id, by the whole text, or inside a sentence). */
+function pickedNewItems(ex: Exercise, newIds: ReadonlySet<ItemId>, lexicon: Record<string, LexiconItem>): ItemId[] {
+  if (!PICK_KINDS.has(ex.kind) && ex.kind !== 'dialogue') return [];
+  const { texts, ids } = pickedArabic(ex, lexicon);
+  const found = new Set<ItemId>(ids);
+  itemsForArabic(texts, lexicon).forEach((id) => found.add(id));
+  for (const t of texts) for (const id of constituentMatches(t, lexicon).keys()) found.add(id);
+  return [...found].filter((id) => newIds.has(id));
+}
+
+/** `transformLesson`'s context: the lexicon, and the new items of the lesson being played. */
+export interface LessonTransformContext extends TransformContext {
+  /** The lesson's `newItems`; its words and chunks are picked before they are typed. */
+  newItems?: readonly ItemId[];
+}
+
+/**
+ * `transformExercise` over a lesson's exercises in the order they are played, keeping Ben's rule (2026-11-27, a validator
+ * error for authored content): in the lesson that introduces a word, the learner picks it (a choice, a match, tiles)
+ * before typing or saying it from memory. The first exercise where the learner would pick a new word or chunk of
+ * `ctx.newItems` keeps its choice (`keepChoice`), so a challenge level never turns it into a dictation or a typed answer
+ * (Ben's report on u21.l12, 2026-12-19: the first listen_select of واطي became a dictation). Later ones are transformed
+ * as usual. Grammar items and frames are patterns, not something to pick, and are not checked.
+ */
+export function transformLesson(
+  exercises: readonly Exercise[],
+  levels: Record<Skill, ChallengeLevel>,
+  ctx: LessonTransformContext,
+): TransformResult[] {
+  const newIds = new Set(
+    (ctx.newItems ?? []).filter((id) => {
+      const kind = ctx.lexicon[id]?.kind;
+      return kind === 'word' || kind === 'chunk';
+    }),
+  );
+  const picked = new Set<ItemId>();
+  return exercises.map((ex) => {
+    const own = newIds.size > 0 ? pickedNewItems(ex, newIds, ctx.lexicon) : [];
+    const result = transformExercise(ex, levels, ctx, { keepChoice: own.some((id) => !picked.has(id)) });
+    if (newIds.size > 0) pickedNewItems(result.exercise, newIds, ctx.lexicon).forEach((id) => picked.add(id));
+    return result;
+  });
 }

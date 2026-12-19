@@ -47,7 +47,7 @@ for (const unit of course.units.filter((u) => u.id === 'u01' || u.id === 'u02'))
   await click('checkpoint-start'); await pause(500);
   await playLesson(checkpointLessonOf(unit));
   await p.locator('[data-testid="complete-checkpoint-title"]:visible').first().waitFor({ timeout: 8000 });
-  await pause(1200); await h.throughStories(); await click('complete-continue'); await pause(800);
+  await pause(1200); await click('complete-continue'); await pause(800);
   await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
 }
 

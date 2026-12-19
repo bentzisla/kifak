@@ -115,10 +115,10 @@ const styles = StyleSheet.create({
   sentence: { flexDirection: rowFromRight, flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', columnGap: mk(6), rowGap: mk(6), marginTop: mk(10) },
   // `.gap`: radius 12, 0 10 padding, a 2-pt line in the unit colour (after "בדיקה", the verdict's colour).
   gap: { minWidth: mk(62), minHeight: mk(40), paddingHorizontal: mk(10), borderRadius: mkRadius(12), borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-  ar: { fontFamily: fonts.fontAr[500], fontSize: mkFont(26), lineHeight: Math.round(mk(26) * 1.7), writingDirection: 'rtl' },
-  gapAr: { fontFamily: fonts.fontAr[500], fontSize: mkFont(24), lineHeight: Math.round(mk(24) * 1.5), writingDirection: 'rtl' },
+  ar: { fontFamily: fonts.fontAr[500], fontSize: mkFont(23.5), lineHeight: Math.round(mk(23.5) * 1.8), writingDirection: 'rtl' },
+  gapAr: { fontFamily: fonts.fontAr[500], fontSize: mkFont(21.5), lineHeight: Math.round(mk(21.5) * 1.6), writingDirection: 'rtl' },
   bank: { flexDirection: rowFromRight, flexWrap: 'wrap', justifyContent: 'center', gap: mk(7) },
   tile: { minHeight: mk(49) - 2, minWidth: mk(40), paddingTop: mk(4) - 1.5, paddingBottom: mk(5) - 3.5, paddingHorizontal: mk(12), borderRadius: mkRadius(14), borderWidth: 1.5, borderBottomWidth: 3.5, alignItems: 'center', justifyContent: 'center' },
-  tileAr: { fontFamily: fonts.fontAr[500], fontSize: mkFont(21), lineHeight: Math.round(mk(21) * 1.35), writingDirection: 'rtl' },
+  tileAr: { fontFamily: fonts.fontAr[500], fontSize: mkFont(19), lineHeight: Math.round(mk(19) * 1.5), writingDirection: 'rtl' },
   tileTr: { fontFamily: fonts.fontUi[400], fontSize: mkFont(10), lineHeight: mkLine(11), writingDirection: 'rtl' },
 });

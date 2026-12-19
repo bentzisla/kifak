@@ -1,5 +1,5 @@
 import type { ArText, Gender, LexiconItem } from '@app/content-schema';
-import { heG, learnedVocabulary, resolveGender, unitIdOfLessonId } from '@app/core';
+import { heG, learnedVocabulary, resolveGender, slashAlternatives, unitIdOfLessonId } from '@app/core';
 
 /** One learned word or chunk, as the words list shows it. */
 export type WordRow = {
@@ -46,6 +46,19 @@ export function buildWordRows({ lexicon, lessonOrder, completedLessonIds, gender
       };
     })
     .filter((row) => row.he && row.ar);
+}
+
+/**
+ * The row's first form when the item is written as two ("الله يشفيك / الله يشفيكِ", a Hebrew meaning split the same
+ * way): a half of the confusable-pair card is too narrow for both, which ran to nine lines (a learner's report,
+ * 2026-12-16). Any other row as it is.
+ */
+export function firstFormOf(row: WordRow): WordRow {
+  const ars = slashAlternatives(row.ar);
+  const hes = slashAlternatives(row.he);
+  if (ars.length < 2 || hes.length !== ars.length) return row;
+  const trs = slashAlternatives(row.heTranslit);
+  return { ...row, ar: ars[0]!, he: hes[0]!, heTranslit: trs.length === ars.length ? trs[0]! : row.heTranslit };
 }
 
 /** How many words and chunks the learner has learned (what the words list shows). */

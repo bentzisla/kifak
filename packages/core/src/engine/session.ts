@@ -2,7 +2,7 @@ import type { Exercise, ItemId, Lesson, LexiconItem } from '@app/content-schema'
 import type { ChallengeLevel } from '../challenge/controller';
 import { latencyFlag, type LatencyFlag } from '../challenge/latency';
 import type { Skill } from '../challenge/skills';
-import { transformExercise, type TransformUi } from '../challenge/transforms';
+import { transformLesson, type TransformUi } from '../challenge/transforms';
 import { isUnitTestLessonId } from './unittest';
 import { isDeepLessonId } from '../deep/chapter';
 import { KIND_TRAITS, kindTraits, kindsWhere, type Evidence } from './kinds';
@@ -117,7 +117,10 @@ export interface RemedySlot {
 
 /** Options of `createSession`. Every field is optional. */
 export interface SessionOptions {
-  /** Challenge levels (`levelsOf(challengeState)`): each exercise goes through `transformExercise`. */
+  /**
+   * Challenge levels (`levelsOf(challengeState)`): each exercise goes through `transformExercise` (`transformLesson`: the
+   * first exercise where the learner picks a new word of the lesson stays a choice).
+   */
   levels?: Record<Skill, ChallengeLevel>;
   /** The lexicon the transforms read (a `listen_select` prompt can be an ItemId). */
   lexicon?: Record<string, LexiconItem>;
@@ -375,11 +378,12 @@ export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: Sessio
     .filter((x) => !removedByPrefs(x.exercise, prefs));
   const levels = opts?.levels;
   const transform = levels !== undefined && transformsAllowed(lesson, opts?.lessonType ?? lesson.type);
-  const own: SessionExercise[] = transform
-    ? authored.map((x) => {
-        const t = transformExercise(x.exercise, levels, { lexicon: opts?.lexicon ?? {} });
-        return { exercise: t.exercise, authoredIndex: x.authoredIndex, originalKind: x.exercise.kind, ui: t.ui };
-      })
+  // In the authored order, so the first exercise where a new word is picked stays a choice (`transformLesson`).
+  const transformed = transform
+    ? transformLesson(authored.map((x) => x.exercise), levels, { lexicon: opts?.lexicon ?? {}, newItems: lesson.newItems })
+    : undefined;
+  const own: SessionExercise[] = transformed
+    ? authored.map((x, i) => ({ exercise: transformed[i]!.exercise, authoredIndex: x.authoredIndex, originalKind: x.exercise.kind, ui: transformed[i]!.ui }))
     : authored;
   // Warm-up first (ADR 0008 §3): as handed over (no transforms), minus what the prefs remove. The index is the
   // position in `opts.warmup`, so it stays stable when a pref drops an earlier one.

@@ -152,7 +152,7 @@ function WhereBody({ keyWord, label }: { keyWord: string | null; label: string }
         <Text style={{ fontFamily: fonts.fontUi[700], fontSize: mkFont(11), lineHeight: mkLine(14), color: c.onPrimaryFill, opacity: 0.9, textAlign: textAlignStart }}>{copy.profile.nowIn}</Text>
         <Text numberOfLines={1} style={{ fontFamily: fonts.fontUi[800], fontSize: mkFont(13), lineHeight: mkLine(18), color: c.onPrimaryFill, textAlign: textAlignStart }}>{label}</Text>
       </View>
-      {keyWord ? <Text accessibilityLanguage="ar" numberOfLines={1} style={{ fontFamily: fonts.fontAr[500], fontSize: mkFont(22), lineHeight: mkLine(34), color: c.onPrimaryFill, writingDirection: 'rtl', maxWidth: '45%' }}>{keyWord}</Text> : null}
+      {keyWord ? <Text accessibilityLanguage="ar" numberOfLines={1} style={{ fontFamily: fonts.fontAr[500], fontSize: mkFont(20), lineHeight: mkLine(34), color: c.onPrimaryFill, writingDirection: 'rtl', maxWidth: '45%' }}>{keyWord}</Text> : null}
     </View>
   );
 }

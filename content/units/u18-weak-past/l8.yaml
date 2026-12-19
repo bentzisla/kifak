@@ -28,17 +28,26 @@ exercises:
 - kind: intro_card
   item: c.tarakt
   explainHe: "{ar:ترك} פירושו עזב (מקום, עבודה, אדם) וגם השאיר משהו מאחור."
+# A learner's report (2026-12-13, 1.10.97): the point of the old card was not clear. It now shows the shortening it
+# contrasts with, then each form with its meaning (Ben, 2026-11-05). The third example reuses the dialogue's line and clip.
 - kind: tip_card
-  titleHe: "{ar:ترك} פועל שלם"
+  titleHe: "{ar:ترك} לא מתקצר, כמו {ar:كتب}"
   bodyHe: |-
-    {ar:ترك} לא מתקצר כמו {ar:راح} ו-{ar:رحت}. הוא כמו {ar:كتب}:
-    {ar:تركت} פירושו "עזבתי", ו-{ar:تركنا} פירושו "עזבנו".
-    {ar:إمّي تركت الشغل} פירושו "אמא שלי עזבה את העבודה": בכתב אותה מילה, בדיבור תַרְכַת.
+    ב{ar:راح} האמצע מתקצר: {ar:راح} (רַאח) = הלך, אבל {ar:رحت} (רֻחְת) = הלכתי.
+    ב{ar:ترك} שום דבר לא מתקצר. רק מוסיפים סוף, כמו ב{ar:كتب}:
+    - {ar:تركت} (תַרַכְּת) = עזבתי, השארתי
+    - {ar:تركنا} (תַרַכְּנַא) = עזבנו
+    - {ar:هي تركت} (הִיֶּה תַרְכַת) = היא עזבה. אותן אותיות כמו "עזבתי", אבל נשמע אחרת, בדיוק כמו {ar:كتبت}.
   examples:
   - ar: تركت المفتاح بالسيّارة.
     heTranslit: תַרַכְּת אִלְמִפְתַאח בִּסַּיַּארַה.
+    meaningHe: השארתי את המפתח באוטו.
   - ar: تركنا حيفا.
     heTranslit: תַרַכְּנַא חֵיפַא.
+    meaningHe: עזבנו את חיפה.
+  - ar: إمّي كمان تركت الشغل.
+    heTranslit: אִמִּי כַּמַאן תַרְכַת אִשֻּׁע'וֹל.
+    meaningHe: גם אמא שלי עזבה את העבודה.
 - kind: listen_select
   prompt:
     ar: كريم ترك الشغل.

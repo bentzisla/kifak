@@ -678,8 +678,12 @@ items:
   he:
   - חדר שינה
   pos: phrase
+  # Learner report 2026-12-16: غرفة النوم (taught in u14.l1-l6, w.ghurfe is native-approved) for "חדר שינה".
   acceptedVariants:
   - اوضة نوم
+  - أوضة النوم
+  - غرفة نوم
+  - غرفة النوم
   audio: []
   introducedIn: u14.l8
   tags:

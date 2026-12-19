@@ -19,9 +19,11 @@ items:
   text:
     ar: كلّ عام وإنتو بخير
     heTranslit: כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר
+  # Learner report 2026-12-19: عيد سعيد was marked wrong for "חג שמח (לכל חג וליום הולדת)". u27.l1 teaches both as
+  # "חג שמח", so he[0] is that alone: a review of either greeting accepts the other.
   he:
-  - חג שמח (לכל חג וליום הולדת)
-  - כל שנה ואתם בטוב
+  - חג שמח
+  - כל שנה ואתם בטוב (לכל חג וליום הולדת)
   importance: 3
   pos: phrase
   msaContrast:

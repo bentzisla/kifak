@@ -161,6 +161,40 @@ describe('lookupWordGloss', () => {
   });
 });
 
+describe('lookupWordGloss and accepted spellings (acceptedVariants)', () => {
+  // A learner's report (2026-12-16): حرارة and سخونة accept each other as answers; a gloss must still show each word's own meaning.
+  const sukhune = item({ id: 'w.sukhune', text: { ar: 'سخونة', heTranslit: 'סֻח\'וּנֶה' }, he: ['חום'], acceptedVariants: ['حرارة'] });
+  const harara = item({ id: 'w.harara', text: { ar: 'حرارة', heTranslit: 'חַרַארַה' }, he: ['חום (כשחולים)'], acceptedVariants: ['سخونة'] });
+  const odetNom = item({ id: 'c.odet_nom', kind: 'chunk', text: { ar: 'أوضة نوم', heTranslit: 'אוֹדַת נוֹם' }, he: ['חדר שינה'], acceptedVariants: ['اوضة نوم', 'غرفة نوم'] });
+  const tallaaje = item({
+    id: 'w.tallaaje',
+    text: { ar: 'تلّاجة', heTranslit: 'תַלַּאגֶ\'ה' },
+    he: ['מקרר'],
+    acceptedVariants: ['برّاد'],
+    hearAlso: [{ ar: 'برّاد', heTranslit: 'בַּרַּאד', region: 'גליל' }],
+  });
+  const lex = Object.fromEntries([sukhune, harara, odetNom, tallaaje].map((i) => [i.id, i]));
+  const ids = new Set(Object.keys(lex));
+  const gloss = (token: string) => lookupWordGloss({ token, lexicon: lex, introducedIds: ids });
+
+  it('glosses a word as the item written so, not as the item that only accepts it', () => {
+    expect(gloss('حرارة')).toMatchObject({ itemId: 'w.harara', he: 'חום (כשחולים)', heTranslit: 'חַרַארַה' });
+    expect(gloss('سخونة')).toMatchObject({ itemId: 'w.sukhune', he: 'חום', heTranslit: 'סֻח\'וּנֶה' });
+    expect(lookupHomographGlosses({ token: 'سخونة', lexicon: lex, introducedIds: ids })).toEqual([]);
+  });
+
+  it("gives an accepted spelling of the same words the item's transliteration, and another wording none", () => {
+    expect(gloss('اوضة نوم')).toMatchObject({ itemId: 'c.odet_nom', heTranslit: 'אוֹדַת נוֹם' });
+    const other = gloss('غرفة نوم');
+    expect(other).toMatchObject({ itemId: 'c.odet_nom', he: 'חדר שינה' });
+    expect(other?.heTranslit).toBeUndefined();
+  });
+
+  it('takes the transliteration of a hear-also form over the same accepted spelling', () => {
+    expect(gloss('برّاد')).toMatchObject({ itemId: 'w.tallaaje', heTranslit: 'בַּרַּאד' });
+  });
+});
+
 describe('lookupHomographGlosses', () => {
   const iwrote = item({ id: 'c.katabt', kind: 'chunk', text: { ar: 'كتبت', heTranslit: 'כַּתַבְּת' }, he: ['כתבתי', 'כתבת (לגבר)'], introducedIn: 'u17.l3' });
   const shewrote = item({ id: 'c.katbat', kind: 'chunk', text: { ar: 'كتبت', heTranslit: 'כַּתְבַה' }, he: ['היא כתבה'], introducedIn: 'u17.l3' });

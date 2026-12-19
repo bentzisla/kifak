@@ -93,16 +93,19 @@ export function arabicShaddaTokens(text: string): string[] | undefined {
 
 /**
  * Every Arabic spelling under which `item` is recognised in running text, in match priority: the form for
- * `gender` (the one on screen wins), then every gender form, accepted spellings, and hear-also variants.
- * `heTranslit` is the transliteration that goes with the spelling.
+ * `gender` (the one on screen wins), then every gender form, hear-also variants (each with its own transliteration), and
+ * last the accepted spellings (`acceptedVariants`, always the last `item.acceptedVariants.length` entries).
+ * `heTranslit` is the transliteration that goes with the spelling: an accepted spelling that is another wording
+ * (غرفة النوم accepted for أوضة نوم) has none of its own, so it gets an empty one rather than the item's.
  */
 export function lexiconItemForms(item: LexiconItem, gender: Gender): { ar: string; heTranslit: string }[] {
   const gendered = resolveGender(item.text, gender);
+  const own = allForms(item.text).map((f) => normalizeArabic(f.ar));
   return [
     { ar: gendered.ar, heTranslit: gendered.heTranslit },
     ...allForms(item.text).map((f) => ({ ar: f.ar, heTranslit: f.heTranslit })),
-    ...(item.acceptedVariants ?? []).map((ar) => ({ ar, heTranslit: gendered.heTranslit })),
     ...(item.hearAlso ?? []).map((h) => ({ ar: h.ar, heTranslit: h.heTranslit })),
+    ...(item.acceptedVariants ?? []).map((ar) => ({ ar, heTranslit: own.includes(normalizeArabic(ar)) ? gendered.heTranslit : '' })),
   ];
 }
 
@@ -126,14 +129,21 @@ function hitsFor(token: string, lexicon: Record<string, LexiconItem>, gender: Ge
   const key = normalizeArabic(token);
   if (!key) return [];
   const out: Hit[] = [];
+  const accepted: Hit[] = [];
   for (const item of Object.values(lexicon)) {
     if (item.kind !== 'word' && item.kind !== 'chunk') continue;
     const he = heG(item.he[0] ?? '', gender).trim();
     if (!he) continue;
-    const matched = lexiconItemForms(item, gender).find((f) => normalizeArabic(f.ar) === key);
-    if (matched) out.push({ id: item.id, kind: item.kind, he: itemHeForForm(item, matched.ar, gender), ar: matched.ar, heTranslit: matched.heTranslit });
+    const forms = lexiconItemForms(item, gender);
+    const at = forms.findIndex((f) => normalizeArabic(f.ar) === key);
+    if (at < 0) continue;
+    const matched = forms[at]!;
+    const hit = { id: item.id, kind: item.kind, he: itemHeForForm(item, matched.ar, gender), ar: matched.ar, heTranslit: matched.heTranslit };
+    (at >= forms.length - (item.acceptedVariants?.length ?? 0) ? accepted : out).push(hit);
   }
-  return out;
+  // A spelling an item only accepts is that item's only when no item is written so: سخونة is `w.sukhune`, not also
+  // `w.harara`, which accepts it as an answer (the gloss would list a second meaning).
+  return out.length > 0 ? out : accepted;
 }
 
 export function lookupWordGloss(args: {
