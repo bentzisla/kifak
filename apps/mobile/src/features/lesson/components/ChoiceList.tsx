@@ -3,7 +3,7 @@ import { ReactNode, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
-import { mkRadius,  FocusPressable, Icon, mk, useTheme } from '@/ui';
+import { mkRadius,  FocusPressable, Icon, mk, mockBg2, useTheme } from '@/ui';
 
 import { AudioButton } from './AudioButton';
 import { alignStart, endEdge, rowFromRight } from './layout';
@@ -29,14 +29,16 @@ interface Props {
   grid?: boolean;
   /** Plays an option's `audio` when it is picked (a choice that is checked later; a dialogue line plays its own clip). */
   playOnPick?: boolean;
+  /** The reading exercise's cards (Ben's pick of 2026-12-19): a sunken fill (the raised surface by night) and no line at rest, a 2-pt line once chosen. */
+  flat?: boolean;
 }
 
 /**
  * Column of selectable OptionCards (radio semantics). testIDs `option-<index>`. A tap anywhere on a card selects it;
  * glossable words inside open their gloss on long-press only (GlossOnLongPress).
  */
-export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndexes, grid = false, playOnPick = false }: Props) {
-  const { theme } = useTheme();
+export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndexes, grid = false, playOnPick = false, flat = false }: Props) {
+  const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   const [selected, setSelected] = useState<number | undefined>();
   const { play, enabled } = useArabicAudio();
@@ -57,8 +59,8 @@ export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndex
         const missed = !!wrongIndexes?.includes(i);
         const isWrongPick = missed || (revealed && isSel && i !== correctIndex);
         const locked = disabled || missed;
-        const bg = isCorrect ? c.successSoft : isWrongPick ? c.errorSoft : isSel ? c.primarySoft : c.bg;
-        const border = isCorrect ? c.success : isWrongPick ? c.error : isSel ? c.primary : c.border;
+        const bg = isCorrect ? c.successSoft : isWrongPick ? c.errorSoft : isSel ? c.primarySoft : flat ? mockBg2(c, colorScheme) : c.bg;
+        const border = isCorrect ? c.success : isWrongPick ? c.error : isSel ? c.primary : flat ? 'transparent' : c.border;
         // State is never colour alone (docs/03 §2.5): a revealed card also carries its ✓ / ✕.
         const mark = isCorrect ? 'check' : isWrongPick ? 'close' : undefined;
         return (
@@ -74,6 +76,7 @@ export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndex
               style={({ pressed }) => [
                 styles.card,
                 grid && styles.gridCard,
+                flat && styles.flatCard,
                 // The mockup's `.gopt`: a 1.5 line with a 2-pt line under it; a chosen card takes a 2-pt line in the unit colour.
                 isSel || isCorrect || isWrongPick ? styles.chosen : null,
                 { backgroundColor: bg, borderColor: border, transform: [{ scale: pressed && !locked ? 0.98 : 1 }] },
@@ -122,6 +125,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   chosen: { borderWidth: 2, borderBottomWidth: 2, paddingVertical: mk(10) },
+  flatCard: { borderWidth: 2, borderBottomWidth: 2, paddingVertical: 12, paddingHorizontal: 16 },
   inner: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(10) },
   content: { flex: 1, minWidth: 0, alignItems: alignStart },
   grid: { flexDirection: rowFromRight, gap: mk(8), alignSelf: 'stretch' },

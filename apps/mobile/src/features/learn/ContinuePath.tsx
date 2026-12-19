@@ -8,7 +8,7 @@ import { endEdge, endMargin, endPadding, rowFromRight } from '@/features/lesson/
 import { useArabicAudio } from '@/features/audio';
 import { Breathe } from '@/features/characters/Breathe';
 import { characterImages } from '@/features/characters/art';
-import { mkFont, mkLine, AccentProvider, Icon, accentForUnit, mk, useTheme, balancedProps, balancedStyle } from '@/ui';
+import { mkFont, mkLine, AccentProvider, Icon, accentForUnit, fonts, mk, useTheme, balancedProps, balancedStyle } from '@/ui';
 
 import { useHeroZoom } from './HeroZoom';
 import { catchUpLine, heroDetail, heroSubtitle, heroTitle, waitingLine } from './continueHero';
@@ -230,7 +230,7 @@ const styles = StyleSheet.create({
   // A phone narrower than 390 (the art keeps its share of the width): one step down, so a two-word title fits a line.
   h5Small: { fontSize: 24, lineHeight: 32 },
   say: { fontFamily: 'Heebo_500Medium', fontSize: 14, lineHeight: 20, marginTop: 16, textAlign: 'auto', writingDirection: 'rtl' },
-  ar: { fontFamily: 'NotoNaskhArabic_500Medium', fontSize: mkFont(30), lineHeight: mkLine(45), marginTop: mk(-2), writingDirection: 'rtl', flexShrink: 1, minWidth: 0 },
+  ar: { fontFamily: fonts.fontAr[500], fontSize: mkFont(27), lineHeight: mkLine(45), marginTop: mk(-2), writingDirection: 'rtl', flexShrink: 1, minWidth: 0 },
   arLong: { fontSize: mkFont(22), lineHeight: mkLine(36), marginTop: mk(2) },
   // Two forms side by side (كيفَك؟ / كيفِك؟) stay on one line beside the character.
   arLonger: { fontSize: mkFont(18), lineHeight: mkLine(30), marginTop: mk(4) },

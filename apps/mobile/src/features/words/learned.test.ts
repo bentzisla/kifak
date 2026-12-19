@@ -2,7 +2,7 @@ import type { LexiconItem } from '@app/content-schema';
 import { completedPathLessonIds, type PathStep } from '@app/core';
 import { describe, expect, it } from 'vitest';
 
-import { buildWordRows, learnedWordCount } from './learned';
+import { buildWordRows, firstFormOf, learnedWordCount, type WordRow } from './learned';
 
 const item = (id: string, introducedIn: string, he: string, ar: string, kind: LexiconItem['kind'] = 'word'): LexiconItem =>
   ({
@@ -69,5 +69,25 @@ describe('learnedWordCount', () => {
   it('is the number of rows the words screen shows', () => {
     expect(learnedWordCount({ lexicon, lessonOrder, completedLessonIds: lessonOrder.slice(0, 3), gender: 'm' })).toBe(3);
     expect(learnedWordCount({ lexicon, lessonOrder, completedLessonIds: lessonOrder.slice(0, 0), gender: 'm' })).toBe(0);
+  });
+});
+
+describe('firstFormOf', () => {
+  const row = (over: Partial<WordRow>): WordRow => ({ id: 'c.x', he: '', ar: '', heTranslit: '', audio: { ar: '', heTranslit: '' }, unitId: 'u16', order: 0, ...over });
+
+  it('keeps the first of two forms with its own Hebrew and transliteration (a confusable pair half)', () => {
+    const r = firstFormOf(
+      row({
+        ar: 'الله يشفيك / الله يشفيكِ',
+        he: 'רפואה שלמה (לגבר) / רפואה שלמה (לאישה)',
+        heTranslit: 'אַלְלַה יִשְׁפִיכּ / אַלְלַה יִשְׁפִיכִּ',
+      }),
+    );
+    expect(r).toMatchObject({ ar: 'الله يشفيك', he: 'רפואה שלמה (לגבר)', heTranslit: 'אַלְלַה יִשְׁפִיכּ' });
+  });
+
+  it('leaves a row alone when its Hebrew is not split the same way', () => {
+    const r = row({ ar: 'صرت / صار', he: 'נהייתי', heTranslit: 'צִרְת / צַאר' });
+    expect(firstFormOf(r)).toBe(r);
   });
 });

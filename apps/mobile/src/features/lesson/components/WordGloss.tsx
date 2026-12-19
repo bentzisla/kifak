@@ -88,6 +88,7 @@ export function GlossWord({
   fixed,
   where,
   quiet = false,
+  markFresh = false,
 }: {
   token: string;
   display?: string;
@@ -100,6 +101,8 @@ export function GlossWord({
   always?: boolean;
   /** No underline at rest (Arabic inside an explanation); the word still opens on a tap. */
   quiet?: boolean;
+  /** With `quiet`: a new word of the lesson still gets its underline, the only mark in the line (the reading exercise). */
+  markFresh?: boolean;
 }) {
   const api = useGloss();
   // One id per rendered word: the open gloss belongs to this word, not to every word spelled the same.
@@ -154,7 +157,7 @@ export function GlossWord({
         // Text's background over the whole line box, which at Arabic line heights is a tall block. Android also ignores the
         // decoration colour and style, so the underline takes the text colour there.
         {
-          textDecorationLine: on || hinted || idleMark ? 'underline' : 'none',
+          textDecorationLine: on || hinted || idleMark || (markFresh && fresh) ? 'underline' : 'none',
           // At rest an Arabic word is underlined solid: a dotted line under joined script reads as extra letter dots
           // (audit LIVE-01). Android draws every underline solid anyway.
           textDecorationStyle: on || hinted || !heWord ? 'solid' : 'dotted',
@@ -248,6 +251,7 @@ export function GlossableArabic({
   align,
   asPhrase = false,
   rowGloss,
+  quiet = false,
 }: {
   text: ArText;
   showTranslit: boolean;
@@ -258,6 +262,8 @@ export function GlossableArabic({
   asPhrase?: boolean;
   /** The meaning of this text as a whole (a one-word intro-card example row); its only word shows it instead of a lexicon lookup. */
   rowGloss?: WordGloss;
+  /** No underline under every word at rest, only under a new word (the reading exercise, Ben's pick of 2026-12-19). */
+  quiet?: boolean;
 }) {
   const { theme } = useTheme();
   const group = useId();
@@ -279,7 +285,9 @@ export function GlossableArabic({
   const tr = type[trKey[size]];
   const words = tokens.map((p) => p.token);
   return (
-    <View style={{ alignSelf: 'stretch', maxWidth: '100%', minWidth: 0, alignItems: align === 'center' ? 'center' : 'stretch' }}>
+    // The line always spans the column (centred by its text, not by its width): a shrink-wrapped line could be laid out a
+    // pixel narrower than measured on Android and lose its last word (see ArabicText).
+    <View style={{ alignSelf: 'stretch', maxWidth: '100%', minWidth: 0, alignItems: 'stretch' }}>
       <Text style={[arStyle, { textAlign: align === 'center' ? 'center' : textAlignStart, maxWidth: '100%' }]} accessibilityLanguage="ar">
         {tokens.map((p, i) => (
           <Text key={`${p.token}-${i}`}>
@@ -291,6 +299,8 @@ export function GlossableArabic({
               always={asPhrase}
               fixed={tokens.length === 1 ? rowGloss : undefined}
               where={asPhrase ? undefined : { lang: 'ar', group, words, index: i, spans: text.glosses }}
+              quiet={quiet}
+              markFresh={quiet}
             />
           </Text>
         ))}

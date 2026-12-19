@@ -314,10 +314,10 @@ const styles = StyleSheet.create({
   // Held inside the stage on both sides: a long line's pill ran past the image's edge (Ben's report on deep.u31.d3, 2026-11-17).
   lineup: { position: 'absolute', bottom: mk(40), right: mk(12), left: mk(12), gap: mk(4), alignItems: 'flex-end' },
   lineupItem: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(6), borderRadius: mkRadius(12), paddingHorizontal: mk(10), paddingVertical: mk(1), maxWidth: '100%' },
-  lineupAr: { fontFamily: fonts.fontAr[500], fontSize: mkFont(16), lineHeight: mkLine(26), flexShrink: 1 },
+  lineupAr: { fontFamily: fonts.fontAr[500], fontSize: mkFont(15), lineHeight: mkLine(26), flexShrink: 1 },
   lineupHe: { fontFamily: fonts.fontUi[400], fontSize: mkFont(10), lineHeight: mkLine(14), flexShrink: 1 },
   bigMark: { alignSelf: 'center', borderRadius: mkRadius(14), paddingHorizontal: mk(14) },
-  bigAr: { fontFamily: fonts.fontAr[700], fontSize: mkFont(44), lineHeight: mkLine(66) },
+  bigAr: { fontFamily: fonts.fontAr[700], fontSize: mkFont(40), lineHeight: mkLine(66) },
   opts: { gap: mk(8) },
   opt: { borderWidth: 1.5, borderRadius: mkRadius(16), paddingVertical: mk(11), paddingHorizontal: mk(14), alignItems: 'center' },
   examples: { gap: mk(8) },

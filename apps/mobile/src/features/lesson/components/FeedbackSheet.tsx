@@ -596,7 +596,9 @@ const styles = StyleSheet.create({
   hintRow: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, flexWrap: 'wrap' },
   hintAr: { fontFamily: type.arS.fontFamily, fontSize: type.arS.fontSize, lineHeight: type.arS.lineHeight, writingDirection: 'rtl' },
   // The mockup's `.diff`: 24 pt Arabic with room for the marks (line height 2.1).
-  arL: { fontFamily: type.arM.fontFamily, fontSize: mkFont(24), lineHeight: mkLine(24 * 1.9), writingDirection: 'rtl', textAlign: 'auto' },
+  // `alignSelf: 'stretch'`: the line spans its column, never its own measured width (see ArabicText: a shrink-wrapped
+  // line could lose its last word on Android). 22 in Noto Sans Arabic is as wide as 24 was in Noto Naskh.
+  arL: { fontFamily: type.arM.fontFamily, fontSize: mkFont(22), lineHeight: mkLine(22 * 1.9), writingDirection: 'rtl', textAlign: 'auto', alignSelf: 'stretch' },
   heL: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize + 4, lineHeight: type.heBody.lineHeight + 6, writingDirection: 'rtl', textAlign: 'auto' },
   answerRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', gap: space.s3 },
   // The mockup's `.diff`: words a space apart, the inserted one on a soft green chip (radius 8, 0 6 padding).

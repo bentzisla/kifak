@@ -34,7 +34,7 @@ import { fromMemoryLine } from '@/features/checkpoint/rubric';
 import { Celebration } from './Celebration';
 import { completeDestination, levelEndOf } from './destination';
 import { AccuracyBandLine, SayableCard, WordPairRow, WorthAnotherLook } from './RecapBlocks';
-import { LessonStories } from './LessonStories';
+import { LessonSummary } from './LessonSummary';
 import { UnitMilestone } from './UnitMilestone';
 import { useCountUp } from './useCountUp';
 
@@ -460,11 +460,11 @@ export default function LessonCompleteScreen() {
     );
   }
 
-  // A path lesson ends on three story cards in the unit's colour (docs/plans/2026-11-redesign.md, screen 7; LessonStories).
+  // A path lesson ends on one summary page (LessonSummary; Ben's pick on 2026-12-19, docs/screens/lesson-complete.md).
   if (!isReview) {
     return (
       <AccentProvider accent={accentForUnit(last.lessonId)}>
-        <LessonStories
+        <LessonSummary
           lessonId={last.lessonId}
           stepIndex={last.stepIndex}
           summary={summary}

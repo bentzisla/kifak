@@ -370,7 +370,7 @@ export function StoryOptions({ nodes, marks, locked, onPick }: { nodes: ReactNod
           >
             <View style={styles.tileInner}>
               <View style={styles.tileContent}>{node}</View>
-              <View style={[styles.mark, m ? { backgroundColor: m === 'right' ? c.successFill : c.errorFill } : null]}>
+              <View style={[styles.mark, { backgroundColor: m ? (m === 'right' ? c.successFill : c.errorFill) : 'transparent' }]}>
                 {m ? <Icon name={m === 'right' ? 'check' : 'close'} size={14} color={m === 'right' ? 'onSuccessFill' : 'onErrorFill'} strokeWidth={3} /> : null}
               </View>
             </View>

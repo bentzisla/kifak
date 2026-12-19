@@ -1,20 +1,22 @@
-import { resolveGender } from '@app/core';
+import { bothGenders, resolveGender } from '@app/core';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, PixelRatio, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { lexicon } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { mkFont, mkLine, mkRadius, AppText, fonts, mk, mockBg2, space, useReduceMotion, useTheme } from '@/ui';
+import { mkFont, mkLine, mkRadius, AppText, Icon, fonts, mk, mockBg2, space, useReduceMotion, useTheme } from '@/ui';
 
 import { GlossableHebrew, HINT_COST_HE, useGloss } from '../components/WordGloss';
 
 import { ArabicBlock } from '../components/ArabicBlock';
+import { useTranslitFade } from '../components/useTranslitFade';
 import { CantListenButton } from '../components/CantListenButton';
 import { ChoiceList } from '../components/ChoiceList';
 import { ListenControls } from '../components/ListenControls';
 import { Prompt } from '../components/Prompt';
 import type { ExerciseProps } from '../types';
-import { textAlignStart } from '../components/layout';
+import { answerCardSize } from '../answerCardSize';
+import { rowFromRight, textAlignStart } from '../components/layout';
 import { apartEms, fitSize, joinedEms } from './readingFit';
 
 /** listen_select (audio -> Hebrew option) and read_select (Arabic text -> Hebrew option). */
@@ -82,19 +84,79 @@ export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, d
   );
 }
 
+/**
+ * read_select: the design Ben picked on 2026-12-19 (option C, without letters beside the options). A small question at
+ * the start edge, the sentence under it at the start edge in a size that fits its length (one size for every length
+ * drew a long sentence in three huge centred lines and pushed the last option under the check button: his report on
+ * u34.l14), no underline under every word (a new word keeps its colour and line), play / slow / transliteration as
+ * pills under it, and flat option cards. testIDs `read-sentence`, `audio`, `audio-slow`, `read-translit-toggle`.
+ */
 export function ReadSelect(props: ExerciseProps<'read_select'>) {
-  const { exercise, gender, showTranslit, onAnswerChange, disabled, result, readingDrill } = props;
+  const { exercise, gender, showTranslit, onAnswerChange, disabled, result, readingDrill, hideSlowAudio } = props;
+  const { theme, colorScheme } = useTheme();
+  const c = theme.colors;
+  const { play, playing, enabled, hasClip } = useArabicAudio();
+  // The sentence's transliteration starts as everywhere else (the setting, faded on "auto" from section 3 on, ADR 0008
+  // §4); the "תעתיק" pill then shows or hides it, the one control for it on this screen.
+  const fade = useTranslitFade(exercise.prompt, gender, showTranslit);
+  const [toggled, setToggled] = useState<boolean | undefined>();
+  const translit = toggled ?? (showTranslit && !fade.hidden);
   if (readingDrill) return <ReadingSelect {...props} />;
+  const shown = bothGenders(exercise.prompt);
+  const audible = hasClip(exercise.prompt);
+  const pill = (label: string, onPress: () => void, testID: string, a11y: string, active = false) => (
+    <Pressable
+      testID={testID}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={a11y}
+      accessibilityState={active ? { selected: true } : undefined}
+      hitSlop={6}
+      style={({ pressed }) => [
+        styles.readPill,
+        { backgroundColor: active ? c.primarySoft : mockBg2(c, colorScheme), transform: [{ scale: pressed ? 0.95 : 1 }] },
+      ]}
+    >
+      <Text style={[styles.readPillText, { color: active ? c.onPrimarySoft : c.text }]}>{label}</Text>
+    </Pressable>
+  );
   return (
-    <View style={styles.wrap}>
-      <Prompt>מה זה אומר?</Prompt>
-      <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={showTranslit} size="XL" glossable bothForms />
-      <ChoiceList
-        items={exercise.options.map((o, i) => ({ key: String(i), node: <GlossableHebrew text={o} variant="heBody" style={OPTION_HE} asPhrase /> }))}
-        disabled={disabled}
-        correctIndex={result ? exercise.answer : undefined}
-        onChange={(index) => onAnswerChange({ kind: 'choice', index })}
-      />
+    <View style={{ alignSelf: 'stretch' }}>
+      <AppText accessibilityRole="header" color="textSecondary" style={styles.readAsk}>
+        מה זה אומר?
+      </AppText>
+      <View testID="read-sentence" style={styles.readSentence}>
+        <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={translit} size={answerCardSize(shown.ar)} align="start" glossable bothForms quiet translitControlled />
+      </View>
+      <View style={styles.readControls}>
+        {audible ? (
+          <Pressable
+            testID="audio"
+            onPress={enabled ? () => play(exercise.prompt) : undefined}
+            accessibilityRole="button"
+            accessibilityLabel="השמעה"
+            style={({ pressed }) => [
+              styles.readPlay,
+              { backgroundColor: playing ? c.primaryDepth : c.primaryFill, opacity: enabled ? 1 : 0.45, transform: [{ scale: pressed && enabled ? 0.95 : 1 }] },
+            ]}
+          >
+            <View style={{ marginLeft: 2 }}>
+              <Icon name={enabled ? 'play' : 'muted'} size={18} color="onPrimaryFill" fill={enabled ? c.onPrimaryFill : undefined} />
+            </View>
+          </Pressable>
+        ) : null}
+        {audible && enabled && !hideSlowAudio ? pill('לאט', () => play(exercise.prompt, { slow: true }), 'audio-slow', 'השמעה איטית') : null}
+        {shown.heTranslit ? pill('תעתיק', () => setToggled(!translit), 'read-translit-toggle', translit ? 'הסתרת התעתיק' : 'הצגת התעתיק', translit) : null}
+      </View>
+      <View style={{ marginTop: mk(22) }}>
+        <ChoiceList
+          flat
+          items={exercise.options.map((o, i) => ({ key: String(i), node: <GlossableHebrew text={o} variant="heBody" style={OPTION_FLAT_HE} asPhrase /> }))}
+          disabled={disabled}
+          correctIndex={result ? exercise.answer : undefined}
+          onChange={(index) => onAnswerChange({ kind: 'choice', index })}
+        />
+      </View>
     </View>
   );
 }
@@ -190,7 +252,7 @@ function SplitWord({ word, split, color }: { word: string; split: boolean; color
   );
 }
 
-const RWORD_SIZE = mk(72);
+const RWORD_SIZE = mk(65);
 /** The letters of a word with their marks (harakat, shadda, sukun), tatweel dropped. */
 export function letterClusters(word: string): string[] {
   const out: string[] = [];
@@ -215,10 +277,20 @@ const styles = StyleSheet.create({
   readTr: { fontFamily: fonts.fontUi[700], fontSize: mkFont(15), lineHeight: mkLine(20), textAlign: 'center' },
   splitBtn: { borderRadius: mkRadius(14), paddingVertical: mk(5), paddingHorizontal: mk(12) },
   splitTxt: { fontFamily: fonts.fontUi[800], fontSize: mkFont(12), lineHeight: mkLine(16) },
+  // read_select (option C): the question small and quiet, the sentence the hero.
+  readAsk: { fontFamily: fonts.fontUi[700], fontSize: mkFont(14), lineHeight: mkLine(18), textAlign: textAlignStart },
+  readSentence: { marginTop: mk(10), alignSelf: 'stretch' },
+  readControls: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(8), marginTop: mk(14) },
+  readPlay: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
+  readPill: { height: 36, borderRadius: 18, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center' },
+  readPillText: { fontFamily: fonts.fontUi[700], fontSize: 13, lineHeight: 18 },
 });
 
 /** A reading in a `.ropts` tile: 17 pt bold, centred. */
 const OPTION_READ = { textAlign: 'center', fontFamily: fonts.fontUi[700], fontSize: mkFont(17), lineHeight: mkLine(24) } as const;
+
+/** An option of the reading exercise (option C): 15.5 pt medium, at the start edge. */
+const OPTION_FLAT_HE = { textAlign: textAlignStart, fontFamily: fonts.fontUi[500], fontSize: mkFont(15.5), lineHeight: mkLine(23) } as const;
 
 /** The mockup's `.gopt` text: 14 pt bold, at the start edge. */
 const OPTION_HE = { textAlign: textAlignStart, fontFamily: fonts.fontUi[700], fontSize: mkFont(14), lineHeight: mkLine(20) } as const;

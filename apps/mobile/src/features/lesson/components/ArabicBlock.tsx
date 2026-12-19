@@ -31,6 +31,13 @@ interface Props {
    * (match_pairs cards, read_select / translate_select options, listen_select's shown text). Production keeps one form.
    */
   bothForms?: boolean;
+  /** Glossable text without an underline under every word: only a new word is marked (the reading exercise). */
+  quiet?: boolean;
+  /**
+   * The caller shows and hides the transliteration with its own control (the reading exercise's "תעתיק"): `showTranslit`
+   * is drawn as given, with no fading and no "הצגת התעתיק" link of its own.
+   */
+  translitControlled?: boolean;
 }
 
 /**
@@ -38,9 +45,9 @@ interface Props {
  * switch is on (T3), clean Arabic otherwise (T0). With the switch on "auto", the transliteration of a well-known word
  * (FSRS stability >= 21 days) is hidden behind a small "הצגת התעתיק" tap (ADR 0008 §4, see `useTranslitFade`).
  */
-export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, translitColor, align = 'center', glossable = false, asPhrase = false, rowGloss, bothForms = false }: Props) {
+export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, translitColor, align = 'center', glossable = false, asPhrase = false, rowGloss, bothForms = false, quiet = false, translitControlled = false }: Props) {
   const resolved = bothForms ? bothGenders(text) : resolveGender(text, gender);
-  const fade = useTranslitFade(text, gender, showTranslit);
+  const fade = useTranslitFade(text, gender, showTranslit && !translitControlled);
   const translit = showTranslit && !fade.hidden;
   // Chat bubbles (`start`) keep Arabic RTL-right-aligned; prompts stay centered.
   const textAlign = align === 'center' ? 'center' : textAlignStart;
@@ -48,7 +55,7 @@ export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, tra
   return (
     <View style={frame}>
       {glossable ? (
-        <GlossableArabic text={resolved} showTranslit={translit} size={size} color={color} align={align} asPhrase={asPhrase} rowGloss={rowGloss} />
+        <GlossableArabic text={resolved} showTranslit={translit} size={size} color={color} align={align} asPhrase={asPhrase} rowGloss={rowGloss} quiet={quiet} />
       ) : (
         <ArabicText text={resolved} size={size} tier={translit ? 'T3' : 'T0'} color={color} translitColor={translitColor} style={{ textAlign }} />
       )}

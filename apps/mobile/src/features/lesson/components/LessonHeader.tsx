@@ -42,7 +42,9 @@ export function LessonHeader({
       {/* The mockup's `.lh`: the close mark, the segments, and the lightbulb at the far end. */}
       {onExplanation ? (
         <Pressable testID="last-explanation" accessibilityRole="button" accessibilityLabel="ההסבר האחרון" onPress={onExplanation} style={styles.close}>
-          <View style={[styles.bulb, highlight ? { backgroundColor: theme.colors.primarySoft } : null]}>
+          {/* A fill from the first render (transparent until lit) and a clip: a fill added to a rounded view later was drawn
+              square on Android (a learner's report, 1.11.0). */}
+          <View style={[styles.bulb, { backgroundColor: highlight ? theme.colors.primarySoft : 'transparent' }]}>
             <Icon name="lightbulb" size={24} color={highlight ? 'primary' : 'textSecondary'} />
           </View>
         </Pressable>
@@ -94,7 +96,7 @@ const styles = StyleSheet.create({
   segment: { flex: 1, borderRadius: radius.pill, overflow: 'hidden', flexDirection: rowFromRight },
   segmentFill: { height: '100%', borderRadius: radius.pill },
   row: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, height: 56, paddingHorizontal: space.gutter },
-  bulb: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  bulb: { width: 40, height: 40, borderRadius: 20, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   close: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   bar: { flex: 1, [endMargin]: space.s2 },
 });

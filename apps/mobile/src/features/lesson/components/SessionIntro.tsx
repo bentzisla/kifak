@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
   hero: { flexDirection: rowFromRight, alignItems: 'center', borderRadius: mkRadius(22), paddingHorizontal: mk(18), paddingVertical: mk(22), gap: mk(12) },
   heroKicker: { fontFamily: fonts.fontUi[800], fontSize: mkFont(11), lineHeight: mkLine(15), opacity: 0.85, textAlign: 'auto' },
   heroTitle: { fontFamily: fonts.fontUi[900], fontSize: mkFont(19), lineHeight: mkLine(25), textAlign: 'auto' },
-  heroAr: { fontFamily: fonts.fontAr[700], fontSize: mkFont(34), lineHeight: mkLine(52) },
+  heroAr: { fontFamily: fonts.fontAr[700], fontSize: mkFont(31), lineHeight: mkLine(52) },
   heading: { fontFamily: fonts.fontUi[900], fontSize: mkFont(18), lineHeight: Math.round(mk(18) * 1.3), textAlign: 'auto' },
   sub: { fontFamily: fonts.fontUi[400], fontSize: mkFont(12.5), lineHeight: Math.round(mk(12.5) * 1.55), textAlign: 'auto' },
   stats: { flexDirection: rowFromRight, gap: mk(8) },

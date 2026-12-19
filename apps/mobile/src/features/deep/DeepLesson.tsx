@@ -405,7 +405,7 @@ const styles = StyleSheet.create({
   chapChipText: { fontFamily: fonts.fontUi[800], fontSize: mkFont(10), lineHeight: mkLine(14) },
   recall: { borderRadius: mkRadius(22), padding: mk(16), alignItems: 'center', gap: mk(8) },
   recallQ: { fontFamily: fonts.fontUi[800], fontSize: mkFont(13), lineHeight: mkLine(18) },
-  recallAr: { fontFamily: fonts.fontAr[700], fontSize: mkFont(30), lineHeight: mkLine(46) },
+  recallAr: { fontFamily: fonts.fontAr[700], fontSize: mkFont(27), lineHeight: mkLine(46) },
   recallTr: { fontFamily: fonts.fontUi[400], fontSize: mkFont(12), lineHeight: mkLine(16) },
   recallTap: { fontFamily: fonts.fontUi[400], fontSize: mkFont(12), lineHeight: mkLine(16) },
   teaser: { borderRadius: mkRadius(20), padding: mk(14), alignItems: 'center', gap: mk(4) },

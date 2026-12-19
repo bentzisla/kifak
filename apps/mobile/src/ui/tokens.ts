@@ -274,7 +274,7 @@ type TypeStyle = {
 };
 
 // One Hebrew family (Heebo, 400–900; Ben chose it over Rubik on 2026-11-05): hierarchy from size and weight.
-// Arabic is Noto Naskh Arabic only (Ben, 2026-10-20: Scheherazade New was tried and dropped).
+// Arabic is Noto Sans Arabic only (Ben, 2026-12-19; before it Noto Naskh Arabic, and Scheherazade New was tried and dropped).
 export const type = {
   // Hebrew UI styles
   heDisplay: {
@@ -335,31 +335,33 @@ export const type = {
     lineHeight: 28,
   },
 
-  // Arabic content styles (§3.2), one step larger than before; line height stays ≥ 1.8× for vowelled text.
+  // Arabic content styles (§3.2); line height stays ≥ 1.8× for vowelled text. Noto Sans Arabic sets about 10% wider than
+  // Noto Naskh at one size (measured on course sentences, 2026-12-19), so each size is 0.9 of the Naskh one: a line holds
+  // as many words as before.
   arS: {
-    fontFamily: 'NotoNaskhArabic_500Medium',
-    fontSize: 22,
-    lineHeight: 40,
+    fontFamily: 'NotoSansArabic_500Medium',
+    fontSize: 20,
+    lineHeight: 36,
   },
   arM: {
-    fontFamily: 'NotoNaskhArabic_500Medium',
-    fontSize: 27,
-    lineHeight: 50,
+    fontFamily: 'NotoSansArabic_500Medium',
+    fontSize: 24,
+    lineHeight: 44,
   },
   arL: {
-    fontFamily: 'NotoNaskhArabic_500Medium',
-    fontSize: 36,
-    lineHeight: 66,
+    fontFamily: 'NotoSansArabic_500Medium',
+    fontSize: 32,
+    lineHeight: 58,
   },
   arXL: {
-    fontFamily: 'NotoNaskhArabic_500Medium',
-    fontSize: 48,
-    lineHeight: 88,
+    fontFamily: 'NotoSansArabic_500Medium',
+    fontSize: 42,
+    lineHeight: 76,
   },
   arHero: {
-    fontFamily: 'NotoNaskhArabic_500Medium',
-    fontSize: 68,
-    lineHeight: 120,
+    fontFamily: 'NotoSansArabic_500Medium',
+    fontSize: 60,
+    lineHeight: 108,
   },
 
   // Transliteration styles (stacked below Arabic)
@@ -391,8 +393,8 @@ export const fonts = {
     900: 'Heebo_800ExtraBold',
   } as const,
   fontAr: {
-    500: 'NotoNaskhArabic_500Medium',
-    700: 'NotoNaskhArabic_700Bold',
+    500: 'NotoSansArabic_500Medium',
+    700: 'NotoSansArabic_700Bold',
   } as const,
 } as const;
 

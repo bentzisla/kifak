@@ -1,4 +1,4 @@
-import { translitAnswerable, type InputMode } from '@app/core';
+import { resolveGender, translitAnswerable, type InputMode } from '@app/core';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
@@ -6,6 +6,7 @@ import { lexicon, useAppStore } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
 import { mkFont, mkLine, mkRadius,  AppText, fonts, mk, mockBg2, space, type, useKeyboardInput, useTheme } from '@/ui';
 
+import { answerCardSize } from '../answerCardSize';
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
 import { CantListenButton } from '../components/CantListenButton';
@@ -196,7 +197,8 @@ export function TypeTranslit({ exercise, gender, onAnswerChange, disabled, onSub
       <Prompt>{'{כתוב|כתבי} בתעתיק עברי'}</Prompt>
       <View style={styles.audio}>
         {/* The learner is asked for the transliteration, so it must not be shown here: showTranslit=false. */}
-        <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={false} size="XL" glossable />
+        {/* Sized by its length: a sentence at the size of one word ran to three lines (a learner's report on u34.l14, 2026-12-19). */}
+        <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={false} size={answerCardSize(resolveGender(exercise.prompt, gender).ar)} glossable />
         <AudioButton size="md" muted={!enabled} onPress={() => play(exercise.prompt)} testID="audio" />
       </View>
       <TypingField allowModes={false} forcedMode="translit" disabled={disabled} onAnswerChange={onAnswerChange} onSubmit={onSubmit} initial={previousTyped} />

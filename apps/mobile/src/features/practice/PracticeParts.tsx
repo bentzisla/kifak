@@ -119,7 +119,7 @@ function FadingWords() {
         const bars = Math.max(1, Math.min(4, Math.ceil(w.r * 4)));
         return (
           <View key={w.id} style={{ flex: 1, borderRadius: mkRadius(14), borderWidth: 1, borderColor: c.border, paddingHorizontal: mk(8), paddingVertical: mk(6), alignItems: 'center' }}>
-            <Text numberOfLines={1} adjustsFontSizeToFit accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mkFont(17), lineHeight: mkLine(25.5), color: c.text, writingDirection: 'rtl' }}>
+            <Text numberOfLines={1} adjustsFontSizeToFit accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mkFont(15.5), lineHeight: mkLine(25.5), color: c.text, writingDirection: 'rtl' }}>
               {resolveGender(lexicon[w.id]!.text, gender).ar}
             </Text>
             <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: mk(2), height: mk(10) }} accessibilityLabel={`חוזק ${bars} מתוך 4`}>

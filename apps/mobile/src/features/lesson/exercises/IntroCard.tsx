@@ -11,6 +11,7 @@ import { ArabicBlock } from '../components/ArabicBlock';
 import { alignStart, rowFromRight, startEdge } from '../components/layout';
 import { GlossOnLongPress } from '../components/WordGloss';
 import { TipBody } from '../components/TipBody';
+import { answerCardSize } from '../answerCardSize';
 import { exampleRowGloss, splitExamples } from '../introExamples';
 import type { ExerciseProps } from '../types';
 import { useSectionTranslit, useTranslitFade } from '../components/useTranslitFade';
@@ -26,10 +27,11 @@ import { useSectionTranslit, useTranslitFade } from '../components/useTranslitFa
 /** The headword's size: as big as fits one line of the screen (68 pt in the mockup for a short word). */
 function headSize(ar: string): number {
   const letters = ar.replace(/[ً-ْٰ\s؟?!.،]/g, '').length;
-  if (letters <= 5) return mk(68);
-  if (letters <= 8) return 72;
-  if (letters <= 12) return 58;
-  return 46;
+  // 0.9 of the Noto Naskh sizes: Noto Sans Arabic sets about 10% wider (2026-12-19).
+  if (letters <= 5) return mk(61);
+  if (letters <= 8) return 65;
+  if (letters <= 12) return 52;
+  return 41;
 }
 
 export function IntroCard({ exercise, gender, showTranslit, lessonId }: ExerciseProps<'intro_card'>) {
@@ -72,7 +74,7 @@ export function IntroCard({ exercise, gender, showTranslit, lessonId }: Exercise
         </View>
         {examples ? null : grammarHe ? (
           <View style={styles.headword}>
-            <ArabicBlock text={item.text} gender={gender} showTranslit={showTranslit} size="XL" glossable />
+            <ArabicBlock text={item.text} gender={gender} showTranslit={showTranslit} size={answerCardSize(resolveGender(item.text, gender).ar)} glossable />
           </View>
         ) : (
           <View style={styles.word}>
@@ -176,8 +178,9 @@ function Headword({ ar, glossText, gender, bar = true }: { ar: string; glossText
     grow.setValue(0);
     Animated.timing(grow, { toValue: 1, duration: 500, delay: 150, useNativeDriver: false }).start();
   }, [ar, grow, reduceMotion]);
-  const size = Math.min(headSize(ar) * scale, 104);
-  const line = Math.round(size * 1.35);
+  const size = Math.min(headSize(ar) * scale, 94);
+  // 1.5: a shadda or hamza on a tall letter reaches 1.06 em above the line in Noto Sans Arabic; 1.35 cut it on Android.
+  const line = Math.round(size * 1.5);
   // The bar is drawn from the word's measured box (a chunk renders through ArabicBlock at its own size), so it sits under
   // the lower half of the letters on every platform (learner reports 2026-11-06: it started mid-word and ran off the screen).
   const [box, setBox] = useState<{ w: number; h: number } | undefined>();
@@ -202,7 +205,7 @@ function Headword({ ar, glossText, gender, bar = true }: { ar: string; glossText
         {glossText ? (
           // Ink like the single word, no underline: a long press still opens a word's meaning.
           <GlossOnLongPress>
-            <ArabicBlock text={glossText} gender={gender} showTranslit={false} size="XL" glossable color={c.text} />
+            <ArabicBlock text={glossText} gender={gender} showTranslit={false} size={answerCardSize(ar)} glossable color={c.text} />
           </GlossOnLongPress>
         ) : (
           <Text
@@ -282,22 +285,6 @@ function Pill({ label, a11y, testID, muted, onPress, ltr }: { label: string; a11
 }
 
 /** "במשפט": a sentence of this lesson that uses the word, the word marked, with its transliteration and meaning. */
-/** How many words of a line are lit: 0 at first, then one more every 520 ms from 1.15 s (all at once when motion is reduced). */
-export function useKaraoke(total: number, key: string, startMs = 1150, stepMs = 520): number {
-  const reduceMotion = useReduceMotion();
-  const [lit, setLit] = useState(reduceMotion ? total : 0);
-  useEffect(() => {
-    if (reduceMotion) {
-      setLit(total);
-      return;
-    }
-    setLit(0);
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    for (let i = 1; i <= total; i++) timers.push(setTimeout(() => setLit(i), startMs + (i - 1) * stepMs));
-    return () => timers.forEach(clearTimeout);
-  }, [total, key, startMs, stepMs, reduceMotion]);
-  return lit;
-}
 
 function InSentence({ example, gender, showTranslit }: { example: IntroExample; gender: Gender; showTranslit: boolean }) {
   const { theme, colorScheme } = useTheme();
@@ -306,24 +293,18 @@ function InSentence({ example, gender, showTranslit }: { example: IntroExample; 
   const resolved = resolveGender(example.text, gender);
   const ar = resolved.ar;
   const [from, to] = example.mark;
-  const size = Math.round(mk(24) * scale);
+  const size = Math.round(mk(22) * scale);
   const line = Math.round(size * 1.6);
   const arStyle = { fontFamily: fonts.fontAr[500], fontSize: size, lineHeight: line, color: c.text, writingDirection: 'rtl' as const };
   const parts = [ar.slice(0, from).trim(), ar.slice(from, to), ar.slice(to).trim()];
-  // The mockup's karaoke (`.kar w`): the sentence starts in faint ink and lights up word by word, right to left, after
-  // the highlighter under the new word has been drawn.
+  // Every word in full ink from the start: the mockup's karaoke lit the words one by one on a timer, which read as
+  // following the audio when it did not (a learner's report on u20.l11, 2026-12-16).
   const words = parts.map((p) => (p ? p.split(/\s+/) : []));
-  const total = words[0]!.length + words[1]!.length + words[2]!.length;
-  const lit = useKaraoke(total, ar);
-  let n = 0;
-  const word = (w: string, key: string) => {
-    const on = n++ < lit;
-    return (
-      <Text key={key} style={[arStyle, { color: on ? c.text : c.textTertiary }]}>
-        {w}
-      </Text>
-    );
-  };
+  const word = (w: string, key: string) => (
+    <Text key={key} style={arStyle}>
+      {w}
+    </Text>
+  );
   return (
     <View testID="intro-sentence" style={[styles.ex, { backgroundColor: colorScheme === 'dark' ? c.surface : c.bgSunken }]}>
       <AppText variant="heCaption" color="textTertiary" style={styles.exLabel}>

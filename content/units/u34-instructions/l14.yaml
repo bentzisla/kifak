@@ -260,4 +260,6 @@ exercises:
     heTranslit: הַאי טַרִיאִת סִתִּי
   - ar: هاي طريقة إمّي
     heTranslit: הַאי טַרִיאִת אִמִּי
-  promptHe: 'סמירה שואלת איך {אתה מכין|את מכינה} מקלובה. {ענה|עני} לה: בשיטה של סבתא שלך, או של אמא שלך.'
+  # A learner's report (2026-12-19): "של סבתא שלך" read as a sentence to translate. The answer is in the learner's own
+  # voice, like every other "{ענה|עני} לה:" prompt.
+  promptHe: 'סמירה שואלת איך {אתה מכין|את מכינה} מקלובה. {ענה|עני} לה: בשיטה של סבתא שלי, או: בשיטה של אמא שלי.'

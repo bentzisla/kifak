@@ -99,7 +99,7 @@ exercises:
   answer: 0
   explainHe: "פונים לכרים (גבר): {ar:ابعتلي}. לסמירה: {ar:ابعتيلي}."
 - kind: tile_build
-  promptHe: "{אמור|אמרי} לכרים: אני לא שומע אותך."
+  promptHe: "{אמור|אמרי} לכרים: אני לא {שומע|שומעת} אותך."
   answer:
     ar: ما بسمعك.
     heTranslit: מַא בִּסְמַעַכּ.

@@ -71,7 +71,8 @@ export function SegmentedControl<T extends string | number | boolean | null>({
                 justifyContent: 'center',
                 borderRadius: 8,
               },
-              selected ? { backgroundColor: c.text } : null,
+              // Transparent rather than none: a fill added to a rounded view after mount can be drawn square on Android.
+              { backgroundColor: selected ? c.text : 'transparent' },
             ]}
           >
             <AppText

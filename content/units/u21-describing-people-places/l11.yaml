@@ -165,9 +165,10 @@ exercises:
       heTranslit: פִי דֻכַּאן וּמַטְעַם, וְאִלְבַּּחְר אַרִיבּ.
     userTask: tile_build
     hintHe: "{אמור|אמרי} שיש מכולת ומסעדה, ושהים קרוב"
+    # A learner's report (2026-12-16): حوالين, the word of Karim's question, read as a word the answer needs.
     distractors:
     - بعيد
-    - حوالين
+    - مدرسة
   - speaker: karim
     text:
       ar: والواي فاي؟

@@ -159,10 +159,15 @@ items:
   text:
     ar: حرارة
     heTranslit: חַרַארַה
+  # Learner report 2026-12-16: "חום (של הגוף)" is not how one says it. The parenthesis keeps it apart from شوب
+  # (חום של מזג אוויר); سخونة (u16) is the same fever, as u32.l2's card says, so it is accepted too.
   he:
-  - חום (של הגוף)
+  - חום (כשחולים)
+  - טמפרטורה (כשחולים)
   importance: 2
   pos: noun
+  acceptedVariants:
+  - سخونة
   audio: []
   introducedIn: u32.l2
   tags:

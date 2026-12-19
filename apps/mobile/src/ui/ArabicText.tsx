@@ -62,6 +62,11 @@ const styles = StyleSheet.create({
     writingDirection: 'rtl',
     includeFontPadding: false,
     maxWidth: '100%',
+    // The line takes the column's width and aligns its text (natural: right for Arabic; or centred by the caller's
+    // `textAlign`), never its own measured width: Android could lay a shrink-wrapped line out a pixel narrower than it
+    // measured, wrap the last word to a second line and clip it (a learner's report, 2026-12-19: the correct answer
+    // كلّ عام وإنتو بخير showed without بخير).
+    alignSelf: 'stretch',
   },
   translitText: {
     writingDirection: 'rtl',
