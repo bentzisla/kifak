@@ -2830,10 +2830,10 @@
   "key": "b19740bd326dd8a8",
   "gender": "m",
   "voice": "Hadi N",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "take": "t1",
   "ar": "دوق",
-  "sent": "دوق"
+  "sent": "دُوءْ"
  },
  {
   "key": "db5f60ac37ae8c01",
@@ -2986,9 +2986,9 @@
   "key": "572388a97f30965e",
   "gender": "m",
   "voice": "Hadi N",
-  "model": "eleven_v3",
-  "take": "t3",
+  "model": "eleven_v4",
+  "take": "t1",
   "ar": "دوق الرز!",
-  "sent": "دوق الرز!"
+  "sent": "دُوءْ الرُّزّ!"
  }
 ]

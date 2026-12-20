@@ -246,10 +246,10 @@
   "key": "8b401aaa299c95db",
   "gender": "m",
   "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
+  "model": "eleven_v3",
+  "take": "t5",
   "ar": "نوّرت",
-  "sent": "نوّرت"
+  "sent": "نَوَّرْتْ"
  },
  {
   "key": "ae0c2ab40477c0d4",
@@ -309,10 +309,10 @@
   "key": "3a834924b512d7ce",
   "gender": "m",
   "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
+  "model": "eleven_v3",
+  "take": "t3",
   "ar": "نوّرت!",
-  "sent": "نوّرت!"
+  "sent": "نَوَّرْتْ!"
  },
  {
   "key": "366d84e3977ce04f",
@@ -382,9 +382,9 @@
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t1",
   "ar": "أهلا وسهلا! نوّرت!",
-  "sent": "أهلا وسهلا! نوّرت!"
+  "sent": "أهلا وسهلا! نَوَّرْتْ!"
  },
  {
   "key": "1794f2d38fb5c32a",
