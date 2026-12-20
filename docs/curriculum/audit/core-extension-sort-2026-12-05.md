@@ -282,6 +282,24 @@ nine lessons, بندورة in seven, تقرير in six, جبنة in five). A rul
 rule that protects the learner is narrower, and §3 states it since its amendment of 2026-12-05, made on this count: a
 path lesson does not test an item that only extension lessons introduce.
 
+**Update, 2026-12-16.** A fourth catch-up lesson of mostly extension words reached the path after the sort: u20.l9
+"עונות וחופשה" (4 of 5: ربيع, خريف, جبل, ثلج; core فندق), written on 2026-11-29 and released on 2026-12-13 (1.10.94).
+The table above counted a word's uses by item id only. Counted by the Arabic of the exercises, and with the units
+written and not released yet (PR #330), more depends on the four:
+
+| Lesson | Path lessons that use its extension words |
+|---|---|
+| u09.l7 | u10.l7 (a dialogue with all five), u21.l5, u34.l3; u44.l1 and u44.l8 (صحن, ten exercises and tip cards) |
+| u12.l8 | the stories u13.l6, u14.l6 and u33.l6; u45.l2 and u45.l8 (طبّاخ) |
+| u16.l10 | u32.l2 and u32.l5 (قحّة) |
+| u20.l9 | u20.l10 (جبل); 13 of the 15 path lessons of u51 (جبل, ثلج, ربيع, خريف) |
+
+A trial move of u09.l7 and u20.l9 to `extras` fails the validator in u21.l5, u44.l8 and u51.l1 to l4. So the four
+stay on the path, and so do the four lessons the units were written with (u09.l4, u32.l5, u34.l4, u35.l8).
+`content/reference/path-extension-lessons.yaml` lists the eight with what keeps each one, and the validator now
+rejects any other lesson of the path that teaches mostly extension words (docs/05 §3). Five lessons on branches meet
+that rule when they reach main: u21.l7, u24.l7, u27.l7 and u27.l8 (`claude/catchup-u13-u29`) and u40.l5 (PR #330).
+
 ## 9. What is left
 
 - Ben's word on the close calls (§6), and on the 21 A2 core rows of the level list that wait in units after u24 (§3).
