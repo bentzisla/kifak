@@ -24,6 +24,10 @@ import { useCountUp } from './useCountUp';
  * אופציה א'", in place of the three story cards in the unit's colour). From the top: a check, the verdict and the lesson's
  * name; XP, streak and accuracy in three tiles (a tap on the accuracy explains it); what the learner can say now, with
  * its audio; what is worth another look; the week; the next lesson. The action stays in a bar at the bottom.
+ *
+ * The end of a review is the same page (learner report 2026-12-20: the old one listed "new words" after a review): how
+ * many words it went over instead of the lesson's name, the words the learner knew instead of the new ones, what is worth
+ * another look, the week, and "סיום" alone (no accuracy framing, unit milestone or next lesson).
  */
 
 type Props = {
@@ -54,6 +58,8 @@ type Props = {
   offerSave: boolean;
   /** ADR 0036 §7: the session closed this level, so "סיום" leads to its level end instead of the next lesson. */
   levelEnd?: LineCefrLevel;
+  /** A review's end (`reviewedWords`): how many words it went over, and those the learner knew. */
+  review?: { count: number; known: readonly LexiconItem[] };
   onFinish: () => void;
 };
 
@@ -74,9 +80,18 @@ export function LessonSummary(p: Props) {
   // learner put in the path (ADR 0036 §6), which is played off the path's steps.
   const next = useContinueAction();
   const path = useAppStore((s) => s.path);
-  const nextLesson = (next.kind === 'lesson' || next.kind === 'extra') && next.lessonId !== p.lessonId ? getLesson(next.lessonId) : undefined;
+  const nextLesson = !p.review && (next.kind === 'lesson' || next.kind === 'extra') && next.lessonId !== p.lessonId ? getLesson(next.lessonId) : undefined;
   const nextStep = next.kind === 'extra' ? -1 : path.nextIndex;
   const lessonTitle = getLesson(p.lessonId)?.titleHe;
+  const subtitle = p.review
+    ? p.review.count === 0
+      ? undefined
+      : p.review.count === 1
+        ? 'חזרת על מילה אחת'
+        : `חזרת על ${p.review.count} מילים`
+    : lessonTitle
+      ? `סיימת את השיעור "${lessonTitle}"`
+      : undefined;
 
   // Taps are ignored until the screen has settled (`armed`), so a tap carried over from the lesson does not skip it.
   const go = (fn: () => void) => () => {
@@ -122,9 +137,9 @@ export function LessonSummary(p: Props) {
           <AppText variant="heH1" accessibilityRole="header" testID="complete-title" style={{ textAlign: 'center', marginTop: 10 }}>
             {p.title}
           </AppText>
-          {lessonTitle ? (
-            <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center', marginTop: 4 }}>
-              {`סיימת את השיעור "${lessonTitle}"`}
+          {subtitle ? (
+            <AppText variant="heBody" color="textSecondary" testID="complete-subtitle" style={{ textAlign: 'center', marginTop: 4 }}>
+              {subtitle}
             </AppText>
           ) : null}
         </View>
@@ -157,7 +172,7 @@ export function LessonSummary(p: Props) {
             </Pressable>
             {p.celebrate ? <Celebration origin={xpBox ? { x: xpBox.x + xpBox.width / 2, y: xpBox.y + xpBox.height / 2 } : null} /> : null}
           </View>
-          <AccuracyBandLine accuracy={p.summary.accuracy} mode={p.challengeMode} />
+          {p.review ? null : <AccuracyBandLine accuracy={p.summary.accuracy} mode={p.challengeMode} />}
           {longestRun >= 3 ? (
             <AppText variant="heSmall" color="textSecondary" testID="complete-correct-run" style={{ textAlign: 'center', marginTop: -6 }}>
               {`${longestRun} תשובות נכונות ברצף`}
@@ -166,9 +181,22 @@ export function LessonSummary(p: Props) {
           {p.outcome ? <LevelUpChips changes={p.outcome.levelChanges} /> : null}
         </View>
 
-        <UnitMilestone lessonId={p.lessonId} stepIndex={p.stepIndex} showTranslit={p.showTranslit} />
+        {p.review ? null : <UnitMilestone lessonId={p.lessonId} stepIndex={p.stepIndex} showTranslit={p.showTranslit} />}
 
-        <CanSay {...p} fill={fill} />
+        {p.review ? (
+          <WordList heading="המילים שידעת" testID="complete-known" rowPrefix="known" sayable={null} words={p.review.known} gender={p.gender} showTranslit={p.showTranslit} fill={fill} />
+        ) : (
+          <WordList
+            heading={p.gender === 'f' ? 'עכשיו את יכולה להגיד' : 'עכשיו אתה יכול להגיד'}
+            testID="complete-can-say"
+            rowPrefix="can-say"
+            sayable={p.sayable}
+            words={p.words}
+            gender={p.gender}
+            showTranslit={p.showTranslit}
+            fill={fill}
+          />
+        )}
         <WorthALook items={p.worthALook} gender={p.gender} showTranslit={p.showTranslit} fill={fill} />
 
         <View style={{ backgroundColor: fill, borderRadius: CARD_RADIUS, paddingTop: 12, paddingBottom: 14, paddingHorizontal: 12, gap: 8 }}>
@@ -260,10 +288,21 @@ function usePop(): Animated.Value {
 }
 
 /**
- * "עכשיו אתה יכול להגיד": the sentence the lesson's last speaking exercise had the learner say (ADR 0016 §3), then the
- * new words, three lines in all; "כל N המילים" opens the rest.
+ * A list of words as rows with audio, three lines in all; "כל N המילים" opens the rest. After a lesson: "עכשיו אתה יכול
+ * להגיד", the sentence the lesson's last speaking exercise had the learner say (ADR 0016 §3), then the new words. After a
+ * review: "המילים שידעת".
  */
-function CanSay(p: Props & { fill: string }) {
+function WordList(p: {
+  heading: string;
+  testID: string;
+  /** The rows' testIDs: `{rowPrefix}-{id}` and `{rowPrefix}-audio-{id}`. */
+  rowPrefix: string;
+  sayable: SayableSentence | null;
+  words: readonly LexiconItem[];
+  gender: Gender;
+  showTranslit: boolean;
+  fill: string;
+}) {
   const { play, enabled } = useArabicAudio();
   const { theme } = useTheme();
   const [all, setAll] = useState(false);
@@ -279,14 +318,14 @@ function CanSay(p: Props & { fill: string }) {
       : []),
     ...words.map((w) => {
       const t = resolveGender(w.text, p.gender);
-      return { key: w.id, testID: `can-say-${w.id}`, audioTestID: `can-say-audio-${w.id}`, ar: t.ar, sub: subLine(p.showTranslit ? t.heTranslit : undefined, w.he.join(' / ')), onPlay: () => play(w.id) };
+      return { key: w.id, testID: `${p.rowPrefix}-${w.id}`, audioTestID: `${p.rowPrefix}-audio-${w.id}`, ar: t.ar, sub: subLine(p.showTranslit ? t.heTranslit : undefined, w.he.join(' / ')), onPlay: () => play(w.id) };
     }),
   ];
   return (
-    <View testID="complete-can-say" style={{ gap: 8 }}>
+    <View testID={p.testID} style={{ gap: 8 }}>
       <View style={{ flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
         <AppText variant="heSmall" color="textSecondary" accessibilityRole="header" style={{ fontFamily: 'Heebo_800ExtraBold' }}>
-          {p.gender === 'f' ? 'עכשיו את יכולה להגיד' : 'עכשיו אתה יכול להגיד'}
+          {p.heading}
         </AppText>
         {p.words.length > room ? (
           <Pressable testID="complete-all-words" accessibilityRole="button" onPress={() => setAll(!all)} hitSlop={8}>

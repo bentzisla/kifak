@@ -5,6 +5,7 @@ import {
   isCheckpointLessonId,
   isReviewLessonId,
   learnedWords,
+  reviewedWords,
   sayableSentence,
   unitIdOfLessonId,
   worthAnotherLook,
@@ -17,13 +18,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getLesson, getUnit, lexicon, useAppStore, openCatchUpLessons } from '@/data';
 import { useSaveProgressOffer } from '@/features/account/useSaveProgressOffer';
-import {
-  CheckpointRetryButtons,
-  LevelUpChips,
-  TestOutOfferCard,
-  TestOutRetryButtons,
-  lessonsMarkedHe,
-} from '@/features/lesson/components/CompleteParts';
+import { CheckpointRetryButtons, TestOutRetryButtons, lessonsMarkedHe } from '@/features/lesson/components/CompleteParts';
 import { e2ePlain } from '@/features/lesson/e2e';
 import { correctHaptic } from '@/features/lesson/haptics';
 import { useLastResult } from '@/features/lesson/result';
@@ -33,7 +28,6 @@ import { fromMemoryLine } from '@/features/checkpoint/rubric';
 
 import { Celebration } from './Celebration';
 import { completeDestination, levelEndOf } from './destination';
-import { AccuracyBandLine, SayableCard, WordPairRow, WorthAnotherLook } from './RecapBlocks';
 import { LessonSummary } from './LessonSummary';
 import { UnitMilestone } from './UnitMilestone';
 import { useCountUp } from './useCountUp';
@@ -214,18 +208,11 @@ export default function LessonCompleteScreen() {
     </View>
   );
 
-  // The learning numbers (ADR 0008 §7): words that got stronger, and the skills whose challenge level just went up.
-  const learning = outcome ? (
-    <View style={{ gap: theme.space.s3 }}>
-      <LevelUpChips changes={outcome.levelChanges} />
-    </View>
-  ) : null;
-
   const titleNode = (
     <AppText
       variant="heDisplay"
       style={{ textAlign: 'center' }}
-      testID={isReview ? 'complete-review-title' : isCheckpoint ? 'complete-checkpoint-title' : undefined}
+      testID={isCheckpoint ? 'complete-checkpoint-title' : undefined}
     >
       {title}
     </AppText>
@@ -460,71 +447,39 @@ export default function LessonCompleteScreen() {
     );
   }
 
-  // A path lesson ends on one summary page (LessonSummary; Ben's pick on 2026-12-19, docs/screens/lesson-complete.md).
-  if (!isReview) {
-    return (
-      <AccentProvider accent={accentForUnit(last.lessonId)}>
-        <LessonSummary
-          lessonId={last.lessonId}
-          stepIndex={last.stepIndex}
-          summary={summary}
-          outcome={outcome}
-          title={title}
-          pct={pct}
-          xp={xp}
-          shownXp={shownXp}
-          streak={streak}
-          todayXp={todayXp}
-          goalXp={goalXp}
-          gender={gender}
-          showTranslit={showTranslit}
-          challengeMode={challengeMode}
-          words={words}
-          worthALook={worthALook}
-          sayable={sayable}
-          offer={offer}
-          celebrate={celebrate}
-          armed={armed}
-          fade={fade}
-          nextCatchUp={catchUpNext}
-          offerSave={offerSave}
-          levelEnd={levelEnd}
-          onFinish={() => router.replace(completeDestination({ isReview, reviewOrigin, offerSave, levelEnd }))}
-        />
-      </AccentProvider>
-    );
-  }
-
-  return layout(
-    <>
-      <View style={{ alignItems: 'center', gap: theme.space.s4 }}>
-        {/* Samira, pleased (her happy pose when it exists; R9). */}
-        <CharacterArt id="samira" state="happy" width={96} initial="ס" testID="complete-character" />
-        {titleNode}
-      </View>
-      {isReview && (
-        <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>{last.summary.itemGrades.length === 1 ? 'חזרה על מילה אחת' : `חזרה על ${last.summary.itemGrades.length} מילים`}</AppText>
-      )}
-
-      {stats}
-      {isReview ? null : <AccuracyBandLine accuracy={summary.accuracy} mode={challengeMode} />}
-      {learning}
-      {sayable ? <SayableCard sentence={sayable} showTranslit={showTranslit} /> : null}
-      <UnitMilestone lessonId={last.lessonId} stepIndex={last.stepIndex} showTranslit={showTranslit} />
-      {isReview ? null : <WorthAnotherLook items={worthALook} showTranslit={showTranslit} />}
-      {offer ? <TestOutOfferCard offer={offer} armed={armed} /> : null}
-      {goalCard}
-
-      {words.length > 0 && (
-        <View style={{ gap: theme.space.s3 }}>
-          <AppText variant="heH2" accessibilityRole="header">מילים חדשות ({words.length})</AppText>
-          {words.map((w) => (
-            <WordPairRow key={w.id} he={w.he.join(' / ')} item={w} tier="T3" gender={gender} />
-          ))}
-        </View>
-      )}
-    </>,
-    action,
-    { gap: theme.space.s5 },
+  // A path lesson ends on one summary page (LessonSummary; Ben's pick on 2026-12-19, docs/screens/lesson-complete.md), and so
+  // does a review (learner report 2026-12-20): what it went over and what the learner knew, never "new words".
+  const review = isReview ? reviewedWords(summary.itemGrades, summary.newItemsLearned, lexicon) : undefined;
+  return (
+    <AccentProvider accent={accentForUnit(last.lessonId)}>
+      <LessonSummary
+        lessonId={last.lessonId}
+        stepIndex={last.stepIndex}
+        summary={summary}
+        outcome={outcome}
+        title={title}
+        pct={pct}
+        xp={xp}
+        shownXp={shownXp}
+        streak={streak}
+        todayXp={todayXp}
+        goalXp={goalXp}
+        gender={gender}
+        showTranslit={showTranslit}
+        challengeMode={challengeMode}
+        words={review ? [] : words}
+        worthALook={worthALook}
+        sayable={sayable}
+        offer={offer}
+        celebrate={celebrate}
+        armed={armed}
+        fade={fade}
+        nextCatchUp={catchUpNext}
+        offerSave={offerSave}
+        levelEnd={levelEnd}
+        {...(review ? { review: { count: review.reviewed.length, known: review.known } } : {})}
+        onFinish={() => router.replace(completeDestination({ isReview, reviewOrigin, offerSave, levelEnd }))}
+      />
+    </AccentProvider>
   );
 }
