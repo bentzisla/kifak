@@ -22,7 +22,7 @@ exercises:
     heTranslit: שֻכְּרַן
   options:
   - שֻכְּרַן
-  - שֻכְּרַן
+  - סֻכְּרַן
   - שֻכְּרַא
   answer: 0
 - kind: type_translit
@@ -37,7 +37,7 @@ exercises:
     heTranslit: טַבְּעַן
   options:
   - טַבְּעַן
-  - טַבְּעַן
+  - טַנְעַן
   - טַבְּעַא
   answer: 0
 - kind: type_translit
@@ -60,7 +60,7 @@ exercises:
     heTranslit: תַלַאתֶה
   options:
   - תַלַאתֶה
-  - תַלַאתֶה
+  - אִתְנֵין
   - תְמַאנֶה
   answer: 0
 - kind: type_translit
@@ -75,7 +75,7 @@ exercises:
     heTranslit: ח'ַמְסֶה
   options:
   - ח'ַמְסֶה
-  - ח'ַמְסֶה
+  - תִסְעַה
   - עַשְׁרַה
   answer: 0
 - kind: type_translit
@@ -90,7 +90,7 @@ exercises:
     heTranslit: סִתֶּה
   options:
   - סִתֶּה
-  - סִתֶּה
+  - אִתְנֵין
   - סַבְּעַה
   answer: 0
 - kind: type_translit
@@ -105,7 +105,7 @@ exercises:
     heTranslit: תְמַאנֶה
   options:
   - תְמַאנֶה
-  - תְמַאנֶה
+  - סַבְּעַה
   - סִתֶּה
   answer: 0
 - kind: type_translit

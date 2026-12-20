@@ -22,7 +22,7 @@ exercises:
     heTranslit: חַמַּאם
   options:
   - חַמַּאם
-  - חַמַּאם
+  - "ח'ַמַּאם"
   - חַמַאמַה
   answer: 0
 - kind: type_translit
@@ -37,7 +37,7 @@ exercises:
     heTranslit: סֻכַּר
   options:
   - סֻכַּר
-  - סֻכַּר
+  - שֻכַּר
   - סֻכְּרִי
   answer: 0
 - kind: type_translit
@@ -52,7 +52,7 @@ exercises:
     heTranslit: עַמִּי
   options:
   - עַמִּי
-  - עַמִּי
+  - "ע'ַמִּי"
   - עַמַי
   answer: 0
 - kind: type_translit
@@ -87,7 +87,7 @@ exercises:
     heTranslit: עַלַא
   options:
   - עַלַא
-  - עַלַא
+  - "ע'ַלַא"
   - עַלִי
   answer: 0
 - kind: type_translit
@@ -102,7 +102,7 @@ exercises:
     heTranslit: אַחְלַא
   options:
   - אַחְלַא
-  - אַחְלַא
+  - "אַח'ְלַא"
   - אַחְלִי
   answer: 0
 - kind: type_translit
