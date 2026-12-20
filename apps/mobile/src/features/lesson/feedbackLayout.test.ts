@@ -70,6 +70,13 @@ describe('wordChangeLines', () => {
     ]);
   });
 
+  it('says a word split in two is one word, and two words run together are two (learner report 2026-12-20)', () => {
+    expect(wordChangeLines([{ type: 'split', typed: 'اربع مية', expected: 'أربعمية' }])).toEqual(['{ar:أربعمية} נכתבת כמילה אחת, בלי רווח']);
+    expect(wordChangeLines([{ type: 'joined', typed: 'מַאבְּחִבּ', expected: 'מַא בְּחִבּ' }, { type: 'same', typed: 'אִלְקַהְוֶה', expected: 'אִלְקַהְוֶה' }])).toEqual([
+      '{b:מַא בְּחִבּ} נכתבות כשתי מילים, עם רווח ביניהן',
+    ]);
+  });
+
   it('says nothing when nothing changed or too much changed', () => {
     expect(wordChangeLines(undefined)).toEqual([]);
     expect(wordChangeLines([{ type: 'same', typed: 'a', expected: 'a' }])).toEqual([]);

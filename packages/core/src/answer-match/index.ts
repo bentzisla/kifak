@@ -10,7 +10,7 @@ export { openTurnPasses, openTurnWords, scoreOpenTurn, OPEN_MIN_KNOWN, OPEN_MIN_
 export { normalizeTranslit } from './translit';
 export { levenshtein, diffChars, type DiffSegment } from './distance';
 export { addressNumberSwap, type AddressNumber } from './address-number';
-export { wordDiff, type WordDiff } from './word-diff';
+export { LETTER_EDITS_MAX, wordDiff, type LetterRun, type WordDiff, type WordLetters } from './word-diff';
 export {
   matchTyped,
   nearestDiff,

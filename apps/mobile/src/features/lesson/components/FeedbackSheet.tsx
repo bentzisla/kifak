@@ -1,5 +1,5 @@
 import type { ArText, Exercise, Gender } from '@app/content-schema';
-import { correctRunTitle, heG, isCorrectRunMilestone, resolveGender, stripRich, type Answer, type CheckResult, type DiffSegment, type WordDiff } from '@app/core';
+import { correctRunTitle, heG, isCorrectRunMilestone, resolveGender, stripRich, type Answer, type CheckResult, type DiffSegment, type LetterRun, type WordDiff } from '@app/core';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Animated, Easing, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
@@ -426,43 +426,55 @@ function AlmostDiff({
  * One side of a word diff (`CheckResult.words`): the learner's words (`typed`) or the answer's (`expected`), each word that
  * differs marked whole (Ben, 2026-11-02: a letter marked inside a sentence, or a missing letter not marked at all, was
  * hard to find). A word the other side lacks is marked too; on the learner's side a missing word shows as a marked gap.
+ * A near miss (`WordLetters`) marks only its letters that differ (learner report 2026-12-20, بوخعني for بوجعني: "mark only
+ * the wrong letters"), in colour alone: a weight or a background inside a word would break the joining of its Arabic
+ * letters. A side with no differing letter of its own (a letter left out) marks the word whole, as before.
  */
 function WordLine({ words, side, bg, fg, accent }: { words: WordDiff[]; side: 'typed' | 'expected' | 'edit'; bg: string; fg: string; accent: string }) {
   const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   // `edit`: the learner's answer as a suggested edit (docs/plans/2026-11-redesign.md, the wrong-answer sheet): a wrong or
-  // extra word struck through, the word that belongs there inserted beside it.
-  type Shown = { text: string; mark?: 'marked' | 'struck' | 'inserted' };
+  // extra word struck through, the word that belongs there inserted beside it. A word split in two (or two run together)
+  // is struck as written, the answer's spelling inserted beside it.
+  type Shown = { text: string; mark?: 'marked' | 'struck' | 'inserted'; runs?: LetterRun[] };
   const shown = words.flatMap((w): Shown[] => {
     if (w.type === 'same') return [{ text: side === 'expected' ? w.expected : w.typed }];
-    if (side === 'edit') {
-      if (w.type === 'changed') return [{ text: w.typed, mark: 'struck' }, { text: w.expected, mark: 'inserted' }];
-      if (w.type === 'missing') return [{ text: w.expected, mark: 'inserted' }];
-      return [{ text: w.typed, mark: 'struck' }];
-    }
-    if (w.type === 'changed') return [{ text: side === 'typed' ? w.typed : w.expected, mark: 'marked' }];
-    if (w.type === 'missing') return side === 'typed' ? [{ text: '＿', mark: 'marked' }] : [{ text: w.expected, mark: 'marked' }];
-    return side === 'typed' ? [{ text: w.typed, mark: 'marked' }] : [];
+    if (w.type === 'missing') return side === 'typed' ? [{ text: '＿', mark: 'marked' }] : [{ text: w.expected, mark: side === 'edit' ? 'inserted' : 'marked' }];
+    if (w.type === 'extra') return side === 'expected' ? [] : [{ text: w.typed, mark: side === 'edit' ? 'struck' : 'marked' }];
+    const letters = w.type === 'changed' ? w.letters : undefined;
+    const own = (runs: LetterRun[] | undefined) => (runs?.some((r) => r.changed) ? runs : undefined);
+    if (side === 'edit') return [{ text: w.typed, mark: 'struck', runs: own(letters?.typed) }, { text: w.expected, mark: 'inserted', runs: own(letters?.expected) }];
+    return [{ text: side === 'typed' ? w.typed : w.expected, mark: 'marked', runs: own(side === 'typed' ? letters?.typed : letters?.expected) }];
   });
   const arabic = shown.some((w) => isArabicAnswer(w.text));
   if (side === 'edit') {
     // Each word its own box in a wrapping row: a nested Text's background on Android fills the whole (tall) line box, which
     // drew the inserted word as a big green block (learner report 2026-11-06, "the wrong page is a mess").
     const face = arabic ? styles.arL : styles.heL;
+    // A near miss colours only its letters that differ: red in the struck word, green in the inserted one, the rest in
+    // the text colour.
+    const spelled = (w: Shown, color: string) =>
+      w.runs
+        ? w.runs.map((r, k) => (
+            <Text key={k} testID={r.changed ? 'diff-letter' : undefined} style={r.changed ? { color } : undefined}>
+              {r.text}
+            </Text>
+          ))
+        : w.text;
     return (
       <View testID="feedback-typed" style={styles.editRow} accessibilityLabel={shown.map((w) => w.text).join(' ')}>
         {shown.map((w, i) =>
           w.mark === 'inserted' ? (
             <View key={i} testID="diff-inserted" style={[styles.inserted, { backgroundColor: colorScheme === 'dark' ? 'rgba(76,200,140,0.18)' : 'rgba(19,128,79,0.18)' }]}>
-              <Text style={[face, styles.editWord, { color: c.success, fontFamily: arabic ? fonts.fontAr[700] : fonts.fontUi[700] }]}>{w.text}</Text>
+              <Text style={[face, styles.editWord, { color: w.runs ? c.text : c.success, fontFamily: arabic ? fonts.fontAr[700] : fonts.fontUi[700] }]}>{spelled(w, c.success)}</Text>
             </View>
           ) : (
             <Text
               key={i}
               testID={w.mark === 'struck' ? 'diff-struck' : undefined}
-              style={[face, styles.editWord, { color: w.mark === 'struck' ? c.error : c.text }, w.mark === 'struck' ? { textDecorationLine: 'line-through', textDecorationColor: c.error } : null]}
+              style={[face, styles.editWord, { color: w.mark === 'struck' && !w.runs ? c.error : c.text }, w.mark === 'struck' ? { textDecorationLine: 'line-through', textDecorationColor: c.error } : null]}
             >
-              {w.text}
+              {spelled(w, c.error)}
             </Text>
           ),
         )}
@@ -480,7 +492,13 @@ function WordLine({ words, side, bg, fg, accent }: { words: WordDiff[]; side: 't
       {shown.map((w, i) => (
         <Text key={i}>
           {i > 0 ? ' ' : ''}
-          {w.mark ? (
+          {w.mark && w.runs ? (
+            w.runs.map((r, k) => (
+              <Text key={k} testID={r.changed ? 'diff-letter' : undefined} style={r.changed ? { color: accent } : undefined}>
+                {r.text}
+              </Text>
+            ))
+          ) : w.mark ? (
             <Text testID={w.mark === 'marked' ? undefined : `diff-${w.mark}`} style={markStyle(w.mark)}>
               {w.mark === 'inserted' ? `\u00A0${w.text}\u00A0` : w.text}
             </Text>
