@@ -96,6 +96,33 @@ export function learnedWords(newItems: readonly ItemId[], lexicon: Record<string
   return out;
 }
 
+/**
+ * What the end of a review lists (learner report 2026-12-20: a review teaches no new words, yet its end listed "מילים
+ * חדשות"): `reviewed`, the words it went over, each once, first met first (a grammar item is a rule, not a word; an id the
+ * lexicon lacks is left out); and `known`, those of them the learner never missed (no grade `again`) and did not meet
+ * for the first time in this review (`introduced`: the session's new items, a missed word's intro card).
+ */
+export function reviewedWords(
+  itemGrades: readonly { itemId: ItemId; grade: Grade }[],
+  introduced: readonly ItemId[],
+  lexicon: Record<string, LexiconItem>,
+): { reviewed: LexiconItem[]; known: LexiconItem[] } {
+  const missed = new Set(itemGrades.filter((g) => g.grade === 'again').map((g) => g.itemId));
+  const fresh = new Set(introduced);
+  const reviewed: LexiconItem[] = [];
+  const known: LexiconItem[] = [];
+  const seen = new Set<ItemId>();
+  for (const { itemId } of itemGrades) {
+    if (seen.has(itemId)) continue;
+    seen.add(itemId);
+    const item = lexicon[itemId];
+    if (!item || item.kind === 'grammar') continue;
+    reviewed.push(item);
+    if (!missed.has(itemId) && !fresh.has(itemId)) known.push(item);
+  }
+  return { reviewed, known };
+}
+
 /** The most items "worth another look" shows. */
 export const WORTH_A_LOOK_MAX = 5;
 

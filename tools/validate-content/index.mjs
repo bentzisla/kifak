@@ -603,6 +603,7 @@ function validateDialogueLine(ctx, file, line, where) {
     } else {
       checkSelectAnswerIsLine(report, file, line, where);
     }
+    checkDistinctOptions(report, file, line.options, where);
   }
   // docs/05 §2: a learner turn shows hintHe (what to say, in meaning) on its pending turn; without it the learner sees
   // only the Arabic options or the line itself and has no task in Hebrew.
@@ -642,6 +643,34 @@ function arForGender(text, g) {
   if (!isObj(text)) return undefined;
   const form = isObj(text.byGender) && isObj(text.byGender[g]) && typeof text.byGender[g].ar === 'string' ? text.byGender[g].ar : text.ar;
   return typeof form === 'string' ? form : undefined;
+}
+
+/** An option as the learner sees it: a string as written, an ArText as its Arabic for that gender; NFC, spaces folded. */
+const shownOption = (option, g) => {
+  const s = typeof option === 'string' ? option : arForGender(option, g);
+  return typeof s === 'string' ? s.normalize('NFC').trim().replace(/\s+/g, ' ') : undefined;
+};
+
+/**
+ * No two options of one choice read the same, for either learner gender (learner reports 2026-12-20: 21 reading drills
+ * in r05-r06 had the answer written twice; the learner saw it twice, and the copy that was not `answer` graded wrong).
+ * Compared as shown, after NFC (marks in another order are the same text) and trimming.
+ */
+function checkDistinctOptions(report, file, options, where) {
+  if (!Array.isArray(options)) return;
+  const reported = new Set();
+  for (const g of ['m', 'f']) {
+    const first = new Map();
+    options.forEach((o, i) => {
+      const s = shownOption(o, g);
+      if (s === undefined || s === '') return;
+      const j = first.get(s);
+      if (j === undefined) return void first.set(s, i);
+      if (reported.has(`${j},${i}`)) return;
+      reported.add(`${j},${i}`);
+      report.error(file, `${where}.options[${i}]`, `options[${j}] and options[${i}] read the same ("${s}"): the learner sees one choice twice, and the copy that is not the answer grades wrong. Make every option a different reading`);
+    });
+  }
 }
 
 /**
@@ -1032,11 +1061,13 @@ function validateExercise(ctx, file, ex, where) {
   switch (ex.kind) {
     case 'listen_select': case 'read_select': case 'translate_select': case 'what_would_you_say':
       needAnswerIdx(ex.options);
+      checkDistinctOptions(report, file, ex.options, where);
       if (ex.kind === 'read_select' || ex.kind === 'listen_select') warnFragmentOptions(ctx, file, ex, where);
       if (ex.kind === 'listen_select') warnShortListenPrompt(ctx, file, ex, where);
       break;
     case 'fill_gap':
       needAnswerIdx(ex.options);
+      checkDistinctOptions(report, file, ex.options, where);
       // docs/05 §2: meaningHe shows what the full sentence means, so that only one option fits.
       if (!isStr(ex.meaningHe) || ex.meaningHe.trim() === '') {
         report.error(file, `${where}.meaningHe`, 'fill_gap needs a non-empty meaningHe (Hebrew meaning of the full sentence) so only one option fits');

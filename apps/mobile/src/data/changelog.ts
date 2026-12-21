@@ -12,6 +12,15 @@ export type WhatsNewEntry = { version: string; date: string; items: string[] };
  */
 export const whatsNew: WhatsNewEntry[] = [
   {
+    version: '1.11.2',
+    date: '2026-12-20',
+    items: [
+      'סוף החזרה הוא עכשיו דף סיכום, כמו בסוף שיעור: המילים שידעת ומה ששווה עוד מבט',
+      'כשמילה כמעט נכונה, מסומנות רק האותיות שצריך לתקן',
+      'מילה שנכתבה בשני חלקים, כמו {ar:اربع مية}, מקבלת הסבר שהיא נכתבת כמילה אחת',
+    ],
+  },
+  {
     version: '1.11.1',
     date: '2026-12-19',
     items: [

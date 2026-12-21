@@ -67,8 +67,9 @@ export const WORD_CHANGE_LINES_MAX = 3;
 
 /**
  * The plain-language lines under a typed answer that was almost or wrong (Ben, 2026-11-02: a bare "החסר: و" did not say
- * that the و was the end of وإنتو): which word was written instead of which, which word is missing or extra, and a note
- * when a word addresses one person where the answer addresses several (or the reverse). Hebrew copy with `{ar:…}` marks
+ * that the و was the end of وإنتو): which word was written instead of which, which word is missing or extra, which word
+ * is written as one (or as two), and a note when a word addresses one person where the answer addresses several (or the
+ * reverse). Hebrew copy with `{ar:…}` marks
  * (a transliteration word is `{b:…}`), for `AppText`. Empty when the answer has too many changes to list
  * (`WORD_CHANGE_LINES_MAX`): the marked words carry it alone then.
  */
@@ -85,6 +86,9 @@ export function wordChangeLines(words: readonly WordDiff[] | undefined, verb: '�
       if (w.addressNumber === 'pl') lines.push(`${mark(w.typed)} פונה לכמה אנשים, וכאן פונים לאדם אחד`);
     } else if (w.type === 'missing') lines.push(`חסרה המילה ${mark(w.expected)}`);
     else if (w.type === 'extra') lines.push(`המילה ${mark(w.typed)} מיותרת`);
+    // The same letters with a space too many or too few (learner report 2026-12-20: اربع مية for أربعمية).
+    else if (w.type === 'split') lines.push(`${mark(w.expected)} נכתבת כמילה אחת, בלי רווח`);
+    else if (w.type === 'joined') lines.push(`${mark(w.expected)} נכתבות כשתי מילים, עם רווח ביניהן`);
   }
   return lines;
 }

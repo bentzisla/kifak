@@ -390,6 +390,30 @@ for (const [label, value] of [['missing', undefined], ['empty', ''], ['blank', '
     r.json.errors.some((e) => /exercises\[\d+\]\.meaningHe$/.test(e.path)), JSON.stringify(r.json && r.json.errors.slice(0, 2)));
 }
 
+console.log('no two options of one choice read the same (learner reports 2026-12-20)');
+const sameOptionErrors = (r) => r.json.errors.filter((e) => /read the same/.test(e.message));
+check('the valid fixture repeats no option', sameOptionErrors(v).length === 0, JSON.stringify(sameOptionErrors(v)));
+for (const kind of ['listen_select', 'read_select', 'translate_select', 'fill_gap', 'what_would_you_say']) {
+  const r = mutated((edit) => edit(L1, (d) => { const e = d.exercises.find((x) => x.kind === kind); e.options[1] = structuredClone(e.options[0]); }));
+  check(`${kind} with its answer written twice is an error on the copy`, r.code === 1 && sameOptionErrors(r).length === 1 &&
+    /exercises\[\d+\]\.options\[1\]$/.test(sameOptionErrors(r)[0].path), JSON.stringify(r.json && sameOptionErrors(r)));
+}
+// Hebrew marks typed in another order are the same text after NFC (two of the 21 reading drills were written so).
+const reordered = mutated((edit) => edit(L1, (d) => { d.exercises.find((x) => x.kind === 'read_select').options = ['\u05D0\u05B4\u05E1\u05BC\u05B7\u05D1\u05BC\u05B0\u05EA', '\u05D0\u05B4\u05E1\u05B7\u05BC\u05D1\u05BC\u05B0\u05EA', 'hello']; }));
+check('read_select options equal after NFC are an error', sameOptionErrors(reordered).length === 1, JSON.stringify(reordered.json && reordered.json.errors.slice(0, 2)));
+const spaced = mutated((edit) => edit(L1, (d) => { d.exercises.find((x) => x.kind === 'read_select').options = ['hello', ' hello ', 'goodbye']; }));
+check('options equal after trimming are an error', sameOptionErrors(spaced).length === 1);
+const oneGender = mutated((edit) => edit(L1, (d) => {
+  const e = d.exercises.find((x) => x.kind === 'what_would_you_say');
+  e.options[1] = { ar: 'وداعا', heTranslit: 'וִדאַע', byGender: { f: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' } } };
+}));
+check('an ArText option that reads as another for one learner gender is an error', sameOptionErrors(oneGender).length === 1, JSON.stringify(oneGender.json && sameOptionErrors(oneGender)));
+const dialogueSelect = mutated((edit) => edit(L2, (d) => {
+  const line = d.exercises.find((x) => x.kind === 'dialogue').lines.find((l) => l.userTask === 'select');
+  line.options.push(structuredClone(line.options[line.answer]));
+}));
+check('a dialogue select line with an option written twice is an error', sameOptionErrors(dialogueSelect).length === 1, JSON.stringify(dialogueSelect.json && dialogueSelect.json.errors.slice(0, 2)));
+
 console.log('a lesson with no listening exercise (warning, I26)');
 const noListenWarn = (r) => r.json.warnings.filter((w) => /no listening exercise/.test(w.message));
 check('the valid fixture has a listening exercise in every lesson: no warning', noListenWarn(v).length === 0, JSON.stringify(noListenWarn(v)));
@@ -656,9 +680,9 @@ const tatweel = arInOption('سـيكتب', realBlocklist);
 check('the real sa_prefix_tatweel pattern fires on سـيكتب', hasErr(tatweel, /pattern hit: sa_prefix_tatweel/), JSON.stringify(tatweel.json && tatweel.json.errors.slice(0, 2)));
 const noTatweel = arInOption('سيارة', realBlocklist);
 check('the real blocklist does not flag سيارة', !hasErr(noTatweel, /MSA/), JSON.stringify(noTatweel.json && noTatweel.json.errors.slice(0, 2)));
-const brokenRegex = arInOption('مرحبا', (edit) => edit(BL, (d) => { d.patterns.push({ id: 'broken_one', regex: '([' }); }));
+const brokenRegex = arInOption('أهلا', (edit) => edit(BL, (d) => { d.patterns.push({ id: 'broken_one', regex: '([' }); }));
 check('an invalid blocklist regex is an error that names the pattern id', brokenRegex.code === 1 && brokenRegex.json.errors.some((e) => e.file === BL && /broken_one/.test(e.message)), JSON.stringify(brokenRegex.json && brokenRegex.json.errors.slice(0, 2)));
-const nonUnicodeRegex = arInOption('مرحبا', (edit) => edit(BL, (d) => { d.patterns.push({ id: 'legacy_escape', regex: 'a\\-b' }); }));
+const nonUnicodeRegex = arInOption('أهلا', (edit) => edit(BL, (d) => { d.patterns.push({ id: 'legacy_escape', regex: 'a\\-b' }); }));
 check('a regex valid without the u flag only is still accepted', nonUnicodeRegex.code === 0);
 
 console.log('lexicon he: no Arabic in a gloss a review shows as the question');

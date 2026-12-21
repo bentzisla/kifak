@@ -1781,7 +1781,7 @@
   "ar": "تجربة",
   "heTranslit": "תַג'ְרֻבֶּה",
   "send": "تَجْرُبِهْ",
-  "note": "experience; heard tajribbe / tajrabe (u12.l13); Ben picked تَجْرُبِهْ alone (3c3ccb7a27afa19d t1 v4) and تَجْرُوبِهْ in a sentence (06ed099aaccd5195 t5 v4, 2026-12-13)."
+  "note": "experience; heard tajribbe / tajrabe (u12.l13); Ben picked تَجْرُبِهْ alone (3c3ccb7a27afa19d t1 v4) and تَجْرُوبِهْ in a sentence (06ed099aaccd5195 t5 v4, 2026-12-13); again تَجْرُوبِهْ in u12.l13 تجربة حلوة كتير! (9af4c9334129c4ba t1 v4, 2026-12-20): in a sentence, send تَجْرُوبِهْ in the line."
  },
  {
   "ar": "بدورة",
@@ -1818,5 +1818,17 @@
   "heTranslit": "טַרִיאִת",
   "send": "طَرِيأِتْ",
   "note": "way of (construct); plain طريأة was marked after هاي (u34.l14), though it passed after على; Ben picked طَرِيأِتْ (eb291233fc5a834b t1, 5e6f3a4db9885305 t1, v4, 2026-12-14)."
+ },
+ {
+  "ar": "نوّرت",
+  "heTranslit": "נַוַּרְת",
+  "send": "نَوَّرْتْ",
+  "note": "you brought light (said to a guest); the plain spelling was stressed on the doubled w, the stress is on the n (Ben's report 2026-12-09); Ben picked نَوَّرْتْ on v4 in أهلا وسهلا! نَوَّرْتْ! (a4771f8a4077e9e1 t1) and on v3 for the word alone (8b401aaa299c95db t5, 3a834924b512d7ce t3), 2026-12-20. Alone, v4 نَوَّرْتْ and نَوْوَرْتْ were not picked: make v3 takes too."
+ },
+ {
+  "ar": "دوق",
+  "heTranslit": "דוּא",
+  "send": "دُوءْ",
+  "note": "taste! (m); the plain spelling was heard with a q (u34.l6, Ben's reports 2026-12-02 and 12-05); Ben picked دُوءْ on v4 alone and in دُوءْ الرُّزّ! (b19740bd326dd8a8 t1, 572388a97f30965e t1, 2026-12-20). The feminine دوقي goes out as دُوئي."
  }
 ]

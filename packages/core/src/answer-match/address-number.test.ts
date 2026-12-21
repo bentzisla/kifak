@@ -42,7 +42,15 @@ describe('singular and plural "you" (Ben, 2026-11-02)', () => {
 describe('wordDiff', () => {
   it('marks the one word that differs, with the learner and the course spelling', () => {
     const d = wordDiff('لا مبروك للعرس للعيد كل عام وانت بخير', 'لأ، مبروك للعرس. للعيد كلّ عام وإنتو بخير!', 'ar')!;
-    expect(d.filter((w) => w.type !== 'same')).toEqual([{ type: 'changed', typed: 'وانت', expected: 'وإنتو', addressNumber: 'sg' }]);
+    expect(d.filter((w) => w.type !== 'same')).toEqual([
+      {
+        type: 'changed',
+        typed: 'وانت',
+        expected: 'وإنتو',
+        addressNumber: 'sg',
+        letters: { typed: [{ text: 'وانت', changed: false }], expected: [{ text: 'وإنت', changed: false }, { text: 'و', changed: true }] },
+      },
+    ]);
     expect(d[0]).toEqual({ type: 'same', typed: 'لا', expected: 'لأ،' });
   });
 

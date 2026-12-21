@@ -17,7 +17,7 @@ exercises:
     heTranslit: צַבַּאח אִלְח'ֵיר
   options:
   - צַבַּאח אִלְח'ֵיר
-  - צַבַּאח אִלְח'ֵיר
+  - צַבַּאח אִנּוּר
   - מַסַא אִלְח'ֵיר
   answer: 0
 - kind: type_translit
@@ -32,7 +32,7 @@ exercises:
     heTranslit: יַלַּא
   options:
   - יַלַּא
-  - יַלַּא
+  - תַלַּא
   - יַלַא
   answer: 0
 - kind: type_translit
@@ -47,7 +47,7 @@ exercises:
     heTranslit: עַלַא אִלְחַ'טּ
   options:
   - עַלַא אִלְחַ'טּ
-  - עַלַא אִלְחַ'טּ
+  - "עַלִי אִלְחַ'טּ"
   - עַלַא חַ'טּ
   answer: 0
 - kind: type_translit
@@ -62,7 +62,7 @@ exercises:
     heTranslit: כֻּלּ
   options:
   - כֻּלּ
-  - כֻּלּ
+  - כִּיף
   - כֻּל
   answer: 0
 - kind: type_translit

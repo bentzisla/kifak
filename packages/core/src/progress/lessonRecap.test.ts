@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ArText, CourseBundle, Exercise, Lesson, LexiconItem } from '@app/content-schema';
 import course from '../../../../generated/content/course.json';
-import { accuracyBandLineHe, learnedWords, sayableSentence, worthAnotherLook } from './lessonRecap';
+import { accuracyBandLineHe, learnedWords, reviewedWords, sayableSentence, worthAnotherLook } from './lessonRecap';
 import { accuracyBandOf } from './report';
 
 const bundle = course as unknown as CourseBundle;
@@ -150,6 +150,39 @@ describe('learnedWords', () => {
     const u35l1 = lessons.find((l) => l.id === 'u35.l1')!;
     expect(u35l1.newItems).toContain('g.object_suffix');
     expect(learnedWords(u35l1.newItems, lexicon).map((r) => r.id)).toEqual(u35l1.newItems.filter((id) => id !== 'g.object_suffix'));
+  });
+});
+
+describe('reviewedWords (learner report 2026-12-20: a review end listed "new words")', () => {
+  const lex = {
+    'w.a': item('w.a', 'word', ar('أ'), ['א']),
+    'w.b': item('w.b', 'word', ar('ب'), ['ב']),
+    'c.c': item('c.c', 'chunk', ar('ج'), ['ג']),
+    'w.d': item('w.d', 'word', ar('د'), ['ד']),
+    'g.rule': item('g.rule', 'grammar', ar('{ar:x}'), ['כלל']),
+  };
+
+  it('counts each word once, first met first, without a grammar rule or an unknown id', () => {
+    const grades = [
+      { itemId: 'w.b', grade: 'good' as const },
+      { itemId: 'g.rule', grade: 'good' as const },
+      { itemId: 'w.a', grade: 'again' as const },
+      { itemId: 'w.zz', grade: 'good' as const },
+      { itemId: 'c.c', grade: 'hard' as const },
+      { itemId: 'w.b', grade: 'again' as const },
+    ];
+    expect(reviewedWords(grades, [], lex).reviewed.map((w) => w.id)).toEqual(['w.b', 'w.a', 'c.c']);
+  });
+
+  it('knew: never missed and not met for the first time in the review', () => {
+    const grades = [
+      { itemId: 'w.a', grade: 'good' as const },
+      { itemId: 'w.b', grade: 'again' as const },
+      { itemId: 'c.c', grade: 'easy' as const },
+      { itemId: 'w.d', grade: 'good' as const },
+    ];
+    expect(reviewedWords(grades, ['w.d'], lex).known.map((w) => w.id)).toEqual(['w.a', 'c.c']);
+    expect(reviewedWords([], [], lex)).toEqual({ reviewed: [], known: [] });
   });
 });
 

@@ -37,7 +37,7 @@ exercises:
     heTranslit: אִלְח'ַמִיס
   options:
   - אִלְח'ַמִיס
-  - אִלְח'ַמִיס
+  - אִלְחַמִיס
   - ח'ַמִיס
   answer: 0
 - kind: type_translit
@@ -52,7 +52,7 @@ exercises:
     heTranslit: אִלְעַצְר
   options:
   - אִלְעַצְר
-  - אִלְעַצְר
+  - עַצְר
   - אִלְעַסְר
   answer: 0
 - kind: type_translit
@@ -75,7 +75,7 @@ exercises:
     heTranslit: אִסַּבְּת
   options:
   - אִסַּבְּת
-  - אִסַּבְּת
+  - סַבְּת
   - אִלְסַבְּת
   answer: 0
 - kind: type_translit
@@ -90,7 +90,7 @@ exercises:
     heTranslit: אִנַּאצְרַה
   options:
   - אִנַּאצְרַה
-  - אִנַּאצְרַה
+  - נַאצְרַה
   - אִלְנַאצְרַה
   answer: 0
 - kind: type_translit
@@ -105,7 +105,7 @@ exercises:
     heTranslit: אִצֻּבְּח
   options:
   - אִצֻּבְּח
-  - אִצֻּבְּח
+  - צֻבְּח
   - אִלְצֻבְּח
   answer: 0
 - kind: type_translit
