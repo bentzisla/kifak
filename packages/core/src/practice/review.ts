@@ -63,6 +63,8 @@ export interface BuildReviewInput {
    * one exercise (a multi-item exercise still covers several): the interleaved warm-up (`pickWarmup`) uses it.
    */
   exercisesPerItem?: number;
+  /** At most this many exercises in all (default `REVIEW_MAX_EXERCISES`, 15; a long review of ADR 0037 §3 passes 25). */
+  maxExercises?: number;
   /**
    * Active confusion pairs (ADR 0018 §3, `partnersOf`): a picked item in a pair gets one generated contrast exercise
    * (`generateContrastExercise`, its partner among the distractors) before any other, once per pair. Needs `generate`
@@ -120,6 +122,7 @@ const EASY_KINDS: ReadonlySet<Exercise['kind']> = kindsWhere('leechStart');
 export function buildReviewLesson(input: BuildReviewInput): Lesson {
   const { items, lessons, lexicon, seedOrNow, day, enabledKinds, learned, lessonOrder } = input;
   const perItem = input.exercisesPerItem ?? REVIEW_EXERCISES_PER_ITEM;
+  const maxEx = input.maxExercises ?? REVIEW_MAX_EXERCISES;
   const picked = new Set(items);
   const seedStr = seedOrNow instanceof Date ? seedOrNow.toISOString().slice(0, 10) : String(seedOrNow);
   const dayStr = day ?? (seedOrNow instanceof Date ? seedStr : seedStr.slice(0, 10));
@@ -205,7 +208,7 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
 
   const round = (n: number) => {
     for (const id of items) {
-      if (chosen.length >= REVIEW_MAX_EXERCISES) break;
+      if (chosen.length >= maxEx) break;
       if ((count.get(id) ?? 0) < n) take(id);
     }
   };
@@ -232,7 +235,7 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
   if (generate && input.contrasts) {
     const donePairs = new Set<string>();
     for (const id of items) {
-      if (chosen.length >= REVIEW_MAX_EXERCISES) break;
+      if (chosen.length >= maxEx) break;
       const partners = Object.hasOwn(input.contrasts, id) && !blocked.has(id) ? input.contrasts[id]! : [];
       for (const partner of partners) {
         const pair = id < partner ? `${id}|${partner}` : `${partner}|${id}`;
@@ -262,7 +265,7 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
   // only exercise an item would get. All rounds stop at the cap.
   // A strong item whose best authored exercise is only a recognition one gets its generated production exercise first.
   for (const id of items) {
-    if (chosen.length >= REVIEW_MAX_EXERCISES) break;
+    if (chosen.length >= maxEx) break;
     if ((count.get(id) ?? 0) > 0 || !strong(id)) continue;
     const best = (byItem.get(id) ?? []).find((c) => !chosenKeys.has(c.key));
     if (best && isRecall(best)) continue;
@@ -274,7 +277,7 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
   }
   round(1);
   for (const id of items) {
-    if (chosen.length >= REVIEW_MAX_EXERCISES) break;
+    if (chosen.length >= maxEx) break;
     if ((count.get(id) ?? 0) > 0) continue;
     const cand = generated(id);
     if (!cand) continue;
@@ -311,7 +314,7 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
     // second exercises from the end until the cap holds again; if that is not possible, leave the order alone.
     const next = [...entries.slice(0, i), easy, ...entries.slice(i)];
     const guarded = () => new Set<Candidate>([easy, ...leechIds.map((l) => next[firstOf(next, l)]!)]);
-    while (next.length > REVIEW_MAX_EXERCISES) {
+    while (next.length > maxEx) {
       const keep = guarded();
       let drop = -1;
       for (let k = next.length - 1; k >= 0 && drop < 0; k--) {
@@ -321,7 +324,7 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
       if (drop < 0) break;
       next.splice(drop, 1);
     }
-    if (next.length <= REVIEW_MAX_EXERCISES) entries = next;
+    if (next.length <= maxEx) entries = next;
   }
 
   // A re-taught leech also gets a recall exercise after its easy start (bug hunt 2026-11-29). With recognition only, a leech
@@ -339,7 +342,7 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
       const second = mine[1];
       if (second && second.c.tested.every((t) => t === id || !picked.has(t) || covering(entries, t) >= 2)) {
         entries = [...entries.slice(0, second.k), made, ...entries.slice(second.k + 1)];
-      } else if (entries.length < REVIEW_MAX_EXERCISES) {
+      } else if (entries.length < maxEx) {
         const after = (second ?? mine[0]!).k + 1;
         entries = [...entries.slice(0, after), made, ...entries.slice(after)];
       }

@@ -116,8 +116,8 @@ describe('pickWarmupItems (ADR 0012 §4)', () => {
     const dueAnyway = state('known', { reps: 8, stability: 60, ago: 5, overdue: 0 });
     expect(pickWarmupItems([mastered], now, 3, { importanceOf: tier3 })).toEqual([]);
     expect(pickWarmupItems([dueAnyway], now, 3, { importanceOf: tier3 }).map((s) => s.itemId)).toEqual(['known']);
-    // The 60-day rule: due, hence not mastered, hence picked.
-    const unseen = state('old', { reps: 8, stability: 500, ago: 61, overdue: -300 });
+    // The 60-day rule: due, hence not mastered, hence picked (below the known threshold of ADR 0037 §1).
+    const unseen = state('old', { reps: 8, stability: 150, ago: 61, overdue: -300 });
     expect(pickWarmupItems([unseen], now, 3, { importanceOf: tier3 }).map((s) => s.itemId)).toEqual(['old']);
   });
 

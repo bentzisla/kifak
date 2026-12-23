@@ -16,7 +16,7 @@ const TIERS: Importance[] = [1, 2, 3, 4, 5];
 
 describe('importance tiers (ADR 0008 §2)', () => {
   it('has the documented table', () => {
-    expect(TIERS.map((t) => TARGET_RETENTION[t])).toEqual([0.95, 0.93, 0.9, 0.87, 0.85]);
+    expect(TIERS.map((t) => TARGET_RETENTION[t])).toEqual([0.93, 0.93, 0.9, 0.87, 0.85]);
     expect(TIERS.map((t) => PRIORITY_WEIGHT[t])).toEqual([3, 2, 1.5, 1, 0.7]);
     expect(LEECH_LAPSES).toBe(4);
   });
@@ -25,9 +25,9 @@ describe('importance tiers (ADR 0008 §2)', () => {
     expect(TARGET_RETENTION[3]).toBe(default_request_retention);
     expect(PRESSURE_UNIT_WEIGHT).toBe(PRIORITY_WEIGHT[3]);
   });
-  it('more important means higher retention and higher weight', () => {
+  it('more important means at least the retention and a higher weight (tiers 1 and 2 share 0.93 since ADR 0037 §2)', () => {
     for (let i = 1; i < TIERS.length; i++) {
-      expect(TARGET_RETENTION[TIERS[i - 1]!]).toBeGreaterThan(TARGET_RETENTION[TIERS[i]!]);
+      expect(TARGET_RETENTION[TIERS[i - 1]!]).toBeGreaterThanOrEqual(TARGET_RETENTION[TIERS[i]!]);
       expect(PRIORITY_WEIGHT[TIERS[i - 1]!]).toBeGreaterThan(PRIORITY_WEIGHT[TIERS[i]!]);
     }
   });
@@ -43,7 +43,7 @@ describe('importance tiers (ADR 0008 §2)', () => {
     }
   });
   it('targetRetention / priorityWeight look up by tier, with the same default', () => {
-    expect(targetRetention(1)).toBe(0.95);
+    expect(targetRetention(1)).toBe(0.93);
     expect(targetRetention(5)).toBe(0.85);
     expect(targetRetention()).toBe(0.9);
     expect(priorityWeight(2)).toBe(2);

@@ -1,5 +1,5 @@
 import { lessonOrder } from '@app/content-schema';
-import { PRACTICE_MAX_ITEMS, completedPathLessonIds, hardItems, retrievability } from '@app/core';
+import { completedPathLessonIds, practiceSessionSize, hardItems, retrievability } from '@app/core';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { FlatList, ScrollView, View } from 'react-native';
@@ -283,7 +283,7 @@ function ReviewFab() {
   const dueCount = useAppStore((s) => s.dueCount);
   const [busy, setBusy] = useState(false);
   if (dueCount === 0) return null;
-  const session = Math.min(dueCount, PRACTICE_MAX_ITEMS);
+  const session = Math.min(dueCount, practiceSessionSize(dueCount));
   const start = async () => {
     setBusy(true);
     try {

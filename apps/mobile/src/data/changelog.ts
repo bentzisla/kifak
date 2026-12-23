@@ -12,6 +12,14 @@ export type WhatsNewEntry = { version: string; date: string; items: string[] };
  */
 export const whatsNew: WhatsNewEntry[] = [
   {
+    version: '1.11.3',
+    date: '2026-12-23',
+    items: [
+      'מילה שכבר ידועה לך היטב, כמו {ar:صباح الخير}, חוזרת לחזרה הרבה פחות',
+      'כשמחכות יותר מ-100 מילים, החזרה ארוכה יותר: עד 25 מילים בפעם אחת',
+    ],
+  },
+  {
     version: '1.11.2',
     date: '2026-12-20',
     items: [

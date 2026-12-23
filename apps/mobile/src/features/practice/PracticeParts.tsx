@@ -1,5 +1,5 @@
 import type { Lesson } from '@app/content-schema';
-import { PRACTICE_MAX_ITEMS, isDue, resolveGender, retrievability } from '@app/core';
+import { PRACTICE_LONG_ITEMS, isDue, practiceSessionSize, resolveGender, retrievability } from '@app/core';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
@@ -9,7 +9,7 @@ import { mkFont, mkLine, mkRadius,  AppText, Button, Icon, fonts, mk, useTheme }
 import { textAlignStart } from '@/features/lesson/components/layout';
 
 /** ~20 seconds per exercise, 1.2 exercises per item, rounded up. */
-export const minutesFor = (items: number) => Math.max(1, Math.round((Math.min(items, PRACTICE_MAX_ITEMS) * 1.2 * 20) / 60));
+export const minutesFor = (items: number) => Math.max(1, Math.round((Math.min(items, PRACTICE_LONG_ITEMS) * 1.2 * 20) / 60));
 
 /**
  * What the Practice tab held, on Today since the 2026-11 redesign (docs/plans/2026-11-redesign.md §4; docs/screens/practice.md):
@@ -47,7 +47,7 @@ export function ReviewCard() {
 
   const none = learned === 0;
   const allDone = !none && dueCount === 0;
-  const session = Math.min(dueCount, PRACTICE_MAX_ITEMS);
+  const session = Math.min(dueCount, practiceSessionSize(dueCount));
   const countText = dueCount === 1 ? 'מילה אחת מתחילה להישכח' : `${dueCount} מילים מתחילות להישכח`;
   const title = none ? 'חזרה' : allDone ? 'אין מילים לחזרה היום' : `חזרה של ${minutesFor(session)} דקות`;
 
@@ -83,7 +83,7 @@ export function ReviewCard() {
       {!none ? (
         <Button
           testID="start-review"
-          title={allDone ? 'תרגול נוסף' : dueCount > PRACTICE_MAX_ITEMS ? `חזרה על ${session} מתוך ${dueCount}` : 'התחלת החזרה'}
+          title={allDone ? 'תרגול נוסף' : dueCount > session ? `חזרה על ${session} מתוך ${dueCount}` : 'התחלת החזרה'}
           size="sm"
           variant={allDone ? 'secondary' : 'ink'}
           fullWidth

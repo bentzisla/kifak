@@ -3,6 +3,7 @@ import {
   EXTRA_PRACTICE_ITEMS,
   reviewXpV2,
   PRACTICE_MAX_ITEMS,
+  practiceSessionSize,
   isDue,
   pickExtraPracticeItems,
   rankByPriority,
@@ -121,10 +122,12 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
     }
     const due = rankByPriority(states.filter((s) => isDue(s.card, now)), now, importanceOfId);
     const extra = due.length === 0;
+    // ADR 0037 §3: a heavy queue gets a longer review (25 items over 100 due).
+    const size = practiceSessionSize(due.length);
     // A few words added to lessons already played come first (`withMissed`), with their intro card.
     const lesson = extra
       ? buildReview(get(), cards, withMissed(get(), cards, pickExtraPracticeItems(states, EXTRA_PRACTICE_ITEMS, { importanceOf: importanceOfId, now }).map((p) => p.itemId), now), now)
-      : buildReview(get(), cards, withMissed(get(), cards, reviewableOf(get(), cards, due.map((p) => p.itemId), now).slice(0, PRACTICE_MAX_ITEMS), now), now);
+      : buildReview(get(), cards, withMissed(get(), cards, reviewableOf(get(), cards, due.map((p) => p.itemId), now).slice(0, size), now, size), now, size);
     const patch = reviewPatch(lesson, cards, now, extra, { kind: 'practice' });
     set(patch);
     return patch.reviewLesson;

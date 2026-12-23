@@ -7,8 +7,11 @@ export type Importance = 1 | 2 | 3 | 4 | 5;
 /** `LexiconItem.importance` missing -> the middle tier. It is also the tier of the stock FSRS scheduler (retention 0.9). */
 export const DEFAULT_IMPORTANCE: Importance = 3;
 
-/** FSRS `request_retention` per tier: the more useful the word, the more reliably it must stay in memory. */
-export const TARGET_RETENTION: Readonly<Record<Importance, number>> = { 1: 0.95, 2: 0.93, 3: 0.9, 4: 0.87, 5: 0.85 };
+/**
+ * FSRS `request_retention` per tier: the more useful the word, the more reliably it must stay in memory. Tier 1 was 0.95 until
+ * ADR 0037 §2: its intervals were about half of tier 3's, for the words the lessons use most anyway.
+ */
+export const TARGET_RETENTION: Readonly<Record<Importance, number>> = { 1: 0.93, 2: 0.93, 3: 0.9, 4: 0.87, 5: 0.85 };
 
 /** Priority weight `w` per tier: due items rank by `w x (1 - R)`. */
 export const PRIORITY_WEIGHT: Readonly<Record<Importance, number>> = { 1: 3, 2: 2, 3: 1.5, 4: 1, 5: 0.7 };
