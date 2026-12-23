@@ -5,6 +5,14 @@ ships this log (open item D9, closed in 1.10.36): learners see only `whatsNew` i
 `apps/mobile/src/data/changelog.ts`, one sentence for each change a learner feels. Add an entry here with every
 version bump (`docs/release.md` §1).
 
+## 1.11.3 (2026-12-23)
+
+- עומס החזרה ([ADR 0037](adr/0037-known-words-and-review-load.md)), לבקשת בן ("500+ מילים מחכות לחזרה"):
+  - מילה ידועה: כרטיס ביציבות של 180 יום לפחות ועם 5 ימי תשובה לפחות (`isKnown`) כבר לא חוזר בגלל כלל 60 הימים, רק כשה-FSRS קובע. טעות מוציאה אותו מהמצב הזה מיד.
+  - חשיבות 1 מכוונת ל-0.93 במקום 0.95, כמו חשיבות 2. המשקל שלה נשאר 3. `SCHEDULE_VERSION` 4 בונה את הכרטיסים מחדש מהיומן פעם אחת.
+  - כשמחכים יותר מ-100 פריטים, חזרה בתרגול לוקחת עד 25 פריטים ו-25 תרגילים (`practiceSessionSize`) במקום 15.
+  - כפתור "קל לי" לא נבנה (החלטת בן). המסכים החדשים של הערימה נדחו (open item D27).
+
 ## 1.11.2 (2026-12-20)
 
 - דיווחי המשתמשים של 20.12, וההקלטות של דיווחי 19.12, ב-PR אחד:
