@@ -69,13 +69,13 @@ describe('isMastered (ADR 0012 §1)', () => {
     expect(isMastered(cards[8]!, at(8))).toBe(true);
   });
 
-  it('an everyday word reviewed when due is mastered after its 3rd review (day 24), an ordinary one after its 3rd (day 74)', () => {
+  it('an everyday word reviewed when due is mastered after its 3rd review (day 37), an ordinary one after its 3rd (day 74)', () => {
     const tier1 = whenDue(1, 4);
-    expect(tier1.days.slice(0, 3)).toEqual([3, 9, 24]);
-    expect(isMastered(tier1.cards[2]!, at(9))).toBe(false); // 2 graded reviews: reps 3
-    expect(isMastered(tier1.cards[3]!, at(24))).toBe(true);
+    expect(tier1.days.slice(0, 3)).toEqual([3, 11, 37]); // tier 1 at 0.93 since ADR 0037 §2 (was 3, 9, 24)
+    expect(isMastered(tier1.cards[2]!, at(11))).toBe(false); // 2 graded reviews: reps 3
+    expect(isMastered(tier1.cards[3]!, at(37))).toBe(true);
     // Between reviews it stays mastered while R holds, and stops being mastered the moment it is due.
-    expect(isMastered(tier1.cards[3]!, at(40))).toBe(true);
+    expect(isMastered(tier1.cards[3]!, at(60))).toBe(true);
     expect(isDue(tier1.cards[3]!, at(tier1.days[3]!))).toBe(true);
     expect(isMastered(tier1.cards[3]!, at(tier1.days[3]!))).toBe(false);
 
@@ -112,10 +112,14 @@ describe('isMastered (ADR 0012 §1)', () => {
     // Audit SRS-03: lapses never go down, so a leech is one only while its stability is under 21 days.
     expect(isMastered({ ...strong, lapses: LEECH_LAPSES, stability: 500, due: at(400).toISOString() }, at(10))).toBe(true);
     expect(isMastered({ ...strong, lapses: LEECH_LAPSES - 1, stability: 500, due: at(400).toISOString() }, at(10))).toBe(true);
-    const unseen = { ...strong, stability: 500, due: at(400).toISOString() };
+    const unseen = { ...strong, stability: 150, due: at(400).toISOString() };
     expect(isMastered(unseen, at(10 + MAX_UNSEEN_DAYS - 1))).toBe(true);
     expect(isDue(unseen, at(10 + MAX_UNSEEN_DAYS))).toBe(true);
     expect(isMastered(unseen, at(10 + MAX_UNSEEN_DAYS))).toBe(false);
+    // ADR 0037 §1: a known card (stability >= 180 days) is not due by the 60-day rule, so it stays mastered.
+    const known = { ...strong, stability: 500, due: at(400).toISOString() };
+    expect(isDue(known, at(10 + MAX_UNSEEN_DAYS))).toBe(false);
+    expect(isMastered(known, at(10 + MAX_UNSEEN_DAYS))).toBe(true);
   });
 
   it('needs the review state, enough retrievability, and a card that was reviewed', () => {

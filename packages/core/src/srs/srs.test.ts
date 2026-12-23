@@ -3,6 +3,9 @@ import { replayCard } from '../sync';
 import {
   LEECH_LAPSES,
   MAX_UNSEEN_DAYS,
+  KNOWN_MIN_REPS,
+  KNOWN_MIN_STABILITY_DAYS,
+  isKnown,
   dueItems,
   isDue,
   isLeech,
@@ -65,7 +68,25 @@ describe('fsrs adapter', () => {
     const last = Date.parse(c.last_review!);
     expect(Date.parse(c.due) - last).toBeGreaterThan(MAX_UNSEEN_DAYS * 86_400_000);
     expect(isDue(c, new Date(last + 59 * 86_400_000))).toBe(false);
-    expect(isDue(c, new Date(last + 60 * 86_400_000))).toBe(true);
+    expect(isDue(c, new Date(last + 60 * 86_400_000))).toBe(c.stability < KNOWN_MIN_STABILITY_DAYS || c.reps < KNOWN_MIN_REPS);
+  });
+  it('ADR 0037 §1: a known card (stability >= 180 days, >= 5 graded days) is not due by the 60-day rule, only by FSRS', () => {
+    const at = (d: number) => new Date(t0.getTime() + d * 86_400_000);
+    const card = (stability: number, reps: number, dueDay: number): CardJson => ({
+      ...review(newCard(t0), 'good', t0),
+      stability,
+      reps,
+      due: at(dueDay).toISOString(),
+    });
+    // Due by FSRS far ahead, unseen for 90 days.
+    expect(isKnown(card(200, 5, 400))).toBe(true);
+    expect(isDue(card(200, 5, 400), at(90))).toBe(false);
+    expect(isDue(card(200, 5, 400), at(400))).toBe(true);
+    // Not known: too few graded days, or not stable enough. The 60-day rule holds.
+    expect(isKnown(card(200, 4, 400))).toBe(false);
+    expect(isDue(card(200, 4, 400), at(90))).toBe(true);
+    expect(isKnown(card(179, 9, 400))).toBe(false);
+    expect(isDue(card(179, 9, 400), at(60))).toBe(true);
   });
   it('hard lands between again and good', () => {
     const learned = review(review(newCard(t0), 'good', t0), 'good', days(1));
@@ -93,13 +114,13 @@ describe('practice', () => {
     const out = dueItems([mk('b', -1), mk('a', -5), mk('f', 3), mk('c', -2)], t0);
     expect(out.map((s) => s.itemId)).toEqual(['a', 'c', 'b']);
   });
-  it('pickPracticeItems caps at 15', () => {
+  it('pickPracticeItems takes 15 by default and never more than 25 (ADR 0037 §3)', () => {
     const many = Array.from({ length: 30 }, (_, i) => mk(`i${String(i).padStart(2, '0')}`, -i - 1));
     const picked = pickPracticeItems(many, t0);
     expect(picked).toHaveLength(15);
     expect(picked[0]?.itemId).toBe('i29');
     expect(pickPracticeItems(many, t0, 12)).toHaveLength(12);
-    expect(pickPracticeItems(many, t0, 50)).toHaveLength(15);
+    expect(pickPracticeItems(many, t0, 50)).toHaveLength(25);
     expect(pickPracticeItems(many.slice(0, 4), t0)).toHaveLength(4);
   });
 });
@@ -142,7 +163,9 @@ describe('review with an importance tier', () => {
   it('higher importance schedules the next review sooner (higher target retention)', () => {
     const base = learned();
     const intervals = TIERS.map((t) => review(base, 'good', days(10), { importance: t }).scheduled_days);
-    for (let i = 1; i < intervals.length; i++) expect(intervals[i]!).toBeGreaterThan(intervals[i - 1]!);
+    // Tiers 1 and 2 share 0.93 since ADR 0037 §2; from tier 2 down every step is longer.
+    expect(intervals[1]!).toBe(intervals[0]!);
+    for (let i = 2; i < intervals.length; i++) expect(intervals[i]!).toBeGreaterThan(intervals[i - 1]!);
   });
   it('only the interval differs: the memory state after the review is the same in every tier', () => {
     const base = learned();
@@ -226,7 +249,7 @@ describe('retrievability', () => {
     expect(half).toBeGreaterThan(retrievability(c, days(1)));
   });
   it('a card reviewed at its tier retention is at about that retention when due', () => {
-    const target: Record<Importance, number> = { 1: 0.95, 2: 0.93, 3: 0.9, 4: 0.87, 5: 0.85 };
+    const target: Record<Importance, number> = { 1: 0.93, 2: 0.93, 3: 0.9, 4: 0.87, 5: 0.85 };
     for (const t of TIERS) {
       const card = review(learned(t), 'good', days(10), { importance: t });
       expect(retrievability(card, new Date(card.due))).toBeCloseTo(target[t], 2);
@@ -267,7 +290,7 @@ describe('priority picking (importance-weighted)', () => {
     expect(pickPracticeItems(states, t0, 15, { importanceOf: () => 3 }).map((s) => s.itemId)).toEqual(['b', 'c', 'a']);
     expect(pickPracticeItems(states, t0).map((s) => s.itemId)).toEqual(['b', 'c', 'a']);
   });
-  it('only picks due items, caps at the limit and never above 15', () => {
+  it('only picks due items, caps at the limit and never above 25 (ADR 0037 §3)', () => {
     const many: ItemState[] = Array.from({ length: 30 }, (_, i) => ({
       itemId: `i${String(i).padStart(2, '0')}`,
       card: matureCard(10, 12 + i, t0),
@@ -275,7 +298,7 @@ describe('priority picking (importance-weighted)', () => {
     const future: ItemState = { itemId: 'future', card: matureCard(100, 1, t0) };
     const opts = { importanceOf: () => 2 as Importance };
     const picked = pickPracticeItems([...many, future], t0, 50, opts);
-    expect(picked).toHaveLength(15);
+    expect(picked).toHaveLength(25);
     expect(picked.some((s) => s.itemId === 'future')).toBe(false);
     expect(picked[0]?.itemId).toBe('i29');
     expect(pickPracticeItems(many, t0, 4, opts)).toHaveLength(4);

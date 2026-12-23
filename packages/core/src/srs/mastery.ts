@@ -5,12 +5,12 @@ import { isLeech } from './leech';
 /**
  * "Mastered" (ADR 0012 §1): an item the learner surely knows, read off its FSRS card alone. Such an item is not
  * refreshed at a section end, not put ahead of weak items in extra practice, and not warmed up before it is due; it
- * is still reviewed whenever FSRS or the 60-day rule (`isDue`) says so, because a due card is by definition not
+ * is still reviewed whenever FSRS or the 60-day rule (`isDue`; not for a known card, ADR 0037 §1) says so, because a due card is by definition not
  * mastered. Nothing is stored: a changed constant applies to every card at once.
  *
  * The thresholds come from a simulation of a learner who always answers right (`mastery.test.ts`): a word met daily
  * inside lesson sentences crosses them at its 7th graded review, an everyday word reviewed when due at its 3rd (day
- * 12), an ordinary one at its 3rd (day 40); never after two answers; and a lapse (stability back to about 2.5 days)
+ * 37 since tier 1 is at 0.93, ADR 0037 §2), an ordinary one at its 3rd (day 40); never after two answers; and a lapse (stability back to about 2.5 days)
  * undoes it for about six correct reviews, which stands in for "no recent lapse" without storing history.
  */
 

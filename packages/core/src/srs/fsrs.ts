@@ -38,9 +38,9 @@ export const DAY_MS = 86_400_000;
 /**
  * Raised whenever replaying the same event log gives other cards (`deriveCards`): the app then rebuilds its cards from the log
  * once (`rescheduleIfOutdated` in the app). 2 (1.10.84): a legacy plain `hard` keeps the difficulty (`LEGACY_HARD_BEFORE`).
- * 3 (1.10.86): a merged item's history counts for its target (`MERGED_ITEMS`).
+ * 3 (1.10.86): a merged item's history counts for its target (`MERGED_ITEMS`). 4 (ADR 0037 §2): tier 1 schedules towards 0.93.
  */
-export const SCHEDULE_VERSION = 3;
+export const SCHEDULE_VERSION = 4;
 /** From this stability a miss only in recognition exercises is weak evidence (`review`); below it, a plain `again`. */
 export const WEAK_MISS_STABILITY_DAYS = 7;
 const RATINGS = { again: Rating.Again, hard: Rating.Hard, good: Rating.Good, easy: Rating.Easy } as const;
@@ -166,9 +166,22 @@ export function reviewFor(importance?: Importance): (card: CardJson, grade: Grad
  */
 export const MAX_UNSEEN_DAYS = 60;
 
-/** Due by its FSRS date, or not reviewed for `MAX_UNSEEN_DAYS`. */
+/**
+ * ADR 0037 §1: a **known** card (stability of at least `KNOWN_MIN_STABILITY_DAYS`, at least `KNOWN_MIN_REPS` graded days) is
+ * held so well that the 60-day rule no longer applies to it: FSRS alone brings it back, by then months and then years apart.
+ * A lapse drops the stability to days, so a known card that is forgotten stops being known at once. Nothing is stored.
+ */
+export const KNOWN_MIN_STABILITY_DAYS = 180;
+export const KNOWN_MIN_REPS = 5;
+
+export function isKnown(card: CardJson): boolean {
+  return card.state === State.Review && card.stability >= KNOWN_MIN_STABILITY_DAYS && card.reps >= KNOWN_MIN_REPS;
+}
+
+/** Due by its FSRS date, or not reviewed for `MAX_UNSEEN_DAYS` unless it is known (`isKnown`, ADR 0037 §1). */
 export function isDue(card: CardJson, now: Date): boolean {
   if (new Date(card.due).getTime() <= now.getTime()) return true;
+  if (isKnown(card)) return false;
   const last = card.last_review ? Date.parse(card.last_review) : NaN;
   return Number.isFinite(last) && now.getTime() - last >= MAX_UNSEEN_DAYS * DAY_MS;
 }

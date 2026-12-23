@@ -1,6 +1,7 @@
 # ADR 0012 · Mastery-aware repetition: a well-known item is not refreshed or warmed up before it is due; warm-ups and the refresh prefer what was hardly ever tested
 
 - Status: **accepted** (Ben, 2026-10-10: "There are things I repeat in lessons a huge number of times (like رح اجي, or 'good morning') and things I never repeat at all. The app should recognise what I know really well, and what I surely already know, and show those much, much less, and put other things in their place." On the estimate below he dropped the in-lesson substitution ("לוותר עליה") and decided that the section refresh skips mastered items ("לדלג על פריטים שנשלטים").)
+- Amended by: [ADR 0037](0037-known-words-and-review-load.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
 - Amends: [ADR 0008](0008-retention-and-challenge.md) §3 (which items a lesson warm-up picks and in what order, §3 here) and §2's extra practice (§5); [ADR 0009](0009-refresh-unseen-items.md) §3 (which unused items the section refresh tests, §4 here). **Not** amended: [ADR 0002](0002-v1-reliability-first.md)'s "the lesson runs exactly as authored" (see "Considered and rejected"), ADR 0008's tier retention targets, priority weights and due-review picking, ADR 0009's 60-day rule and the mandatory, recorded refresh gate.
 
 ## Context

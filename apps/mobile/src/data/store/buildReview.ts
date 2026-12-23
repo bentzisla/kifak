@@ -46,7 +46,13 @@ export function metOf(state: Pick<AppState, 'steps' | 'path' | 'lessonProgress'>
  * The review lesson for `items` (ids with a card, most urgent first; or a missed word, `missedOf`, which has none): authored exercises from the lessons the learner
  * has played, a generated one for an item with none (ADR 0008 §3), and a leech's intro card first (ADR 0008 §2).
  */
-export function buildReview(state: ReviewBuildState, cards: Record<string, CardJson>, items: readonly string[], now: Date): Lesson {
+export function buildReview(
+  state: ReviewBuildState,
+  cards: Record<string, CardJson>,
+  items: readonly string[],
+  now: Date,
+  maxExercises?: number,
+): Lesson {
   // A picked item with no card is a missed word: it is reviewed as learned but not introduced, so it gets its intro card first.
   const missed = items.filter((id) => !Object.hasOwn(cards, id));
   const learned = new Set([...Object.keys(cards), ...missed]);
@@ -69,6 +75,7 @@ export function buildReview(state: ReviewBuildState, cards: Record<string, CardJ
     // Leeches are re-taught (ADR 0008 §2), and so is an item never recalled yet (ADR 0019 §4): intro card first.
     leeches: new Set([...leechItems(statesOf(cards)).map((s) => s.itemId), ...statesOf(cards).filter((s) => isUnlearned(s.card)).map((s) => s.itemId)]),
     notIntroduced,
+    ...(maxExercises !== undefined ? { maxExercises } : {}),
     ...(state.confusionPairs && state.confusionPairs.length > 0 ? { contrasts: partnersOf(state.confusionPairs) } : {}),
   });
   // The items this review introduces (their intro card is in it): recorded as the session's new items, so they count as introduced.
@@ -94,12 +101,18 @@ export function buildReviewOfFirst(state: ReviewBuildState, cards: Record<string
 
 /**
  * `items` with up to `MISSED_PER_REVIEW` missed words (`missedOf`) that a review can test put first, at most
- * `PRACTICE_MAX_ITEMS` in all (bug hunt 2026-11-29). A review only picks cards, so without this a word added to a lesson
+ * `limit` (`PRACTICE_MAX_ITEMS`, or the review's `practiceSessionSize`) in all (bug hunt 2026-11-29). A review only picks cards, so without this a word added to a lesson
  * the learner had already played was never taught.
  */
-export function withMissed(state: ReviewBuildState, cards: Record<string, CardJson>, items: readonly string[], now: Date): string[] {
+export function withMissed(
+  state: ReviewBuildState,
+  cards: Record<string, CardJson>,
+  items: readonly string[],
+  now: Date,
+  limit: number = PRACTICE_MAX_ITEMS,
+): string[] {
   const missed = missedOf(state, cards);
   if (missed.length === 0) return [...items];
   const take = reviewableOf(state, cards, missed, now).slice(0, MISSED_PER_REVIEW);
-  return [...take, ...items.filter((id) => !take.includes(id))].slice(0, PRACTICE_MAX_ITEMS);
+  return [...take, ...items.filter((id) => !take.includes(id))].slice(0, limit);
 }

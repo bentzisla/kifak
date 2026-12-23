@@ -234,6 +234,10 @@ describe('retention simulation (365 days, 120 items, 24 per tier)', { timeout: 3
  *   before             0.991   0.994   1144     9.34  0.783  0.024  0.983
  *   D10                0.989   0.991    942     3.35  0.075  0.002  0.975
  *
+ * Since ADR 0037 (known cards leave the 60-day rule, tier 1 at 0.93), 2026-12-23, seed 20261005, lessons days 1-60:
+ *   before             0.988   0.988   1034     9.22  0.767  0.026  0.983
+ *   D10                0.956   0.973    538     3.42  0.033  0.006  0.917
+ *
  * Seeds 1 and 2 agree (reviews: 379 -> 342 and 334 -> 328 with lessons all year; 1305 -> 891 and 1129 -> 880 without).
  * Before D10 almost every card ends at the maximum difficulty; with D10 the scheduler's R tracks true memory 2-10x more
  * closely, true retention stays within 0.004, and the Practice load is about the same with daily lessons and a fifth to a
@@ -367,7 +371,10 @@ describe('mixed grade model (decision D10: one update a day, weak evidence never
       expect(d10.hardShare).toBeLessThan(before.hardShare);
       expect(d10.gap).toBeLessThanOrEqual(before.gap + 0.01);
       expect(d10.tier1TrueR).toBeGreaterThanOrEqual(0.9);
-      expect(d10.trueR).toBeGreaterThanOrEqual(before.trueR - 0.01);
+      // ADR 0037 §1: a known card is no longer pulled back every 60 days. Without lessons D10's honest difficulty makes more
+      // cards known than "before" (whose cards end at the maximum difficulty), so it reviews about half as often and true R
+      // settles near 0.96 instead of 0.99: still above every tier's target (0.93 at most).
+      expect(d10.trueR).toBeGreaterThanOrEqual(Math.min(before.trueR - 0.01, 0.95));
       // Same-day credits no longer push due dates out, so Practice reviews a little more often; it stays within 15%.
       expect(d10.reviews).toBeLessThanOrEqual(before.reviews * 1.15);
     });

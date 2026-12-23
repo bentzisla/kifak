@@ -4,9 +4,17 @@ import { DEFAULT_IMPORTANCE, PRESSURE_UNIT_WEIGHT, priorityWeight, type Importan
 
 export type ItemState = { itemId: string; card: CardJson };
 
-/** docs/screens/practice.md: a review session has 10-15 items. */
+/** docs/screens/practice.md: a review session has 10-15 items (25 while the queue is heavy, `practiceSessionSize`). */
 export const PRACTICE_MIN_ITEMS = 10;
 export const PRACTICE_MAX_ITEMS = 15;
+/** ADR 0037 §3: while more than `LONG_SESSION_MIN_DUE` items are due, a Practice review takes up to this many. */
+export const PRACTICE_LONG_ITEMS = 25;
+export const LONG_SESSION_MIN_DUE = 100;
+
+/** How many items a Practice review of the due items takes (ADR 0037 §3): 15, or 25 while more than 100 are due. */
+export function practiceSessionSize(dueCount: number): number {
+  return dueCount > LONG_SESSION_MIN_DUE ? PRACTICE_LONG_ITEMS : PRACTICE_MAX_ITEMS;
+}
 
 export interface PickOptions {
   /**
@@ -43,7 +51,7 @@ export function rankByPriority(states: readonly ItemState[], now: Date, importan
 }
 
 /**
- * Due items to practice, capped at `limit` (default 15, never above 15). Most overdue first, or, with
+ * Due items to practice, capped at `limit` (default 15, never above `PRACTICE_LONG_ITEMS`). Most overdue first, or, with
  * `opts.importanceOf`, by `w x (1 - R)` so everyday words are reviewed before rare ones.
  */
 export function pickPracticeItems(
@@ -52,7 +60,7 @@ export function pickPracticeItems(
   limit: number = PRACTICE_MAX_ITEMS,
   opts: PickOptions = {},
 ): ItemState[] {
-  const cap = Math.min(limit, PRACTICE_MAX_ITEMS);
+  const cap = Math.min(limit, PRACTICE_LONG_ITEMS);
   const { importanceOf } = opts;
   const due = importanceOf
     ? rankByPriority(

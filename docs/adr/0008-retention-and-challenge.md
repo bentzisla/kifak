@@ -1,7 +1,7 @@
 # ADR 0008 · Retention engine (everyday words first) and challenge engine (no "playing the app")
 
 - Status: **accepted** (Ben, 2026-10-05). Amended by [ADR 0009](0009-refresh-unseen-items.md) (what counts as due; the due review before Continue is gone, replaced by the section refresh) [ADR 0012](0012-mastery-aware-repetition.md) (mastered items) and [ADR 0019](0019-recall-and-review-capacity.md) (grades by kind of evidence, warm-up size by review pressure, test-out cards by evidence).
-- Amended by: [ADR 0009](0009-refresh-unseen-items.md), [ADR 0012](0012-mastery-aware-repetition.md), [ADR 0017](0017-say-he-to-ar.md), [ADR 0018](0018-learning-signals.md), [ADR 0019](0019-recall-and-review-capacity.md), [ADR 0020](0020-contextual-glosses-and-hints.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
+- Amended by: [ADR 0009](0009-refresh-unseen-items.md), [ADR 0012](0012-mastery-aware-repetition.md), [ADR 0017](0017-say-he-to-ar.md), [ADR 0018](0018-learning-signals.md), [ADR 0019](0019-recall-and-review-capacity.md), [ADR 0020](0020-contextual-glosses-and-hints.md), [ADR 0037](0037-known-words-and-review-load.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
 - Amends: [ADR 0002](0002-v1-reliability-first.md):
   - "SRS reviews injected into lessons, generated exercises" → allowed as specified in §2 and §3;
   - "per-item transliteration fading" → allowed as in §4;
@@ -30,7 +30,7 @@ All rules below are **pure functions in `packages/core`** (time passed in), dete
 
 | Importance | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| FSRS target retention | 0.95 | 0.93 | 0.90 | 0.87 | 0.85 |
+| FSRS target retention | 0.93 (0.95 until ADR 0037) | 0.93 | 0.90 | 0.87 | 0.85 |
 | Priority weight `w` | 3 | 2 | 1.5 | 1 | 0.7 |
 
 - **Picking:** due items are ranked by `w × (1 − R(now))`, where R is FSRS retrievability, instead of "most overdue".
