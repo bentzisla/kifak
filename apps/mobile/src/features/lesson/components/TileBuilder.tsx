@@ -5,6 +5,7 @@ import { mkFont, mkLine,  fonts, FocusPressable, mk, mockBg2, useReduceMotion, u
 
 import { rowFromRight } from './layout';
 import { useShake } from './useShake';
+import type { RetryTile } from '../retryTiles';
 import { dropTarget, moveTo } from './tileOrder';
 
 export interface TileSpec {
@@ -25,6 +26,24 @@ interface Props {
   verdict?: 'correct' | 'almost' | 'wrong';
   /** Smaller tiles and lines, for a dialogue's turn sheet, so the sheet and its button fit on the screen (Ben's report 2026-11-06). */
   compact?: boolean;
+  /**
+   * The answer as it was missed, shown again (`retryTiles`): its tiles stay placed and the wrong ones are marked. A marked
+   * tile taken out leaves its place open, the next tile tapped goes there, and `onChange` waits while a place is open.
+   */
+  retry?: readonly RetryTile[];
+}
+
+/** The answer row at the start: `placed` ids, tile indexes and (negative) open places, and the marked tiles. */
+function retryRow(tiles: readonly TileSpec[], retry: readonly RetryTile[] | undefined) {
+  const placed: number[] = [];
+  const wrong = new Map<number, boolean>();
+  for (const [n, r] of (retry ?? []).entries()) {
+    const i = r === null ? -1 - n : tiles.findIndex((t, k) => t.text === r.text && !placed.includes(k));
+    if (r !== null && i < 0) continue;
+    placed.push(i);
+    if (r?.wrong) wrong.set(i, r.leavesGap);
+  }
+  return { placed, wrong };
 }
 
 /**
@@ -34,17 +53,35 @@ interface Props {
  * readers get "move earlier" / "move later" actions). Both rows start at the RIGHT edge.
  * testIDs: bank `tile-<i>` (i = index in the displayed bank), placed `answer-tile-<n>`.
  */
-export function TileBuilder({ tiles, script, disabled, onChange, verdict, compact = false }: Props) {
+export function TileBuilder({ tiles, script, disabled, onChange, verdict, compact = false, retry }: Props) {
   const line = compact ? LINE_COMPACT : LINE;
   const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   const [rowH, setRowH] = useState(0);
-  // placed: indices into `tiles`, in placement order.
-  const [placed, setPlaced] = useState<number[]>([]);
+  // placed: indices into `tiles`, in placement order; a negative id is an open place (`retry`).
+  const [start] = useState(() => retryRow(tiles, retry));
+  const [placed, setPlaced] = useState<number[]>(start.placed);
+  const [wrong, setWrong] = useState(start.wrong);
+  const gapWidths = useRef(new Map<number, number>()).current;
+  const nextGap = useRef(-1000);
 
   const emit = (next: number[]) => {
     setPlaced(next);
-    onChange(next.length ? next.map((i) => tiles[i]!.text) : undefined);
+    onChange(next.length && next.every((i) => i >= 0) ? next.map((i) => tiles[i]!.text) : undefined);
+  };
+  /** Puts bank tile `i` in the first open place, else at the end. */
+  const add = (i: number) => {
+    const gap = placed.findIndex((p) => p < 0);
+    emit(gap < 0 ? [...placed, i] : placed.map((p, n) => (n === gap ? i : p)));
+  };
+  /** Takes tile `i` out; a marked one with a word missing in its place leaves the place open, as wide as it was. */
+  const remove = (list: readonly number[], i: number) => {
+    const leavesGap = wrong.get(i);
+    if (wrong.has(i)) setWrong((w) => new Map([...w].filter(([k]) => k !== i)));
+    if (!leavesGap) return emit(list.filter((p) => p !== i));
+    const gap = nextGap.current--;
+    gapWidths.set(gap, rects.current.get(i)?.width ?? mk(56));
+    emit(list.map((p) => (p === i ? gap : p)));
   };
 
   const placedSet = useMemo(() => new Set(placed), [placed]);
@@ -89,7 +126,7 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict, compac
     const x = from.x + from.width / 2 + dx;
     const y = from.y + from.height / 2 + dy;
     if (y > rowHeight.current + 24) {
-      emit(list.filter((p) => p !== idx));
+      remove(list, idx);
       return;
     }
     const target = dropTarget(
@@ -97,7 +134,13 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict, compac
       x,
       y,
     );
-    const next = target === undefined ? list : moveTo(list, list.indexOf(idx), target);
+    // Dropped on an open place, the tile fills it.
+    const next =
+      target === undefined
+        ? list
+        : list[target]! < 0
+          ? list.flatMap((p) => (p === idx ? [] : p === list[target] ? [idx] : [p]))
+          : moveTo(list, list.indexOf(idx), target);
     if (next !== list) emit(next);
   };
 
@@ -133,16 +176,17 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict, compac
     }
     return r;
   };
-  const face = (t: TileSpec, ghost?: boolean, lifted?: boolean) => (
+  const face = (t: TileSpec, ghost?: boolean, lifted?: boolean, bad?: boolean) => (
     <View
       style={[
         styles.tile,
         compact && styles.tileCompact,
         { backgroundColor: c.bg, borderColor: lifted ? c.primary : c.border, borderBottomColor: lifted ? c.primary : c.border },
+        bad && { backgroundColor: c.errorSoft, borderColor: c.error, borderBottomColor: c.error },
         ghost && styles.ghost,
       ]}
     >
-      <Text style={[script === 'ar' ? styles.ar : styles.he, compact && script === 'ar' && styles.arCompact, { color: c.text }]}>{t.text}</Text>
+      <Text style={[script === 'ar' ? styles.ar : styles.he, compact && script === 'ar' && styles.arCompact, { color: bad ? c.onErrorSoft : c.text }]}>{t.text}</Text>
       {t.translit ? <Text style={[styles.tr, { color: c.textSecondary }]}>{t.translit}</Text> : null}
     </View>
   );
@@ -160,13 +204,27 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict, compac
           rowHeight.current = e.nativeEvent.layout.height;
           setRowH(e.nativeEvent.layout.height);
         }}
-        accessibilityLabel={`תשובה: ${placed.map((i) => tiles[i]!.text).join(' ')}`}
+        accessibilityLabel={`תשובה: ${placed.map((i) => tiles[i]?.text ?? 'מקום ריק').join(' ')}`}
         testID="answer-row"
       >
         {Array.from({ length: lines }, (_, k) => (
           <View key={`rule-${k}`} pointerEvents="none" style={[styles.rule, { top: line * (k + 1) - RULE, backgroundColor: rule }]} />
         ))}
-        {placed.map((idx, n) => (
+        {placed.map((idx, n) => idx < 0 ? (
+          <FocusPressable
+            key={idx}
+            ringRadius={TILE_RADIUS}
+            testID={`answer-gap-${n}`}
+            disabled={disabled}
+            accessibilityRole="button"
+            accessibilityLabel="מקום ריק, המילה הבאה נכנסת לכאן"
+            accessibilityHint="הקשה כפולה סוגרת את המקום"
+            onLayout={(e) => rects.current.set(idx, e.nativeEvent.layout)}
+            onPress={() => emit(placed.filter((p) => p !== idx))}
+          >
+            <View style={[styles.gap, compact && styles.gapCompact, { width: gapWidths.get(idx) ?? mk(56), borderColor: c.primary }]} />
+          </FocusPressable>
+        ) : (
           <FlyIn key={idx} from={fromBank(idx)} onLayout={(e) => rects.current.set(idx, e.nativeEvent.layout)} lifted={dragging === idx}>
             <RNAnimated.View
               {...responderFor(idx).panHandlers}
@@ -178,6 +236,7 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict, compac
                 testID={`answer-tile-${n}`}
                 disabled={disabled}
                 accessibilityRole="button"
+                accessibilityLabel={wrong.has(idx) ? `${tiles[idx]!.text}, לא מתאימה כאן` : undefined}
                 accessibilityHint="הקשה כפולה מסירה, אפשר גם לגרור"
                 accessibilityActions={[
                   { name: 'earlier', label: 'להזיז קודם' },
@@ -189,11 +248,11 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict, compac
                 }}
                 onPress={() => {
                   flyBack(idx);
-                  emit(placed.filter((p) => p !== idx));
+                  remove(placed, idx);
                 }}
                 style={({ pressed }) => (pressed && !disabled ? styles.pressed : null)}
               >
-                {face(tiles[idx]!, false, dragging === idx)}
+                {face(tiles[idx]!, false, dragging === idx, wrong.has(idx))}
               </FocusPressable>
             </RNAnimated.View>
           </FlyIn>
@@ -215,7 +274,7 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict, compac
               accessibilityRole="button"
               accessibilityHint="הקשה כפולה מוסיפה לתשובה"
               accessibilityState={{ disabled: used }}
-              onPress={() => emit([...placed, i])}
+              onPress={() => add(i)}
               // A tile gives a little under the finger (R10, docs/plans/2026-10-ui-redesign.md §4.4).
               style={({ pressed }) => (pressed && !disabled && !used ? styles.pressed : null)}
             >
@@ -317,6 +376,8 @@ const styles = StyleSheet.create({
   },
   tileCompact: { minHeight: mk(40) - 2, paddingTop: 1, paddingBottom: 0, paddingHorizontal: mk(10) },
   arCompact: { fontSize: mkFont(18), lineHeight: Math.round(mk(18) * 1.35) },
+  gap: { height: mk(49), borderRadius: TILE_RADIUS, borderWidth: 1.5, borderStyle: 'dashed' },
+  gapCompact: { height: mk(40) },
   ghost: { opacity: 0.4 },
   lifted: { zIndex: 10, elevation: 6 },
   flying: { zIndex: 2 },

@@ -73,7 +73,7 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
   const shot = (n) => p.screenshot({ path: `${shotsDir}/${shotPrefix}-${n}.png` });
   const sel = (id) => `[data-testid="${id}"]:visible`;
   const visible = async (id) => (await p.locator(sel(id)).count()) > 0;
-  const click = async (id) => { await p.locator(sel(id)).first().click({ timeout: 8000 }); await pause(); };
+  const click = async (id) => { const el = p.locator(sel(id)).first(); if (id === 'continue' && (await p.locator('[data-testid="continue-thumb"]:visible').count())) await el.press('Enter'); /* a swipe when there is an explanation; Enter does the same */ else await el.click({ timeout: 8000 }); await pause(); };
   const rg = (t) => (t.byGender && t.byGender[G]) ? { ...t, ...t.byGender[G] } : t;
   const strip = (s) => s.replace(/[ً-ٰٟ،؟?!.,]/g, '').replace(/\s+/g, ' ').trim();
   const digits = (s) => Number.parseInt(s.replace(/[^\d-]/g, ''), 10);
