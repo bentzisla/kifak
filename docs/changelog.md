@@ -5,6 +5,10 @@ ships this log (open item D9, closed in 1.10.36): learners see only `whatsNew` i
 `apps/mobile/src/data/changelog.ts`, one sentence for each change a learner feels. Add an entry here with every
 version bump (`docs/release.md` §1).
 
+## 1.11.5 (2026-12-27)
+
+- גיליון המשוב, מילה שלא במקומה (דיווח מ-u35.l8): כשהמשפט התחיל במילה שמקומה בהמשך, `wordDiff` השווה מקום מול מקום וסימן כל מילה נכונה כאילו נבחרה במקום הבאה אחריה. עכשיו, בין השוואות עם אותו מספר תיקונים נבחרת זו ששומרת הכי הרבה מילים נכונות, ומילה שזזה מסומנת `moved` ומקבלת שורה אחת: "המילה {ar:العلبة} נכונה, אבל לא במקום הזה במשפט". חל על הקלדה ועל אריחים; הציון לא משתנה.
+
 ## 1.11.4 (2026-12-27)
 
 - דיווחי המשתמשים של 27.12:

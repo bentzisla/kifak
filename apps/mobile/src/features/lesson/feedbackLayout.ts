@@ -75,7 +75,7 @@ export const WORD_CHANGE_LINES_MAX = 3;
 
 /**
  * The plain-language lines under a typed answer that was almost or wrong (Ben, 2026-11-02: a bare "החסר: و" did not say
- * that the و was the end of وإنتو): which word was written instead of which, which word is missing or extra, which word
+ * that the و was the end of وإنتو): which word was written instead of which, which word is missing, extra or out of place, which word
  * is written as one (or as two), and a note when a word addresses one person where the answer addresses several (or the
  * reverse). Hebrew copy with `{ar:…}` marks
  * (a transliteration word is `{b:…}`), for `AppText`. Empty when the answer has too many changes to list
@@ -83,7 +83,8 @@ export const WORD_CHANGE_LINES_MAX = 3;
  */
 export function wordChangeLines(words: readonly WordDiff[] | undefined, verb: 'כתבת' | 'בחרת' = 'כתבת'): string[] {
   if (!words) return [];
-  const changes = words.filter((w) => w.type !== 'same');
+  // A moved word is one change, told where the learner put it.
+  const changes = words.filter((w) => w.type !== 'same' && !(w.type === 'missing' && w.moved));
   if (changes.length === 0 || changes.length > WORD_CHANGE_LINES_MAX) return [];
   const mark = (w: string) => (isArabicAnswer(w) ? `{ar:${w}}` : `{b:${w}}`);
   const lines: string[] = [];
@@ -93,6 +94,7 @@ export function wordChangeLines(words: readonly WordDiff[] | undefined, verb: '�
       if (w.addressNumber === 'sg') lines.push(`${mark(w.typed)} פונה לאדם אחד, וכאן פונים לכמה אנשים`);
       if (w.addressNumber === 'pl') lines.push(`${mark(w.typed)} פונה לכמה אנשים, וכאן פונים לאדם אחד`);
     } else if (w.type === 'missing') lines.push(`חסרה המילה ${mark(w.expected)}`);
+    else if (w.type === 'extra' && w.moved) lines.push(`המילה ${mark(w.typed)} נכונה, אבל לא במקום הזה במשפט`);
     else if (w.type === 'extra') lines.push(`המילה ${mark(w.typed)} מיותרת`);
     // The same letters with a space too many or too few (learner report 2026-12-20: اربع مية for أربعمية).
     else if (w.type === 'split') lines.push(`${mark(w.expected)} נכתבת כמילה אחת, בלי רווח`);

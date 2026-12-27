@@ -77,6 +77,12 @@ describe('wordChangeLines', () => {
     ]);
   });
 
+  it('tells a moved word once, as right but out of place (learner report 2026-12-27)', () => {
+    expect(wordChangeLines([{ type: 'extra', typed: 'العلبة', moved: true }, { type: 'missing', expected: 'العلبة', moved: true }], 'בחרת')).toEqual([
+      'המילה {ar:العلبة} נכונה, אבל לא במקום הזה במשפט',
+    ]);
+  });
+
   it('says nothing when nothing changed or too much changed', () => {
     expect(wordChangeLines(undefined)).toEqual([]);
     expect(wordChangeLines([{ type: 'same', typed: 'a', expected: 'a' }])).toEqual([]);
