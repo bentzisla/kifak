@@ -40,7 +40,7 @@ p.on('crash', async () => { console.log('FAIL the page crashed'); await shot('fa
 const errs = []; p.on('pageerror', e => { if (!/AbortError: The play\(\) request was interrupted/.test(String(e))) errs.push(String(e)); }); p.on('console', m => { if (m.type() === 'error' && !/AbortError: The play\(\) request was interrupted/.test(m.text())) errs.push(m.text()); });  // browser noise when a new clip replaces one that was still starting
 let badVerdicts = 0;
 const pause = (ms = 350) => p.waitForTimeout(ms);
-const click = async (id) => { await p.locator(`[data-testid="${id}"]:visible`).first().click({ timeout: 8000 }); await pause(); };
+const click = async (id) => { const el = p.locator(`[data-testid="${id}"]:visible`).first(); if (id === 'continue' && (await p.locator('[data-testid="continue-thumb"]:visible').count())) await el.press('Enter'); /* a swipe when there is an explanation; Enter does the same */ else await el.click({ timeout: 8000 }); await pause(); };
 
 // Dialogues are paced (one line at a time): tap "הבא" until the learner's control for this line shows up.
 const awaitTask = async (line) => {

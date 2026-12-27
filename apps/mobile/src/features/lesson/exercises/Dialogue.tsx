@@ -19,6 +19,7 @@ import { useExerciseFooter } from '../components/useExerciseFooter';
 import { judgeLineAttempt } from '../dialogueRetry';
 import { correctHaptic, lightHaptic, wrongHaptic } from '../haptics';
 import { seededShuffle, translitByWord, words } from '../text';
+import { retryTiles, retryTilesNote } from '../retryTiles';
 import type { ExerciseProps } from '../types';
 import { Avatar, speakerTint, type CharacterLike } from './dialogue/parts';
 import { TypingField } from './TypeAnswer';
@@ -70,6 +71,8 @@ export function Dialogue({
   const firstResults = useRef<Record<number, CheckResult>>({});
   /** line -> the option indexes picked wrong so far (`select` lines). */
   const [wrongPicks, setWrongPicks] = useState<Record<number, number[]>>({});
+  /** line -> the tiles of its last wrong attempt (`tile_build` lines): they stay, the wrong ones marked. */
+  const [missedTiles, setMissedTiles] = useState<Record<number, string[]>>({});
   /** line -> how many wrong tile orders were submitted (`tile_build` lines; also remounts the builder). */
   const [misses, setMisses] = useState<Record<number, number>>({});
   /** `say` lines whose Arabic is shown in the bubble (after any attempt, ADR 0021 §2 step 2). */
@@ -176,8 +179,8 @@ export function Dialogue({
   }, [isDone, answers, onAnswerChange]);
 
   /**
-   * A learner line is answered until it is right: a miss keeps the line open (the wrong option is marked, the tiles are
-   * cleared) and the dialogue is never replayed. The engine grades the FIRST attempt of each line (`firstResults`), which is
+   * A learner line is answered until it is right: a miss keeps the line open (the wrong option or tile is
+   * marked, the rest stays) and the dialogue is never replayed. The engine grades the FIRST attempt of each line (`firstResults`), which is
    * also what the bubble reports once the line is done.
    */
   const commit = (answer: SimpleAnswer, skipped = false) => {
@@ -196,7 +199,10 @@ export function Dialogue({
     if (!step.resolves) {
       wrongHaptic();
       if (answer.kind === 'choice') setWrongPicks((w) => ({ ...w, [index]: [...(w[index] ?? []), answer.index] }));
-      else setMisses((m) => ({ ...m, [index]: (m[index] ?? 0) + 1 }));
+      else {
+        if (answer.kind === 'tiles') setMissedTiles((t) => ({ ...t, [index]: answer.tiles }));
+        setMisses((m) => ({ ...m, [index]: (m[index] ?? 0) + 1 }));
+      }
       return;
     }
     const retried = firstResults.current[index] !== res;
@@ -317,6 +323,7 @@ export function Dialogue({
             onCantSpeak={onCantSpeak}
             wrongPicks={wrongPicks[cur] ?? []}
             misses={misses[cur] ?? 0}
+            missedTiles={missedTiles[cur]}
             onGiveUp={giveUp}
           />
         </View>
@@ -530,20 +537,22 @@ interface TaskProps {
   wrongPicks: readonly number[];
   /** Wrong tile orders of a `tile_build` line so far. */
   misses: number;
+  /** The tiles of the last wrong attempt. */
+  missedTiles?: readonly string[];
   onGiveUp: () => void;
 }
 
 /** Shown while a missed line is open again. Gender-neutral. */
-function RetryNote() {
+function RetryNote({ text = 'לא בדיוק. {נסה|נסי} שוב' }: { text?: string }) {
   const { theme } = useTheme();
   return (
     <AppText variant="heSmall" testID="dialogue-retry-note" style={{ color: theme.colors.error, textAlign: textAlignStart }}>
-      {'לא בדיוק. {נסה|נסי} שוב'}
+      {text}
     </AppText>
   );
 }
 
-function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSpeak, onCommit, wrongPicks, misses, onGiveUp, revealed, onReveal }: TaskProps) {
+function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSpeak, onCommit, wrongPicks, misses, missedTiles, onGiveUp, revealed, onReveal }: TaskProps) {
   if (line.userTask === 'say') {
     // ADR 0021 §2: the recall flow of `say_he_to_ar` (no phrase hints, record & compare, no mic), or typing with speaking off.
     if (skipSpeaking) return <SayTyped gender={gender} disabled={disabled} onCommit={onCommit} />;
@@ -591,8 +600,7 @@ function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSp
   if (line.userTask === 'tile_build') {
     return (
       <View style={{ gap: space.s3, alignSelf: 'stretch' }}>
-        {misses > 0 ? <RetryNote /> : null}
-        <LineTiles key={`tiles-${misses}`} line={line} gender={gender} showTranslit={showTranslit} disabled={disabled} onCommit={onCommit} />
+        <LineTiles key={`tiles-${misses}`} missedTiles={missedTiles} line={line} gender={gender} showTranslit={showTranslit} disabled={disabled} onCommit={onCommit} />
         {misses > 0 ? <Button title="הצגת התשובה" variant="ghost" size="sm" fullWidth disabled={disabled} testID="line-give-up" onPress={onGiveUp} /> : null}
       </View>
     );
@@ -631,9 +639,17 @@ function SayTyped({ gender, disabled, onCommit }: { gender: ExerciseProps['gende
   );
 }
 
-function LineTiles({ line, gender, showTranslit, disabled, onCommit }: Omit<TaskProps, 'skipSpeaking' | 'onCantSpeak' | 'wrongPicks' | 'misses' | 'onGiveUp' | 'revealed' | 'onReveal'>) {
+function LineTiles({ line, missedTiles, gender, showTranslit, disabled, onCommit }: Omit<TaskProps, 'skipSpeaking' | 'onCantSpeak' | 'wrongPicks' | 'misses' | 'onGiveUp' | 'revealed' | 'onReveal'>) {
   const target = resolveGender(line.text, gender);
   const distractors = useMemo(() => line.distractors ?? [], [line.distractors]);
+  // The note about the marked word goes with the first change.
+  const [touched, setTouched] = useState(false);
+  const onTiles = (next: string[] | undefined) => {
+    setTouched(true);
+    setPlaced(next);
+  };
+  // Fixed for this showing: a new miss mounts a new builder.
+  const [retry] = useState(() => (missedTiles ? retryTiles(missedTiles, words(target.ar)) : undefined));
   const [placed, setPlaced] = useState<string[] | undefined>();
   const tilesTranslit = useSectionTranslit(showTranslit);
   const tiles = useMemo<TileSpec[]>(() => {
@@ -642,7 +658,8 @@ function LineTiles({ line, gender, showTranslit, disabled, onCommit }: Omit<Task
   }, [target, gender, distractors, tilesTranslit]);
   return (
     <View style={{ gap: space.s4, alignSelf: 'stretch' }}>
-      <TileBuilder tiles={tiles} script="ar" disabled={disabled} onChange={setPlaced} compact />
+      {retry && !touched ? <RetryNote text={retryTilesNote(retry)} /> : null}
+      <TileBuilder tiles={tiles} script="ar" disabled={disabled} onChange={onTiles} compact retry={retry} />
       <Button title="בדיקה" fullWidth disabled={!placed || disabled} testID="line-check" onPress={() => placed && onCommit({ kind: 'tiles', tiles: placed })} />
     </View>
   );

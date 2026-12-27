@@ -1,22 +1,25 @@
 import type { ArText, Exercise, Gender } from '@app/content-schema';
 import { correctRunTitle, heG, isCorrectRunMilestone, resolveGender, stripRich, type Answer, type CheckResult, type DiffSegment, type LetterRun, type WordDiff } from '@app/core';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, Animated, Easing, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, PanResponder, Platform, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { useArabicAudio } from '@/features/audio';
 import { ReportButton } from '@/features/reports/ReportButton';
 import { mkFont, mkLine, mkRadius,  AppText, Button, Icon, fonts, mk, space, type, useReduceMotion, useTheme, type IconName } from '@/ui';
 
 import { lexicon, type CardRef } from '@/data';
-import { answerCardLabel, feedbackBodyMaxHeight, listenMeaning, wordChangeLines } from '../feedbackLayout';
+import { answerCardLabel, feedbackBodyMaxHeight, feedbackBodyTallHeight, listenMeaning, wordChangeLines } from '../feedbackLayout';
 import { dialectNoteLines } from '../dialectNotes';
 import { arTextsOf } from '../inlineTranslit';
 import { isArabicAnswer, lexiconTranslit } from '../text';
+import { activateProps } from './activate';
 import { ArabicBlock } from './ArabicBlock';
 import { AudioButton } from './AudioButton';
 import { ExplainFeedbackIcons } from './CardFeedback';
 import { alignStart, rowFromRight } from './layout';
 import { StreakBurst } from './StreakBurst';
+import { SwipeToContinue } from './SwipeToContinue';
 import { RichLine, RichLines, RLM, useRunTranslit } from './TipBody';
 import { noteLines } from './tipLines';
 import { useSectionTranslit } from './useTranslitFade';
@@ -145,6 +148,14 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   }, [reduceMotion]);
   const enterStyle = { opacity: enter, transform: [{ translateY: enter.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }] };
   const BTN_H = mk(46);
+  // An explanation to read (Ben, 2026-12-27): a swipe instead of the button, and a handle that opens a body cut by its height.
+  const explains = !!exercise.explainHe || dialectLines.length > 0;
+  const [contentH, setContentH] = useState(0);
+  const [atEnd, setAtEnd] = useState(false);
+  const low = feedbackBodyMaxHeight(windowHeight);
+  const tall = feedbackBodyTallHeight(windowHeight, contentH);
+  const [bodyH, setBodyH] = useState<number | undefined>();
+  const bodyMax = Math.min(tall, bodyH ?? low);
   const layer = sheetH > 0 && (
     <Animated.View
       pointerEvents="none"
@@ -178,6 +189,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
     >
       {layer}
       <Animated.View style={[styles.sheetIn, enterStyle]}>
+      {tall > low + 1 ? <SheetHandle low={low} tall={tall} height={bodyMax} onHeight={setBodyH} /> : null}
       <View testID={runMilestone ? `correct-run-${correctRun}` : undefined}>
         <View testID={`verdict-${v}`} style={styles.titleRow}>
           <View style={styles.verdict}>
@@ -202,7 +214,19 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
         </View>
       </View>
 
-      <ScrollView style={[styles.body, { maxHeight: feedbackBodyMaxHeight(windowHeight) }]} contentContainerStyle={{ gap: mk(6) }} showsVerticalScrollIndicator={false}>
+      <View style={styles.body}>
+      <ScrollView
+        testID="feedback-body"
+        style={[styles.body, { maxHeight: bodyMax }]}
+        contentContainerStyle={{ gap: mk(6) }}
+        showsVerticalScrollIndicator={false}
+        onContentSizeChange={(_w, h) => setContentH(Math.ceil(h))}
+        scrollEventThrottle={32}
+        onScroll={(e) => {
+          const { contentOffset, layoutMeasurement, contentSize } = e.nativeEvent;
+          setAtEnd(contentOffset.y + layoutMeasurement.height >= contentSize.height - 8);
+        }}
+      >
         {v === 'almost' && !isPairs && answer?.kind === 'typed' && (
           <AlmostDiff typed={answer.text} diff={result.diff} words={result.words} correct={result.correctAnswer} gender={gender} showTranslit={showTranslit} />
         )}
@@ -283,9 +307,74 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
           </AppText>
         )}
       </ScrollView>
+      {contentH > bodyMax + 1 && !atEnd ? <BodyFade color={palette.bg} /> : null}
+      </View>
 
-      <Button title={tone === 'correct' ? 'המשך' : 'הבנתי'} variant={tone === 'correct' ? 'success' : 'ink'} fullWidth testID="continue" onPress={onContinue} />
+      {explains ? (
+        <SwipeToContinue tone={tone === 'correct' ? 'success' : 'ink'} onContinue={onContinue} />
+      ) : (
+        <Button title={tone === 'correct' ? 'המשך' : 'הבנתי'} variant={tone === 'correct' ? 'success' : 'ink'} fullWidth testID="continue" onPress={onContinue} />
+      )}
       </Animated.View>
+    </View>
+  );
+}
+
+/**
+ * The handle over the verdict: dragged up, the body grows until all of it shows (or the sheet's limit); let go, it settles at
+ * the nearer end. A tap, or a screen reader's activation, switches between the two.
+ */
+function SheetHandle({ low, tall, height, onHeight }: { low: number; tall: number; height: number; onHeight: (h: number) => void }) {
+  const { theme } = useTheme();
+  const live = useRef({ low, tall, height, onHeight });
+  live.current = { low, tall, height, onHeight };
+  const from = useRef(0);
+  const toggle = () => {
+    const l = live.current;
+    l.onHeight(l.height > (l.low + l.tall) / 2 ? l.low : l.tall);
+  };
+  const pan = useRef(
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponder: () => true,
+      onPanResponderGrant: () => {
+        from.current = live.current.height;
+      },
+      onPanResponderMove: (_e, g) => {
+        const l = live.current;
+        l.onHeight(Math.min(l.tall, Math.max(l.low, from.current - g.dy)));
+      },
+      onPanResponderRelease: (_e, g) => {
+        const l = live.current;
+        if (Math.abs(g.dy) < 6) toggle();
+        else l.onHeight(g.dy < 0 ? l.tall : l.low);
+      },
+      onPanResponderTerminationRequest: () => false,
+    }),
+  ).current;
+  const open = height > (low + tall) / 2;
+  return (
+    <View testID="feedback-handle" accessibilityLabel={open ? 'הקטנת ההסבר' : 'הצגת כל ההסבר'} {...activateProps(toggle)} {...pan.panHandlers} style={[styles.handle, webDrag]}>
+      <View style={[styles.handleBar, { backgroundColor: theme.colors.outline }]} />
+    </View>
+  );
+}
+
+const webDrag = Platform.OS === 'web' ? ({ cursor: 'grab', touchAction: 'none' } as object) : null;
+
+/** The body fades into the sheet at its foot while there is more to read below. */
+function BodyFade({ color }: { color: string }) {
+  return (
+    <View pointerEvents="none" style={styles.fade}>
+      <Svg width="100%" height="100%">
+        <Defs>
+          <LinearGradient id="feedback-fade" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={color} stopOpacity={0} />
+            <Stop offset="1" stopColor={color} stopOpacity={1} />
+          </LinearGradient>
+        </Defs>
+        <Rect x="0" y="0" width="100%" height="100%" fill="url(#feedback-fade)" />
+      </Svg>
     </View>
   );
 }
@@ -606,6 +695,10 @@ const styles = StyleSheet.create({
   titleRow: { flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'space-between', gap: space.s3 },
   verdict: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(8), flexShrink: 1 },
   body: { flexShrink: 1 },
+  // A tall touch area around a small bar, inside the sheet's own top padding.
+  handle: { alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', height: 36, marginTop: -mk(18), marginBottom: -mk(10) },
+  handleBar: { width: 44, height: 5, borderRadius: 3 },
+  fade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 40 },
   // On the tinted sheet itself (the mockup), no inset white cards.
   labelCard: { gap: space.s1 },
   labelHead: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2 },

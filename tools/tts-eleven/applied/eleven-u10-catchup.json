@@ -808,5 +808,77 @@
   "take": "t0",
   "ar": "باخد هاد النوع",
   "sent": "باخد هاد النوع"
+ },
+ {
+  "key": "0142ea9c7edb664d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بكفّي",
+  "sent": "بكفّي"
+ },
+ {
+  "key": "9247b1893b3d41f0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "يلّا، بكفّي",
+  "sent": "يلّا، بكفّي"
+ },
+ {
+  "key": "cd148a2fa916ec3a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "يلّا، بكفّي.",
+  "sent": "يلّا، بكفّي."
+ },
+ {
+  "key": "0f70c8cb65f85a19",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بكفّي هيك.",
+  "sent": "بكفّي هيك."
+ },
+ {
+  "key": "21076c90d6c3c07f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "خلص، بكفّي",
+  "sent": "خلص، بكفّي"
+ },
+ {
+  "key": "e35dcb1cee9fc9a3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "خلص، بكفّي.",
+  "sent": "خلص، بكفّي."
+ },
+ {
+  "key": "a01f6c0e21afc2cb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لأ، مش غالي! يلّا، بكفّي هيك.",
+  "sent": "لأ، مش غالي! يلّا، بكفّي هيك."
+ },
+ {
+  "key": "78eca80159bee139",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لأ، شكرا. خلص، بكفّي. يسلمو!",
+  "sent": "لأ، شكرا. خلص، بكفّي. يسلمو!"
  }
 ]

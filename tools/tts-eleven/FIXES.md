@@ -86,6 +86,8 @@ document how ElevenLabs sound problems were solved").
 | نوّرت stressed on the doubled w (Ben's report 2026-12-09: the stress is on the n) | `نَوَّرْتْ`: on v3 for the word alone and with `!` (8b401aaa299c95db t5, its trailing second of silence cut; 3a834924b512d7ce t3), on v4 in `أهلا وسهلا! نَوَّرْتْ!` (a4771f8a4077e9e1 t1); a `respell.json` row | The plain `نوّرت` (t0 of all three); v4 `نَوَّرْتْ` alone and `نَوْوَرْتْ` were offered and not picked | u26.l2, Ben 2026-12-20 |
 | دوق heard with a q (Ben's reports 2026-12-02 and 12-05) | `دُوءْ` on v4, alone and in `دُوءْ الرُّزّ!` (b19740bd326dd8a8 t1, 572388a97f30965e t1); a `respell.json` row. The feminine `دُوئي` was already right | The plain `دوق` (v3, t0); v4 `دوء` and the v3 takes of `دُوءْ` were offered and not picked | u34.l6, Ben 2026-12-20 |
 | عشان شو؟, a short question still on Azure | v4 with a Latin `?`: `عشان شو?` (1ec71db17c5fad4a t1), as the flat-question row suggests | v4 `عَشان شُو؟` and v3 `عشان شو؟` were offered and not picked | u24.l2, Ben 2026-12-20 |
+| فوق alone heard as سوق (a learner's report 2026-12-27) | `فُوءْ` on v4 (24d7b90f59c18817 t1) | `فوأ` (the old take), `فوءْ`, `فُوء.` on v4 and `فُوءْ` on v3 were offered and not picked | u05.l6, Ben 2026-12-27 |
+| بكفّي still in the old Azure voice (a learner's report 2026-12-27) | The plain text on v4, in all 8 lines | `بِكَفِّي` on v4 and v3 | u10, Ben 2026-12-27 |
 
 ## Open
 

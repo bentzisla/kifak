@@ -225,7 +225,6 @@ export function SettingsScreen() {
               <Icon name="back" size={24} color="text" />
             </Pressable>
           </View>
-          <SettingsPreview />
           <AccountCard compact />
 
           <Group title="לימוד">
@@ -303,6 +302,7 @@ export function SettingsScreen() {
               onChange={(v) => void updatePrefs({ arabicScale: v })}
               options={SCALES.map((n) => ({ value: n, label: SCALE_LABELS[n], testID: `settings-arsize-${n}` }))}
             />
+            <SettingsPreview />
             <Divider />
             <SegmentedRow<ThemePref>
               title="מצב תצוגה"

@@ -72,6 +72,15 @@ const IMPERATIVES = new Set(['שאל', 'ענה', 'אמור', 'בקש', 'תן', '
 const GENDERED = /\{([^{}|]*)\|([^{}|]*)\}/g;
 
 /**
+ * True for Hebrew whose `{m|f}` speaks as the one asking ("אני לא {בטוח|בטוחה}"), not only an instruction to the learner
+ * (`IMPERATIVES`). Once such a sentence is resolved to its masculine form, a man is pictured saying it (the
+ * app's `AskBubble`): Samira's face beside "אני לא בטוח" read as a mistake (a learner's report, 2026-12).
+ */
+export function hasSpokenGender(he: string): boolean {
+  return [...he.matchAll(GENDERED)].some((m) => !IMPERATIVES.has(m[1]!.trim().split(/\s+/)[0] ?? ''));
+}
+
+/**
  * A `say_he_to_ar` in the pictured character's gender, not the learner's (Ben's decision 2026-11-22, on his report of
  * u29.l3: Samira's face beside "אני מצטער"): the sentence sits in her speech bubble, so it is said as she would say it.
  * The prompt's first-person `{m|f}` and every gendered Arabic text are resolved for the asker, so the prompt, the

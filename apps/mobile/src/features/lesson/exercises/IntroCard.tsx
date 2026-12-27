@@ -101,19 +101,26 @@ export function IntroCard({ exercise, gender, showTranslit, lessonId }: Exercise
         {examples && (
           <View style={styles.examples} testID="intro-examples">
             {examples.examples.map((ex, i) => (
+              // The form and its meaning side by side: stacked, a rule with five forms ran two screens long and its last
+              // form was cut off by the bar (a learner's report on u35.l3, 2026-12).
               <View key={i} style={[styles.example, { borderTopColor: c.border }, i === 0 && styles.exampleFirst]}>
-                <ArabicBlock
-                  text={ex}
-                  gender={gender}
-                  showTranslit={showTranslit && !examples.translitJoined}
-                  size="M"
-                  glossable
-                  rowGloss={exampleRowGloss(ex, examples.he?.[i], gender, exercise.item)}
-                />
+                <View style={styles.exampleCell}>
+                  <ArabicBlock
+                    text={ex}
+                    gender={gender}
+                    showTranslit={showTranslit && !examples.translitJoined}
+                    size={examples.examples.length > 3 ? 'S' : 'M'}
+                    align={examples.he?.[i] ? 'start' : 'center'}
+                    glossable
+                    rowGloss={exampleRowGloss(ex, examples.he?.[i], gender, exercise.item)}
+                  />
+                </View>
                 {!!examples.he?.[i] && (
-                  <AppText variant="heBodyStrong" style={{ textAlign: 'center' }} testID="intro-example-he">
-                    {examples.he[i]}
-                  </AppText>
+                  <View style={styles.exampleCell}>
+                    <AppText variant="heBodyStrong" style={{ textAlign: 'auto' }} testID="intro-example-he">
+                      {examples.he[i]}
+                    </AppText>
+                  </View>
                 )}
               </View>
             ))}
@@ -340,7 +347,8 @@ const styles = StyleSheet.create({
   t1: { fontFamily: fonts.fontUi[700], fontSize: 24, lineHeight: 32, marginTop: 0, textAlign: 'center', writingDirection: 'rtl' },
   t2: { fontFamily: fonts.fontUi[400], fontSize: 18, lineHeight: 24, textAlign: 'center', writingDirection: 'rtl' },
   examples: { alignSelf: 'stretch' },
-  example: { alignSelf: 'stretch', alignItems: 'center', paddingVertical: space.s3, borderTopWidth: 1 },
+  example: { alignSelf: 'stretch', flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, paddingVertical: space.s2, borderTopWidth: 1 },
+  exampleCell: { flex: 1, minWidth: 0 },
   exampleFirst: { borderTopWidth: 0 },
   aud: { alignItems: 'center', justifyContent: 'center', gap: mk(10), marginTop: mk(4) },
   genderRow: { flexDirection: 'row', gap: space.s6 },

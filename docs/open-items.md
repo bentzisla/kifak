@@ -48,6 +48,8 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | u33.l5 speak_respond #8 (1.10.61, stuck) | After a correct answer the sheet shows the Arabic with no Hebrew. | An open answer has no Hebrew in the data; needs a `meaningHe` per expected answer (proposal). |
 | u33.l4 intro_card (1.10.61, display) | `بحاول أحكي عربيّ` wraps with `عربيّ` alone on the second line. | Watch. |
 | u21.l11 speak #13 (1.11.0, stuck) | The recognizer wrote فولان for حوالين; "אמרתי נכון" was offered. | Watch. |
+| review say_he_to_ar "אני רואה אותך" (1.11.2, 2026-12-27) | The recognizer wrote بالشوفان for بشوفك; "אמרתי נכון" was offered. | Watch. |
+| u35.l5 dialogue #7 (1.11.2, display) | كتير missing at the end of a chat bubble on Android. 1.11.4 gives the line room to spare (`LINE_SLACK`); it was not reproduced on a device. | Look at the line on Ben's phone with 1.11.4; reopen if it still happens. |
 | u34.l6 exercise 11 (other) | عن or على in `شيلي الطنجرة عن النار`. | Native check N17. |
 
 ## 5. Proposed improvements (not started)

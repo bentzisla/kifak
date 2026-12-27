@@ -143,13 +143,16 @@ exercises:
   target:
     ar: بدّي أروح بالباص.
     heTranslit: בִּדִּי אַרוּח בִּלְבַּאס.
-- kind: type_translit
+- kind: read_select
   prompt:
     ar: رايح على حيفا
     heTranslit: רַאיֵח עַלַא חֵיפַא
-  answers:
-  - רַאיֵח עַלַא חֵיפַא
-  - ראיח עלא חיפא
+  options:
+  - הולך לחיפה
+  - הולך לעכו
+  - רוצה ללכת לחיפה
+  - גר בחיפה
+  answer: 0
 - kind: say_he_to_ar
   promptHe: איפה התחנה?
   target:

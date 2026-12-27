@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { CourseBundle } from '@app/content-schema';
 
-import { applyPacks, buildPath, bundledUnitIds, characterVoicesOf, course, getLesson, getUnit, lexicon, onContentChanged, readingLessons, setContentGender, soundLessons } from './content';
+import { applyPacks, buildPath, bundledUnitIds, characterVoicesOf, course, getLesson, getUnit, isMansSentence, lexicon, onContentChanged, readingLessons, setContentGender, soundLessons } from './content';
 import type { CorePack, UnitPack } from './packs/types';
 
 /** content.ts is the one place the app reads the course from: downloaded packs must show up through its unchanged API. */
@@ -32,6 +32,15 @@ afterEach(() => {
 });
 
 describe('content source', () => {
+  it("knows the sentences a man says: masculine for a male learner, never an instruction to him (AskBubble's face)", () => {
+    expect(isMansSentence('אני לא בטוח')).toBe(true); // c.mish_mit2akked, as a generated review asks it
+    expect(isMansSentence('אמור בקול')).toBe(false);
+    expect(isMansSentence('ארץ (מדינה)')).toBe(false);
+    setContentGender('f');
+    expect(isMansSentence('אני לא בטוחה')).toBe(false);
+    expect(isMansSentence('אני לא בטוח')).toBe(false);
+  });
+
   it('keeps Section 0 (u00) off the guided path, and soundLessons lists its lessons', () => {
     expect(buildPath(true).some((st) => st.kind === 'lesson' && st.lessonId.startsWith('u00.'))).toBe(false);
     expect(buildPath(false)[0]).toEqual({ kind: 'lesson', lessonId: 'u01.l1' });

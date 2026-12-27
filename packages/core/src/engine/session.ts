@@ -27,6 +27,7 @@ import { isCheckpointLessonId } from './checkpoint';
 import { normalizeHeMeaning } from '../text/hebrew';
 import { isUngradedNarration, storyAskedChecks } from './story';
 import { promptKey, separateRepeats } from './repeats';
+import { NewWordTyping } from './new-word-typing';
 import { sayHeToArAsTypeAr, voicedByAsker } from './say-he-to-ar';
 import {
   constituentCredit,
@@ -91,8 +92,13 @@ export interface SessionExercise {
   exercise: Exercise;
   /** Index in the authored `lesson.exercises` (stable id of the exercise within the lesson). */
   authoredIndex: number;
-  /** The authored kind. Set only when `createSession` ran the transforms (`opts.levels`). */
+  /** The authored kind. Set when `createSession` ran the transforms (`opts.levels`) or had a new word picked instead of typed. */
   originalKind?: Exercise['kind'];
+  /**
+   * What a `say_he_to_ar` or a dialogue with a new word of the lesson becomes when speaking goes off mid-lesson
+   * (`skipSpeakingFromHere`): the new word is then picked, not typed (engine/new-word-typing). Absent = the usual rule.
+   */
+  silent?: Exercise;
   /** Presentation flags from the transforms (e.g. hide the slow-audio button). Set together with `originalKind`. */
   ui?: TransformUi;
   /** A `story` only: how many of its checks are asked under the prefs, which is what the slot adds to `totalGraded`. */
@@ -118,11 +124,14 @@ export interface RemedySlot {
 /** Options of `createSession`. Every field is optional. */
 export interface SessionOptions {
   /**
-   * Challenge levels (`levelsOf(challengeState)`): each exercise goes through `transformExercise` (`transformLesson`: the
-   * first exercise where the learner picks a new word of the lesson stays a choice).
+   * Challenge levels (`levelsOf(challengeState)`): each exercise goes through `transformExercise` (`transformLesson`: an
+   * exercise where the learner picks a new word of the lesson stays a choice).
    */
   levels?: Record<Skill, ChallengeLevel>;
-  /** The lexicon the transforms read (a `listen_select` prompt can be an ItemId). */
+  /**
+   * The lexicon the transforms read (a `listen_select` prompt can be an ItemId). With it, a word the lesson introduces is
+   * never typed in that lesson (`NewWordTyping`); without it the authored exercises are played as they are (e2e, unit test).
+   */
   lexicon?: Record<string, LexiconItem>;
   /** The lesson's type when it is not `lesson.type`. `real_life` and `story` lessons are never transformed. */
   lessonType?: Lesson['type'];
@@ -372,18 +381,42 @@ function playedWith(e: Exercise, prefs: SessionPrefs): Exercise {
   return prefs.skipSpeaking ? sayHeToArAsTypeAr(e) : voicedByAsker(e);
 }
 
+/** A slot whose exercise was `usual` before the new-word rule: the kind is kept when the rule changed it. */
+function replaced(exercise: Exercise, usual: Exercise, authoredIndex: number): SessionExercise {
+  return { exercise, authoredIndex, ...(exercise.kind === usual.kind ? {} : { originalKind: usual.kind }) };
+}
+
 export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: SessionOptions): SessionState {
+  // A word is not typed in the lesson that introduces it (Ben, 2026-12-27).
+  const newWords =
+    opts?.lexicon && lesson.newItems.length > 0 && !isUnitTestLessonId(lesson.id)
+      ? new NewWordTyping(lesson.exercises, {
+          lexicon: opts.lexicon,
+          newItems: lesson.newItems,
+          reviewItems: lesson.reviewItems,
+          lessonId: lesson.id,
+          skipListening: prefs.skipListening,
+        })
+      : undefined;
   const authored = lesson.exercises
-    .map((exercise, authoredIndex) => ({ exercise: playedWith(exercise, prefs), authoredIndex }))
+    .map((exercise, authoredIndex): SessionExercise => {
+      if (!newWords) return { exercise: playedWith(exercise, prefs), authoredIndex };
+      // The kind it replaces is what it counts as in the challenge skills and the production share, as for a transform.
+      const usual = playedWith(exercise, prefs);
+      if (prefs.skipSpeaking) return replaced(newWords.playSilent(exercise), usual, authoredIndex);
+      const silent = newWords.playSilent(exercise);
+      const eased = newWords.play(exercise);
+      const speaks = exercise.kind === 'say_he_to_ar' || exercise.kind === 'dialogue';
+      return { ...replaced(eased === exercise ? usual : eased, usual, authoredIndex), ...(speaks && silent !== exercise && silent.kind !== 'type_ar' ? { silent } : {}) };
+    })
     .filter((x) => !removedByPrefs(x.exercise, prefs));
   const levels = opts?.levels;
   const transform = levels !== undefined && transformsAllowed(lesson, opts?.lessonType ?? lesson.type);
-  // In the authored order, so the first exercise where a new word is picked stays a choice (`transformLesson`).
   const transformed = transform
     ? transformLesson(authored.map((x) => x.exercise), levels, { lexicon: opts?.lexicon ?? {}, newItems: lesson.newItems })
     : undefined;
   const own: SessionExercise[] = transformed
-    ? authored.map((x, i) => ({ exercise: transformed[i]!.exercise, authoredIndex: x.authoredIndex, originalKind: x.exercise.kind, ui: transformed[i]!.ui }))
+    ? authored.map((x, i) => ({ ...x, exercise: transformed[i]!.exercise, originalKind: x.originalKind ?? x.exercise.kind, ui: transformed[i]!.ui }))
     : authored;
   // Warm-up first (ADR 0008 §3): as handed over (no transforms), minus what the prefs remove. The index is the
   // position in `opts.warmup`, so it stays stable when a pref drops an earlier one.
@@ -1075,18 +1108,29 @@ function dropFromHere(state: SessionState, kinds: ReadonlySet<Exercise['kind']>)
  * been answered yet, including the current one, so they don't count toward progress or accuracy.
  * Dialogues stay; the player skips their speak lines. A `say_he_to_ar` that has not been answered yet (or is queued for a
  * retry) is not dropped but becomes a `type_ar` with the same answers (ADR 0017), the current one included: the
- * player then shows typing for it, and it keeps counting toward progress and accuracy.
+ * player then shows typing for it, and it keeps counting toward progress and accuracy. One with a new word of the lesson
+ * becomes tiles or a choice instead (`SessionExercise.silent`).
  */
 export function skipSpeakingFromHere(state: SessionState): SessionState {
   const dropped = dropFromHere(state, SPEAK_KINDS);
   const keepFrom = dropped.phase === 'feedback' ? dropped.cursor + 1 : dropped.cursor;
   const slots = new Set(dropped.queue.slice(keepFrom).map((q) => q.slot));
-  if (![...slots].some((slot) => dropped.exercises[slot]!.exercise.kind === 'say_he_to_ar')) return dropped;
+  // The dialogue on screen keeps its lines (some may be answered already); a later one takes its silent form.
+  const open = dropped.phase === 'answering' ? dropped.queue[dropped.cursor]?.slot : undefined;
+  const silentOf = (x: SessionExercise, slot: number): Exercise => {
+    if (!slots.has(slot)) return x.exercise;
+    if (x.exercise.kind === 'say_he_to_ar') return x.silent ?? sayHeToArAsTypeAr(x.exercise);
+    return x.exercise.kind === 'dialogue' && slot !== open ? (x.silent ?? x.exercise) : x.exercise;
+  };
+  if (dropped.exercises.every((x, slot) => silentOf(x, slot) === x.exercise)) return dropped;
   return {
     ...dropped,
-    exercises: dropped.exercises.map((x, slot) =>
-      slots.has(slot) && x.exercise.kind === 'say_he_to_ar' ? { ...x, exercise: sayHeToArAsTypeAr(x.exercise) } : x,
-    ),
+    exercises: dropped.exercises.map((x, slot) => {
+      const exercise = silentOf(x, slot);
+      if (exercise === x.exercise) return x;
+      const { silent: _silent, ...rest } = x;
+      return { ...rest, exercise };
+    }),
   };
 }
 

@@ -19,6 +19,14 @@ export function feedbackBodyMaxHeight(windowHeight: number): number {
   return Math.min(FEEDBACK_BODY_MAX, Math.round(windowHeight * FEEDBACK_BODY_WINDOW_SHARE));
 }
 
+/** The body's share of the window once the sheet is dragged up by its handle: the title, the button and a strip of the exercise still fit. */
+export const FEEDBACK_BODY_TALL_SHARE = 0.62;
+
+/** The body's height at the top of a drag (Ben, 2026-12-27): all of `content` when it fits, else the tall share of the window. */
+export function feedbackBodyTallHeight(windowHeight: number, content: number): number {
+  return Math.max(feedbackBodyMaxHeight(windowHeight), Math.min(content, Math.round(windowHeight * FEEDBACK_BODY_TALL_SHARE)));
+}
+
 /** What the feedback sheet needs to know to decide on its "correct answer" card. */
 export interface AnswerCardInput {
   kind: string;

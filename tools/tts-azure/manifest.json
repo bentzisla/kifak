@@ -607,7 +607,7 @@
     "ttsText": "رَايِح عَلَا حِيفَا",
     "heTranslit": "רַאיֵח עַלַא חֵיפַא",
     "sources": [
-      "u13.l2#15:type_translit",
+      "u13.l2#15:read_select",
       "u13.l2#4:tip_card"
     ]
   },
@@ -14035,6 +14035,7 @@
     "ttsText": "إِمِّي كَمَان تَرْكَت إِشُّغُول.",
     "heTranslit": "אִמִּי כַּמַאן תַרְכַת אִשֻּׁע'וֹל.",
     "sources": [
+      "u18.l8#1:tip_card",
       "u18.l8#7:dialogue"
     ]
   },

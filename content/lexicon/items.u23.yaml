@@ -169,6 +169,8 @@ items:
         heTranslit: בְּתִאְדְרִי תִּיגִ'י?
   he:
   - "{אתה יכול לבוא?|את יכולה לבוא?}"
+  acceptedVariants:
+  - ممكن تيجي؟
   pos: phrase
   audio: []
   introducedIn: u23.l2

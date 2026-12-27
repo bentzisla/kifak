@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TextProps, StyleSheet } from 'react-native';
+import { Platform, View, Text, TextProps, StyleSheet } from 'react-native';
 import { useAppStore } from '@/data';
 import { useTheme } from './theme';
 import { type, space } from './tokens';
@@ -37,6 +37,14 @@ interface ArabicTextProps extends Omit<TextProps, 'style'> {
   translitColor?: string;
   style?: TextProps['style'];
 }
+
+/**
+ * Ends every start-aligned Arabic line on Android. In a box that takes its width from its text (a chat bubble) the line is
+ * measured and then laid out in that width rounded to whole pixels, and a pixel less wraps the last word to a second line
+ * that is cut off (a learner's report on u35.l5, 2026-12: عندها كتير without كتير). The space is measured with the line but
+ * may hang past its end, so the words always have room to spare.
+ */
+export const LINE_SLACK = Platform.OS === 'android' ? ' ' : '';
 
 // Map sizes to Arabic type styles
 const sizeToArStyle: Record<ArabicSize, keyof typeof type> = {
@@ -146,6 +154,7 @@ export function ArabicText({
         allowFontScaling
       >
         {arText}
+        {centered ? '' : LINE_SLACK}
       </Text>
       {showTranslit && text.heTranslit && (
         <Text

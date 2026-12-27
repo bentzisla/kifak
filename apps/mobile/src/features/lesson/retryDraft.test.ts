@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { retryDraft } from './retryDraft';
+import { filledDraft, retryDraft } from './retryDraft';
 
 describe('retryDraft', () => {
-  it('keeps the right words as typed and drops the marked ones', () => {
+  it('keeps the right words as typed, with an empty place for each marked or missing word', () => {
     expect(
       retryDraft([
         { type: 'same', typed: 'كل', expected: 'كلّ' },
@@ -13,21 +13,27 @@ describe('retryDraft', () => {
         { type: 'same', typed: 'بخير', expected: 'بخير!' },
         { type: 'extra', typed: 'كتير' },
       ]),
-    ).toBe('كل عام بخير');
+    ).toEqual(['كل عام', null, null, 'بخير']);
   });
 
-  it('drops a word split in two or two words run together, to be typed again', () => {
+  it('leaves one place for a word split in two or two words run together', () => {
     expect(
       retryDraft([
         { type: 'same', typed: 'عندي', expected: 'عندي' },
         { type: 'split', typed: 'اربع مية', expected: 'أربعمية' },
         { type: 'joined', typed: 'مابحب', expected: 'ما بحب' },
       ]),
-    ).toBe('عندي');
+    ).toEqual(['عندي', null, null]);
   });
 
   it('is empty without a word comparison or without a right word', () => {
-    expect(retryDraft(undefined)).toBe('');
-    expect(retryDraft([{ type: 'changed', typed: 'a', expected: 'b' }])).toBe('');
+    expect(retryDraft(undefined)).toEqual([]);
+    expect(retryDraft([{ type: 'changed', typed: 'a', expected: 'b' }])).toEqual([]);
+  });
+
+  it('joins the words back into one answer once every place is filled', () => {
+    expect(filledDraft(['كل عام', null, 'بخير'], ['وإنتو '])).toBe('كل عام وإنتو بخير');
+    expect(filledDraft([null, 'بخير', null], ['كيفك', ' '])).toBeUndefined();
+    expect(filledDraft(['كل عام'], [])).toBe('كل عام');
   });
 });

@@ -227,9 +227,10 @@ function Heard({ transcript, marked }: { transcript: string; marked: { word: str
         <AppText variant="heSmall" color="textSecondary">
           שמענו:
         </AppText>
-        <AppText variant="heBody" testID="speech-transcript">
+        {/* The Arabic face, as the marked words under it: in the Hebrew one the phone fell back to its own Arabic font. */}
+        <Text style={[styles.transcript, { color: c.text }]} accessibilityLanguage="ar" testID="speech-transcript">
           {transcript}
-        </AppText>
+        </Text>
       </View>
       {/* One Text with the words as spans: the line breaks are the text's own. A row of separate word views wrapped, but Android
           measured it as one line, so the second line was drawn over the answer under it (Ben's reports 2026-11-13, 2026-11-15
@@ -969,6 +970,7 @@ const styles = StyleSheet.create({
   // The Arabic font with a line height of its own: with the system font Android measured the line too short, and the
   // "try again" line under it was drawn over the marked words (Ben's report 2026-10-26, u10.l9).
   words: { alignSelf: 'stretch', textAlign: 'center', writingDirection: 'rtl', fontFamily: fonts.fontAr[700], fontSize: 20, lineHeight: 34 },
+  transcript: { flexShrink: 1, textAlign: 'center', writingDirection: 'rtl', fontFamily: fonts.fontAr[500], fontSize: 20, lineHeight: 34 },
   mark: { fontFamily: fonts.fontUi[800], fontSize: 16 },
   offLine: { flexDirection: rowFromRight, flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: space.s3 },
   offer: { borderWidth: 1, borderRadius: 16, padding: space.s4, gap: space.s3, alignItems: 'center', alignSelf: 'stretch' },
