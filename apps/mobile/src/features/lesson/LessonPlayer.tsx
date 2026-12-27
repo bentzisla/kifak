@@ -70,7 +70,7 @@ import { AccentProvider, AppText, accentForUnit, Button, Screen, Tag, dismissKey
 
 import { cardRefOf, explainRefOf } from './cardRef';
 import { ExerciseView } from './exercises';
-import { retryDraft } from './retryDraft';
+import { retryDraft, type DraftPart } from './retryDraft';
 import type { ExerciseFooter } from './types';
 import { BarHost, BarLink, BarProvider, TopHost, TopProvider, createBarStore } from './components/BottomBar';
 import { ExerciseEnter } from './components/ExerciseEnter';
@@ -166,8 +166,9 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep, resume }: Props)
     createSession(
       lesson,
       { skipSpeaking: !prefs.micOn, skipListening: !prefs.audioOn },
-      // A deep chapter is played as the tutor wrote it: no warm-up, remedy or transform (ADR 0026 §7).
-      e2ePlain ? { authoredOrder: true } : deep ? { authoredOrder: true, seed: Date.now() } : { ...useAppStore.getState().sessionOptionsFor(lesson), seed: Date.now() },
+      // A deep chapter is played as the tutor wrote it: no warm-up, remedy or transform (ADR 0026 §7). The lexicon only
+      // keeps its new words from being typed.
+      e2ePlain ? { authoredOrder: true } : deep ? { authoredOrder: true, lexicon, seed: Date.now() } : { ...useAppStore.getState().sessionOptionsFor(lesson), seed: Date.now() },
     ),
   );
   const keyboardPadding =
@@ -386,9 +387,9 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep, resume }: Props)
     (exercise: Exercise) => hintSubmitOptions({ exercise, hinted: hintedRef.current, revealed: revealedRef.current, ctx }),
     [ctx],
   );
-  // A typing exercise's wrong answer without its marked words (`retryDraft`), by slot: the field starts with it when the
-  // exercise comes back (re-queued).
-  const wrongTyped = useRef(new Map<number, { text: string; mode: InputMode }>());
+  // A typing exercise's wrong answer with an empty place for each marked word (`retryDraft`), by slot: the exercise starts
+  // with it when it comes back (re-queued).
+  const wrongTyped = useRef(new Map<number, { parts: DraftPart[]; mode: InputMode }>());
   const doSubmit = useCallback(
     (a: Answer | undefined): CheckResult | undefined => {
       const s = sessionRef.current;
@@ -397,8 +398,8 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish, deep, resume }: Props)
       dismissKeyboard();
       const { state, result } = submit(s, a, ctx, { shownAt: shownAt.current, answeredAt: Date.now() }, hintOptions(current(s)!.exercise));
       const slot = current(s)!.slot;
-      const draft = a.kind === 'typed' && result.verdict === 'wrong' ? retryDraft(result.words) : '';
-      if (a.kind === 'typed' && draft !== '') wrongTyped.current.set(slot, { text: draft, mode: a.mode });
+      const draft = a.kind === 'typed' && result.verdict === 'wrong' ? retryDraft(result.words) : [];
+      if (a.kind === 'typed' && draft.length > 0) wrongTyped.current.set(slot, { parts: draft, mode: a.mode });
       else wrongTyped.current.delete(slot);
       sessionRef.current = state;
       submittedRef.current = a;

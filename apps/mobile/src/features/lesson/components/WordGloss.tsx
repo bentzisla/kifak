@@ -4,7 +4,7 @@ import { createContext, useContext, useId, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Button, Icon, fonts, radius, space, type, useTheme } from '@/ui';
+import { AppText, Button, Icon, LINE_SLACK, fonts, radius, space, type, useTheme } from '@/ui';
 
 import { hebrewGlossParts } from '../glossParts';
 import { rowFromRight, textAlignStart } from './layout';
@@ -304,6 +304,7 @@ export function GlossableArabic({
             />
           </Text>
         ))}
+        {align === 'center' ? '' : LINE_SLACK}
       </Text>
       {showTranslit && text.heTranslit ? (
         <AppText

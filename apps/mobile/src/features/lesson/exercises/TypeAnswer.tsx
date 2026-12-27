@@ -1,6 +1,6 @@
 import { resolveGender, translitAnswerable, type InputMode } from '@app/core';
-import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { lexicon, useAppStore } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
@@ -12,7 +12,9 @@ import { AudioButton } from '../components/AudioButton';
 import { CantListenButton } from '../components/CantListenButton';
 import { ListenControls } from '../components/ListenControls';
 import { Prompt, PromptWithSentence } from '../components/Prompt';
+import { rowFromRight } from '../components/layout';
 import { lightHaptic } from '../haptics';
+import { filledDraft, type DraftPart } from '../retryDraft';
 import type { ExerciseProps } from '../types';
 
 interface FieldProps {
@@ -23,10 +25,10 @@ interface FieldProps {
   onAnswerChange: ExerciseProps['onAnswerChange'];
   onSubmit?: () => void;
   /**
-   * What the field starts with when the exercise comes back after a wrong answer: that answer without its marked words
-   * (`retryDraft`), so only the wrong words are typed again (Ben, 2026-11-02).
+   * What the exercise starts with when it comes back after a wrong answer: that answer with an empty place for each marked
+   * word (`retryDraft`), so only the wrong words are typed again (Ben, 2026-11-02). Changing the typing mode starts over.
    */
-  initial?: { text: string; mode: InputMode };
+  initial?: { parts: DraftPart[]; mode: InputMode };
 }
 
 /** The script a typed answer is in: Arabic letters only, Hebrew letters only, or undecided (empty, mixed, digits). */
@@ -47,8 +49,10 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
   // The draft can go in only in a mode this field offers.
   const start = initial && (forcedMode ?? (allowModes ? initial.mode : 'ar')) === initial.mode ? initial : undefined;
   const [mode, setMode] = useState<InputMode>(forcedMode ?? (allowModes ? (start?.mode ?? typingInputMode) : 'ar'));
-  // A trailing space, so the next word typed is a new word.
-  const [text, setText] = useState(start ? `${start.text} ` : '');
+  // With empty places, only they are typed in (`GapLine`). A draft with none (only extra words were marked) goes in the field.
+  const [gaps, setGaps] = useState(start?.parts.includes(null) ? start.parts : undefined);
+  const whole = start && !gaps ? filledDraft(start.parts, []) : undefined;
+  const [text, setText] = useState(whole ?? '');
   const [focused, setFocused] = useState(false);
   // The player lifts its bottom bar above the keyboard only while this field is focused (see ui/keyboardState).
   const keyboard = useKeyboardInput();
@@ -67,7 +71,7 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
   };
   // The draft is an answer like any other: "בדיקה" is enabled at once.
   useEffect(() => {
-    if (start) emit(start.text, start.mode);
+    if (start && whole) emit(whole, start.mode);
     // Once, on mount: the field is re-mounted for each showing of the exercise.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -79,6 +83,7 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
     // The field re-mounts (see its key) and the old one may not report its blur.
     keyboard.onBlur();
     setText('');
+    setGaps(undefined);
     setOffScript(undefined);
     onAnswerChange(undefined);
     lightHaptic();
@@ -105,41 +110,45 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
           ))}
         </Pressable>
       )}
-      <TextInput
-        // Re-mount on mode switch so the platform keyboard (Arabic / Hebrew) re-evaluates.
-        key={mode}
-        testID="typing-input"
-        value={text}
-        editable={!disabled}
-        onChangeText={(t) => {
-          setText(t);
-          emit(t, mode);
-        }}
-        onFocus={() => {
-          setFocused(true);
-          keyboard.onFocus();
-        }}
-        onBlur={() => {
-          setFocused(false);
-          keyboard.onBlur();
-        }}
-        onSubmitEditing={onSubmit}
-        placeholder={mode === 'ar' ? 'הקלדה בערבית' : 'הקלדה בתעתיק עברי'}
-        placeholderTextColor={c.textTertiary}
-        autoCorrect={false}
-        autoCapitalize="none"
-        spellCheck={false}
-        returnKeyType="done"
-        accessibilityLabel={mode === 'ar' ? 'הקלדה בערבית' : 'הקלדה בתעתיק עברי'}
-        accessibilityLanguage={mode === 'ar' ? 'ar' : 'he'}
-        style={[
-          styles.input,
-          mode === 'ar' ? styles.inputAr : styles.inputHe,
-          { backgroundColor: c.bg, color: c.text, borderColor: focused ? c.textTertiary : c.border },
-        ]}
-      />
+      {gaps ? (
+        <GapLine parts={gaps} mode={mode} disabled={disabled} onAnswerChange={onAnswerChange} onSubmit={onSubmit} />
+      ) : (
+        <TextInput
+          // Re-mount on mode switch so the platform keyboard (Arabic / Hebrew) re-evaluates.
+          key={mode}
+          testID="typing-input"
+          value={text}
+          editable={!disabled}
+          onChangeText={(t) => {
+            setText(t);
+            emit(t, mode);
+          }}
+          onFocus={() => {
+            setFocused(true);
+            keyboard.onFocus();
+          }}
+          onBlur={() => {
+            setFocused(false);
+            keyboard.onBlur();
+          }}
+          onSubmitEditing={onSubmit}
+          placeholder={mode === 'ar' ? 'הקלדה בערבית' : 'הקלדה בתעתיק עברי'}
+          placeholderTextColor={c.textTertiary}
+          autoCorrect={false}
+          autoCapitalize="none"
+          spellCheck={false}
+          returnKeyType="done"
+          accessibilityLabel={mode === 'ar' ? 'הקלדה בערבית' : 'הקלדה בתעתיק עברי'}
+          accessibilityLanguage={mode === 'ar' ? 'ar' : 'he'}
+          style={[
+            styles.input,
+            mode === 'ar' ? styles.inputAr : styles.inputHe,
+            { backgroundColor: c.bg, color: c.text, borderColor: focused ? c.textTertiary : c.border },
+          ]}
+        />
+      )}
       {offScript ? (
-        <AppText testID="typing-off-script" accessibilityLiveRegion="polite" variant="heSmall" style={{ textAlign: 'center', color: c.textSecondary, fontFamily: fonts.fontUi[700], fontSize: mkFont(12), lineHeight: mkLine(17) }}>
+        <AppText testID="typing-off-script" accessibilityLiveRegion="polite" variant="heSmall" color="textSecondary" style={styles.offScript}>
           {allowModes
             ? offScript === 'ar'
               ? 'כתבת בערבית, אז נבדוק בערבית'
@@ -150,6 +159,79 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
         </AppText>
       ) : null}
     </View>
+  );
+}
+
+/**
+ * The learner's sentence on its retry: the right words as plain text, and a box where each marked word goes. "Next" moves to
+ * the next box, "Done" checks.
+ */
+function GapLine({ parts, mode, disabled, onAnswerChange, onSubmit }: Pick<FieldProps, 'disabled' | 'onAnswerChange' | 'onSubmit'> & { parts: readonly DraftPart[]; mode: InputMode }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const keyboard = useKeyboardInput();
+  const count = parts.filter((p) => p === null).length;
+  const [typed, setTyped] = useState<string[]>(() => Array.from({ length: count }, () => ''));
+  const [offScript, setOffScript] = useState(false);
+  const [focused, setFocused] = useState<number | undefined>();
+  const inputs = useRef<(TextInput | null)[]>([]);
+  const face = mode === 'ar' ? styles.inputAr : styles.inputHe;
+  // One entry per word, so a long sentence wraps between any two words.
+  let at = 0;
+  const cells = parts.flatMap<{ word: string } | { gap: number }>((p) => (p === null ? [{ gap: at++ }] : p.split(/\s+/).map((word) => ({ word }))));
+  return (
+    <>
+      <View testID="typing-gaps" style={[styles.gapLine, { backgroundColor: c.bg, borderColor: focused === undefined ? c.border : c.textTertiary }]}>
+        {cells.map((cell, i) =>
+          'word' in cell ? (
+            <Text key={i} style={[face, styles.gapWord, { color: c.text }]} accessibilityLanguage={mode === 'ar' ? 'ar' : 'he'}>
+              {cell.word}
+            </Text>
+          ) : (
+            <TextInput
+              key={i}
+              ref={(r) => {
+                inputs.current[cell.gap] = r;
+              }}
+              testID={`typing-gap-${cell.gap}`}
+              value={typed[cell.gap]}
+              editable={!disabled}
+              onChangeText={(t) => {
+                const next = typed.map((v, k) => (k === cell.gap ? t : v));
+                setTyped(next);
+                const whole = filledDraft(parts, next);
+                // A word in the other script than the kept ones is not a wrong answer: "בדיקה" waits and a line says why.
+                const other = next.some((v) => (typedScript(v) ?? mode) !== mode);
+                setOffScript(other);
+                onAnswerChange(whole === undefined || other ? undefined : { kind: 'typed', text: whole, mode });
+              }}
+              onFocus={() => {
+                setFocused(cell.gap);
+                keyboard.onFocus();
+              }}
+              onBlur={() => {
+                setFocused((f) => (f === cell.gap ? undefined : f));
+                keyboard.onBlur();
+              }}
+              onSubmitEditing={() => (cell.gap + 1 < count ? inputs.current[cell.gap + 1]?.focus() : onSubmit?.())}
+              submitBehavior={cell.gap + 1 < count ? 'submit' : 'blurAndSubmit'}
+              returnKeyType={cell.gap + 1 < count ? 'next' : 'done'}
+              autoCorrect={false}
+              autoCapitalize="none"
+              spellCheck={false}
+              accessibilityLabel={count > 1 ? `מילה חסרה ${cell.gap + 1} מתוך ${count}` : 'המילה החסרה'}
+              accessibilityLanguage={mode === 'ar' ? 'ar' : 'he'}
+              style={[face, styles.gap, { width: Math.min(mk(220), Math.max(mk(84), mk(28) + (typed[cell.gap]?.length ?? 0) * mk(12))), color: c.text, backgroundColor: c.primarySoft, borderColor: focused === cell.gap ? c.primary : c.outline }]}
+            />
+          ),
+        )}
+      </View>
+      {offScript ? (
+        <AppText testID="typing-off-script" accessibilityLiveRegion="polite" variant="heSmall" style={styles.offScript} color="textSecondary">
+          {mode === 'ar' ? 'שאר המשפט בערבית, אז גם המילה החסרה בערבית' : 'שאר המשפט בתעתיק, אז גם המילה החסרה בתעתיק'}
+        </AppText>
+      ) : null}
+    </>
   );
 }
 
@@ -216,6 +298,10 @@ const styles = StyleSheet.create({
   halfOn: { shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
   // The mockup's `.typed`: an 18-pt-round box, a 1.5 line, 64 pt tall, the Arabic at 22.
   input: { minHeight: mk(52), borderWidth: 1.5, borderRadius: mkRadius(16), paddingHorizontal: mk(14), paddingVertical: mk(10), writingDirection: 'rtl', textAlign: 'auto' },
+  offScript: { textAlign: 'center', fontFamily: fonts.fontUi[700], fontSize: mkFont(12), lineHeight: mkLine(17) },
+  gapLine: { flexDirection: rowFromRight, flexWrap: 'wrap', alignItems: 'center', columnGap: mk(6), rowGap: mk(6), minHeight: mk(52), borderWidth: 1.5, borderRadius: mkRadius(16), paddingHorizontal: mk(12), paddingVertical: mk(8) },
+  gapWord: { lineHeight: 40, writingDirection: 'rtl' },
+  gap: { height: 48, borderWidth: 1.5, borderStyle: 'dashed', borderRadius: mkRadius(10), paddingHorizontal: mk(6), paddingVertical: 0, writingDirection: 'rtl', textAlign: 'center' },
   inputAr: { fontFamily: type.arM.fontFamily, fontSize: mkFont(22) },
   inputHe: { fontFamily: fonts.fontUi[700], fontSize: mkFont(16) },
 });

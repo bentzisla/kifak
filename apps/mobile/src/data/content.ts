@@ -1,5 +1,5 @@
 import type { CourseBundle, Exercise, Gender, Lesson, LexiconItem } from '@app/content-schema';
-import { heG, knownWordTokens, voicedByAsker, isReadingUnitId, unitIdOfLessonId, type PathStep } from '@app/core';
+import { hasSpokenGender, heG, knownWordTokens, voicedByAsker, isReadingUnitId, unitIdOfLessonId, type PathStep } from '@app/core';
 
 import msaFormsJson from '../../../../generated/content/app-msa-forms.json';
 
@@ -29,13 +29,31 @@ export const bundledUnitIds: readonly string[] = bundled.units.map((u) => u.id);
 /** The bundled course, or (after `applyPacks`) the bundled course with downloaded packs on top. Not yet resolved for gender. */
 let rawCourse: CourseBundle = bundled;
 
+/** The sentences `resolveDeep` put in the masculine for a male learner, as shown (see `isMansSentence`). */
+const mansSentences = new Set<string>();
+
+/**
+ * True for a Hebrew sentence that speaks in the masculine because the learner is a man ("אני לא בטוח"; also one of a
+ * generated review, which asks the lexicon's resolved meaning): `AskBubble` shows a man saying it, not Samira.
+ */
+export function isMansSentence(he: string): boolean {
+  return contentGender === 'm' && mansSentences.has(he);
+}
+
+function resolveString(s: string, g: Gender): string {
+  if (!s.includes('{')) return s;
+  const out = heG(s, g);
+  if (g === 'm' && hasSpokenGender(s)) mansSentences.add(out);
+  return out;
+}
+
 /**
  * Every string with `{masc|fem}` Hebrew resolved for the learner (ADR 0004). A `say_he_to_ar` is first put in the gender
  * of the character pictured asking it (core's `voicedByAsker`, Ben's decision 2026-11-22); what it leaves (an imperative
  * to the learner) is then resolved for the learner like the rest.
  */
 function resolveDeep<T>(node: T, g: Gender): T {
-  if (typeof node === 'string') return (node.includes('{') ? heG(node, g) : node) as T;
+  if (typeof node === 'string') return resolveString(node, g) as T;
   if (Array.isArray(node)) return node.map((v) => resolveDeep(v, g)) as T;
   if (node && typeof node === 'object') {
     const src = isSayHeToAr(node) ? voicedByAsker(node) : node;

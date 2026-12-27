@@ -12,11 +12,12 @@ import { mkFont, mkLine, mkRadius, AppText, ArabicText, mk, useTheme } from '@/u
 const PREVIEW_ITEM = 'c.shu_biddak';
 
 /**
- * The live preview at the top of Settings (the mockup's settings screen): Samira asks a line from the course, and what
- * the learner changes below shows here at once: the address (m/f), the transliteration, the Arabic size and the theme.
+ * The live preview in Settings: Samira asks a line from the course, and the address (m/f), the transliteration, the
+ * Arabic size and the theme show here at once. It sits right under "גודל הערבית", the setting it is looked at for: at the
+ * top of the screen it was out of sight while the size was changed (a learner's report, 2026-12).
  */
 export function SettingsPreview() {
-  const { theme, colorScheme } = useTheme();
+  const { theme } = useTheme();
   const c = theme.colors;
   const gender = useAppStore((s) => s.prefs.addressGender);
   const translit = useAppStore((s) => s.prefs.translit);
@@ -26,7 +27,7 @@ export function SettingsPreview() {
   return (
     <View
       testID="settings-preview"
-      style={{ flexDirection: 'row', alignItems: 'center', gap: mk(10), borderRadius: mkRadius(18), backgroundColor: colorScheme === 'dark' ? c.surface : c.bgSunken, paddingVertical: mk(8), paddingHorizontal: mk(12) }}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: mk(10), borderRadius: mkRadius(14), backgroundColor: c.bg, paddingVertical: mk(8), paddingHorizontal: mk(10), marginBottom: mk(10) }}
     >
       {/* The mockup's `.prev .av`: a round face on sand. */}
       <View style={{ width: mk(40), height: mk(40), borderRadius: mkRadius(20), overflow: 'hidden', backgroundColor: '#EBDCC0' }}>

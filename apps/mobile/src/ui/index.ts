@@ -9,7 +9,7 @@ export { hasInlineArabic, inlineArabicFontSize, lineHeightWithInlineArabic } fro
 
 // Components
 export { AppText } from './AppText';
-export { ArabicText } from './ArabicText';
+export { ArabicText, LINE_SLACK } from './ArabicText';
 export type { ArTextLike } from './ArabicText';
 export { ArchFrame } from './ArchFrame';
 export { Button } from './Button';

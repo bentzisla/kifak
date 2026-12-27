@@ -12,6 +12,14 @@ export type WhatsNewEntry = { version: string; date: string; items: string[] };
  */
 export const whatsNew: WhatsNewEntry[] = [
   {
+    version: '1.11.4',
+    date: '2026-12-27',
+    items: [
+      'מילה חדשה כבר לא מוקלדת בשיעור שמלמד אותה: קודם בוחרים אותה, ומקלידים רק בהמשך',
+      'כשהקלדה חוזרת אחרי טעות, המילים הנכונות נשארות ותיבה ריקה מראה איפה חסרה מילה',
+    ],
+  },
+  {
     version: '1.11.3',
     date: '2026-12-23',
     items: [

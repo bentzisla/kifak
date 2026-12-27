@@ -309,7 +309,7 @@ function transformKind(ex: Exercise, levels: Record<Skill, ChallengeLevel>, ctx:
 export interface TransformOptions {
   /**
    * Keep a choice a choice: a `translate_select` / `listen_select` is not turned into typing and a `tile_build` keeps its
-   * tiles (they may still be halved). Set for the first exercise where the learner picks a new word (`transformLesson`).
+   * tiles (they may still be halved). Set where the learner picks a new word of the lesson (`transformLesson`).
    */
   keepChoice?: boolean;
 }
@@ -333,7 +333,7 @@ export function transformExercise(
   };
 }
 
-// ---- pick before recall (Ben, 2026-11-27) --------------------------------------------------------
+// ---- a new word is picked, not typed (Ben, 2026-11-27, 2026-12-27) --------------------------------------------------------
 
 /**
  * The kinds where the learner picks the Arabic, or its meaning, among what is on screen: the validator's SELECTION_KINDS
@@ -390,46 +390,50 @@ function pickedArabic(ex: Exercise, lexicon: Record<string, LexiconItem>): { tex
   }
 }
 
-/** The items of `newIds` the learner picks in `ex` (by id, by the whole text, or inside a sentence). */
-function pickedNewItems(ex: Exercise, newIds: ReadonlySet<ItemId>, lexicon: Record<string, LexiconItem>): ItemId[] {
-  if (!PICK_KINDS.has(ex.kind) && ex.kind !== 'dialogue') return [];
-  const { texts, ids } = pickedArabic(ex, lexicon);
-  const found = new Set<ItemId>(ids);
-  itemsForArabic(texts, lexicon).forEach((id) => found.add(id));
+/** The items of `newIds` that `texts` have: as a whole text, or inside a sentence. */
+export function newItemsIn(texts: readonly string[], newIds: ReadonlySet<ItemId>, lexicon: Record<string, LexiconItem>): ItemId[] {
+  const found = new Set<ItemId>(itemsForArabic(texts, lexicon));
   for (const t of texts) for (const id of constituentMatches(t, lexicon).keys()) found.add(id);
   return [...found].filter((id) => newIds.has(id));
 }
 
+/** The words and chunks among a lesson's `newItems`: grammar items and frames are patterns, not something to type. */
+export function newWordIds(newItems: readonly ItemId[] | undefined, lexicon: Record<string, LexiconItem>): ReadonlySet<ItemId> {
+  return new Set(
+    (newItems ?? []).filter((id) => {
+      const kind = lexicon[id]?.kind;
+      return kind === 'word' || kind === 'chunk';
+    }),
+  );
+}
+
+/** The items of `newIds` the learner picks in `ex` (by id, by the whole text, or inside a sentence). */
+function pickedNewItems(ex: Exercise, newIds: ReadonlySet<ItemId>, lexicon: Record<string, LexiconItem>): ItemId[] {
+  if (!PICK_KINDS.has(ex.kind) && ex.kind !== 'dialogue') return [];
+  const { texts, ids } = pickedArabic(ex, lexicon);
+  return [...new Set([...ids.filter((id) => newIds.has(id)), ...newItemsIn(texts, newIds, lexicon)])];
+}
+
 /** `transformLesson`'s context: the lexicon, and the new items of the lesson being played. */
 export interface LessonTransformContext extends TransformContext {
-  /** The lesson's `newItems`; its words and chunks are picked before they are typed. */
+  /** The lesson's `newItems`; its words and chunks are picked, never typed. */
   newItems?: readonly ItemId[];
 }
 
 /**
- * `transformExercise` over a lesson's exercises in the order they are played, keeping Ben's rule (2026-11-27, a validator
- * error for authored content): in the lesson that introduces a word, the learner picks it (a choice, a match, tiles)
- * before typing or saying it from memory. The first exercise where the learner would pick a new word or chunk of
- * `ctx.newItems` keeps its choice (`keepChoice`), so a challenge level never turns it into a dictation or a typed answer
- * (Ben's report on u21.l12, 2026-12-19: the first listen_select of واطي became a dictation). Later ones are transformed
- * as usual. Grammar items and frames are patterns, not something to pick, and are not checked.
+ * `transformExercise` over a lesson's exercises, keeping Ben's rule: a word or chunk the lesson introduces (`ctx.newItems`)
+ * is not typed in that lesson. An exercise where the learner picks one keeps its choice or its tiles (`keepChoice`) at
+ * every challenge level. Ben first asked that a new word be picked before it is typed (2026-11-27), and on 2026-12-27
+ * that it not be typed at all in the lesson that teaches it: a second `listen_select` of the word used to become a
+ * dictation. What the lesson itself authors as typing is handled by `NewWordTyping` (engine/new-word-typing).
  */
 export function transformLesson(
   exercises: readonly Exercise[],
   levels: Record<Skill, ChallengeLevel>,
   ctx: LessonTransformContext,
 ): TransformResult[] {
-  const newIds = new Set(
-    (ctx.newItems ?? []).filter((id) => {
-      const kind = ctx.lexicon[id]?.kind;
-      return kind === 'word' || kind === 'chunk';
-    }),
+  const newIds = newWordIds(ctx.newItems, ctx.lexicon);
+  return exercises.map((ex) =>
+    transformExercise(ex, levels, ctx, { keepChoice: newIds.size > 0 && pickedNewItems(ex, newIds, ctx.lexicon).length > 0 }),
   );
-  const picked = new Set<ItemId>();
-  return exercises.map((ex) => {
-    const own = newIds.size > 0 ? pickedNewItems(ex, newIds, ctx.lexicon) : [];
-    const result = transformExercise(ex, levels, ctx, { keepChoice: own.some((id) => !picked.has(id)) });
-    if (newIds.size > 0) pickedNewItems(result.exercise, newIds, ctx.lexicon).forEach((id) => picked.add(id));
-    return result;
-  });
 }

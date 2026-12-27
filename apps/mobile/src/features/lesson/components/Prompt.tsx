@@ -1,6 +1,7 @@
 import { sayAskerOf } from '@app/core';
 import { Image, View } from 'react-native';
 
+import { isMansSentence } from '@/data';
 import { characterImages } from '@/features/characters/art';
 import { mkFont, mkLine, mkRadius,  fonts, mk, mockBg2, useTheme } from '@/ui';
 
@@ -46,7 +47,8 @@ export function PromptWithSentence({ instruction, sentence }: { instruction: str
  * The mockup's sentence-builder heading (`.ask` + `.instr`): the guide's round face beside a speech bubble that holds the
  * authored Hebrew sentence (it keeps its tap-a-word gloss), and the instruction under it in heavy type. Ben approved the
  * bubble so a build exercise "feels like a conversation, not a test". Samira is the guide; a sentence that speaks to her
- * by name comes from Abu Samir instead, so she never asks herself how she is (core's `sayAskerOf`). A `say_he_to_ar`
+ * by name comes from Abu Samir instead, so she never asks herself how she is (core's `sayAskerOf`), and so does one that
+ * is in the masculine for a male learner (`isMansSentence`). A `say_he_to_ar`
  * reaches here already in the asker's gender (core's `voicedByAsker`, Ben's decision 2026-11-22).
  */
 export function AskBubble({
@@ -64,7 +66,7 @@ export function AskBubble({
   testID?: string;
 }) {
   const { theme, colorScheme } = useTheme();
-  const face = characterImages(sayAskerOf(sentence).character, 'idle')?.head;
+  const face = characterImages(isMansSentence(sentence) ? 'abu_samir' : sayAskerOf(sentence).character, 'idle')?.head;
   const faceSize = small ? mk(40) : mk(46);
   return (
     <View style={{ alignSelf: 'stretch', gap: mk(12) }}>

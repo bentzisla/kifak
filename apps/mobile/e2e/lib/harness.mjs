@@ -212,6 +212,22 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
   // ADR 0008 §4 (2026-10-20): a long answer (here: more than 5 words, the word half of LONG_ANSWER) is never turned into typing.
   const answerWords = (ar) => ar.replace(/[.,!?؟،:;"()\-–—]/g, ' ').split(/\s+/).filter(Boolean).length;
   const mustKeepSupport = (tag, ar) => { if (answerWords(ar) > 5) throw new Error(`${tag}: a long answer was turned into typing`); };
+  // A word is never typed in the lesson that introduces it (core `NewWordTyping`): an authored typing exercise of one is
+  // played as tiles or as a choice of the Arabic heard / asked for, or of the meaning of the Arabic shown.
+  async function pickedInstead(tag, ar) {
+    if (await visible('typing-input')) return false;
+    state.transformed.push(tag + ' -> picking');
+    if (await visible('tile-0')) await tiles(ar);
+    else {
+      const texts = await optionTexts();
+      const meanings = lexiconByArabic(ar).flatMap((it) => it.he.map(shownHe));
+      const at = texts.findIndex((t) => strip(t) === strip(ar) || meanings.includes(t));
+      if (at < 0) throw new Error(`${tag}: no option for ${ar} in ${texts.join(' | ')}`);
+      await click('option-' + at);
+    }
+    await click('check');
+    return true;
+  }
   async function playExercise(lesson, ei, ex) {
     const tag = `${lesson.id}#${ei} ${ex.kind}`;
     await noteReveal();
@@ -229,10 +245,13 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
         else { await tiles(rg(ex.answer).ar); await click('check'); }
         break;
       case 'tile_build_he': await tiles(ex.answerHe); await click('check'); break;
-      case 'type_translit': await p.getByTestId('typing-input').fill(ex.answers[0]); await pause(); await click('check'); break;
+      case 'type_translit':
+        if (await pickedInstead(tag, rg(ex.prompt).ar)) break;
+        await p.getByTestId('typing-input').fill(ex.answers[0]); await pause(); await click('check'); break;
       case 'type_ar': case 'listen_type': {
         const ans = ex.kind === 'type_ar' && ex.answersByGender?.[G] ? ex.answersByGender[G][0] : ex.answers[0];
-        await typeArabic(ans); break;
+        if (!(await pickedInstead(tag, ans))) await typeArabic(ans);
+        break;
       }
       case 'match_pairs': for (let i = 0; i < ex.pairs.length; i++) { await click('pair-ar-' + i); await click('pair-he-' + i); } break;
       case 'speak': case 'speak_respond': await click('self-ok'); break;

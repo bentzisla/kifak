@@ -156,7 +156,10 @@ describe('createSession with challenge levels', () => {
         const opts = { levels: uniform(3), lexicon: bundle.lexicon };
         const s = createSession(lesson, open, opts);
         if (lesson.type === 'real_life' || lesson.type === 'story') {
-          expect(s.exercises.map((x) => x.exercise), lesson.id).toEqual(lesson.exercises.map(asPlayed));
+          // Only a new word that would be typed is replaced (Ben, 2026-12-27), which is no challenge transform.
+          const own = s.exercises.filter((x) => x.originalKind === undefined);
+          expect(own.map((x) => x.exercise), lesson.id).toEqual(own.map((x) => asPlayed(lesson.exercises[x.authoredIndex]!)));
+          expect(s.exercises, lesson.id).toHaveLength(lesson.exercises.length);
           untouchedSlots += s.exercises.length;
           continue;
         }
