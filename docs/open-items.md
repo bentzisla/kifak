@@ -41,6 +41,7 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | u17.l5 dialogue | "More than two speakers in the story." | Not reproduced in current content; watch. |
 | u22.l5 type_ar #11 (1.9.16, marked_wrong) | The learner's word order for "פעם היו כאן הרבה אנשים" (also typed نس for ناس). | Native check N4. |
 | u32.l4 type_ar #15 (1.10.48, marked_wrong) | لازم تجي نص الساعة قبل الموعد for "צריך לבוא חצי שעה לפני התור". | Native check N10. |
+| u35.l8 tile_build #10 (1.11.3, other) | The object first: العلبة دوّرت عليها بكلّ البيت. The confusing marking is fixed in 1.11.5; whether the sentence is also right is open. | Native check N19. |
 | u09.l9 listen_type #1 (1.10.44, other) | "The explanation could be better." The card has a link to the previous explanation; unclear which text is meant. | Ask Ben which explanation. |
 | u29.l3 dialogue #12 (1.10.7, display, ×2) | "The window does not fit" and "why is there an ✕ on the right answer?" (no screenshot). | Not reproduced on 1.10.51 (the choice marks moved off the text then); watch. |
 | review say_he_to_ar "כן" (1.10.88, stuck) | The recognizer returned nothing for `آه`. "אמרתי נכון" was still offered. | Watch: a one-syllable word; no fix in the matcher. |

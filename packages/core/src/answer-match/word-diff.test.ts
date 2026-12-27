@@ -97,3 +97,27 @@ describe('wordDiff: the letters of a changed word (learner report 2026-12-20, "m
     expect(whole('كبيرة', 'كتير')).not.toHaveProperty('letters');
   });
 });
+
+describe('wordDiff: a word out of place (learner report 2026-12-27, u35.l8)', () => {
+  it('keeps the right words and marks the moved one, instead of replacing every word by the next', () => {
+    expect(wordDiff('العلبة دوّرت عليها بكلّ البيت', 'دوّرت على العلبة بكلّ البيت.', 'ar')).toEqual([
+      { type: 'extra', typed: 'العلبة', moved: true },
+      { type: 'same', typed: 'دوّرت', expected: 'دوّرت' },
+      expect.objectContaining({ type: 'changed', typed: 'عليها', expected: 'على' }),
+      { type: 'missing', expected: 'العلبة', moved: true },
+      { type: 'same', typed: 'بكلّ', expected: 'بكلّ' },
+      { type: 'same', typed: 'البيت', expected: 'البيت.' },
+    ]);
+  });
+
+  it('two words swapped are one word out of place', () => {
+    const d = wordDiff('قهوة بدي', 'بدي قهوة', 'ar')!;
+    expect(d.filter((w) => w.type === 'same')).toHaveLength(1);
+    expect(d.filter((w) => 'moved' in w)).toHaveLength(2);
+  });
+
+  it('never takes more edits to keep a right word, and an extra or a missing word alone is not moved', () => {
+    expect(wordDiff('بدي شاي', 'بدي قهوة', 'ar')!.map((w) => w.type)).toEqual(['same', 'changed']);
+    expect(wordDiff('بدي قهوة قهوة', 'بدي قهوة', 'ar')!.some((w) => 'moved' in w)).toBe(false);
+  });
+});
