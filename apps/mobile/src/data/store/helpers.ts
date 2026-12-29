@@ -5,7 +5,7 @@ import {
   adaptiveGoalXp,
   addLocalDays,
   daysEndingOn,
-  isDue,
+  dueToReview,
   PACE_LOOKBACK_DAYS,
   reviewPressure as coreReviewPressure,
   toLocalDay,
@@ -16,7 +16,7 @@ import {
 } from '@app/core';
 import { getCalendars } from 'expo-localization';
 
-import { course } from '../content';
+import { course, lexicon } from '../content';
 import { importanceOfId } from '../importance';
 import { reviewStatesOf } from '../reviewable';
 import { type LessonProgress, type ProgressRepo, type UserPrefs } from '../repo';
@@ -81,7 +81,7 @@ export async function loadRecentXpDays(r: ProgressRepo, now: Date): Promise<numb
 export type CardSnapshot = {
   /** Every card by item id. Internal: `sessionOptionsFor` picks the warm-up from it; screens should not select it. */
   cards: Record<string, CardJson>;
-  /** Cards due at `now`, of the items a review can test (`reviewStatesOf`). */
+  /** Cards due at `now`, of the items a review can test (`reviewStatesOf`); a word inside a due chunk counts once, in it (`dueToReview`, ADR 0037 §4). */
   dueCount: number;
   /** Importance-weighted due count (`reviewPressure`, ADR 0008 §2). */
   reviewPressure: number;
@@ -98,11 +98,11 @@ export function statesOf(cards: Record<string, CardJson>): ItemState[] {
 
 export function snapshotOf(cards: Record<string, CardJson>, now: Date): CardSnapshot {
   const states = statesOf(cards);
-  const reviewable = reviewStatesOf(cards);
+  const due = dueToReview(reviewStatesOf(cards), now, lexicon);
   return {
     cards,
-    dueCount: reviewable.filter((s) => isDue(s.card, now)).length,
-    reviewPressure: coreReviewPressure(reviewable, now, importanceOfId),
+    dueCount: due.length,
+    reviewPressure: coreReviewPressure(due, now, importanceOfId),
     learnedCount: states.length,
     cardStability: Object.fromEntries(states.map((s) => [s.itemId, s.card.stability])),
   };

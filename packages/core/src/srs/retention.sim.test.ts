@@ -172,7 +172,7 @@ function printTable(title: string, next: Record<Importance, TierStats>, old: Rec
 }
 
 describe('retention simulation (365 days, 120 items, 24 per tier)', { timeout: 30_000 }, () => {
-  it('daily cap 40: tier-1 words stay above 0.90 and beat the "most overdue" baseline, tier 5 is still reviewed', () => {
+  it('daily cap 40: tier-1 words stay above 0.90 and keep the level of the "most overdue" baseline, tier 5 is still reviewed', () => {
     // Every seed must satisfy the assertions, so the result is not a lucky draw. The table is for the first seed.
     SEEDS.forEach((seed, i) => {
       const next = simulate('new', 40, seed);
@@ -180,11 +180,13 @@ describe('retention simulation (365 days, 120 items, 24 per tier)', { timeout: 3
       if (i === 0) printTable('daily cap 40', next, old);
 
       expect(next[1].meanR).toBeGreaterThanOrEqual(0.9);
-      expect(next[1].meanR).toBeGreaterThan(old[1].meanR);
+      // ADR 0037 §5: with known cards from 90 days most of the 60-day refreshes are gone for both policies, and tier 1 keeps
+      // the baseline's level (0.969 against 0.971 on one seed), well above its target of 0.93.
+      expect(next[1].meanR).toBeGreaterThan(old[1].meanR - 0.005);
       expect(next[5].meanR).toBeGreaterThanOrEqual(0.6);
       expect(next[5].reviews).toBeGreaterThan(0);
-      // With spare capacity the 60-day refresh (ADR 0009) lifts rare words to about the level of everyday ones, so
-      // the tiers only have to stay level here; the overloaded test below checks that everyday words win when it matters.
+      // Spare capacity lifts rare words towards everyday ones, so the tiers only have to stay in order here; the overloaded
+      // test below checks that everyday words win when it matters.
       expect(next[1].meanR).toBeGreaterThan(next[5].meanR - 0.005);
     });
   });
@@ -373,8 +375,9 @@ describe('mixed grade model (decision D10: one update a day, weak evidence never
       expect(d10.tier1TrueR).toBeGreaterThanOrEqual(0.9);
       // ADR 0037 §1: a known card is no longer pulled back every 60 days. Without lessons D10's honest difficulty makes more
       // cards known than "before" (whose cards end at the maximum difficulty), so it reviews about half as often and true R
-      // settles near 0.96 instead of 0.99: still above every tier's target (0.93 at most).
-      expect(d10.trueR).toBeGreaterThanOrEqual(Math.min(before.trueR - 0.01, 0.95));
+      // settles near 0.95 instead of 0.98 (0.948-0.954 over the seeds since §5 made known cards of 90 days): still above every
+      // tier's target (0.93 at most).
+      expect(d10.trueR).toBeGreaterThanOrEqual(Math.min(before.trueR - 0.01, 0.94));
       // Same-day credits no longer push due dates out, so Practice reviews a little more often; it stays within 15%.
       expect(d10.reviews).toBeLessThanOrEqual(before.reviews * 1.15);
     });

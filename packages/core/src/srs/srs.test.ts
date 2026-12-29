@@ -70,7 +70,7 @@ describe('fsrs adapter', () => {
     expect(isDue(c, new Date(last + 59 * 86_400_000))).toBe(false);
     expect(isDue(c, new Date(last + 60 * 86_400_000))).toBe(c.stability < KNOWN_MIN_STABILITY_DAYS || c.reps < KNOWN_MIN_REPS);
   });
-  it('ADR 0037 §1: a known card (stability >= 180 days, >= 5 graded days) is not due by the 60-day rule, only by FSRS', () => {
+  it('ADR 0037 §1, §5: a known card (stability >= 90 days, >= 4 graded days) is not due by the 60-day rule, only by FSRS', () => {
     const at = (d: number) => new Date(t0.getTime() + d * 86_400_000);
     const card = (stability: number, reps: number, dueDay: number): CardJson => ({
       ...review(newCard(t0), 'good', t0),
@@ -79,14 +79,14 @@ describe('fsrs adapter', () => {
       due: at(dueDay).toISOString(),
     });
     // Due by FSRS far ahead, unseen for 90 days.
-    expect(isKnown(card(200, 5, 400))).toBe(true);
-    expect(isDue(card(200, 5, 400), at(90))).toBe(false);
-    expect(isDue(card(200, 5, 400), at(400))).toBe(true);
+    expect(isKnown(card(90, 4, 400))).toBe(true);
+    expect(isDue(card(90, 4, 400), at(90))).toBe(false);
+    expect(isDue(card(90, 4, 400), at(400))).toBe(true);
     // Not known: too few graded days, or not stable enough. The 60-day rule holds.
-    expect(isKnown(card(200, 4, 400))).toBe(false);
-    expect(isDue(card(200, 4, 400), at(90))).toBe(true);
-    expect(isKnown(card(179, 9, 400))).toBe(false);
-    expect(isDue(card(179, 9, 400), at(60))).toBe(true);
+    expect(isKnown(card(200, 3, 400))).toBe(false);
+    expect(isDue(card(200, 3, 400), at(90))).toBe(true);
+    expect(isKnown(card(89, 9, 400))).toBe(false);
+    expect(isDue(card(89, 9, 400), at(60))).toBe(true);
   });
   it('hard lands between again and good', () => {
     const learned = review(review(newCard(t0), 'good', t0), 'good', days(1));

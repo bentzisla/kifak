@@ -3,7 +3,7 @@ import { sectionBoundary, sectionRefreshGate, unusedItems, type PathStep, type S
 import { course } from '../content';
 import { importanceOfId } from '../importance';
 import { reviewStatesOf } from '../reviewable';
-import { reviewableOf } from './buildReview';
+import { foldRiderIds, reviewableOf } from './buildReview';
 import type { AppState } from './types';
 
 /*
@@ -72,7 +72,8 @@ function compute(state: SectionRefreshInput, now: Date): SectionRefreshState {
     lessonCompletedAt: Object.values(lessonProgress).map((p) => p.completedAt),
     importanceOf: importanceOfId,
   });
-  const items = reviewableOf(state, cards, unused.map((s) => s.itemId), now);
+  // A word inside an unused chunk is refreshed by the chunk's exercise (ADR 0037 §4).
+  const items = foldRiderIds(cards, reviewableOf(state, cards, unused.map((s) => s.itemId), now));
   const gate = sectionRefreshGate({ steps, nextIndex: path.nextIndex, sectionOf: sectionOfUnit, refreshed, count: items.length });
   return gate.kind === 'open' ? OPEN : { gate, items };
 }

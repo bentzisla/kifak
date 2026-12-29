@@ -1,5 +1,5 @@
 import { lessonOrder, type Lesson } from '@app/content-schema';
-import { PRACTICE_MAX_ITEMS, buildReviewLesson, isReviewableItem, isUnlearned, leechItems, metItems, missedItems, partnersOf, testedItemsOfEveryAnswer, type CardJson, type ConfusionPair } from '@app/core';
+import { PRACTICE_MAX_ITEMS, buildReviewLesson, foldRiders, isReviewableItem, isUnlearned, leechItems, metItems, missedItems, partnersOf, testedItemsOfEveryAnswer, type CardJson, type ConfusionPair } from '@app/core';
 
 import { course, lexicon } from '../content';
 import { playedLessons, statesOf, today } from './helpers';
@@ -94,9 +94,19 @@ export function reviewableOf(state: ReviewBuildState, cards: Record<string, Card
   return ranked.filter((id) => tested.has(id));
 }
 
+/**
+ * `ids` (most urgent first) with every word inside another of them folded into it (`foldRiders`, ADR 0037 §4): the chunk's
+ * exercise reviews the word too, so the word takes no place of its own, and the chunk takes the place of its most urgent
+ * member. Ids without a card (missed words) are not folded and come first.
+ */
+export function foldRiderIds(cards: Record<string, CardJson>, ids: readonly string[]): string[] {
+  const states = ids.flatMap((itemId) => (Object.hasOwn(cards, itemId) ? [{ itemId, card: cards[itemId]! }] : []));
+  return [...ids.filter((id) => !Object.hasOwn(cards, id)), ...foldRiders(states, lexicon).map((s) => s.itemId)];
+}
+
 /** `buildReview` for the first `PRACTICE_MAX_ITEMS` of `ranked` that get an exercise (`reviewableOf`). */
 export function buildReviewOfFirst(state: ReviewBuildState, cards: Record<string, CardJson>, ranked: readonly string[], now: Date): Lesson {
-  return buildReview(state, cards, reviewableOf(state, cards, ranked, now).slice(0, PRACTICE_MAX_ITEMS), now);
+  return buildReview(state, cards, foldRiderIds(cards, reviewableOf(state, cards, ranked, now)).slice(0, PRACTICE_MAX_ITEMS), now);
 }
 
 /**

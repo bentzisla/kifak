@@ -3,6 +3,7 @@ import type { ImportanceOf } from '../srs/importance';
 import { pickWarmupItems } from '../srs/neglect';
 import { PRACTICE_MAX_ITEMS, type ItemState } from '../srs/practice';
 import { buildReviewLesson } from './review';
+import { foldRiders } from './riders';
 
 /** Interleaving (ADR 0008 §3): a lesson opens with at most this many due review exercises. */
 export const WARMUP_MAX_EXERCISES = 3;
@@ -48,7 +49,7 @@ export interface PickWarmupInput {
  * Interleaved warm-up for the start of a lesson (ADR 0008 §3, ADR 0012 §4): up to `max` exercises that review the
  * most neglected due items. The items are the top `max` by `pickWarmupItems` (due, or never graded since their intro
  * and `WARMUP_UNTESTED_AFTER_LESSONS` lessons old; never a mastered one; ranked by the flattened tier weight x
- * `(1 - R(now))` x the neglect factor); the exercises come from `buildReviewLesson` with one exercise per item,
+ * `(1 - R(now))` x the neglect factor; a word inside a picked chunk rides in it, `foldRiders`, ADR 0037 §4); the exercises come from `buildReviewLesson` with one exercise per item,
  * authored ones from the played `lessons` first and a generated single-item exercise (`generateItemExercise`) when an
  * item has none. No intro cards, no leech re-teaching. An exercise that tests several picked items covers them all, so
  * there can be fewer exercises than items. Returns `[]` when nothing is eligible. Pure and deterministic for a given input.
@@ -62,7 +63,8 @@ export function pickWarmup(input: PickWarmupInput): Exercise[] {
   if (!(max > 0)) return [];
   // A never-introduced item is not warmed up (its first review shows its intro card, ADR 0019 §4).
   const eligible = notIntroduced && notIntroduced.size > 0 ? states.filter((s) => !notIntroduced.has(s.itemId)) : states;
-  const picked = pickWarmupItems(eligible, now, max, { importanceOf, lessonCompletedAt });
+  // ADR 0037 §4: a word inside a chunk that is also picked rides in the chunk's exercise and takes no place of its own.
+  const picked = foldRiders(pickWarmupItems(eligible, now, PRACTICE_MAX_ITEMS, { importanceOf, lessonCompletedAt }), lexicon).slice(0, max);
   if (picked.length === 0) return [];
   const stability = new Map(picked.map((s) => [s.itemId, s.card.stability]));
   const review = buildReviewLesson({
