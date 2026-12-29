@@ -112,11 +112,11 @@ describe('isMastered (ADR 0012 §1)', () => {
     // Audit SRS-03: lapses never go down, so a leech is one only while its stability is under 21 days.
     expect(isMastered({ ...strong, lapses: LEECH_LAPSES, stability: 500, due: at(400).toISOString() }, at(10))).toBe(true);
     expect(isMastered({ ...strong, lapses: LEECH_LAPSES - 1, stability: 500, due: at(400).toISOString() }, at(10))).toBe(true);
-    const unseen = { ...strong, stability: 150, due: at(400).toISOString() };
+    const unseen = { ...strong, stability: 80, due: at(400).toISOString() };
     expect(isMastered(unseen, at(10 + MAX_UNSEEN_DAYS - 1))).toBe(true);
     expect(isDue(unseen, at(10 + MAX_UNSEEN_DAYS))).toBe(true);
     expect(isMastered(unseen, at(10 + MAX_UNSEEN_DAYS))).toBe(false);
-    // ADR 0037 §1: a known card (stability >= 180 days) is not due by the 60-day rule, so it stays mastered.
+    // ADR 0037 §1, §5: a known card (stability >= 90 days) is not due by the 60-day rule, so it stays mastered.
     const known = { ...strong, stability: 500, due: at(400).toISOString() };
     expect(isDue(known, at(10 + MAX_UNSEEN_DAYS))).toBe(false);
     expect(isMastered(known, at(10 + MAX_UNSEEN_DAYS))).toBe(true);

@@ -49,7 +49,8 @@ describe('unusedItems (ADR 0009 §3)', () => {
     });
 
     it('refreshes a mastered item again once the 60-day rule makes it due (it is then not mastered)', () => {
-      const states = [card('w.known', 8, 150)];
+      // Stability below the known threshold (90 days, ADR 0037 §5): a known card is not due by the 60-day rule.
+      const states = [card('w.known', 8, 80)];
       expect(unusedItems(states, day(MAX_UNSEEN_DAYS - 1), { lessonCompletedAt: [], importanceOf: tier3 })).toEqual([]);
       expect(unusedItems(states, day(MAX_UNSEEN_DAYS), { lessonCompletedAt: [], importanceOf: tier3 }).map((s) => s.itemId)).toEqual(['w.known']);
     });

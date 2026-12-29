@@ -39,8 +39,9 @@ export const DAY_MS = 86_400_000;
  * Raised whenever replaying the same event log gives other cards (`deriveCards`): the app then rebuilds its cards from the log
  * once (`rescheduleIfOutdated` in the app). 2 (1.10.84): a legacy plain `hard` keeps the difficulty (`LEGACY_HARD_BEFORE`).
  * 3 (1.10.86): a merged item's history counts for its target (`MERGED_ITEMS`). 4 (ADR 0037 §2): tier 1 schedules towards 0.93.
+ * 5 (ADR 0037 §5): a known card is one of 90 days and 4 graded days (a recognition `hard` moves a card only when it is due).
  */
-export const SCHEDULE_VERSION = 4;
+export const SCHEDULE_VERSION = 5;
 /** From this stability a miss only in recognition exercises is weak evidence (`review`); below it, a plain `again`. */
 export const WEAK_MISS_STABILITY_DAYS = 7;
 const RATINGS = { again: Rating.Again, hard: Rating.Hard, good: Rating.Good, easy: Rating.Easy } as const;
@@ -170,9 +171,12 @@ export const MAX_UNSEEN_DAYS = 60;
  * ADR 0037 §1: a **known** card (stability of at least `KNOWN_MIN_STABILITY_DAYS`, at least `KNOWN_MIN_REPS` graded days) is
  * held so well that the 60-day rule no longer applies to it: FSRS alone brings it back, by then months and then years apart.
  * A lapse drops the stability to days, so a known card that is forgotten stops being known at once. Nothing is stored.
+ * 180 days and 5 graded days until ADR 0037 §5 (Ben, 2026-12-29): most cards the 60-day rule still brought back had a
+ * stability of 60-180 days or only 4 graded days, and were at 90% or more when they came back. 4 is the mastered card's
+ * `MASTERY_MIN_REPS`, so a known card that is not due is mastered.
  */
-export const KNOWN_MIN_STABILITY_DAYS = 180;
-export const KNOWN_MIN_REPS = 5;
+export const KNOWN_MIN_STABILITY_DAYS = 90;
+export const KNOWN_MIN_REPS = 4;
 
 export function isKnown(card: CardJson): boolean {
   return card.state === State.Review && card.stability >= KNOWN_MIN_STABILITY_DAYS && card.reps >= KNOWN_MIN_REPS;
