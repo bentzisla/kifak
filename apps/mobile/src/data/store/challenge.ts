@@ -13,6 +13,7 @@ import {
   pickWarmup,
   remedyCardsOf,
   remedySlotOf,
+  dueToReview,
   reviewPressure,
   stepIdOf,
   unitIdOfLessonId,
@@ -95,7 +96,7 @@ export const createChallengeSlice: StateCreator<AppState, [], [], ChallengeSlice
         lessonCompletedAt: Object.values(lessonProgress).map((p) => p.completedAt),
         contrasts: contrastPartners,
         // ADR 0019 §2: 3 exercises for a light queue, up to 8 for a heavy one.
-        max: warmupSizeFor(reviewPressure(states, now, importanceOfId)),
+        max: warmupSizeFor(reviewPressure(dueToReview(states, now, lexicon), now, importanceOfId)),
         reintroduce: new Set(states.filter((s) => isUnlearned(s.card)).map((s) => s.itemId)),
       });
     }

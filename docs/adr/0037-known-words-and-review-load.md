@@ -22,6 +22,10 @@ Most due items are not forgotten: at their due date they are at 90–95%. On day
 
 In the simulation (three lessons and one review a day) 1–3 together lower the peak from 373 to 277 and the queue on day 365 from 29 to 1; with no Practice at all, 1 alone lowers day 365 from 757 to 188.
 
+## Amendments
+
+- *2026-12-29, Ben (project thread "לוודא שהחזרות לא מיותרות"): "וודא שהוא לא מחשיב משפט של שני מילים כ-3 דברים שדורשים חזרה".* **§4. A word inside a waiting chunk rides in it.** An item whose Arabic is inside another item's in every form it is shown in (كلّ and يوم inside كلّ يوم, ما في inside ما في ولا إشي; `itemsInside`, the matching constituent credit uses) is graded by every exercise on the bigger item. While both are due, the bigger one stands for both (`foldRiders`, `dueToReview`, `packages/core/src/practice/riders.ts`): the word is not counted in the due count, the review pressure or the size of a Practice review; it takes no place of its own in a Practice review, a review step, a section refresh or a warm-up; and the chunk takes the place of its most urgent member. A leech or an item never recalled yet keeps its own place (it is re-taught with its intro card), and two items with the same Arabic count once. Nothing is stored and no card changes: the word is graded by the chunk's exercise as before. In a simulation of the real course (u01–u35, three lessons and one review a day, 200 days) the chunk and its words are rarely due together, since the words are also graded in other sentences: 0–2 of about 100 due items with every answer right, 10–17 of about 450 with one answer in seven wrong. In the reviews, 146 of the 157 words that rode in a chunk were graded by it (all of them with every answer right; the rest were inside a chunk answered wrong, which grades no word the answer does not blame, decision D10).
+
 ## Considered and rejected
 
 - **An "easy for me" button** after a correct answer (FSRS `easy`): Ben rejected it: the app should not rely on the learner's own claim, and a mis-tap would push a word out for months.

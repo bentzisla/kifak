@@ -4,6 +4,7 @@ import {
   reviewXpV2,
   PRACTICE_MAX_ITEMS,
   practiceSessionSize,
+  foldRiders,
   isDue,
   pickExtraPracticeItems,
   rankByPriority,
@@ -14,11 +15,12 @@ import {
 } from '@app/core';
 import type { StateCreator } from 'zustand';
 
+import { lexicon } from '../content';
 import { importanceOfId } from '../importance';
 import { newId } from '../ids';
 import { writeSession } from '../persist';
 import { noteUsage } from '../usage';
-import { buildReview, reviewableOf, withMissed } from './buildReview';
+import { buildReview, foldRiderIds, reviewableOf, withMissed } from './buildReview';
 import { afterSaved, getRepo, goalFor, loadRecentXpDays, loadXpHistory, reviewStatesOf, snapshotOf, today } from './helpers';
 import { outcomeOf, type SessionOutcome } from './outcome';
 import { sectionRefreshState } from './refresh';
@@ -122,12 +124,13 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
     }
     const due = rankByPriority(states.filter((s) => isDue(s.card, now)), now, importanceOfId);
     const extra = due.length === 0;
-    // ADR 0037 §3: a heavy queue gets a longer review (25 items over 100 due).
-    const size = practiceSessionSize(due.length);
+    // ADR 0037 §3: a heavy queue gets a longer review (25 items over 100 due), counted as the due count is: a word inside a
+    // due chunk rides in it (§4, `foldRiders`) and takes no place of its own.
+    const size = practiceSessionSize(foldRiders(due, lexicon).length);
     // A few words added to lessons already played come first (`withMissed`), with their intro card.
     const lesson = extra
       ? buildReview(get(), cards, withMissed(get(), cards, pickExtraPracticeItems(states, EXTRA_PRACTICE_ITEMS, { importanceOf: importanceOfId, now }).map((p) => p.itemId), now), now)
-      : buildReview(get(), cards, withMissed(get(), cards, reviewableOf(get(), cards, due.map((p) => p.itemId), now).slice(0, size), now, size), now, size);
+      : buildReview(get(), cards, withMissed(get(), cards, foldRiderIds(cards, reviewableOf(get(), cards, due.map((p) => p.itemId), now)).slice(0, size), now, size), now, size);
     const patch = reviewPatch(lesson, cards, now, extra, { kind: 'practice' });
     set(patch);
     return patch.reviewLesson;

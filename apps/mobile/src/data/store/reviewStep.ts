@@ -1,8 +1,9 @@
-import { isDue, rankByPriority, reviewPressure, reviewStepGate, type ReviewStepGate } from '@app/core';
+import { dueToReview, rankByPriority, reviewPressure, reviewStepGate, type ReviewStepGate } from '@app/core';
 
+import { lexicon } from '../content';
 import { importanceOfId } from '../importance';
 import { reviewStatesOf } from '../reviewable';
-import { reviewableOf } from './buildReview';
+import { foldRiderIds, reviewableOf } from './buildReview';
 import type { AppState } from './types';
 
 /*
@@ -45,17 +46,14 @@ export function reviewStepState(state: ReviewStepInput, now: Date): ReviewStepSt
 function compute(state: ReviewStepInput, now: Date): ReviewStepState {
   const { steps, path, cards, sectionRefreshes } = state;
   const reviewed = new Set(Object.keys(sectionRefreshes));
-  const states = reviewStatesOf(cards);
-  const pressure = reviewPressure(states, now, importanceOfId);
+  // A word inside a due chunk rides in it (ADR 0037 §4): counted once, in the chunk.
+  const due = dueToReview(reviewStatesOf(cards), now, lexicon);
+  const pressure = reviewPressure(due, now, importanceOfId);
   // Position, cap and pressure first: the review build below is only paid for where a step could stand.
   const base = { steps, nextIndex: path.nextIndex, reviewed, pressure };
   if (reviewStepGate({ ...base, count: Number.MAX_SAFE_INTEGER }).kind === 'open') return OPEN;
-  const ranked = rankByPriority(
-    states.filter((s) => isDue(s.card, now)),
-    now,
-    importanceOfId,
-  ).map((s) => s.itemId);
-  const items = reviewableOf(state, cards, ranked, now);
+  const ranked = rankByPriority(due, now, importanceOfId).map((s) => s.itemId);
+  const items = foldRiderIds(cards, reviewableOf(state, cards, ranked, now));
   const gate = reviewStepGate({ ...base, count: items.length });
   return gate.kind === 'open' ? OPEN : { gate, items };
 }
